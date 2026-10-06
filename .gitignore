@@ -14,3 +14,4 @@ outputs/**
 !outputs/.gitkeep
 *.zip
 !archives/unfinished_phase6_draft.zip
+!archives/courtvision_phase5_python.zip
