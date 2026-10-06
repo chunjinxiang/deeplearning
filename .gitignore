@@ -1,0 +1,15 @@
+.venv/
+.cache/
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/raw/**
+data/processed/**
+!**/.gitkeep
+*.pt
+*.mp4
+Ultralytics/
+outputs/**
+!outputs/.gitkeep
+*.zip

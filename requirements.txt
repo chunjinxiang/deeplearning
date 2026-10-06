@@ -1,0 +1,8 @@
+﻿# Install once, then select this environment as the notebook kernel.
+ultralytics>=8.3,<9
+numpy>=1.26,<3
+opencv-python>=4.8,<5
+matplotlib>=3.8,<4
+pandas>=2,<3
+PyYAML>=6,<7
+ipykernel>=6,<8
