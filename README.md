@@ -1,79 +1,85 @@
-﻿# CourtVision
+# CourtVision - Phase 5 clean baseline
 
-Open **`deeplearning.ipynb`** for training, all three demos, settings, plots and the results table. There are no separate project Python scripts to run.
+This checkpoint freezes the completed Phases 1-5. It does not include an active trajectory-training loop, shooting-zone system or application dashboard.
 
-## Simple structure
+## Active scope
+
+1. Reused YOLO11 detector and public Roboflow preparation/training/evaluation.
+2. Ball/hoop tracking, bounded shot windows and geometric MADE/MISS/UNKNOWN predictions.
+3. Hoop-relative trajectory extraction with configurable `[5, T]` features and quality checks.
+4. Small MLP architecture.
+5. Custom 1D CNN architecture.
+
+The MLP and CNN are untrained architectures. Shape and gradient checks are software tests, not basketball performance measurements.
+
+## Structure
 
 ```text
 deeplearning/
-  deeplearning.ipynb         # Main notebook: training + demos
-  best.pt                   # Your uploaded YOLO checkpoint
-  my_basketball_video.mp4    # Your uploaded video
-  basketball_dataset.zip    # Original training dataset
-  data/                     # Raw samples, labels and prepared training data
-  outputs/                  # Training runs, videos, plots and metrics
-  requirements.txt
+  deeplearning.ipynb         # Existing YOLO workflow and trajectory demonstration
+  courtvision/
+    __init__.py
+    core.py                 # Preserved detector, trackers and geometric rules
+    pipeline.py             # Shot windows and observation exports
+    features.py             # Features, annotation loading and integrity checks
+    models.py               # MLP and CNN architectures
+    evaluation.py           # Existing manually aligned geometric-shot evaluation
+  configs/pipeline.json
+  tests/test_courtvision.py
+  data/fixed_camera/        # Session metadata and blank annotation manifests
+  outputs/fixed_camera/     # Existing real-video predictions and features
+  archives/unfinished_phase6_draft.zip
   README.md
-  previous_version.zip      # Original notebook, scripts, configs and tests
+  requirements.txt
 ```
 
-Your presentation and diagram are also kept. `.venv`, `.cache` and `.git` are environment/cache/version-control folders; you do not need to edit them.
+Uploaded weights/video/dataset, other existing data and outputs, presentation/diagram, `previous_version.zip` and `legacy_three_baselines.zip` remain in place. Pose, DTW and homography are inactive preserved work. The unused shooter settings in `pipeline.json` are placeholders from the earlier configuration, not implemented functionality.
 
-## Open and run
+## Run the existing notebook
 
-1. Open `deeplearning.ipynb` in VS Code and select `.venv/Scripts/python.exe` as its kernel.
-2. Run all cells. The default settings show the saved trajectory result and run the pose and court-mapping examples.
-3. Change settings in the relevant notebook section when needed. Implementation cells are collapsed by default.
+Select `.venv/Scripts/python.exe` as the VS Code notebook kernel and restart it after changing packages. The setup cell prints the CUDA status and GPU name. Default `TRAIN_YOLO = False` and `TRAJECTORY_MODE = "saved"` reuse existing results.
 
-If setting up a new environment:
+YOLO preparation, training and evaluation remain in section 2. The existing geometric trajectory demonstration remains in section 3. The newer `pipeline.py` and `features.py` modules were exercised directly; this checkpoint does not add notebook integration or neural-network training sections.
+
+## Verify Phase 5
+
+From the project directory:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
 ```
 
-For Colab, upload the notebook, `best.pt`, video and dataset ZIP together. Enable `INSTALL_PACKAGES` for dependencies and `DOWNLOAD_SAMPLE_DATA` for the SPL/TrackID samples. Existing local `outputs/` must also be uploaded to view saved trajectory results; otherwise choose `TRAJECTORY_MODE = "infer"`.
+The suite contains 22 tests covering geometric rules, missing observations, shot windows, feature invariance, split checks and MLP/CNN shapes and gradients. No labelled basketball accuracy is established by these tests.
 
-## Use the NVIDIA GPU locally
+## Existing real-video artifacts
 
-Select `.venv/Scripts/python.exe` as the notebook kernel, then **restart the kernel** after any PyTorch installation. Run section 1: it prints the PyTorch version, CUDA availability and selected GPU name. `Device: 0` means the first NVIDIA GPU; `Device: cpu` means CPU fallback.
+`outputs/fixed_camera/` contains observations, metadata, shot CSV/JSON and a verified detection-cache replay for 3,378 frames:
 
-To recreate the CUDA 13.0 environment for this computer's RTX 5070 Ti, close notebook kernels using the environment and run this from the `deeplearning` folder:
+- 28 heuristic candidates: 19 predicted made, 0 predicted miss, 9 unknown.
+- 19 usable `[5, 32]` feature files: 16 predicted made and 3 unknown.
+- 9 rejected windows: 6 long gaps, 1 insufficient coverage, 2 insufficiently observed boundaries.
+
+Predictions are not ground truth. The feature annotation template intentionally has blank outcome labels. `data/fixed_camera/shots.csv` and `frames.csv` contain headers only. The current clip is development data already used for threshold inspection and must not become a clean held-out test session.
+
+The Phase 3 feature-file schema is retained: `geometric_outcome` remains a separate annotation-template column and is not required inside the saved NPZ metadata. The loader still requires independent human labels and consistent source/session/split metadata; restoring compatibility does not make the unlabelled development data training-ready.
+
+## Preserved unfinished Phase 6 draft
+
+`archives/unfinished_phase6_draft.zip` is versioned with this checkpoint. It contains the exact pre-cleanup source snapshot, including:
+
+- `courtvision/experiments.py`.
+- `.cache/trajectory_training_cells.py` (never integrated into the notebook).
+- The later feature-loader/schema, labelled-window preparation and evaluation additions.
+- Supporting source files, a draft explanation, source SHA-256 manifest and hashes of protected inputs/data/outputs.
+
+These drafts are not imported by the active project. Extract them into a separate directory for review; do not overwrite the clean baseline with the unfinished snapshot.
+
+## Environment
+
+Dependencies remain in `requirements.txt`. The existing project environment has CUDA-enabled PyTorch and supports the RTX 5070 Ti. The installation command previously used was:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install --upgrade "torch==2.14.1+cu130" "torchvision==0.29.1+cu130" --index-url https://download.pytorch.org/whl/cu130
 ```
 
-This follows the [official PyTorch CUDA installation method](https://pytorch.org/get-started/locally/) and its [Blackwell/CUDA guidance](https://pytorch.org/blog/pytorch-2-12-release-blog/). The installed NVIDIA driver 617.14 meets the CUDA 13.0 requirement.
-
-GPU selection is automatic for YOLO training (`TRAIN_YOLO = True`) and fresh inference (`TRAJECTORY_MODE = "infer"`). The default `saved` mode displays existing results. Pose comparison, homography, video decoding and plotting continue to use CPU routines.
-
-## Train directly in the notebook
-
-In **section 2**, set `TRAIN_YOLO = True`, then run from the top. This prepares the three-class dataset (`ball`, `hoop`, `player`) and trains YOLO11n for 30 epochs. Change the epochs, batch size and image size in that same settings cell.
-
-New checkpoints go into `outputs/training/`; the notebook uses the new best checkpoint for subsequent demos. Your uploaded root `best.pt` stays unchanged. A GPU is used when the installed PyTorch build supports CUDA. The pretrained `yolo11n.pt` may be downloaded on the first training run.
-
-Set `EVALUATE_DETECTOR = True` for validation/test detection metrics. Training and detector evaluation are disabled by default to keep ordinary notebook runs quick.
-
-| Section | What it does | Main setting |
-|---|---|---|
-| 2: YOLO | Prepare data, train and evaluate the detector | `TRAIN_YOLO` |
-| 3: Trajectory | View saved results, replay detections, or run fresh YOLO inference | `TRAJECTORY_MODE` |
-| 4: Pose | Build a same-player reference profile and compare a held-out trial | `REFERENCE_TRIALS`, `TEST_TRIAL` |
-| 5: Location | Fit a court homography and map player floor contacts | `CALIBRATION` |
-| 6: Results | Display the three results and run quick checks | No extra configuration |
-
-Replay saves to `outputs/trajectory_replay/`, preserving the original detection cache. Fresh inference saves to `outputs/trajectory/`. For a short experiment, choose a separate `TRAJECTORY_OUTPUT` folder before running.
-
-Only YOLO involves neural-network training here. Pose fits a reference from supplied SPL 3D keypoints; court mapping estimates a homography from corresponding floor points. All three workflows live in the notebook.
-
-## Verified results and limits
-
-- Uploaded video: 3,378 frames; 28 shot candidates, with 19 predicted made and 9 unknown. These are heuristic predictions; shot accuracy needs independent human labels.
-- SPL P0001/T0008: angular DTW distance **8.266 degrees**, consistency **0.9541** against T0002/T0005/T0007. Consistency is not outcome accuracy or a universal form grade.
-- TrackID indoor preview: a manually selected player box mapped using published floor landmarks. The calibration fit residual is not independent player-location accuracy.
-
-The notebook was executed successfully, and its dataset preparation and full cached video replay were checked. A new 30-epoch training run was not performed during restructuring.
-
-The earlier implementation, original notebook outputs and regression tests are recoverable from `previous_version.zip`, which includes a SHA-256 manifest. The active notebook does not import code from that archive.
+See the [official PyTorch installation guide](https://pytorch.org/get-started/locally/) when recreating an environment on different hardware. Existing data, weights and outputs remain local artifacts excluded by Git; their files are not removed by this checkpoint.
