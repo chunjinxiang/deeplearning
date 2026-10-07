@@ -1,4 +1,4 @@
-# CourtVision ? two-notebook project
+# CourtVision - two-notebook project
 
 Use these two notebooks for the current Phase 5 workflow:
 
@@ -25,6 +25,8 @@ deeplearning/
     observations.json
     shots.csv
     shots.json
+    trajectory_example.png
+    my_basketball_video_trajectory.mp4
     features/
       *.npz
       annotation_template.csv
@@ -46,6 +48,7 @@ Notebook 1 currently uses:
 ```python
 USE_CACHED_DETECTIONS = False
 SAVE_OUTPUTS = True
+SAVE_TRAJECTORY_VIDEO = True
 OUTPUT_DIR = ROOT / "outputs/notebooks/phase5"
 ```
 
@@ -60,7 +63,11 @@ SAVE_FEATURES = True
 
 It reads Notebook 1's outputs and saves usable feature arrays plus a blank annotation template into `features/`. Rerunning the export replaces that template, so store completed human labels in `data/fixed_camera/shots.csv`. If you delete the generated outputs, run Notebook 1 in fresh-inference mode before Notebook 2.
 
-To remove displayed results without deleting input files, use **Clear All Outputs**, then **Restart Kernel ? Run All**. The graphs appear inside the notebooks; separate image/video exports are not implemented.
+To remove displayed results without deleting input files, use **Clear All Outputs**, then **Restart Kernel**, then **Run All**. Notebook 1's section 10 also saves the example trajectory figure as `outputs/notebooks/phase5/trajectory_example.png` when `SAVE_OUTPUTS = True`. It shows observed and interpolated ball positions for one candidate.
+
+Section **10b** exports `outputs/notebooks/phase5/my_basketball_video_trajectory.mp4` when `SAVE_TRAJECTORY_VIDEO = True`. This separate switch also works with cache replay and `SAVE_OUTPUTS = False`. The MP4 shows the ball trail, observed/interpolated points, tracked hoop, raw ball boxes, pending candidate and completed geometric prediction counts. Labels appear in a band above the original picture. Results are revealed at each candidate's end frame; interpolated points and candidate-window starts come from the offline pipeline and are not a live-detection claim.
+
+The video uses the original FPS and has no audio. Windows uses the available H.264 encoder, with a basic MP4 fallback if necessary. It reuses the calculated observations without another YOLO inference pass or any model training. Open the MP4 from the output folder or the link printed by the export cell.
 
 ## What is and is not measured
 
@@ -89,3 +96,5 @@ The cleanup kept the current video, weights, annotation CSVs and generated outpu
 - Fresh YOLO inference on one real frame succeeds on the GPU. The complete video check used the saved detections.
 - All 22 archived Phase 5 tests pass against the standalone notebook definitions, including synthetic shape/gradient checks. No optimizer updates were performed.
 - All 32 protected runtime files retain their original checksums. Verification did not overwrite the user's outputs or execute training.
+
+The added trajectory-video export was checked separately: all 3,378 H.264 frames decode at 29.97 FPS (112.7 seconds), sampled overlays are readable, and prediction labels stay pending until candidate end frames. Existing data, feature files, input video, weights and Notebook 2 were unchanged by rendering.
