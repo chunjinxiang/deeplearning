@@ -11,6 +11,7 @@ OUTPUT_DIR = ROOT / "outputs"
 PIPELINE_OUTPUT_DIR = OUTPUT_DIR / "pipeline"
 FEATURE_OUTPUT_DIR = OUTPUT_DIR / "features"
 MODEL_RESULT_DIR = OUTPUT_DIR / "model_results"
+EDA_OUTPUT_DIR = OUTPUT_DIR / "eda"
 ARCHIVE_DIR = ROOT / "archive"
 CACHE_DIR = ROOT / ".cache"
 
@@ -40,5 +41,5 @@ FRAMES_PATH = FIXED_CAMERA_DIR / "frames.csv"
 
 for directory in (MODELS_DIR, VIDEO_DIR, ANNOTATION_DIR, FIXED_CAMERA_DIR,
                   PIPELINE_OUTPUT_DIR, FEATURE_OUTPUT_DIR, MODEL_RESULT_DIR,
-                  DETECTOR_RESULTS_DIR, CACHE_DIR):
+                  DETECTOR_RESULTS_DIR, EDA_OUTPUT_DIR, CACHE_DIR):
     directory.mkdir(parents=True, exist_ok=True)

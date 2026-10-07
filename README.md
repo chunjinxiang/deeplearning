@@ -6,7 +6,7 @@ CourtVision is a student computer-vision project that follows a basketball from 
 
 ## 2. Simplified pipeline
 
-Generic pretrained YOLO11n -> inspect baseline predictions -> explore labelled basketball images -> fine-tune YOLO11n -> evaluate and save a basketball detector -> track the ball in video -> geometric shot predictions -> [5, 32] features -> small MLP / 1D CNN architectures.
+Inspect the basketball dataset -> EDA and dataset challenges -> generic pretrained YOLO11n baseline -> fine-tune YOLO11n -> evaluate and save a basketball detector -> track the ball in video -> geometric shot predictions -> [5, 32] features -> small MLP / 1D CNN architectures.
 
 `config.py` is the single source of truth for input/output paths and creates required folders. No path editing is needed between notebooks.
 
@@ -32,6 +32,7 @@ deeplearning/
       shots.csv
       frames.csv
   outputs/
+    eda/                         # Dataset summaries and six presentation figures (confidence optional)
     pipeline/                    # detections.csv, observations.json, shots.json/csv, metadata.json
       courtvision_demo.mp4
       trajectory_example.png
@@ -58,7 +59,7 @@ The existing model, video and basketball dataset have been copied to the stable 
 
 Run **00_yolo_baseline_and_training.ipynb** first.
 
-It shows actual generic predictions on three fixed frames, inspects the original seven classes, maps them to `ball`, `hoop`, `player`, and displays labelled training examples. The preserved dataset has 816 training, 80 validation and 58 test images.
+It inspects the original seven classes, maps them to `ball`, `hoop`, `player`, and adds EDA before the generic baseline and fine-tuning: dataset splits, class distribution, relative bounding-box area, objects per image, and public-training versus fixed-camera examples. Tables and presentation figures are saved in `outputs/eda/`; optional confidence analysis reuses matching cached video detections (confidence is not accuracy). The preserved dataset has 816 training, 80 validation and 58 test images.
 
 YOLO11n is a lightweight starting point for student hardware, not a proven best basketball model. The original settings are visible: 30 epochs, image size 640, batch size 8, seed 42 and the previous class mapping. The original `optimizer=auto` choice is retained; checkpoint metadata reports its resolved optimizer. Windows uses zero data-loader workers. See the [official YOLO11 model documentation](https://docs.ultralytics.com/models/yolo11/) for the pretrained model and variant benchmarks.
 
