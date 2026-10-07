@@ -5,7 +5,6 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 *.pt
-*.mp4
 Ultralytics/
 outputs/**
 !outputs/.gitkeep
