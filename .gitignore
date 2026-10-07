@@ -10,3 +10,5 @@ Ultralytics/
 outputs/**
 !outputs/.gitkeep
 *.zip
+data/basketball/
+data/basketball_dataset.zip

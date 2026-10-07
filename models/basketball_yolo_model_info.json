@@ -1,0 +1,33 @@
+{
+  "base_model": "yolo11n.pt",
+  "classes": [
+    "ball",
+    "hoop",
+    "player"
+  ],
+  "epochs": 30,
+  "epochs_meaning": "Configured training epochs from checkpoint train_args; not the best epoch index",
+  "image_size": 640,
+  "batch_size": 8,
+  "seed": 42,
+  "resolved_optimizer": "AdamW",
+  "dataset_source": {
+    "workspace": "basketball-stat-tracker",
+    "project": "basketball-hoop-ball-and-player",
+    "version": 4,
+    "license": "CC BY 4.0",
+    "url": "https://universe.roboflow.com/basketball-stat-tracker/basketball-hoop-ball-and-player/dataset/4"
+  },
+  "dataset_zip_sha256": "0b3f5ef678be7afa0660cf1af3761b46cabbddbcaa3a370060fe9ecd13818991",
+  "checkpoint_path": "models/basketball_yolo_best.pt",
+  "checkpoint_sha256": "608543803aa072b7936e959a7aafc4c6e8459ab23d8c211a4eea35e557c186f3",
+  "origin": "existing supplied basketball checkpoint",
+  "checkpoint_saved_date": "2026-10-06T08:32:55.804598+00:00",
+  "checkpoint_ultralytics_version": "8.4.173",
+  "training_executed_in_this_run": false,
+  "evidence": [
+    "checkpoint train_args and class names",
+    "original dataset data.yaml",
+    "archive/original_colab_yolo.ipynb"
+  ]
+}
