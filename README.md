@@ -1,128 +1,91 @@
-# CourtVision — notebook-first Phase 5
+# CourtVision ? two-notebook project
 
-Open the two student notebooks below to run, demonstrate and explain the completed Phases 1–5. Their important CourtVision logic is visible directly in cells; neither notebook imports the `courtvision` package.
+Use these two notebooks for the current Phase 5 workflow:
 
-1. **[01_courtvision_hurdle.ipynb](01_courtvision_hurdle.ipynb)** — existing YOLO model, cached/fresh detections, ball centres, tracking, shot candidates, geometric MADE/MISS/UNKNOWN rules, visualizations and the existing human-ground-truth evaluator.
-2. **[02_trajectory_neural_network.ipynb](02_trajectory_neural_network.ipynb)** — `[5, T]` features, quality checks, human-label loading, session splits, MLP and 1D CNN definitions, architecture tables and synthetic shape demonstrations.
+1. [01_courtvision_hurdle.ipynb](01_courtvision_hurdle.ipynb): YOLO detection, ball/hoop tracking, shot candidates, geometric MADE/MISS/UNKNOWN predictions and visualizations.
+2. [02_trajectory_neural_network.ipynb](02_trajectory_neural_network.ipynb): trajectory features, annotation checks, MLP and 1D CNN architectures, shape demonstrations and educational future-training pseudocode.
 
-Select `.venv/Scripts/python.exe` as the notebook kernel, then **Restart Kernel → Run All**. Both notebooks have been executed and include their real outputs. Notebook 2 runs independently using the preserved Phase 5 observation files.
+All important project logic is inside the notebooks. Neither imports a CourtVision Python package.
 
-There is **no neural-network training**. The educational training/validation loops, loss and optimizer examples are Markdown labelled **FUTURE TRAINING / NOT YET EXECUTED**. No checkpointing, early stopping, training automation, zones or new project features were added.
-
-## Active scope
-
-1. Reused YOLO11 detector; earlier public Roboflow preparation/training/evaluation remains in the legacy notebook.
-2. Ball/hoop tracking, bounded shot windows and geometric MADE/MISS/UNKNOWN predictions.
-3. Hoop-relative trajectory extraction with configurable `[5, T]` features and quality checks.
-4. Small MLP architecture.
-5. Custom 1D CNN architecture.
-
-The MLP and CNN are untrained architectures. Shape and gradient checks are software tests, not basketball performance measurements.
-
-## Structure
+## Files to keep
 
 ```text
 deeplearning/
-  01_courtvision_hurdle.ipynb # Main student CV/geometric workflow
-  02_trajectory_neural_network.ipynb # Main student feature/model workflow
-  deeplearning.ipynb         # Unchanged legacy YOLO-training reference
-  courtvision/              # Unchanged Phase 5 Python reference/backup
-    __init__.py
-    core.py                 # Preserved detector, trackers and geometric rules
-    pipeline.py             # Shot windows and observation exports
-    features.py             # Features, annotation loading and integrity checks
-    models.py               # MLP and CNN architectures
-    evaluation.py           # Existing manually aligned geometric-shot evaluation
-  configs/pipeline.json     # Unchanged reference; student settings are in notebook cells
-  tests/test_courtvision.py # Unchanged Phase 1–5 tests
-  data/fixed_camera/        # Session metadata and blank annotation manifests
-  outputs/fixed_camera/     # Existing real-video predictions and features
-  outputs/notebooks/migration_verification.json
-  archives/
-    courtvision_phase5_python.zip # Clean Python snapshot before conversion
-    unfinished_phase6_draft.zip   # Inactive draft, not restored
+  01_courtvision_hurdle.ipynb
+  02_trajectory_neural_network.ipynb
+  best.pt
+  my_basketball_video.mp4
+  data/fixed_camera/
+    sessions.csv
+    shots.csv
+  outputs/notebooks/phase5/
+    metadata.json
+    my_basketball_video_detections.csv
+    my_basketball_video_summary.json
+    observations.json
+    shots.csv
+    shots.json
+    features/
+      *.npz
+      annotation_template.csv
+      rejected_windows.json
   README.md
   requirements.txt
 ```
 
-Uploaded weights/video/dataset, other existing data and outputs, presentation/diagram, `previous_version.zip` and `legacy_three_baselines.zip` remain in place. Pose, DTW and homography are inactive preserved work. The unused shooter settings in `pipeline.json` are placeholders from the earlier configuration, not implemented functionality.
+Hidden `.venv/` contains the installed Python environment, including CUDA-enabled PyTorch. `.git/` preserves version history, and `.cache/` contains small library settings/caches. Git settings and `outputs/.gitkeep` also remain. Keep the environment and weights to run the project without reinstalling or downloading them.
 
-## Run the student workflows
+`data/fixed_camera/shots.csv` is the human-annotation manifest. `outputs/notebooks/phase5/shots.csv` contains geometric predictions. They have different purposes; predicted outcomes are not human labels.
 
-Notebook 1 defaults to `USE_CACHED_DETECTIONS = True`: it replays the saved YOLO boxes and recomputes tracking/geometry on the CPU. Loading `best.pt` demonstrates the detector classes but does not repeat inference. Setting the switch to `False` uses the visible YOLO inference function, on the GPU when CUDA is available. A displayed GPU name does not mean cache replay runs on that GPU.
+## Run it yourself
 
-Notebook 2 defaults to `outputs/fixed_camera/`, rebuilds features in memory and displays the five channels. The empty human-label manifest produces a clear pending message; execution continues only to architecture demonstrations. Training remains absent even if labels are later added.
+Select `.venv/Scripts/python.exe` as the kernel. Run Notebook 1 from the top, followed by Notebook 2.
 
-`SAVE_OUTPUTS` and `SAVE_FEATURES` default to `False`. To save new Phase 5 artifacts, enable them in the configuration cells and rerun. Exports use `outputs/notebooks/phase5/` and its `features/` subfolder. To pass a new Notebook 1 export into Notebook 2, change its `PIPELINE_DIR` to that folder. Original outputs remain in place.
+Notebook 1 currently uses:
 
-`deeplearning.ipynb` is unchanged and remains the legacy YOLO-training reference. Use the two numbered notebooks for the student demonstration; no YOLO retraining was performed during migration.
-
-## Preservation and migration differences
-
-Before conversion, `archives/courtvision_phase5_python.zip` captured 12 source/configuration/test/notebook files from checkpoint `0f669de4b969b04cc7a224b2f6ad759bab6ecaf3` (`courtvision phase5 clean baseline`). It includes a source checksum manifest and hashes for the existing inputs/data/outputs. Large video/weight/data files remain in their original locations.
-
-The package, legacy notebook, tests, configuration, requirements, weights, video, caches, features, existing outputs and prior archives are unchanged. The migration verified 3,907 protected files byte-for-byte, excluding the intentionally updated README and `.gitignore`.
-
-No Phase 5 algorithm difference was detected. The deliberate workflow differences are:
-
-- Important definitions and the pipeline execution steps are visible in notebook cells. Twenty-five copied definitions match the original Python syntax trees exactly.
-- Notebook 1 loads and validates the detector classes even in cache mode for teaching; the package's cache-only path did not need to load YOLO.
-- Exports are optional and use a separate folder. Exported observation/shot/feature schemas and values remain compatible.
-- Notebook 1 omits the unused legacy `shooter` settings from its configuration/metadata. All settings used by the current algorithms match the reference.
-- Notebook 2 uses synthetic zeros in evaluation mode to demonstrate shapes. Its future training examples are Markdown only.
-
-## Verify Phase 5
-
-From the project directory:
-
-```powershell
-.\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
+```python
+USE_CACHED_DETECTIONS = False
+SAVE_OUTPUTS = True
+OUTPUT_DIR = ROOT / "outputs/notebooks/phase5"
 ```
 
-The suite contains 22 tests covering geometric rules, missing observations, shot windows, feature invariance, split checks and MLP/CNN shapes and gradients. No labelled basketball accuracy is established by these tests.
+This runs fresh YOLO inference using `best.pt`, on the GPU when CUDA is available, then saves the six pipeline files shown above. It does not retrain YOLO. To replay existing detections more quickly, set `USE_CACHED_DETECTIONS = True` and `SAVE_OUTPUTS = False`. The cache path now points to the current output folder; saving to that same cache while replaying is intentionally blocked.
 
-Conversion verification is recorded in [migration_verification.json](outputs/notebooks/migration_verification.json):
+Notebook 2 currently uses:
 
-- Original complete Phase 1–5 suite: **22/22 passed**.
-- Same suite applied in memory to the notebook definitions: **22/22 passed**.
-- Both student notebooks executed top to bottom without cell errors.
-- Real cached-video replay: all **3,378 observations**, **9,844 detection rows** and **28 shot records** match the reference exactly.
-- All **19 `[5, 32]` arrays**, their quality metadata and **9 rejection records** match the existing real-video artifacts exactly.
-- Optional pipeline and feature exports were checked in disposable folders. A synthetic annotation fixture confirmed that the loader accepts the clean Phase 3 NPZ schema.
-- MLP/CNN forward outputs match the reference using identical weights and synthetic inputs at T=24 and T=32. Existing gradient unit tests performed no optimizer updates.
-- Fresh YOLO inference on one real frame matched the reference detector adapter on the available GPU. A full fresh-inference video run was not performed; the full-video equivalence check used the verified cache.
-
-## Existing real-video artifacts
-
-`outputs/fixed_camera/` contains observations, metadata, shot CSV/JSON and a verified detection-cache replay for 3,378 frames:
-
-- 28 heuristic candidates: 19 predicted made, 0 predicted miss, 9 unknown.
-- 19 usable `[5, 32]` feature files: 16 predicted made and 3 unknown.
-- 9 rejected windows: 6 long gaps, 1 insufficient coverage, 2 insufficiently observed boundaries.
-
-Predictions are not ground truth. The feature annotation template intentionally has blank outcome labels. `data/fixed_camera/shots.csv` and `frames.csv` contain headers only. The current clip is development data already used for threshold inspection and must not become a clean held-out test session.
-
-The Phase 3 feature-file schema is retained: `geometric_outcome` remains a separate annotation-template column and is not required inside the saved NPZ metadata. The loader still requires independent human labels and consistent source/session/split metadata; compatibility does not make the unlabelled development data training-ready.
-
-Before future training, humans must confirm true-shot boundaries, independently label visible outcomes, align shot/source IDs and feature paths, and assign whole videos/sessions to honest train/validation/test splits. More independent labelled sessions are needed. Notebook 2 explains these fields and checks directly. MLP/CNN basketball accuracy, loss curves and confusion matrices remain unmeasured.
-
-## Preserved unfinished Phase 6 draft
-
-`archives/unfinished_phase6_draft.zip` is versioned with this checkpoint. It contains the exact pre-cleanup source snapshot, including:
-
-- `courtvision/experiments.py`.
-- `.cache/trajectory_training_cells.py` (never integrated into the notebook).
-- The later feature-loader/schema, labelled-window preparation and evaluation additions.
-- Supporting source files, a draft explanation, source SHA-256 manifest and hashes of protected inputs/data/outputs.
-
-These drafts are not imported by the active project. Extract them into a separate directory for review; do not overwrite the clean baseline with the unfinished snapshot.
-
-## Environment
-
-Dependencies remain in `requirements.txt`. The existing project environment has CUDA-enabled PyTorch and supports the RTX 5070 Ti. The installation command previously used was:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install --upgrade "torch==2.14.1+cu130" "torchvision==0.29.1+cu130" --index-url https://download.pytorch.org/whl/cu130
+```python
+PIPELINE_DIR = ROOT / "outputs/notebooks/phase5"
+SAVE_FEATURES = True
 ```
 
-See the [official PyTorch installation guide](https://pytorch.org/get-started/locally/) when recreating an environment on different hardware. Existing data, weights and outputs remain local artifacts excluded by Git; their files are not removed by this checkpoint.
+It reads Notebook 1's outputs and saves usable feature arrays plus a blank annotation template into `features/`. Rerunning the export replaces that template, so store completed human labels in `data/fixed_camera/shots.csv`. If you delete the generated outputs, run Notebook 1 in fresh-inference mode before Notebook 2.
+
+To remove displayed results without deleting input files, use **Clear All Outputs**, then **Restart Kernel ? Run All**. The graphs appear inside the notebooks; separate image/video exports are not implemented.
+
+## What is and is not measured
+
+The current real-video run contains 3,378 frames and 28 heuristic candidates: 19 geometrically predicted MADE and 9 UNKNOWN. Feature extraction accepts 19 `[5, 32]` sequences and rejects 9 windows. The accepted sequences include 16 predicted MADE and 3 UNKNOWN; these predictions are not ground truth.
+
+The MLP and CNN are untrained architectures. Their demonstrations use synthetic tensors to check shapes. Training/validation examples are Markdown labelled **FUTURE TRAINING / NOT YET EXECUTED**. No neural-network training, checkpointing, early stopping, shooting zones or basketball MLP/CNN metrics are implemented.
+
+Human annotations are still needed to confirm real shot boundaries, independently label visible outcomes, align source IDs/feature files and assign whole videos/sessions to train, validation and test. The current clip is development data already used for inspection. It must not become an untouched test set.
+
+## Cleanup and recovery
+
+On 2026-10-07, unused material was removed from the active folder: the project brief and diagram, legacy notebook, Python reference package, configuration/tests, prior archives, unused raw/prepared datasets, empty legacy output folders, obsolete result table and installation-plan cache.
+
+A single verified recovery archive is stored beside this folder:
+
+[courtvision_reference_backup_2026-10-07.zip](../courtvision_reference_backup_2026-10-07.zip)
+
+It preserves the legacy YOLO-training notebook, original dataset ZIP, reference code/tests, previous archives (including the unfinished Phase 6 draft), project documents and unused source data. Expanded `data/processed/` copies were removed because the archived legacy notebook can rebuild them from the original dataset ZIP. Python bytecode is disposable. The ZIP contains a checksum manifest and pre-cleanup copies of the student notebooks and documentation. Extract selected reference files into a separate directory if needed; they are not runtime dependencies.
+
+The cleanup kept the current video, weights, annotation CSVs and generated outputs byte-for-byte. Only notebook path/documentation references were adjusted; the Phase 5 algorithms and model architectures are unchanged.
+
+## Verification after cleanup
+
+- Notebook calculation cells run without the removed Python package. Saved-detection replay reproduces all 3,378 observations and 28 candidate records exactly.
+- All 19 feature arrays and 9 rejection records match the current saved outputs.
+- Fresh YOLO inference on one real frame succeeds on the GPU. The complete video check used the saved detections.
+- All 22 archived Phase 5 tests pass against the standalone notebook definitions, including synthetic shape/gradient checks. No optimizer updates were performed.
+- All 32 protected runtime files retain their original checksums. Verification did not overwrite the user's outputs or execute training.

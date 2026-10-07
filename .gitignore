@@ -4,14 +4,9 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
-data/raw/**
-data/processed/**
-!**/.gitkeep
 *.pt
 *.mp4
 Ultralytics/
 outputs/**
 !outputs/.gitkeep
 *.zip
-!archives/unfinished_phase6_draft.zip
-!archives/courtvision_phase5_python.zip

@@ -1,7 +1,0 @@
-{
-  "source": "Manual box from public preview",
-  "description": "Manually read bounding rectangle of the black-shirt player visible in Indoor.gif frame 0. Approximate demo input, not an official TrackID3x3 ground-truth box or YOLO prediction. The source preview already has annotation overlays.",
-  "source_url": "https://github.com/open-starlab/TrackID3x3/blob/main/videos/gif/Indoor.gif",
-  "image_size": [640, 360],
-  "players": [{"id": "Selected player", "xyxy": [280, 198, 325, 260]}]
-}
