@@ -11,6 +11,8 @@ import cv2
 import numpy as np
 
 from .core import BallTracker, CachedDetector, HoopTracker, ShotAnalyzer, ShotConfig, YOLODetector
+from .scoring import ReboundReviewAnalyzer
+from .retry import BallRetry
 
 
 def save_json(path, value):
@@ -126,7 +128,8 @@ class AttemptDetector:
 
 
 def analyze_video(video, model, config, output_dir, session_id, video_id, camera_id,
-                  split="development", cache=None, device="cpu", max_frames=None):
+                  split="development", cache=None, device="cpu", max_frames=None,
+                  retry_cache=None, cached_only=False):
     """Extract actual observations/attempts; no ground-truth labels are generated."""
     video, model, output_dir = Path(video), Path(model), Path(output_dir)
     if not video.is_file() or not model.is_file():
@@ -137,6 +140,11 @@ def analyze_video(video, model, config, output_dir, session_id, video_id, camera
         raise ValueError("max_frames must be positive.")
     hashes = {"video": sha256(video), "model": sha256(model)}
     inference = config["inference"]
+    scoring_mode = config.get("scoring", "baseline")
+    if scoring_mode not in {"baseline", "rebound_review"}:
+        raise ValueError("scoring must be baseline or rebound_review.")
+    if cached_only and cache is None:
+        raise ValueError("cached_only requires a base detection cache.")
     cached_metadata = None
     if cache is not None:
         cache = Path(cache)
@@ -162,6 +170,16 @@ def analyze_video(video, model, config, output_dir, session_id, video_id, camera
     tracker = BallTracker(**config["tracker"])
     hoop_tracker = HoopTracker(**config["hoop"])
     attempts = AttemptDetector(ShotConfig(**config["shot"]), AttemptConfig(**config["attempt"]))
+    if scoring_mode == "rebound_review":
+        attempts.geometry = ReboundReviewAnalyzer(ShotConfig(**config["shot"]))
+    retry_options = config.get("retry", {})
+    retry = None
+    if retry_options.get("enabled", False):
+        retry = BallRetry(
+            model, video_id, inference["confidence"],
+            image_size=retry_options.get("image_size", 1280), device=device,
+            cache=retry_cache, cached_only=cached_only,
+        )
     if tracker.max_gap != attempts.geometry.config.max_gap:
         raise ValueError("Tracker and geometry must use the same maximum gap.")
     cap = cv2.VideoCapture(str(video))
@@ -178,14 +196,25 @@ def analyze_video(video, model, config, output_dir, session_id, video_id, camera
             raise ValueError("Cache must cover this complete video at its original FPS.")
         frame_index = 0
         while max_frames is None or frame_index < max_frames:
-            ok, frame = cap.read()
-            if not ok:
-                break
+            if cache is None:
+                ok, frame = cap.read()
+                if not ok:
+                    break
+            else:
+                if frame_index >= count:
+                    break
+                frame = None  # Cached replay needs no image decoding.
             detections = detector.predict(frame)
             for d in detections:
                 raw_detections.append(dict(frame=frame_index, label=d.label, confidence=d.confidence,
                                            **dict(zip(("x1", "y1", "x2", "y2"), d.xyxy))))
             hoop = hoop_tracker.update(frame_index, detections)
+            # Keep the exported base cache unchanged; retries are saved separately.
+            if retry is not None:
+                detections = retry.apply(
+                    frame_index, detections, hoop, tracker.last,
+                    tracker.max_gap, frame, cap,
+                )
             contexts[frame_index] = dict(frame=frame_index, time_seconds=frame_index/fps,
                 ball_x=None, ball_y=None, confidence=0., interpolated=False,
                 hoop=list(hoop) if hoop else None,
@@ -217,6 +246,11 @@ def analyze_video(video, model, config, output_dir, session_id, video_id, camera
                     fps=fps, frames=len(contexts), image_size=size, config=config,
                     inference=cached_metadata["inference"] if cached_metadata else {**inference, "device":str(device)},
                     cache=str(cache) if cache else None, label_status="unlabelled development predictions")
+    metadata.update(
+        scoring_mode=scoring_mode,
+        retry_frames=len(retry.log) if retry else 0,
+        retry_new_inference_frames=sum(not row["reused"] for row in retry.log) if retry else 0,
+    )
     output_dir.mkdir(parents=True, exist_ok=True)
     # Give new caches the same verified sidecar convention as the original cache.
     cache_out = output_dir/f"{video.stem}_detections.csv"
@@ -228,5 +262,7 @@ def analyze_video(video, model, config, output_dir, session_id, video_id, camera
     save_json(output_dir/"shots.json", records)
     save_csv(output_dir/"shots.csv", records, ["shot_id", "session_id", "video_id", "start_frame", "end_frame",
              "release_frame", "outcome", "reason", "partial_arc", "attempt_evidence", "split", "outcome_source"])
+    if retry is not None:
+        save_json(output_dir/"retry_detections.json", retry.records())
     save_json(output_dir/"metadata.json", metadata)
     return records, list(contexts.values()), metadata
