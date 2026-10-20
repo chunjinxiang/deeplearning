@@ -30,7 +30,7 @@ shot_id,session_id,video_id,start_frame,end_frame,outcome,label_source
 29,my_basketball_video,my_basketball_video.mp4,3209,3240,made,manual_video_review
 30,my_basketball_video,my_basketball_video.mp4,3326,3357,made,manual_video_review
 31,3pthrows_indoors_ground_1,3pthrows_indoors_ground_1.mp4,155,187,missed,manual_video_review
-32,3pthrows_indoors_ground_1,3pthrows_indoors_ground_1.mp4,509,550,missed,manual_video_review
+32,3pthrows_indoors_ground_1,3pthrows_indoors_ground_1.mp4,509,550,made,manual_video_review
 33,3pthrows_indoors_ground_1,3pthrows_indoors_ground_1.mp4,1178,1218,missed,manual_video_review
 34,3pthrows_indoors_ground_1,3pthrows_indoors_ground_1.mp4,1561,1609,missed,manual_video_review
 35,3pthrows_indoors_ground_1,3pthrows_indoors_ground_1.mp4,2065,2100,missed,manual_video_review
