@@ -1,0 +1,51 @@
+{
+  "tracker": {
+    "max_gap": 6,
+    "max_speed": 45.0,
+    "trail_length": 45
+  },
+  "hoop": {
+    "max_gap": 15,
+    "smoothing": 0.2
+  },
+  "shot": {
+    "above_margin": 0.15,
+    "below_margin": 0.35,
+    "approach_padding": 1.5,
+    "max_above": 4.0,
+    "rim_padding": 0.0,
+    "below_padding": 0.25,
+    "max_gap": 6,
+    "lost_timeout_frames": 30,
+    "timeout_frames": 90,
+    "cooldown_frames": 15
+  },
+  "inference": {
+    "confidence": 0.1,
+    "image_size": 960
+  },
+  "attempt": {
+    "lookback_frames": 60,
+    "min_upward_steps": 3,
+    "min_rise_widths": 0.5,
+    "min_step_widths": 0.01,
+    "allow_partial_arcs": true,
+    "min_descending_steps": 2
+  },
+  "features": {
+    "sequence_length": 32,
+    "max_gap_frames": 6,
+    "minimum_observed_points": 6,
+    "minimum_coverage": 0.6
+  },
+  "shooter": {
+    "search_frames": 15,
+    "max_ball_distance_heights": 0.75,
+    "ambiguity_margin_heights": 0.15
+  },
+  "scoring": "rebound_review",
+  "retry": {
+    "enabled": true,
+    "image_size": 1280
+  }
+}

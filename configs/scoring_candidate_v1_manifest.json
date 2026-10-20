@@ -1,0 +1,40 @@
+{
+  "candidate_id": "scoring_candidate_v1",
+  "config_path": "configs/scoring_candidate_v1.json",
+  "config_sha256": "ef6a142c3dd731da3a66b3d1240a994df9e17e89509f4b546ac58c0b1c65ebd4",
+  "model_path": "best_custom.pt",
+  "model_sha256": "61dbe0c21eea0364c7f29d6272983857d847acfeab396de9b483f35cbc076e00",
+  "code_sha256": {
+    "courtvision/core.py": "ec9ada06386325dfe40ae71b20285fab9b16739d39f2044124f32de830b3503e",
+    "courtvision/pipeline.py": "46346b7cfae2a8254e5a03b94ab1a0178d92a388d948f9b8932eeedeb98dc48a",
+    "courtvision/scoring.py": "0a8136f3d49cb2ead3371a7387d0e15eb592fe622b3b7fc5379fea315475e49c",
+    "courtvision/retry.py": "4afa54df5a7cd5f027998cd728008c94b51949c0a392f0326c749f19ef629678"
+  },
+  "rebound_review": {
+    "minimum_rebound_widths": 1.0,
+    "minimum_upward_steps": 3
+  },
+  "development_labels_sha256": "d6eb664a4dfa18383be3503430812a0f425780a99ebc1a624fca3770f9653da3",
+  "development_videos": [
+    {
+      "video_id": "3pthrows_indoors_ground_1.mp4",
+      "sha256": "ff352183d9dc10d500aee70549730823858f01f30707602922bc1d76b97b6382"
+    },
+    {
+      "video_id": "my_basketball_video.mp4",
+      "sha256": "33c8337dca309217b8ec3608ed5baa4a204a13e1a9c0f7edbfa8612fb14ae3e5"
+    }
+  ],
+  "development_result": {
+    "experiment": "Rim top + retry + rebound review",
+    "predictions": 37,
+    "matched": 37,
+    "correct": 36,
+    "incorrect": 0,
+    "unknown": 1,
+    "not_detected": 0,
+    "extra": 0,
+    "correct_pct": 97.3
+  },
+  "independent_test_status": "not_yet_evaluated"
+}
