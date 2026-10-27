@@ -1,0 +1,15 @@
+{
+  "dataset_id": "courtvision_detector_adaptation_v1",
+  "training_images": 205,
+  "validation_images": 40,
+  "practice_audit_images_included": 0,
+  "source_export": "courtvision practice detection.v2i.yolov11.zip",
+  "source_export_sha256": "c3890b23b6cd8065b1974d4b5a6150dcaaf623cbec45c5715d6aa5cec7d73bca",
+  "package_sha256": "8dd9f469fec98bd285b27cbafea8237b7c7a2972a22f60ba3492519f916b6f33",
+  "class_names": [
+    "ball",
+    "hoop",
+    "player"
+  ],
+  "limitation": "The new training images and practice audit share a recording and camera. Practice evaluation remains development evaluation."
+}
