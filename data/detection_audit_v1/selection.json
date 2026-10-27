@@ -1,0 +1,275 @@
+{
+  "purpose": "development detection audit",
+  "sampling": "one random frame per labelled attempt",
+  "seed": 42,
+  "selection_uses_predictions": false,
+  "jpeg_quality": 95,
+  "video_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+  "labels_sha256": "c9bf647f71442137bccd0995c4795fff516e057985438a24ce17e209fc144875",
+  "selection": [
+    {
+      "image": "practice_shot001_frame000072.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 1,
+      "frame_index": 72
+    },
+    {
+      "image": "practice_shot002_frame000339.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 2,
+      "frame_index": 339
+    },
+    {
+      "image": "practice_shot003_frame000553.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 3,
+      "frame_index": 553
+    },
+    {
+      "image": "practice_shot004_frame000704.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 4,
+      "frame_index": 704
+    },
+    {
+      "image": "practice_shot005_frame000895.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 5,
+      "frame_index": 895
+    },
+    {
+      "image": "practice_shot006_frame001132.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 6,
+      "frame_index": 1132
+    },
+    {
+      "image": "practice_shot007_frame001355.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 7,
+      "frame_index": 1355
+    },
+    {
+      "image": "practice_shot008_frame001598.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 8,
+      "frame_index": 1598
+    },
+    {
+      "image": "practice_shot009_frame001832.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 9,
+      "frame_index": 1832
+    },
+    {
+      "image": "practice_shot010_frame001993.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 10,
+      "frame_index": 1993
+    },
+    {
+      "image": "practice_shot011_frame002218.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 11,
+      "frame_index": 2218
+    },
+    {
+      "image": "practice_shot012_frame002440.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 12,
+      "frame_index": 2440
+    },
+    {
+      "image": "practice_shot013_frame002665.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 13,
+      "frame_index": 2665
+    },
+    {
+      "image": "practice_shot014_frame002797.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 14,
+      "frame_index": 2797
+    },
+    {
+      "image": "practice_shot015_frame002982.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 15,
+      "frame_index": 2982
+    },
+    {
+      "image": "practice_shot016_frame003182.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 16,
+      "frame_index": 3182
+    },
+    {
+      "image": "practice_shot017_frame003364.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 17,
+      "frame_index": 3364
+    },
+    {
+      "image": "practice_shot018_frame003564.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 18,
+      "frame_index": 3564
+    },
+    {
+      "image": "practice_shot019_frame003795.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 19,
+      "frame_index": 3795
+    },
+    {
+      "image": "practice_shot020_frame004030.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 20,
+      "frame_index": 4030
+    },
+    {
+      "image": "practice_shot021_frame004295.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 21,
+      "frame_index": 4295
+    },
+    {
+      "image": "practice_shot022_frame004548.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 22,
+      "frame_index": 4548
+    },
+    {
+      "image": "practice_shot023_frame004737.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 23,
+      "frame_index": 4737
+    },
+    {
+      "image": "practice_shot024_frame004910.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 24,
+      "frame_index": 4910
+    },
+    {
+      "image": "practice_shot025_frame005121.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 25,
+      "frame_index": 5121
+    },
+    {
+      "image": "practice_shot026_frame005286.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 26,
+      "frame_index": 5286
+    },
+    {
+      "image": "practice_shot027_frame005466.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 27,
+      "frame_index": 5466
+    },
+    {
+      "image": "practice_shot028_frame005712.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 28,
+      "frame_index": 5712
+    },
+    {
+      "image": "practice_shot029_frame005897.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 29,
+      "frame_index": 5897
+    },
+    {
+      "image": "practice_shot030_frame006125.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 30,
+      "frame_index": 6125
+    },
+    {
+      "image": "practice_shot031_frame006365.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 31,
+      "frame_index": 6365
+    },
+    {
+      "image": "practice_shot032_frame006589.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 32,
+      "frame_index": 6589
+    },
+    {
+      "image": "practice_shot033_frame006816.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 33,
+      "frame_index": 6816
+    },
+    {
+      "image": "practice_shot034_frame006956.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 34,
+      "frame_index": 6956
+    },
+    {
+      "image": "practice_shot035_frame007131.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 35,
+      "frame_index": 7131
+    },
+    {
+      "image": "practice_shot036_frame007457.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 36,
+      "frame_index": 7457
+    },
+    {
+      "image": "practice_shot037_frame007726.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 37,
+      "frame_index": 7726
+    },
+    {
+      "image": "practice_shot038_frame007944.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 38,
+      "frame_index": 7944
+    },
+    {
+      "image": "practice_shot039_frame008187.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 39,
+      "frame_index": 8187
+    },
+    {
+      "image": "practice_shot040_frame008375.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 40,
+      "frame_index": 8375
+    },
+    {
+      "image": "practice_shot041_frame008610.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 41,
+      "frame_index": 8610
+    },
+    {
+      "image": "practice_shot042_frame009223.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 42,
+      "frame_index": 9223
+    },
+    {
+      "image": "practice_shot043_frame009401.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 43,
+      "frame_index": 9401
+    },
+    {
+      "image": "practice_shot044_frame009727.jpg",
+      "video_id": "practice_session_01_camera_a_first_330s.mov",
+      "shot_id": 44,
+      "frame_index": 9727
+    }
+  ]
+}
