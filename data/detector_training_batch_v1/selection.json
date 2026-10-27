@@ -1,0 +1,11 @@
+{
+  "purpose": "additional detector-training images pending annotation",
+  "video_id": "practice_session_01_camera_a.MOV",
+  "source_video_bytes": 4715821656,
+  "fps_reported": 30.00179424420002,
+  "sampling": "one frame every 10 seconds, from 365 through 955 seconds",
+  "selection_uses_predictions": false,
+  "jpeg_quality": 95,
+  "existing_audit_images_included": false,
+  "limitation": "same recording and camera as the development evaluation"
+}
