@@ -13,4 +13,5 @@ Ultralytics/
 outputs/**
 !outputs/.gitkeep
 *.zip
+*.mov
 !archives/unfinished_phase6_draft.zip
