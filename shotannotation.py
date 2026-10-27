@@ -6,15 +6,19 @@ from pathlib import Path
 import cv2
 import pandas as pd
 
-project_root = Path(ROOT) if "ROOT" in globals() else Path.cwd()
+# Use the folder containing this script as the project root.
+project_root = Path(__file__).resolve().parent
 
 video_names = [
-    "my_basketball_video.mp4",
-    "3pthrows_indoors_ground_1.mp4"
+    "practice_session_01_camera_a_first_330s.mov"
 ]
 
+# Both the original recording and this clip belong to the same session.
+annotation_session_id = "practice_session_01"
+
+# Keep new evaluation labels separate from the development labels.
 output_csv = (
-    project_root / "data" / "fixed_camera"
+    project_root / "data" / "independent_test"
     / "shot_ground_truth.csv"
 )
 output_csv.parent.mkdir(parents=True, exist_ok=True)
@@ -39,7 +43,7 @@ stop_all = False
 
 for video_name in video_names:
 
-    video_path = project_root / video_name
+    video_path = project_root / "videos" / video_name
 
     if not video_path.exists():
         print("Video not found:", video_name)
@@ -117,11 +121,35 @@ for video_name in video_names:
                 ord("u"): "unknown"
             }[key]
 
-            shot_id = len(records) + 1
+            # Reject a reversed range after stepping backwards.
+            if frame_index < start_frame:
+                print("End frame is before start frame. Check the marked start.")
+                continue
+
+            # Reject overlapping annotations when revisiting saved shots.
+            # This assumes one active shooting attempt at a time.
+            overlaps_saved_shot = any(
+                row["video_id"] == video_name
+                and start_frame <= int(row["end_frame"])
+                and frame_index >= int(row["start_frame"])
+                for row in records
+            )
+
+            if overlaps_saved_shot:
+                print(
+                    "This range overlaps a saved shot. "
+                    "Nothing was added. Press S at the next unlabelled shot."
+                )
+                continue
+
+            shot_id = max(
+                (int(row["shot_id"]) for row in records),
+                default=0,
+            ) + 1
 
             records.append({
                 "shot_id": shot_id,
-                "session_id": video_path.stem,
+                "session_id": annotation_session_id,
                 "video_id": video_name,
                 "start_frame": start_frame,
                 "end_frame": frame_index,
