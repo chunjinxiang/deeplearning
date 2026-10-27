@@ -106,8 +106,18 @@ for video_name in video_names:
             paused = not paused
 
         elif key == ord("s"):
-            start_frame = frame_index
-            print("Shot started:", start_frame)
+            if start_frame is None:
+                start_frame = frame_index
+                print("Shot started:", start_frame)
+            else:
+                print(
+                    f"Start already marked at frame {start_frame}. "
+                    "Press R to clear it before marking a different start."
+                )
+
+        elif key == ord("r"):
+            start_frame = None
+            print("Pending start cleared. Saved annotations are unchanged.")
 
         elif key in [ord("m"), ord("x"), ord("u")]:
 
