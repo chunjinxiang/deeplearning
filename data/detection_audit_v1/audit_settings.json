@@ -1,0 +1,19 @@
+{
+  "purpose": "development detection audit",
+  "class_names": [
+    "ball",
+    "hoop",
+    "player"
+  ],
+  "images": 44,
+  "confidence": 0.1,
+  "inference_image_size": 960,
+  "iou_threshold": 0.5,
+  "matching": "confidence-ordered one-to-one, same frame and class",
+  "uses_tracking_filters": false,
+  "uses_retry_detections": false,
+  "archive_sha256": "29c4b755b53c50434494ad0469268fe1459568f00d9d30b907c7eb063fb8b396",
+  "manifest_sha256": "b55a67f13fe8670c64b4c894f8ff63beb6b570566288a1e9738b046c7e440443",
+  "prediction_cache_sha256": "a703ead741c024a0a7eb4a1923a5aedeffaed963e20fe1309264c7c71bd43a2d",
+  "model_sha256": "61dbe0c21eea0364c7f29d6272983857d847acfeab396de9b483f35cbc076e00"
+}
