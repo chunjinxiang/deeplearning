@@ -1,0 +1,25 @@
+{
+  "candidate_id": "practice_candidate_v2",
+  "mode": "cached_development_replay",
+  "source_run": "outputs/independent_test_v1/practice_session_01_camera_a_first_330s",
+  "retry_cache": "outputs/practice_targeted_retry_v1/retry_cache.json",
+  "labels": "data/independent_test/shot_ground_truth_v2.csv",
+  "reference_events": "outputs/below_rim_padding_experiment_v1/practice_44_zero_padding_events.json",
+  "right_boundary_fraction": 0.8,
+  "head_height_fraction": 0.2,
+  "below_padding": 0.0,
+  "retry_image_size": 1280,
+  "scheduled_retry_frames": 396,
+  "output_dir": "outputs/practice_candidate_v2",
+  "input_hashes": {
+    "outputs/independent_test_v1/practice_session_01_camera_a_first_330s/metadata.json": "1dde4e9f5093d20357e72b5a4589df7b221e5e29978d81d20ca550b5bead05dc",
+    "outputs/independent_test_v1/practice_session_01_camera_a_first_330s/practice_session_01_camera_a_first_330s_detections.csv": "a703ead741c024a0a7eb4a1923a5aedeffaed963e20fe1309264c7c71bd43a2d",
+    "outputs/practice_targeted_retry_v1/retry_cache.json": "795e391bbca8e99525e00d41a63db6d6d1be7278e143560418b45fed5af043d3",
+    "data/independent_test/shot_ground_truth_v2.csv": "c9bf647f71442137bccd0995c4795fff516e057985438a24ce17e209fc144875",
+    "outputs/below_rim_padding_experiment_v1/practice_44_zero_padding_events.json": "7f82688c64d7c23f67d0db785b71707e22a1cc511ffec2773359ad96cbcbdf3a",
+    "courtvision/core.py": "ec9ada06386325dfe40ae71b20285fab9b16739d39f2044124f32de830b3503e",
+    "courtvision/pipeline.py": "46346b7cfae2a8254e5a03b94ab1a0178d92a388d948f9b8932eeedeb98dc48a",
+    "courtvision/scoring.py": "0a8136f3d49cb2ead3371a7387d0e15eb592fe622b3b7fc5379fea315475e49c",
+    "courtvision/retry.py": "4afa54df5a7cd5f027998cd728008c94b51949c0a392f0326c749f19ef629678"
+  }
+}
