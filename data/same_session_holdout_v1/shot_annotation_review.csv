@@ -5,12 +5,12 @@ shot_id,review_candidate_id,start_seconds,end_seconds,outcome,review_status,note
 4,6,24.867,26.3,made,assistant_draft,Red-shirt layup; ball rolls/bounces on rim then drops through stretched net.
 5,7,27.9,29.167,missed,assistant_draft,"Red-shirt close shot bounces across rim, then exits to the right without going through net."
 6,8,33.433,34.933,missed,assistant_draft,Blue-shirt jumper descends outside left/front of rim; subsequent floor rebound is not another shot.
-7,10,38.733,40.267,unknown,needs_outcome_confirmation,"Ball overlaps right rim/net then moves outward. Dense frames 1196-1207 suggest a miss, but passage cannot be confirmed confidently from this angle."
+7,10,38.733,40.267,missed,outcome_confirmed_by_user,"Ball overlaps right rim/net then moves outward. Dense frames 1196-1207 suggest a miss, but passage cannot be confirmed confidently from this angle. User confirmed on 2026-10-29: missed. Frame boundaries remain assistant-reviewed."
 8,12,45.3,47.0,missed,assistant_draft,Blue-shirt jumper contacts right side of rim and rebounds away to the right.
 9,13,56.3,57.533,missed,assistant_draft,Red-shirt jumper falls outside right/front of rim; net remains unentered.
 10,14,65.033,67.133,missed,assistant_draft,Red-shirt jumper bounces upward off rim and away to the right.
 11,15,69.067,70.8,made,assistant_draft,Blue-shirt close shot drops through net and exits below.
-12,16,75.733,77.767,unknown,needs_outcome_confirmation,Ball descends across rim/net silhouette then to right. Dense frames 2316-2327 do not confidently distinguish a make from a ball passing outside.
+12,16,75.733,77.767,missed,outcome_confirmed_by_user,Ball descends across rim/net silhouette then to right. Dense frames 2316-2327 do not confidently distinguish a make from a ball passing outside. User confirmed on 2026-10-29: missed. Frame boundaries remain assistant-reviewed.
 13,17,87.467,89.3,missed,assistant_draft,Red jumper strikes backboard/rim and rebounds well to right.
 14,18,95.733,97.933,made,assistant_draft,Blue jumper enters basket; net visibly stretches around ball before it exits below/right.
 15,19,103.133,105.0,missed,assistant_draft,Blue jumper falls outside right/front of net; ball rebounds from floor afterward.

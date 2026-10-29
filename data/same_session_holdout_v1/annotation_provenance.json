@@ -1,5 +1,5 @@
 {
-  "status": "assistant_draft_not_human_validated",
+  "status": "assistant_draft_ambiguous_outcomes_user_confirmed",
   "created_date": "2026-10-29",
   "label_source": "assistant_video_review",
   "video_id": "practice_session_01_camera_a_holdout_1020_1200_cfr30.mp4",
@@ -16,14 +16,11 @@
   "yolo_inference_run": false,
   "human_confirmed": false,
   "counts": {
-    "missed": 14,
+    "missed": 16,
     "made": 7,
-    "unknown": 2
+    "unknown": 0
   },
-  "needs_outcome_confirmation": [
-    7,
-    12
-  ],
+  "needs_outcome_confirmation": [],
   "excluded_candidates": [
     {
       "candidate": 2,
@@ -52,7 +49,30 @@
     "Unknown ground-truth outcomes must not be treated as made/missed classes for outcome accuracy; report their count separately."
   ],
   "files_sha256": {
+    "shot_annotations_assistant_draft.csv": "a9cf4f9352616dba8ba3b0c22b5ea9649ef0e64eeaa9047d0e3227569a70bfc4",
+    "shot_annotation_review.csv": "0bf5b5763fdeaeab9219b9558b172833e0ccbc3608e3ee32152feb839b7f40c6"
+  },
+  "human_confirmation_scope": "Only outcomes of shots 7 and 12; remaining labels, attempt completeness and frame boundaries have not been confirmed by the user.",
+  "outcome_confirmations": [
+    {
+      "shot_id": 7,
+      "previous_outcome": "unknown",
+      "confirmed_outcome": "missed",
+      "source": "direct_user_message",
+      "date": "2026-10-29"
+    },
+    {
+      "shot_id": 12,
+      "previous_outcome": "unknown",
+      "confirmed_outcome": "missed",
+      "source": "direct_user_message",
+      "date": "2026-10-29"
+    }
+  ],
+  "confirmation_message": "shot 7 and 12 both missed.",
+  "previous_files_sha256": {
     "shot_annotations_assistant_draft.csv": "8ab71144b972f297fed27cd4d65074be56cf18ac11d38628173fd7ca95539be3",
-    "shot_annotation_review.csv": "1370536fe752d5b411361f09ab5df1450f40163fba3ed1e09cb27c68df470745"
+    "shot_annotation_review.csv": "1370536fe752d5b411361f09ab5df1450f40163fba3ed1e09cb27c68df470745",
+    "annotation_provenance.json": "f5c6c2f5c590ebb53737e2b11574a31e34bfe9400b6606f9381a917479906099"
   }
 }
