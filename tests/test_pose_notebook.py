@@ -118,6 +118,106 @@ class PoseNotebookTests(unittest.TestCase):
         self.assertTrue(np.isfinite(sequence).all())
         self.assertTrue(((sequence >= 0) & (sequence <= 180)).all())
         self.assertGreater(info['end_seconds'], info['start_seconds'])
+        wrists, wrist_info = self.ns['wrist_sequence'](times, joints, info)
+        self.assertEqual(wrists.shape, (12, 64))
+        self.assertTrue(np.isfinite(wrists).all())
+        self.assertTrue((wrists[[3, 9]] >= 0).all())
+        self.assertGreater(wrist_info['right_min_hand_arm_ratio'], 0.05)
+
+    @staticmethod
+    def stationary_pose():
+        times = np.linspace(0., 3., 91)
+        joints = {}
+        for side, x in [('LEFT', -.5), ('RIGHT', .5)]:
+            points = {'SHOULDER': [x, 0, 1.5], 'ELBOW': [x, 0, 1.0],
+                      'WRIST': [x, 0, .5], 'HIP': [x*.6, 0, .6],
+                      'THUMB': [x+.05, 0, .34], 'PINKY': [x-.05, 0, .34]}
+            joints.update({f'{side}_{name}': np.tile(point, (len(times), 1)).astype(float)
+                           for name, point in points.items()})
+        return times, joints, {'start_seconds': 1., 'end_seconds': 2.}
+
+    def test_stationary_wrist_speed_and_straight_hand(self):
+        times, joints, window = self.stationary_pose()
+        wrists, _ = self.ns['wrist_sequence'](times, joints, window)
+        np.testing.assert_allclose(wrists[[3, 9]], 0, atol=1e-6)
+        np.testing.assert_allclose(wrists[[4, 10]], 0, atol=1e-6)
+        np.testing.assert_allclose(wrists[[5, 11]], 0, atol=1e-6)
+        joints['RIGHT_THUMB'][:] = [.66, .05, .5]
+        joints['RIGHT_PINKY'][:] = [.66, -.05, .5]
+        bent, _ = self.ns['wrist_sequence'](times, joints, window)
+        np.testing.assert_allclose(bent[10], 90, atol=1e-6)
+
+    def test_wrist_body_coordinates_invariant_to_rigid_motion_and_scale(self):
+        times, joints, window = self.stationary_pose()
+        rotation = np.array([[1., 0, 0], [0, 0, -1], [0, 1, 0]])
+        transformed = {k: v @ rotation * 3.7 + np.array([5., -2, 7]) for k, v in joints.items()}
+        before, _ = self.ns['wrist_sequence'](times, joints, window)
+        after, _ = self.ns['wrist_sequence'](times, transformed, window)
+        np.testing.assert_allclose(before, after, atol=1e-5)
+
+    def test_derivative_uses_seconds_not_frame_number(self):
+        times = np.linspace(0., 1., 31)
+        ramp = np.column_stack([2*times, 3*times, -4*times])
+        actual = self.ns['time_derivative'](ramp, times)
+        np.testing.assert_allclose(actual, np.tile([2., 3., -4.], (len(times), 1)), atol=1e-10)
+        with self.assertRaises(ValueError):
+            self.ns['time_derivative'](ramp, np.zeros_like(times))
+
+    def test_forward_direction_for_known_body_orientation(self):
+        times, joints, window = self.stationary_pose()
+        # Right is +x, up is +z, so the front of this body is +y.
+        joints['RIGHT_ELBOW'][:] = [.5, .5, 1.5]
+        joints['RIGHT_WRIST'][:] = [.5, 1., 1.5]
+        joints['RIGHT_THUMB'][:] = [.55, 1.16, 1.5]
+        joints['RIGHT_PINKY'][:] = [.45, 1.16, 1.5]
+        wrists, _ = self.ns['wrist_sequence'](times, joints, window)
+        np.testing.assert_allclose(wrists[8], 1.)
+        np.testing.assert_allclose(wrists[[6, 7]], 0., atol=1e-7)
+
+    def test_missing_or_collapsed_hand_is_rejected(self):
+        times, joints, window = self.stationary_pose()
+        joints['LEFT_PINKY'][40:45] = np.nan
+        with self.assertRaisesRegex(ValueError, 'long_joint_angle_gap'):
+            self.ns['wrist_sequence'](times, joints, window)
+        times, joints, window = self.stationary_pose()
+        joints['LEFT_THUMB'] = joints['LEFT_WRIST'].copy()
+        joints['LEFT_PINKY'] = joints['LEFT_WRIST'].copy()
+        with self.assertRaisesRegex(ValueError, 'unreliable_hand_direction'):
+            self.ns['wrist_sequence'](times, joints, window)
+
+    def test_degenerate_body_axes_are_rejected(self):
+        times, joints, window = self.stationary_pose()
+        joints['RIGHT_SHOULDER'] = joints['LEFT_SHOULDER'].copy()
+        with self.assertRaisesRegex(ValueError, 'degenerate_shoulder_axis'):
+            self.ns['wrist_sequence'](times, joints, window)
+
+    def test_group_weights_and_weighted_dtw(self):
+        weights = self.ns['equal_group_weights'](self.ns['GROUPS'], 20)
+        self.assertAlmostEqual(float(weights.sum()), 1., places=6)
+        for group in self.ns['GROUPS'].values():
+            self.assertAlmostEqual(float(weights[group['indices']].sum()), .2)
+        a = np.zeros((2, 8))
+        b = np.stack([np.full(8, 10.), np.zeros(8)])
+        self.assertAlmostEqual(self.ns['dtw_distance'](a, b, weights=[.25, .75]), 2.5)
+        with self.assertRaises(ValueError):
+            self.ns['dtw_distance'](a, b, weights=[1, 1])
+        with self.assertRaises(ValueError):
+            self.ns['equal_group_weights']({'x': {'indices': [0, 0]}}, 2)
+
+    def test_unit_specific_normalization_floors(self):
+        mean, std = self.ns['fit_normalization'](np.zeros((3, 20, 64)), self.ns['STD_FLOORS'])
+        np.testing.assert_allclose(std[0, :, 0], self.ns['STD_FLOORS'])
+        self.assertEqual(mean.shape, (1, 20, 1))
+
+    def test_wrist_autoencoder_shape_and_gradient(self):
+        model = self.ns['PoseAutoencoder'](channels=20)
+        inputs = torch.randn(3, 20, 64)
+        outputs = model(inputs)
+        self.assertEqual(outputs.shape, inputs.shape)
+        (outputs-inputs).square().mean().backward()
+        self.assertTrue(all(p.grad is not None and torch.isfinite(p.grad).all() for p in model.parameters()))
+        with self.assertRaises(ValueError):
+            model(torch.zeros(3, 8, 64))
 
 
 if __name__ == '__main__':
