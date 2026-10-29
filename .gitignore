@@ -1,4 +1,5 @@
 .venv/
+.venv-video/
 .cache/
 .ipynb_checkpoints/
 __pycache__/
