@@ -1,0 +1,9 @@
+{
+  "candidate_sha256": "15d9dbcb47596f21b763615179cf160049297b94680f6c803f9c234c99956d82",
+  "selection_sha256": "02acb105a0bcda1fa118d38fdb190fb82ffebb210c19441dfcd2640c1f1cc1b5",
+  "labels_sha256": "a9cf4f9352616dba8ba3b0c22b5ea9649ef0e64eeaa9047d0e3227569a70bfc4",
+  "annotation_provenance_sha256": "ae3e20e63a0572e2b802e15004cfd0ff88514cc2659ad4381becae8550b96961",
+  "label_status": "assistant_reviewed; user confirmed outcomes of shots 7 and 12",
+  "evaluation_type": "same_session_heldout",
+  "matching": "existing one-to-one greedy temporal overlap; no outcome-based matching"
+}
