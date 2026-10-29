@@ -13,6 +13,7 @@ import numpy as np
 from .core import BallTracker, CachedDetector, HoopTracker, ShotAnalyzer, ShotConfig, YOLODetector
 from .scoring import ReboundReviewAnalyzer
 from .retry import BallRetry
+from .hoop_recovery import HoopCropRetry
 
 
 def save_json(path, value):
@@ -129,7 +130,7 @@ class AttemptDetector:
 
 def analyze_video(video, model, config, output_dir, session_id, video_id, camera_id,
                   split="development", cache=None, device="cpu", max_frames=None,
-                  retry_cache=None, cached_only=False):
+                  retry_cache=None, cached_only=False, crop_retry_cache=None):
     """Extract actual observations/attempts; no ground-truth labels are generated."""
     video, model, output_dir = Path(video), Path(model), Path(output_dir)
     if not video.is_file() or not model.is_file():
@@ -173,12 +174,20 @@ def analyze_video(video, model, config, output_dir, session_id, video_id, camera
     if scoring_mode == "rebound_review":
         attempts.geometry = ReboundReviewAnalyzer(ShotConfig(**config["shot"]))
     retry_options = config.get("retry", {})
+    retry_mode = retry_options.get("mode", "legacy")
+    if retry_mode not in {"legacy", "hoop_crop"}:
+        raise ValueError("retry.mode must be legacy or hoop_crop.")
     retry = None
     if retry_options.get("enabled", False):
-        retry = BallRetry(
+        retry_class = HoopCropRetry if retry_mode == "hoop_crop" else BallRetry
+        extra = (
+            dict(tracker=tracker, crop_cache=crop_retry_cache)
+            if retry_mode == "hoop_crop" else {}
+        )
+        retry = retry_class(
             model, video_id, inference["confidence"],
             image_size=retry_options.get("image_size", 1280), device=device,
-            cache=retry_cache, cached_only=cached_only,
+            cache=retry_cache, cached_only=cached_only, **extra,
         )
     if tracker.max_gap != attempts.geometry.config.max_gap:
         raise ValueError("Tracker and geometry must use the same maximum gap.")
@@ -251,6 +260,14 @@ def analyze_video(video, model, config, output_dir, session_id, video_id, camera
         retry_frames=len(retry.log) if retry else 0,
         retry_new_inference_frames=sum(not row["reused"] for row in retry.log) if retry else 0,
     )
+    if isinstance(retry, HoopCropRetry):
+        metadata.update(
+            retry_mode="hoop_crop",
+            crop_retry_frames=len(retry.crop_log),
+            crop_retry_new_inference_frames=sum(not r["reused"] for r in retry.crop_log),
+            crop_image_size=retry.crop_image_size,
+            crop_widths=retry.crop_widths,
+        )
     output_dir.mkdir(parents=True, exist_ok=True)
     # Give new caches the same verified sidecar convention as the original cache.
     cache_out = output_dir/f"{video.stem}_detections.csv"
@@ -264,5 +281,7 @@ def analyze_video(video, model, config, output_dir, session_id, video_id, camera
              "release_frame", "outcome", "reason", "partial_arc", "attempt_evidence", "split", "outcome_source"])
     if retry is not None:
         save_json(output_dir/"retry_detections.json", retry.records())
+    if isinstance(retry, HoopCropRetry):
+        save_json(output_dir/"crop_retry_detections.json", retry.crop_records())
     save_json(output_dir/"metadata.json", metadata)
     return records, list(contexts.values()), metadata
