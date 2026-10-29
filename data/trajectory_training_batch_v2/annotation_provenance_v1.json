@@ -1,0 +1,71 @@
+{
+  "video_id": "practice_session_02_camera_a_first_180s_cfr30.mp4",
+  "clip_sha256": "ac2c5032ae1e77f4260783432bdaed4f9034832c579f64dc4e3df35a6df71765",
+  "session_id": "practice_session_01",
+  "recording_id": "practice_recording_02",
+  "frames_decoded": 5400,
+  "fps": 30.0,
+  "frame_reference": "zero-based clip-local frames; inclusive boundaries",
+  "source_interval_seconds": [
+    0,
+    180
+  ],
+  "purpose": "trajectory_classifier_training_development",
+  "split": "unassigned",
+  "independent_test": false,
+  "label_source": "assistant_video_review",
+  "human_verified": false,
+  "status": "assisted_annotation_v1_all_outcomes_resolved",
+  "counts": {
+    "made": 7,
+    "missed": 14,
+    "unknown": 0
+  },
+  "method": "Whole-clip sampled visual review, full-frame release inspection at six-frame intervals, rim close-ups, and single-frame review for fast/ambiguous net overlaps. No YOLO detections, scoring predictions or learned classifier outputs were used.",
+  "boundary_policy": "Start is a sampled frame before visible release (approximately six-frame precision). End includes visible final outcome after any rim bounces. Boundaries are not exact release/contact timestamps.",
+  "unresolved_shot_ids": [],
+  "spot_check_recommended_shot_ids": [
+    3,
+    4,
+    6,
+    15,
+    18
+  ],
+  "exclusions": [
+    {
+      "frames": [
+        1776,
+        1818
+      ],
+      "reason": "Floor rebound after shot 6, without a new player release."
+    },
+    {
+      "frames": [
+        3642,
+        3666
+      ],
+      "reason": "Floor rebound after shot 13, without a new player release."
+    }
+  ],
+  "camera_note": "Camera reframes during the clip, particularly near frames 1417 and 5160. Do not assume a single fixed rim position for the whole clip.",
+  "training_note": "All outcomes remain assistant-annotated, not human-verified. Group with all practice_session_01 material in session-based splits. Same visit as recording 01; not evidence of independent-session generalisation. Unknown labels must be excluded if future review changes any outcome to unknown.",
+  "file_sha256": {
+    "shot_annotation_review_v1.csv": "c566431e821709b3467b64f6f64432ab94108ae385404d2d1bad4efd4d7c7467",
+    "shot_ground_truth_assistant_v1.csv": "b8e57e0540224a9a9883acc6b8bba37c26b7f22043e51dce3bbfee10720097b5"
+  },
+  "review_directory": "outputs/trajectory_training_annotation_review_v2",
+  "review_files": [
+    "shot_003_detail.jpg",
+    "shot_004_detail.jpg",
+    "shot_006_detail.jpg",
+    "shot_007_made_review.jpg",
+    "shot_008_made_review.jpg",
+    "shot_011_made_review.jpg",
+    "shot_012_made_review.jpg",
+    "shot_013_made_review.jpg",
+    "shot_014_made_review.jpg",
+    "shot_015_detail.jpg",
+    "shot_018_detail.jpg",
+    "shot_020_made_review.jpg"
+  ]
+}

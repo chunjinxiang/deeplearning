@@ -1,0 +1,23 @@
+{
+  "purpose": "shot_annotation_pending_split_assignment",
+  "recording_id": "practice_recording_02",
+  "session_id": "practice_session_01",
+  "session_status": "user_confirmed_same_practice_visit",
+  "split": "unassigned",
+  "source_video": "practice_session_02_camera_A.MOV",
+  "source_video_bytes": 1907796842,
+  "video_id": "practice_session_02_camera_a_first_180s_cfr30.mp4",
+  "requested_start_seconds": 0,
+  "requested_end_seconds": 180,
+  "fps": 30.0,
+  "frames_decoded": 5400,
+  "image_size": [
+    3840,
+    2160
+  ],
+  "clip_sha256": "ac2c5032ae1e77f4260783432bdaed4f9034832c579f64dc4e3df35a6df71765",
+  "annotation_frame_reference": "zero-based exported clip frames",
+  "selection_uses_predictions": false,
+  "independent_test": false,
+  "note": "User confirmed this recording was filmed during the same practice visit as recording 01. Keep all practice_session_01 footage together during session-based splitting. This is not independent-session test data."
+}

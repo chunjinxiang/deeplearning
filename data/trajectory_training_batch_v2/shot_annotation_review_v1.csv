@@ -1,0 +1,22 @@
+shot_id,start_seconds,end_seconds,outcome,human_review_required,human_verified,spot_check_recommended,note
+1,3.6,5.2,missed,False,False,False,Descends clearly to the left of the rim and net.
+2,14.8,16.6,missed,False,False,False,Descends outside the left side of the basket.
+3,35.8,37.2,missed,False,False,True,Frame-by-frame review: ball passes in front of the net; no visible passage through its opening.
+4,45.6,47.2,missed,False,False,True,Frame-by-frame review: descending ball crosses in front of the left net edge.
+5,52.8,54.6,missed,False,False,False,Rim/backboard contact followed by descent outside the right edge.
+6,57.8,59.0,missed,False,False,True,Frame-by-frame review: descent outside/in front of the right net edge. Subsequent floor bounce is not a shot.
+7,67.6,69.4,made,False,False,False,"Ball passes down through the net, visibly displacing it, then exits below."
+8,72.0,74.2,made,False,False,False,Ball bounces on the rim then passes through and exits the stretched net.
+9,78.4,80.0,missed,False,False,False,Ball descends left of the rim and net.
+10,90.6,92.2,missed,False,False,False,Ball descends outside the right side then continues below/left.
+11,109.8,111.8,made,False,False,False,Ball enters and stretches the net before exiting below.
+12,116.6,119.0,made,False,False,False,Several rim bounces precede visible passage through the net.
+13,119.8,121.2,made,False,False,False,Separate release after collecting previous make; rim bounce then visible net passage.
+14,125.8,127.4,made,False,False,False,Ball passes through the net and exits below.
+15,139.0,140.6,missed,False,False,True,Frame-by-frame review: ball descends outside/front-left of the net.
+16,149.2,151.0,missed,False,False,False,Ball descends outside the right side of the basket.
+17,155.8,157.0,missed,False,False,False,Rim bounce sends ball out to the right; player catches rebound.
+18,157.8,158.8,missed,False,False,True,Short toss rises beside/behind the net and falls back to shooter; no downward entry through rim opening.
+19,159.0,160.8,missed,False,False,False,New release after catch; multiple rim bounces then ball falls outside to the right.
+20,163.2,164.8,made,False,False,False,"Ball enters the rim, deforms the net and exits its bottom."
+21,173.8,175.6,missed,False,False,False,"After camera reframing, ball descends left of the rim and net."
