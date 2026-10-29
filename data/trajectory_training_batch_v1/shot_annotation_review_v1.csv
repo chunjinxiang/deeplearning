@@ -1,0 +1,24 @@
+shot_id,start_seconds,end_seconds,outcome,human_review_required,human_verified,note
+1,8.0,10.0,made,False,False,Rim bounce followed by passage through net.
+2,15.4,17.3,missed,False,False,Rim rebound exits toward right/camera.
+3,21.6,24.0,missed,False,False,Ball rebounds upward/right and falls outside basket.
+4,25.8,27.2,made,False,False,Close shot bounces on rim then passes through net.
+5,30.8,32.6,made,False,False,Ball visible in net and then below its exit.
+6,38.2,40.2,missed,False,False,Rim rebound travels away to the right.
+7,48.6,51.0,missed,False,False,Rim bounce followed by outward rebound.
+8,56.0,57.8,missed,False,False,Ball descends outside right of rim. Subsequent floor rebound is not a new attempt.
+9,64.8,66.8,missed,False,False,Rim rebound travels right and down away from basket.
+10,71.8,73.6,missed,False,False,Ball descends left of rim/backboard.
+11,84.8,86.4,made,False,False,Ball visible inside net before exiting below.
+12,92.4,95.0,made,False,False,Several rim bounces followed by passage through net.
+13,99.4,101.8,missed,False,False,High rebound falls outside to right and is collected.
+14,107.4,108.9,missed,False,False,Ball descends outside front/right of net. Later floor rebound does not change outcome.
+15,116.6,118.2,unknown,True,False,Ball overlaps front of net at frames 3535-3538; passage through hoop cannot be established confidently from this view.
+16,121.8,124.6,missed,False,False,Extended rim bounce ends with ball falling outside.
+17,126.8,129.0,missed,False,False,Rim rebound falls outside right of basket.
+18,138.2,140.2,missed,False,False,Rim rebound travels right; ball retrieved away from basket.
+19,144.2,146.0,missed,False,False,Airball falls short/right; later floor rebound excluded.
+20,149.2,150.6,missed,False,False,Close shot contacts outer right rim and falls outside net.
+21,155.2,156.6,missed,False,False,Ball descends left of rim without entering.
+22,167.6,169.6,made,False,False,Ball visible in net over several frames then exits below.
+23,174.4,176.0,missed,False,False,Rim contact followed by deflection outside to right.

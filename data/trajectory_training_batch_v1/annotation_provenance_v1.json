@@ -1,0 +1,49 @@
+{
+  "video_id": "practice_session_01_camera_a_training_360_540_cfr30.mp4",
+  "clip_sha256": "3ca6e874d2259c68af6004d178835cfffa90b79ddccdb490eabb0e29eab1ac0a",
+  "session_id": "practice_session_01",
+  "frames_decoded": 5400,
+  "fps": 30.0,
+  "frame_reference": "zero-based clip-local frames; inclusive boundaries",
+  "source_interval_seconds": [
+    360,
+    540
+  ],
+  "purpose": "trajectory_classifier_training_development",
+  "independent_test": false,
+  "label_source": "assistant_video_review",
+  "human_verified": false,
+  "status": "assisted_annotation_v1_with_one_unresolved_outcome",
+  "counts": {
+    "made": 6,
+    "missed": 16,
+    "unknown": 1
+  },
+  "method": "Whole-clip sampled visual review, full-frame release inspection every 6 frames, rim close-ups every 3 or 6 frames, and single-frame inspection for ambiguous events. No YOLO predictions or scoring outputs used.",
+  "boundary_policy": "Start is sampled frame immediately preceding visible ball release (approximate six-frame resolution, not exact release). End includes final visible outcome after rim bounces; for unknown, end records end of ambiguous descent.",
+  "unresolved_shot_ids": [
+    15
+  ],
+  "unresolved_review_clip": "outputs/trajectory_training_annotation_review_v1/shot_015_review.mp4",
+  "exclusions": [
+    {
+      "frames": [
+        1734,
+        1782
+      ],
+      "reason": "Floor rebound after shot 8; no new player release observed."
+    },
+    {
+      "frames": [
+        4380,
+        4458
+      ],
+      "reason": "Floor rebound and collection after shot 19; next attempt is shot 20."
+    }
+  ],
+  "training_note": "Exclude unknown outcomes from binary outcome training. These are assisted labels, not independently human-verified ground truth. Group this clip with all practice_session_01 material when splitting by session.",
+  "file_sha256": {
+    "shot_ground_truth_assistant_v1.csv": "d4a6951171e1b99fd9953ca695a80aa550ffc5514753f1fbf08187e6a6c05c4e",
+    "shot_annotation_review_v1.csv": "09b9cb370e22d1123fdc708738cc531b680f06fdb9f33468c869e9f14c6de77e"
+  }
+}
