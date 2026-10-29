@@ -1,0 +1,58 @@
+{
+  "status": "assistant_draft_not_human_validated",
+  "created_date": "2026-10-29",
+  "label_source": "assistant_video_review",
+  "video_id": "practice_session_01_camera_a_holdout_1020_1200_cfr30.mp4",
+  "clip_sha256": "49bcf08cd53323d34b8a836c793d7a35546fa913c3f88a097feb69d9096f58e2",
+  "selection_sha256": "02acb105a0bcda1fa118d38fdb190fb82ffebb210c19441dfcd2640c1f1cc1b5",
+  "evaluation_type": "same_session_heldout",
+  "frame_reference": "zero-based frames of the exported CFR30 MP4, not the original MOV",
+  "fps": 30,
+  "frames": 5400,
+  "method": "Visual inspection of full-clip one-second overview frames, five-frame-spaced rim sequences for each candidate, release context frames, and consecutive rim frames for two ambiguous outcomes.",
+  "start_convention": "Reviewed frame immediately before release during shooting motion; approximate attempt boundaries, not frame-exact release labels.",
+  "end_convention": "Frame after the final rim interaction and observable outcome; unknown retained when camera view is ambiguous.",
+  "uses_courtvision_predictions": false,
+  "yolo_inference_run": false,
+  "human_confirmed": false,
+  "counts": {
+    "missed": 14,
+    "made": 7,
+    "unknown": 2
+  },
+  "needs_outcome_confirmation": [
+    7,
+    12
+  ],
+  "excluded_candidates": [
+    {
+      "candidate": 2,
+      "reason": "Blue player catches the rebound; no new release toward basket."
+    },
+    {
+      "candidate": 4,
+      "reason": "Red player passes from behind basket over the backboard to teammate; no shot attempt."
+    },
+    {
+      "candidate": 9,
+      "reason": "Continuation/floor rebound of the preceding miss; red player retrieves it, without a new shot release."
+    },
+    {
+      "candidate": 11,
+      "reason": "Blue player holds/dribbles before the shot at about 45.5s; no release at 43s."
+    },
+    {
+      "candidate": 20,
+      "reason": "Red retrieves/dribbles ball under basket; blue gestures without ball; no shot release."
+    }
+  ],
+  "limitations": [
+    "Same session and camera as development; not cross-session testing.",
+    "Assistant annotations can contain errors or omissions. Confirm ambiguous shots and spot-check the draft before freezing evaluation labels.",
+    "Unknown ground-truth outcomes must not be treated as made/missed classes for outcome accuracy; report their count separately."
+  ],
+  "files_sha256": {
+    "shot_annotations_assistant_draft.csv": "8ab71144b972f297fed27cd4d65074be56cf18ac11d38628173fd7ca95539be3",
+    "shot_annotation_review.csv": "1370536fe752d5b411361f09ab5df1450f40163fba3ed1e09cb27c68df470745"
+  }
+}

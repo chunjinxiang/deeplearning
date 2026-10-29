@@ -1,0 +1,24 @@
+{
+  "evaluation_type": "same_session_heldout",
+  "source_video": "practice_session_01_camera_a.MOV",
+  "source_sha256": "e6536106024e41e950b25d54ad737ac264a6bf1080473926fe9177c72c43647b",
+  "video_id": "practice_session_01_camera_a_holdout_1020_1200_cfr30.mp4",
+  "clip_sha256": "49bcf08cd53323d34b8a836c793d7a35546fa913c3f88a097feb69d9096f58e2",
+  "requested_start_seconds": 1020,
+  "requested_end_seconds": 1200,
+  "extraction": "H.264 re-encode, CRF 18, constant 30 fps, original resolution",
+  "annotation_frame_reference": "zero-based exported clip frames",
+  "frames_reported": 5400,
+  "frames_decoded": 5400,
+  "fps_reported": 30.0,
+  "image_size": [
+    3840,
+    2160
+  ],
+  "candidate": "configs/hoop_crop_candidate_v1.json",
+  "candidate_sha256": "15d9dbcb47596f21b763615179cf160049297b94680f6c803f9c234c99956d82",
+  "training_manifest_sha256": "55898959a2273cdfe3aa746ac93c69dcc47d9e1e5b14440265958d2d8117a622",
+  "last_training_sample_seconds": 955.0,
+  "selection_uses_model_predictions": false,
+  "user_confirmed_segment_unused": true
+}

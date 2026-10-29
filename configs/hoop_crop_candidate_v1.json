@@ -1,0 +1,85 @@
+{
+  "candidate_id": "hoop_crop_candidate_v1",
+  "model": "outputs/detector_adaptation_audit_v1/best_custom_v2.pt",
+  "model_sha256": "fba790611f7059e0fe047efe73d37fe7e1f658c9e866c0d96aba47f1440e8e2f",
+  "pipeline_config": {
+    "tracker": {
+      "max_gap": 6,
+      "max_speed": 45.0,
+      "trail_length": 45
+    },
+    "hoop": {
+      "max_gap": 15,
+      "smoothing": 0.2
+    },
+    "shot": {
+      "above_margin": 0.15,
+      "below_margin": 0.35,
+      "approach_padding": 1.5,
+      "max_above": 4.0,
+      "rim_padding": 0.0,
+      "below_padding": 0.0,
+      "max_gap": 6,
+      "lost_timeout_frames": 30,
+      "timeout_frames": 90,
+      "cooldown_frames": 15
+    },
+    "inference": {
+      "confidence": 0.1,
+      "image_size": 960
+    },
+    "attempt": {
+      "lookback_frames": 60,
+      "min_upward_steps": 3,
+      "min_rise_widths": 0.5,
+      "min_step_widths": 0.01,
+      "allow_partial_arcs": true,
+      "min_descending_steps": 2
+    },
+    "features": {
+      "sequence_length": 32,
+      "max_gap_frames": 6,
+      "minimum_observed_points": 6,
+      "minimum_coverage": 0.6
+    },
+    "shooter": {
+      "search_frames": 15,
+      "max_ball_distance_heights": 0.75,
+      "ambiguity_margin_heights": 0.15
+    },
+    "scoring": "rebound_review",
+    "retry": {
+      "enabled": true,
+      "image_size": 1280,
+      "mode": "hoop_crop"
+    }
+  },
+  "tracking_filters": {
+    "image_width": 3840,
+    "right_boundary_fraction": 0.8,
+    "head_height_fraction": 0.2
+  },
+  "code_sha256": {
+    "courtvision/core.py": "ec9ada06386325dfe40ae71b20285fab9b16739d39f2044124f32de830b3503e",
+    "courtvision/pipeline.py": "868f0f5c515162160847155780ad41fb782a1d701cbb08631189eac80213c6cf",
+    "courtvision/scoring.py": "0a8136f3d49cb2ead3371a7387d0e15eb592fe622b3b7fc5379fea315475e49c",
+    "courtvision/retry.py": "4afa54df5a7cd5f027998cd728008c94b51949c0a392f0326c749f19ef629678",
+    "courtvision/hoop_recovery.py": "baa943e6f640ccef6e5f41f2320831bafd5e37980afc893bb3f1660d58c68645",
+    "courtvision/practice_candidate.py": "573755eb8ce2b7bfb3c73e2f7e88d50978df392a16f34ec1f921ddba07640fef"
+  },
+  "development_results": {
+    "practice_correct": 31,
+    "practice_attempts": 44,
+    "original_correct": 34,
+    "original_attempts": 37
+  },
+  "evaluation_plan": {
+    "type": "same_session_heldout",
+    "source_video": "practice_session_01_camera_a.MOV",
+    "requested_start_seconds": 1020,
+    "requested_end_seconds": 1200,
+    "user_confirmed_segment_unused": true,
+    "label_before_viewing_predictions": true,
+    "limitation": "Same recording, camera and environment as development."
+  }
+}
