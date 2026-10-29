@@ -13,7 +13,7 @@ shot_id,start_seconds,end_seconds,outcome,human_review_required,human_verified,n
 12,92.4,95.0,made,False,False,Several rim bounces followed by passage through net.
 13,99.4,101.8,missed,False,False,High rebound falls outside to right and is collected.
 14,107.4,108.9,missed,False,False,Ball descends outside front/right of net. Later floor rebound does not change outcome.
-15,116.6,118.2,unknown,True,False,Ball overlaps front of net at frames 3535-3538; passage through hoop cannot be established confidently from this view.
+15,116.6,118.2,missed,False,True,Ball overlaps front of net at frames 3535-3538; passage through hoop cannot be established confidently from this view. User subsequently confirmed outcome as missed in chat; frame boundaries remain assistant-annotated.
 16,121.8,124.6,missed,False,False,Extended rim bounce ends with ball falling outside.
 17,126.8,129.0,missed,False,False,Rim rebound falls outside right of basket.
 18,138.2,140.2,missed,False,False,Rim rebound travels right; ball retrieved away from basket.

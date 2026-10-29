@@ -13,18 +13,15 @@
   "independent_test": false,
   "label_source": "assistant_video_review",
   "human_verified": false,
-  "status": "assisted_annotation_v1_with_one_unresolved_outcome",
+  "status": "assisted_annotation_v1_all_outcomes_resolved",
   "counts": {
     "made": 6,
-    "missed": 16,
-    "unknown": 1
+    "missed": 17,
+    "unknown": 0
   },
   "method": "Whole-clip sampled visual review, full-frame release inspection every 6 frames, rim close-ups every 3 or 6 frames, and single-frame inspection for ambiguous events. No YOLO predictions or scoring outputs used.",
   "boundary_policy": "Start is sampled frame immediately preceding visible ball release (approximate six-frame resolution, not exact release). End includes final visible outcome after rim bounces; for unknown, end records end of ambiguous descent.",
-  "unresolved_shot_ids": [
-    15
-  ],
-  "unresolved_review_clip": "outputs/trajectory_training_annotation_review_v1/shot_015_review.mp4",
+  "unresolved_shot_ids": [],
   "exclusions": [
     {
       "frames": [
@@ -41,9 +38,22 @@
       "reason": "Floor rebound and collection after shot 19; next attempt is shot 20."
     }
   ],
-  "training_note": "Exclude unknown outcomes from binary outcome training. These are assisted labels, not independently human-verified ground truth. Group this clip with all practice_session_01 material when splitting by session.",
+  "training_note": "All 23 outcomes are resolved. Shot 15 outcome was confirmed by the user; other outcomes and all boundaries remain assistant-annotated. Group this clip with all practice_session_01 material when splitting by session.",
   "file_sha256": {
-    "shot_ground_truth_assistant_v1.csv": "d4a6951171e1b99fd9953ca695a80aa550ffc5514753f1fbf08187e6a6c05c4e",
-    "shot_annotation_review_v1.csv": "09b9cb370e22d1123fdc708738cc531b680f06fdb9f33468c869e9f14c6de77e"
-  }
+    "shot_ground_truth_assistant_v1.csv": "16e03382695e17d7cd74106f66dde3e78a65b21d658a18e3a31b6f7306ec2cc8",
+    "shot_annotation_review_v1.csv": "a796c310527959c08f56511a6fabeb70403b8d2ffb6b21d37781639cc98daad7"
+  },
+  "review_clip": "outputs/trajectory_training_annotation_review_v1/shot_015_review.mp4",
+  "user_confirmed_outcome_shot_ids": [
+    15
+  ],
+  "confirmation_history": [
+    {
+      "shot_id": 15,
+      "previous_outcome": "unknown",
+      "confirmed_outcome": "missed",
+      "source": "user confirmation in chat after review frames were displayed",
+      "scope": "outcome only; frame boundaries unchanged"
+    }
+  ]
 }
