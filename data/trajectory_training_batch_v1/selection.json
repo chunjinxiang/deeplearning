@@ -1,0 +1,20 @@
+{
+  "purpose": "trajectory_classifier_training_development",
+  "session_id": "practice_session_01",
+  "source_video": "practice_session_01_camera_a.MOV",
+  "source_video_bytes": 4715821656,
+  "video_id": "practice_session_01_camera_a_training_360_540_cfr30.mp4",
+  "requested_start_seconds": 360,
+  "requested_end_seconds": 540,
+  "fps": 30.0,
+  "frames_decoded": 5400,
+  "image_size": [
+    3840,
+    2160
+  ],
+  "clip_sha256": "3ca6e874d2259c68af6004d178835cfffa90b79ddccdb490eabb0e29eab1ac0a",
+  "annotation_frame_reference": "zero-based exported clip frames",
+  "selection_uses_predictions": false,
+  "independent_test": false,
+  "note": "Same session as existing practice data. Some source frames were previously used for detector training. Keep this session together when splitting trajectory training and validation."
+}
