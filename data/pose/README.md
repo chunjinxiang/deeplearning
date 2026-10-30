@@ -1,0 +1,31 @@
+# data/pose
+
+Small, committed files for the pose/form work. See [docs/pose_plan.md](../../docs/pose_plan.md).
+
+## What belongs here
+
+- **Manifests**: which source files a notebook uses, with sizes and hashes.
+- **Splits**: player-level assignments (leave-one-player-out), never random by trial.
+- **Provenance**: pinned source revisions (for example the SPL Open Data commit), frozen
+  evaluation plans and selection records.
+- **`shot_index.csv`**: the shared own-footage shot index written by the shooting pipeline
+  (video, start/end frame, release frame, outcome, outcome source, shooter box). Pose code reads
+  own-footage shot windows and outcomes only from this file.
+
+Current files:
+
+| File | Content |
+|---|---|
+| `spl_source_manifest.json` | Pinned SPL source for the archived autoencoder pilot |
+| `spl_session_evaluation_plan.json` | Frozen evaluation plan for that pilot's 2025 session test |
+| `spl_session_evaluation_source.json` | Compatibility/evaluation file roles bound to that plan |
+| `stage1_shots.json` | Manual shot windows and crops for the archived 10-shot own-video pilot |
+
+The four JSON files above were moved from `notebooks/pose/` and are used by the archived
+notebooks in `archive/notebooks/pose/`. Their contents are hash-checked there, so do not edit them.
+
+## What does not belong here
+
+- Raw data: SPL trials, own videos, rehab datasets. These stay in `data/raw/` (git-ignored).
+- Extracted keypoints, features, results and checkpoints. These go in `outputs/pose/` (git-ignored).
+- Anything large. If a file is more than a few hundred KB, it probably belongs in `data/raw/` or `outputs/pose/`.
