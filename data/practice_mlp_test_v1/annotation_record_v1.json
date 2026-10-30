@@ -1,0 +1,17 @@
+{
+  "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+  "clip_sha256": "8e0ec5af55fc6638e83d2178d2ae1eec0618f22033cccded1177610feb2ec2bf",
+  "protocol_sha256": "12d09b321ca91841d304852c4295aa330d8141a89a0426debb00f328ffdd0c76",
+  "labels_sha256": "ce3d042c09201b0b5282d793957a7aa7ae84dd347d8bc16e5271ea06066dc621",
+  "attempts": 21,
+  "made": 4,
+  "missed": 17,
+  "user_confirmed_shot_ids": [
+    3,
+    5,
+    16
+  ],
+  "annotation_method": "Visual review before model predictions",
+  "frame_reference": "Zero-based exported clip frames",
+  "evaluation_scope": "Classification of annotated attempts from the same practice visit; not automatic attempt detection or independent-session testing."
+}
