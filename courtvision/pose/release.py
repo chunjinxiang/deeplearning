@@ -3,9 +3,11 @@
 - ``ball_release`` (SPL): among frames where the ball is within 1.5 ft of a wrist, the frame of
   maximum ball height. The shooting hand is the wrist nearer the ball at that frame.
 - ``ballfree_release`` (own video, live demo): the first frame where the shooting wrist is above its
-  shoulder and the elbow is within ``elbow_tolerance`` degrees of its maximum extension before the
-  wrist's highest point. The 10 degree default was chosen by comparing variants against the
-  ball-based release on all SPL trials (pose_01 section 3.2).
+  shoulder and the elbow is within ``elbow_tolerance`` degrees of its maximum extension, where the
+  maximum is taken only over frames with the wrist above the shoulder, up to the wrist's highest
+  point. (A straight arm hanging down before the shot must not set the maximum.) The 15 degree
+  default was chosen by comparing tolerances against the ball-based release on all SPL trials
+  (pose_01 section 3.2); it is a design choice made on SPL, not a held-out result.
 
 Both return a ``Release``. When nothing is found, frame is None and ``reason`` says why.
 """
@@ -51,7 +53,7 @@ def ball_release(trial, radius=1.5):
     return Release(frame, float(trial.times[frame]), hand, "", margin)
 
 
-def ballfree_release(points, times, side=None, up=UP_3D, elbow_tolerance=10.0, search=None):
+def ballfree_release(points, times, side=None, up=UP_3D, elbow_tolerance=15.0, search=None):
     """Release from body motion only.
 
     points: [T, 17, D] COCO17 coordinates (NaN where missing). side: shooting side, or None to
@@ -69,12 +71,13 @@ def ballfree_release(points, times, side=None, up=UP_3D, elbow_tolerance=10.0, s
     peak = int(np.nanargmax(rise[side]))
     if rise[side][peak] <= 0:
         return not_found("wrist never above shoulder")
+    raised = rise[side][:peak + 1] > 0
     elbow = kinematics.elbow_angle(points, side)[frames][:peak + 1]
-    if not np.isfinite(elbow).any():
+    if not np.isfinite(elbow[raised]).any():
         return not_found("elbow angle unavailable")
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)
-        extended = (rise[side][:peak + 1] > 0) & (elbow >= np.nanmax(elbow) - elbow_tolerance)
+        extended = raised & (elbow >= np.nanmax(elbow[raised]) - elbow_tolerance)
     if not extended.any():
         return not_found("no extended elbow before the wrist peak")
     frame = int(frames[np.argmax(extended)])

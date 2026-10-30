@@ -81,10 +81,18 @@ class BallFreeReleaseTests(unittest.TestCase):
         points = arm_motion()
         r = release.ballfree_release(points, np.arange(T) / FPS)
         self.assertEqual(r.hand, "right")
-        self.assertTrue(27 <= r.frame <= 30, r.frame)        # elbow within 10 deg of straight
+        self.assertTrue(24 <= r.frame <= 30, r.frame)        # elbow within 15 deg of straight
         self.assertLess(r.frame, T - 1)                       # not the follow-through peak
         strict = release.ballfree_release(points, np.arange(T) / FPS, elbow_tolerance=1)
         self.assertGreater(strict.frame, r.frame)
+
+    def test_straight_arm_hanging_down_does_not_set_the_maximum(self):
+        points = arm_motion(release_at=40)
+        points[:5, JOINTS["elbow"][1]] = [0.6, 0, 4.0]       # arm hanging straight (180 deg), wrist low
+        points[:5, JOINTS["wrist"][1]] = [0.6, 0, 3.0]
+        r = release.ballfree_release(points, np.arange(T) / FPS)
+        self.assertTrue(r.found, r.reason)
+        self.assertTrue(30 <= r.frame <= 40, r.frame)
 
     def test_side_and_search_window(self):
         points = arm_motion()
@@ -98,7 +106,7 @@ class BallFreeReleaseTests(unittest.TestCase):
         # Side view (camera along x) so the forearm bend is visible; image y points down.
         image = np.stack([points[..., 1] * 100, 800 - points[..., 2] * 100], axis=-1)
         r = release.ballfree_release(image, np.arange(T) / FPS, up=UP_IMAGE)
-        self.assertTrue(27 <= r.frame <= 30, r.frame)
+        self.assertTrue(24 <= r.frame <= 30, r.frame)
         hidden = image.copy()
         hidden[:, JOINTS["elbow"][1]] = np.nan
         r = release.ballfree_release(hidden, np.arange(T) / FPS, side="right", up=UP_IMAGE)
