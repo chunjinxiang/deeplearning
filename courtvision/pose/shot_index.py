@@ -5,7 +5,9 @@ label CSV (exported clips, not the original recordings), so every video is check
 sha256 recorded when it was exported. Pose code reads own-footage shot windows only from this file.
 
 Columns follow docs/pose_plan.md (video, start/end frame, release frame, outcome, outcome
-source, shooter box) plus identifiers and provenance. release_frame, player_id and
+source, shooter box) plus identifiers and provenance. ``source`` says where the footage comes
+from: "own" (our practice recordings) or "external_unconfirmed" (origin not yet confirmed;
+keep it out of training and per-player tests). release_frame, player_id and
 shooter_box are left blank until they are filled in by later steps.
 """
 import argparse
@@ -19,8 +21,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "data/pose/shot_index.csv"
-COLUMNS = ["shot_uid", "recording_id", "video_id", "video_path", "fps", "start_frame", "end_frame",
-           "release_frame", "outcome", "outcome_source", "human_verified", "player_id",
+COLUMNS = ["shot_uid", "recording_id", "source", "video_id", "video_path", "fps", "start_frame",
+           "end_frame", "release_frame", "outcome", "outcome_source", "human_verified", "player_id",
            "shooter_box", "source_csv"]
 VERIFIED_LABEL_SOURCES = {"manual_video_review", "live_observation"}
 
@@ -28,36 +30,36 @@ VERIFIED_LABEL_SOURCES = {"manual_video_review", "live_observation"}
 # review: (csv, column, values that mean a person checked the shot, outcome column in that csv).
 # sha256: where the export's recorded hash lives, as (file, key); a CSV is matched on video_path.
 SOURCES = [
-    dict(name="fixed_camera", recording_id="uploaded_development",
+    dict(name="fixed_camera", recording_id="uploaded_development", footage="external_unconfirmed",
          versions=["data/fixed_camera/shot_ground_truth.csv"],
          sha256=("data/fixed_camera/sessions.csv", "video_sha256"),
          excluded={"3pthrows_indoors_ground_1.mp4": "public clip, not own footage"}),
-    dict(name="independent_test", recording_id="practice_recording_01",
+    dict(name="independent_test", recording_id="practice_recording_01", footage="own",
          versions=["data/independent_test/shot_ground_truth.csv",
                    "data/independent_test/shot_ground_truth_v2.csv"],
          review=("data/independent_test/shot_label_review_v2.csv", "review_method",
                  {"user_review_of_complete_shot_ending"}, "reviewed_outcome"),
          sha256=("data/detection_audit_v1/selection.json", "video_sha256")),
-    dict(name="same_session_holdout_v1", recording_id="practice_recording_01",
+    dict(name="same_session_holdout_v1", recording_id="practice_recording_01", footage="own",
          versions=["data/same_session_holdout_v1/shot_annotations_assistant_draft.csv",
                    "data/same_session_holdout_v1/shot_labels_v1.csv"],
          review=("data/same_session_holdout_v1/shot_annotation_review.csv", "review_status",
                  {"outcome_confirmed_by_user"}, "outcome"),
          sha256=("data/same_session_holdout_v1/selection.json", "clip_sha256")),
-    dict(name="trajectory_training_batch_v1", recording_id="practice_recording_01",
+    dict(name="trajectory_training_batch_v1", recording_id="practice_recording_01", footage="own",
          versions=["data/trajectory_training_batch_v1/shot_ground_truth_assistant_v1.csv"],
          review=("data/trajectory_training_batch_v1/shot_annotation_review_v1.csv", "human_verified",
                  {"True"}, "outcome"),
          sha256=("data/trajectory_training_batch_v1/selection.json", "clip_sha256")),
-    dict(name="trajectory_training_batch_v2", recording_id="practice_recording_02",
+    dict(name="trajectory_training_batch_v2", recording_id="practice_recording_02", footage="own",
          versions=["data/trajectory_training_batch_v2/shot_ground_truth_assistant_v1.csv"],
          review=("data/trajectory_training_batch_v2/shot_annotation_review_v1.csv", "human_verified",
                  {"True"}, "outcome"),
          sha256=("data/trajectory_training_batch_v2/selection.json", "clip_sha256")),
-    dict(name="practice_training_extension_v1", recording_id="practice_recording_02",
+    dict(name="practice_training_extension_v1", recording_id="practice_recording_02", footage="own",
          versions=["data/practice_training_extension_v1/shot_ground_truth_assistant_v1.csv"],
          sha256=("data/practice_training_extension_v1/selection.json", "clip_sha256")),
-    dict(name="practice_mlp_test_v1", recording_id="practice_recording_02",
+    dict(name="practice_mlp_test_v1", recording_id="practice_recording_02", footage="own",
          versions=["data/practice_mlp_test_v1/shot_ground_truth_assistant_v1.csv"],
          sha256=("data/practice_mlp_test_v1/selection.json", "clip_sha256")),
 ]
@@ -148,6 +150,7 @@ def build_shot_index(root=ROOT, sources=SOURCES, videos_dir="videos", verify_has
                 index.append({
                     "shot_uid": f"{source['name']}_{shot_id:03d}",
                     "recording_id": source["recording_id"],
+                    "source": source["footage"],
                     "video_id": video_id,
                     "video_path": f"{videos_dir}/{video_id}",
                     "fps": round(fps, 4),

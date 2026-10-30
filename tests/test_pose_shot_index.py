@@ -44,8 +44,8 @@ class ShotIndexTests(unittest.TestCase):
     def tearDown(self):
         self.folder.cleanup()
 
-    def source(self, name="a", recording="rec_1", versions=("a/labels.csv",), **extra):
-        return dict(name=name, recording_id=recording, versions=list(versions),
+    def source(self, name="a", recording="rec_1", versions=("a/labels.csv",), footage="own", **extra):
+        return dict(name=name, recording_id=recording, footage=footage, versions=list(versions),
                     sha256=("selection.json", "clip_sha256"), **extra)
 
     def build(self, *sources, verify=True):
@@ -102,7 +102,17 @@ class ShotIndexTests(unittest.TestCase):
         index, _ = self.build(self.source(), self.source("b", versions=("b/labels.csv",)),
                               verify=False)
         self.assertEqual(index.recording_id.tolist(), ["rec_1", "rec_1"])
+        self.assertEqual(index.source.tolist(), ["own", "own"])
         self.assertEqual(index.shot_uid.tolist(), ["a_001", "b_001"])
+
+    def test_footage_source_is_recorded_per_recording(self):
+        write_csv(self.root / "a/labels.csv", [shot(1, 0, 5)])
+        write_csv(self.root / "b/labels.csv", [shot(1, 10, 15)])
+        index, _ = self.build(self.source(),
+                              self.source("b", "rec_2", ("b/labels.csv",), footage="external_unconfirmed"),
+                              verify=False)
+        self.assertEqual(dict(zip(index.recording_id, index.source)),
+                         {"rec_1": "own", "rec_2": "external_unconfirmed"})
 
     def test_window_past_the_end_of_the_video_is_an_error(self):
         write_csv(self.root / "a/labels.csv", [shot(1, 50, 60)])

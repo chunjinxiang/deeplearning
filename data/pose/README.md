@@ -16,7 +16,7 @@ Current files:
 
 | File | Content |
 |---|---|
-| `shot_index.csv` | 183 labelled own-footage shots (frames of the exported clips in `videos/`). Built by `python -m courtvision.pose.shot_index` |
+| `shot_index.csv` | 183 labelled shots (frames of the exported clips in `videos/`): 153 `own`, 30 `external_unconfirmed` (`source` column). Built by `python -m courtvision.pose.shot_index` |
 | `own_pose_quality.csv` | Per-shot quality of the own-footage pose extraction (shooter coverage, joint confidence, ambiguity, torso colour). Written by `python -m courtvision.pose.extract extract` |
 | `own_pose_model_comparison.csv` | yolo11s-pose vs yolo11m-pose on the 10 pilot shots. Written by `python -m courtvision.pose.extract compare` |
 | `spl_manifest_v2.json` | Full SPL free-throw release (583 trials) at the pinned commit: counts and per-file sha256. Written by `scripts/fetch_spl_data.py` |
