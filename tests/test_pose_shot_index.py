@@ -114,6 +114,12 @@ class ShotIndexTests(unittest.TestCase):
         self.assertEqual(dict(zip(index.recording_id, index.source)),
                          {"rec_1": "own", "rec_2": "external_unconfirmed"})
 
+    def test_training_shots_are_own_footage_with_ok_pose(self):
+        index = pd.DataFrame({"shot_uid": ["a", "b", "c", "d"],
+                              "source": ["own", "own", "external_unconfirmed", "own"]})
+        quality = pd.DataFrame({"shot_uid": ["a", "b", "c"], "status": ["ok", "ambiguous", "ok"]})
+        self.assertEqual(shot_index.training_shots(index, quality).shot_uid.tolist(), ["a"])
+
     def test_window_past_the_end_of_the_video_is_an_error(self):
         write_csv(self.root / "a/labels.csv", [shot(1, 50, 60)])
         with self.assertRaisesRegex(ValueError, "ends after the video"):

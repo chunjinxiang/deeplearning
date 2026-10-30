@@ -21,6 +21,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "data/pose/shot_index.csv"
+QUALITY = ROOT / "data/pose/own_pose_quality.csv"
 COLUMNS = ["shot_uid", "recording_id", "source", "video_id", "video_path", "fps", "start_frame",
            "end_frame", "release_frame", "outcome", "outcome_source", "human_verified", "player_id",
            "shooter_box", "source_csv"]
@@ -194,6 +195,17 @@ def check_shot_index(index, root=ROOT):
 def load_shot_index(path=OUTPUT):
     return pd.read_csv(path, dtype={"release_frame": "Int64", "player_id": "string",
                                     "shooter_box": "string"})
+
+
+def training_shots(index=None, quality=None):
+    """Shots usable for training and per-player tests: own footage whose pose extraction is ok.
+
+    Every later pose step selects own-footage shots through this function.
+    """
+    index = load_shot_index() if index is None else index
+    quality = pd.read_csv(QUALITY) if quality is None else quality
+    ok = set(quality.shot_uid[quality.status == "ok"])
+    return index[(index.source == "own") & index.shot_uid.isin(ok)].reset_index(drop=True)
 
 
 def main():
