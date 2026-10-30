@@ -47,6 +47,8 @@ VISIBLE_CONF = 0.5            # "visible" joint for quality numbers
 IOU_THRESHOLD, MAX_GAP = 0.3, 5
 JUMP_HEIGHTS = 0.5            # box centre moving more than this many box heights is a jump
 MIN_FOUND, MIN_ARM_CONF = 0.8, 0.5
+MIN_TRACK_LENGTH = 0.5       # candidates must be tracked for half the labelled shot's length;
+                             # this rejects short false detections (e.g. a 'person' in the hoop)
 AMBIGUITY_MARGIN = json.loads((ROOT / "configs/pipeline.json").read_text())["shooter"]["ambiguity_margin_heights"]
 THUMB_SIDE = 1280             # frames kept in memory for colour and review images
 
@@ -122,14 +124,21 @@ def wrist_rise(keypoints, boxes, min_conf=JOINT_CONF):
     return np.where(seen, rise, np.nan)
 
 
-def select_shooter(tracks, shot_start, shot_end, margin=AMBIGUITY_MARGIN, min_frames=3):
-    """Pick the shooter and runner-up among tracks, using the labelled shot window only."""
+def select_shooter(tracks, shot_start, shot_end, margin=AMBIGUITY_MARGIN, min_length=MIN_TRACK_LENGTH):
+    """Pick the shooter and runner-up among tracks, using the labelled shot window only.
+
+    A track competes if it lasts at least min_length x the labelled window (anywhere in the
+    extraction window, so a shooter briefly hidden by another player still counts) and has a
+    shoulder and wrist in at least 3 labelled frames.
+    """
+    needed = min_length * (shot_end - shot_start + 1)
     scores = []
     for track in tracks:
         inside = (track["frames"] >= shot_start) & (track["frames"] <= shot_end)
         rise = wrist_rise(track["keypoints"][inside], track["boxes"][inside])
         valid = np.isfinite(rise).any(axis=1)
-        scores.append(float(nanmax(rise)) if valid.sum() >= min_frames else -np.inf)
+        long_enough = len(track["frames"]) >= needed and valid.sum() >= 3
+        scores.append(float(nanmax(rise)) if long_enough else -np.inf)
     order = [int(i) for i in np.argsort(scores)[::-1] if np.isfinite(scores[i])]
     shooter = order[0] if order else None
     runner_up = order[1] if len(order) > 1 else None

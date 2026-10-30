@@ -90,6 +90,21 @@ class ExtractTests(unittest.TestCase):
         choice = extract.select_shooter(tracks, 5, 15)
         self.assertEqual(tracks[choice["shooter"]]["boxes"][0, 0], 400)
 
+    def test_short_false_detection_cannot_be_the_shooter(self):
+        # A 'person' detected in the hoop for 3 frames with high wrists, vs the real shooter.
+        frames = list(range(40))
+        detections = [frame_of(person(100, 0.2), *([person(600, 0.9)] if 20 <= f < 23 else []))
+                      for f in frames]
+        tracks = extract.track_people(frames, detections)
+        choice = extract.select_shooter(tracks, 10, 30)
+        self.assertEqual(tracks[choice["shooter"]]["boxes"][0, 0], 100)
+        self.assertIsNone(choice["runner_up"])
+        # A shooter hidden for most of the labelled window still competes if tracked long enough.
+        hidden = [frame_of(person(100, 0.3)) if f < 14 else frame_of(person(400, 0.0)) for f in frames]
+        tracks = extract.track_people(frames, hidden)
+        choice = extract.select_shooter(tracks, 10, 30)
+        self.assertEqual(tracks[choice["shooter"]]["boxes"][0, 0], 100)
+
     def test_close_or_missing_raises_are_ambiguous(self):
         close = extract.select_shooter(self.tracks(0.5, 0.45), 5, 15)
         self.assertTrue(close["ambiguous"])
