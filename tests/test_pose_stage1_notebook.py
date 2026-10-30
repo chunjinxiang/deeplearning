@@ -12,7 +12,7 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parents[1]
-NOTEBOOK = ROOT/'notebooks/pose/CourtVision_Pose_Stage1_Videos.ipynb'
+NOTEBOOK = ROOT/'archive/notebooks/pose/CourtVision_Pose_Stage1_Videos.ipynb'
 
 
 def definitions():
@@ -32,7 +32,7 @@ class Stage1Tests(unittest.TestCase):
         cls.ns = definitions()
 
     def test_manual_manifest_is_bounded_and_balanced(self):
-        data = json.loads((NOTEBOOK.parent/'stage1_shots.json').read_text())
+        data = json.loads((ROOT/'data/pose/stage1_shots.json').read_text())
         self.ns['validate_manifest'](data)
         data['shots'][0]['roi_xyxy'][2] = 5000
         with self.assertRaises(ValueError):
