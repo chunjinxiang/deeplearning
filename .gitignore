@@ -15,4 +15,4 @@ outputs/**
 !outputs/.gitkeep
 *.zip
 *.[mM][oO][vV]
-!archives/unfinished_phase6_draft.zip
+!archive/unfinished_phase6_draft.zip
