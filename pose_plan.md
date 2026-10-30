@@ -1,0 +1,138 @@
+# Pose / form plan (pose owner: chunjinxiang)
+
+Read this file before every pose task. It is the source of truth for the pose part of
+CourtVision (AAI3001). The shooting part belongs to a teammate; do not edit shooting files.
+
+## Goal
+
+A **personalised motion assessment model**. From 5-10 reference shots it learns a player's
+own form. For every new shot it outputs:
+- a 0-100 consistency score against the player's own reference;
+- per-phase scores (load / set / release / follow-through);
+- which joint and phase deviated (feedback such as "elbow further out than usual at release");
+- who is shooting.
+
+Basketball is the main application. Rehabilitation exercise data is used only as
+**scalability evidence**: the same model on a different domain. No medical claims.
+
+## Evidence that shapes the design (linear probe, 30 Oct, all 583 SPL trials)
+
+- Pose identifies the shooter with 97-99.5% accuracy, even from 1-10 reference shots.
+- Pose predicts make/miss within a player at roughly chance (AUC 0.40-0.66). Entry angle and
+  landing are also weakly predicted (R² up to 0.18).
+- Therefore "consistency" means **repeatability of the player's own motion**, not a make/miss
+  predictor. Never claim that consistency predicts made shots unless a held-out test shows it.
+  Make/miss from pose is reported only as an honest secondary result.
+
+## Data
+
+| Source | What | Use |
+|---|---|---|
+| SPL Open Data, commit `a3f9cffbde917b1e1747cedd6ec25dfab18c6051` | 5 shooters, 583 free throws, 3D joints (feet), ball xyz until just after release, `result`, `entry_angle`, `landing_x/y`. P0001: 2024-08-28 (125, 30 fps) and 2025-12-18 (88, 60 fps). P0002-P0005: 2025-12-18 (93/90/89/98, 60 fps) | Main training and leave-one-player-out evaluation |
+| Own footage, about 1 hour | About 400-500 shots, 2 players: red (right-handed), navy (left-handed). 4K, 30 fps | Real 2D domain; adaptation; own-footage tests |
+| Rehab-Pile (UI-PRMD first; one more dataset only if time allows) | Correct/incorrect repetitions, quality scores | Scalability evidence |
+
+Rules:
+- Raw data lives in `data/raw/` (git-ignored). Commit only small manifests, splits and
+  provenance files under `data/pose/`.
+- Always use the trial's real `time` values (frame rates differ between sessions).
+- Splits are by **player** (leave-one-player-out), never random by trial. Fit normalisation on
+  training players only.
+- Shot windows and outcomes for own footage come from the shooting pipeline via a shared CSV
+  (`data/pose/shot_index.csv`: video, start/end frame, release frame, outcome, outcome source,
+  shooter box). Pose code reads only that file.
+
+## Representation
+
+- 17 COCO joints, 48 frames: 1.0 s before release to 0.3 s after (subject to EDA).
+- Hip-centred, scaled by median torso length, mirrored so the shooting hand is always the
+  same side.
+- Release: maximum ball height among frames where the ball is within 1.5 ft of a wrist (SPL);
+  wrist peak plus elbow extension when there is no ball (own video, live demo).
+- 3D SPL is projected to 2D through random **virtual cameras** for training.
+
+## Model
+
+1. **Pose estimator:** YOLO11-pose, pretrained, frozen. Not trained by us.
+2. **Motion encoder (ours):** spatio-temporal transformer. Joint embedding + joint-id + frame
+   embeddings, then 6 blocks of (spatial attention over joints → temporal attention over frames
+   → feed-forward 128-256-128), pre-LayerNorm, residual connections, dropout 0.1. Attention
+   pooling gives a 128-d "form fingerprint" plus 4 phase fingerprints. About 1.3M parameters.
+3. **Comparator (ours, Tier 2):** 3 cross-attention blocks from query-shot tokens to 5-10
+   reference-shot tokens. Outputs: deviation score, joint × phase deviation map, fault type,
+   optional task head (make probability or rehab quality). About 0.6M parameters.
+
+The progression in `pose_02` must be visible: baselines → simple deep model (1D CNN or GRU) →
+transformer → pre-training → comparator → tuning.
+
+## Training
+
+- Self-supervised pre-training: masked motion modelling (mask about 40% of joint-frames;
+  2-layer decoder reconstructs) + multi-view contrastive (two virtual-camera views of one
+  3D trial are positives, NT-Xent).
+- Synthetic fault injection on 3D before projection: elbow flare, reduced knee bend, short
+  follow-through, timing shift, guide-hand push. Each has a magnitude. **Bone lengths must stay
+  within 2%** so the model cannot detect faults from artifacts.
+- Comparator losses: fault type (cross-entropy), deviation map (BCE), ranking loss (bigger fault
+  → worse score), real labels where available (rehab).
+- AdamW, lr 3e-4, warm-up + cosine, weight decay 0.05, early stopping on a held-out validation
+  player, augmentation (rotation, scale, keypoint noise, joint dropout, time jitter). Fixed seeds.
+
+## Evaluation (all leave-one-player-out, bootstrap 95% CIs)
+
+| Test | Good looks like |
+|---|---|
+| Fault detection on unseen players | AUC > 0.9 large faults, > 0.75 medium; clearly beats DTW |
+| Fault localisation (joint group, phase) | Well above chance; aim > 70% |
+| Rehab, human-labelled | AUC > 0.7 without rehab training; close to published ~75% after fine-tuning |
+| Enrolment with 5 shots (identity) | ≥ 97% |
+| View invariance (same-trial retrieval across cameras) | > 90% top-1 |
+| Own footage: first half reference vs second half | No large drift; injected 2D faults still flagged |
+| Make/miss from pose | Report honestly (expected 0.5-0.6) |
+| Live | ≥ 20 FPS; feedback < 0.5 s after release |
+
+Baselines on identical splits: joint angles + DTW, PCA + logistic regression (linear probe),
+the old conv autoencoder. Sanity checks: shuffled labels drop to chance; no player leakage.
+
+## Tiers
+
+1. **Tier 1 (must, by 13 Nov):** encoder + pre-training, consistency = distance to the
+   player's references, fault injection used for evaluation, identity, live webcam overlay with
+   per-shot score.
+2. **Tier 2 (should):** comparator with joint/phase localisation; rehab evaluation (UI-PRMD).
+3. **Tier 3 (if ahead):** phone camera, MotionBERT comparison, Penn Action pre-training,
+   in-browser inference, makes-vs-misses insight.
+
+## Where things go
+
+| Path | Content |
+|---|---|
+| `notebooks/pose_01_data_and_eda.ipynb` | Data loading, EDA, preprocessing, fault injection |
+| `notebooks/pose_02_modelling.ipynb` | Baselines → models → pre-training → comparator → tuning |
+| `notebooks/pose_03_evaluation.ipynb` | Final results, own footage, rehab demo, failure cases |
+| `courtvision/pose/` | Reusable pose code imported by notebooks and the app (loaders, projection, faults, models) |
+| `data/pose/` | Small committed manifests, splits, provenance |
+| `outputs/pose/` | Generated results, checkpoints (git-ignored) |
+| `app/pose/` | Live demo / dashboard code (later) |
+| `archive/notebooks/pose/` | Earlier pilot notebooks, kept as history |
+
+## Working rules for Claude Code
+
+- Notebooks show the student workflow. Every experiment section follows:
+  **Why → code → plots/tables → Observed → Next**. Leave the **Observed** and **Next** text as
+  `TODO (pose owner)` for the owner to write after running; never write findings for results
+  that have not been run.
+- Keep the code in notebooks readable. Move only reusable pieces (loaders, projection, faults,
+  model classes) into `courtvision/pose/`, so the app can import them.
+- Heavy steps (extraction, training) sit behind a flag such as `RUN_TRAINING = False`, and
+  load saved results otherwise, so Run All is quick.
+- Keep weaker attempts in the notebook with their results and the reason for moving on.
+- Add unit tests in `tests/` for reusable code (shapes, bone-length preservation, split
+  leakage). Run the full test suite before finishing a task.
+- Do not edit shooting notebooks, `courtvision/video_classifier.py`, `README.md` or
+  `requirements*.txt` shared by others without saying so first. Pose dependencies go in
+  `requirements-pose.txt`.
+- Commit at natural checkpoints with clear messages (`feat(pose): ...`, `data(pose): ...`,
+  `docs(pose): ...`, `test(pose): ...`, `chore(pose): ...`). Never rewrite or force-push history.
+- Never claim results that were not produced. Never report synthetic results as real-world
+  performance.
