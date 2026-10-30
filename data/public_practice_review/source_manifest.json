@@ -1,0 +1,42 @@
+[
+  {
+    "source_video_number": 1,
+    "filename": "freethrows_outdoors_ground_1.mp4",
+    "drive_id": "1OFHD16w_Bo5I09hUECIOpeh5sW-Oj24L",
+    "environment": "outdoors",
+    "source_page": "https://github.com/gbikushev/Basketball-Score-Detection-ComputerVision#testing-dataset",
+    "download_url": "https://drive.google.com/uc?id=1OFHD16w_Bo5I09hUECIOpeh5sW-Oj24L",
+    "local_path": "videos/public_practice_review/freethrows_outdoors_ground_1.mp4",
+    "sha256": "7f144b9c9f03c6072e2f0f134fba072a62a55a1ad1d6ec2428023e9fcf0d3fea",
+    "frames_reported": 6831,
+    "fps_reported": 59.94005994005994,
+    "duration_seconds_approx": 113.96385000000001,
+    "width": 1080,
+    "height": 1920,
+    "split": "unassigned",
+    "annotation_status": "not_annotated",
+    "overlap_status": "not_checked",
+    "training_reuse_terms": "not_verified",
+    "decode_check": "first_frame_only"
+  },
+  {
+    "source_video_number": 9,
+    "filename": "freethrows_indoors_ground_2.mp4",
+    "drive_id": "1uXZcHD0n2_5lTRId14maGQEFICMuRFEJ",
+    "environment": "indoors",
+    "source_page": "https://github.com/gbikushev/Basketball-Score-Detection-ComputerVision#testing-dataset",
+    "download_url": "https://drive.google.com/uc?id=1uXZcHD0n2_5lTRId14maGQEFICMuRFEJ",
+    "local_path": "videos/public_practice_review/freethrows_indoors_ground_2.mp4",
+    "sha256": "37618358d69f2e2b0fefdd16cc7ca19ef4bd5defb8e356db4739c1e195266fa6",
+    "frames_reported": 6967,
+    "fps_reported": 59.94005994005994,
+    "duration_seconds_approx": 116.23278333333333,
+    "width": 1080,
+    "height": 1920,
+    "split": "unassigned",
+    "annotation_status": "not_annotated",
+    "overlap_status": "not_checked",
+    "training_reuse_terms": "not_verified",
+    "decode_check": "first_frame_only"
+  }
+]

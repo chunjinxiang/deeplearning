@@ -1,0 +1,33 @@
+{
+  "purpose": "Frozen MLP same-visit test",
+  "model": "mlp",
+  "checkpoint": "outputs/practice_visual_adaptation_v2/training_v1/mlp/best.pt",
+  "checkpoint_sha256": "39e7a5f2285d0cdd12d6a93d9d9c9141600a11aa9c5fcfa43b0e3d1c44b8accb",
+  "selected_epoch": 14,
+  "source_video": "practice_session_02_camera_A.MOV",
+  "source_sha256": "9d5cefded6059f305db22fc9f94e9ac706e7778f3e2efd6a6db5fa1c9dde12c2",
+  "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+  "requested_start_seconds": 375,
+  "requested_end_seconds": 555,
+  "session_id": "practice_session_01",
+  "recording_id": "practice_recording_02",
+  "split": "test",
+  "user_confirmed_segment_unused": true,
+  "selection_uses_predictions": false,
+  "crop_xyxy": [
+    800,
+    200,
+    2000,
+    1400
+  ],
+  "crop_policy": "Existing fixed camera crop; opening frame checked",
+  "encoder": "resnet18_imagenet1k_v1_frozen",
+  "frames_per_attempt": 32,
+  "sampling": "linspace_start_end_inclusive_cast_to_int",
+  "image_size": 224,
+  "image_preprocessing": "OpenCV resize, RGB, ImageNet normalization",
+  "feature_normalization": "mean and std stored in checkpoint",
+  "prediction_rule": "argmax; label order missed, made",
+  "annotation_policy": "Review complete attempts before predictions; exclude incomplete boundary attempts; retain uncertain labels for review.",
+  "evaluation_scope": "Classification of annotated attempts from the same practice visit; not automatic attempt detection or independent-session testing."
+}

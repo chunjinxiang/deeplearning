@@ -1,0 +1,38 @@
+{
+  "source": "https://www.kaggle.com/datasets/sarbagyashakya/basketball-51-dataset",
+  "paper": "https://csitcp.org/paper/11/117csit12.pdf",
+  "uploader_declared_license": "Apache 2.0",
+  "note": "Broadcast footage; uploader licence is recorded, not independently verified ownership. Do not redistribute video in Git.",
+  "archive_sha256": "e9aaa89fa7075e3c9ea29f364388fa0b7c1a80d58cee48fd084d0fa622451dec",
+  "manifest_sha256": "3488af6cf1e3c96199e7ee8fdf913e97e1dc0cbd8923e552e32edfe8288b1a6e",
+  "seed": 17,
+  "label_order": [
+    "missed",
+    "made"
+  ],
+  "splits": {
+    "train": {
+      "clips": 6110,
+      "game_groups": 30,
+      "made": 3190,
+      "missed": 2920
+    },
+    "val": {
+      "clips": 2144,
+      "game_groups": 10,
+      "made": 1086,
+      "missed": 1058
+    },
+    "test": {
+      "clips": 2025,
+      "game_groups": 10,
+      "made": 1111,
+      "missed": 914
+    }
+  },
+  "downloaded_clips": 10311,
+  "included_clips": 10279,
+  "excluded_clips": 32,
+  "deduplication": "SHA256 equality; game IDs connected by exact duplicate clips stay together. Re-encoded near-duplicates are not exhaustively detected.",
+  "split_note": "Custom fixed game-separated split; not a reproduction of the paper split. Test excluded from development."
+}

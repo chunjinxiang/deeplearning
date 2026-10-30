@@ -1,0 +1,24 @@
+{
+  "source_video": "practice_session_02_camera_A.MOV",
+  "source_sha256": "9d5cefded6059f305db22fc9f94e9ac706e7778f3e2efd6a6db5fa1c9dde12c2",
+  "video_id": "practice_session_02_camera_a_training_180_360_cfr30.mp4",
+  "requested_start_seconds": 180,
+  "requested_end_seconds": 360,
+  "session_id": "practice_session_01",
+  "recording_id": "practice_recording_02",
+  "split": "train",
+  "selection_uses_predictions": false,
+  "fps": 30.0,
+  "frames_decoded": 5399,
+  "frames_reported": 5399,
+  "expected_frames_nominal": 5400,
+  "duration_seconds": 179.96666666666667,
+  "image_size": [
+    3840,
+    2160
+  ],
+  "clip_sha256": "4e971849da166a019ad5c964d3b73188c38d72f969cf34c5d4d809895affc0b6",
+  "annotation_frame_reference": "Zero-based exported clip frames",
+  "annotation_status": "pending",
+  "note": "Same practice visit; training footage, not an external test. Full sequential decoding matched the reported frame count. Export is one frame shorter than the nominal duration."
+}

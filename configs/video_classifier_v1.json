@@ -1,0 +1,18 @@
+{
+  "manifest": "data/basketball51/manifest.csv",
+  "output": "outputs/video_classifier_v1",
+  "encoder": "resnet18_imagenet1k_v1_frozen",
+  "frames": 32,
+  "image_size": 224,
+  "mask_bottom_fraction": 0.25,
+  "models": ["mlp", "temporal_cnn"],
+  "seeds": [17, 29, 43],
+  "epochs": 40,
+  "patience": 8,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "label_order": ["missed", "made"],
+  "selection_metric": "validation_balanced_accuracy",
+  "test_policy": "Reserved. Not read by cache or training commands. Evaluate only after selecting and freezing a model."
+}
