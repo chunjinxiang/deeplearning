@@ -1,0 +1,14 @@
+{
+  "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+  "clip_sha256": "8e0ec5af55fc6638e83d2178d2ae1eec0618f22033cccded1177610feb2ec2bf",
+  "protocol_sha256": "12d09b321ca91841d304852c4295aa330d8141a89a0426debb00f328ffdd0c76",
+  "frames_decoded": 5400,
+  "frames_reported": 5400,
+  "fps": 30.0,
+  "duration_seconds": 180.0,
+  "image_size": [
+    3840,
+    2160
+  ],
+  "annotation_frame_reference": "Zero-based exported clip frames"
+}
