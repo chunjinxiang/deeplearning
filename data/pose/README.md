@@ -16,6 +16,7 @@ Current files:
 
 | File | Content |
 |---|---|
+| `shot_index.csv` | 183 labelled own-footage shots (frames of the exported clips in `videos/`). Built by `python -m courtvision.pose.shot_index` |
 | `spl_manifest_v2.json` | Full SPL free-throw release (583 trials) at the pinned commit: counts and per-file sha256. Written by `scripts/fetch_spl_data.py` |
 | `spl_source_manifest.json` | Pinned SPL source for the archived autoencoder pilot |
 | `spl_session_evaluation_plan.json` | Frozen evaluation plan for that pilot's 2025 session test |
