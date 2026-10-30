@@ -1,6 +1,7 @@
 # Pose/form work (notebooks/pose_*.ipynb, courtvision/pose/). See docs/pose_plan.md.
 # For NVIDIA CUDA support, install torch from the official wheel index first, e.g.
-# python -m pip install torch --index-url https://download.pytorch.org/whl/cu126
+# python -m pip install torch --index-url https://download.pytorch.org/whl/cu130
+# RTX 50-series (Blackwell) GPUs need cu128 or newer; older indexes lack their kernels.
 numpy>=1.26,<3
 pandas>=2,<3
 matplotlib>=3.8,<4

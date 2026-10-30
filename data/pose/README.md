@@ -16,12 +16,13 @@ Current files:
 
 | File | Content |
 |---|---|
+| `spl_manifest_v2.json` | Full SPL free-throw release (583 trials) at the pinned commit: counts and per-file sha256. Written by `scripts/fetch_spl_data.py` |
 | `spl_source_manifest.json` | Pinned SPL source for the archived autoencoder pilot |
 | `spl_session_evaluation_plan.json` | Frozen evaluation plan for that pilot's 2025 session test |
 | `spl_session_evaluation_source.json` | Compatibility/evaluation file roles bound to that plan |
 | `stage1_shots.json` | Manual shot windows and crops for the archived 10-shot own-video pilot |
 
-The four JSON files above were moved from `notebooks/pose/` and are used by the archived
+The other four JSON files were moved from `notebooks/pose/` and are used by the archived
 notebooks in `archive/notebooks/pose/`. Their contents are hash-checked there, so do not edit them.
 
 ## What does not belong here
