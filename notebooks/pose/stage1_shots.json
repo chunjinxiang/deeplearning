@@ -20,7 +20,7 @@
     }
   },
   "selection_method": "Assistant visual selection of clear shooting sequences, without consulting outcome/model scores. Five per player; not a representative or held-out test set. Player and source video are confounded in this small pilot.",
-  "timing_note": "Start/end are manual review windows. release_hint_seconds is approximate and used only for review snapshots, not a ground-truth release label.",
+  "timing_note": "Start/end are manual review windows. release_hint_seconds is an approximate visual anchor used for review snapshots and exploratory motion-curve alignment, not a ground-truth release label.",
   "coordinate_note": "roi_xyxy is a manually selected fixed crop in original 3840x2160 image pixels, with exclusive x2/y2. Identity is supplied manually, not inferred by the pose model.",
   "shots": [
     {
@@ -163,5 +163,30 @@
         1900
       ]
     }
-  ]
+  ],
+  "shooting_hands": {
+    "red_shirt": "right",
+    "navy_shirt": "left"
+  },
+  "handedness_source": "User-reported shooting handedness; anatomical left/right, not screen direction.",
+  "human_review": {
+    "status": "user_overall_visual_acceptance",
+    "reviewer": "user (chat)",
+    "statement": "everything looks okay",
+    "shot_ids": [
+      "red_01",
+      "red_02",
+      "red_03",
+      "red_04",
+      "red_05",
+      "navy_01",
+      "navy_02",
+      "navy_03",
+      "navy_04",
+      "navy_05"
+    ],
+    "decision": "keep_for_stage1",
+    "scope": "Overall visual acceptance of the ten review clips; individual checklist criteria were not separately recorded. This does not establish numerical pose accuracy or consistency-model validity.",
+    "automatic_flags": "Existing confidence gaps and missing-keypoint masks remain unchanged."
+  }
 }

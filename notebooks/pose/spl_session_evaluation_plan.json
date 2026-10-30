@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "name": "Frozen coordinate-v3 same-player separate-session evaluation",
+  "created_at_utc": "2026-10-29T16:51:18.545949+00:00",
+  "source_repository": "Sport-Performance-Lab/SPL-Open-Data",
+  "source_commit": "a3f9cffbde917b1e1747cedd6ec25dfab18c6051",
+  "training_session": "2024-08-28",
+  "target_session": "2025-12-18",
+  "participant": "P0001",
+  "compatibility_selection": "First three P0001 files in ascending chronological trial-number order, selected before reading their contents. Never include these in evaluation.",
+  "evaluation_selection": "All remaining P0001 files from this session. No selection by outcomes or scores.",
+  "gate": "Inspect compatibility files only. Require the exact 16 original joint names and meanings, 3D feet coordinates, consistent axes, finite ordered millisecond timestamps, and documented 60 Hz. Stop if semantics or fields are incompatible; do not fabricate hand landmarks.",
+  "sampling": "Use actual timestamps and the existing coordinate_sequence interpolation to 64 times. No new smoothing, missing-value filling, axis rotation, handedness change, or learned alignment.",
+  "window": {
+    "anchor": "peak RIGHT_WRIST z relative to hip midpoint",
+    "minimum_finite_anchor_fraction": 0.9,
+    "before_seconds": 1.0,
+    "after_seconds": 0.6,
+    "must_fit_source": true
+  },
+  "inference_quality": "Frozen coordinate_sequence checks: required coordinates finite within bracketed window, no large timestamp gaps, nondegenerate median torso scale. Report every rejection. Earlier training-cohort QC remains documented; do not tune gates on evaluation results.",
+  "model": "Frozen final coordinate-v3 checkpoint; eval mode and no_grad only; no fitting or optimizer",
+  "normalization": "Frozen 2024 training channel mean/std; existing per-shot hip centering and torso scale only",
+  "baseline": "Frozen pointwise median of 2024 training coordinate sequences",
+  "metric": "Mean absolute reconstruction error per trial over 48 coordinates and 64 times, in torso-length units; summarize mean/median on exactly the same accepted trials for both methods",
+  "exclusions": "Compatibility IDs never scored as evaluation. Retain exclusion reasons for all other files.",
+  "interpretation": "Cross-session motion reconstruction for one participant, not human-rated consistency, make/miss accuracy or new-player performance",
+  "after_inspection": "Any model/preprocessing changes prompted by these results turn this session into development data; do not claim it as a fresh final test again.",
+  "frozen_directory": "outputs/pose_consistency_spl_session_eval_v1/frozen",
+  "frozen_sha256": {
+    "coordinate_autoencoder.pt": "67d02ad59a364367aaebdf5456c5bc6035a22b0afe3102b3fb7187ed66a6bcc2",
+    "coordinate_sequences.npz": "44943d42d3452232ae82e999efe0add8a5db2d14490aa54c89905d9ea80384f7",
+    "experiment.json": "64f17a041856717386c2325970101c478dedbb4285a43ae3e601ceecd2b31faa",
+    "implementation.json": "a5e4af277e25564b1ad64cfebbc56612d38558ee2c706e0967e5211452e7d013"
+  }
+}
