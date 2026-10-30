@@ -114,6 +114,17 @@ class ShotIndexTests(unittest.TestCase):
         self.assertEqual(dict(zip(index.recording_id, index.source)),
                          {"rec_1": "own", "rec_2": "external_unconfirmed"})
 
+    def test_confirmed_player_ids_are_copied(self):
+        write_csv(self.root / "a/labels.csv", [shot(1, 0, 5), shot(2, 6, 10), shot(3, 11, 15)])
+        labels = self.root / shot_index.PLAYER_LABELS
+        write_csv(labels, [{"shot_uid": "a_001", "player_id": "red"}, {"shot_uid": "a_002", "player_id": ""}],
+                  fields=["shot_uid", "player_id"])
+        index, _ = self.build(self.source())
+        self.assertEqual(index.player_id.tolist(), ["red", None, None])
+        write_csv(labels, [{"shot_uid": "a_001", "player_id": "purple"}], fields=["shot_uid", "player_id"])
+        with self.assertRaisesRegex(ValueError, "unexpected player_id"):
+            self.build(self.source())
+
     def test_training_shots_are_own_footage_with_ok_pose(self):
         index = pd.DataFrame({"shot_uid": ["a", "b", "c", "d"],
                               "source": ["own", "own", "external_unconfirmed", "own"]})

@@ -7,8 +7,9 @@ sha256 recorded when it was exported. Pose code reads own-footage shot windows o
 Columns follow docs/pose_plan.md (video, start/end frame, release frame, outcome, outcome
 source, shooter box) plus identifiers and provenance. ``source`` says where the footage comes
 from: "own" (our practice recordings) or "external_unconfirmed" (origin not yet confirmed;
-keep it out of training and per-player tests). release_frame, player_id and
-shooter_box are left blank until they are filled in by later steps.
+keep it out of training and per-player tests). player_id (red / navy / unsure) is copied from the
+manually confirmed data/pose/player_labels.csv; release_frame and shooter_box are left blank
+until later steps fill them.
 """
 import argparse
 import csv
@@ -22,6 +23,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "data/pose/shot_index.csv"
 QUALITY = ROOT / "data/pose/own_pose_quality.csv"
+PLAYER_LABELS = "data/pose/player_labels.csv"   # relative to the root
 COLUMNS = ["shot_uid", "recording_id", "source", "video_id", "video_path", "fps", "start_frame",
            "end_frame", "release_frame", "outcome", "outcome_source", "human_verified", "player_id",
            "shooter_box", "source_csv"]
@@ -123,9 +125,23 @@ def video_fps(path):
     return fps, frames
 
 
+def confirmed_players(root):
+    """shot_uid -> player_id from the manual labels file (empty if the file does not exist)."""
+    path = Path(root) / PLAYER_LABELS
+    if not path.is_file():
+        return {}
+    labels = pd.read_csv(path, dtype=str, keep_default_na=False)
+    labels = labels[labels.player_id.str.strip() != ""]
+    unknown = set(labels.player_id.str.strip()) - {"red", "navy", "unsure"}
+    if unknown:
+        raise ValueError(f"{PLAYER_LABELS}: unexpected player_id values {sorted(unknown)}.")
+    return dict(zip(labels.shot_uid, labels.player_id.str.strip()))
+
+
 def build_shot_index(root=ROOT, sources=SOURCES, videos_dir="videos", verify_hashes=True):
     """Return (index, report). Shots whose video is missing are reported, not indexed."""
     root = Path(root)
+    players = confirmed_players(root)
     index, report = [], []
     for source in sources:
         rows = newest_rows(root, source["versions"])
@@ -161,7 +177,7 @@ def build_shot_index(root=ROOT, sources=SOURCES, videos_dir="videos", verify_has
                     "outcome": row["outcome"],
                     "outcome_source": row["label_source"],
                     "human_verified": is_verified_label(row["label_source"]) or shot_id in checked,
-                    "player_id": None,
+                    "player_id": players.get(f"{source['name']}_{shot_id:03d}"),
                     "shooter_box": None,
                     "source_csv": row["source_csv"],
                 })
