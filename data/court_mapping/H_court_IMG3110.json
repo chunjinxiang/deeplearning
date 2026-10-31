@@ -1,0 +1,78 @@
+{
+  "source_video": "data/court_mapping/IMG_3110.MOV",
+  "calibration_image": "data/court_mapping/calibration_frame_IMG3110_323s.png",
+  "timestamp_seconds": 324,
+  "filename_note": "The historical 323s image filename is unchanged; the verified time is 324 seconds (05:24).",
+  "image_resolution": {
+    "width": 3840,
+    "height": 2160
+  },
+  "point_order": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "point_labels": {
+    "A": "baseline upper intersection",
+    "B": "free-throw-line upper intersection",
+    "C": "free-throw-line lower intersection",
+    "D": "baseline lower intersection"
+  },
+  "source_points": [
+    [
+      1272.0,
+      1557.0
+    ],
+    [
+      2625.0,
+      1581.0
+    ],
+    [
+      2649.0,
+      1743.0
+    ],
+    [
+      582.0,
+      1692.0
+    ]
+  ],
+  "destination_points": [
+    [
+      5.050000190734863,
+      0.0
+    ],
+    [
+      5.050000190734863,
+      5.800000190734863
+    ],
+    [
+      9.949999809265137,
+      5.800000190734863
+    ],
+    [
+      9.949999809265137,
+      0.0
+    ]
+  ],
+  "court_settings": {
+    "width": 15.0,
+    "length": 14.0,
+    "hoop_y": 1.575,
+    "paint_width": 4.9,
+    "free_throw_y": 5.8,
+    "free_throw_radius": 1.8,
+    "three_point_radius": 6.75,
+    "corner_offset": 0.9,
+    "backboard_y": 1.2,
+    "backboard_width": 1.8,
+    "no_charge_radius": 1.3
+  },
+  "coordinate_system": {
+    "image": "Original-resolution pixels; origin top-left, x right, y down.",
+    "court": "Metres; x across the 15 m width, y from baseline (0) toward half court (14).",
+    "matrix_direction": "image_to_court"
+  },
+  "camera_scope": "Stationary IMG_3110.MOV view only. Camera position, zoom, crop or resolution changes require recalibration or a coordinate transformation.",
+  "selection_source": "Interactive A, B, C, D selection in CourtVision_Shooting_Analytics.ipynb."
+}
