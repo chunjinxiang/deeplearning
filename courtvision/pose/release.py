@@ -82,3 +82,18 @@ def ballfree_release(points, times, side=None, up=UP_3D, elbow_tolerance=15.0, s
         return not_found("no extended elbow before the wrist peak")
     frame = int(frames[np.argmax(extended)])
     return Release(frame, float(times[frame]), side)
+
+
+def own_shot_release(frames, times, keypoints, start_frame, end_frame, before=15):
+    """Ball-free release for one extracted own-footage shot (pose_01 section 3.7).
+
+    frames, times, keypoints: arrays from outputs/pose/own_keypoints/<shot_uid>.npz. The search
+    covers the labelled window plus ``before`` frames, because some label sets start just before
+    release. The shooting side is the wrist that rises highest. ``Release.frame`` is an index into
+    these arrays; ``frames[release.frame]`` is the video frame.
+    """
+    frames = np.asarray(frames)
+    first = int(np.searchsorted(frames, max(start_frame - before, frames[0])))
+    last = int(np.searchsorted(frames, min(end_frame, frames[-1])))
+    points = kinematics.image_points(keypoints)
+    return ballfree_release(points, times, up=kinematics.UP_IMAGE, search=(first, last))

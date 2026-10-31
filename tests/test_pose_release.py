@@ -116,5 +116,20 @@ class BallFreeReleaseTests(unittest.TestCase):
         self.assertEqual(r.reason, "shoulder or wrist not visible")
 
 
+class OwnShotReleaseTests(unittest.TestCase):
+    def test_searches_the_labelled_window_plus_15_frames_in_video_frame_numbers(self):
+        points = arm_motion()
+        # As saved by extraction: pixels (side view, y down) with confidence, frames 100..159 of a video.
+        keypoints = np.concatenate([np.stack([points[..., 1] * 100, 800 - points[..., 2] * 100], axis=-1),
+                                    np.ones((T, 17, 1))], axis=-1)
+        frames = np.arange(100, 100 + T)
+        r = release.own_shot_release(frames, frames / FPS, keypoints, start_frame=140, end_frame=150)
+        self.assertTrue(124 <= frames[r.frame] <= 130, frames[r.frame])   # found 15 frames before the label
+        late = release.own_shot_release(frames, frames / FPS, keypoints, start_frame=150, end_frame=155)
+        self.assertGreaterEqual(frames[late.frame], 135)                  # cannot look before 150 - 15
+        keypoints[..., 2] = 0.1                                           # nothing confident
+        self.assertFalse(release.own_shot_release(frames, frames / FPS, keypoints, 140, 150).found)
+
+
 if __name__ == "__main__":
     unittest.main()

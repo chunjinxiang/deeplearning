@@ -55,7 +55,8 @@ def torso_length(points):
     """Median distance from mid-shoulder to mid-hip over all frames."""
     shoulders = (joint(points, "shoulder", "left") + joint(points, "shoulder", "right")) / 2
     hips = (joint(points, "hip", "left") + joint(points, "hip", "right")) / 2
-    return float(np.nanmedian(np.linalg.norm(shoulders - hips, axis=-1)))
+    lengths = np.linalg.norm(shoulders - hips, axis=-1)
+    return float(np.nanmedian(lengths)) if np.isfinite(lengths).any() else np.nan
 
 
 def wrist_height(points, side, up=UP_3D, relative_to="hip", normalise=False):
