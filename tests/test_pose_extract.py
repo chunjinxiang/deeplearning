@@ -30,9 +30,10 @@ def frame_of(*people):
 
 class ExtractTests(unittest.TestCase):
     def test_clamp_window(self):
-        self.assertEqual(extract.clamp_window(100, 150, 1000), (70, 165))
-        self.assertEqual(extract.clamp_window(10, 50, 1000), (0, 65))
-        self.assertEqual(extract.clamp_window(950, 990, 1000), (920, 999))
+        self.assertEqual(extract.clamp_window(100, 150, 1000, before=30), (70, 165))
+        self.assertEqual(extract.clamp_window(10, 50, 1000, before=30), (0, 65))
+        self.assertEqual(extract.clamp_window(950, 990, 1000, before=30), (920, 999))
+        self.assertEqual(extract.clamp_window(100, 150, 1000), (40, 165))   # default: 2 s pre-roll
 
     def test_box_iou(self):
         a = [[0, 0, 10, 10]]
@@ -136,6 +137,11 @@ class ExtractTests(unittest.TestCase):
         lost = extract.shot_quality(list(range(40)), shooter, choice)
         self.assertEqual(lost["status"], "failed")
         self.assertIn("found in 50%", lost["reason"])
+        # A long pre-roll without the shooter does not count when quality is measured on the core window.
+        core = extract.shot_quality(list(range(-30, 20)), shooter, choice, core=(0, 19))
+        self.assertEqual((core["status"], core["n_frames"], core["shooter_found_fraction"]), ("ok", 20, 1.0))
+        unseen = extract.shot_quality(list(range(40)), shooter, choice, core=(25, 39))
+        self.assertEqual(unseen["status"], "failed")
 
     def test_torso_colour(self):
         image = np.zeros((300, 300, 3), np.uint8)

@@ -1,6 +1,6 @@
 """Own-footage 2D pose extraction with shooter tracking.
 
-YOLO11-pose (pretrained, frozen; not trained by us) runs on frames [start_frame - 30,
+YOLO11-pose (pretrained, frozen; not trained by us) runs on frames [start_frame - 60,
 end_frame + 15] of every shot in data/pose/shot_index.csv. People are linked across frames by box
 IoU. The shooter is the track whose wrists rise highest above its own shoulders during the
 labelled shot window; the runner-up track is kept too, and the shot is flagged as ambiguous when
@@ -40,7 +40,9 @@ MODELS = {
 }
 DEFAULT_MODEL = "yolo11m-pose"
 
-BEFORE, AFTER = 30, 15        # extra frames around each labelled shot window
+BEFORE, AFTER = 60, 15        # extra frames around each labelled shot window (2 s pre-roll)
+QUALITY_BEFORE = 30           # quality is measured on [start - 30, end + 15]; the longer pre-roll
+                             # only adds data and must not count against a shot
 IMGSZ, DETECTION_CONF, BATCH = 1280, 0.25, 16
 JOINT_CONF = 0.3              # joints below this are not used for geometry
 VISIBLE_CONF = 0.5            # "visible" joint for quality numbers
@@ -201,8 +203,18 @@ def torso_hsv(images, keypoints):
     return float(hue), float(np.median(hsv[:, 1])), float(np.median(hsv[:, 2]))
 
 
-def shot_quality(window_frames, shooter, choice):
-    """Quality numbers for one shot; shooter is a track dict or None."""
+def shot_quality(window_frames, shooter, choice, core=None):
+    """Quality numbers for one shot; shooter is a track dict or None.
+
+    core: optional (first, last) frame range the numbers are measured on (default: the whole window).
+    """
+    if core is not None:
+        window_frames = [f for f in window_frames if core[0] <= f <= core[1]]
+        if shooter is not None:
+            keep = (shooter["frames"] >= core[0]) & (shooter["frames"] <= core[1])
+            shooter = {key: value[keep] for key, value in shooter.items()} if keep.any() else None
+            if shooter is None:
+                choice = {**choice, "reason": "shooter not seen in the core window"}
     quality = {"n_frames": len(window_frames), "shooter_found_fraction": 0.0, "shooting_side": None,
                "arm_conf": np.nan, "hip_conf": np.nan, "track_jumps": 0,
                "shooter_score": choice["shooter_score"], "runner_up_score": choice["runner_up_score"],
@@ -393,7 +405,9 @@ def extract_all(model_name=DEFAULT_MODEL, device="cuda:0"):
             keypoints, boxes = dense(shooter, frames)
             runner_keypoints, runner_boxes = dense(runner, frames)
             quality = {"shot_uid": uid, "video_id": row.video_id, "window_start": frames[0],
-                       "window_end": frames[-1], **shot_quality(frames, shooter, choice)}
+                       "window_end": frames[-1],
+                       **shot_quality(frames, shooter, choice,
+                                      core=(row.start_frame - QUALITY_BEFORE, row.end_frame + AFTER))}
             peak = None
             if shooter is not None:
                 rise = nanmax(wrist_rise(keypoints, boxes), axis=1)
@@ -467,7 +481,7 @@ def compare_models(models=tuple(MODELS), device="cuda:0"):
             fps = cv2.VideoCapture(str(video)).get(cv2.CAP_PROP_FPS)
             shots = {s["shot_id"]: s for s in pilot["shots"] if s["source"] == source}
             labelled = {k: (round(s["start_seconds"] * fps), round(s["end_seconds"] * fps)) for k, s in shots.items()}
-            windows = {k: (start - BEFORE, end + AFTER) for k, (start, end) in labelled.items()}
+            windows = {k: (start - QUALITY_BEFORE, end + AFTER) for k, (start, end) in labelled.items()}
             timings = []
 
             def measure(shot_id, frames, detections, thumbs, scale):
