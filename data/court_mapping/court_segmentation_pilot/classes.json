@@ -1,0 +1,7 @@
+{
+    "background": 0,
+    "three_point_line": 1,
+    "free_throw_line": 2,
+    "paint_area_line": 3,
+    "baseline": 4
+}
