@@ -17,6 +17,8 @@ Current files:
 | File | Content |
 |---|---|
 | `shot_index.csv` | 183 labelled shots (frames of the exported clips in `videos/`): 153 `own`, 30 `external_unconfirmed` (`source` column). Built by `python -m courtvision.pose.shot_index` |
+| `splits_lopo.json` | Leave-one-player-out folds over SPL P0001-P0005 (test, validation, train players; trial counts) and own shots by recording. Written by `python -m courtvision.pose.datasets` |
+| `release_check.csv` | Detected vs manually labelled release frame for 20 own shots. Strips from `python -m courtvision.pose.release_check`, labels with `tools/label_release.py` |
 | `player_labels.csv` | Manually confirmed player_id (red / navy / unsure) for own shots with status ok, plus the hue-based proposal. Template written by `python -m courtvision.pose.players`; copied into `shot_index.csv` |
 | `own_pose_quality.csv` | Per-shot quality of the own-footage pose extraction (shooter coverage, joint confidence, ambiguity, torso colour). Written by `python -m courtvision.pose.extract extract` |
 | `own_pose_model_comparison.csv` | yolo11s-pose vs yolo11m-pose on the 10 pilot shots. Written by `python -m courtvision.pose.extract compare` |
