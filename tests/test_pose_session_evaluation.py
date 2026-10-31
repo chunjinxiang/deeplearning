@@ -11,7 +11,7 @@ import torch
 from torch import nn
 
 ROOT=Path(__file__).resolve().parents[1]
-NOTEBOOK=ROOT/'notebooks/pose/CourtVision_Pose_Consistency_SPL.ipynb'
+NOTEBOOK=ROOT/'archive/notebooks/pose/CourtVision_Pose_Consistency_SPL.ipynb'
 NAMES=[f'{side}_{j}' for side in ('LEFT','RIGHT') for j in ('SHOULDER','ELBOW','WRIST','HIP','KNEE','ANKLE','THUMB','PINKY')]
 
 def definitions():
@@ -74,7 +74,7 @@ class SessionEvaluationTests(unittest.TestCase):
         self.assertEqual(raw['tracking'][-1]['data']['player']['LEFT_PINKY'],[None]*3)
 
     def test_compatibility_files_cannot_be_scored_as_evaluation(self):
-        source=json.loads((NOTEBOOK.parent/'spl_session_evaluation_source.json').read_text())
+        source=json.loads((ROOT/'data/pose/spl_session_evaluation_source.json').read_text())
         compatibility,evaluation=self.ns['session_partition'](source)
         self.assertEqual((len(compatibility),len(evaluation)),(3,85))
         self.assertFalse({x['name'] for x in compatibility}&{x['name'] for x in evaluation})

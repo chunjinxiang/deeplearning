@@ -10,7 +10,7 @@ import torch
 from torch import nn
 
 ROOT = Path(__file__).resolve().parents[1]
-NOTEBOOK = ROOT/'notebooks/pose/CourtVision_Pose_Consistency_SPL.ipynb'
+NOTEBOOK = ROOT/'archive/notebooks/pose/CourtVision_Pose_Consistency_SPL.ipynb'
 NAMES = [f'{side}_{joint}' for side in ('LEFT','RIGHT')
          for joint in ('SHOULDER','ELBOW','WRIST','HIP','KNEE','ANKLE','THUMB','PINKY')]
 

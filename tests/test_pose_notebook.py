@@ -10,7 +10,7 @@ from torch import nn
 
 
 ROOT = Path(__file__).resolve().parents[1]
-NOTEBOOK = ROOT / 'notebooks/pose/CourtVision_Pose_Consistency_SPL.ipynb'
+NOTEBOOK = ROOT / 'archive/notebooks/pose/CourtVision_Pose_Consistency_SPL.ipynb'
 
 
 def notebook_namespace():

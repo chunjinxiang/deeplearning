@@ -21,3 +21,21 @@ The six active notebooks live directly under `notebooks/`. The current shooting 
 | `archives/unfinished_phase6_draft.zip` | [unfinished_phase6_draft.zip](unfinished_phase6_draft.zip) |
 
 The README immediately before this change is in [documentation](documentation/README_before_six_notebooks_2026-10-30.md). A full pre-change recovery ZIP and preservation hashes are in the ignored `outputs/project_structure_backup_2026-10-30/` directory. Data, caches, model weights and configurations stayed at their existing paths.
+
+## Pose pilot notebooks
+
+Earlier pose/form pilots, archived on 2026-10-30 when the pose work moved to `notebooks/pose_0*.ipynb` (plan: [docs/pose_plan.md](../docs/pose_plan.md)).
+
+- [CourtVision_Pose_Consistency_SPL.ipynb](notebooks/pose/CourtVision_Pose_Consistency_SPL.ipynb): SPL autoencoder consistency pilot. It uses SPL 3D coordinates for P0001 and compares a joint-angle template + DTW baseline with small temporal conv autoencoders (angles, wrist channels, then direct coordinates). Training used the 2024-08-28 session, and the frozen model was evaluated on the 2025-12-18 session.
+- [CourtVision_Pose_Stage1_Videos.ipynb](notebooks/pose/CourtVision_Pose_Stage1_Videos.ipynb): 10-shot own-video pose pilot. It covers manually annotated shot windows and shooter crops for the red and navy players, pretrained YOLO11 pose and geometric measurements.
+
+| Previous location | Current location |
+|---|---|
+| `notebooks/pose/CourtVision_Pose_Consistency_SPL.ipynb` | `archive/notebooks/pose/CourtVision_Pose_Consistency_SPL.ipynb` |
+| `notebooks/pose/CourtVision_Pose_Stage1_Videos.ipynb` | `archive/notebooks/pose/CourtVision_Pose_Stage1_Videos.ipynb` |
+| `notebooks/pose/spl_source_manifest.json` | `data/pose/spl_source_manifest.json` |
+| `notebooks/pose/spl_session_evaluation_plan.json` | `data/pose/spl_session_evaluation_plan.json` |
+| `notebooks/pose/spl_session_evaluation_source.json` | `data/pose/spl_session_evaluation_source.json` |
+| `notebooks/pose/stage1_shots.json` | `data/pose/stage1_shots.json` |
+
+Unlike the notebooks above, these two are not byte-for-byte originals. Only their path constants were updated to the new locations. Saved outputs, execution counts, markdown and metadata are unchanged; their prose may still describe files as sitting "beside this notebook". The provenance JSON contents are unchanged, so their recorded hashes still match.
