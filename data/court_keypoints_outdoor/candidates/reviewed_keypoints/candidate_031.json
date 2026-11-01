@@ -31,6 +31,7 @@
     1,
     2
   ],
-  "status": "proposed_review",
-  "note": "A,D = baseline; B,C = free-throw line"
+  "status": "visually_reviewed",
+  "note": "A,D = baseline; B,C = free-throw line",
+  "review_note": "Four physical paint corner identities visually checked. Actual court dimensions are not verified."
 }

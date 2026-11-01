@@ -31,6 +31,7 @@
     2,
     3
   ],
-  "status": "proposed_review",
-  "note": "A,D = baseline; B,C = free-throw line"
+  "status": "geometry_review_required",
+  "note": "A,D = baseline; B,C = free-throw line",
+  "review_note": "Trapezoidal paint area. Verify court geometry before using standard FIBA homography coordinates."
 }

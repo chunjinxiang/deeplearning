@@ -31,5 +31,6 @@
     "14",
     "05"
   ],
-  "status": "proposed_review"
+  "status": "visually_reviewed",
+  "review_note": "Four physical paint corner identities visually checked. Actual court dimensions are not verified."
 }
