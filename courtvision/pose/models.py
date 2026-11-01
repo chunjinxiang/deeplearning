@@ -64,7 +64,37 @@ class TemporalCNN(nn.Module):
         return {"encoder": total - head, "projection_head": head, "total": total}
 
 
-MODELS = {"v1-tcnn": TemporalCNN}
+class MaskedTemporalCNN(TemporalCNN):
+    """TemporalCNN plus a light decoder for masked motion modelling (training only).
+
+    The decoder reconstructs x, y of every joint-frame from the 128-d embedding, so the embedding itself
+    must carry the detail: Linear(128 -> 64 x 12), 2 transposed-conv blocks (stride 2, BN, GELU:
+    12 -> 24 -> 48 frames), then a 1x1 conv to 34 channels.
+    """
+
+    def __init__(self, joints=17, embedding=128, decoder_width=64, **kwargs):
+        super().__init__(joints=joints, embedding=embedding, **kwargs)
+        self.joints, self.decoder_width = joints, decoder_width
+        self.decoder_input = nn.Linear(embedding, decoder_width * 12)
+        self.decoder = nn.Sequential(
+            nn.ConvTranspose1d(decoder_width, decoder_width, 4, stride=2, padding=1), nn.BatchNorm1d(decoder_width),
+            nn.GELU(),
+            nn.ConvTranspose1d(decoder_width, decoder_width, 4, stride=2, padding=1), nn.BatchNorm1d(decoder_width),
+            nn.GELU(),
+            nn.Conv1d(decoder_width, joints * 2, 1))
+
+    def reconstruct(self, embedding):
+        """[B, 128] -> predicted x, y [B, 48, 17, 2]."""
+        h = self.decoder_input(embedding).view(len(embedding), self.decoder_width, 12)
+        return self.decoder(h).transpose(1, 2).reshape(len(embedding), 48, self.joints, 2)
+
+    def parameter_counts(self):
+        counts = super().parameter_counts()
+        decoder = sum(p.numel() for p in [*self.decoder_input.parameters(), *self.decoder.parameters()])
+        return {**counts, "encoder": counts["encoder"] - decoder, "decoder": decoder}
+
+
+MODELS = {"v1-tcnn": TemporalCNN, "tcnn-masked": MaskedTemporalCNN}
 
 
 class EncoderScorer(evaluate.Scorer):
@@ -105,7 +135,7 @@ class EncoderScorer(evaluate.Scorer):
         self.model.eval()
         self.history = pd.read_csv(run_dir / "log.csv")
         self.fold_info = {"epochs": int(len(self.history)), "best_epoch": int(checkpoint["best_epoch"]),
-                          "best_val_ntxent": float(checkpoint["best_val_ntxent"]),
+                          "best_val_loss": float(checkpoint.get("best_val_loss", checkpoint.get("best_val_ntxent"))),
                           "train_seconds": float(self.history.seconds.iloc[-1])}
         return self
 

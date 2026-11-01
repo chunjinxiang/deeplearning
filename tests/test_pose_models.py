@@ -31,6 +31,19 @@ class TemporalCNNTests(unittest.TestCase):
         self.assertEqual(lengths, [48, 48, 24, 12])                              # stride 2 in blocks 3 and 4
 
 
+class MaskedTemporalCNNTests(unittest.TestCase):
+    def test_decoder_shape_and_parameter_split(self):
+        model = models.MaskedTemporalCNN().eval()
+        embedding = model(torch.randn(3, 48, 17, 3))
+        self.assertEqual(tuple(model.reconstruct(embedding).shape), (3, 48, 17, 2))
+        counts = model.parameter_counts()
+        self.assertEqual(counts["encoder"] + counts["projection_head"] + counts["decoder"], counts["total"])
+        self.assertEqual(counts["encoder"], models.TemporalCNN().parameter_counts()["encoder"])
+        missing, unexpected = model.load_state_dict(models.TemporalCNN().state_dict(), strict=False)
+        self.assertFalse(unexpected)                                             # v1 weights fit the encoder
+        self.assertTrue(all(k.startswith("decoder") for k in missing))
+
+
 class ScorerTests(unittest.TestCase):
     def test_score_is_mean_cosine_distance_to_nearest_references(self):
         scorer = models.EncoderScorer(seed=0, device="cpu")
