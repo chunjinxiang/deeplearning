@@ -1,0 +1,112 @@
+"""Evaluation protocol and metrics on synthetic shots (no raw data needed)."""
+import unittest
+
+import numpy as np
+import pandas as pd
+
+from courtvision.pose import evaluate
+from tests.test_pose_faults import shot
+
+MAGNITUDES = {"elbow_flare": [10, 20], "timing_shift": [-55, 55]}
+PLAYERS = ["P0001", "P0002"]
+
+
+def synthetic_spl(per_player=14):
+    """Facing-normalised 3D shots for two players with small per-shot differences."""
+    rng = np.random.default_rng(0)
+    sequences, rows = [], []
+    for player in PLAYERS:
+        for t in range(per_player):
+            sequences.append(shot() + rng.normal(0, 0.01, (1, 17, 3)))
+            rows.append({"participant": player, "trial_id": f"T{t:04d}", "result": "made" if t % 3 else "missed",
+                         "torso_ft": 1.75, "hip_height_ft": 3.2})
+    return np.array(sequences), pd.DataFrame(rows)
+
+
+class ProtocolTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.sequences, cls.metadata = synthetic_spl()
+
+    def build(self, condition="fixed", seed=0, player="P0001"):
+        return evaluate.build_protocol(self.sequences, self.metadata, player, condition, seed, MAGNITUDES)
+
+    def test_references_are_never_queries_and_counts(self):
+        protocol = self.build()
+        self.assertEqual(protocol.references.shape, (10, 48, 17, 3))
+        self.assertFalse(set(protocol.reference_trials) & set(protocol.info.base))
+        self.assertEqual(len(protocol.info), 4 * (1 + 4))                    # 4 query shots x (clean + 4 faults)
+        self.assertEqual(set(protocol.info.base) | set(protocol.reference_trials),
+                         set(self.metadata.index[self.metadata.participant == "P0001"]))
+        self.assertEqual(set(protocol.info.fault), {"clean", "elbow_flare", "timing_shift"})
+
+    def test_same_seed_same_protocol(self):
+        a, b, c = self.build(seed=0), self.build(seed=0), self.build(seed=1)
+        np.testing.assert_array_equal(a.queries, b.queries)
+        np.testing.assert_array_equal(a.references, b.references)
+        self.assertNotEqual(a.reference_trials, c.reference_trials)
+
+    def test_cameras(self):
+        self.assertEqual(evaluate.fixed_camera("P0001"), evaluate.fixed_camera("P0001"))
+        self.assertNotEqual(evaluate.fixed_camera("P0001"), evaluate.fixed_camera("P0002"))
+        self.assertNotEqual(evaluate.shot_camera(3), evaluate.shot_camera(4))
+        for condition in ("fixed", "random"):
+            protocol = self.build(condition)
+            info = protocol.info
+            base = info.base.iloc[0]
+            clean = protocol.queries[((info.base == base) & (info.fault == "clean")).to_numpy()][0]
+            flare = protocol.queries[((info.base == base) & (info.fault == "elbow_flare")).to_numpy()][0]
+            untouched = [j for j in range(17) if j not in (8, 10)]            # flare moves only the right arm
+            np.testing.assert_allclose(flare[:, untouched], clean[:, untouched], atol=1e-9)
+        fixed, random = self.build("fixed"), self.build("random")
+        self.assertFalse(np.allclose(fixed.references, random.references))
+
+
+class MetricTests(unittest.TestCase):
+    def info(self, bases=20):
+        rows = []
+        for b in range(bases):
+            for fault, magnitude in [("clean", 0.0), ("elbow_flare", 10.0), ("elbow_flare", 20.0), ("timing_shift", -55.0)]:
+                rows.append({"base": b, "trial_id": f"T{b}", "fault": fault, "magnitude": magnitude,
+                             "result": "missed" if b % 2 else "made"})
+        return pd.DataFrame(rows)
+
+    def test_auc(self):
+        self.assertEqual(evaluate.auc([0, 1], [2, 3]), 1.0)
+        self.assertEqual(evaluate.auc([2, 3], [0, 1]), 0.0)
+        self.assertEqual(evaluate.auc([1, 1], [1, 1]), 0.5)
+
+    def test_perfect_and_constant_scorers(self):
+        info = self.info()
+        rng = np.random.default_rng(0)
+        perfect = np.abs(info.magnitude.to_numpy()) + rng.uniform(0, 0.1, len(info))
+        metrics = evaluate.fold_metrics(evaluate.arrange(perfect, info))
+        self.assertEqual(metrics["mean_auc"], 1.0)
+        self.assertGreater(metrics["spearman"]["elbow_flare"], 0.9)
+        constant = evaluate.fold_metrics(evaluate.arrange(np.zeros(len(info)), info))
+        self.assertEqual(constant["mean_auc"], 0.5)
+        self.assertEqual(set(metrics["cell_auc"]), {"elbow_flare|10", "elbow_flare|20", "timing_shift|-55"})
+
+    def test_make_miss_identity_and_bootstrap(self):
+        info = self.info()
+        scores = np.where(info.result == "missed", 1.0, 0.0) + np.abs(info.magnitude.to_numpy())
+        identity = np.arange(20) % 4 != 0                                    # 75% correct
+        fold = evaluate.arrange(scores, info, identity, "P0001")
+        metrics = evaluate.fold_metrics(fold)
+        self.assertEqual(metrics["make_miss_auc"], 1.0)
+        self.assertAlmostEqual(metrics["identity"], 0.75)
+        summary = evaluate.aggregate([fold, fold], n_bootstrap=50)
+        low, high = summary["identity"]["ci"]
+        self.assertTrue(low <= 0.75 <= high and high - low > 0)
+        self.assertEqual(summary["mean_auc"]["value"], 1.0)
+        self.assertEqual(len(summary["per_fold"]), 2)
+
+    def test_protocol_mean_auc_matches_fold_metrics(self):
+        info = self.info()
+        scores = np.abs(info.magnitude.to_numpy())
+        protocol = evaluate.Protocol("P0001", "fixed", np.zeros((10, 48, 17, 3)), np.zeros((len(info), 48, 17, 3)), info)
+        self.assertEqual(protocol.mean_auc(scores), evaluate.fold_metrics(evaluate.arrange(scores, info))["mean_auc"])
+
+
+if __name__ == "__main__":
+    unittest.main()

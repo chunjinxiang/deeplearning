@@ -1,0 +1,387 @@
+"""Shared evaluation protocol: every pose model is scored on exactly the same data.
+
+Scorer interface (``Scorer``): ``fit(train_sequences, metadata, validation)`` on the training
+players' 2D views (``validation`` is the validation player's protocol, for tuning only), then
+``score(queries, references)`` -> one deviation score per query (higher = more different from the
+references). ``embed`` is optional.
+
+SPL protocol, per leave-one-player-out fold (``data/pose/splits_lopo.json``):
+- References: the first k (10, also 5) of a seeded permutation of the test player's clean shots.
+  Queries: the test player's shots after the first 10 (identical for k = 5 and 10), clean, plus
+  faulted copies of the same shots for every fault and magnitude in ``faults.MAGNITUDES``. A
+  reference is never a query.
+- Faults are applied in 3D, then every sequence is projected to 2D (``project.virtual_view``).
+  "fixed": one seeded camera per player for all its shots (like a tripod; primary). "random": one
+  seeded camera per shot; faulted copies use their base shot's camera, so only the fault differs.
+- Metrics: AUC clean vs faulted per fault and magnitude; mean AUC = mean over faults of each
+  fault's mean over magnitudes; Spearman between |magnitude| (0 = clean) and score per fault;
+  identity accuracy (test player's clean queries vs k references of each of the 5 players);
+  make/miss AUC (missed = positive) of the clean scores. Values are averaged over folds; 95% CIs
+  come from bootstrapping base shots (a shot together with its faulted copies) within each fold.
+
+Own footage has a separate split (``data/pose/splits_own.json``, ``build_own_split``): the own
+test set is used only for final own-footage results, never for decisions.
+
+Usage: python -m courtvision.pose.evaluate own-split
+"""
+import argparse
+import json
+import time
+import warnings
+from dataclasses import dataclass, field
+
+import numpy as np
+import pandas as pd
+from scipy.stats import rankdata, spearmanr
+
+from courtvision.pose import datasets, faults, project
+from courtvision.pose.shot_index import ROOT, training_shots
+
+PROTOCOL_CACHE = ROOT / "outputs/pose/protocol"
+RESULTS = ROOT / "outputs/pose/results"
+SUMMARY_CSV = ROOT / "data/pose/results_summary.csv"
+OWN_SPLIT = ROOT / "data/pose/splits_own.json"
+SEED, MAX_K, TRAIN_VIEWS, BOOTSTRAP = 0, 10, 2, 1000
+CONDITIONS, KS = ("fixed", "random"), (10, 5)
+OWN_TEST_CLIPS = ("same_session_holdout_v1", "practice_mlp_test_v1")
+MARGIN_S = 2.0
+
+
+class Scorer:
+    """Base class for every pose model evaluated with this protocol."""
+    name = "scorer"
+
+    def fit(self, train_sequences, metadata, validation=None):
+        return self
+
+    def score(self, queries, references):
+        """[n] deviation of each query from the reference set; higher = more different."""
+        raise NotImplementedError
+
+    def embed(self, sequences):
+        raise NotImplementedError
+
+    @property
+    def parameters(self):
+        return 0
+
+
+# ---------------------------------------------------------------- protocol construction
+
+def player_number(player):
+    return int(str(player).lstrip("P"))
+
+
+def reference_order(n_shots, player, seed=SEED):
+    """Seeded permutation of a player's shots; the first k are the references."""
+    return np.random.default_rng([seed, player_number(player)]).permutation(n_shots)
+
+
+def fixed_camera(player, seed=SEED):
+    return project.random_camera(np.random.default_rng([seed, player_number(player), 1]))
+
+
+def shot_camera(trial_index, seed=SEED, view=0):
+    """Seeded camera for one shot (``view`` > 0 gives further training views)."""
+    return project.random_camera(np.random.default_rng([seed, int(trial_index), 2 + view]))
+
+
+def view(sequence_3d, info, camera):
+    """Normalised 2D view [48, 17, 3] of a facing-normalised 3D sequence."""
+    return project.virtual_view(datasets.to_feet(sequence_3d, info["torso_ft"], info["hip_height_ft"]), camera)
+
+
+@dataclass
+class Protocol:
+    player: str
+    condition: str
+    references: np.ndarray          # [MAX_K, 48, 17, 3]; use references[:k]
+    queries: np.ndarray             # [n, 48, 17, 3]
+    info: pd.DataFrame              # per query: base, trial_id, fault ("clean" or name), magnitude, result
+    reference_trials: list = field(default_factory=list)
+
+    def mean_auc(self, scores):
+        """Mean AUC over faults (no bootstrap), for tuning on a validation player."""
+        return fold_metrics(arrange(np.asarray(scores, float), self.info))["mean_auc"]
+
+
+def build_protocol(sequences_3d, metadata, player, condition, seed=SEED, magnitudes=None):
+    """Protocol for one player from facing-normalised 3D sequences and their metadata rows.
+
+    metadata needs participant, trial_id, result, torso_ft and hip_height_ft; its index is the
+    global trial index used to seed per-shot cameras.
+    """
+    magnitudes = magnitudes or faults.MAGNITUDES
+    mine = metadata[metadata.participant == player]
+    order = mine.index.to_numpy()[reference_order(len(mine), player, seed)]
+    reference_rows, query_rows = order[:MAX_K], order[MAX_K:]
+    camera_of = (lambda i: fixed_camera(player, seed)) if condition == "fixed" else (lambda i: shot_camera(i, seed))
+    references = np.array([view(sequences_3d[i], metadata.loc[i], camera_of(i)) for i in reference_rows])
+    queries, info = [], []
+    for base in query_rows:
+        row = metadata.loc[base]
+        camera = camera_of(base)
+        torso_cm = row["torso_ft"] * 30.48
+        variants = [("clean", 0.0, sequences_3d[base])]
+        for kind, values in magnitudes.items():
+            for magnitude in values:
+                if magnitude != 0:
+                    variants.append((kind, magnitude, faults.inject(sequences_3d[base], kind, magnitude,
+                                                                    torso_cm=torso_cm)[0]))
+        for kind, magnitude, sequence in variants:
+            queries.append(view(sequence, row, camera))
+            info.append({"base": int(base), "trial_id": row["trial_id"], "fault": kind,
+                         "magnitude": float(magnitude), "result": row["result"]})
+    return Protocol(player, condition, references, np.array(queries), pd.DataFrame(info),
+                    [int(i) for i in reference_rows])
+
+
+def load_spl():
+    sequences, metadata = datasets.load("spl_3d")
+    return sequences.astype(float), metadata
+
+
+def cached_protocol(player, condition, spl=None, seed=SEED):
+    """build_protocol on the SPL dataset, cached in outputs/pose/protocol/."""
+    path = PROTOCOL_CACHE / f"{player}_{condition}_seed{seed}.npz"
+    if path.exists():
+        data = np.load(path)
+        info = pd.DataFrame({k[5:]: data[k] for k in data.files if k.startswith("info_")})
+        return Protocol(player, condition, data["references"], data["queries"], info,
+                        data["reference_trials"].tolist())
+    sequences, metadata = spl or load_spl()
+    protocol = build_protocol(sequences, metadata, player, condition, seed)
+    PROTOCOL_CACHE.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(path, references=protocol.references.astype(np.float32),
+                        queries=protocol.queries.astype(np.float32),
+                        reference_trials=np.array(protocol.reference_trials),
+                        **{f"info_{c}": protocol.info[c].to_numpy() for c in protocol.info.columns})
+    return protocol
+
+
+def training_data(players, spl=None, seed=SEED, views=TRAIN_VIEWS):
+    """2D views of the given players' clean shots (``views`` seeded random cameras each)."""
+    sequences, metadata = spl or load_spl()
+    rows = metadata[metadata.participant.isin(players)]
+    out, meta = [], []
+    for i, row in rows.iterrows():
+        for v in range(views):
+            out.append(view(sequences[i], row, shot_camera(i, seed, view=v + 1)))
+            meta.append({"participant": row["participant"], "trial_id": row["trial_id"], "view": v,
+                         "result": row["result"]})
+    return np.array(out), pd.DataFrame(meta)
+
+
+# ---------------------------------------------------------------- metrics
+
+def auc(negative, positive):
+    """Mann-Whitney AUC: probability that a positive scores higher than a negative (ties count half)."""
+    negative, positive = np.asarray(negative, float), np.asarray(positive, float)
+    if len(negative) == 0 or len(positive) == 0:
+        return np.nan
+    ranks = rankdata(np.concatenate([negative, positive]))
+    return float((ranks[len(negative):].sum() - len(positive) * (len(positive) + 1) / 2)
+                 / (len(negative) * len(positive)))
+
+
+def spearman(x, y):
+    x, y = rankdata(x), rankdata(y)
+    if x.std() == 0 or y.std() == 0:
+        return np.nan
+    return float(np.corrcoef(x, y)[0, 1])
+
+
+@dataclass
+class FoldScores:
+    """Scores of one fold arranged per base shot: column 0 = clean, then one column per (fault, magnitude)."""
+    test: str
+    matrix: np.ndarray        # [bases, 1 + cells]
+    cells: list               # [(fault, magnitude)]
+    missed: np.ndarray        # [bases] bool, from the shot result
+    identity: np.ndarray      # [bases] bool, identity correct for the clean query (may be empty)
+
+
+def arrange(scores, info, identity=(), test=""):
+    """FoldScores from flat query scores and the protocol's query table."""
+    cells = sorted({(f, m) for f, m in zip(info.fault, info.magnitude) if f != "clean"})
+    position = {(b, f, m): i for i, (b, f, m) in enumerate(zip(info.base, info.fault, info.magnitude))}
+    clean = info[info.fault == "clean"]
+    matrix = np.array([[scores[position[(b, "clean", 0.0)]]] + [scores[position[(b, f, m)]] for f, m in cells]
+                       for b in clean.base])
+    return FoldScores(test, matrix, cells, (clean.result == "missed").to_numpy(), np.asarray(identity, bool))
+
+
+def fold_metrics(fold, rows=None):
+    """All metrics for one fold (optionally on a bootstrap selection of base shots)."""
+    rows = np.arange(len(fold.matrix)) if rows is None else rows
+    matrix, missed = fold.matrix[rows], fold.missed[rows]
+    clean = matrix[:, 0]
+    cell_auc = {f"{kind}|{magnitude:g}": auc(clean, matrix[:, j + 1])
+                for j, (kind, magnitude) in enumerate(fold.cells)}
+    fault_auc, fault_spearman = {}, {}
+    for kind in dict.fromkeys(k for k, _ in fold.cells):
+        columns = [j + 1 for j, (k, _) in enumerate(fold.cells) if k == kind]
+        fault_auc[kind] = float(np.mean([cell_auc[f"{kind}|{fold.cells[c - 1][1]:g}"] for c in columns]))
+        x = np.concatenate([np.zeros(len(rows))] + [np.full(len(rows), abs(fold.cells[c - 1][1])) for c in columns])
+        y = np.concatenate([clean] + [matrix[:, c] for c in columns])
+        fault_spearman[kind] = spearman(x, y)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)          # a constant scorer has no Spearman
+        mean_spearman = float(np.nanmean(list(fault_spearman.values())))
+    return {"mean_auc": float(np.mean(list(fault_auc.values()))), "fault_auc": fault_auc, "cell_auc": cell_auc,
+            "spearman": fault_spearman, "mean_spearman": mean_spearman,
+            "identity": float(fold.identity[rows].mean()) if len(fold.identity) else np.nan,
+            "make_miss_auc": auc(clean[~missed], clean[missed])}
+
+
+def aggregate(folds, n_bootstrap=BOOTSTRAP, seed=SEED):
+    """Average fold metrics and bootstrap 95% CIs (base shots resampled within each fold)."""
+    point = [fold_metrics(f) for f in folds]
+    rng = np.random.default_rng(seed)
+    samples = [[fold_metrics(f, rng.integers(0, len(f.matrix), len(f.matrix))) for f in folds]
+               for _ in range(n_bootstrap)]
+
+    def with_ci(get):
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            draws = [np.nanmean([get(m) for m in boot]) for boot in samples]
+        low, high = np.nanpercentile(draws, [2.5, 97.5])
+        return {"value": float(np.nanmean([get(m) for m in point])), "ci": [float(low), float(high)]}
+
+    faults_seen, cells = list(point[0]["fault_auc"]), list(point[0]["cell_auc"])
+    return {
+        "mean_auc": with_ci(lambda m: m["mean_auc"]),
+        "fault_auc": {k: with_ci(lambda m, k=k: m["fault_auc"][k]) for k in faults_seen},
+        "cell_auc": {c: with_ci(lambda m, c=c: m["cell_auc"][c]) for c in cells},
+        "mean_spearman": with_ci(lambda m: m["mean_spearman"]),
+        "spearman": {k: with_ci(lambda m, k=k: m["spearman"][k]) for k in faults_seen},
+        "identity": with_ci(lambda m: m["identity"]),
+        "make_miss_auc": with_ci(lambda m: m["make_miss_auc"]),
+        "per_fold": [{"test": f.test, **{k: p[k] for k in ("mean_auc", "mean_spearman", "identity", "make_miss_auc")}}
+                     for f, p in zip(folds, point)],
+    }
+
+
+# ---------------------------------------------------------------- running a model
+
+def evaluate(scorer, conditions=CONDITIONS, ks=KS, seed=SEED, n_bootstrap=BOOTSTRAP, log=print):
+    """Fit and score ``scorer`` on every fold; save the results JSON and summary rows."""
+    splits = json.loads(datasets.SPLITS.read_text(encoding="utf-8"))
+    spl = load_spl()
+    players = sorted(splits["trials_per_participant"])
+    raw = {(c, k): [] for c in conditions for k in ks}
+    timing = {(c, k): [] for c in conditions for k in ks}
+    for fold in splits["folds"]:
+        started = time.perf_counter()
+        train, train_meta = training_data(fold["train"], spl, seed)
+        validation = cached_protocol(fold["validation"][0], "fixed", spl, seed)
+        scorer.fit(train, train_meta, validation=validation)
+        test = fold["test"][0]
+        for condition in conditions:
+            protocol = cached_protocol(test, condition, spl, seed)
+            enrolled = {p: cached_protocol(p, condition, spl, seed) for p in players}
+            clean = (protocol.info.fault == "clean").to_numpy()
+            for k in ks:
+                tic = time.perf_counter()
+                scores = np.asarray(scorer.score(protocol.queries, protocol.references[:k]), float)
+                timing[(condition, k)].append((time.perf_counter() - tic) / len(scores))
+                identity_scores = np.stack([scorer.score(protocol.queries[clean], enrolled[p].references[:k])
+                                            for p in players], axis=1)
+                identity = (np.array(players)[np.argmin(identity_scores, axis=1)] == test)
+                raw[(condition, k)].append(arrange(scores, protocol.info, identity, test))
+        log(f"{scorer.name}: fold {fold['fold']} (test {test}) done in {time.perf_counter() - started:.0f} s")
+    results = {"model": scorer.name, "parameters": int(scorer.parameters), "seed": seed, "settings": {}}
+    for (condition, k), folds in raw.items():
+        summary = aggregate(folds, n_bootstrap, seed)
+        summary["ms_per_shot"] = 1000 * float(np.mean(timing[(condition, k)]))
+        summary["queries"] = int(sum(f.matrix.size for f in folds))
+        results["settings"][f"{condition}_k{k}"] = summary
+    save_results(results)
+    return results
+
+
+def save_results(results):
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    (RESULTS / f"{results['model']}.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
+    rows = []
+    for setting, s in results["settings"].items():
+        condition, k = setting.rsplit("_k", 1)
+        rows.append({"model": results["model"], "condition": condition, "k": int(k),
+                     "mean_auc": s["mean_auc"]["value"], "auc_ci_low": s["mean_auc"]["ci"][0],
+                     "auc_ci_high": s["mean_auc"]["ci"][1], "spearman": s["mean_spearman"]["value"],
+                     "identity": s["identity"]["value"], "make_miss_auc": s["make_miss_auc"]["value"],
+                     "parameters": results["parameters"], "ms_per_shot": s["ms_per_shot"]})
+    new = pd.DataFrame(rows)
+    if SUMMARY_CSV.exists():
+        old = pd.read_csv(SUMMARY_CSV)
+        new = pd.concat([old[old.model != results["model"]], new], ignore_index=True)
+    new.round(4).to_csv(SUMMARY_CSV, index=False, lineterminator="\n")
+
+
+def load_results(model):
+    return json.loads((RESULTS / f"{model}.json").read_text(encoding="utf-8"))
+
+
+# ---------------------------------------------------------------- own-footage split
+
+def shot_source_seconds(shot, ranges):
+    """Time of a labelled shot's start in its source recording (clip start + frame / fps)."""
+    clip = ranges[ranges["clip"] == shot.shot_uid.rsplit("_", 1)[0]]
+    if clip.empty:
+        return None, None
+    return clip.video.iloc[0], float(clip.start_s.iloc[0] + shot.start_frame / shot.fps)
+
+
+def build_own_split():
+    """Own test (the shooting side's test clips) vs own adaptation (everything else, ± 2 s away)."""
+    from courtvision.pose import unlabelled
+    ranges = unlabelled.labelled_ranges()
+    test_ranges = ranges[ranges["clip"].isin(OWN_TEST_CLIPS)]
+    labelled = training_shots()
+    folder = labelled.source_csv.str.split("/").str[1]
+    test = labelled[folder.isin(OWN_TEST_CLIPS)]
+    rows, excluded = [], []
+    for shot in labelled[~folder.isin(OWN_TEST_CLIPS)].itertuples():
+        video, seconds = shot_source_seconds(shot, ranges)
+        rows.append((shot.shot_uid, "labelled", shot.player_id, video, seconds))
+    mined = pd.read_csv(unlabelled.INDEX_CSV)
+    for shot in mined[mined.status == "ok"].itertuples():
+        rows.append((shot.shot_uid, "mined", shot.player_id, shot.video_id, shot.release_frame / shot.fps))
+    adaptation = []
+    for uid, kind, player, video, seconds in rows:
+        if seconds is not None and not unlabelled.outside_labelled([seconds], video, test_ranges, MARGIN_S)[0]:
+            excluded.append(uid)
+        else:
+            adaptation.append({"shot_uid": uid, "kind": kind, "player_id": player, "video": video,
+                               "source_seconds": None if seconds is None else round(seconds, 2)})
+    adaptation = pd.DataFrame(adaptation)
+    split = {
+        "note": "Own test is used only for final own-footage results, never for decisions.",
+        "test": {"clips": list(OWN_TEST_CLIPS),
+                 "source_ranges_s": test_ranges[["video", "clip", "start_s", "end_s"]].to_dict("records"),
+                 "shots": sorted(test.shot_uid),
+                 "counts": test.player_id.value_counts().sort_index().to_dict()},
+        "adaptation": {"labelled": sorted(adaptation.shot_uid[adaptation.kind == "labelled"]),
+                       "mined": sorted(adaptation.shot_uid[adaptation.kind == "mined"]),
+                       "counts": {kind: g.player_id.value_counts().sort_index().to_dict()
+                                  for kind, g in adaptation.groupby("kind")},
+                       "source_time": {r.shot_uid: {"video": r.video, "seconds": r.source_seconds}
+                                       for r in adaptation.itertuples()}},
+        "excluded_near_test_ranges": sorted(excluded),
+        "margin_s": MARGIN_S,
+    }
+    OWN_SPLIT.write_text(json.dumps(split, indent=1) + "\n", encoding="utf-8", newline="\n")
+    return split
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("command", choices=["own-split"])
+    parser.parse_args()
+    split = build_own_split()
+    print("test:", split["test"]["counts"], "| adaptation:", split["adaptation"]["counts"],
+          "| excluded:", len(split["excluded_near_test_ranges"]))
+
+
+if __name__ == "__main__":
+    main()
