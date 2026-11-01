@@ -96,10 +96,12 @@ def scan_video(video, model_name=extract.DEFAULT_MODEL, stride=STRIDE, device="c
     return load_scan(cache, fps)
 
 
-def load_scan(cache, fps):
+def load_scan(cache, fps=None):
+    """(frames, times, detections, fps) from a scan cache; fps is read from the cache if not given."""
     frames, detections = [], []
     for path in sorted(Path(cache).glob("*.npz")):
         data = np.load(path)
+        fps = fps or float(data["fps"])
         for index in data["processed"]:
             mine = data["people_frame"] == index
             frames.append(int(index))

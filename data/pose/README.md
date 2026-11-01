@@ -17,6 +17,9 @@ Current files:
 | File | Content |
 |---|---|
 | `shot_index.csv` | 183 labelled shots (frames of the exported clips in `videos/`): 153 `own`, 30 `external_unconfirmed` (`source` column). Built by `python -m courtvision.pose.shot_index` |
+| `unlabelled_index.csv` | 120 own shots mined from the full recordings by the pose-only detector, outside labelled clips (± 2 s). Player from torso hue (with confidence; not checked by hand), extraction status; **no outcome** - pre-training and adaptation only. Written by `python -m courtvision.pose.unlabelled` |
+| `shot_detect_validation.csv` | Pose-only shot detector recall/precision on the six labelled clips (`python -m courtvision.pose.shot_detect validate`) |
+| `shot_detect_false_positives.csv` | The detector's 27 unmatched detections on those clips, with a type from visual review |
 | `splits_lopo.json` | Leave-one-player-out folds over SPL P0001-P0005 (test, validation, train players; trial counts) and own shots by recording. Written by `python -m courtvision.pose.datasets` |
 | `release_check.csv` | Detected vs manually labelled release frame for 20 own shots. Strips from `python -m courtvision.pose.release_check`, labels with `tools/label_release.py` |
 | `player_labels.csv` | Manually confirmed player_id (red / navy / unsure) for own shots with status ok, plus the hue-based proposal. Template written by `python -m courtvision.pose.players`; copied into `shot_index.csv` |

@@ -370,23 +370,29 @@ def analyse_window(frames, detections, shot_start, shot_end):
 
 # ---------------------------------------------------------------- shot extraction
 
-def log(message):
-    OUT.mkdir(parents=True, exist_ok=True)
+def log(message, out_dir=OUT):
+    out_dir.mkdir(parents=True, exist_ok=True)
     line = f"{time.strftime('%Y-%m-%d %H:%M:%S')} {message}"
     print(line, flush=True)
-    with (OUT / "run_log.txt").open("a", encoding="utf-8") as f:
+    with (out_dir / "run_log.txt").open("a", encoding="utf-8") as f:
         f.write(line + "\n")
 
 
 def extract_all(model_name=DEFAULT_MODEL, device="cuda:0"):
     """Extract every shot in the shot index; shots with an existing npz are skipped."""
+    extract_shots(load_shot_index(), OUT, QUALITY_CSV, model_name, device)
+
+
+def extract_shots(index, out_dir=OUT, quality_csv=QUALITY_CSV, model_name=DEFAULT_MODEL, device="cuda:0"):
+    """Extract the shots in ``index`` (shot_uid, video_id, video_path, fps, start_frame, end_frame) into
+    ``out_dir`` and write their quality table; shots with an existing npz are skipped."""
     import torch
     if device.startswith("cuda") and not torch.cuda.is_available():
         raise RuntimeError("CUDA is not available; pass --device cpu to run slowly on CPU.")
-    index = load_shot_index()
-    todo = index[[not (OUT / f"{uid}.npz").exists() for uid in index.shot_uid]]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    todo = index[[not (out_dir / f"{uid}.npz").exists() for uid in index.shot_uid]]
     log(f"start: model {model_name}, device {torch.cuda.get_device_name(0) if device.startswith('cuda') else device}, "
-        f"{len(todo)} of {len(index)} shots to extract")
+        f"{len(todo)} of {len(index)} shots to extract", out_dir)
     model = load_model(model_name)
     started, done = time.perf_counter(), 0
     for video_path, shots in todo.groupby("video_path", sort=False):
@@ -418,34 +424,35 @@ def extract_all(model_name=DEFAULT_MODEL, device="cuda:0"):
                                    [keypoints[i] * [scale, scale, 1] for i in labelled])
                 quality.update(dict(zip(("torso_h", "torso_s", "torso_v"), colour or (np.nan,) * 3)))
                 tile = draw_peak(thumbs[peak], keypoints[peak], boxes[peak], scale, runner_boxes[peak],
-                                 f"{uid} {row.outcome} {quality['status']}")
-                cv2.imwrite(str(OUT / f"{uid}_peak.jpg"), tile, [cv2.IMWRITE_JPEG_QUALITY, 85])
+                                 f"{uid} {getattr(row, 'outcome', '')} {quality['status']}")
+                cv2.imwrite(str(out_dir / f"{uid}_peak.jpg"), tile, [cv2.IMWRITE_JPEG_QUALITY, 85])
             quality.update(peak_frame=frames[peak] if peak is not None else None, model=model_name)
-            temporary = OUT / f"{uid}.tmp.npz"
+            temporary = out_dir / f"{uid}.tmp.npz"
             np.savez_compressed(temporary, frame_indices=np.asarray(frames), times=np.asarray(frames) / row.fps,
                                 keypoints=keypoints, boxes=boxes, runner_up_keypoints=runner_keypoints,
                                 runner_up_boxes=runner_boxes, model=np.array(model_name),
                                 quality=np.array(json.dumps(quality, default=float)))
-            temporary.replace(OUT / f"{uid}.npz")
+            temporary.replace(out_dir / f"{uid}.npz")
             done += 1
             log(f"{done}/{len(todo)} {uid}: {quality['status']} {quality['reason']} "
-                f"(found {quality['shooter_found_fraction']:.2f}, {time.perf_counter() - shot_started:.1f}s analysis)")
+                f"(found {quality['shooter_found_fraction']:.2f}, {time.perf_counter() - shot_started:.1f}s analysis)",
+                out_dir)
 
         run_windows(model, ROOT / video_path, windows, device, save)
-        log(f"video {video_path}: {len(rows)} shots in {time.perf_counter() - video_started:.0f}s")
-    log(f"finished: {done} shots in {time.perf_counter() - started:.0f}s")
-    write_quality_table()
+        log(f"video {video_path}: {len(rows)} shots in {time.perf_counter() - video_started:.0f}s", out_dir)
+    log(f"finished: {done} shots in {time.perf_counter() - started:.0f}s", out_dir)
+    return write_quality_table(out_dir, quality_csv)
 
 
-def write_quality_table():
-    rows = [json.loads(str(np.load(path)["quality"])) for path in sorted(OUT.glob("*.npz"))
+def write_quality_table(out_dir=OUT, quality_csv=QUALITY_CSV):
+    rows = [json.loads(str(np.load(path)["quality"])) for path in sorted(out_dir.glob("*.npz"))
             if not path.name.endswith(".tmp.npz")]
     table = pd.DataFrame(rows).sort_values("shot_uid")
     for column in ("arm_conf", "hip_conf", "shooter_found_fraction", "shooter_score", "runner_up_score"):
         table[column] = table[column].astype(float).round(3)
     for column in ("torso_h", "torso_s", "torso_v"):
         table[column] = table[column].astype(float).round(1)
-    table.to_csv(QUALITY_CSV, index=False, lineterminator="\n")
+    table.to_csv(quality_csv, index=False, lineterminator="\n")
     print(table.status.value_counts().to_string())
     return table
 
