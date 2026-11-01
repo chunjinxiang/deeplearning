@@ -1,0 +1,17 @@
+candidate_id,filename,court_group,split
+0,candidate_000.jpg,blue_yellow_court,train
+10,candidate_010.jpg,green_residential_courts,train
+11,candidate_011.jpg,green_residential_courts,train
+12,candidate_012.jpg,green_residential_courts,train
+13,candidate_013.jpg,green_residential_courts,train
+14,candidate_014.jpg,green_residential_courts,train
+15,candidate_015.jpg,green_residential_courts,train
+16,candidate_016.jpg,green_residential_courts,train
+17,candidate_017.jpg,green_residential_courts,train
+18,candidate_018.jpg,green_residential_courts,train
+19,candidate_019.jpg,green_residential_courts,train
+20,candidate_020.jpg,green_residential_courts,train
+30,candidate_030.jpg,grey_asphalt_court,valid
+31,candidate_031.jpg,grey_asphalt_court,valid
+32,candidate_032.jpg,grey_asphalt_court,valid
+142,candidate_142.jpg,grey_3x3_court,train

@@ -1,0 +1,5 @@
+{
+  "status": "completed",
+  "epochs_run": 20,
+  "best_val_loss": 8.84658432006836
+}
