@@ -92,8 +92,8 @@ class FaultTests(unittest.TestCase):
         self.assertAlmostEqual(change("elbow_flare", 10), 10, delta=0.5)
         self.assertAlmostEqual(change("reduced_knee_bend", 0.3), 0.3, delta=0.08)
         self.assertAlmostEqual(change("guide_hand_push", 6), 6, delta=0.6)
-        self.assertAlmostEqual(change("timing_shift", 82), 82, delta=28)     # one 48-frame step is 27.7 ms
-        self.assertAlmostEqual(change("timing_shift", -82), -82, delta=28)
+        self.assertAlmostEqual(change("timing_shift", 83), 83, delta=1)      # three 27.7 ms grid steps, exact
+        self.assertAlmostEqual(change("timing_shift", -83), -83, delta=1)
         follow = [change("short_follow_through", f) for f in (0.2, 0.4, 0.8)]
         self.assertTrue(0 < follow[0] < follow[1] < follow[2])
 
