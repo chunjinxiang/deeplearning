@@ -349,6 +349,30 @@ def load_results(model):
     return json.loads((RESULTS / f"{model}.json").read_text(encoding="utf-8"))
 
 
+def per_player(models, setting="fixed_k10"):
+    """Mean AUC per test player; several result files (e.g. seeds of one model) are averaged per player."""
+    models = [models] if isinstance(models, str) else list(models)
+    table = pd.DataFrame({m: {f["test"]: f["mean_auc"] for f in load_results(m)["settings"][setting]["per_fold"]}
+                          for m in models})
+    return table.mean(axis=1).sort_index()
+
+
+def compare(a, b, setting="fixed_k10", names=None):
+    """Model A vs model B over the test players: mean +/- std of mean AUC and how many players A beats B in.
+
+    a, b: a model name or a list of names (seeds, averaged per player).
+    """
+    names = names or [a if isinstance(a, str) else a[0].rsplit("-seed", 1)[0],
+                      b if isinstance(b, str) else b[0].rsplit("-seed", 1)[0]]
+    players = pd.DataFrame({names[0]: per_player(a, setting), names[1]: per_player(b, setting)})
+    players["difference"] = players[names[0]] - players[names[1]]
+    return {"a": names[0], "b": names[1], "setting": setting,
+            "a_mean": float(players[names[0]].mean()), "a_std": float(players[names[0]].std()),
+            "b_mean": float(players[names[1]].mean()), "b_std": float(players[names[1]].std()),
+            "wins": int((players.difference > 0).sum()), "players_compared": int(len(players)),
+            "per_player": players}
+
+
 # ---------------------------------------------------------------- own-footage split
 
 def shot_source_seconds(shot, ranges):

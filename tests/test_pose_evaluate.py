@@ -106,6 +106,35 @@ class CacheTests(unittest.TestCase):
         np.testing.assert_allclose(random, protocol_random.references[:5], atol=1e-5)
 
 
+class ComparisonTests(unittest.TestCase):
+    def test_per_player_comparison_and_seed_averaging(self):
+        import json
+        import tempfile
+        from pathlib import Path
+
+        def write(folder, name, values):
+            per_fold = [{"test": p, "mean_auc": v} for p, v in values.items()]
+            Path(folder, f"{name}.json").write_text(json.dumps({"settings": {"fixed_k10": {"per_fold": per_fold}}}))
+
+        original = evaluate.RESULTS
+        with tempfile.TemporaryDirectory() as folder:
+            evaluate.RESULTS = Path(folder)
+            try:
+                write(folder, "A-seed0", {"P1": 0.8, "P2": 0.6, "P3": 0.9})
+                write(folder, "A-seed1", {"P1": 0.6, "P2": 0.6, "P3": 0.7})
+                write(folder, "B", {"P1": 0.65, "P2": 0.65, "P3": 0.75})
+                seeds = evaluate.per_player(["A-seed0", "A-seed1"])
+                result = evaluate.compare(["A-seed0", "A-seed1"], "B")
+            finally:
+                evaluate.RESULTS = original
+        self.assertEqual(seeds.round(3).tolist(), [0.7, 0.6, 0.8])
+        self.assertEqual((result["a"], result["b"]), ("A", "B"))
+        self.assertEqual(result["wins"], 2)                                      # P1 and P3
+        self.assertAlmostEqual(result["a_mean"], 0.7)
+        self.assertAlmostEqual(result["b_std"], float(np.std([0.65, 0.65, 0.75], ddof=1)))
+        self.assertEqual(result["per_player"].difference.round(3).tolist(), [0.05, -0.05, 0.05])
+
+
 class MetricTests(unittest.TestCase):
     def info(self, bases=20):
         rows = []
