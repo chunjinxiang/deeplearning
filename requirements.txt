@@ -1,4 +1,4 @@
-﻿# Install once, then select this environment as the notebook kernel.
+ï»¿# Install once, then select this environment as the notebook kernel.
 # For NVIDIA CUDA support, install the PyTorch build documented in README.md.
 ultralytics>=8.3,<9
 numpy>=1.26,<3
@@ -7,5 +7,4 @@ matplotlib>=3.8,<4
 pandas>=2,<3
 PyYAML>=6,<7
 ipykernel>=6,<8
-ipywidgets>=8,<9
 imageio-ffmpeg>=0.6,<1

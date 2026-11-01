@@ -12,7 +12,6 @@ import numpy as np
 from courtvision import camera_alignment as camera
 from courtvision import shot_chart as chart
 from courtvision.core import Detection
-from courtvision.integration_ui import ShotChartSession
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -77,14 +76,6 @@ class IntegrationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             chart.inspect_video(bad)
 
-    def test_upload_both_widget_formats_and_no_overwrite(self):
-        for value in [({"name": "clip.avi", "content": memoryview(b"fixture")},),
-                      {"clip.avi": {"metadata": {"name": "clip.avi"}, "content": b"fixture"}}]:
-            first = chart.store_upload(value, self.root)
-            second = chart.store_upload(value, self.root)
-            self.assertNotEqual(first, second)
-            self.assertEqual(first.read_bytes(), b"fixture")
-            self.assertIn("outputs", first.parts)
 
     def test_config_and_missing_model(self):
         config = chart.load_config(ROOT / "configs/scoring_candidate_v1.json")
@@ -285,16 +276,15 @@ class IntegrationTests(unittest.TestCase):
                                         max_frames=20,progress=lambda _:None)
             self.assertTrue(cached.reused)
             self.assertEqual(cached.shots,result.shots)
-        app = ShotChartSession(self.root)
-        app.video, app.analysis = self.video, result
         cal = camera.make_calibration(self.video, [[70,239],[90,70],[230,70],[250,239]], 10)
         cal.metadata["verified"] = True
-        app.calibrations = [cal]
-        app.align(mode="fixed",fixed_confirmed=True,progress=lambda _:None)
-        rows = app.map()
+        associated = chart.associate_shots(result)
+        targets = {r["location_frame"] for r in associated if r["location_frame"] is not None}
+        alignments = camera.align_video(self.video,[cal],targets,mode="fixed",fixed_confirmed=True,progress=lambda _:None)
+        rows = chart.map_shots(associated,self.video,alignments)
         self.assertEqual(len(rows),len(result.shots))
         self.assertTrue(all(row["mapping_status"] == "mapped" for row in rows),rows)
-        folder, summary = app.export(annotated_frame=0)
+        folder, summary = chart.export_results(self.root,self.video,result,rows,alignments,annotated_frame=0)
         self.assertEqual(summary["shots_mapped"],len(result.shots))
         self.assertTrue((folder/"annotated_frame.png").is_file())
         self.assertTrue((result.directory/"integration_provenance.json").exists())
@@ -304,31 +294,13 @@ class IntegrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"changed after"):
             chart.load_analysis(result.directory,self.video,chart.pipeline.sha256(model),result.metadata["config"],20)
 
-    def test_session_video_change_clears_all_dependent_state(self):
-        self.make_video()
-        app = ShotChartSession(self.root)
-        app.select_video(self.video.path)
-        app.analysis, app.calibrations = self.analysis(), [self.calibration()]
-        app.manual_locations = {"old":"entry"}
-        app.alignments = {5:dict(valid=True)}
-        app.select_video(self.video.path)
-        self.assertIsNone(app.analysis)
-        self.assertEqual(app.calibrations,[])
-        self.assertEqual(app.manual_locations,{})
-        self.assertEqual(app.alignments,{})
 
     def test_alignment_diagnostics_can_run_without_detector_predictions(self):
         self.make_video()
-        app = ShotChartSession(self.root)
-        app.select_video(self.video.path)
         cal = self.calibration(reference=10)
         cal.metadata["verified"] = True
-        app.calibrations = [cal]
-        results = app.align(diagnostic_frames=[5,10,15],progress=lambda _:None)
+        results = camera.align_video(self.video,[cal],[5,10,15],progress=lambda _:None)
         self.assertTrue(all(r["valid"] for r in results.values()))
-        self.assertIsNone(app.analysis)
-        with self.assertRaisesRegex(ValueError,"team pipeline"):
-            app.export()
         with self.assertRaisesRegex(ValueError,"integer frame"):
             camera.align_video(self.video,[cal],[1.5])
 
@@ -346,24 +318,6 @@ class IntegrationTests(unittest.TestCase):
         self.assertFalse(records[5]["valid"])
         self.assertNotIn("H",records[5])
 
-    def test_widget_controls_and_confirmation_invalidation(self):
-        try:
-            import ipywidgets
-        except ImportError:
-            self.skipTest("Optional ipywidgets is not installed.")
-        app = ShotChartSession(self.root)
-        for method in (app.video_controls, app.model_controls, app.analysis_controls,
-                       app.calibration_controls, app.alignment_controls, app.association_controls,
-                       app.chart_controls, app.export_controls):
-            self.assertIsInstance(method(), ipywidgets.Widget)
-        self.make_video()
-        app.select_video(self.video.path)
-        app._controls["segment_end"].value=20
-        app._refresh_controls()
-        self.assertEqual(app._controls["segment_end"].value,20)
-        app.analysis=self.analysis()
-        app._controls["model"].value="another.pt"
-        self.assertIsNone(app.analysis)
 
 
 if __name__ == "__main__":

@@ -9,8 +9,9 @@ from unittest.mock import patch
 import cv2
 import numpy as np
 
-from courtvision import demo_viewer as viewer,shot_chart as chart,camera_alignment as camera
-from courtvision.demo_ui import DemoSession,compatible_analyses
+from courtvision import video_rendering as viewer,shot_chart as chart,camera_alignment as camera
+from courtvision import player_mapping as players
+from courtvision.shot_chart import compatible_analyses
 
 
 class ViewerTests(unittest.TestCase):
@@ -80,9 +81,10 @@ class ViewerTests(unittest.TestCase):
         writer=cv2.VideoWriter(str(self.video.path),cv2.VideoWriter_fourcc(*'MJPG'),30.,(320,240))
         for i in range(4):writer.write(np.full((240,320,3),i*50,np.uint8))
         writer.release();video=chart.inspect_video(self.video.path)
-        bundle=viewer.prepare_bundle(self.root,video,None,[],viewer.empty_reviews(video),frame_count=4,progress=lambda _:None)
+        timeline,records=players.map_players(video,[],{},4)
+        bundle=viewer.prepare_export(self.root,video,timeline,[],progress=lambda _:None)
         self.assertTrue(all(not r['players'] for r in bundle.data['timeline']))
-        self.assertIn('calibration',bundle.data['timeline'][0]['status'])
+        self.assertIn('No reliable',bundle.data['timeline'][0]['status'])
         folder,summary=viewer.export_bundle(bundle,progress=lambda _:None)
         cap=cv2.VideoCapture(str(folder/'video_and_court.mp4'))
         self.assertEqual(int(cap.get(cv2.CAP_PROP_FRAME_COUNT)),154)
@@ -95,7 +97,7 @@ class ViewerTests(unittest.TestCase):
         self.assertEqual(summary['static_summary_duration_seconds'],5)
         self.assertEqual(summary['player_mapping_frames'],0)
         self.assertFalse(summary['live_inference']);self.assertEqual(summary['displayed_outcomes'],{})
-        with self.assertRaises(ValueError):viewer.prepare_bundle(self.root,video,None,[],viewer.empty_reviews(video),frame_count=0)
+        with self.assertRaises(ValueError):viewer.prepare_export(self.root,video,[],[])
 
     def test_saved_outputs_for_another_video_are_never_loaded(self):
         p=self.root/'outputs/integration/run';p.mkdir(parents=True)
@@ -108,18 +110,11 @@ class ViewerTests(unittest.TestCase):
         writer.release();video=chart.inspect_video(self.video.path)
         anchors=[camera.make_calibration(video,[[70,210],[90,70],[230,70],[250,210]],f) for f in (0,3)]
         for cal in anchors:cal.metadata['verified']=True
-        first=viewer.prepare_bundle(self.root,video,None,anchors,viewer.empty_reviews(video),frame_count=4,
-                                    mode='fixed',fixed_confirmed=True,progress=lambda _:None)
+        first=camera.cached_align_video(self.root,video,anchors,4,mode='fixed',fixed_confirmed=True,progress=lambda _:None)
         with patch.object(camera,'align_video',side_effect=AssertionError('Unexpected recomputation')):
-            second=viewer.prepare_bundle(self.root,video,None,list(reversed(anchors)),viewer.empty_reviews(video),
-                                         frame_count=4,mode='fixed',fixed_confirmed=True,progress=lambda _:None)
-        self.assertEqual(first.data['timeline'],second.data['timeline'])
+            second=camera.cached_align_video(self.root,video,list(reversed(anchors)),4,mode='fixed',fixed_confirmed=True,progress=lambda _:None)
+        self.assertEqual(first,second)
 
-    def test_widget_initialization_does_not_analyze(self):
-        app=DemoSession(self.root)
-        with patch.object(chart,'run_analysis',side_effect=AssertionError('unexpected inference')):
-            self.assertIsNotNone(app.dashboard())
-        self.assertEqual(app._controls['detector_mode'].value,'basic_demo')
 
     def test_player_extension_reuses_prefix_preserves_scoring_and_checks_cache(self):
         from courtvision import basic_detector as basic
@@ -132,22 +127,22 @@ class ViewerTests(unittest.TestCase):
         analysis.metadata.update(frames=2,model=str(model),hashes=dict(video=video.sha256,model=chart.pipeline.sha256(model)),
             config=dict(inference=dict(confidence=.1,image_size=1280)),basic_demo={})
         original=copy.deepcopy(analysis.observations);shots=copy.deepcopy(analysis.shots)
-        with self.assertRaisesRegex(ValueError,'Click Run Analysis'):
-            viewer.complete_player_observations(self.root,video,analysis,4)
+        with self.assertRaisesRegex(ValueError,'player detection cell'):
+            players.complete_player_observations(self.root,video,analysis,4)
         with patch.object(basic,'BasicDetector') as detector,patch.object(chart.pipeline,'analyze_video',side_effect=AssertionError('Unexpected scoring')):
             detector.return_value.predict.return_value=[Detection('player',.9,(40,50,80,170)),Detection('ball',.8,(10,20,20,30))]
-            rows=viewer.complete_player_observations(self.root,video,analysis,4,infer_missing=True,progress=lambda _:None)
+            rows=players.complete_player_observations(self.root,video,analysis,4,infer_missing=True,progress=lambda _:None)
             self.assertEqual(detector.return_value.predict.call_count,2)
             self.assertEqual(rows[:2],original)
             self.assertEqual(rows[3]['players'][0]['xyxy'],[40,50,80,170])
             self.assertIsNone(rows[3]['ball_x'])
         self.assertEqual(analysis.observations,original);self.assertEqual(analysis.shots,shots)
         with patch.object(basic,'BasicDetector',side_effect=AssertionError('Unexpected inference')):
-            self.assertEqual(viewer.complete_player_observations(self.root,video,analysis,4,progress=lambda _:None),rows)
+            self.assertEqual(players.complete_player_observations(self.root,video,analysis,4,progress=lambda _:None),rows)
         path=next((self.root/'outputs/integration/player_observations').rglob('observations.json'))
         path.write_text('[]')
-        with self.assertRaisesRegex(ValueError,'Click Run Analysis'):
-            viewer.complete_player_observations(self.root,video,analysis,4)
+        with self.assertRaisesRegex(ValueError,'player detection cell'):
+            players.complete_player_observations(self.root,video,analysis,4)
 
     def test_static_end_card_preserves_both_reviewed_markers(self):
         self.doc['events']=[self.review,{**self.review,'review_id':'manual2','outcome':'made','foot_x':200.}]

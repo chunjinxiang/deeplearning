@@ -109,20 +109,6 @@ def read_frame(video, frame_index):
         cap.release()
 
 
-def store_upload(value, root):
-    """Support FileUpload 7's dict and 8's tuple; never overwrite an existing upload."""
-    entries = list(value.values()) if isinstance(value, dict) else list(value)
-    if len(entries) != 1:
-        raise ValueError("Upload exactly one video; use a local path for large videos.")
-    item = entries[0]
-    name = Path(item.get("name", item.get("metadata", {}).get("name", ""))).name
-    if Path(name).suffix.lower() not in VIDEO_SUFFIXES:
-        raise ValueError("Uploaded file must be MP4, MOV, AVI or MKV.")
-    folder = unique_directory(Path(root) / "outputs/integration/uploads", "upload")
-    destination = folder / name
-    with destination.open("xb") as handle:
-        handle.write(item["content"])
-    return destination
 
 
 def load_config(path):
@@ -511,3 +497,35 @@ def export_results(root, video, analysis, rows, alignments, *, annotated_frame=N
         if not cv2.imwrite(str(folder / "annotated_frame.png"), frame):
             raise OSError("Could not save annotated frame.")
     return folder, summary
+
+
+def compatible_analyses(root, video):
+    """Return verified outputs for this exact video, longest prefix first."""
+    from . import basic_detector as basic
+    candidates=[]
+    for path in (Path(root)/"outputs/integration").rglob("metadata.json"):
+        try:
+            m=json.loads(path.read_text(encoding="utf-8"))
+            if m.get("hashes",{}).get("video")==video.sha256:
+                candidates.append((m["frames"],path.stat().st_mtime,path,m))
+        except (ValueError,KeyError,OSError):
+            continue
+    for _,_,path,m in sorted(candidates,key=lambda x:x[:2],reverse=True):
+        try:
+            if "basic_demo" in m:
+                identity=m["basic_demo"]["identity"]
+                if (identity["pipeline_revision"]!=pipeline_revision()
+                        or identity["adapter_sha256"]!=pipeline.sha256(basic.__file__)):
+                    continue
+                for ref in identity["references"]:basic.validate_reference(ref,video)
+                model=Path(m["model"])
+                if model.is_file() and basic._identity(video,model,m["config"],identity["device"],
+                        m["frames"],identity["references"],identity["ball_crop_recovery"]["enabled"])!=identity:
+                    continue
+                yield basic._load(path.parent,video,m["hashes"]["model"],m["config"],m["frames"],identity)
+            else:
+                model=Path(m["model"])
+                if model.is_file() and pipeline.sha256(model)!=m["hashes"]["model"]:continue
+                yield load_analysis(path.parent,video,m["hashes"]["model"],m["config"],m["frames"])
+        except (ValueError,KeyError,OSError,TypeError):
+            continue

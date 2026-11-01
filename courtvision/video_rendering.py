@@ -1,88 +1,15 @@
-"""Precomputed video/court playback and separately attributed video reviews."""
+"""Standard Python rendering, reviewed-shot provenance and MP4/PNG/CSV export."""
 from pathlib import Path
 from dataclasses import dataclass
 from collections import Counter
-import base64
 import csv
-import hashlib
 import json
 import math
 import subprocess
-
 import cv2
 import numpy as np
-
-from . import shot_chart as chart, camera_alignment as camera
-from .core import Detection
-
-
-def complete_player_observations(root, video, analysis, frame_count, *, device="cpu",
-                                 infer_missing=False, progress=print):
-    """Extend real player detections only; preserve the team's scored analysis."""
-    from . import basic_detector as basic, core
-    if type(frame_count) is not int or not 1 <= frame_count <= video.frames:
-        raise ValueError("Player observation scope must be within the selected video.")
-    if analysis.metadata["hashes"]["video"] != video.sha256:
-        raise ValueError("Player observations belong to a different video.")
-    if len(analysis.observations) >= frame_count:
-        return analysis.observations[:frame_count]
-    mode = "basic_demo" if "basic_demo" in analysis.metadata else "custom"
-    inference = analysis.metadata["config"]["inference"]
-    identity = dict(schema_version=1, video=video.record(), frame_count=frame_count,
-                    model_sha256=analysis.metadata["hashes"]["model"], inference=inference,
-                    device=str(device), detector_mode=mode,
-                    scored_prefix=digest(analysis.observations),
-                    detector_sources={"core":chart.pipeline.sha256(core.__file__),
-                                      "basic":chart.pipeline.sha256(basic.__file__)})
-    folder = Path(root)/"outputs/integration/player_observations"/video.sha256[:16]/digest(identity)
-    observations_path, metadata_path = folder/"observations.json", folder/"metadata.json"
-    if observations_path.is_file() and metadata_path.is_file():
-        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
-        if (metadata.get("identity") == identity
-                and metadata.get("observations_sha256") == chart.pipeline.sha256(observations_path)):
-            rows = json.loads(observations_path.read_text(encoding="utf-8"))
-            if len(rows) == frame_count and all(r["frame"] == f for f,r in enumerate(rows)):
-                progress(f"Restored real player observations for all {frame_count} playback frames.")
-                return rows
-    if not infer_missing:
-        raise ValueError(f"Player observations cover {len(analysis.observations)}/{frame_count} playback frames. "
-                         "Click Run Analysis to complete player detection for this playback scope.")
-    model = Path(analysis.metadata["model"])
-    if not model.is_file() or chart.pipeline.sha256(model) != identity["model_sha256"]:
-        raise ValueError("The original analysis checkpoint is required to extend real player observations.")
-    if chart.pipeline.sha256(video.path) != video.sha256:
-        raise ValueError("Video changed since selection; select it again.")
-    detector_type = basic.BasicDetector if mode == "basic_demo" else core.YOLODetector
-    detector = detector_type(model, inference["confidence"], inference["image_size"], device)
-    rows = list(analysis.observations)
-    cap = cv2.VideoCapture(str(video.path))
-    cap.set(cv2.CAP_PROP_POS_FRAMES, len(rows))
-    try:
-        for f in range(len(rows), frame_count):
-            ok, image = cap.read()
-            if not ok or image.shape[:2] != (video.height, video.width):
-                raise ValueError(f"Cannot decode original source frame {f} for player detection.")
-            detections = detector.predict(image)
-            players = [dict(xyxy=list(d.xyxy), confidence=d.confidence)
-                       for d in detections if d.label == "player"]
-            rows.append(dict(frame=f, time_seconds=f/video.fps, players=players,
-                             ball_x=None, ball_y=None, confidence=None, interpolated=False,
-                             hoop=None, observation_source="real_player_detection_only"))
-            if (f+1)%100 == 0 or f == frame_count-1:
-                progress(f"Player detection: {f+1}/{frame_count} frames (scoring outputs unchanged)")
-    finally:
-        cap.release()
-    folder.mkdir(parents=True, exist_ok=True)
-    chart.json_write(observations_path, rows)
-    chart.json_write(metadata_path, dict(identity=identity, observations_sha256=chart.pipeline.sha256(observations_path),
-        original_scoring_frames=analysis.metadata["frames"], reused_prefix_frames=len(analysis.observations),
-        player_detection_frames=frame_count, ball_tracking_or_scoring_rerun=False))
-    return rows
-
-
-def digest(value):
-    return hashlib.sha256(json.dumps(value,sort_keys=True,allow_nan=False).encode()).hexdigest()
-
+from . import shot_chart as chart
+from .player_mapping import digest, mapping_coverage
 
 def prediction_key(shot):
     return digest({k:shot.get(k) for k in ("shot_id","start_frame","end_frame","release_frame","outcome")})
@@ -143,22 +70,6 @@ def load_reviews(root, video):
         except (ValueError,KeyError,TypeError,OSError):
             continue
     return empty_reviews(video)
-
-
-def map_contact(x, y, alignment):
-    if not alignment.get("valid"):
-        return None
-    try:
-        H = np.asarray(alignment["H"])
-        point = chart.image_to_court(x,y,H)
-        nearby = [chart.image_to_court(x+dx,y+dy,H) for dx,dy in ((3,0),(-3,0),(0,3),(0,-3))]
-        c = chart.get_court_settings()
-        if (np.isfinite(point).all() and 0<=point[0]<=c["width"] and 0<=point[1]<=c["length"]
-                and max(np.linalg.norm(np.asarray(p)-point) for p in nearby)<=1):
-            return [float(point[0]),float(point[1])]
-    except (ValueError,np.linalg.LinAlgError):
-        pass
-    return None
 
 
 def map_events(video, analysis, document, alignments):
@@ -313,98 +224,30 @@ def ensure_proxy(root,video,count,progress=print):
 
 
 @dataclass
-class DemoBundle:
+class RenderBundle:
     directory: Path
     data: dict
     rows: list
     proxy: Path
 
 
-def prepare_bundle(root,video,analysis,calibrations,document,*,frame_count=None,mode="dynamic",
-                   fixed_confirmed=False,player_observations=None,progress=print):
-    count=frame_count if frame_count is not None else (analysis.metadata["frames"] if analysis else min(300,video.frames))
-    if type(count) is not int or not 1<=count<=video.frames:
-        raise ValueError("Playback frame count is outside this video.")
-    if chart.pipeline.sha256(video.path)!=video.sha256:
-        raise ValueError("Video changed since selection; select it again before playback/export.")
-    validate_reviews(document,video)
-    observations=player_observations if player_observations is not None else (analysis.observations if analysis else [])
-    if player_observations is not None and (len(observations)<count or any(r["frame"]!=f for f,r in enumerate(observations))):
-        raise ValueError("Player observations must cover every playback frame in original frame order.")
-    by_frame={r["frame"]:r for r in observations}
-    calibrations=sorted(calibrations,key=lambda c:(c.reference_frame,c.identifier))
-    for cal in calibrations:camera.validate_for_video(cal,video)
-    identity=dict(video_sha256=video.sha256,count=count,observations=digest(observations),
-                  calibrations=[dict(H=c.H.tolist(),metadata=c.metadata) for c in calibrations],
-                  mode=mode,fixed_confirmed=fixed_confirmed,camera_source=chart.pipeline.sha256(camera.__file__))
-    cache=Path(root)/"outputs/integration/viewer_alignment"/video.sha256[:16]/(digest(identity)+".json")
-    if cache.exists():
-        alignments={int(k):v for k,v in json.loads(cache.read_text())["alignments"].items()}
-    else:
-        alignments=camera.align_video(video,calibrations,range(count),observations,
-                                      mode=mode,fixed_confirmed=fixed_confirmed,progress=progress)
-        cache.parent.mkdir(parents=True,exist_ok=True)
-        chart.json_write(cache,dict(identity=identity,alignments={str(k):v for k,v in alignments.items()}))
-    timeline=[]
-    for f in range(count):
-        alignment=alignments[f]
-        observation=by_frame.get(f)
-        mapped=[]
-        if observation:
-            for index,p in enumerate(observation["players"]):
-                if p["confidence"]<.25:continue
-                foot=Detection("player",p["confidence"],tuple(p["xyxy"])).floor_contact
-                court=map_contact(*foot,alignment)
-                if court is not None:
-                    mapped.append(dict(index=index,foot=list(foot),court=court,box=p["xyxy"],confidence=p["confidence"]))
-        status=("Court calibration/alignment unavailable: "+alignment.get("reason","") if not alignment.get("valid")
-                else "No player observations for this frame" if observation is None
-                else "No player ground contacts map into this half court" if not mapped
-                else f"{len(mapped)} mapped player observations; frame-local labels")
-        boxes=[dict(index=i,box=p["xyxy"],confidence=p["confidence"],
-                    foot=list(Detection("player",p["confidence"],tuple(p["xyxy"])).floor_contact))
-               for i,p in enumerate(observation["players"])] if observation else []
-        timeline.append(dict(frame=f,time_seconds=f/video.fps,players=mapped,
-                             player_boxes=boxes,alignment=alignment,status=status))
-    rows=map_events(video,analysis,document,alignments)
-    canvas=CourtCanvas()
-    ok,png=cv2.imencode(".png",canvas.image)
-    if not ok:raise RuntimeError("Cannot encode court background.")
-    proxy=ensure_proxy(root,video,count,progress)
-    data=dict(video=video.record(),frame_count=count,analyzed_frames=analysis.metadata["frames"] if analysis else 0,
-              player_observation_frames=min(count,len(observations)),
-              timeline=timeline,events=rows,reviews=document,court_transform=canvas.transform,
-              court_background="data:image/png;base64,"+base64.b64encode(png).decode(),
-              pipeline_outputs=str(analysis.directory) if analysis else None,
-              status="Precomputed analysis; no live inference. R = reviewed, A = automatic. Preview is silent.")
-    folder=chart.unique_directory(Path(root)/"outputs/integration/viewers",video.path.stem)
-    chart.json_write(folder/"timeline.json",data)
-    html=Path(__file__).with_name("demo_viewer.html").read_text(encoding="utf-8")
-    payload=json.dumps(data,allow_nan=False).replace("<","\\u003c")
-    html=html.replace("__DATA__",payload).replace("__VIDEO__",base64.b64encode(proxy.read_bytes()).decode())
-    (folder/"viewer.html").write_text(html,encoding="utf-8")
-    progress(f"Viewer ready: {sum(bool(r['players']) for r in timeline)}/{count} frames with mapped players")
-    return DemoBundle(folder,data,rows,proxy)
-
-
-def frame_ranges(frames):
-    ranges=[]
-    for f in sorted(set(frames)):
-        if ranges and f==ranges[-1][1]+1:ranges[-1][1]=f
-        else:ranges.append([f,f])
-    return ranges
-
-
-def mapping_coverage(data):
-    timeline=data["timeline"]
-    return dict(source_video_frames=data["frame_count"],
-        player_observation_frames=data.get("player_observation_frames",data["analyzed_frames"]),
-        player_detection_frames=sum(bool(t["player_boxes"]) for t in timeline),
-        player_mapping_frames=sum(bool(t["players"]) for t in timeline),
-        mapped_player_observations=sum(len(t["players"]) for t in timeline),
-        valid_alignment_frames=sum(t["alignment"].get("valid",False) for t in timeline),
-        unmapped_frame_ranges=frame_ranges(t["frame"] for t in timeline if not t["players"]),
-        alignment_failure_ranges=frame_ranges(t["frame"] for t in timeline if not t["alignment"].get("valid",False)))
+def prepare_export(root, video, timeline, rows, *, analysis=None, reviews=None, progress=print):
+    count = len(timeline)
+    if not 1 <= count <= video.frames or any(t["frame"] != f for f,t in enumerate(timeline)):
+        raise ValueError("Render timeline must contain ordered original frames starting at zero.")
+    if chart.pipeline.sha256(video.path) != video.sha256:
+        raise ValueError("Video changed after selection; rerun from the video-loading cell.")
+    document = reviews if reviews is not None else empty_reviews(video)
+    validate_reviews(document, video)
+    data = dict(video=video.record(), frame_count=count,
+        analyzed_frames=analysis.metadata["frames"] if analysis else 0,
+        player_observation_frames=sum(t.get("observation_available", False) for t in timeline),
+        timeline=timeline, events=rows, reviews=document,
+        pipeline_outputs=str(analysis.directory) if analysis else None)
+    folder = chart.unique_directory(Path(root)/"outputs/integration/notebook_exports", video.path.stem)
+    chart.json_write(folder/"timeline.json", data)
+    proxy = ensure_proxy(root, video, count, progress)
+    return RenderBundle(folder, data, rows, proxy)
 
 
 def final_summary_frame(data,rows,canvas):
@@ -429,7 +272,7 @@ def final_summary_frame(data,rows,canvas):
     return frame
 
 
-def export_bundle(bundle,progress=print):
+def export_bundle(bundle,progress=print, *, player_records=()):
     data=bundle.data
     folder=chart.unique_directory(bundle.directory,"export")
     rows=bundle.rows
@@ -440,6 +283,12 @@ def export_bundle(bundle,progress=print):
     with (folder/"mapped_shots.csv").open("w",newline="",encoding="utf-8") as f:
         writer=csv.DictWriter(f,fieldnames=fields,extrasaction="ignore");writer.writeheader();writer.writerows(rows)
     chart.json_write(folder/"reviewed_shots.json",data["reviews"])
+    player_fields = ["video_sha256", "frame", "time_seconds", "player_index", "confidence",
+                     "foot_x", "foot_y", "court_x", "court_y", "mapping_status", "exclusion_reason",
+                     "calibration_id", "alignment_status", "alignment_inliers", "alignment_error_px"]
+    with (folder/"mapped_players.csv").open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=player_fields)
+        writer.writeheader(); writer.writerows(player_records)
     canvas=CourtCanvas()
     final=canvas.render(data["frame_count"]-1,{},rows)
     final=cv2.copyMakeBorder(final,55,45,0,0,cv2.BORDER_CONSTANT,value=(245,245,245))
@@ -480,3 +329,5 @@ def export_bundle(bundle,progress=print):
         live_inference=False,audio=False,pipeline_outputs=data["pipeline_outputs"])
     chart.json_write(folder/"summary.json",summary)
     return folder,summary
+
+

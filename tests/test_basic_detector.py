@@ -12,7 +12,6 @@ import numpy as np
 
 from courtvision import basic_detector as basic, shot_chart as chart, camera_alignment as camera
 from courtvision.core import Detection, ALIASES, BallTracker
-from courtvision.integration_ui import ShotChartSession
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -177,16 +176,14 @@ class BasicDetectorTests(unittest.TestCase):
         cached = self.run_fixture(video,ref)
         self.assertTrue(cached.reused)
         self.assertEqual(cached.shots,result.shots)
-        app = ShotChartSession(self.root)
-        app.video,app.analysis = video,result
         cal = camera.make_calibration(video,[[70,239],[90,70],[230,70],[250,239]],0)
         cal.metadata["verified"] = True
-        app.calibrations = [cal]
-        app.associate()
-        app.align(mode="dynamic",progress=lambda _:None)
-        rows = app.map()
+        associated = chart.associate_shots(result)
+        targets = {r["location_frame"] for r in associated if r["location_frame"] is not None}
+        alignments = camera.align_video(video,[cal],targets,result.observations,progress=lambda _:None)
+        rows = chart.map_shots(associated,video,alignments)
         self.assertTrue(all(r["mapping_status"] == "mapped" for r in rows),rows)
-        folder,summary = app.export()
+        folder,summary = chart.export_results(self.root,video,result,rows,alignments)
         self.assertGreater(summary["shots_mapped"],0)
         for name in ("shot_chart.png","mapped_shots.csv","run_summary.json"):
             self.assertTrue((folder/name).is_file())
@@ -222,22 +219,6 @@ class BasicDetectorTests(unittest.TestCase):
         self.assertEqual(diagnostics["zero_event_reason"],"no_sports_ball_detections")
         self.assertEqual(diagnostics["base_detection_counts"],{"player":20})
 
-    def test_widgets_modes_and_video_switch_clear_hoops_and_analysis(self):
-        app = ShotChartSession(self.root)
-        app.model_controls()
-        app.hoop_controls()
-        app._controls["model"].value = "my_custom.pt"
-        app._controls["detector_mode"].value = "basic_demo"
-        self.assertEqual(app._controls["model"].value,"notebooks/analytics/yolo11n.pt")
-        app._controls["detector_mode"].value = "custom"
-        self.assertEqual(app._controls["model"].value,"my_custom.pt")
-        video = self.video()
-        app.select_video(video.path)
-        app.add_hoop([100,100,140,110],mode="fixed",confirmed=True,fixed_confirmed=True)
-        self.assertEqual(len(app.hoop_references),1)
-        app.select_video(video.path)
-        self.assertEqual(app.hoop_references,[])
-        self.assertIsNone(app.analysis)
 
     def test_crop_native_coordinates_are_offset_once_without_changing_full_frame_options(self):
         class Tensor:

@@ -1,6 +1,7 @@
 """Reviewed half-court anchors and conservative, bidirectional planar alignment."""
 from dataclasses import dataclass
 from pathlib import Path
+import json
 import uuid
 
 import cv2
@@ -30,6 +31,124 @@ def canonical_paint():
     left, right = (c["width"]-c["paint_width"])/2, (c["width"]+c["paint_width"])/2
     return np.float32([[left, 0], [left, c["free_throw_y"]],
                        [right, c["free_throw_y"]], [right, 0]])
+
+
+def geometry_report(calibration, checks=None, *, tolerance_m=.6):
+    """Check independent, visually identified court marks, not the four fitted corners.
+
+    Arc residuals measure distance to the known circle; point checks use court_xy.
+    These are annotation/model consistency checks, not surveyed position accuracy.
+    """
+    checks = calibration.metadata.get("court_checks", []) if checks is None else checks
+    c = get_court_settings()
+    samples = []
+    for check in checks:
+        image_xy = np.asarray(check["image_xy"], dtype=float)
+        resolution = calibration.metadata["image_resolution"]
+        if (image_xy.shape != (2,) or not np.isfinite(image_xy).all() or np.any(image_xy < 0)
+                or np.any(image_xy >= [resolution["width"], resolution["height"]])):
+            raise ValueError("Independent checks must use finite original-resolution image pixels.")
+        if min(np.linalg.norm(image_xy-p) for p in calibration.metadata["source_points"]) < 2:
+            raise ValueError("A fitted calibration corner is not an independent geometry check.")
+        xy = _project([check["image_xy"]], calibration.H)[0]
+        kind = check["kind"]
+        if kind == "point":
+            error = np.linalg.norm(xy-np.asarray(check["court_xy"]))
+        elif kind in {"free_throw_arc", "three_point_arc", "no_charge_arc"}:
+            y = c["free_throw_y"] if kind == "free_throw_arc" else c["hoop_y"]
+            radius = c[{"free_throw_arc":"free_throw_radius", "three_point_arc":"three_point_radius",
+                        "no_charge_arc":"no_charge_radius"}[kind]]
+            error = abs(np.linalg.norm(xy-[c["width"]/2,y])-radius)
+            if xy[1] < y:
+                error = max(error, y-xy[1])
+        else:
+            raise ValueError(f"Unknown independent court check: {kind}")
+        samples.append(dict(label=check.get("label",kind), kind=kind,
+                            image_xy=check["image_xy"], court_xy=xy.tolist(), error_m=float(error)))
+    errors = [r["error_m"] for r in samples]
+    supported = len({tuple(r["image_xy"]) for r in samples}) >= 3 and len({r["kind"] for r in samples}) >= 2
+    passed = supported and max(errors) <= tolerance_m
+    return dict(passed=bool(passed), samples=samples, tolerance_m=tolerance_m,
+                maximum_error_m=max(errors) if errors else None,
+                median_error_m=float(np.median(errors)) if errors else None,
+                reason="" if passed else "Need at least three independent checks on two court features, all within tolerance.")
+
+
+def geometry_checked_calibrations(root, video):
+    """Return only saved anchors with independent geometric evidence; report others."""
+    accepted, excluded = [], []
+    for label,path in discover_calibrations(root, video):
+        if not label.startswith("Verified:"):
+            excluded.append(dict(path=path, reason="legacy_reference_needs_frame_and_geometry_review"))
+            continue
+        cal = load_reviewed_calibration(path, video)
+        try:
+            report = geometry_report(cal)
+        except ValueError as exc:
+            excluded.append(dict(path=path, reference_frame=cal.reference_frame, reason=str(exc)))
+            continue
+        if cal.metadata.get("geometry_reviewed") is True and report["passed"]:
+            accepted.append(cal)
+        else:
+            excluded.append({**report, "path":path, "reference_frame":cal.reference_frame,
+                             "reason":"independent_court_geometry_not_verified: "+report["reason"]})
+    return sorted(accepted, key=lambda c:(c.reference_frame,c.identifier)), excluded
+
+
+def court_polylines():
+    c = get_court_settings();w,l = c["width"],c["length"]
+    paint = canonical_paint()
+    lines = [np.array([[0,0],[0,l],[w,l],[w,0],[0,0]]), np.vstack([paint,paint[0]])]
+    for y,r in [(c["free_throw_y"],c["free_throw_radius"]), (c["hoop_y"],c["no_charge_radius"])]:
+        theta = np.linspace(0,np.pi,100)
+        lines.append(np.column_stack([w/2+r*np.cos(theta),y+r*np.sin(theta)]))
+    theta = np.linspace(np.arccos((w/2-c["corner_offset"])/c["three_point_radius"]),
+                        np.arccos((c["corner_offset"]-w/2)/c["three_point_radius"]),160)
+    arc = np.column_stack([w/2+c["three_point_radius"]*np.cos(theta),c["hoop_y"]+c["three_point_radius"]*np.sin(theta)])
+    lines.append(np.vstack([[w-c["corner_offset"],0],arc,[c["corner_offset"],0]]))
+    return lines
+
+
+def plot_court_overlay(video, frame, H, ax):
+    """Back-project court lines into the original frame; image coordinates stay native."""
+    image = read_frame(video,frame)
+    ax.imshow(cv2.cvtColor(image,cv2.COLOR_BGR2RGB))
+    inverse = np.linalg.inv(H)
+    for line in court_polylines():
+        try:
+            points = _project(line,inverse)
+            ax.plot(points[:,0],points[:,1],color="cyan",linewidth=1,alpha=.85)
+        except ValueError:
+            continue
+    ax.set(xlim=(0,video.width),ylim=(video.height,0),xlabel="Original x (pixels)",ylabel="Original y (pixels)",
+           title=f"Frame {frame}: cyan model / actual court lines")
+    return ax
+
+
+def cached_align_video(root, video, calibrations, frame_count, observations=(), *, mode="dynamic",
+                       fixed_confirmed=False, progress=print):
+    from .player_mapping import digest
+    from .shot_chart import pipeline, json_write
+    calibrations = sorted(calibrations,key=lambda c:(c.reference_frame,c.identifier))
+    for cal in calibrations:
+        validate_for_video(cal,video)
+    identity = dict(video=video.record(), count=frame_count, observations=digest(observations),
+                    calibrations=[dict(H=c.H.tolist(),metadata=c.metadata) for c in calibrations],
+                    mode=mode, fixed_confirmed=fixed_confirmed, camera_source=pipeline.sha256(__file__))
+    path = Path(root)/"outputs/integration/notebook_alignment"/video.sha256[:16]/(digest(identity)+".json")
+    if path.exists():
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        if saved.get("identity") == identity and saved.get("alignment_sha256") == digest(saved["alignments"]):
+            result = {int(k):v for k,v in saved["alignments"].items()}
+            if set(result) == set(range(frame_count)):
+                progress(f"Restored alignment for {frame_count} source frames.")
+                return result
+    result = align_video(video,calibrations,range(frame_count),observations,mode=mode,
+                         fixed_confirmed=fixed_confirmed,progress=progress)
+    rows = {str(k):v for k,v in result.items()}
+    path.parent.mkdir(parents=True,exist_ok=True)
+    json_write(path,dict(identity=identity,alignments=rows,alignment_sha256=digest(rows)))
+    return result
 
 
 def make_calibration(video, points, reference_frame, *, start_frame=0, end_frame=None,
