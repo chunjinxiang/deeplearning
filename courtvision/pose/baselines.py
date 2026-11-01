@@ -97,6 +97,15 @@ class AngleDTW(evaluate.Scorer):
 
 # ---------------------------------------------------------------- PCA + Mahalanobis
 
+def mahalanobis(queries, references):
+    """Mahalanobis distance of feature vectors [n, d] to the mean of references [k, d], with a
+    Ledoit-Wolf shrinkage covariance of the references."""
+    from sklearn.covariance import LedoitWolf
+    covariance = LedoitWolf().fit(references)
+    difference = queries - references.mean(axis=0)
+    return np.sqrt(np.einsum("ni,ij,nj->n", difference, covariance.precision_, difference))
+
+
 class PCAMahalanobis(evaluate.Scorer):
     name = "B2-PCA-Mahalanobis"
     candidates = (5, 10, 20, 40, 60, 80, 120, 160, 200, 240)
@@ -123,11 +132,7 @@ class PCAMahalanobis(evaluate.Scorer):
         return self.project(sequences)
 
     def score(self, queries, references):
-        from sklearn.covariance import LedoitWolf
-        r = self.project(references)
-        covariance = LedoitWolf().fit(r)
-        difference = self.project(queries) - r.mean(axis=0)
-        return np.sqrt(np.einsum("ni,ij,nj->n", difference, covariance.precision_, difference))
+        return mahalanobis(self.project(queries), self.project(references))
 
     @property
     def parameters(self):

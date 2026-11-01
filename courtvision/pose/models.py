@@ -8,7 +8,12 @@ embedding. A 2-layer projection head (``head``) is used only by the contrastive 
 ``EncoderScorer`` trains an encoder per fold with ``train.train_encoder`` and scores a query as the
 mean cosine distance of its embedding to the 3 nearest reference embeddings.
 
+Training variants (``VARIANTS``; pose_02 section 2.2) change only the objective of the same CNN:
+single-player batches and/or masked motion modelling (``MaskedTemporalCNN``); each is scored with
+cosine kNN and with Mahalanobis distance (``scoring``), on the same checkpoints.
+
 Usage: python -m courtvision.pose.models v1 [--lambda-id 0 0.25] [--seeds 0 1 2] [--reuse]
+       python -m courtvision.pose.models objectives [--variants ...] [--seeds 0 1 2]
 """
 import argparse
 import json
@@ -19,7 +24,7 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
-from courtvision.pose import datasets, evaluate, train
+from courtvision.pose import baselines, datasets, evaluate, train
 
 
 class ResidualBlock(nn.Module):
@@ -97,17 +102,41 @@ class MaskedTemporalCNN(TemporalCNN):
 MODELS = {"v1-tcnn": TemporalCNN, "tcnn-masked": MaskedTemporalCNN}
 
 
+# Training variants compared in pose_02 section 2.2: run name -> (architecture, training configuration).
+VARIANTS = {
+    "v1-tcnn-lid0": ("v1-tcnn", train.TrainConfig()),
+    "v1-tcnn-lid0.25": ("v1-tcnn", train.TrainConfig(lambda_id=0.25)),
+    "e2-single": ("v1-tcnn", train.TrainConfig(batching="single_player")),
+    "e3-mask-nce0": ("tcnn-masked", train.TrainConfig(objective="masked", lambda_nce=0.0)),
+    "e3-mask-nce0.5": ("tcnn-masked", train.TrainConfig(objective="masked", lambda_nce=0.5)),
+    "e4-single-mask-nce0.5": ("tcnn-masked", train.TrainConfig(objective="masked", lambda_nce=0.5,
+                                                               batching="single_player")),
+}
+SCORINGS = {"cosine": "", "mahalanobis": "-maha"}           # result-name suffix per score
+
+
 class EncoderScorer(evaluate.Scorer):
-    """Trains ``architecture`` per fold (contrastive, online virtual cameras) and scores by embedding distance."""
+    """Trains ``architecture`` per fold (online virtual cameras) and scores by embedding distance.
+
+    scoring "cosine": mean cosine distance to the 3 nearest references; "mahalanobis": distance to the
+    reference mean with a shrinkage covariance of the reference embeddings (``baselines.mahalanobis``).
+    """
     nearest = 3
 
-    def __init__(self, architecture="v1-tcnn", lambda_id=0.0, seed=0, config=None, device=None, reuse=False):
-        self.architecture, self.training_seed, self.reuse = architecture, seed, reuse
+    def __init__(self, architecture="v1-tcnn", lambda_id=0.0, seed=0, config=None, device=None, reuse=False,
+                 scoring="cosine", run_name=None):
+        self.architecture, self.training_seed, self.reuse, self.scoring = architecture, seed, reuse, scoring
         self.config = config or train.TrainConfig(lambda_id=lambda_id)
-        self.run_name = f"{architecture}-lid{self.config.lambda_id:g}"          # run directory under train.RUNS
-        self.name = f"{self.run_name}-seed{seed}"
+        self.run_name = run_name or f"{architecture}-lid{self.config.lambda_id:g}"   # run directory under train.RUNS
+        self.name = f"{self.run_name}{SCORINGS[scoring]}-seed{seed}"
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.model = None
+
+    @classmethod
+    def from_variant(cls, variant, seed=0, scoring="cosine", reuse=False, device=None):
+        architecture, config = VARIANTS[variant]
+        return cls(architecture, seed=seed, config=config, device=device, reuse=reuse, scoring=scoring,
+                   run_name=variant)
 
     def fit(self, train_sequences, metadata, validation=None):
         """Uses the training players in ``metadata`` and the validation player; the given 2D views are not
@@ -148,6 +177,8 @@ class EncoderScorer(evaluate.Scorer):
         return np.concatenate(out)
 
     def score(self, queries, references):
+        if self.scoring == "mahalanobis":
+            return baselines.mahalanobis(self.embed(queries), self.embed(references))
         distance = 1.0 - self.embed(queries) @ self.embed(references).T          # cosine distance (unit vectors)
         return np.sort(distance, axis=1)[:, :min(self.nearest, len(references))].mean(axis=1)
 
@@ -158,19 +189,26 @@ class EncoderScorer(evaluate.Scorer):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("architecture", choices=["v1"])
-    parser.add_argument("--lambda-id", type=float, nargs="+", default=[0.0, 0.25])
+    parser.add_argument("command", choices=["v1", "objectives"])
+    parser.add_argument("--lambda-id", type=float, nargs="+", default=[0.0, 0.25], help="v1 only")
+    parser.add_argument("--variants", nargs="+", choices=list(VARIANTS), help="objectives only; default: all")
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     parser.add_argument("--reuse", action="store_true", help="evaluate the saved checkpoints without training")
     args = parser.parse_args()
-    print("Parameters:", TemporalCNN().parameter_counts(), flush=True)
-    for lambda_id in args.lambda_id:
-        for seed in args.seeds:
-            scorer = EncoderScorer("v1-tcnn", lambda_id, seed, reuse=args.reuse)
-            results = evaluate.evaluate(scorer)
-            for setting, s in results["settings"].items():
-                print(f"{results['model']:24s} {setting:10s} mean AUC {s['mean_auc']['value']:.3f} "
-                      f"identity {s['identity']['value']:.3f} make/miss {s['make_miss_auc']['value']:.3f}", flush=True)
+    print("Parameters:", {name: model().parameter_counts() for name, model in MODELS.items()}, flush=True)
+    if args.command == "v1":
+        scorers = [EncoderScorer("v1-tcnn", lambda_id, seed, reuse=args.reuse)
+                   for lambda_id in args.lambda_id for seed in args.seeds]
+    else:                       # every variant x seed x score; Mahalanobis reuses the cosine run's checkpoint
+        scorers = [EncoderScorer.from_variant(variant, seed, scoring,
+                                              reuse=args.reuse or variant.startswith("v1") or scoring != "cosine")
+                   for variant in args.variants or VARIANTS for seed in args.seeds for scoring in SCORINGS]
+    for scorer in scorers:
+        results = evaluate.evaluate(scorer)
+        for setting, s in results["settings"].items():
+            print(f"{results['model']:30s} {setting:10s} mean AUC {s['mean_auc']['value']:.3f} "
+                  f"validation {np.mean([f['validation_auc']['fixed'] for f in results['folds']]):.3f} "
+                  f"identity {s['identity']['value']:.3f} make/miss {s['make_miss_auc']['value']:.3f}", flush=True)
 
 
 if __name__ == "__main__":

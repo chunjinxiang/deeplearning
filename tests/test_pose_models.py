@@ -59,6 +59,20 @@ class ScorerTests(unittest.TestCase):
         self.assertEqual(scorer.name, "v1-tcnn-lid0-seed0")
         self.assertEqual(models.EncoderScorer(lambda_id=0.25, seed=2).name, "v1-tcnn-lid0.25-seed2")
 
+    def test_mahalanobis_scoring_and_variant_names(self):
+        from courtvision.pose import baselines
+        scorer = models.EncoderScorer(seed=1, device="cpu", scoring="mahalanobis")
+        scorer.model = models.TemporalCNN().eval()
+        rng = np.random.default_rng(0)
+        references, queries = rng.normal(size=(10, 48, 17, 3)), rng.normal(size=(4, 48, 17, 3))
+        expected = baselines.mahalanobis(scorer.embed(queries), scorer.embed(references))
+        np.testing.assert_allclose(scorer.score(queries, references), expected, rtol=1e-6)
+        self.assertEqual(scorer.name, "v1-tcnn-lid0-maha-seed1")
+        variant = models.EncoderScorer.from_variant("e4-single-mask-nce0.5", seed=2, scoring="mahalanobis")
+        self.assertEqual((variant.name, variant.run_name), ("e4-single-mask-nce0.5-maha-seed2", "e4-single-mask-nce0.5"))
+        self.assertEqual((variant.config.batching, variant.config.objective), ("single_player", "masked"))
+        self.assertEqual(models.EncoderScorer.from_variant("v1-tcnn-lid0", seed=0).name, "v1-tcnn-lid0-seed0")
+
     def test_reuse_loads_checkpoint_and_training_time(self):
         import tempfile
         from pathlib import Path
