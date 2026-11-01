@@ -32,6 +32,7 @@ Basketball is the main application. Rehabilitation exercise data is used only as
 | Own footage, about 1 hour | About 400-500 shots, 2 players: red (right-handed), navy (left-handed). 4K, 30 fps | Real 2D domain; adaptation; own-footage tests |
 | Unlabelled own shots | Shots found by the pose-only shot detector in the full recordings (`IMG_3110.MOV`, `IMG_3111.MOV`), excluding the time ranges of labelled clips (± 2 s). Player from torso hue; no outcome. Listed in `data/pose/unlabelled_index.csv` | Self-supervised pre-training and adaptation only; **never** for outcome or make/miss analysis |
 | Rehab-Pile (UI-PRMD first; one more dataset only if time allows) | Correct/incorrect repetitions, quality scores | Scalability evidence (Tier 2) |
+| Basketball-51 (NBA broadcast, many players, jump shots) | Pose-extracted 2- and 3-point clips | Planned Tier 2 experiment after the Tier 1 transformer works: self-supervised pre-training only, run as an ablation (pre-training with vs without it) |
 
 Rules:
 - Raw data lives in `data/raw/` (git-ignored). Commit only small manifests, splits and
@@ -39,6 +40,12 @@ Rules:
 - Always use the trial's real `time` values (frame rates differ between sessions).
 - Splits are by **player** (leave-one-player-out), never random by trial. Fit normalisation on
   training players only.
+- Own-footage split (`data/pose/splits_own.json`): **own test** = the training-eligible shots of
+  `same_session_holdout_v1` and `practice_mlp_test_v1` (the clips the shooting side also uses as
+  test; IMG_3111 1020-1200 s and IMG_3110 375-555 s). **Own adaptation** = all other
+  training-eligible labelled shots plus the mined unlabelled shots, excluding anything inside the
+  test clips' time ranges (± 2 s). The own test is used only for final own-footage results, never
+  for decisions.
 - Shot windows and outcomes for own footage come from the shooting pipeline via a shared CSV
   (`data/pose/shot_index.csv`: video, start/end frame, release frame, outcome, outcome source,
   shooter box). Pose code reads only that file.
