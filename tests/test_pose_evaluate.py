@@ -62,6 +62,50 @@ class ProtocolTests(unittest.TestCase):
         self.assertFalse(np.allclose(fixed.references, random.references))
 
 
+class CacheTests(unittest.TestCase):
+    def test_cached_protocol_round_trip(self):
+        import tempfile
+        from pathlib import Path
+        sequences, metadata = synthetic_spl()
+        original_cache, original_magnitudes = evaluate.PROTOCOL_CACHE, evaluate.faults.MAGNITUDES
+        with tempfile.TemporaryDirectory() as folder:
+            evaluate.PROTOCOL_CACHE = Path(folder)
+            evaluate.faults.MAGNITUDES = MAGNITUDES
+            try:
+                built = evaluate.cached_protocol("P0001", "random", (sequences, metadata))
+                loaded = evaluate.cached_protocol("P0001", "random", (sequences, metadata))   # from the file
+            finally:
+                evaluate.PROTOCOL_CACHE, evaluate.faults.MAGNITUDES = original_cache, original_magnitudes
+        np.testing.assert_allclose(loaded.queries, built.queries, atol=1e-5)
+        self.assertEqual(loaded.reference_trials, built.reference_trials)
+        pd.testing.assert_frame_equal(loaded.info.reset_index(drop=True), built.info, check_dtype=False)
+
+    def test_identity_references_share_the_test_players_camera_when_fixed(self):
+        import tempfile
+        from pathlib import Path
+        spl = synthetic_spl()
+        sequences, metadata = spl
+        original_cache, original_magnitudes = evaluate.PROTOCOL_CACHE, evaluate.faults.MAGNITUDES
+        with tempfile.TemporaryDirectory() as folder:
+            evaluate.PROTOCOL_CACHE = Path(folder)
+            evaluate.faults.MAGNITUDES = MAGNITUDES
+            try:
+                other = evaluate.identity_references("P0002", "P0001", "fixed", spl, k=5)
+                own = evaluate.identity_references("P0001", "P0001", "fixed", spl, k=5)
+                protocol_other = evaluate.cached_protocol("P0002", "fixed", spl)
+                protocol_own = evaluate.cached_protocol("P0001", "fixed", spl)
+                random = evaluate.identity_references("P0002", "P0001", "random", spl, k=5)
+                protocol_random = evaluate.cached_protocol("P0002", "random", spl)
+            finally:
+                evaluate.PROTOCOL_CACHE, evaluate.faults.MAGNITUDES = original_cache, original_magnitudes
+        camera = evaluate.fixed_camera("P0001")
+        expected = [evaluate.view(sequences[i], metadata.loc[i], camera) for i in protocol_other.reference_trials[:5]]
+        np.testing.assert_allclose(other, expected, atol=1e-9)                  # P0002 seen through P0001's camera
+        self.assertFalse(np.allclose(other, protocol_other.references[:5]))     # not through P0002's own camera
+        np.testing.assert_allclose(own, protocol_own.references[:5], atol=1e-5)
+        np.testing.assert_allclose(random, protocol_random.references[:5], atol=1e-5)
+
+
 class MetricTests(unittest.TestCase):
     def info(self, bases=20):
         rows = []

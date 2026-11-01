@@ -15,7 +15,9 @@ SPL protocol, per leave-one-player-out fold (``data/pose/splits_lopo.json``):
   seeded camera per shot; faulted copies use their base shot's camera, so only the fault differs.
 - Metrics: AUC clean vs faulted per fault and magnitude; mean AUC = mean over faults of each
   fault's mean over magnitudes; Spearman between |magnitude| (0 = clean) and score per fault;
-  identity accuracy (test player's clean queries vs k references of each of the 5 players);
+  identity accuracy (test player's clean queries vs k references of each of the 5 players; in the
+  "fixed" condition every player's references are seen through the test player's camera, as on one
+  tripod, so the camera cannot give the player away);
   make/miss AUC (missed = positive) of the clean scores. Values are averaged over folds; 95% CIs
   come from bootstrapping base shots (a shot together with its faulted copies) within each fold.
 
@@ -136,6 +138,21 @@ def build_protocol(sequences_3d, metadata, player, condition, seed=SEED, magnitu
                     [int(i) for i in reference_rows])
 
 
+def identity_references(player, test_player, condition, spl, seed=SEED, k=MAX_K):
+    """k reference views of ``player`` for the identity test against ``test_player``'s queries.
+
+    Fixed condition: the references are projected through the test player's camera (one tripod for
+    everybody), so viewpoint differences between players cannot identify them. Random condition:
+    the player's own per-shot views, whose cameras are independent of the player.
+    """
+    protocol = cached_protocol(player, condition, spl, seed)
+    if condition != "fixed":
+        return protocol.references[:k]
+    sequences, metadata = spl
+    camera = fixed_camera(test_player, seed)
+    return np.array([view(sequences[i], metadata.loc[i], camera) for i in protocol.reference_trials[:k]])
+
+
 def load_spl():
     sequences, metadata = datasets.load("spl_3d")
     return sequences.astype(float), metadata
@@ -155,7 +172,8 @@ def cached_protocol(player, condition, spl=None, seed=SEED):
     np.savez_compressed(path, references=protocol.references.astype(np.float32),
                         queries=protocol.queries.astype(np.float32),
                         reference_trials=np.array(protocol.reference_trials),
-                        **{f"info_{c}": protocol.info[c].to_numpy() for c in protocol.info.columns})
+                        **{f"info_{c}": (protocol.info[c].to_numpy(dtype=str) if protocol.info[c].dtype == object
+                                         else protocol.info[c].to_numpy()) for c in protocol.info.columns})
     return protocol
 
 
@@ -242,11 +260,11 @@ def aggregate(folds, n_bootstrap=BOOTSTRAP, seed=SEED):
                for _ in range(n_bootstrap)]
 
     def with_ci(get):
-        with warnings.catch_warnings():
+        with warnings.catch_warnings():          # all-NaN metrics (e.g. identity of a reference-free score)
             warnings.simplefilter("ignore", RuntimeWarning)
             draws = [np.nanmean([get(m) for m in boot]) for boot in samples]
-        low, high = np.nanpercentile(draws, [2.5, 97.5])
-        return {"value": float(np.nanmean([get(m) for m in point])), "ci": [float(low), float(high)]}
+            low, high = np.nanpercentile(draws, [2.5, 97.5])
+            return {"value": float(np.nanmean([get(m) for m in point])), "ci": [float(low), float(high)]}
 
     faults_seen, cells = list(point[0]["fault_auc"]), list(point[0]["cell_auc"])
     return {
@@ -279,15 +297,17 @@ def evaluate(scorer, conditions=CONDITIONS, ks=KS, seed=SEED, n_bootstrap=BOOTST
         test = fold["test"][0]
         for condition in conditions:
             protocol = cached_protocol(test, condition, spl, seed)
-            enrolled = {p: cached_protocol(p, condition, spl, seed) for p in players}
             clean = (protocol.info.fault == "clean").to_numpy()
             for k in ks:
                 tic = time.perf_counter()
                 scores = np.asarray(scorer.score(protocol.queries, protocol.references[:k]), float)
                 timing[(condition, k)].append((time.perf_counter() - tic) / len(scores))
-                identity_scores = np.stack([scorer.score(protocol.queries[clean], enrolled[p].references[:k])
-                                            for p in players], axis=1)
-                identity = (np.array(players)[np.argmin(identity_scores, axis=1)] == test)
+                identity = []                          # not defined for scores that ignore the references
+                if getattr(scorer, "uses_references", True):
+                    identity_scores = np.stack([scorer.score(protocol.queries[clean],
+                                                             identity_references(p, test, condition, spl, seed, k))
+                                                for p in players], axis=1)
+                    identity = (np.array(players)[np.argmin(identity_scores, axis=1)] == test)
                 raw[(condition, k)].append(arrange(scores, protocol.info, identity, test))
         log(f"{scorer.name}: fold {fold['fold']} (test {test}) done in {time.perf_counter() - started:.0f} s")
     results = {"model": scorer.name, "parameters": int(scorer.parameters), "seed": seed, "settings": {}}
