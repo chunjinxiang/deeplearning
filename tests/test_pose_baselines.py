@@ -69,6 +69,8 @@ class BaselineTests(unittest.TestCase):
         scorer = baselines.PCAMahalanobis()
         scorer.fit(self.train, self.metadata, validation=Validation())
         self.assertEqual(scorer.components, 20)
+        self.assertEqual(sorted(scorer.choices), [5, 10, 20])               # capped at 40 sequences - 1
+        self.assertEqual(baselines.PCAMahalanobis.candidates[-3:], (160, 200, 240))
         self.assertEqual(scorer.parameters, 20 * 48 * 17 * 2 + 48 * 17 * 2)
         self.separates(baselines.PCAMahalanobis())
 

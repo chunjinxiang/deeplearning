@@ -99,7 +99,7 @@ class AngleDTW(evaluate.Scorer):
 
 class PCAMahalanobis(evaluate.Scorer):
     name = "B2-PCA-Mahalanobis"
-    candidates = (5, 10, 20, 40, 60, 80, 120)
+    candidates = (5, 10, 20, 40, 60, 80, 120, 160, 200, 240)
 
     def fit(self, train_sequences, metadata, validation=None):
         from sklearn.decomposition import PCA
