@@ -30,7 +30,8 @@ Basketball is the main application. Rehabilitation exercise data is used only as
 |---|---|---|
 | SPL Open Data, commit `a3f9cffbde917b1e1747cedd6ec25dfab18c6051` | 5 shooters, 583 free throws, 3D joints (feet), ball xyz until just after release, `result`, `entry_angle`, `landing_x/y`. P0001: 2024-08-28 (125, 30 fps) and 2025-12-18 (88, 60 fps). P0002-P0005: 2025-12-18 (93/90/89/98, 60 fps) | Main training and leave-one-player-out evaluation |
 | Own footage, about 1 hour | About 400-500 shots, 2 players: red (right-handed), navy (left-handed). 4K, 30 fps | Real 2D domain; adaptation; own-footage tests |
-| Rehab-Pile (UI-PRMD first; one more dataset only if time allows) | Correct/incorrect repetitions, quality scores | Scalability evidence |
+| Unlabelled own shots | Shots found by the pose-only shot detector in the full recordings (`IMG_3110.MOV`, `IMG_3111.MOV`), excluding the time ranges of labelled clips (± 2 s). Player from torso hue; no outcome. Listed in `data/pose/unlabelled_index.csv` | Self-supervised pre-training and adaptation only; **never** for outcome or make/miss analysis |
+| Rehab-Pile (UI-PRMD first; one more dataset only if time allows) | Correct/incorrect repetitions, quality scores | Scalability evidence (Tier 2) |
 
 Rules:
 - Raw data lives in `data/raw/` (git-ignored). Commit only small manifests, splits and
@@ -65,6 +66,21 @@ Rules:
 The progression in `pose_02` must be visible: baselines → simple deep model (1D CNN or GRU) →
 transformer → pre-training → comparator → tuning.
 
+## Dashboard models
+
+The dashboard offers three pose options. Each has an info card showing parameters, model size,
+measured speed (pose estimator + model, on the deployment hardware) and accuracy from the
+leave-one-player-out evaluation. Cards are filled in only from measured results.
+
+| Option | Pose estimator | Model | Use |
+|---|---|---|---|
+| **Baseline** | yolo11m-pose | DTW on joint angles (no deep learning) | Reference point; explains what learning adds |
+| **Accurate** | yolo11m-pose | Transformer encoder + comparator (above) | Best accuracy; GPU |
+| **Lite** | yolo11n-pose | Smaller transformer (2-3 blocks, width 64) trained by knowledge distillation from Accurate, exported to ONNX INT8 | CPU cloud deployment; phone if time allows |
+
+Info card fields: parameters, size on disk, frames per second and latency after release,
+fault-detection AUC, identity accuracy, and the evaluation split they come from.
+
 ## Training
 
 - Self-supervised pre-training: masked motion modelling (mask about 40% of joint-frames;
@@ -72,7 +88,9 @@ transformer → pre-training → comparator → tuning.
   3D trial are positives, NT-Xent).
 - Synthetic fault injection on 3D before projection: elbow flare, reduced knee bend, short
   follow-through, timing shift, guide-hand push. Each has a magnitude. **Bone lengths must stay
-  within 2%** so the model cannot detect faults from artifacts.
+  within 2%** so the model cannot detect faults from artifacts. Timing-shift magnitudes are
+  28 / 55 / 83 / 111 ms (early or late), multiples of the 48-frame grid step (27.7 ms), so the
+  requested shift is exactly representable.
 - Comparator losses: fault type (cross-entropy), deviation map (BCE), ranking loss (bigger fault
   → worse score), real labels where available (rehab).
 - AdamW, lr 3e-4, warm-up + cosine, weight decay 0.05, early stopping on a held-out validation
