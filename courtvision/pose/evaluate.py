@@ -20,6 +20,11 @@ SPL protocol, per leave-one-player-out fold (``data/pose/splits_lopo.json``):
   tripod, so the camera cannot give the player away);
   make/miss AUC (missed = positive) of the clean scores. Values are averaged over folds; 95% CIs
   come from bootstrapping base shots (a shot together with its faulted copies) within each fold.
+- Per fold, the validation player's mean AUC (fixed and random, k = 10) is recorded for model
+  selection; test players are never used for decisions.
+- Sensitivity ratio (models with ``embed``; fixed camera, so only the fault differs): per fault and
+  magnitude, the median embedding shift between a shot and its faulted copy divided by the median
+  distance between two different clean shots of the test player (Euclidean in embedding space).
 
 Own footage has a separate split (``data/pose/splits_own.json``, ``build_own_split``): the own
 test set is used only for final own-footage results, never for decisions.
@@ -280,6 +285,22 @@ def aggregate(folds, n_bootstrap=BOOTSTRAP, seed=SEED):
     }
 
 
+def sensitivity(scorer, protocol):
+    """Sensitivity ratio per "fault|magnitude": median ||e(faulted) - e(clean)|| over base shots, divided
+    by the median distance between two different clean shots of the protocol's player."""
+    embedding = np.asarray(scorer.embed(protocol.queries), float)
+    info = protocol.info.reset_index(drop=True)
+    clean = info[info.fault == "clean"]
+    clean_row = dict(zip(clean.base, clean.index))
+    c = embedding[clean.index]
+    spread = float(np.median(np.linalg.norm(c[:, None] - c[None], axis=-1)[np.triu_indices(len(c), 1)]))
+    ratios = {}
+    for (kind, magnitude), group in info[info.fault != "clean"].groupby(["fault", "magnitude"], sort=False):
+        shift = np.linalg.norm(embedding[group.index] - embedding[[clean_row[b] for b in group.base]], axis=1)
+        ratios[f"{kind}|{magnitude:g}"] = float(np.median(shift)) / spread if spread > 0 else np.nan
+    return ratios
+
+
 # ---------------------------------------------------------------- running a model
 
 def evaluate(scorer, conditions=CONDITIONS, ks=KS, seed=SEED, n_bootstrap=BOOTSTRAP, log=print):
@@ -297,8 +318,17 @@ def evaluate(scorer, conditions=CONDITIONS, ks=KS, seed=SEED, n_bootstrap=BOOTST
         tic = time.perf_counter()
         scorer.fit(train, train_meta, validation=validation)
         test = fold["test"][0]
-        fold_records.append({"fold": fold["fold"], "test": test, "fit_seconds": time.perf_counter() - tic,
-                             **getattr(scorer, "fold_info", {})})
+        record = {"fold": fold["fold"], "test": test, "fit_seconds": time.perf_counter() - tic,
+                  **getattr(scorer, "fold_info", {})}
+        record["validation_auc"] = {}
+        for condition in conditions:
+            held = cached_protocol(fold["validation"][0], condition, spl, seed)
+            record["validation_auc"][condition] = held.mean_auc(scorer.score(held.queries, held.references[:MAX_K]))
+        try:
+            record["sensitivity"] = sensitivity(scorer, cached_protocol(test, "fixed", spl, seed))
+        except NotImplementedError:                    # no embedding (B0, B1)
+            pass
+        fold_records.append(record)
         for condition in conditions:
             protocol = cached_protocol(test, condition, spl, seed)
             clean = (protocol.info.fault == "clean").to_numpy()
@@ -316,6 +346,8 @@ def evaluate(scorer, conditions=CONDITIONS, ks=KS, seed=SEED, n_bootstrap=BOOTST
         log(f"{scorer.name}: fold {fold['fold']} (test {test}) done in {time.perf_counter() - started:.0f} s")
     results = {"model": scorer.name, "parameters": int(scorer.parameters), "seed": seed,
                "training_seed": getattr(scorer, "training_seed", None), "folds": fold_records, "settings": {}}
+    if all("sensitivity" in f for f in fold_records):
+        results["sensitivity"] = pd.DataFrame([f["sensitivity"] for f in fold_records]).mean().to_dict()
     for (condition, k), folds in raw.items():
         summary = aggregate(folds, n_bootstrap, seed)
         summary["ms_per_shot"] = 1000 * float(np.mean(timing[(condition, k)]))
@@ -337,7 +369,7 @@ def save_results(results):
                      "identity": s["identity"]["value"], "make_miss_auc": s["make_miss_auc"]["value"],
                      "parameters": results["parameters"], "ms_per_shot": s["ms_per_shot"],
                      "seed": results.get("training_seed"),
-                     "fit_seconds": sum(f["fit_seconds"] for f in results.get("folds", []))})
+                     "fit_seconds": sum(f.get("train_seconds", f["fit_seconds"]) for f in results.get("folds", []))})
     new = pd.DataFrame(rows)
     if SUMMARY_CSV.exists():
         old = pd.read_csv(SUMMARY_CSV)
@@ -355,6 +387,21 @@ def per_player(models, setting="fixed_k10"):
     table = pd.DataFrame({m: {f["test"]: f["mean_auc"] for f in load_results(m)["settings"][setting]["per_fold"]}
                           for m in models})
     return table.mean(axis=1).sort_index()
+
+
+def sensitivity_table(models):
+    """Sensitivity ratios averaged over folds and result files (e.g. seeds): fault, magnitude, ratio, std."""
+    models = [models] if isinstance(models, str) else list(models)
+    per_fold = pd.DataFrame([f["sensitivity"] for m in models for f in load_results(m)["folds"]])
+    keys = [c.split("|") for c in per_fold.columns]
+    return pd.DataFrame({"fault": [k for k, _ in keys], "magnitude": [float(m) for _, m in keys],
+                         "ratio": per_fold.mean().to_numpy(), "std": per_fold.std().to_numpy()})
+
+
+def validation_auc(models, condition="fixed"):
+    """Validation players' mean AUC averaged over folds and result files; for model selection only."""
+    models = [models] if isinstance(models, str) else list(models)
+    return float(np.mean([f["validation_auc"][condition] for m in models for f in load_results(m)["folds"]]))
 
 
 def compare(a, b, setting="fixed_k10", names=None):

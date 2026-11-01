@@ -119,6 +119,9 @@ class PCAMahalanobis(evaluate.Scorer):
     def project(self, sequences):
         return self.pca.transform(np.nan_to_num(xy(sequences).reshape(len(sequences), -1)))
 
+    def embed(self, sequences):
+        return self.project(sequences)
+
     def score(self, queries, references):
         from sklearn.covariance import LedoitWolf
         r = self.project(references)

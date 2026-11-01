@@ -46,6 +46,24 @@ class ScorerTests(unittest.TestCase):
         self.assertEqual(scorer.name, "v1-tcnn-lid0-seed0")
         self.assertEqual(models.EncoderScorer(lambda_id=0.25, seed=2).name, "v1-tcnn-lid0.25-seed2")
 
+    def test_reuse_loads_checkpoint_and_training_time(self):
+        import tempfile
+        from pathlib import Path
+        import pandas as pd
+        torch.manual_seed(1)
+        trained = models.TemporalCNN().eval()
+        x = np.random.default_rng(0).normal(size=(3, 48, 17, 3))
+        with tempfile.TemporaryDirectory() as folder:
+            torch.save({"state_dict": trained.state_dict(), "best_epoch": 4, "best_val_ntxent": 1.5},
+                       Path(folder) / "model.pt")
+            pd.DataFrame({"epoch": [1, 2], "seconds": [3.0, 7.5]}).to_csv(Path(folder) / "log.csv", index=False)
+            scorer = models.EncoderScorer(seed=0, device="cpu", reuse=True).load(Path(folder))
+        with torch.no_grad():
+            expected = trained(torch.tensor(x, dtype=torch.float32)).numpy()
+        np.testing.assert_allclose(scorer.embed(x), expected, atol=1e-6)
+        self.assertEqual(scorer.fold_info["train_seconds"], 7.5)
+        self.assertEqual(scorer.fold_info["best_epoch"], 4)
+
 
 if __name__ == "__main__":
     unittest.main()

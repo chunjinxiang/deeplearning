@@ -8,12 +8,13 @@ embedding. A 2-layer projection head (``head``) is used only by the contrastive 
 ``EncoderScorer`` trains an encoder per fold with ``train.train_encoder`` and scores a query as the
 mean cosine distance of its embedding to the 3 nearest reference embeddings.
 
-Usage: python -m courtvision.pose.models v1 [--lambda-id 0 0.25] [--seeds 0 1 2]
+Usage: python -m courtvision.pose.models v1 [--lambda-id 0 0.25] [--seeds 0 1 2] [--reuse]
 """
 import argparse
 import json
 
 import numpy as np
+import pandas as pd
 import torch
 import torch.nn.functional as F
 from torch import nn
@@ -70,26 +71,42 @@ class EncoderScorer(evaluate.Scorer):
     """Trains ``architecture`` per fold (contrastive, online virtual cameras) and scores by embedding distance."""
     nearest = 3
 
-    def __init__(self, architecture="v1-tcnn", lambda_id=0.0, seed=0, config=None, device=None):
-        self.architecture, self.training_seed = architecture, seed
+    def __init__(self, architecture="v1-tcnn", lambda_id=0.0, seed=0, config=None, device=None, reuse=False):
+        self.architecture, self.training_seed, self.reuse = architecture, seed, reuse
         self.config = config or train.TrainConfig(lambda_id=lambda_id)
-        self.name = f"{architecture}-lid{self.config.lambda_id:g}-seed{seed}"
+        self.run_name = f"{architecture}-lid{self.config.lambda_id:g}"          # run directory under train.RUNS
+        self.name = f"{self.run_name}-seed{seed}"
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.model = None
 
     def fit(self, train_sequences, metadata, validation=None):
         """Uses the training players in ``metadata`` and the validation player; the given 2D views are not
-        used, because the encoder makes its own online views of the 3D sequences."""
-        spl = evaluate.load_spl()
+        used, because the encoder makes its own online views of the 3D sequences. With ``reuse`` the
+        fold's saved checkpoint is loaded instead of training (training time is read from its log)."""
         players = sorted(metadata.participant.unique())
         fold = next(f["fold"] for f in json.loads(datasets.SPLITS.read_text(encoding="utf-8"))["folds"]
                     if sorted(f["train"]) == players)
+        run_dir = train.RUNS / self.run_name / f"fold{fold}" / f"seed{self.training_seed}"
+        if self.reuse:
+            return self.load(run_dir)
+        spl = evaluate.load_spl()
         train_rows = spl[1].index[spl[1].participant.isin(players)]
         validation_rows = spl[1].index[spl[1].participant == validation.player]
-        run_dir = train.RUNS / self.name.rsplit("-seed", 1)[0] / f"fold{fold}" / f"seed{self.training_seed}"
         self.model, self.history = train.train_encoder(MODELS[self.architecture], spl, train_rows, validation_rows,
                                                        self.config, self.training_seed, run_dir, self.device)
         self.fold_info = self.model.fold_info
+        return self
+
+    def load(self, run_dir):
+        train.set_seed(self.training_seed)
+        checkpoint = torch.load(run_dir / "model.pt", map_location=self.device)
+        self.model = MODELS[self.architecture]().to(self.device)
+        self.model.load_state_dict(checkpoint["state_dict"])
+        self.model.eval()
+        self.history = pd.read_csv(run_dir / "log.csv")
+        self.fold_info = {"epochs": int(len(self.history)), "best_epoch": int(checkpoint["best_epoch"]),
+                          "best_val_ntxent": float(checkpoint["best_val_ntxent"]),
+                          "train_seconds": float(self.history.seconds.iloc[-1])}
         return self
 
     def embed(self, sequences, batch_size=1024):
@@ -114,11 +131,12 @@ def main():
     parser.add_argument("architecture", choices=["v1"])
     parser.add_argument("--lambda-id", type=float, nargs="+", default=[0.0, 0.25])
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
+    parser.add_argument("--reuse", action="store_true", help="evaluate the saved checkpoints without training")
     args = parser.parse_args()
     print("Parameters:", TemporalCNN().parameter_counts(), flush=True)
     for lambda_id in args.lambda_id:
         for seed in args.seeds:
-            scorer = EncoderScorer("v1-tcnn", lambda_id, seed)
+            scorer = EncoderScorer("v1-tcnn", lambda_id, seed, reuse=args.reuse)
             results = evaluate.evaluate(scorer)
             for setting, s in results["settings"].items():
                 print(f"{results['model']:24s} {setting:10s} mean AUC {s['mean_auc']['value']:.3f} "

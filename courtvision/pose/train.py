@@ -184,5 +184,6 @@ def train_encoder(make_model, spl, train_rows, validation_rows, config=TrainConf
                     "best_val_ntxent": best}, run_dir / "model.pt")
     log(f"  trained {len(history)} epochs (best {best_epoch}, val NT-Xent {best:.3f}) "
         f"in {time.perf_counter() - started:.0f} s")
-    model.fold_info = {"epochs": int(len(history)), "best_epoch": int(best_epoch), "best_val_ntxent": float(best)}
+    model.fold_info = {"epochs": int(len(history)), "best_epoch": int(best_epoch), "best_val_ntxent": float(best),
+                       "train_seconds": float(history.seconds.iloc[-1])}
     return model, history

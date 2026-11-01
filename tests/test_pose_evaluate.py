@@ -62,6 +62,27 @@ class ProtocolTests(unittest.TestCase):
         self.assertFalse(np.allclose(fixed.references, random.references))
 
 
+class SensitivityTests(unittest.TestCase):
+    def test_ratio_is_zero_for_ignored_joints_and_scale_free(self):
+        sequences, metadata = synthetic_spl()
+        protocol = evaluate.build_protocol(sequences, metadata, "P0001", "fixed", 0, MAGNITUDES)
+
+        class Legs(evaluate.Scorer):                 # embedding sees only hips, knees and ankles
+            scale = 1.0
+
+            def embed(self, s):
+                return self.scale * np.nan_to_num(np.asarray(s)[:, :, 11:, :2]).reshape(len(s), -1)
+
+        ratios = evaluate.sensitivity(Legs(), protocol)
+        self.assertEqual(list(ratios), ["elbow_flare|10", "elbow_flare|20", "timing_shift|-55", "timing_shift|55"])
+        self.assertEqual(ratios["elbow_flare|20"], 0.0)                         # flare moves only the arm
+        self.assertGreater(ratios["timing_shift|55"], 0.0)
+        scaled = Legs()
+        scaled.scale = 10.0
+        for key, value in evaluate.sensitivity(scaled, protocol).items():
+            self.assertAlmostEqual(value, ratios[key])
+
+
 class CacheTests(unittest.TestCase):
     def test_cached_protocol_round_trip(self):
         import tempfile
