@@ -1,0 +1,51 @@
+"""Temporal CNN encoder (v1) and the encoder scorer."""
+import unittest
+
+import numpy as np
+import torch
+
+from courtvision.pose import models
+
+
+class TemporalCNNTests(unittest.TestCase):
+    def test_shapes_unit_embeddings_and_parameters(self):
+        torch.manual_seed(0)
+        model = models.TemporalCNN().eval()
+        x = torch.randn(4, 48, 17, 3)
+        embedding = model(x)
+        self.assertEqual(tuple(embedding.shape), (4, 128))
+        np.testing.assert_allclose(embedding.norm(dim=1).detach().numpy(), 1.0, atol=1e-5)
+        self.assertEqual(tuple(model.head(embedding).shape), (4, 128))
+        counts = model.parameter_counts()
+        self.assertEqual(counts["total"], sum(p.numel() for p in model.parameters()))
+        self.assertEqual(counts["encoder"] + counts["projection_head"], counts["total"])
+        self.assertTrue(200_000 < counts["encoder"] < 600_000, counts)
+
+    def test_temporal_downsampling(self):
+        model = models.TemporalCNN().eval()
+        x = model.stem(torch.randn(2, 48, 17, 3).flatten(2).transpose(1, 2))
+        lengths = []
+        for block in model.blocks:
+            x = block(x)
+            lengths.append(x.shape[2])
+        self.assertEqual(lengths, [48, 48, 24, 12])                              # stride 2 in blocks 3 and 4
+
+
+class ScorerTests(unittest.TestCase):
+    def test_score_is_mean_cosine_distance_to_nearest_references(self):
+        scorer = models.EncoderScorer(seed=0, device="cpu")
+        scorer.model = models.TemporalCNN().eval()
+        rng = np.random.default_rng(0)
+        references = rng.normal(size=(5, 48, 17, 3))
+        queries = np.concatenate([references[:2], rng.normal(size=(3, 48, 17, 3))])
+        scores = scorer.score(queries, references)
+        self.assertEqual(scores.shape, (5,))
+        q, r = scorer.embed(queries), scorer.embed(references)
+        expected = np.sort(1 - q @ r.T, axis=1)[:, :3].mean(axis=1)
+        np.testing.assert_allclose(scores, expected, atol=1e-6)
+        self.assertEqual(scorer.name, "v1-tcnn-lid0-seed0")
+        self.assertEqual(models.EncoderScorer(lambda_id=0.25, seed=2).name, "v1-tcnn-lid0.25-seed2")
+
+
+if __name__ == "__main__":
+    unittest.main()
