@@ -1,0 +1,13 @@
+{
+  "model": "resnet18_4paint_outdoor_v1",
+  "reference_image": "data/court_mapping/calibration_frame_IMG3110_323s.png",
+  "original_resolution": [
+    3840,
+    2160
+  ],
+  "model_input_size": 320,
+  "stretch_mean_error_px": 1595.4406460475102,
+  "letterbox_mean_error_px": 1620.8394934795103,
+  "preferred_existing_preprocessing": "stretch",
+  "conclusion": "Neither method provides reliable keypoint localization. Further dataset diversity and label consistency are needed."
+}
