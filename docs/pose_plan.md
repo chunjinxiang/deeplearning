@@ -15,6 +15,35 @@ own form. For every new shot it outputs:
 Basketball is the main application. Rehabilitation exercise data is used only as
 **scalability evidence**: the same model on a different domain. No medical claims.
 
+## Status (1 Nov)
+
+- `pose_01` (data, EDA, preprocessing, fault injection) is done.
+- `pose_02` baselines are done; the best is B2 (PCA + Mahalanobis).
+- v1 (temporal CNN, multi-view NT-Xent) failed: it ignores the arms (AUC 0.50 on elbow flare,
+  guide-hand push and short follow-through) and is well below B2.
+
+## Remaining tasks (in order)
+
+8. Objective fixes for the temporal CNN (single-player batches, masked motion modelling,
+   Mahalanobis scoring).
+9. Transformer encoder with the best objective.
+10. Pre-training + own-footage adaptation.
+11. Live webcam pipeline.
+12. Comparator (leave-one-fault-type-out).
+13. Tuning + Lite distillation.
+14. `pose_03` final evaluation.
+15. Rehab scalability.
+16. ONNX export + app integration.
+
+Tier 3 if ahead: Basketball-51 pre-training ablation, phone camera.
+
+## Identity
+
+Identity works for any player through **enrolment**: 5-10 shots make a player profile; a new shot
+is assigned to the nearest profile; a shot too far from every profile is reported as
+"unknown player". Red and navy are only the players in our own dataset; shirt colour was only a
+labelling shortcut and is never a model input.
+
 ## Evidence that shapes the design (linear probe, 30 Oct, all 583 SPL trials)
 
 - Pose identifies the shooter with 97-99.5% accuracy, even from 1-10 reference shots.
@@ -49,6 +78,10 @@ Rules:
 - Shot windows and outcomes for own footage come from the shooting pipeline via a shared CSV
   (`data/pose/shot_index.csv`: video, start/end frame, release frame, outcome, outcome source,
   shooter box). Pose code reads only that file.
+- Shooter from ball: the `shooter_box` and `release_frame` columns of `shot_index.csv` are to be
+  filled by the shooting pipeline's ball detection when available. Pose code uses them when
+  present and falls back to pose-only shooter tracking and release detection otherwise (the live
+  no-ball demo).
 
 ## Representation
 
@@ -111,6 +144,7 @@ fault-detection AUC, identity accuracy, and the evaluation split they come from.
 | Fault localisation (joint group, phase) | Well above chance; aim > 70% |
 | Rehab, human-labelled | AUC > 0.7 without rehab training; close to published ~75% after fine-tuning |
 | Enrolment with 5 shots (identity) | ≥ 97% |
+| Unknown-player (open-set) detection, `pose_03`: a held-out player's shots vs the enrolled profiles | Report AUC of "unknown" vs "enrolled" |
 | View invariance (same-trial retrieval across cameras) | > 90% top-1 |
 | Own footage: first half reference vs second half | No large drift; injected 2D faults still flagged |
 | Make/miss from pose | Report honestly (expected 0.5-0.6) |
@@ -122,6 +156,9 @@ the old conv autoencoder. Sanity checks: shuffled labels drop to chance; no play
 Models trained without faults (v1, v2, pre-training) are evaluated on all faults. Any model trained
 on injected faults (the comparator) is evaluated leave-one-fault-type-out: trained on 4 fault
 types, tested on the held-out one.
+
+Success framing: if no deep model beats B2 on the fixed camera, report that honestly and build the
+case on random cameras, fault localisation, unknown-player detection, live use and rehab transfer.
 
 ## Tiers
 
