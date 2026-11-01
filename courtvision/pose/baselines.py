@@ -99,19 +99,21 @@ class AngleDTW(evaluate.Scorer):
 
 class PCAMahalanobis(evaluate.Scorer):
     name = "B2-PCA-Mahalanobis"
-    candidates = (5, 10, 20, 40)
+    candidates = (5, 10, 20, 40, 60, 80, 120)
 
     def fit(self, train_sequences, metadata, validation=None):
         from sklearn.decomposition import PCA
         self.train = np.nan_to_num(xy(train_sequences).reshape(len(train_sequences), -1))
+        largest = min(self.train.shape) - 1                     # PCA cannot have more components
         self.choices = {}
-        for n in self.candidates:
+        for n in [c for c in self.candidates if c <= largest]:
             self.pca = PCA(n_components=n, whiten=True, random_state=0).fit(self.train)
             if validation is not None:
                 self.choices[n] = validation.mean_auc(self.score(validation.queries, validation.references[:evaluate.MAX_K]))
         best = max(self.choices, key=self.choices.get) if self.choices else self.candidates[1]
         self.pca = PCA(n_components=best, whiten=True, random_state=0).fit(self.train)
         self.components = best
+        self.fold_info = {"components": int(best), "validation_mean_auc": {int(n): v for n, v in self.choices.items()}}
         return self
 
     def project(self, sequences):

@@ -289,12 +289,16 @@ def evaluate(scorer, conditions=CONDITIONS, ks=KS, seed=SEED, n_bootstrap=BOOTST
     players = sorted(splits["trials_per_participant"])
     raw = {(c, k): [] for c in conditions for k in ks}
     timing = {(c, k): [] for c in conditions for k in ks}
+    fold_records = []
     for fold in splits["folds"]:
         started = time.perf_counter()
         train, train_meta = training_data(fold["train"], spl, seed)
         validation = cached_protocol(fold["validation"][0], "fixed", spl, seed)
+        tic = time.perf_counter()
         scorer.fit(train, train_meta, validation=validation)
         test = fold["test"][0]
+        fold_records.append({"fold": fold["fold"], "test": test, "fit_seconds": time.perf_counter() - tic,
+                             **getattr(scorer, "fold_info", {})})
         for condition in conditions:
             protocol = cached_protocol(test, condition, spl, seed)
             clean = (protocol.info.fault == "clean").to_numpy()
@@ -310,7 +314,8 @@ def evaluate(scorer, conditions=CONDITIONS, ks=KS, seed=SEED, n_bootstrap=BOOTST
                     identity = (np.array(players)[np.argmin(identity_scores, axis=1)] == test)
                 raw[(condition, k)].append(arrange(scores, protocol.info, identity, test))
         log(f"{scorer.name}: fold {fold['fold']} (test {test}) done in {time.perf_counter() - started:.0f} s")
-    results = {"model": scorer.name, "parameters": int(scorer.parameters), "seed": seed, "settings": {}}
+    results = {"model": scorer.name, "parameters": int(scorer.parameters), "seed": seed,
+               "training_seed": getattr(scorer, "training_seed", None), "folds": fold_records, "settings": {}}
     for (condition, k), folds in raw.items():
         summary = aggregate(folds, n_bootstrap, seed)
         summary["ms_per_shot"] = 1000 * float(np.mean(timing[(condition, k)]))
@@ -330,7 +335,9 @@ def save_results(results):
                      "mean_auc": s["mean_auc"]["value"], "auc_ci_low": s["mean_auc"]["ci"][0],
                      "auc_ci_high": s["mean_auc"]["ci"][1], "spearman": s["mean_spearman"]["value"],
                      "identity": s["identity"]["value"], "make_miss_auc": s["make_miss_auc"]["value"],
-                     "parameters": results["parameters"], "ms_per_shot": s["ms_per_shot"]})
+                     "parameters": results["parameters"], "ms_per_shot": s["ms_per_shot"],
+                     "seed": results.get("training_seed"),
+                     "fit_seconds": sum(f["fit_seconds"] for f in results.get("folds", []))})
     new = pd.DataFrame(rows)
     if SUMMARY_CSV.exists():
         old = pd.read_csv(SUMMARY_CSV)
