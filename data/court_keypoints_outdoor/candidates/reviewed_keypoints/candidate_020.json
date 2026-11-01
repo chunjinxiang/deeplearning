@@ -1,0 +1,36 @@
+{
+  "candidate_id": 20,
+  "filename": "candidate_020.jpg",
+  "point_order": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "source_points": [
+    [
+      140.0,
+      352.0
+    ],
+    [
+      348.0,
+      336.0
+    ],
+    [
+      413.0,
+      369.0
+    ],
+    [
+      131.0,
+      404.0
+    ]
+  ],
+  "raw_corner_order": [
+    3,
+    2,
+    1,
+    4
+  ],
+  "status": "visually_reviewed",
+  "note": "A,D = baseline; B,C = free-throw line"
+}

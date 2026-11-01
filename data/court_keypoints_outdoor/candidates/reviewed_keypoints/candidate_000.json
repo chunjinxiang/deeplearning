@@ -1,0 +1,35 @@
+{
+  "candidate_id": 0,
+  "filename": "candidate_000.jpg",
+  "point_order": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "source_points": [
+    [
+      251.0,
+      323.0
+    ],
+    [
+      430.0,
+      363.0
+    ],
+    [
+      302.0,
+      410.0
+    ],
+    [
+      115.0,
+      348.0
+    ]
+  ],
+  "fiba_reference_labels": [
+    "04",
+    "12",
+    "14",
+    "05"
+  ],
+  "status": "proposed_review"
+}

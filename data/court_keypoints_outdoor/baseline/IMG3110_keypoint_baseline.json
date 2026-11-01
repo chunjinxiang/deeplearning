@@ -1,0 +1,54 @@
+{
+  "reference_image": "data\\court_mapping\\calibration_frame_IMG3110_323s.png",
+  "timestamp_seconds": 324,
+  "image_resolution": [
+    3840,
+    2160
+  ],
+  "manual_points": [
+    [
+      1272.0,
+      1557.0
+    ],
+    [
+      2625.0,
+      1581.0
+    ],
+    [
+      2649.0,
+      1743.0
+    ],
+    [
+      582.0,
+      1692.0
+    ]
+  ],
+  "predicted_points": [
+    [
+      3549.26416015625,
+      502.4088134765625
+    ],
+    [
+      1014.0755004882812,
+      692.5094604492188
+    ],
+    [
+      2969.79248046875,
+      665.3521728515625
+    ],
+    [
+      3525.119384765625,
+      570.3018798828125
+    ]
+  ],
+  "candidate_fiba_labels": [
+    "04",
+    "12",
+    "14",
+    "05"
+  ],
+  "mean_pixel_error": 2155.8271484375,
+  "max_pixel_error": 3149.62841796875,
+  "role": "development_benchmark",
+  "note": "Existing manual calibration is used as the reference."
+}

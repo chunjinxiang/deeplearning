@@ -1,0 +1,482 @@
+[
+  {
+    "candidate_id": 0,
+    "filename": "candidate_000.jpg",
+    "corner_count": 4,
+    "raw_corners": [
+      [
+        115,
+        348
+      ],
+      [
+        302,
+        410
+      ],
+      [
+        430,
+        363
+      ],
+      [
+        251,
+        323
+      ]
+    ],
+    "status": "pending_review"
+  },
+  {
+    "candidate_id": 10,
+    "filename": "candidate_010.jpg",
+    "corner_count": 4,
+    "raw_corners": [
+      [
+        482,
+        427
+      ],
+      [
+        416,
+        394
+      ],
+      [
+        195,
+        400
+      ],
+      [
+        135,
+        443
+      ]
+    ],
+    "status": "pending_review"
+  },
+  {
+    "candidate_id": 11,
+    "filename": "candidate_011.jpg",
+    "corner_count": 4,
+    "raw_corners": [
+      [
+        131,
+        404
+      ],
+      [
+        523,
+        413
+      ],
+      [
+        449,
+        367
+      ],
+      [
+        208,
+        363
+      ]
+    ],
+    "status": "pending_review"
+  },
+  {
+    "candidate_id": 12,
+    "filename": "candidate_012.jpg",
+    "corner_count": 4,
+    "raw_corners": [
+      [
+        418,
+        393
+      ],
+      [
+        285,
+        377
+      ],
+      [
+        97,
+        417
+      ],
+      [
+        259,
+        457
+      ]
+    ],
+    "status": "pending_review"
+  },
+  {
+    "candidate_id": 13,
+    "filename": "candidate_013.jpg",
+    "corner_count": 4,
+    "raw_corners": [
+      [
+        158,
+        432
+      ],
+      [
+        393,
+        451
+      ],
+      [
+        396,
+        388
+      ],
+      [
+        260,
+        379
+      ]
+    ],
+    "status": "pending_review"
+  },
+  {
+    "candidate_id": 14,
+    "filename": "candidate_014.jpg",
+    "corner_count": 4,
+    "raw_corners": [
+      [
+        439,
+        420
+      ],
+      [
+        390,
+        361
+      ],
+      [
+        258,
+        369
+      ],
+      [
+        189,
+        437
+      ]
+    ],
+    "status": "pending_review"
+  },
+  {
+    "candidate_id": 15,
+    "filename": "candidate_015.jpg",
+    "corner_count": 4,
+    "raw_corners": [
+      [
+        242,
+        393
+      ],
+      [
+        255,
+        456
+      ],
+      [
+        476,
+        458
+      ],
+      [
+        372,
+        400
+      ]
+    ],
+    "status": "pending_review"
+  },
+  {
+    "candidate_id": 16,
+    "filename": "candidate_016.jpg",
+    "corner_count": 4,
+    "raw_corners": [
+      [
+        50,
+        328
+      ],
+      [
+        197,
+        409
+      ],
+      [
+        382,
+        390
+      ],
+      [
+        265,
+        343
+      ]
+    ],
+    "status": "pending_review"
+  },
+  {
+    "candidate_id": 17,
+    "filename": "candidate_017.jpg",
+    "corner_count": 4,
+    "raw_corners": [
+      [
+        4,
+        308
+      ],
+      [
+        111,
+        397
+      ],
+      [
+        380,
+        359
+      ],
+      [
+        252,
+        313
+      ]
+    ],
+    "status": "pending_review"
+  },
+  {
+    "candidate_id": 18,
+    "filename": "candidate_018.jpg",
+    "corner_count": 4,
+    "raw_corners": [
+      [
+        457,
+        454
+      ],
+      [
+        364,
+        434
+      ],
+      [
+        184,
+        449
+      ],
+      [
+        259,
+        478
+      ]
+    ],
+    "status": "pending_review"
+  },
+  {
+    "candidate_id": 19,
+    "filename": "candidate_019.jpg",
+    "corner_count": 4,
+    "raw_corners": [
+      [
+        167,
+        458
+      ],
+      [
+        476,
+        480
+      ],
+      [
+        417,
+        432
+      ],
+      [
+        201,
+        415
+      ]
+    ],
+    "status": "pending_review"
+  },
+  {
+    "candidate_id": 20,
+    "filename": "candidate_020.jpg",
+    "corner_count": 4,
+    "raw_corners": [
+      [
+        413,
+        369
+      ],
+      [
+        348,
+        336
+      ],
+      [
+        140,
+        352
+      ],
+      [
+        131,
+        404
+      ]
+    ],
+    "status": "pending_review"
+  },
+  {
+    "candidate_id": 30,
+    "filename": "candidate_030.jpg",
+    "corner_count": 4,
+    "raw_corners": [
+      [
+        391,
+        255
+      ],
+      [
+        311,
+        205
+      ],
+      [
+        153,
+        231
+      ],
+      [
+        136,
+        326
+      ]
+    ],
+    "status": "pending_review"
+  },
+  {
+    "candidate_id": 31,
+    "filename": "candidate_031.jpg",
+    "corner_count": 4,
+    "raw_corners": [
+      [
+        206,
+        132
+      ],
+      [
+        512,
+        212
+      ],
+      [
+        499,
+        112
+      ],
+      [
+        309,
+        76
+      ]
+    ],
+    "status": "pending_review"
+  },
+  {
+    "candidate_id": 32,
+    "filename": "candidate_032.jpg",
+    "corner_count": 4,
+    "raw_corners": [
+      [
+        449,
+        71
+      ],
+      [
+        333,
+        19
+      ],
+      [
+        64,
+        68
+      ],
+      [
+        54,
+        201
+      ]
+    ],
+    "status": "pending_review"
+  },
+  {
+    "candidate_id": 141,
+    "filename": "candidate_141.jpg",
+    "corner_count": 4,
+    "raw_corners": [
+      [
+        371,
+        355
+      ],
+      [
+        267,
+        357
+      ],
+      [
+        243,
+        516
+      ],
+      [
+        399,
+        516
+      ]
+    ],
+    "status": "pending_review"
+  },
+  {
+    "candidate_id": 142,
+    "filename": "candidate_142.jpg",
+    "corner_count": 4,
+    "raw_corners": [
+      [
+        65,
+        458
+      ],
+      [
+        212,
+        580
+      ],
+      [
+        517,
+        488
+      ],
+      [
+        288,
+        432
+      ]
+    ],
+    "status": "pending_review"
+  },
+  {
+    "candidate_id": 146,
+    "filename": "candidate_146.jpg",
+    "corner_count": 4,
+    "raw_corners": [
+      [
+        214,
+        298
+      ],
+      [
+        375,
+        329
+      ],
+      [
+        451,
+        294
+      ],
+      [
+        304,
+        273
+      ]
+    ],
+    "status": "pending_review"
+  },
+  {
+    "candidate_id": 148,
+    "filename": "candidate_148.jpg",
+    "corner_count": 4,
+    "raw_corners": [
+      [
+        506,
+        262
+      ],
+      [
+        401,
+        243
+      ],
+      [
+        270,
+        262
+      ],
+      [
+        353,
+        285
+      ]
+    ],
+    "status": "pending_review"
+  },
+  {
+    "candidate_id": 149,
+    "filename": "candidate_149.jpg",
+    "corner_count": 4,
+    "raw_corners": [
+      [
+        281,
+        275
+      ],
+      [
+        208,
+        238
+      ],
+      [
+        124,
+        268
+      ],
+      [
+        188,
+        319
+      ]
+    ],
+    "status": "pending_review"
+  }
+]
