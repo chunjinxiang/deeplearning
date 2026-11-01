@@ -1,0 +1,21 @@
+candidate_id,status,valid_structure,area_ratio,issues
+0,proposed_review,True,0.03251953125,None
+10,visually_reviewed,True,0.02642822265625,None
+11,visually_reviewed,True,0.033636474609375,None
+12,visually_reviewed,True,0.0305859375,None
+13,visually_reviewed,True,0.0280615234375,None
+14,visually_reviewed,True,0.029305419921875,None
+15,visually_reviewed,True,0.025279541015625,None
+16,visually_reviewed,True,0.03189453125,None
+17,visually_reviewed,True,0.047332763671875,None
+18,visually_reviewed,True,0.015303955078125,None
+19,visually_reviewed,True,0.028564453125,None
+20,visually_reviewed,True,0.027164306640625,None
+30,proposed_review,True,0.04028076171875,None
+31,proposed_review,True,0.0535986328125,None
+32,proposed_review,True,0.086556396484375,None
+141,proposed_review,True,0.0507861328125,None
+142,proposed_review,True,0.084443359375,None
+146,deferred,False,,No annotation
+148,deferred,False,,No annotation
+149,deferred,False,,No annotation

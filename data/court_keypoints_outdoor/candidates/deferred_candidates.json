@@ -1,0 +1,9 @@
+{
+  "candidate_ids": [
+    146,
+    148,
+    149
+  ],
+  "status": "needs_manual_review",
+  "reason": "Corner orientation or court geometry requires verification"
+}
