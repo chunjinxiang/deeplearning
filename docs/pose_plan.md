@@ -119,6 +119,10 @@ fault-detection AUC, identity accuracy, and the evaluation split they come from.
 Baselines on identical splits: joint angles + DTW, PCA + logistic regression (linear probe),
 the old conv autoencoder. Sanity checks: shuffled labels drop to chance; no player leakage.
 
+Models trained without faults (v1, v2, pre-training) are evaluated on all faults. Any model trained
+on injected faults (the comparator) is evaluated leave-one-fault-type-out: trained on 4 fault
+types, tested on the held-out one.
+
 ## Tiers
 
 1. **Tier 1 (must, by 13 Nov):** encoder + pre-training, consistency = distance to the
