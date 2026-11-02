@@ -48,3 +48,5 @@ data/court_landmarks/previews/*
 data/court_landmarks/labels/.drafts/
 data/court_landmarks/labels/.history/
 data/court_landmarks/session.json
+# Reproducible derived CNN experiment releases; original labels remain tracked separately.
+data/court_landmark_training/

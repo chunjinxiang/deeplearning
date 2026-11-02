@@ -1,0 +1,876 @@
+{
+  "local_dataset": "data/court_landmarks",
+  "external_archive": "data/court_keypoints_external/court-detection.v11i.coco.zip",
+  "external_archive_sha256": "00f7088ffacbbd830827b52382f094b56d515a0c135b48bf8e973ef1c6e311f7",
+  "audit_hashes": {
+    "outputs/court_landmarks_validation/20261102_preparation/local_annotations.json": "fc5893adf1f2906ef1d32a8b7c21559d2199e6e4f70562d8e10a2982a4a72f8d",
+    "outputs/court_landmarks_validation/20261102_preparation/external_annotations.json": "dab97d5eca1a732e2cc75dad17e2528d1a44fd41d622a1d929b2b4b09bcd804f",
+    "outputs/court_landmarks_validation/20261102_preparation/external_summary.json": "edecf1fee2dcae783a5ce49a202da182eecb654228c428eea2bcc50a2a2df87b",
+    "outputs/court_landmarks_validation/20261102_preparation/input_hashes.json": "0080e74d294edf002de99df80b86195c6855e46427e013c1d25a52ff6eb4f6ef"
+  },
+  "local": [
+    {
+      "image_id": "img_28e27d95fad250a8b02b",
+      "label_sha256": "f195ef6098439c069434b8c60d1f16fd5a9643871bc21984c73581879bcbcd03",
+      "decision": "pixel_ready",
+      "reason": "A/D baseline and B/C free-throw roles are consistent in the visual review; no blocking location/visibility issue found. Physical dimensions remain unverified.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_00.png",
+      "review_basis": "Previous detailed visual finding carried forward only after exact label hash match."
+    },
+    {
+      "image_id": "img_75ba524dbca2596bda12",
+      "label_sha256": "1d60aab091c11736497b557ad6f9a5018fbc4b922197a885fcba4ff9b4de7ff5",
+      "decision": "pixel_ready",
+      "reason": "A/D baseline and B/C free-throw roles are consistent in the visual review; no blocking location/visibility issue found. Physical dimensions remain unverified.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_01.png",
+      "review_basis": "Previous detailed visual finding carried forward only after exact label hash match."
+    },
+    {
+      "image_id": "img_fdb12abde441259bde1d",
+      "label_sha256": "9b3a201b0bbd87f8ad152d88b559af83d99d4ea1ea0d64c8609100e3a63f57b9",
+      "decision": "pixel_ready",
+      "reason": "A/D baseline and B/C free-throw roles are consistent in the visual review; no blocking location/visibility issue found. Physical dimensions remain unverified.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_02.png",
+      "review_basis": "Previous detailed visual finding carried forward only after exact label hash match."
+    },
+    {
+      "image_id": "img_7a5c72dd2154403c45d8",
+      "label_sha256": "fba971ec3452df6f41f164d8fd6073b9b20a3473947dc3653d6e151fca04ab42",
+      "decision": "pixel_ready",
+      "reason": "A/D baseline and B/C free-throw roles are consistent in the visual review; no blocking location/visibility issue found. Physical dimensions remain unverified.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_03.png",
+      "review_basis": "Previous detailed visual finding carried forward only after exact label hash match."
+    },
+    {
+      "image_id": "img_635538b11d248b1db691",
+      "label_sha256": "9716c0f2462761866ee2d2deade51caec3a205fb3f4d2e1b82a29612df4728c0",
+      "decision": "pixel_ready",
+      "reason": "A/D baseline and B/C free-throw roles are consistent in the visual review; no blocking location/visibility issue found. Physical dimensions remain unverified.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_04.png",
+      "review_basis": "Previous detailed visual finding carried forward only after exact label hash match."
+    },
+    {
+      "image_id": "img_68451b5ba542611874df",
+      "label_sha256": "206eb9b8910c0fe9a5246e72fce9dc3688c02fa3e27853d6b97aaa14cfc034dd",
+      "decision": "pixel_ready",
+      "reason": "A/D baseline and B/C free-throw roles are consistent in the visual review; no blocking location/visibility issue found. Physical dimensions remain unverified.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_05.png",
+      "review_basis": "Previous detailed visual finding carried forward only after exact label hash match."
+    },
+    {
+      "image_id": "img_2d56752219079947953a",
+      "label_sha256": "d1ef31e18c63ee1a89858ae519a0ea565022d47415390caea520b9cc515cfc20",
+      "decision": "pixel_ready",
+      "reason": "A/D baseline and B/C free-throw roles are consistent in the visual review; no blocking location/visibility issue found. Physical dimensions remain unverified.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_06.png",
+      "review_basis": "Previous detailed visual finding carried forward only after exact label hash match."
+    },
+    {
+      "image_id": "img_1eaae545a32023df4412",
+      "label_sha256": "ee3159fd26c9d37f564748a45213fd473896a266a64717bca1064af5fdb0d790",
+      "decision": "pixel_ready",
+      "reason": "A/D baseline and B/C free-throw roles are consistent in the visual review; no blocking location/visibility issue found. Physical dimensions remain unverified.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_07.png",
+      "review_basis": "Previous detailed visual finding carried forward only after exact label hash match."
+    },
+    {
+      "image_id": "img_7b8e538347e658b7a4d6",
+      "label_sha256": "1972723837b24a7ba07c0a01c36ce31d10921b83bada9dea325290b10bda1ccc",
+      "decision": "pixel_ready",
+      "reason": "C is outside the image; null/not_visible is consistent. A/B/D match the visible lane. Valid partial keypoint target; not a four-point homography.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_08.png",
+      "review_basis": "Previous detailed visual finding carried forward only after exact label hash match."
+    },
+    {
+      "image_id": "img_a4f86f04cb34221609b5",
+      "label_sha256": "9c4f23757f080c493767af4f6b6a68759e9148f3721efe4abc7de07325eae26d",
+      "decision": "pixel_ready",
+      "reason": "A/D baseline and B/C free-throw roles are consistent in the visual review; no blocking location/visibility issue found. Physical dimensions remain unverified.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_09.png",
+      "review_basis": "Previous detailed visual finding carried forward only after exact label hash match."
+    },
+    {
+      "image_id": "img_91af3dd0aa8d24c38e5f",
+      "label_sha256": "b30c5ed77e7026693e164272b44be91f2c29e5dcd5296b10e1348bc7291429d2",
+      "decision": "pixel_ready",
+      "reason": "A/D baseline and B/C free-throw roles are consistent in the visual review; no blocking location/visibility issue found. Physical dimensions remain unverified.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_10.png",
+      "review_basis": "Previous detailed visual finding carried forward only after exact label hash match."
+    },
+    {
+      "image_id": "img_0cf5ea357138a0bb0cbb",
+      "label_sha256": "6b3d509af3baa41bf6e951d8a4e19c0ccbca144b3f9a2d9dc702821147981561",
+      "decision": "pixel_ready",
+      "reason": "A/D baseline and B/C free-throw roles are consistent in the visual review; no blocking location/visibility issue found. Physical dimensions remain unverified.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_11.png",
+      "review_basis": "Previous detailed visual finding carried forward only after exact label hash match."
+    },
+    {
+      "image_id": "img_0d63fe04619496b32107",
+      "label_sha256": "cc0178ba4918359ad52580edce0e75635ab028256442db1fe814c2ef49997710",
+      "decision": "pixel_ready",
+      "reason": "Corrected points consistently follow the visible narrower lane and its actual intersections. Accepted for pixel localization only; no FIBA width or metric compatibility is asserted.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_12.png"
+    },
+    {
+      "image_id": "img_3e875c9d619b0c40e2fd",
+      "label_sha256": "eec8acb7604bf0b8ebcc71219bdf08e1dcf036254ba087f955aad9bce91bdf16",
+      "decision": "pixel_ready",
+      "reason": "Corrected points consistently follow the visible narrower lane and its actual intersections. Accepted for pixel localization only; no FIBA width or metric compatibility is asserted.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_13.png"
+    },
+    {
+      "image_id": "img_7a6928c83ca14e009bc8",
+      "label_sha256": "604522189717b5ff40a1b36f7a0eb1d0b1368f9f3f1ea3b0865bd30f2d2b7500",
+      "decision": "pixel_ready",
+      "reason": "Corrected points consistently follow the visible narrower lane and its actual intersections. Accepted for pixel localization only; no FIBA width or metric compatibility is asserted.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_14.png"
+    },
+    {
+      "image_id": "img_3d60e5f48df472daf888",
+      "label_sha256": "3b328d845c524fd6de53ee5b0ddd941beedabb3ea693d52c12084967b7105871",
+      "decision": "exclude_no_supervision",
+      "reason": "All four IDs are uncertain with null coordinates, correctly preserving uncertainty. No coordinate or visibility supervision remains; trapezoidal paint is incompatible with the nominal rectangle. Keep excluded unless re-annotated under an appropriate definition.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_15.png",
+      "review_basis": "Previous detailed visual finding carried forward only after exact label hash match."
+    },
+    {
+      "image_id": "img_186c6bb36920d6cfd1f2",
+      "label_sha256": "a267c44c4747bb6db52503e48932f8ec8a35d8c889b9b81382f0cd1f1a60e81f",
+      "decision": "pixel_ready",
+      "reason": "A/D baseline and B/C free-throw roles are consistent in the visual review; no blocking location/visibility issue found. Physical dimensions remain unverified.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_16.png",
+      "review_basis": "Previous detailed visual finding carried forward only after exact label hash match."
+    },
+    {
+      "image_id": "img_4345082cc2a408a83730",
+      "label_sha256": "beea1d23487f1e74f9ae8da733de025526b8eaff43e03eee168d797de00e61cc",
+      "decision": "pixel_ready",
+      "reason": "Reviewed all-not-visible labels match indistinct markings at this resolution. Accepted for visibility-only supervision, with all coordinate masks false.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_17.png"
+    },
+    {
+      "image_id": "img_78cab113d533e8d28b70",
+      "label_sha256": "447004da752e3abc638dbe6da6193f04892e020acbede13cfe2116f09d393794",
+      "decision": "pixel_ready",
+      "reason": "Reviewed all-not-visible labels match indistinct markings at this resolution. Accepted for visibility-only supervision, with all coordinate masks false.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_18.png"
+    },
+    {
+      "image_id": "img_9a30b31bd068b42120e1",
+      "label_sha256": "038473ba4eca8641a5ebdf78de41139481ba3631e524ae154059064d83d93655",
+      "decision": "pixel_ready",
+      "reason": "A/D baseline and B/C free-throw roles are consistent in the visual review; no blocking location/visibility issue found. Physical dimensions remain unverified.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_19.png",
+      "review_basis": "Previous detailed visual finding carried forward only after exact label hash match."
+    },
+    {
+      "image_id": "img_7e6dd54e9e1526bb877c",
+      "label_sha256": "8f76eafba8a0336d15ae6abd46b96473c4c2ae0ae8df8e352bdcd9ff3d06d685",
+      "decision": "pixel_ready",
+      "reason": "A/D baseline and B/C free-throw roles are consistent in the visual review; no blocking location/visibility issue found. Physical dimensions remain unverified.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_20.png",
+      "review_basis": "Previous detailed visual finding carried forward only after exact label hash match."
+    },
+    {
+      "image_id": "img_560654f3bcd0b2c30f44",
+      "label_sha256": "dd208a95977748706b9f08640abdfedb0c03bf96a67f81f2c887fa96391360c3",
+      "decision": "pixel_ready",
+      "reason": "A/D baseline and B/C free-throw roles are consistent in the visual review; no blocking location/visibility issue found. Physical dimensions remain unverified.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_21.png",
+      "review_basis": "Previous detailed visual finding carried forward only after exact label hash match."
+    },
+    {
+      "image_id": "img_ac65adfb0a203e360706",
+      "label_sha256": "238d437e7f2fed7c7221b10a520e369757e2b3e484aa2a6c69090baf92c18614",
+      "decision": "pixel_ready",
+      "reason": "A/D baseline and B/C free-throw roles are consistent in the visual review; no blocking location/visibility issue found. Physical dimensions remain unverified.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_22.png",
+      "review_basis": "Previous detailed visual finding carried forward only after exact label hash match."
+    },
+    {
+      "image_id": "img_415ddc8d29c9610f0fb9",
+      "label_sha256": "d546aa4523e3969cbd7ec38a01c5b5835ccad13e58ddb7e6b94c6950f854493a",
+      "decision": "pixel_ready",
+      "reason": "A/D baseline and B/C free-throw roles are consistent in the visual review; no blocking location/visibility issue found. Physical dimensions remain unverified.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_23.png",
+      "review_basis": "Previous detailed visual finding carried forward only after exact label hash match."
+    },
+    {
+      "image_id": "img_13785d1332f5f327d5c6",
+      "label_sha256": "81d1a352eb59e616f09589e7464c8c488e7d511a9e53f2a811fe21d97204859e",
+      "decision": "pixel_ready",
+      "reason": "A/D baseline and B/C free-throw roles are consistent in the visual review; no blocking location/visibility issue found. Physical dimensions remain unverified.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_24.png",
+      "review_basis": "Previous detailed visual finding carried forward only after exact label hash match."
+    },
+    {
+      "image_id": "img_e7bdfa5eb6f29d810c02",
+      "label_sha256": "17e1dfaeb851cf2d20cb572885a372e89a1397c79cbc1c248b744e67dbb2e22b",
+      "decision": "pixel_ready",
+      "reason": "Player occludes A; null/not_visible is consistent. B/C/D match visible paint marks and same-frame saved reference. Valid partial keypoint target; no hidden point inferred.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_25.png",
+      "review_basis": "Previous detailed visual finding carried forward only after exact label hash match."
+    },
+    {
+      "image_id": "img_9de3a27f3c7bb6143184",
+      "label_sha256": "da4c380c6374abe02ace81da16f0ccf8c63ba536b1b5fd811beabdc34c624fdb",
+      "decision": "pixel_ready",
+      "reason": "A/D baseline and B/C free-throw roles are consistent in the visual review; no blocking location/visibility issue found. Physical dimensions remain unverified.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/local_26.png",
+      "review_basis": "Previous detailed visual finding carried forward only after exact label hash match."
+    }
+  ],
+  "external": [
+    {
+      "key": "train/andorra-madrid-6_JPG.rf.90aba2a15a05b79b176a3593f233b898.jpg",
+      "origin": "andorra-madrid-6",
+      "pixel_sha256": "db7591fa18234740ef6c1fe57bb40cd4d7e13a0d2952bbec76da3eb230d1a6aa",
+      "target_basket": "right",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_00.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_00.png",
+      "selection_index": 0
+    },
+    {
+      "key": "train/athens-panathinaikos-game-image-31_JPG.rf.91098e5d20c2051120d294b477151400.jpg",
+      "origin": "athens-panathinaikos-game-image-31",
+      "pixel_sha256": "6e58a8ee04189bafc8a22d2102334c071e033a3b8600472a1f20326558030d95",
+      "target_basket": "left",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_01.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_00.png",
+      "selection_index": 1
+    },
+    {
+      "key": "test/athens-panathinaikos-game-image-21_JPG.rf.7253176206a8ba3b8b3e46569164368d.jpg",
+      "origin": "athens-panathinaikos-game-image-21",
+      "pixel_sha256": "a48def8f493ca22a0c5cc6db46d2f590fd99134998eab81870e63ed44b0237a6",
+      "target_basket": "right",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_02.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_00.png",
+      "selection_index": 2
+    },
+    {
+      "key": "test/barcelona-olympiacos-game-image-16_JPG.rf.205b7627fd789f9306f21861be813523.jpg",
+      "origin": "barcelona-olympiacos-game-image-16",
+      "pixel_sha256": "1428344b91b1b6304b2ea290ad850cb7cac14be28e2a36a57c7c3953d1c1d78d",
+      "target_basket": "left",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_03.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_00.png",
+      "selection_index": 3
+    },
+    {
+      "key": "test/barcelona-olympiacos-game-image-3_JPG.rf.3aa027fa760278752c595a6c02cf1916.jpg",
+      "origin": "barcelona-olympiacos-game-image-3",
+      "pixel_sha256": "afd0f264ce4dae8f422080f33cde934535a091c5c12c05c7c59644515dea6e6e",
+      "target_basket": "right",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_04.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_00.png",
+      "selection_index": 4
+    },
+    {
+      "key": "train/baskonia-dubai-r7-2025-26_frame000011_jpg.rf.da6622c7679f015dcb4760441f5a6176.jpg",
+      "origin": "baskonia-dubai-r7-2025-26_frame000011",
+      "pixel_sha256": "36c8182d6a3642bcc63292afcb70c321ec979648254d772c32aa5d62288d92cf",
+      "target_basket": "left",
+      "decision": "manual_review",
+      "reason": "A overlaps player near baseline",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_05.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_00.png",
+      "selection_index": 5
+    },
+    {
+      "key": "train/baskonia-dubai-r7-2025-26_frame000024_jpg.rf.d36aa52948f44bb58d3958bcb01a35ca.jpg",
+      "origin": "baskonia-dubai-r7-2025-26_frame000024",
+      "pixel_sha256": "2cfda22211a2ed5f563b4745e2bc89b3cc61219714914a54f8ebfa9854ed10a0",
+      "target_basket": "right",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_06.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_00.png",
+      "selection_index": 6
+    },
+    {
+      "key": "train/baskonia-monaco-r16-2025-26_frame000018_jpg.rf.a5ddf97ef6c09c2311c1bef986901ef5.jpg",
+      "origin": "baskonia-monaco-r16-2025-26_frame000018",
+      "pixel_sha256": "48b3683fb2030575b687692fbf29949a619b57463ef7ebc76d0e649786b66ab7",
+      "target_basket": "left",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_07.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_00.png",
+      "selection_index": 7
+    },
+    {
+      "key": "train/baskonia-monaco-r16-2025-26_frame000008_jpg.rf.5abc4f14fc5a6d62f79bad76a2f3bb4d.jpg",
+      "origin": "baskonia-monaco-r16-2025-26_frame000008",
+      "pixel_sha256": "4ef99ed4c4a8eff0f51f965ce2ee33cd1a393b8892fb4573995dc81e50e79a84",
+      "target_basket": "right",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_08.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_01.png",
+      "selection_index": 8
+    },
+    {
+      "key": "train/baskonia-valencia-6_JPG.rf.d6824e5af2fce205df8ecc1c18dd8a0e.jpg",
+      "origin": "baskonia-valencia-6",
+      "pixel_sha256": "2b4512bc507fbd05b1de591da27beeda997fedc1f571c4f53498185cbabe72e1",
+      "target_basket": "left",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_09.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_01.png",
+      "selection_index": 9
+    },
+    {
+      "key": "train/baskonia-zalgiris-r25-2025-26_frame000025_jpg.rf.b1eff9b22652cc42fb70bc5fa14ff95f.jpg",
+      "origin": "baskonia-zalgiris-r25-2025-26_frame000025",
+      "pixel_sha256": "6daca379103087b6ec10377d18646f1092c16a563911f5346be9c2e1818332eb",
+      "target_basket": "left",
+      "decision": "manual_review",
+      "reason": "D baseline corner overlaps player",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_10.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_01.png",
+      "selection_index": 10
+    },
+    {
+      "key": "train/crvena-zvezda-anadolu-efes_frame000013_jpg.rf.c7bd42dd63b497e474dd09991dfa0f13.jpg",
+      "origin": "crvena-zvezda-anadolu-efes_frame000013",
+      "pixel_sha256": "d53a5bd0124a6ade70f5ce0f6b9eeef427d3824d407a1bf847eb1111700e91ce",
+      "target_basket": "left",
+      "decision": "manual_review",
+      "reason": "D baseline corner overlaps shoe",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_11.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_01.png",
+      "selection_index": 11
+    },
+    {
+      "key": "train/crvena-zvezda-anadolu-efes_frame000032_jpg.rf.4fe5320aabb4499372ebf81b5559a7b4.jpg",
+      "origin": "crvena-zvezda-anadolu-efes_frame000032",
+      "pixel_sha256": "a9750675602d83659c75a860ee139c0ebf3b520d73885b6fcb56258f697b7ce0",
+      "target_basket": "right",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_12.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_01.png",
+      "selection_index": 12
+    },
+    {
+      "key": "train/dubai-bayern-game-image-15_JPG.rf.578477032f3b63a1fdc39bfcf483844e.jpg",
+      "origin": "dubai-bayern-game-image-15",
+      "pixel_sha256": "c40b8943d57db28634df51071ec9f9a0d26ca6cedb5416f2143244b8749e689f",
+      "target_basket": "left",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_13.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_01.png",
+      "selection_index": 13
+    },
+    {
+      "key": "valid/dubai-bayern-game-image-2_JPG.rf.296046b7cb1dc2279d2955eec12048c5.jpg",
+      "origin": "dubai-bayern-game-image-2",
+      "pixel_sha256": "6f33ff76cbefa3783a4b90dccee0f0c042e9a0109177ba3f595724cd7e5db003",
+      "target_basket": "right",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_14.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_01.png",
+      "selection_index": 14
+    },
+    {
+      "key": "train/efes-fenerbahce-6_JPG.rf.84de4df3e1d244756cfafdedd859c533.jpg",
+      "origin": "efes-fenerbahce-6",
+      "pixel_sha256": "5cfe039e469e6642588bc7ea16f2d0ff5d3066c15e32beac0389393d7ca824bc",
+      "target_basket": "left",
+      "decision": "manual_review",
+      "reason": "D baseline corner overlaps player leg",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_15.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_01.png",
+      "selection_index": 15
+    },
+    {
+      "key": "test/efes-fenerbahce-4_JPG.rf.55969045bdedaf17203d5e3f7da23566.jpg",
+      "origin": "efes-fenerbahce-4",
+      "pixel_sha256": "e177ab2cde7f235ccf7e677ba1b94fcac9081491d53ec8da5c6d6c31a8548069",
+      "target_basket": "right",
+      "decision": "manual_review",
+      "reason": "B free-throw corner overlaps shoe",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_16.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_02.png",
+      "selection_index": 16
+    },
+    {
+      "key": "train/efes-monaco-17_JPG.rf.2880c4f3dc3bd5084156699cc60b53c2.jpg",
+      "origin": "efes-monaco-17",
+      "pixel_sha256": "f0c5cb5070d75f2648e0914ef312cc3c40808776d3a1644b2261a36942081325",
+      "target_basket": "left",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_17.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_02.png",
+      "selection_index": 17
+    },
+    {
+      "key": "test/efes-monaco-15_JPG.rf.25509f1086578a944210fd09969840a5.jpg",
+      "origin": "efes-monaco-15",
+      "pixel_sha256": "728e63dd44a554e4757c77c46706a5ef6aa2d9415ff9b0fadee99d386bfbbf7e",
+      "target_basket": "right",
+      "decision": "manual_review",
+      "reason": "C free-throw corner obscured by player",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_18.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_02.png",
+      "selection_index": 18
+    },
+    {
+      "key": "train/granada-breogan-6_JPG.rf.59f362cfa4d46c770cd7d18bf2f57f82.jpg",
+      "origin": "granada-breogan-6",
+      "pixel_sha256": "261f76efd1b0e67540c5ecbccaba723e2542ecb90556e3194ec404e7d5fd5da1",
+      "target_basket": "left",
+      "decision": "manual_review",
+      "reason": "A/B corners overlap players",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_19.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_02.png",
+      "selection_index": 19
+    },
+    {
+      "key": "test/granada-breogan-4_JPG.rf.380d8055c99fdf751d8bd5963da56a5f.jpg",
+      "origin": "granada-breogan-4",
+      "pixel_sha256": "59730e25019c9952537910fcce9ee4a6cc281ffa048b6ddbbe5b13067fcb1c20",
+      "target_basket": "right",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_20.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_02.png",
+      "selection_index": 20
+    },
+    {
+      "key": "train/hapoel-bayern-8_JPG.rf.f74ae973ce23cece66c5fbcb20e6aba5.jpg",
+      "origin": "hapoel-bayern-8",
+      "pixel_sha256": "bfa6b529b5fb81007bf45416f47ec125e32f1f56aba7802324796ae890ab3c49",
+      "target_basket": "left",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_21.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_02.png",
+      "selection_index": 21
+    },
+    {
+      "key": "train/hapoel-bayern-7_JPG.rf.2258b2db30b9c32ef713d992ced14e47.jpg",
+      "origin": "hapoel-bayern-7",
+      "pixel_sha256": "121baca7f082a4426b6eb46ac3f63009f5ef5c6648c2f728ae7db05f02911e6f",
+      "target_basket": "right",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_22.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_02.png",
+      "selection_index": 22
+    },
+    {
+      "key": "valid/lleida-burgos-7_JPG.rf.72b7d3baf7a487229da1ad4d80cb35ce.jpg",
+      "origin": "lleida-burgos-7",
+      "pixel_sha256": "9643ae84092099a626b809e0e72a54cfeab17e89656c445d1699e41739e86ce9",
+      "target_basket": "left",
+      "decision": "manual_review",
+      "reason": "A baseline corner obscured by player",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_23.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_02.png",
+      "selection_index": 23
+    },
+    {
+      "key": "train/lleida-burgos-4_JPG.rf.54bcf1e03731581a65de10190c69f21f.jpg",
+      "origin": "lleida-burgos-4",
+      "pixel_sha256": "3b3c5ddb2d28bd0612c99275ffada3decd70ab1bffb96bad573ab9fd579049d2",
+      "target_basket": "right",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_24.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_03.png",
+      "selection_index": 24
+    },
+    {
+      "key": "valid/madrid-baskonia-game-image-20_JPG.rf.9495178d9a2cda7c54720ca90203e672.jpg",
+      "origin": "madrid-baskonia-game-image-20",
+      "pixel_sha256": "0921a2642d21e6422631ae1d65d3aa54fc237e847b4460652797cabf08e49f18",
+      "target_basket": "left",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_25.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_03.png",
+      "selection_index": 25
+    },
+    {
+      "key": "train/madrid-baskonia-game-image-23_JPG.rf.448e61d9d923466dfcf977613293e2c0.jpg",
+      "origin": "madrid-baskonia-game-image-23",
+      "pixel_sha256": "3c996905e72a2e7b7a07a9665c96b23b45b04e9ab8b5d61dc789ffd0983c9ebb",
+      "target_basket": "right",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_26.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_03.png",
+      "selection_index": 26
+    },
+    {
+      "key": "train/madrid-milan-9_JPG.rf.2bcaa1183760a682cab32197d6f03857.jpg",
+      "origin": "madrid-milan-9",
+      "pixel_sha256": "bab7cfaceabc4da76672e9645fd59af8004d289f6ff8e46bfe8e0c78a27f431d",
+      "target_basket": "left",
+      "decision": "manual_review",
+      "reason": "C/D overlap players",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_27.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_03.png",
+      "selection_index": 27
+    },
+    {
+      "key": "train/madrid-milan-8_JPG.rf.f23f95b455c3cc2689eb4f04ac72f566.jpg",
+      "origin": "madrid-milan-8",
+      "pixel_sha256": "f245a9e4e7c9541fb4b03276c13fbdfdf637b22a042135bb51ca65f8b700be57",
+      "target_basket": "right",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_28.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_03.png",
+      "selection_index": 28
+    },
+    {
+      "key": "train/manresa-unicaja-7_JPG.rf.c532676af0f0ebbd5052e7b1ba7d97f5.jpg",
+      "origin": "manresa-unicaja-7",
+      "pixel_sha256": "140eecbe6267576b2630d7fa4d6dfe50fc11116b263237253d4bff7265d79f7e",
+      "target_basket": "left",
+      "decision": "manual_review",
+      "reason": "D baseline corner obscured by player",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_29.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_03.png",
+      "selection_index": 29
+    },
+    {
+      "key": "test/manresa-unicaja-3_JPG.rf.4eda073e8fceae45073b0640d620e938.jpg",
+      "origin": "manresa-unicaja-3",
+      "pixel_sha256": "e65d00ec394da6c1e075821e87775c650876eae24796fb27e7767a6987883042",
+      "target_basket": "right",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_30.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_03.png",
+      "selection_index": 30
+    },
+    {
+      "key": "valid/milan-panathinaikos-game-image-3_JPG.rf.41d5ea6f0a700c18106845ac31db28c7.jpg",
+      "origin": "milan-panathinaikos-game-image-3",
+      "pixel_sha256": "2e98f493519c814ae30ef89fcd537643dfbcbcd565d7fd4fec6dce89f5d0b556",
+      "target_basket": "left",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_31.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_03.png",
+      "selection_index": 31
+    },
+    {
+      "key": "train/milan-panathinaikos-game-image-24_JPG.rf.2ab21db4e683a9c08e2019f9ac2e30f0.jpg",
+      "origin": "milan-panathinaikos-game-image-24",
+      "pixel_sha256": "f81e163c2113836df0b691da7a94f188112ed303e33e9de7f2d75e8f95c33dcc",
+      "target_basket": "right",
+      "decision": "manual_review",
+      "reason": "D baseline crowded and visibility cannot be certified",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_32.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_04.png",
+      "selection_index": 32
+    },
+    {
+      "key": "train/milan-partizan-4_JPG.rf.c3b4818fa1de232117298e8f2ef1fdf7.jpg",
+      "origin": "milan-partizan-4",
+      "pixel_sha256": "660fa0cd50bc0f11b3df82f21b4e33bf6a783e864214899d69334d67e33dcff0",
+      "target_basket": "left",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_33.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_04.png",
+      "selection_index": 33
+    },
+    {
+      "key": "train/milan-valencia-r6-2025-26_frame000049_jpg.rf.acaf54a0ce8dc06e10c898d76dda3fe9.jpg",
+      "origin": "milan-valencia-r6-2025-26_frame000049",
+      "pixel_sha256": "55f8e308d4e986fc6d114f0e1e956ba02f92b2355775aa97d85089ffb63340e5",
+      "target_basket": "left",
+      "decision": "manual_review",
+      "reason": "D baseline corner obscured by leg",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_34.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_04.png",
+      "selection_index": 34
+    },
+    {
+      "key": "valid/milano-baskonia-r26-2025-26_frame000071_jpg.rf.5b19ff4db3a957ee2cec8e190f9de4b5.jpg",
+      "origin": "milano-baskonia-r26-2025-26_frame000071",
+      "pixel_sha256": "68778254371e24d038daebc41edebb9c4ec646083b2546d168a67b6a5fa5d798",
+      "target_basket": "left",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_35.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_04.png",
+      "selection_index": 35
+    },
+    {
+      "key": "test/milano-baskonia-r26-2025-26_frame000065_jpg.rf.9e7b06df825250d42f55831a1edd57ce.jpg",
+      "origin": "milano-baskonia-r26-2025-26_frame000065",
+      "pixel_sha256": "826d50e7ca396c8985814b7b1b67cc9e90e6915f473a33154fa4d289d67f12c8",
+      "target_basket": "right",
+      "decision": "manual_review",
+      "reason": "B free-throw corner obscured by player",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_36.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_04.png",
+      "selection_index": 36
+    },
+    {
+      "key": "train/monaco-crvena_12_jpg.rf.96a472e78f284d8d7869b9e9827c8503.jpg",
+      "origin": "monaco-crvena_12",
+      "pixel_sha256": "eb6aa9ad7e32b289c184f165818ae28336c0a26bbc250386af32070c0d9edb1a",
+      "target_basket": "left",
+      "decision": "manual_review",
+      "reason": "B/C crowded with players; visibility uncertain",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_37.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_04.png",
+      "selection_index": 37
+    },
+    {
+      "key": "train/monaco-crvena_17_jpg.rf.3161196a2dd22cc9820fe327afc56f9e.jpg",
+      "origin": "monaco-crvena_17",
+      "pixel_sha256": "b0dd5cfe69f018c16f0caee23e90a63aef3c1ace5d729ab55041ae94afd88739",
+      "target_basket": "right",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_38.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_04.png",
+      "selection_index": 38
+    },
+    {
+      "key": "train/monaco-efes_11_jpg.rf.67d237d707f0d95e0b256899f11eb820.jpg",
+      "origin": "monaco-efes_11",
+      "pixel_sha256": "e3a879509f5ff37d2d289ce683096cf4ee8ffcdd3c73bf14b40e1642ea14694a",
+      "target_basket": "right",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_39.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_04.png",
+      "selection_index": 39
+    },
+    {
+      "key": "train/panathinaikos-anadolu-efes_frame000027_jpg.rf.e260dcb5bea7f54ea9d45269205eec4d.jpg",
+      "origin": "panathinaikos-anadolu-efes_frame000027",
+      "pixel_sha256": "f11fca9730e5e65d01f81116d2659c2795fc95b007c41804c83f42d639f32c6d",
+      "target_basket": "left",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_40.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_05.png",
+      "selection_index": 40
+    },
+    {
+      "key": "train/panathinaikos-maccabi_frame000026_jpg.rf.49be1bc68b8042a99cb3740c87ec3896.jpg",
+      "origin": "panathinaikos-maccabi_frame000026",
+      "pixel_sha256": "b4fdaa7ea85a4e9b9b61144a09e77a63284a39fb23f00e2d0c223172f3d8b864",
+      "target_basket": "left",
+      "decision": "manual_review",
+      "reason": "A/D corners crowded by feet; visibility uncertain",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_41.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_05.png",
+      "selection_index": 41
+    },
+    {
+      "key": "train/panathinaikos-maccabi_frame000041_jpg.rf.ef5fd1af0e9ea52fd333800c16869f6e.jpg",
+      "origin": "panathinaikos-maccabi_frame000041",
+      "pixel_sha256": "c458ee6c12a90278662f99cfa271d7886f7c8135be60712a19dabdf5d35a255b",
+      "target_basket": "right",
+      "decision": "manual_review",
+      "reason": "B/C corners overlap players",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_42.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_05.png",
+      "selection_index": 42
+    },
+    {
+      "key": "train/partizan-cvezda-game-image-19_JPG.rf.4b8128cf6da86af838f1cc6fdfce4875.jpg",
+      "origin": "partizan-cvezda-game-image-19",
+      "pixel_sha256": "29fd5f14a93a6a9416d84c742c41b3f97bf5051a50608dea6ea891fb50816ddc",
+      "target_basket": "left",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_43.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_05.png",
+      "selection_index": 43
+    },
+    {
+      "key": "train/partizan-cvezda-game-image-3_JPG.rf.da2d7afe5e0093e22f8a1bf052ffbb90.jpg",
+      "origin": "partizan-cvezda-game-image-3",
+      "pixel_sha256": "cda29ce6afa0598bd18741f693204a35f7a6028ac6f5fa6251db197dfac7cc3b",
+      "target_basket": "right",
+      "decision": "manual_review",
+      "reason": "C free-throw corner obscured by player leg",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_44.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_05.png",
+      "selection_index": 44
+    },
+    {
+      "key": "train/real-madrid-fc-barcelona-r22-2025-26_frame000044_jpg.rf.2824b475555b5fc49cc9536d73d76ff3.jpg",
+      "origin": "real-madrid-fc-barcelona-r22-2025-26_frame000044",
+      "pixel_sha256": "72b9956b3f2e8bb4bba338fe5b2e24012636b97dedabbb7b54d67454f186686c",
+      "target_basket": "left",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_45.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_05.png",
+      "selection_index": 45
+    },
+    {
+      "key": "train/real-madrid-fc-barcelona-r22-2025-26_frame000017_jpg.rf.4b4d4039b42128d4e84a9341a660966b.jpg",
+      "origin": "real-madrid-fc-barcelona-r22-2025-26_frame000017",
+      "pixel_sha256": "412dde619ccd881a9edf4f6b545009b01c6c52a4b2aa83f09399ec5a8b7b4b42",
+      "target_basket": "right",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_46.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_05.png",
+      "selection_index": 46
+    },
+    {
+      "key": "train/unicaja-barcelona-6_JPG.rf.b67e87301221c3517695d3cf59a16a98.jpg",
+      "origin": "unicaja-barcelona-6",
+      "pixel_sha256": "e51c1ff7d0b407edc2889caf674440062eae6699784ae017d0db280edfda8f7c",
+      "target_basket": "left",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_47.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_05.png",
+      "selection_index": 47
+    },
+    {
+      "key": "train/unicaja-barcelona-8_JPG.rf.5db280e91823179b42fb372a58cdeab3.jpg",
+      "origin": "unicaja-barcelona-8",
+      "pixel_sha256": "f7add87b9052859286ee1cedef4e554730d6549e21e3506e4c0dc4e896713cf8",
+      "target_basket": "right",
+      "decision": "manual_review",
+      "reason": "B corner immediately against player; visible intersection uncertain",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_48.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_06.png",
+      "selection_index": 48
+    },
+    {
+      "key": "valid/valencia-basket-unicaja-malaga-round-1_frame000016_jpg.rf.1029347b288d209eef10961c999e7e2e.jpg",
+      "origin": "valencia-basket-unicaja-malaga-round-1_frame000016",
+      "pixel_sha256": "87e65fd171fec0921b70f31550b4a0d44b3d6a963564ea5b4ff22a4a7633767f",
+      "target_basket": "left",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_49.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_06.png",
+      "selection_index": 49
+    },
+    {
+      "key": "test/valencia-basket-unicaja-malaga-round-1_frame000039_jpg.rf.10994181aa1bcd9333947e0eedfb859e.jpg",
+      "origin": "valencia-basket-unicaja-malaga-round-1_frame000039",
+      "pixel_sha256": "54744f6ce3c08550b329e24e12f4510281d5b4079cd0e4ff999c8bf13a17bd99",
+      "target_basket": "right",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_50.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_06.png",
+      "selection_index": 50
+    },
+    {
+      "key": "test/valencia-dubai-r8-2025-26_frame000019_jpg.rf.1b4fee65491bddf04f02b70a90faab8e.jpg",
+      "origin": "valencia-dubai-r8-2025-26_frame000019",
+      "pixel_sha256": "10799c1621785aa867d34b7fd36f099cfb09c0ce09110713c23b895abd0aa887",
+      "target_basket": "left",
+      "decision": "manual_review",
+      "reason": "C corner crowded by arm/player; uncertain visibility",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_51.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_06.png",
+      "selection_index": 51
+    },
+    {
+      "key": "train/valencia-dubai-r8-2025-26_frame000038_jpg.rf.3576e8c69e61f88f370c3e9f60349d2c.jpg",
+      "origin": "valencia-dubai-r8-2025-26_frame000038",
+      "pixel_sha256": "5be96f46c2ffd6c52fce57c8a80bf92f57f37fda64a17b5c9a2ba6c935de0cba",
+      "target_basket": "right",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_52.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_06.png",
+      "selection_index": 52
+    },
+    {
+      "key": "train/valencia-maccabi_19_jpg.rf.4184e8f4c714391484eafe4a9d033a6d.jpg",
+      "origin": "valencia-maccabi_19",
+      "pixel_sha256": "ea08a0a3a5c9726cacaa3a3dde51fa0dd983c55976c644f14b08c305374e6354",
+      "target_basket": "right",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_53.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_06.png",
+      "selection_index": 53
+    },
+    {
+      "key": "valid/zalgiris-baskonia-3_JPG.rf.d68d92bf9c0613a13376efd10199a2d8.jpg",
+      "origin": "zalgiris-baskonia-3",
+      "pixel_sha256": "312845cdb51733bcf9ad2af1c1a6fdd17db4299dae63a9c1fe4bc2c9c99afae3",
+      "target_basket": "left",
+      "decision": "manual_review",
+      "reason": "C/D overlap players",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_54.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_06.png",
+      "selection_index": 54
+    },
+    {
+      "key": "train/zalgiris-baskonia-16_JPG.rf.7e22c60a71c1b9ad2b7066aaafd7dc82.jpg",
+      "origin": "zalgiris-baskonia-16",
+      "pixel_sha256": "fe20df2c0096f35563073da77889a71cbd2ea1ec44304325c73cb33ca389d94a",
+      "target_basket": "right",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_55.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_06.png",
+      "selection_index": 55
+    },
+    {
+      "key": "train/zvezda-valencia-14_JPG.rf.b0564d60784bd86f34fa1f2a633826c5.jpg",
+      "origin": "zvezda-valencia-14",
+      "pixel_sha256": "2ed37a1de593e7b6504e51a0eabe9d2bc9b66c4f984c0df009624d04ff042634",
+      "target_basket": "left",
+      "decision": "pixel_ready",
+      "reason": "All four mapped intersections are observed in the image and enlarged corner crops, with consistent baseline/free-throw roles and winding. Pixel accuracy remains limited by native 640px labels.",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_56.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_07.png",
+      "selection_index": 56
+    },
+    {
+      "key": "train/zvezda-valencia-3_JPG.rf.123d8b47c86a962326c295adbecfaf4f.jpg",
+      "origin": "zvezda-valencia-3",
+      "pixel_sha256": "a6b4d984eb3133a4619467a8034d0867d5240820872d99a2a0c5c6f6655380a4",
+      "target_basket": "right",
+      "decision": "manual_review",
+      "reason": "B free-throw corner obscured by player",
+      "evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/selected_57.png",
+      "corner_evidence": "outputs/court_landmarks_validation/20261102_preparation/evidence/corner_sheet_07.png",
+      "selection_index": 57
+    }
+  ],
+  "court_group_assignments": {
+    "green_residential_courts": "train",
+    "local_court_recordings_unverified": "train",
+    "blue_yellow_court": "validation",
+    "grey_asphalt_court": "validation",
+    "grey_3x3_court": "validation",
+    "external_unknown_court_collection": "test",
+    "video_test_5_court_unverified": "test"
+  },
+  "review_scope": "All local labels structurally revalidated; five changed labels visually rechecked. Unchanged local visual judgments carried forward by exact hash. 58 external examples inspected at native full image and enlarged corner crops; 37 accepted, 21 held. No approval propagated to unseen frames or photometric siblings.",
+  "selection_policy": "One median source origin per recording group and basket side among single-complete-basket structural candidates; one photometric member per origin. All accepted external images train-only under a single conservative venue group.",
+  "metric_policy": "Template coordinates are semantic nominal references, not certified physical measurements. Do not train a metric homography loss on this release."
+}
