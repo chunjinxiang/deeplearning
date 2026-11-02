@@ -93,7 +93,7 @@
     ]
   },
   "review_status": "reviewed",
-  "updated_at": "2026-11-02T14:33:04.141508+00:00",
+  "updated_at": "2026-11-02T15:23:17.952169+00:00",
   "geometry_review": "unverified",
   "geometry_note": "",
   "notes": "Imported existing coordinates; recheck identity, visibility, pixel frame and court geometry before review.",
@@ -102,32 +102,32 @@
       "id": "A",
       "state": "visible",
       "xy": [
-        64.0,
-        68.0
+        60.9349,
+        81.031
       ]
     },
     {
       "id": "B",
       "state": "visible",
       "xy": [
-        333.0,
-        19.0
+        341.4067,
+        20.7427
       ]
     },
     {
       "id": "C",
       "state": "visible",
       "xy": [
-        449.0,
-        71.0
+        428.7811,
+        61.8087
       ]
     },
     {
       "id": "D",
       "state": "visible",
       "xy": [
-        54.0,
-        201.0
+        59.1874,
+        172.7741
       ]
     }
   ]

@@ -86,42 +86,30 @@
     ]
   },
   "review_status": "reviewed",
-  "updated_at": "2026-11-02T14:33:55.074098+00:00",
+  "updated_at": "2026-11-02T15:19:48.808865+00:00",
   "geometry_review": "unverified",
   "geometry_note": "",
   "notes": "",
   "landmarks": [
     {
       "id": "A",
-      "state": "visible",
-      "xy": [
-        501.3019,
-        259.2748
-      ]
+      "state": "not_visible",
+      "xy": null
     },
     {
       "id": "B",
-      "state": "visible",
-      "xy": [
-        371.114,
-        281.1184
-      ]
+      "state": "not_visible",
+      "xy": null
     },
     {
       "id": "C",
-      "state": "visible",
-      "xy": [
-        294.2246,
-        261.0223
-      ]
+      "state": "not_visible",
+      "xy": null
     },
     {
       "id": "D",
-      "state": "visible",
-      "xy": [
-        420.0437,
-        243.5474
-      ]
+      "state": "not_visible",
+      "xy": null
     }
   ]
 }
