@@ -15,4 +15,28 @@ outputs/**
 !outputs/.gitkeep
 *.zip
 *.[mM][oO][vV]
+# Test videos belong here; keep only the empty folder marker in Git.
+data/videos/*
+!data/videos/.gitkeep
+# Video formats accepted by courtvision.video_paths (case insensitive).
+*.[aA][vV][iI]
+*.[mM][kK][vV]
+*.[mM]4[vV]
+*.[wW][eE][bB][mM]
+*.[wW][mM][vV]
+*.[mM][pP][gG]
+*.[mM][pP][eE][gG]
+*.[mM][pP][eE]
+*.[mM]1[vV]
+*.[mM]2[vV]
+*.[mM][tT][sS]
+*.[mM]2[tT][sS]
+# .ts is ambiguous with TypeScript; ignore transport streams in media folders.
+data/**/*.[tT][sS]
+videos/**/*.[tT][sS]
+video/**/*.[tT][sS]
+# Additional generated run/cache directories.
+runs/
+.mypy_cache/
+.ruff_cache/
 !archives/unfinished_phase6_draft.zip

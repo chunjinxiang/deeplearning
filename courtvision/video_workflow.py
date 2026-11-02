@@ -1,7 +1,8 @@
 """Full-video scope, prerequisite checks and progress for the notebook.
 
 This orchestration layer does not change tracking, association or scoring rules.
-Reference coverage is a prerequisite, not a guarantee of successful tracking.
+References are prerequisites only for mapping/scoring, never player detection.
+Reference coverage is not a guarantee of successful tracking.
 """
 from contextlib import contextmanager
 from pathlib import Path
@@ -45,26 +46,102 @@ def uncovered_ranges(count, segments):
     return missing
 
 
-def reference_readiness(root, video, count, *, detector_mode='basic_demo', hoop_paths=None):
-    from . import camera_alignment as camera, basic_detector as basic
+def _check_reference_scope(video, count):
     if type(count) is not int or not 1 <= count <= video.frames:
         raise ValueError('Reference checks require a frame range within the selected video.')
+
+
+def _court_references(root, video, calibrations=None):
+    from . import camera_alignment as camera
+    if calibrations is None:
+        return camera.geometry_checked_calibrations(root, video)
+    calibrations = list(calibrations)
+    # Validate the actual notebook inputs, including pending unsaved candidates.
+    # Discovering other saved anchors must not silently approve these instead.
+    for cal in calibrations:
+        camera.validate_for_video(cal, video)
+        if cal.metadata.get('geometry_reviewed') is not True or not camera.geometry_report(cal)['passed']:
+            raise ValueError('Court anchor needs reviewed, passing independent geometry checks in Q7-Q8.')
+    return list(calibrations), []
+
+
+def _hoop_references(root, video, paths=None):
+    from . import basic_detector as basic
+    if paths is None:
+        paths = [p for _,p in basic.discover_hoops(root,video)]
+    return [basic.load_hoop_reference(chart.project_path(root,p),video) for p in paths]
+
+
+def require_court_references(root, video, count, *, calibrations=None):
+    """Q9/Q10 prerequisite: reviewed court geometry only; hoops are irrelevant."""
+    _check_reference_scope(video, count)
+    try:
+        accepted, _ = _court_references(root, video, calibrations)
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        raise ValueError(f'Q9-Q10 court setup required: {exc} Review the selected anchors in Q7-Q8.') from exc
+    missing = uncovered_ranges(count, [(c.metadata['start_frame'],c.metadata['end_frame']) for c in accepted])
+    if missing:
+        raise ValueError(f'Q9-Q10 court setup required for frames 0-{count-1}. Court gaps: {missing}. '
+                         'Create/review court anchors in Q7-Q8, then rerun Q9-Q10. '
+                         'Q4-Q5 player detection, identities and pixel foot positions can run without references.')
+    return dict(ready=True, court_anchors=len(accepted), court_missing_ranges=missing)
+
+
+def require_hoop_references(root, video, count, *, paths=None):
+    """Q11 Basic prerequisite: the original strict hoop selection, without court checks."""
+    from . import basic_detector as basic
+    _check_reference_scope(video, count)
+    try:
+        return basic.select_hoop_references(root, video, count, paths=paths)
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        raise ValueError(f'Q11 Basic shot analysis hoop setup required: {exc} '
+                         'Create/review rim and support-template references in Q7-Q8, then rerun Q11. '
+                         'Court calibration is not required for shot detection/scoring.') from exc
+
+
+def require_alignments(alignments, count, calibrations):
+    """Require Q9 coverage/provenance while retaining its explicitly invalid frames."""
+    if set(alignments) != set(range(count)):
+        raise ValueError('Run Q9 for every selected frame before Q10 player mapping.')
+    by_id = {c.identifier:c for c in calibrations}
+    for frame, row in alignments.items():
+        if row.get('valid'):
+            cal = by_id.get(row.get('calibration_id'))
+            if cal is None or not cal.metadata['start_frame'] <= frame <= cal.metadata['end_frame']:
+                raise ValueError('Alignment refers to different court anchors or bounds. Rerun Q9 before Q10.')
+
+
+def reference_readiness(root, video, count, *, detector_mode='basic_demo', hoop_paths=None, strict=True):
+    """Advisory per-stage readiness; strict=False reports invalid references without blocking Q4."""
+    _check_reference_scope(video, count)
     if detector_mode not in {'basic_demo', 'custom'}:
         raise ValueError('Choose basic_demo or custom detection.')
-    calibrations, excluded = camera.geometry_checked_calibrations(root, video)
+    errors = dict(court_reference_error=None, hoop_reference_error=None)
+    try:
+        calibrations, excluded = _court_references(root, video)
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        if strict:
+            raise
+        calibrations, excluded = [], []
+        errors['court_reference_error'] = str(exc)
     court_missing = uncovered_ranges(count, [(c.metadata['start_frame'],c.metadata['end_frame'])
                                              for c in calibrations])
     references = []
     if detector_mode == 'basic_demo':
-        paths = hoop_paths if hoop_paths is not None else [p for _,p in basic.discover_hoops(root,video)]
-        # Explicit foreign paths fail loudly; discovery excludes incompatible files.
-        references = [basic.load_hoop_reference(chart.project_path(root,p),video) for p in paths]
+        try:
+            references = _hoop_references(root, video, hoop_paths)
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            if strict:
+                raise
+            errors['hoop_reference_error'] = str(exc)
     hoop_missing = uncovered_ranges(count, [(r['start_frame'],r['end_frame']) for r in references]) \
         if detector_mode == 'basic_demo' else []
     return dict(video_sha256=video.sha256, selected_frames=count, selected_range=[0,count-1],
         detector_mode=detector_mode, court_anchors=len(calibrations), hoop_references=len(references),
         court_missing_ranges=court_missing, hoop_missing_ranges=hoop_missing,
         ready=not court_missing and not hoop_missing,
+        player_detection_ready=True, court_ready=not court_missing, hoop_ready=not hoop_missing,
+        **errors,
         excluded_court_references=len(excluded),
         automatic_court_initialization=False,
         automatic_hoop_initialization='checkpoint_dependent' if detector_mode=='custom' else False,
@@ -76,7 +153,7 @@ def require_references(root, video, count, **options):
     if not report['ready']:
         raise ValueError(f"Setup required for this video and frames 0-{count-1}. "
             f"Court gaps: {report['court_missing_ranges']}; hoop gaps: {report['hoop_missing_ranges']}. "
-            'Run Q7-Q8 to create/review the missing references, then return to Q4. '
+            'Run Q7-Q8 before Q9-Q10 mapping and Q11 Basic scoring. Q4-Q5 do not need references. '
             'No reliable automatic court initialization is available; Basic mode also needs a rim/template. '
             'The selected frame count has not been reduced.')
     return report

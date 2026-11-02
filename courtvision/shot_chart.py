@@ -15,12 +15,12 @@ import cv2
 import numpy as np
 
 from . import pipeline
+from .video_paths import VIDEO_SUFFIXES, UNINDEXED_MPEG_SUFFIXES, resolve_video_path
 from .core import Detection, YOLODetector, BallTracker, HoopTracker, ShotConfig
 from .court_utils import (get_court_settings, draw_court_base, draw_paint_area,
                           draw_three_point_line, draw_basket_details, style_court,
                           image_to_court)
 
-VIDEO_SUFFIXES = {".mp4", ".mov", ".avi", ".mkv"}
 CSV_FIELDS = [
     "shot_id", "source_video", "video_sha256", "event_frame", "event_time_seconds",
     "estimated_release_frame", "release_quality", "raw_outcome", "predicted_outcome",
@@ -82,11 +82,7 @@ class VideoInfo:
 
 
 def inspect_video(path):
-    path = Path(path).expanduser().resolve()
-    if not path.is_file():
-        raise FileNotFoundError(f"Video file not found: {path}")
-    if path.suffix.lower() not in VIDEO_SUFFIXES:
-        raise ValueError("Select an MP4, MOV, AVI or MKV file.")
+    path = resolve_video_path(path)
     cap = cv2.VideoCapture(str(path))
     try:
         if not cap.isOpened():
@@ -100,6 +96,20 @@ def inspect_video(path):
             raise ValueError("Video must have a decodable first frame and positive FPS/frame count.")
         if frame.shape[:2] != (height, width):
             raise ValueError("Decoded resolution differs from the container metadata.")
+        if path.suffix.lower() in UNINDEXED_MPEG_SUFFIXES:
+            # MPEG program/transport streams can report estimated frame counts.
+            # The unchanged scoring pipeline requires consistent container counts;
+            # do not accept a shorter estimate as the complete selected video.
+            print(f"Checking MPEG frame-count metadata against the full stream: {path.name}")
+            decoded = 1  # First frame was read above; grab keeps image memory bounded.
+            while cap.grab():
+                decoded += 1
+                if decoded % 1000 == 0:
+                    print(f"MPEG metadata check: {decoded} frames checked (container reports {count}).")
+            if decoded != count:
+                raise ValueError(f"MPEG container reports {count} frames but {decoded} frames decode. "
+                                 "Remux/convert to an indexed MP4 or MOV and select that file. "
+                                 "No shortened frame range has been accepted.")
     finally:
         cap.release()
     # Streaming hashing reads bytes in bounded chunks, not decoded frames into RAM.

@@ -3,6 +3,7 @@ from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
+from copy import deepcopy
 import json
 import unittest
 
@@ -89,6 +90,126 @@ class WorkflowTests(unittest.TestCase):
     def test_interval_union_handles_overlaps_and_gaps(self):
         self.assertEqual(workflow.uncovered_ranges(20,[(0,5),(4,10),(12,30)]),[[11,11]])
         self.assertEqual(workflow.uncovered_ranges(20,[]),[[0,19]])
+
+    def test_court_gate_does_not_require_hoops(self):
+        self.make_video()
+        cal,hoop = self.references()
+        Path(hoop['path']).unlink()  # Only this temporary fixture, not project references.
+        with patch.object(basic,'discover_hoops',side_effect=AssertionError('Court gate must not read hoops')):
+            self.assertTrue(workflow.require_court_references(self.root,self.video,20,calibrations=[cal])['ready'])
+        readiness = workflow.reference_readiness(self.root,self.video,20)
+        self.assertTrue(readiness['court_ready'])
+        self.assertFalse(readiness['hoop_ready'])
+        with self.assertRaisesRegex(ValueError,'Q11.*hoop setup required'):
+            workflow.require_hoop_references(self.root,self.video,20)
+
+    def test_hoop_gate_does_not_require_court_calibration(self):
+        self.make_video()
+        reference = basic.make_hoop_reference(self.video,[100,60,140,75],end_frame=19,tracking_box=[90,20,160,60])
+        hoop = basic.save_hoop_reference(self.root,self.video,reference,confirmed=True)
+        with patch.object(camera,'geometry_checked_calibrations',side_effect=AssertionError('Hoop gate must not read court')):
+            selected = workflow.require_hoop_references(self.root,self.video,20)
+        self.assertEqual([r['reference_id'] for r in selected],[hoop['reference_id']])
+        with self.assertRaisesRegex(ValueError,'Q9-Q10 court setup required'):
+            workflow.require_court_references(self.root,self.video,20)
+
+    def test_stage_gates_keep_strict_selected_range_coverage(self):
+        self.make_video()
+        cal,_ = self.references(end=9)
+        with self.assertRaisesRegex(ValueError,r'Court gaps: \[\[10, 19\]\]'):
+            workflow.require_court_references(self.root,self.video,20,calibrations=[cal])
+        with self.assertRaisesRegex(ValueError,'No confirmed hoop reference covers frame 10'):
+            workflow.require_hoop_references(self.root,self.video,20)
+
+    def test_pending_foreign_and_invalid_geometry_cannot_use_other_saved_anchors(self):
+        self.make_video()
+        saved,_ = self.references()
+        for changes in [dict(verified=False),dict(geometry_reviewed=False),dict(court_checks=[]),dict(video_sha256='foreign')]:
+            candidate = deepcopy(saved)
+            candidate.metadata.update(changes)
+            with self.assertRaisesRegex(ValueError,'Q9-Q10 court setup required'):
+                workflow.require_court_references(self.root,self.video,20,calibrations=[candidate])
+
+    def test_invalid_reference_advice_does_not_block_player_stage(self):
+        self.make_video()
+        _,hoop = self.references()
+        foreign = replace(self.video,sha256='another-video')
+        readiness = workflow.reference_readiness(self.root,foreign,20,hoop_paths=[hoop['path']],strict=False)
+        self.assertTrue(readiness['player_detection_ready'])
+        self.assertFalse(readiness['court_ready'])
+        self.assertFalse(readiness['hoop_ready'])
+        self.assertIsNotNone(readiness['hoop_reference_error'])
+        with self.assertRaisesRegex(ValueError,'Q11.*hoop setup required'):
+            workflow.require_hoop_references(self.root,foreign,20,paths=[hoop['path']])
+
+    def test_mapping_needs_complete_q9_output_and_matching_anchors(self):
+        self.make_video()
+        cal,_ = self.references()
+        with self.assertRaisesRegex(ValueError,'Run Q9'):
+            workflow.require_alignments({},20,[cal])
+        rows = {f:dict(valid=False,reason='tracking_failed') for f in range(20)}
+        workflow.require_alignments(rows,20,[cal])  # Explicit failed frames stay unmapped.
+        rows[0] = dict(valid=True,calibration_id='unrelated_anchor',H=cal.H.tolist())
+        with self.assertRaisesRegex(ValueError,'different court anchors'):
+            workflow.require_alignments(rows,20,[cal])
+        rows[0]['calibration_id'] = cal.identifier
+        workflow.require_alignments(rows,20,[cal])
+
+    def notebook_source(self,number):
+        path = Path(__file__).resolve().parents[1]/'notebooks/integration/CourtVision_Video_to_2D_Shot_Chart.ipynb'
+        return ''.join(json.loads(path.read_text(encoding='utf-8'))['cells'][number*2]['source'])
+
+    def test_q4_q5_execute_without_any_reference_inputs(self):
+        from courtvision import player_identity
+        import pandas as pd
+        rows = [dict(frame=f,players=[dict(xyxy=[10,20,30,40],confidence=.9,player_id='P1')]) for f in range(20)]
+        run = workflow.WorkflowRun(self.root,self.video,20,emit=lambda _:None)
+        context = dict(project_root=self.root,video=self.video,FRAME_COUNT=20,workflow=workflow,workflow_run=run,
+            player_mapping=players,player_identity=player_identity,MODEL_PATH=self.root/'fixture.pt',
+            DEVICE='cpu',analysis_cache=None,model=object(),pd=pd)
+        # No calibration, hoop, or scoring-mode variables are supplied to these cells.
+        with patch.object(players,'detect_players',return_value=rows), \
+             patch.object(player_identity,'cached_track_players',return_value=rows), \
+             patch.object(workflow,'require_references',side_effect=AssertionError('Player stages must be independent')):
+            exec(self.notebook_source(4).split('print("Observation frames:",')[0],context)
+            exec(self.notebook_source(5).split('display(feet_df.head')[0],context)
+        self.assertEqual(len(context['foot_records']),20)
+        self.assertEqual(context['foot_records'][0]['foot_x'],20)
+        self.assertEqual(context['foot_records'][0]['foot_y'],40)
+
+    def test_notebook_downstream_gates_precede_mapping_and_scoring(self):
+        run = workflow.WorkflowRun(self.root,self.video,20,emit=lambda _:None)
+        context = dict(project_root=self.root,video=self.video,FRAME_COUNT=20,workflow=workflow,workflow_run=run,
+            camera=camera,player_mapping=players,chart=chart,calibrations=[],DETECTOR_MODE='basic_demo',HOOP_REFERENCE_PATHS=None)
+        with patch.object(camera,'cached_align_video',side_effect=AssertionError('No alignment without court setup')), \
+             patch.object(players,'map_players',side_effect=AssertionError('No mapping without court setup')), \
+             patch.object(chart,'run_analysis',side_effect=AssertionError('No Basic scoring without hoop setup')), \
+             patch('builtins.print'):
+            for number in [9,10,11]:
+                with self.assertRaisesRegex(ValueError,'setup required'):
+                    exec(self.notebook_source(number),context)
+
+    def test_q7_q8_can_review_and_save_hoop_only_without_fabricating_court(self):
+        import matplotlib.pyplot as plt
+        import pandas as pd
+        self.make_video()
+        context = dict(project_root=self.root,video=self.video,FRAME_COUNT=20,workflow=workflow,
+            workflow_run=workflow.WorkflowRun(self.root,self.video,20,emit=lambda _:None),
+            camera=camera,chart=chart,basic_detector=basic,DETECTOR_MODE='basic_demo',HOOP_REFERENCE_PATHS=None,
+            np=np,cv2=cv2,pd=pd,plt=plt,display=lambda *args:None)
+        q7 = self.notebook_source(7).replace('NEW_HOOP_RIM_BOX = None','NEW_HOOP_RIM_BOX = [100,60,140,75]')
+        q7 = q7.replace('NEW_HOOP_TRACKING_BOX = None','NEW_HOOP_TRACKING_BOX = [90,20,160,60]')
+        q8 = self.notebook_source(8).replace('CONFIRM_NEW_HOOP_REFERENCE = False','CONFIRM_NEW_HOOP_REFERENCE = True')
+        with patch.object(plt,'show'),patch('builtins.print'):
+            exec(q7,context)
+            exec(q8,context)
+        plt.close('all')
+        self.assertIsNone(context['calibration'])
+        self.assertIsNone(context['H_court'])
+        self.assertEqual(camera.geometry_checked_calibrations(self.root,self.video)[0],[])
+        self.assertTrue(context['readiness']['hoop_ready'])
+        self.assertFalse(context['readiness']['court_ready'])
+        self.assertEqual(len(workflow.require_hoop_references(self.root,self.video,20)),1)
 
     def test_shorter_reordered_and_falsely_enlarged_cache_rejected(self):
         with self.assertRaises(ValueError):workflow.require_frame_rows([dict(frame=f) for f in range(3)],20)

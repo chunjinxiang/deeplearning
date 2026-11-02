@@ -2,12 +2,12 @@
 # Real Basketball Shot Annotation
 # -----------------------------------------
 
-from pathlib import Path
 import cv2
 import pandas as pd
+from courtvision.video_paths import get_project_root, resolve_video_path
 
-# Use the folder containing this script as the project root.
-project_root = Path(__file__).resolve().parent
+# Share the same checkout root and video selection policy as the notebooks.
+project_root = get_project_root()
 
 video_names = [
     "practice_session_01_camera_a_first_330s.mov"
@@ -43,10 +43,10 @@ stop_all = False
 
 for video_name in video_names:
 
-    video_path = project_root / "videos" / video_name
-
-    if not video_path.exists():
-        print("Video not found:", video_name)
+    try:
+        video_path = resolve_video_path(video_name)
+    except (FileNotFoundError, ValueError) as exc:
+        print(exc)
         continue
 
     cap = cv2.VideoCapture(str(video_path))
