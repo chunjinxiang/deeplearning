@@ -228,6 +228,23 @@ MAGNITUDES = {"elbow_flare": [0, 5, 10, 15, 20], "reduced_knee_bend": [0, 0.15, 
               "guide_hand_push": [0, 3, 6, 9, 12]}
 
 
+AFFECTED_JOINTS = {"elbow_flare": [R_ELBOW, R_WRIST],
+                   "reduced_knee_bend": [L_HIP, R_HIP, L_KNEE, R_KNEE] + list(range(0, 11)),
+                   "short_follow_through": [R_WRIST], "timing_shift": list(range(0, 11)),
+                   "guide_hand_push": [L_ELBOW, L_WRIST]}
+RISE = {"short_follow_through": 0.05, "guide_hand_push": 0.05}
+
+
+def affected(kind, magnitude, times=GRID48):
+    """(joint indices, frame indices) a fault changes, as in its labels, without needing a sequence."""
+    if magnitude == 0:
+        return AFFECTED_JOINTS[kind], []
+    if kind == "timing_shift":
+        return AFFECTED_JOINTS[kind], list(range(len(times)))
+    weight = ramp(times, *PHASES[kind], rise=RISE.get(kind, 0.08))
+    return AFFECTED_JOINTS[kind], np.flatnonzero(weight > 0).tolist()
+
+
 def inject(sequence, kind, magnitude, torso_cm=None, times=GRID48):
     if kind == "guide_hand_push":
         return guide_hand_push(sequence, magnitude, torso_cm, times)

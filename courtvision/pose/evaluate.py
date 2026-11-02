@@ -30,6 +30,14 @@ SPL protocol, per leave-one-player-out fold (``data/pose/splits_lopo.json``):
   difference| between two different clean shots.
 - Identity uses ``scorer.identity_score`` when the model has one (e.g. a pooled embedding next to a
   dense fault score), otherwise ``score``.
+- Localisation (models with ``deviation_map`` [N, 48, 17]; k = 10, both cameras): for faulted
+  queries the ground truth is the fault's affected joints x affected frames (``faults.affected``).
+  Token AUC (affected vs unaffected tokens of a map), pointing (is the top token's joint an affected
+  joint; is its frame an affected frame; chance = affected share), and mask overlap: the map is
+  thresholded (threshold chosen on the validation player to maximise mIoU) and compared with the
+  ground-truth mask by IoU and Dice, per fault and as means over faults (mIoU, mean Dice). Most
+  tokens are unaffected (like background pixels), so plain token accuracy would look good for a
+  map that flags nothing; IoU and Dice do not reward that.
 
 Own footage has a separate split (``data/pose/splits_own.json``, ``build_own_split``): the own
 test set is used only for final own-footage results, never for decisions.
@@ -322,6 +330,76 @@ def score_sensitivity(scores, info):
     return ratios
 
 
+# ---------------------------------------------------------------- localisation
+
+THRESHOLD_QUANTILES = 1 - np.geomspace(0.5, 0.001, 60)      # denser near the top: small faults cover ~2% of tokens
+
+
+def affected_mask(kind, magnitude, frames=48, joints=17):
+    """[48, 17] bool ground truth: the fault's affected joints x affected frames."""
+    joint_list, frame_list = faults.affected(kind, magnitude)
+    mask = np.zeros((frames, joints), bool)
+    mask[np.ix_(frame_list, joint_list)] = True
+    return mask
+
+
+def faulted_groups(info):
+    """(fault, magnitude, query rows) for every faulted cell of a protocol."""
+    info = info.reset_index(drop=True)
+    for (kind, magnitude), group in info[info.fault != "clean"].groupby(["fault", "magnitude"], sort=False):
+        yield kind, magnitude, group.index.to_numpy()
+
+
+def overlap(maps, truth, thresholds):
+    """IoU and Dice [n, C] of maps [n, 48, 17] >= each threshold [C] against one truth mask [48, 17]."""
+    flat, truth = maps.reshape(len(maps), -1), truth.ravel()
+    predicted = np.nan_to_num(flat, nan=-np.inf)[:, :, None] >= np.asarray(thresholds)[None, None]
+    intersection = (predicted & truth[None, :, None]).sum(axis=1)
+    union = (predicted | truth[None, :, None]).sum(axis=1)
+    sizes = predicted.sum(axis=1) + truth.sum()
+    return intersection / np.maximum(union, 1), 2 * intersection / np.maximum(sizes, 1)
+
+
+def choose_threshold(maps, info):
+    """Threshold (from quantiles of the faulted maps) with the highest mIoU; use on the validation player."""
+    faulted = info.reset_index(drop=True).fault != "clean"
+    candidates = np.nanquantile(maps[faulted.to_numpy()], THRESHOLD_QUANTILES)
+    per_fault = {}
+    for kind, magnitude, rows in faulted_groups(info):
+        per_fault.setdefault(kind, []).append(overlap(maps[rows], affected_mask(kind, magnitude), candidates)[0])
+    miou = np.mean([np.concatenate(v).mean(axis=0) for v in per_fault.values()], axis=0)
+    return float(candidates[int(np.argmax(miou))])
+
+
+def localisation(maps, info, threshold):
+    """Per fault and magnitude: token AUC, joint/frame pointing (with chance levels), IoU and Dice."""
+    rows = []
+    for kind, magnitude, query_rows in faulted_groups(info):
+        truth = affected_mask(kind, magnitude)
+        group = maps[query_rows].reshape(len(query_rows), -1)
+        finite = np.isfinite(group)
+        ranks = rankdata(np.where(finite, group, -np.inf), axis=1)
+        positive, negative = truth.ravel(), ~truth.ravel()
+        token_auc = ((ranks[:, positive].sum(axis=1) - positive.sum() * (positive.sum() + 1) / 2)
+                     / (positive.sum() * negative.sum())) if positive.any() and negative.any() else np.full(len(group), np.nan)
+        top = np.argmax(np.where(finite, group, -np.inf), axis=1)
+        frame, joint = np.unravel_index(top, truth.shape)
+        iou, dice = overlap(maps[query_rows], truth, [threshold])
+        rows.append({"fault": kind, "magnitude": float(magnitude), "token_auc": float(np.mean(token_auc)),
+                     "joint_hit": float(truth[:, joint].any(axis=0).mean()),
+                     "frame_hit": float(truth[frame].any(axis=1).mean()),
+                     "joint_chance": float(truth.any(axis=0).mean()), "frame_chance": float(truth.any(axis=1).mean()),
+                     "iou": float(iou.mean()), "dice": float(dice.mean())})
+    return pd.DataFrame(rows)
+
+
+def localisation_summary(cells):
+    """Per-fault means of a ``localisation`` table, plus means over faults (mIoU, mean Dice, ...)."""
+    by_fault = cells.drop(columns="magnitude").groupby("fault", sort=False).mean()
+    return {"by_fault": by_fault.to_dict("index"), "by_cell": cells.to_dict("records"),
+            "mean": by_fault.mean().rename({"iou": "miou", "dice": "mean_dice"}).to_dict()}
+
+
 # ---------------------------------------------------------------- running a model
 
 def evaluate(scorer, conditions=CONDITIONS, ks=KS, seed=SEED, n_bootstrap=BOOTSTRAP, log=print):
@@ -349,6 +427,15 @@ def evaluate(scorer, conditions=CONDITIONS, ks=KS, seed=SEED, n_bootstrap=BOOTST
             record["sensitivity"] = sensitivity(scorer, cached_protocol(test, "fixed", spl, seed))
         except NotImplementedError:                    # no embedding (B0, B1)
             pass
+        if hasattr(scorer, "deviation_map"):
+            record["localisation"] = {}
+            for condition in conditions:
+                held = cached_protocol(fold["validation"][0], condition, spl, seed)
+                threshold = choose_threshold(scorer.deviation_map(held.queries, held.references[:MAX_K]), held.info)
+                protocol = cached_protocol(test, condition, spl, seed)
+                cells = localisation(scorer.deviation_map(protocol.queries, protocol.references[:MAX_K]),
+                                     protocol.info, threshold)
+                record["localisation"][condition] = {"threshold": threshold, **localisation_summary(cells)}
         fold_records.append(record)
         identity_score = getattr(scorer, "identity_score", scorer.score)
         for condition in conditions:
@@ -373,6 +460,12 @@ def evaluate(scorer, conditions=CONDITIONS, ks=KS, seed=SEED, n_bootstrap=BOOTST
     for key in ("sensitivity", "score_sensitivity"):
         if all(key in f for f in fold_records):
             results[key] = pd.DataFrame([f[key] for f in fold_records]).mean().to_dict()
+    if all("localisation" in f for f in fold_records):
+        results["localisation"] = {
+            condition: localisation_summary(pd.concat([pd.DataFrame(f["localisation"][condition]["by_cell"])
+                                                       for f in fold_records]).groupby(["fault", "magnitude"],
+                                                                                       sort=False).mean().reset_index())
+            for condition in conditions}
     for (condition, k), folds in raw.items():
         summary = aggregate(folds, n_bootstrap, seed)
         summary["ms_per_shot"] = 1000 * float(np.mean(timing[(condition, k)]))
@@ -422,6 +515,15 @@ def sensitivity_table(models, key="sensitivity"):
     keys = [c.split("|") for c in per_fold.columns]
     return pd.DataFrame({"fault": [k for k, _ in keys], "magnitude": [float(m) for _, m in keys],
                          "ratio": per_fold.mean().to_numpy(), "std": per_fold.std().to_numpy()})
+
+
+def localisation_table(models, condition="fixed"):
+    """Per-fault localisation averaged over folds and result files (seeds), with the mean over faults."""
+    models = [models] if isinstance(models, str) else list(models)
+    tables = [pd.DataFrame(load_results(m)["localisation"][condition]["by_fault"]).T for m in models]
+    table = sum(tables) / len(tables)
+    table.loc["mean over faults"] = table.mean()
+    return table.rename(columns={"iou": "IoU", "dice": "Dice"})
 
 
 def validation_auc(models, condition="fixed"):

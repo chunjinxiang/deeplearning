@@ -94,6 +94,48 @@ class ScoreSensitivityTests(unittest.TestCase):
         self.assertLess(evaluate.score_sensitivity(lowered, info)["elbow_flare|10"], 0)
 
 
+class LocalisationTests(unittest.TestCase):
+    def setUp(self):
+        rows = [{"base": b, "fault": f, "magnitude": m} for b in range(4)
+                for f, m in [("clean", 0.0), ("elbow_flare", 20.0), ("guide_hand_push", 12.0)]]
+        self.info = pd.DataFrame(rows)
+        rng = np.random.default_rng(0)
+        self.noise = rng.uniform(0, 0.1, (len(self.info), 48, 17))
+
+    def maps(self, gain):
+        maps = self.noise.copy()
+        for i, (fault, magnitude) in enumerate(zip(self.info.fault, self.info.magnitude)):
+            if fault != "clean":
+                maps[i] += gain * evaluate.affected_mask(fault, magnitude)
+        return maps
+
+    def test_affected_mask(self):
+        mask = evaluate.affected_mask("elbow_flare", 20)
+        self.assertEqual(set(np.flatnonzero(mask.any(axis=0))), {8, 10})
+        self.assertFalse(evaluate.affected_mask("elbow_flare", 0).any())
+        self.assertTrue(evaluate.affected_mask("timing_shift", 55)[:, :11].all())
+
+    def test_perfect_map(self):
+        maps = self.maps(gain=1.0)
+        chosen = evaluate.localisation(maps, self.info, evaluate.choose_threshold(maps, self.info))
+        self.assertTrue((chosen.iou > 0.9).all() and (chosen.dice > 0.9).all())   # threshold from a quantile grid
+        cells = evaluate.localisation(maps, self.info, threshold=0.5)
+        self.assertEqual(len(cells), 2)
+        for column in ("token_auc", "joint_hit", "frame_hit", "iou", "dice"):
+            np.testing.assert_allclose(cells[column], 1.0, err_msg=column)
+        np.testing.assert_allclose(cells.joint_chance, 2 / 17)
+        summary = evaluate.localisation_summary(cells)
+        self.assertAlmostEqual(summary["mean"]["miou"], 1.0)
+        self.assertAlmostEqual(summary["mean"]["mean_dice"], 1.0)
+
+    def test_uninformative_map(self):
+        cells = evaluate.localisation(self.maps(gain=0.0), self.info, threshold=0.05)
+        self.assertTrue((abs(cells.token_auc - 0.5) < 0.1).all())
+        self.assertTrue((cells.iou < 0.1).all())                                 # half the tokens flagged, few right
+        flag_nothing = evaluate.localisation(self.maps(gain=0.0), self.info, threshold=10.0)
+        self.assertTrue((flag_nothing.iou == 0).all() and (flag_nothing.dice == 0).all())
+
+
 class CacheTests(unittest.TestCase):
     def test_cached_protocol_round_trip(self):
         import tempfile

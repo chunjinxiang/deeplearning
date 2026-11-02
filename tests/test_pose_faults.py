@@ -84,6 +84,15 @@ class FaultTests(unittest.TestCase):
             times = GRID48[label["frames"]]
             self.assertTrue(times.min() >= phase[0] - 1e-9 and times.max() <= phase[1] + 1e-9)
 
+    def test_affected_matches_the_labels(self):
+        from courtvision.pose.spl import COCO17
+        for kind, magnitudes in faults.MAGNITUDES.items():
+            for magnitude in magnitudes:
+                _, label = faults.inject(self.seq, kind, magnitude, torso_cm=self.torso_cm)
+                joints, frames = faults.affected(kind, magnitude)
+                self.assertEqual([COCO17[j] for j in joints], label["joints"], f"{kind} {magnitude}")
+                self.assertEqual(list(frames), label["frames"], f"{kind} {magnitude}")
+
     def test_each_fault_does_what_it_claims(self):
         def change(kind, magnitude):
             out, _ = faults.inject(self.seq, kind, magnitude, torso_cm=self.torso_cm)
