@@ -15,27 +15,37 @@ own form. For every new shot it outputs:
 Basketball is the main application. Rehabilitation exercise data is used only as
 **scalability evidence**: the same model on a different domain. No medical claims.
 
-## Status (1 Nov)
+## Status (2 Nov)
 
 - `pose_01` (data, EDA, preprocessing, fault injection) is done.
-- `pose_02` baselines are done; the best is B2 (PCA + Mahalanobis).
+- `pose_02` baselines are done; the best is B2 (PCA + Mahalanobis): mean AUC 0.830 fixed camera,
+  0.765 random cameras.
 - v1 (temporal CNN, multi-view NT-Xent) failed: it ignores the arms (AUC 0.50 on elbow flare,
-  guide-hand push and short follow-through) and is well below B2.
+  guide-hand push and short follow-through) and is well below B2. Objective fixes (task 8) raised
+  the CNN to 0.636 fixed but not on random cameras.
+- Task 9: v2 (spatio-temporal transformer, masked motion modelling) with dense per-token
+  Mahalanobis scoring reached 0.724 fixed / 0.586 random, 0 of 5 players better than B2. On the
+  fixed camera this equals B5, the same dense scoring on raw coordinates (0.723), so the learned
+  features add almost nothing. The deviation map localises above chance on the fixed camera
+  (top token on an affected joint 72% vs 37% chance) but not on random cameras.
 
 ## Remaining tasks (in order)
 
-8. Objective fixes for the temporal CNN (single-player batches, masked motion modelling,
-   Mahalanobis scoring).
-9. Transformer encoder with the best objective.
-10. Pre-training + own-footage adaptation.
-11. Live webcam pipeline.
-12. Comparator (leave-one-fault-type-out).
+Decision after task 9: all deep models so far learned without seeing a fault, and better features
+did not help. The comparator (trained on synthetic faults, tested only on held-out fault types) is
+brought forward. Own-footage adaptation and Basketball-51 pre-training are postponed.
+
+10. Comparator (leave-one-fault-type-out x leave-one-player-out).
+11. Decision point: **if the comparator does not beat B2 on held-out fault types, modelling is
+    frozen: B2 for the score, the best localiser for the deviation map.**
+12. Live webcam pipeline.
 13. Tuning + Lite distillation.
 14. `pose_03` final evaluation.
 15. Rehab scalability.
 16. ONNX export + app integration.
 
-Tier 3 if ahead: Basketball-51 pre-training ablation, phone camera.
+Postponed: pre-training + own-footage adaptation, Basketball-51 pre-training ablation.
+Tier 3 if ahead: phone camera.
 
 ## Identity
 
