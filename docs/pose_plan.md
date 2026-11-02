@@ -28,6 +28,14 @@ Basketball is the main application. Rehabilitation exercise data is used only as
   fixed camera this equals B5, the same dense scoring on raw coordinates (0.723), so the learned
   features add almost nothing. The deviation map localises above chance on the fixed camera
   (top token on an affected joint 72% vs 37% chance) but not on random cameras.
+- Task 10: the comparator, trained on 4 synthetic fault types and tested on the held-out 5th
+  (leave-one-fault-type-out x leave-one-player-out), scored 0.613 fixed / 0.533 random mean AUC
+  over the held-out faults, 0 of 5 players better than B2 (0.809 / 0.744 on the same query sets).
+  It learns the fault types it is trained on but does not generalise to unseen ones.
+
+**Decision (task 10): pose modelling is frozen.** B2 (PCA + Mahalanobis) is the scoring model and
+B5-kNN (dense per-token kNN on raw 2D coordinates) is the localiser for the deviation map. The deep
+models (v1, CNN variants, v2, comparator) stay in `pose_02` as weaker attempts with their results.
 
 ## Remaining tasks (in order)
 
@@ -35,9 +43,10 @@ Decision after task 9: all deep models so far learned without seeing a fault, an
 did not help. The comparator (trained on synthetic faults, tested only on held-out fault types) is
 brought forward. Own-footage adaptation and Basketball-51 pre-training are postponed.
 
-10. Comparator (leave-one-fault-type-out x leave-one-player-out).
+10. Comparator (leave-one-fault-type-out x leave-one-player-out). Done: below B2.
 11. Decision point: **if the comparator does not beat B2 on held-out fault types, modelling is
-    frozen: B2 for the score, the best localiser for the deviation map.**
+    frozen: B2 for the score, the best localiser for the deviation map.** Done: frozen with B2 for
+    the score and B5-kNN for the map.
 12. Live webcam pipeline.
 13. Tuning + Lite distillation.
 14. `pose_03` final evaluation.
@@ -130,6 +139,10 @@ leave-one-player-out evaluation. Cards are filled in only from measured results.
 
 Info card fields: parameters, size on disk, frames per second and latency after release,
 fault-detection AUC, identity accuracy, and the evaluation split they come from.
+
+After the task 10 decision the model column above is superseded: the score comes from B2 and the
+deviation map from B5-kNN (both with no deep learning); the transformer and comparator rows describe
+the original plan and are not deployed.
 
 ## Training
 

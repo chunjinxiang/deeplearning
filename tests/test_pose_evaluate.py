@@ -83,6 +83,20 @@ class SensitivityTests(unittest.TestCase):
             self.assertAlmostEqual(value, ratios[key])
 
 
+class LeaveOneFaultOutTests(unittest.TestCase):
+    def test_restrict_keeps_clean_and_the_chosen_faults(self):
+        sequences, metadata = synthetic_spl()
+        protocol = evaluate.build_protocol(sequences, metadata, "P0001", "fixed", 0, MAGNITUDES)
+        held = evaluate.restrict(protocol, ["timing_shift"])
+        self.assertEqual(set(held.info.fault), {"clean", "timing_shift"})
+        keep = protocol.info.fault.isin(["clean", "timing_shift"]).to_numpy()
+        np.testing.assert_array_equal(held.queries, protocol.queries[keep])
+        np.testing.assert_array_equal(held.references, protocol.references)
+        self.assertEqual(list(held.info.index), list(range(len(held.info))))
+        scores = np.abs(held.info.magnitude.to_numpy())
+        self.assertEqual(held.mean_auc(scores), 1.0)                            # only the kept fault is scored
+
+
 class ScoreSensitivityTests(unittest.TestCase):
     def test_signed_ratio_of_shot_scores(self):
         info = pd.DataFrame({"base": [0, 0, 1, 1, 2, 2], "fault": ["clean", "elbow_flare"] * 3,

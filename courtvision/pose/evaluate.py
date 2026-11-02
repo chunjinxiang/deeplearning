@@ -39,6 +39,12 @@ SPL protocol, per leave-one-player-out fold (``data/pose/splits_lopo.json``):
   tokens are unaffected (like background pixels), so plain token accuracy would look good for a
   map that flags nothing; IoU and Dice do not reward that.
 
+Leave-one-fault-type-out (``lofo_evaluate``; for models trained on injected faults, and the
+baselines on exactly the same query sets): for each held-out fault type and player fold, the model
+is fitted without that fault type (its validation protocol is restricted to the other 4 types),
+then tested on the test player's protocol restricted to clean + the held-out type (k = 10, both
+cameras). Localisation thresholds also come from the validation player's other 4 fault types.
+
 Own footage has a separate split (``data/pose/splits_own.json``, ``build_own_split``): the own
 test set is used only for final own-footage results, never for decisions.
 
@@ -60,6 +66,8 @@ from courtvision.pose.shot_index import ROOT, training_shots
 PROTOCOL_CACHE = ROOT / "outputs/pose/protocol"
 RESULTS = ROOT / "outputs/pose/results"
 SUMMARY_CSV = ROOT / "data/pose/results_summary.csv"
+LOFO_RESULTS = RESULTS / "lofo"
+LOFO_CSV = ROOT / "data/pose/results_lofo.csv"
 OWN_SPLIT = ROOT / "data/pose/splits_own.json"
 SEED, MAX_K, TRAIN_VIEWS, BOOTSTRAP = 0, 10, 2, 1000
 CONDITIONS, KS = ("fixed", "random"), (10, 5)
@@ -546,6 +554,108 @@ def compare(a, b, setting="fixed_k10", names=None):
             "b_mean": float(players[names[1]].mean()), "b_std": float(players[names[1]].std()),
             "wins": int((players.difference > 0).sum()), "players_compared": int(len(players)),
             "per_player": players}
+
+
+# ---------------------------------------------------------------- leave-one-fault-type-out
+
+def restrict(protocol, kinds):
+    """The protocol with only clean queries and the given fault types (same cached queries)."""
+    keep = protocol.info.fault.isin(["clean", *kinds]).to_numpy()
+    return Protocol(protocol.player, protocol.condition, protocol.references, protocol.queries[keep],
+                    protocol.info[keep].reset_index(drop=True), protocol.reference_trials)
+
+
+def lofo_evaluate(name, fit_scorer, held_out_faults=None, conditions=CONDITIONS, seed=SEED, n_bootstrap=BOOTSTRAP,
+                  log=print, extra=None, folds=None):
+    """Leave-one-fault-type-out x leave-one-player-out evaluation of one model.
+
+    ``fit_scorer(fold, held_out, spl, validation)`` returns a scorer fitted for that player fold without
+    the held-out fault type; ``validation`` is the validation player's fixed protocol restricted to the
+    other fault types (for any tuning). ``folds``: fold ids to run (default: all). Also records, per
+    fold, the mean AUC on the test player's other ("seen") fault types: for a model trained on faults
+    this is its in-distribution AUC, so seen minus held-out is the generalisation gap. Saves
+    outputs/pose/results/lofo/<name>.json and rows in data/pose/results_lofo.csv.
+    """
+    splits = json.loads(datasets.SPLITS.read_text(encoding="utf-8"))
+    spl = load_spl()
+    held_out_faults = held_out_faults or list(faults.MAGNITUDES)
+    scores = {(h, c): [] for h in held_out_faults for c in conditions}
+    cells = {(h, c): [] for h in held_out_faults for c in conditions}
+    records = []
+    for fold in [f for f in splits["folds"] if folds is None or f["fold"] in folds]:
+        test, validation_player = fold["test"][0], fold["validation"][0]
+        for held_out in held_out_faults:
+            training_faults = [f for f in faults.MAGNITUDES if f != held_out]
+            started = time.perf_counter()
+            scorer = fit_scorer(fold, held_out, spl, restrict(cached_protocol(validation_player, "fixed", spl, seed),
+                                                              training_faults))
+            record = {"fold": fold["fold"], "test": test, "held_out": held_out,
+                      "fit_seconds": time.perf_counter() - started, **getattr(scorer, "fold_info", {}),
+                      "validation_auc": {}, "seen_auc": {}, "threshold": {}}
+            for condition in conditions:
+                held = restrict(cached_protocol(validation_player, condition, spl, seed), training_faults)
+                record["validation_auc"][condition] = held.mean_auc(scorer.score(held.queries, held.references[:MAX_K]))
+                seen = restrict(cached_protocol(test, condition, spl, seed), training_faults)
+                record["seen_auc"][condition] = seen.mean_auc(scorer.score(seen.queries, seen.references[:MAX_K]))
+                protocol = restrict(cached_protocol(test, condition, spl, seed), [held_out])
+                fold_scores = np.asarray(scorer.score(protocol.queries, protocol.references[:MAX_K]), float)
+                scores[(held_out, condition)].append(arrange(fold_scores, protocol.info, (), test))
+                if hasattr(scorer, "deviation_map"):
+                    threshold = choose_threshold(scorer.deviation_map(held.queries, held.references[:MAX_K]), held.info)
+                    maps = scorer.deviation_map(protocol.queries, protocol.references[:MAX_K])
+                    cells[(held_out, condition)].append(localisation(maps, protocol.info, threshold))
+                    record["threshold"][condition] = threshold
+            records.append(record)
+            log(f"{name}: fold {fold['fold']} (test {test}), held out {held_out}: "
+                f"{time.perf_counter() - started:.0f} s")
+    results = {"model": name, "seed": seed, **(extra or {}), "folds": records, "held_out": {}}
+    for (held_out, condition), folds in scores.items():
+        summary = aggregate(folds, n_bootstrap, seed)
+        entry = {"auc": summary["fault_auc"][held_out], "cell_auc": summary["cell_auc"],
+                 "spearman": summary["spearman"][held_out],
+                 "per_fold": {f.test: fold_metrics(f)["fault_auc"][held_out] for f in folds}}
+        if cells[(held_out, condition)]:
+            mean = pd.concat(cells[(held_out, condition)]).groupby(["fault", "magnitude"], sort=False).mean().reset_index()
+            entry["localisation"] = localisation_summary(mean)["by_fault"][held_out]
+        results["held_out"].setdefault(held_out, {})[condition] = entry
+    save_lofo(results)
+    return results
+
+
+def save_lofo(results):
+    LOFO_RESULTS.mkdir(parents=True, exist_ok=True)
+    (LOFO_RESULTS / f"{results['model']}.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
+    rows = []
+    for held_out, by_condition in results["held_out"].items():
+        for condition, entry in by_condition.items():
+            folds = [f for f in results["folds"] if f["held_out"] == held_out]
+            loc = entry.get("localisation", {})
+            rows.append({"model": results["model"], "held_out": held_out, "condition": condition,
+                         "auc": entry["auc"]["value"], "auc_ci_low": entry["auc"]["ci"][0],
+                         "auc_ci_high": entry["auc"]["ci"][1], "token_auc": loc.get("token_auc"),
+                         "joint_hit": loc.get("joint_hit"), "frame_hit": loc.get("frame_hit"),
+                         "iou": loc.get("iou"), "dice": loc.get("dice"),
+                         "validation_auc": float(np.mean([f["validation_auc"][condition] for f in folds])),
+                         "seed": results.get("training_seed"),
+                         "fit_seconds": sum(f.get("train_seconds", f["fit_seconds"]) for f in folds)})
+    new = pd.DataFrame(rows)
+    if LOFO_CSV.exists():
+        old = pd.read_csv(LOFO_CSV)
+        new = pd.concat([old[old.model != results["model"]], new], ignore_index=True)
+    new.round(4).to_csv(LOFO_CSV, index=False, lineterminator="\n")
+
+
+def load_lofo(model):
+    return json.loads((LOFO_RESULTS / f"{model}.json").read_text(encoding="utf-8"))
+
+
+def lofo_per_player(models, condition="fixed"):
+    """[players x held-out faults] AUC, averaged over result files (seeds); plus the mean over held-out faults."""
+    models = [models] if isinstance(models, str) else list(models)
+    tables = [pd.DataFrame({h: v[condition]["per_fold"] for h, v in load_lofo(m)["held_out"].items()}) for m in models]
+    table = sum(tables) / len(tables)
+    table["mean over held-out faults"] = table.mean(axis=1)
+    return table.sort_index()
 
 
 # ---------------------------------------------------------------- own-footage split

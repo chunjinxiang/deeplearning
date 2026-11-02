@@ -357,3 +357,157 @@ def train_comparator(make_model, spl, train_rows, validation_rows, train_faults,
     model.fold_info = {"epochs": int(len(history)), "best_epoch": int(best_epoch), "best_val_loss": float(best),
                        "train_seconds": float(history.seconds.iloc[-1])}
     return model, history
+
+
+# ---------------------------------------------------------------- scoring and runs
+
+def run_dir(config_name, held_out, fold, seed):
+    return train.RUNS / f"comparator-{config_name}" / f"heldout-{held_out or 'none'}" / f"fold{fold}" / f"seed{seed}"
+
+
+class ComparatorScorer(evaluate.Scorer):
+    """A trained comparator on the evaluation protocol: shot logit as the score, token logits as the map."""
+
+    def __init__(self, config_name="base", held_out=None, seed=0, device=None, chunk=32):
+        self.config_name, self.held_out, self.training_seed, self.chunk = config_name, held_out, seed, chunk
+        self.config = CONFIGS[config_name if config_name in CONFIGS else "base"]
+        self.train_faults = [f for f in faults.FAULTS if f != held_out]
+        self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        self.name = f"comparator-{config_name}-seed{seed}"
+
+    def fit_fold(self, fold, spl, train_if_missing=True, log=print):
+        """Load this fold's checkpoint, or train it first (on the fold's training players)."""
+        path = run_dir(self.config_name, self.held_out, fold["fold"], self.training_seed)
+        if (path / "model.pt").is_file():
+            checkpoint = torch.load(path / "model.pt", map_location=self.device)
+            assert checkpoint["train_faults"] == self.train_faults, "checkpoint trained on other fault types"
+            self.model = Comparator(self.train_faults, use_b5=self.config.use_b5).to(self.device)
+            self.model.load_state_dict(checkpoint["state_dict"])
+            history = pd.read_csv(path / "log.csv")
+            self.fold_info = {"epochs": int(len(history)), "best_epoch": int(checkpoint["best_epoch"]),
+                              "best_val_loss": float(checkpoint["best_val_loss"]),
+                              "train_seconds": float(history.seconds.iloc[-1])}
+        elif train_if_missing:
+            metadata = spl[1]
+            train_rows = metadata.index[metadata.participant.isin(fold["train"])]
+            validation_rows = metadata.index[metadata.participant == fold["validation"][0]]
+            self.model, _ = train_comparator(
+                lambda: Comparator.from_v2(fold["fold"], self.training_seed, self.train_faults, use_b5=self.config.use_b5),
+                spl, train_rows, validation_rows, self.train_faults, self.config, self.training_seed, path, self.device, log)
+            self.fold_info = self.model.fold_info
+        else:
+            raise FileNotFoundError(path / "model.pt")
+        self.model.eval()
+        return self
+
+    def outputs(self, queries, references):
+        """(shot logits [N], token logits [N, T, J]) for queries [N, T, J, 3] against references [K, T, J, 3]."""
+        queries, references = np.asarray(queries), np.asarray(references)
+        reference_input = torch.tensor(train.model_input(references), device=self.device)[None]
+        shots, maps = [], []
+        with torch.no_grad():
+            reference_tokens = self.model.encode(reference_input[0])
+            for start in range(0, len(queries), self.chunk):
+                part = queries[start:start + self.chunk]
+                b5 = torch.tensor(b5_input(part, references), device=self.device)[None] if self.config.use_b5 else None
+                out = self.model(torch.tensor(train.model_input(part), device=self.device)[None], reference_input, b5,
+                                 reference_tokens=reference_tokens)
+                shots.append(out["shot"][0].float().cpu().numpy())
+                maps.append(out["map"][0].float().cpu().numpy())
+        return np.concatenate(shots), np.concatenate(maps)
+
+    def score(self, queries, references):
+        return self.outputs(queries, references)[0]
+
+    def deviation_map(self, queries, references):
+        return self.outputs(queries, references)[1]
+
+    @property
+    def parameters(self):
+        return self.model.parameter_counts()["total used"]
+
+
+def baseline_fitters(seeds=(0, 1, 2)):
+    """name -> fit_scorer(fold, held_out, spl, validation) for B2, B5 (both scorings) and v2 on the same LOFO sets."""
+    from courtvision.pose import baselines
+
+    def fit_standard(make):
+        def fit(fold, held_out, spl, validation):
+            train_views, train_meta = evaluate.training_data(fold["train"], spl)
+            return make().fit(train_views, train_meta, validation=validation)
+        return fit
+
+    fitters = {"B2-PCA-Mahalanobis": fit_standard(baselines.PCAMahalanobis),
+               "B5-dense-raw-maha": fit_standard(lambda: dense.raw_scorer("mahalanobis")),
+               "B5-dense-raw-knn": fit_standard(lambda: dense.raw_scorer("knn"))}
+    for seed in seeds:
+        fitters[f"v2-stt-nce0-maha-seed{seed}"] = fit_standard(lambda seed=seed: dense.v2_scorer("v2-stt-nce0", seed, reuse=True))
+    return fitters
+
+
+def inference_time(config_name="base", held_out="elbow_flare", fold=0, seed=0, repeats=50):
+    """Median seconds per shot (1 query + K references, B5 input included) on each available device."""
+    import json
+    from courtvision.pose import datasets
+    protocol = evaluate.cached_protocol("P0001", "fixed")
+    query, references = protocol.queries[:1], protocol.references[:K]
+    fold_spec = json.loads(datasets.SPLITS.read_text(encoding="utf-8"))["folds"][fold]
+    timings = {}
+    for device in (["cuda"] if torch.cuda.is_available() else []) + ["cpu"]:
+        scorer = ComparatorScorer(config_name, held_out, seed, device=device).fit_fold(fold_spec, None, train_if_missing=False)
+        for _ in range(5):
+            scorer.score(query, references)                                    # warm-up
+        samples = []
+        for _ in range(repeats):
+            if device == "cuda":
+                torch.cuda.synchronize()
+            tic = time.perf_counter()
+            scorer.score(query, references)
+            if device == "cuda":
+                torch.cuda.synchronize()
+            samples.append(time.perf_counter() - tic)
+        timings[device] = float(np.median(samples))
+    return timings
+
+
+def main():
+    import argparse
+    import json
+    from courtvision.pose import datasets
+    parser = argparse.ArgumentParser(description="Comparator: train, evaluate leave-one-fault-type-out, baselines, timing.")
+    parser.add_argument("command", choices=["train", "evaluate", "baselines", "timing"])
+    parser.add_argument("--config", default="base", choices=list(CONFIGS) + ["all-faults"])
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--held-out", nargs="+", default=list(faults.FAULTS))
+    parser.add_argument("--folds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
+    args = parser.parse_args()
+    folds = [f for f in json.loads(datasets.SPLITS.read_text(encoding="utf-8"))["folds"] if f["fold"] in args.folds]
+    held_out = [None] if args.config == "all-faults" else args.held_out
+    if args.command == "train":                        # checkpoints only; existing ones are skipped
+        spl = evaluate.load_spl()
+        for fold in folds:
+            for fault in held_out:
+                print(f"comparator-{args.config} seed {args.seed}: fold {fold['fold']}, held out {fault}", flush=True)
+                ComparatorScorer(args.config, fault, args.seed).fit_fold(fold, spl)
+    elif args.command == "evaluate":
+        subset = sorted(args.folds) != [0, 1, 2, 3, 4]
+        name = f"comparator-{args.config}-seed{args.seed}" + (f"-folds{''.join(map(str, sorted(args.folds)))}" if subset else "")
+        model_fault = (lambda h: None) if args.config == "all-faults" else (lambda h: h)
+
+        def fit(fold, held, spl, validation):
+            return ComparatorScorer(args.config, model_fault(held), args.seed).fit_fold(fold, spl, train_if_missing=False)
+
+        evaluate.lofo_evaluate(name, fit, args.held_out, extra={"config": args.config, "training_seed": args.seed},
+                               folds=args.folds)
+    elif args.command == "baselines":
+        for name, fit in baseline_fitters().items():
+            evaluate.lofo_evaluate(name, fit, args.held_out)
+    else:
+        timings = inference_time()
+        evaluate.LOFO_RESULTS.mkdir(parents=True, exist_ok=True)
+        (evaluate.LOFO_RESULTS / "inference_time.json").write_text(json.dumps(timings, indent=1), encoding="utf-8")
+        print(json.dumps(timings, indent=1))
+
+
+if __name__ == "__main__":
+    main()
