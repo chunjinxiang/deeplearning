@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "image_id": "img_7e6dd54e9e1526bb877c",
+  "image": {
+    "image_id": "img_7e6dd54e9e1526bb877c",
+    "file": "images/img_7e6dd54e9e1526bb877c.png",
+    "sha256": "4452a7c2c78cd4cf2842be9fb075820a2a7da95569db2de92276354bfd3fe56a",
+    "pixel_sha256": "2bc75e49f99b57b918da6af56db64452439fff7d7014b579fd63d0af3d78064d",
+    "width": 3840,
+    "height": 2160,
+    "source": {
+      "kind": "video_frame",
+      "video": "IMG_3110.MOV",
+      "path": "data/videos/IMG_3110.MOV",
+      "video_sha256": "9d5cefded6059f305db22fc9f94e9ac706e7778f3e2efd6a6db5fa1c9dde12c2",
+      "frame_index": 0,
+      "timestamp_seconds": 0.0,
+      "fps": 30.001842042099035,
+      "total_frames": 17916,
+      "original_resolution": [
+        3840,
+        2160
+      ],
+      "sampling_method": "uniform_candidates_then_coarse_Lab_diversity_v1",
+      "license": "unknown; confirm recording rights",
+      "source_url": null
+    },
+    "court_group": "local_court_recordings_unverified",
+    "court_standard": "unknown; manual geometry review required"
+  },
+  "landmark_schema": {
+    "schema_version": 1,
+    "schema_id": "courtvision_paint_abcd_v1",
+    "coordinate_units": "metres",
+    "image_coordinates": "native pixels; origin top-left; x right, y down; no EXIF rotation",
+    "court_coordinates": "CourtVision half court: x across width; baseline y=0",
+    "geometry_source": "courtvision.camera_alignment.canonical_paint / court_utils.get_court_settings",
+    "court_template": {
+      "width": 15.0,
+      "length": 14.0,
+      "hoop_y": 1.575,
+      "paint_width": 4.9,
+      "free_throw_y": 5.8,
+      "free_throw_radius": 1.8,
+      "three_point_radius": 6.75,
+      "corner_offset": 0.9,
+      "backboard_y": 1.2,
+      "backboard_width": 1.8,
+      "no_charge_radius": 1.3
+    },
+    "landmarks": [
+      {
+        "id": "A",
+        "name": "left baseline paint corner",
+        "court_xy": [
+          5.05,
+          0.0
+        ]
+      },
+      {
+        "id": "B",
+        "name": "left free-throw paint corner",
+        "court_xy": [
+          5.05,
+          5.8
+        ]
+      },
+      {
+        "id": "C",
+        "name": "right free-throw paint corner",
+        "court_xy": [
+          9.95,
+          5.8
+        ]
+      },
+      {
+        "id": "D",
+        "name": "right baseline paint corner",
+        "court_xy": [
+          9.95,
+          0.0
+        ]
+      }
+    ]
+  },
+  "review_status": "reviewed",
+  "updated_at": "2026-11-02T14:34:03.100435+00:00",
+  "geometry_review": "unverified",
+  "geometry_note": "",
+  "notes": "",
+  "landmarks": [
+    {
+      "id": "A",
+      "state": "visible",
+      "xy": [
+        974.7264,
+        1332.7363
+      ]
+    },
+    {
+      "id": "B",
+      "state": "visible",
+      "xy": [
+        2491.1443,
+        1356.6169
+      ]
+    },
+    {
+      "id": "C",
+      "state": "visible",
+      "xy": [
+        2594.6269,
+        1551.6418
+      ]
+    },
+    {
+      "id": "D",
+      "state": "visible",
+      "xy": [
+        230.4478,
+        1503.8806
+      ]
+    }
+  ]
+}

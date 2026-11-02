@@ -1,0 +1,76 @@
+{
+  "status": "proposal_requires_court_and_provenance_review",
+  "seed": 42,
+  "groups": [
+    {
+      "group_id": "group_000",
+      "split": "test",
+      "image_ids": [
+        "img_9de3a27f3c7bb6143184"
+      ]
+    },
+    {
+      "group_id": "group_001",
+      "split": "validation",
+      "image_ids": [
+        "img_0d63fe04619496b32107",
+        "img_3e875c9d619b0c40e2fd",
+        "img_7a6928c83ca14e009bc8"
+      ]
+    },
+    {
+      "group_id": "group_002",
+      "split": "train",
+      "image_ids": [
+        "img_3d60e5f48df472daf888",
+        "img_4345082cc2a408a83730",
+        "img_78cab113d533e8d28b70",
+        "img_9a30b31bd068b42120e1"
+      ]
+    },
+    {
+      "group_id": "group_003",
+      "split": "train",
+      "image_ids": [
+        "img_7e6dd54e9e1526bb877c",
+        "img_560654f3bcd0b2c30f44",
+        "img_ac65adfb0a203e360706",
+        "img_415ddc8d29c9610f0fb9",
+        "img_13785d1332f5f327d5c6",
+        "img_e7bdfa5eb6f29d810c02"
+      ]
+    },
+    {
+      "group_id": "group_004",
+      "split": "train",
+      "image_ids": [
+        "img_186c6bb36920d6cfd1f2"
+      ]
+    },
+    {
+      "group_id": "group_005",
+      "split": "train",
+      "image_ids": [
+        "img_28e27d95fad250a8b02b"
+      ]
+    },
+    {
+      "group_id": "group_006",
+      "split": "train",
+      "image_ids": [
+        "img_75ba524dbca2596bda12",
+        "img_fdb12abde441259bde1d",
+        "img_7a5c72dd2154403c45d8",
+        "img_635538b11d248b1db691",
+        "img_68451b5ba542611874df",
+        "img_2d56752219079947953a",
+        "img_1eaae545a32023df4412",
+        "img_7b8e538347e658b7a4d6",
+        "img_a4f86f04cb34221609b5",
+        "img_91af3dd0aa8d24c38e5f",
+        "img_0cf5ea357138a0bb0cbb"
+      ]
+    }
+  ],
+  "note": "Approximate 70/15/15 by groups, never adjacent frames. Existing development images are not untouched test data."
+}

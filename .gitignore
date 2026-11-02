@@ -40,3 +40,11 @@ runs/
 .mypy_cache/
 .ruff_cache/
 !archives/unfinished_phase6_draft.zip
+# Court landmark originals/previews are local media. Keep editable labels and provenance.
+data/court_landmarks/images/*
+!data/court_landmarks/images/.gitkeep
+data/court_landmarks/previews/*
+!data/court_landmarks/previews/.gitkeep
+data/court_landmarks/labels/.drafts/
+data/court_landmarks/labels/.history/
+data/court_landmarks/session.json

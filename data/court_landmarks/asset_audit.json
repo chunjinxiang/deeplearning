@@ -1,0 +1,1278 @@
+{
+  "created_at": "2026-11-02T13:21:58.731246+00:00",
+  "videos": [
+    {
+      "fps": 30.001842042099035,
+      "frames": 17916,
+      "width": 3840,
+      "height": 2160,
+      "duration": 597.1633333333333,
+      "sha256": "9d5cefded6059f305db22fc9f94e9ac706e7778f3e2efd6a6db5fa1c9dde12c2",
+      "path": "data/videos/IMG_3110.MOV",
+      "bytes": 1907796842,
+      "accepted_geometry_checked_anchors": 4,
+      "accepted_reference_frames": [
+        0,
+        60,
+        150,
+        299
+      ],
+      "excluded_anchors": [
+        {
+          "path": "outputs/integration/calibrations/9d5cefded6059f30/anchor_20261101T115332Z_c26d4ea244/homography.npy",
+          "reason": "independent_court_geometry_not_verified: Need at least three independent checks on two court features, all within tolerance."
+        },
+        {
+          "path": "outputs/integration/calibrations/9d5cefded6059f30/anchor_20261101T115605Z_c22325e173/homography.npy",
+          "reason": "independent_court_geometry_not_verified: Need at least three independent checks on two court features, all within tolerance."
+        },
+        {
+          "path": "outputs/integration/calibrations/9d5cefded6059f30/anchor_20261101T115605Z_c5437969b4/homography.npy",
+          "reason": "independent_court_geometry_not_verified: Need at least three independent checks on two court features, all within tolerance."
+        }
+      ]
+    },
+    {
+      "fps": 30.00179424420002,
+      "frames": 44311,
+      "width": 3840,
+      "height": 2160,
+      "duration": 1476.945,
+      "sha256": "e6536106024e41e950b25d54ad737ac264a6bf1080473926fe9177c72c43647b",
+      "path": "data/videos/IMG_3111.MOV",
+      "bytes": 4715821656,
+      "accepted_geometry_checked_anchors": 15,
+      "accepted_reference_frames": [
+        0,
+        10,
+        20,
+        32,
+        44,
+        150,
+        299,
+        450,
+        650,
+        850,
+        1050,
+        1250,
+        1450,
+        1650,
+        1800
+      ],
+      "excluded_anchors": [
+        {
+          "path": "outputs/integration/calibrations/e6536106024e41e9/anchor_20261101T143315Z_d6b0f4e800/homography.npy",
+          "reason": "independent_court_geometry_not_verified: Need at least three independent checks on two court features, all within tolerance."
+        },
+        {
+          "path": "outputs/integration/calibrations/e6536106024e41e9/anchor_20261101T143316Z_17be3c6064/homography.npy",
+          "reason": "independent_court_geometry_not_verified: Need at least three independent checks on two court features, all within tolerance."
+        },
+        {
+          "path": "outputs/integration/calibrations/e6536106024e41e9/anchor_20261101T143615Z_18f2a58c7d/homography.npy",
+          "reason": "independent_court_geometry_not_verified: Need at least three independent checks on two court features, all within tolerance."
+        },
+        {
+          "path": "outputs/integration/calibrations/e6536106024e41e9/anchor_20261101T143615Z_d005b8deeb/homography.npy",
+          "reason": "independent_court_geometry_not_verified: Need at least three independent checks on two court features, all within tolerance."
+        },
+        {
+          "path": "outputs/integration/calibrations/e6536106024e41e9/anchor_20261101T143616Z_1e2411e0b1/homography.npy",
+          "reason": "independent_court_geometry_not_verified: Need at least three independent checks on two court features, all within tolerance."
+        },
+        {
+          "path": "outputs/integration/calibrations/e6536106024e41e9/anchor_20261101T151450Z_e3d4d3c585/homography.npy",
+          "reason": "independent_court_geometry_not_verified: Need at least three independent checks on two court features, all within tolerance."
+        },
+        {
+          "path": "outputs/integration/calibrations/e6536106024e41e9/anchor_20261101T151451Z_4357cb113b/homography.npy",
+          "reason": "independent_court_geometry_not_verified: Need at least three independent checks on two court features, all within tolerance."
+        },
+        {
+          "path": "outputs/integration/calibrations/e6536106024e41e9/anchor_20261101T151452Z_7572a81f9a/homography.npy",
+          "reason": "independent_court_geometry_not_verified: Need at least three independent checks on two court features, all within tolerance."
+        },
+        {
+          "path": "outputs/integration/calibrations/e6536106024e41e9/anchor_20261101T151453Z_88146c48b0/homography.npy",
+          "reason": "independent_court_geometry_not_verified: Need at least three independent checks on two court features, all within tolerance."
+        },
+        {
+          "path": "outputs/integration/calibrations/e6536106024e41e9/anchor_20261101T151454Z_9ad08d9e8b/homography.npy",
+          "reason": "independent_court_geometry_not_verified: Need at least three independent checks on two court features, all within tolerance."
+        },
+        {
+          "path": "outputs/integration/calibrations/e6536106024e41e9/anchor_20261101T151455Z_3457536e39/homography.npy",
+          "reason": "independent_court_geometry_not_verified: Need at least three independent checks on two court features, all within tolerance."
+        },
+        {
+          "path": "outputs/integration/calibrations/e6536106024e41e9/anchor_20261101T151456Z_474890ace4/homography.npy",
+          "reason": "independent_court_geometry_not_verified: Need at least three independent checks on two court features, all within tolerance."
+        },
+        {
+          "path": "outputs/integration/calibrations/e6536106024e41e9/anchor_20261101T151456Z_dbad7b3fe2/homography.npy",
+          "reason": "independent_court_geometry_not_verified: Need at least three independent checks on two court features, all within tolerance."
+        },
+        {
+          "path": "outputs/integration/calibrations/e6536106024e41e9/anchor_20261101T151457Z_bb8b883c3c/homography.npy",
+          "reason": "independent_court_geometry_not_verified: Need at least three independent checks on two court features, all within tolerance."
+        },
+        {
+          "path": "outputs/integration/calibrations/e6536106024e41e9/anchor_20261101T151458Z_f175f609cc/homography.npy",
+          "reason": "independent_court_geometry_not_verified: Need at least three independent checks on two court features, all within tolerance."
+        },
+        {
+          "path": "outputs/integration/calibrations/e6536106024e41e9/anchor_20261101T151711Z_fe3dd568e5/homography.npy",
+          "reason": "independent_court_geometry_not_verified: Need at least three independent checks on two court features, all within tolerance."
+        },
+        {
+          "path": "outputs/integration/calibrations/e6536106024e41e9/anchor_20261101T151712Z_57e94f1d06/homography.npy",
+          "reason": "independent_court_geometry_not_verified: Need at least three independent checks on two court features, all within tolerance."
+        }
+      ]
+    },
+    {
+      "fps": 29.97002997002997,
+      "frames": 3378,
+      "width": 960,
+      "height": 540,
+      "duration": 112.71260000000001,
+      "sha256": "33c8337dca309217b8ec3608ed5baa4a204a13e1a9c0f7edbfa8612fb14ae3e5",
+      "path": "data/videos/video_test_5.mp4",
+      "bytes": 33887200,
+      "accepted_geometry_checked_anchors": 0,
+      "accepted_reference_frames": [],
+      "excluded_anchors": []
+    }
+  ],
+  "archives": [
+    {
+      "path": "data/court_mapping/Basketball_Court_Segmentation_Pilot.zip",
+      "bytes": 39288,
+      "splits": {},
+      "images": 2,
+      "readmes": {},
+      "mask_members": [
+        "SegmentationClass/calibration_frame.png",
+        "SegmentationObject/calibration_frame.png"
+      ],
+      "upstream_basename_groups_crossing_splits": {},
+      "overlap_check_limit": "Filename-origin heuristic only; zero overlap does not establish distinct courts or scenes."
+    },
+    {
+      "path": "data/court_mapping/Court_Calibration_IMG3110_323s.zip",
+      "bytes": 76544,
+      "splits": {},
+      "images": 2,
+      "readmes": {},
+      "mask_members": [
+        "SegmentationClass/calibration_frame_IMG3110_323s.png",
+        "SegmentationObject/calibration_frame_IMG3110_323s.png"
+      ],
+      "upstream_basename_groups_crossing_splits": {},
+      "overlap_check_limit": "Filename-origin heuristic only; zero overlap does not establish distinct courts or scenes."
+    },
+    {
+      "path": "data/court_mapping/court_segmentation_IMG3110_323s.zip",
+      "bytes": 8781619,
+      "splits": {},
+      "images": 2,
+      "readmes": {},
+      "mask_members": [
+        "masks/calibration_mask.png"
+      ],
+      "upstream_basename_groups_crossing_splits": {},
+      "overlap_check_limit": "Filename-origin heuristic only; zero overlap does not establish distinct courts or scenes."
+    },
+    {
+      "path": "data/court_mapping/court_segmentation_pilot.zip",
+      "bytes": 4204681,
+      "splits": {},
+      "images": 3,
+      "readmes": {},
+      "mask_members": [
+        "calibration_mask.png",
+        "masks/calibration_mask.png"
+      ],
+      "upstream_basename_groups_crossing_splits": {},
+      "overlap_check_limit": "Filename-origin heuristic only; zero overlap does not establish distinct courts or scenes."
+    },
+    {
+      "path": "data/court_keypoints_external/court-detection.v11i.coco.zip",
+      "bytes": 83356708,
+      "splits": {
+        "train": {
+          "images": 1011,
+          "annotations": 1011,
+          "keypoint_visibility_counts": {
+            "2": 11606,
+            "1": 2022,
+            "0": 19735
+          },
+          "annotated_keypoints_outside_image": 12,
+          "resolutions": {
+            "640x640": 1011
+          },
+          "categories": [
+            {
+              "id": 0,
+              "name": "basketball-AuZO",
+              "supercategory": "none"
+            },
+            {
+              "id": 1,
+              "name": "court",
+              "supercategory": "basketball-AuZO",
+              "keypoints": [
+                "01",
+                "02",
+                "04",
+                "05",
+                "07",
+                "08",
+                "10",
+                "11",
+                "16",
+                "12",
+                "13",
+                "14",
+                "09",
+                "15",
+                "19",
+                "25",
+                "34",
+                "21",
+                "17",
+                "23",
+                "27",
+                "41",
+                "40",
+                "32",
+                "26",
+                "35",
+                "31",
+                "37",
+                "38",
+                "30",
+                "28",
+                "29",
+                "33"
+              ],
+              "skeleton": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ],
+                [
+                  2,
+                  7
+                ],
+                [
+                  5,
+                  8
+                ],
+                [
+                  7,
+                  9
+                ],
+                [
+                  8,
+                  9
+                ],
+                [
+                  3,
+                  10
+                ],
+                [
+                  10,
+                  11
+                ],
+                [
+                  11,
+                  12
+                ],
+                [
+                  4,
+                  12
+                ],
+                [
+                  1,
+                  14
+                ],
+                [
+                  14,
+                  15
+                ],
+                [
+                  15,
+                  16
+                ],
+                [
+                  16,
+                  17
+                ],
+                [
+                  15,
+                  18
+                ],
+                [
+                  6,
+                  19
+                ],
+                [
+                  19,
+                  20
+                ],
+                [
+                  18,
+                  20
+                ],
+                [
+                  20,
+                  21
+                ],
+                [
+                  21,
+                  22
+                ],
+                [
+                  22,
+                  23
+                ],
+                [
+                  23,
+                  24
+                ],
+                [
+                  24,
+                  25
+                ],
+                [
+                  17,
+                  26
+                ],
+                [
+                  26,
+                  27
+                ],
+                [
+                  25,
+                  27
+                ],
+                [
+                  26,
+                  28
+                ],
+                [
+                  28,
+                  29
+                ],
+                [
+                  29,
+                  23
+                ],
+                [
+                  29,
+                  30
+                ],
+                [
+                  28,
+                  31
+                ],
+                [
+                  31,
+                  32
+                ],
+                [
+                  32,
+                  30
+                ]
+              ]
+            }
+          ]
+        },
+        "test": {
+          "images": 73,
+          "annotations": 73,
+          "keypoint_visibility_counts": {
+            "2": 819,
+            "1": 155,
+            "0": 1435
+          },
+          "annotated_keypoints_outside_image": 4,
+          "resolutions": {
+            "640x640": 73
+          },
+          "categories": [
+            {
+              "id": 0,
+              "name": "basketball-AuZO",
+              "supercategory": "none"
+            },
+            {
+              "id": 1,
+              "name": "court",
+              "supercategory": "basketball-AuZO",
+              "keypoints": [
+                "01",
+                "02",
+                "04",
+                "05",
+                "07",
+                "08",
+                "10",
+                "11",
+                "16",
+                "12",
+                "13",
+                "14",
+                "09",
+                "15",
+                "19",
+                "25",
+                "34",
+                "21",
+                "17",
+                "23",
+                "27",
+                "41",
+                "40",
+                "32",
+                "26",
+                "35",
+                "31",
+                "37",
+                "38",
+                "30",
+                "28",
+                "29",
+                "33"
+              ],
+              "skeleton": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ],
+                [
+                  2,
+                  7
+                ],
+                [
+                  5,
+                  8
+                ],
+                [
+                  7,
+                  9
+                ],
+                [
+                  8,
+                  9
+                ],
+                [
+                  3,
+                  10
+                ],
+                [
+                  10,
+                  11
+                ],
+                [
+                  11,
+                  12
+                ],
+                [
+                  4,
+                  12
+                ],
+                [
+                  1,
+                  14
+                ],
+                [
+                  14,
+                  15
+                ],
+                [
+                  15,
+                  16
+                ],
+                [
+                  16,
+                  17
+                ],
+                [
+                  15,
+                  18
+                ],
+                [
+                  6,
+                  19
+                ],
+                [
+                  19,
+                  20
+                ],
+                [
+                  18,
+                  20
+                ],
+                [
+                  20,
+                  21
+                ],
+                [
+                  21,
+                  22
+                ],
+                [
+                  22,
+                  23
+                ],
+                [
+                  23,
+                  24
+                ],
+                [
+                  24,
+                  25
+                ],
+                [
+                  17,
+                  26
+                ],
+                [
+                  26,
+                  27
+                ],
+                [
+                  25,
+                  27
+                ],
+                [
+                  26,
+                  28
+                ],
+                [
+                  28,
+                  29
+                ],
+                [
+                  29,
+                  23
+                ],
+                [
+                  29,
+                  30
+                ],
+                [
+                  28,
+                  31
+                ],
+                [
+                  31,
+                  32
+                ],
+                [
+                  32,
+                  30
+                ]
+              ]
+            }
+          ]
+        },
+        "valid": {
+          "images": 71,
+          "annotations": 71,
+          "keypoint_visibility_counts": {
+            "0": 1414,
+            "2": 785,
+            "1": 144
+          },
+          "annotated_keypoints_outside_image": 2,
+          "resolutions": {
+            "640x640": 71
+          },
+          "categories": [
+            {
+              "id": 0,
+              "name": "basketball-AuZO",
+              "supercategory": "none"
+            },
+            {
+              "id": 1,
+              "name": "court",
+              "supercategory": "basketball-AuZO",
+              "keypoints": [
+                "01",
+                "02",
+                "04",
+                "05",
+                "07",
+                "08",
+                "10",
+                "11",
+                "16",
+                "12",
+                "13",
+                "14",
+                "09",
+                "15",
+                "19",
+                "25",
+                "34",
+                "21",
+                "17",
+                "23",
+                "27",
+                "41",
+                "40",
+                "32",
+                "26",
+                "35",
+                "31",
+                "37",
+                "38",
+                "30",
+                "28",
+                "29",
+                "33"
+              ],
+              "skeleton": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ],
+                [
+                  2,
+                  7
+                ],
+                [
+                  5,
+                  8
+                ],
+                [
+                  7,
+                  9
+                ],
+                [
+                  8,
+                  9
+                ],
+                [
+                  3,
+                  10
+                ],
+                [
+                  10,
+                  11
+                ],
+                [
+                  11,
+                  12
+                ],
+                [
+                  4,
+                  12
+                ],
+                [
+                  1,
+                  14
+                ],
+                [
+                  14,
+                  15
+                ],
+                [
+                  15,
+                  16
+                ],
+                [
+                  16,
+                  17
+                ],
+                [
+                  15,
+                  18
+                ],
+                [
+                  6,
+                  19
+                ],
+                [
+                  19,
+                  20
+                ],
+                [
+                  18,
+                  20
+                ],
+                [
+                  20,
+                  21
+                ],
+                [
+                  21,
+                  22
+                ],
+                [
+                  22,
+                  23
+                ],
+                [
+                  23,
+                  24
+                ],
+                [
+                  24,
+                  25
+                ],
+                [
+                  17,
+                  26
+                ],
+                [
+                  26,
+                  27
+                ],
+                [
+                  25,
+                  27
+                ],
+                [
+                  26,
+                  28
+                ],
+                [
+                  28,
+                  29
+                ],
+                [
+                  29,
+                  23
+                ],
+                [
+                  29,
+                  30
+                ],
+                [
+                  28,
+                  31
+                ],
+                [
+                  31,
+                  32
+                ],
+                [
+                  32,
+                  30
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "images": 1155,
+      "readmes": {
+        "README.roboflow.txt": "\ncourt-detection - v11 2026-03-25 12:59am\n==============================\n\nThis dataset was exported via roboflow.com on April 22, 2026 at 9:10 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 1155 images.\nBasketball-AuZO are annotated in COCO format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* Random brigthness adjustment of between -7 and +7 percent\n* Random Gaussian blur of between 0 and 1 pixels\n\n\n",
+        "README.dataset.txt": "# court-detection > 2026-03-25 12:59am\nhttps://universe.roboflow.com/basketball-tlvxk/court-detection-pfu4c\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nKeypoint detection dataset for FIBA basketball courts. The project targets essential court landmarks while accounting for FIBA-specific dimensions and markings, enabling reliable court calibration and geometric understanding across diverse environments."
+      },
+      "mask_members": [],
+      "upstream_basename_groups_crossing_splits": {},
+      "overlap_check_limit": "Filename-origin heuristic only; zero overlap does not establish distinct courts or scenes."
+    },
+    {
+      "path": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+      "bytes": 40435307,
+      "splits": {
+        "test": {
+          "images": 26,
+          "annotations": 79,
+          "keypoint_visibility_counts": {},
+          "annotated_keypoints_outside_image": 0,
+          "resolutions": {
+            "640x640": 26
+          },
+          "categories": [
+            {
+              "id": 0,
+              "name": "3ptline-freethrowline",
+              "supercategory": "none"
+            },
+            {
+              "id": 1,
+              "name": "court",
+              "supercategory": "3ptline-freethrowline"
+            },
+            {
+              "id": 2,
+              "name": "three_second_area",
+              "supercategory": "3ptline-freethrowline"
+            },
+            {
+              "id": 3,
+              "name": "two_point_area",
+              "supercategory": "3ptline-freethrowline"
+            }
+          ]
+        },
+        "train": {
+          "images": 555,
+          "annotations": 1725,
+          "keypoint_visibility_counts": {},
+          "annotated_keypoints_outside_image": 0,
+          "resolutions": {
+            "640x640": 555
+          },
+          "categories": [
+            {
+              "id": 0,
+              "name": "3ptline-freethrowline",
+              "supercategory": "none"
+            },
+            {
+              "id": 1,
+              "name": "court",
+              "supercategory": "3ptline-freethrowline"
+            },
+            {
+              "id": 2,
+              "name": "three_second_area",
+              "supercategory": "3ptline-freethrowline"
+            },
+            {
+              "id": 3,
+              "name": "two_point_area",
+              "supercategory": "3ptline-freethrowline"
+            }
+          ]
+        },
+        "valid": {
+          "images": 50,
+          "annotations": 153,
+          "keypoint_visibility_counts": {},
+          "annotated_keypoints_outside_image": 0,
+          "resolutions": {
+            "640x640": 50
+          },
+          "categories": [
+            {
+              "id": 0,
+              "name": "3ptline-freethrowline",
+              "supercategory": "none"
+            },
+            {
+              "id": 1,
+              "name": "court",
+              "supercategory": "3ptline-freethrowline"
+            },
+            {
+              "id": 2,
+              "name": "three_second_area",
+              "supercategory": "3ptline-freethrowline"
+            },
+            {
+              "id": 3,
+              "name": "two_point_area",
+              "supercategory": "3ptline-freethrowline"
+            }
+          ]
+        }
+      },
+      "images": 631,
+      "readmes": {
+        "README.dataset.txt": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own",
+        "README.roboflow.txt": "\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n"
+      },
+      "mask_members": [],
+      "upstream_basename_groups_crossing_splits": {},
+      "overlap_check_limit": "Filename-origin heuristic only; zero overlap does not establish distinct courts or scenes."
+    },
+    {
+      "path": "data/court_segmentation_external/court segmentation.v1i.coco-segmentation.zip",
+      "bytes": 77188268,
+      "splits": {
+        "train": {
+          "images": 903,
+          "annotations": 2733,
+          "keypoint_visibility_counts": {},
+          "annotated_keypoints_outside_image": 0,
+          "resolutions": {
+            "640x640": 903
+          },
+          "categories": [
+            {
+              "id": 0,
+              "name": "basketball-court",
+              "supercategory": "none"
+            },
+            {
+              "id": 1,
+              "name": "Center-circle",
+              "supercategory": "basketball-court"
+            },
+            {
+              "id": 2,
+              "name": "Paint",
+              "supercategory": "basketball-court"
+            },
+            {
+              "id": 3,
+              "name": "basketball-court",
+              "supercategory": "basketball-court"
+            },
+            {
+              "id": 4,
+              "name": "three point line",
+              "supercategory": "basketball-court"
+            }
+          ]
+        },
+        "valid": {
+          "images": 255,
+          "annotations": 776,
+          "keypoint_visibility_counts": {},
+          "annotated_keypoints_outside_image": 0,
+          "resolutions": {
+            "640x640": 255
+          },
+          "categories": [
+            {
+              "id": 0,
+              "name": "basketball-court",
+              "supercategory": "none"
+            },
+            {
+              "id": 1,
+              "name": "Center-circle",
+              "supercategory": "basketball-court"
+            },
+            {
+              "id": 2,
+              "name": "Paint",
+              "supercategory": "basketball-court"
+            },
+            {
+              "id": 3,
+              "name": "basketball-court",
+              "supercategory": "basketball-court"
+            },
+            {
+              "id": 4,
+              "name": "three point line",
+              "supercategory": "basketball-court"
+            }
+          ]
+        },
+        "test": {
+          "images": 136,
+          "annotations": 409,
+          "keypoint_visibility_counts": {},
+          "annotated_keypoints_outside_image": 0,
+          "resolutions": {
+            "640x640": 136
+          },
+          "categories": [
+            {
+              "id": 0,
+              "name": "basketball-court",
+              "supercategory": "none"
+            },
+            {
+              "id": 1,
+              "name": "Center-circle",
+              "supercategory": "basketball-court"
+            },
+            {
+              "id": 2,
+              "name": "Paint",
+              "supercategory": "basketball-court"
+            },
+            {
+              "id": 3,
+              "name": "basketball-court",
+              "supercategory": "basketball-court"
+            },
+            {
+              "id": 4,
+              "name": "three point line",
+              "supercategory": "basketball-court"
+            }
+          ]
+        }
+      },
+      "images": 1294,
+      "readmes": {
+        "README.roboflow.txt": "\ncourt segmentation - v1 2025-05-13 1:04pm\n==============================\n\nThis dataset was exported via roboflow.com on October 31, 2026 at 3:37 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 1294 images.\nBasketball-court are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nNo image augmentation techniques were applied.\n\n\n",
+        "README.dataset.txt": "# court segmentation > 2025-05-13 1:04pm\nhttps://universe.roboflow.com/wcbasketballprelim/court-segmentation-jbzdd\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\n"
+      },
+      "mask_members": [],
+      "upstream_basename_groups_crossing_splits": {},
+      "overlap_check_limit": "Filename-origin heuristic only; zero overlap does not establish distinct courts or scenes."
+    }
+  ],
+  "legacy_calibrations": [
+    {
+      "path": "data/court_mapping/H_court_IMG3110.json",
+      "source_video": "data/court_mapping/IMG_3110.MOV",
+      "calibration_image": "data/court_mapping/calibration_frame_IMG3110_323s.png",
+      "resolution": {
+        "width": 3840,
+        "height": 2160
+      },
+      "point_order": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "note": "Existing four-point observations; exact frame, ordering and geometry need review before dataset import."
+    },
+    {
+      "path": "data/court_mapping/H_court_IMG_3111.json",
+      "source_video": "C:\\Users\\limxi\\Downloads\\basketball_video\\IMG_3111.MOV",
+      "calibration_image": "data/court_mapping/calibration_frame_IMG_3111.png",
+      "resolution": {
+        "width": 3840,
+        "height": 2160
+      },
+      "point_order": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "note": "Existing four-point observations; exact frame, ordering and geometry need review before dataset import."
+    }
+  ],
+  "reviewed_outdoor_labels": [
+    {
+      "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_000.json",
+      "candidate_id": 0,
+      "status": "visually_reviewed",
+      "note": null
+    },
+    {
+      "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_010.json",
+      "candidate_id": 10,
+      "status": "visually_reviewed",
+      "note": "A,D = baseline; B,C = free-throw line"
+    },
+    {
+      "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_011.json",
+      "candidate_id": 11,
+      "status": "visually_reviewed",
+      "note": "A,D = baseline; B,C = free-throw line"
+    },
+    {
+      "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_012.json",
+      "candidate_id": 12,
+      "status": "visually_reviewed",
+      "note": "A,D = baseline; B,C = free-throw line"
+    },
+    {
+      "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_013.json",
+      "candidate_id": 13,
+      "status": "visually_reviewed",
+      "note": "A,D = baseline; B,C = free-throw line"
+    },
+    {
+      "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_014.json",
+      "candidate_id": 14,
+      "status": "visually_reviewed",
+      "note": "A,D = baseline; B,C = free-throw line"
+    },
+    {
+      "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_015.json",
+      "candidate_id": 15,
+      "status": "visually_reviewed",
+      "note": "A,D = baseline; B,C = free-throw line"
+    },
+    {
+      "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_016.json",
+      "candidate_id": 16,
+      "status": "visually_reviewed",
+      "note": "A,D = baseline; B,C = free-throw line"
+    },
+    {
+      "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_017.json",
+      "candidate_id": 17,
+      "status": "visually_reviewed",
+      "note": "A,D = baseline; B,C = free-throw line"
+    },
+    {
+      "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_018.json",
+      "candidate_id": 18,
+      "status": "visually_reviewed",
+      "note": "A,D = baseline; B,C = free-throw line"
+    },
+    {
+      "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_019.json",
+      "candidate_id": 19,
+      "status": "visually_reviewed",
+      "note": "A,D = baseline; B,C = free-throw line"
+    },
+    {
+      "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_020.json",
+      "candidate_id": 20,
+      "status": "visually_reviewed",
+      "note": "A,D = baseline; B,C = free-throw line"
+    },
+    {
+      "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_030.json",
+      "candidate_id": 30,
+      "status": "visually_reviewed",
+      "note": "A,D = baseline; B,C = free-throw line"
+    },
+    {
+      "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_031.json",
+      "candidate_id": 31,
+      "status": "visually_reviewed",
+      "note": "A,D = baseline; B,C = free-throw line"
+    },
+    {
+      "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_032.json",
+      "candidate_id": 32,
+      "status": "visually_reviewed",
+      "note": "A,D = baseline; B,C = free-throw line"
+    },
+    {
+      "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_141.json",
+      "candidate_id": 141,
+      "status": "geometry_review_required",
+      "note": "A,D = baseline; B,C = free-throw line"
+    },
+    {
+      "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_142.json",
+      "candidate_id": 142,
+      "status": "visually_reviewed",
+      "note": "A,D = baseline; B,C = free-throw line"
+    }
+  ],
+  "notebooks": [
+    "notebooks/analytics/CourtVision_Court_Keypoint_Detection.ipynb",
+    "notebooks/analytics/CourtVision_Court_Segmentation_CNN.ipynb",
+    "notebooks/analytics/CourtVision_Player_Court_Tracking.ipynb",
+    "notebooks/analytics/CourtVision_Shooting_Analytics.ipynb",
+    "notebooks/archive/CourtVision_Early_Diagnostics.ipynb",
+    "notebooks/archive/detection/CourtVision_Detection_Data_Experiments.ipynb",
+    "notebooks/archive/detection/CourtVision_YOLO_Training_History.ipynb",
+    "notebooks/archive/scoring/CourtVision_Geometric_Evaluation_History.ipynb",
+    "notebooks/archive/scoring/CourtVision_Scoring_Tracking_Experiments.ipynb",
+    "notebooks/integration/CourtVision_Integration_Diagnostics.ipynb",
+    "notebooks/integration/CourtVision_Video_to_2D_Shot_Chart.ipynb",
+    "notebooks/training/CourtVision_Video_Classifier_Colab.ipynb",
+    "outputs/integration/ball_debug/source_before/notebooks/integration/CourtVision_Video_to_2D_Shot_Chart.ipynb",
+    "outputs/integration/full_segment_validation/before/notebooks/integration/CourtVision_Video_to_2D_Shot_Chart.ipynb",
+    "outputs/integration/notebook_rebuild_validation/before/notebooks/analytics/CourtVision_Court_Keypoint_Detection.ipynb",
+    "outputs/integration/notebook_rebuild_validation/before/notebooks/analytics/CourtVision_Court_Segmentation_CNN.ipynb",
+    "outputs/integration/notebook_rebuild_validation/before/notebooks/analytics/CourtVision_Player_Court_Tracking.ipynb",
+    "outputs/integration/notebook_rebuild_validation/before/notebooks/analytics/CourtVision_Shooting_Analytics.ipynb",
+    "outputs/integration/notebook_rebuild_validation/before/notebooks/archive/CourtVision_Early_Diagnostics.ipynb",
+    "outputs/integration/notebook_rebuild_validation/before/notebooks/archive/detection/CourtVision_Detection_Data_Experiments.ipynb",
+    "outputs/integration/notebook_rebuild_validation/before/notebooks/archive/detection/CourtVision_YOLO_Training_History.ipynb",
+    "outputs/integration/notebook_rebuild_validation/before/notebooks/archive/scoring/CourtVision_Geometric_Evaluation_History.ipynb",
+    "outputs/integration/notebook_rebuild_validation/before/notebooks/archive/scoring/CourtVision_Scoring_Tracking_Experiments.ipynb",
+    "outputs/integration/notebook_rebuild_validation/before/notebooks/integration/CourtVision_Integration_Diagnostics.ipynb",
+    "outputs/integration/notebook_rebuild_validation/before/notebooks/integration/CourtVision_Video_to_2D_Shot_Chart.ipynb",
+    "outputs/integration/notebook_rebuild_validation/before/notebooks/training/CourtVision_Video_Classifier_Colab.ipynb",
+    "outputs/integration/shooter_identity_validation/CourtVision_Video_to_2D_Shot_Chart.ipynb",
+    "outputs/integration/video_paths_validation/CourtVision_Integration_Diagnostics_before.ipynb",
+    "outputs/integration/video_paths_validation/CourtVision_Player_Court_Tracking_before.ipynb",
+    "outputs/integration/video_paths_validation/CourtVision_Video_to_2D_Shot_Chart_before.ipynb",
+    "outputs/integration/viewer_validation/source_before/notebooks/integration/CourtVision_Video_to_2D_Shot_Chart.ipynb"
+  ],
+  "apidis_matches": [],
+  "directory_counts": {
+    "data/court_mapping": {
+      ". | .zip": 4,
+      ". | .png": 4,
+      ". | .json": 2,
+      ". | .npy": 2,
+      ". | .mov": 1,
+      "court_segmentation_IMG3110_323s | .png": 1,
+      "court_segmentation_IMG3110_323s | .json": 1,
+      "court_segmentation_pilot | .png": 1,
+      "court_segmentation_pilot | .json": 1,
+      "court_segmentation_pilot/images | .png": 1,
+      "court_segmentation_pilot/masks | .png": 1,
+      "court_segmentation_IMG3110_323s/images | .png": 1,
+      "court_segmentation_IMG3110_323s/masks | .png": 1
+    },
+    "data/court_keypoints_outdoor": {
+      "baseline | .csv": 3,
+      "baseline | .json": 2,
+      "candidates | .csv": 3,
+      "candidates | .jpg": 20,
+      "candidates | .json": 2,
+      "candidates/reviewed_keypoints | .json": 17
+    },
+    "data/court_segmentation_processed": {
+      "valid/masks | .png": 255,
+      "train/masks | .png": 929,
+      "test/masks | .png": 136
+    }
+  },
+  "other_assets": {
+    "custom_yolo_images": 370,
+    "custom_yolo_text_labels": 186,
+    "custom_yolo_note": "Ball/hoop/player box dataset, not court keypoint labels. May contain related/duplicate frames.",
+    "basketball51_note": "Saved shot-outcome manifests are not court keypoint annotations; check actual media availability.",
+    "basketball51_manifest_rows": 10279,
+    "basketball51_manifest_media_present": 0
+  },
+  "notes": [
+    "Segmentation masks/polygons are not keypoint labels; no automatic conversion performed.",
+    "External keypoints have their own 33-ID schema and stretched 640px images; mapping to A/B/C/D remains a review task.",
+    "No APIDIS download is inferred from documentation mentions.",
+    "Geometry checks validate annotation/model consistency, not surveyed physical dimensions.",
+    "Licenses are upstream declarations preserved for attribution review, not newly granted rights."
+  ]
+}

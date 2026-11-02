@@ -4,6 +4,8 @@ Basketball shooting analytics for AAI3001 Computer Vision and Deep Learning. Cur
 
 ## Start here
 
+For court landmark dataset preparation, launch the standalone desktop annotator with `.\.venv\Scripts\python.exe tools\annotate_court_landmarks.py`. See [the annotation guide and asset audit](docs/court_landmark_annotation.md) for mouse controls, source provenance, frame extraction and partial/uncertain labels. It does not run training or alter the integration pipeline.
+
 For local video-to-court analysis, copy basketball test videos into **`data/videos/`** and open [the 15-step integration notebook](notebooks/integration/CourtVision_Video_to_2D_Shot_Chart.ipynb). Set `VIDEO_NAME = "your_video.mp4"` once in Q2; leave `MAX_TEST_FRAMES=None` for the complete file. Paths and metadata are resolved automatically. Player detection and pixel foot positions run without references; a new video needs reviewed court references before mapping and hoop references before Basic shot analysis. Videos and generated outputs are ignored by Git. See [video file management](docs/video_file_management.md) for supported paths/formats, migration and validation results.
 
 Open [CourtVision_Video_Classifier_Colab.ipynb](notebooks/training/CourtVision_Video_Classifier_Colab.ipynb) in **Google Colab**. This is the only active notebook.

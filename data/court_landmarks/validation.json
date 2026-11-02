@@ -1,0 +1,150 @@
+{
+  "counts": {
+    "images": 27,
+    "saved_labels": 17,
+    "recovered_drafts": 0,
+    "reviewed": 0,
+    "unlabeled": 40,
+    "visible": 68,
+    "not_visible": 0,
+    "uncertain": 0
+  },
+  "errors": [],
+  "annotations": [
+    {
+      "image_id": "img_28e27d95fad250a8b02b",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_75ba524dbca2596bda12",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_fdb12abde441259bde1d",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_7a5c72dd2154403c45d8",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_635538b11d248b1db691",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_68451b5ba542611874df",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_2d56752219079947953a",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_1eaae545a32023df4412",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_7b8e538347e658b7a4d6",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_a4f86f04cb34221609b5",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_91af3dd0aa8d24c38e5f",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_0cf5ea357138a0bb0cbb",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_0d63fe04619496b32107",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_3e875c9d619b0c40e2fd",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_7a6928c83ca14e009bc8",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_3d60e5f48df472daf888",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_186c6bb36920d6cfd1f2",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_4345082cc2a408a83730",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_78cab113d533e8d28b70",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_9a30b31bd068b42120e1",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_7e6dd54e9e1526bb877c",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_560654f3bcd0b2c30f44",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_ac65adfb0a203e360706",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_415ddc8d29c9610f0fb9",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_13785d1332f5f327d5c6",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_e7bdfa5eb6f29d810c02",
+      "review_status": "draft",
+      "geometry_warnings": []
+    },
+    {
+      "image_id": "img_9de3a27f3c7bb6143184",
+      "review_status": "draft",
+      "geometry_warnings": []
+    }
+  ]
+}

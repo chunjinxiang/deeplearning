@@ -1,0 +1,926 @@
+{
+  "schema_version": 1,
+  "schema_id": "courtvision_paint_abcd_v1",
+  "images": [
+    {
+      "image_id": "img_28e27d95fad250a8b02b",
+      "file": "images/img_28e27d95fad250a8b02b.png",
+      "sha256": "73eb5bc8af622e6523c3583768ab30e502153a3a83463e6a78631d1059c9fd99",
+      "pixel_sha256": "4577a920635435b5630516ea207f0ac6b6409b7a6f391d99f59d0629df794857",
+      "width": 640,
+      "height": 640,
+      "source": {
+        "kind": "curated_photo",
+        "path": "data/court_keypoints_outdoor/candidates/candidate_000.jpg",
+        "sha256": "a24a6858bc5af28ddbb737cdfe69e74abce4f3380d55f7e90df17d30eafbd414",
+        "upstream_group": "14aa103e5efadb1e7a34e5b51f0d21d2_jpg",
+        "upstream_filename": "14aa103e5efadb1e7a34e5b51f0d21d2_jpg.rf.0784ab9ba1a96b6c3ce21f48c6872f9d.jpg",
+        "candidate_id": 0,
+        "license": "CC BY 4.0 (upstream uploader declaration; verify attribution/rights)",
+        "source_url": "https://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation",
+        "prior_experiment_use": true,
+        "original_resolution": [
+          640,
+          640
+        ],
+        "archive": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+        "archive_member": "train/14aa103e5efadb1e7a34e5b51f0d21d2_jpg.rf.0784ab9ba1a96b6c3ce21f48c6872f9d.jpg",
+        "archive_origin_verified_by": "decoded native pixel equality",
+        "upstream_readme": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own\n\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n",
+        "label_candidate": {
+          "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_000.json",
+          "sha256": "89c82a3434038aefada347ef0a56452d927cc77007ac88f1671217f65bbdd754",
+          "original_status": "visually_reviewed",
+          "original_note": null,
+          "import_status": "draft_requires_recheck"
+        }
+      },
+      "court_group": "blue_yellow_court",
+      "court_standard": "unknown outdoor court; verify markings and dimensions"
+    },
+    {
+      "image_id": "img_75ba524dbca2596bda12",
+      "file": "images/img_75ba524dbca2596bda12.png",
+      "sha256": "6facf62635cc3d0f0a28ee2a484755c2d1fa368a48bb38a2105a1016aeb36825",
+      "pixel_sha256": "0bf51bbc3f374d3a3fa134223dc2c48b8381d1057afde993ae0bdd3a66346157",
+      "width": 640,
+      "height": 640,
+      "source": {
+        "kind": "curated_photo",
+        "path": "data/court_keypoints_outdoor/candidates/candidate_010.jpg",
+        "sha256": "6ed3445b442ef8e8ab0af12c4ba119408809d1e0cffe48182eb249a6cfe4c08e",
+        "upstream_group": "IMG_20240102_104459_jpg",
+        "upstream_filename": "IMG_20240102_104459_jpg.rf.db2a6959760961e6c7507f6fbda4c32e.jpg",
+        "candidate_id": 10,
+        "license": "CC BY 4.0 (upstream uploader declaration; verify attribution/rights)",
+        "source_url": "https://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation",
+        "prior_experiment_use": true,
+        "original_resolution": [
+          640,
+          640
+        ],
+        "archive": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+        "archive_member": "train/IMG_20240102_104459_jpg.rf.db2a6959760961e6c7507f6fbda4c32e.jpg",
+        "archive_origin_verified_by": "decoded native pixel equality",
+        "upstream_readme": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own\n\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n",
+        "label_candidate": {
+          "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_010.json",
+          "sha256": "ed330aa7add9c2f79b83ada8ad4a1bb3e37e024018f81b07ed7debd4def511e7",
+          "original_status": "visually_reviewed",
+          "original_note": "A,D = baseline; B,C = free-throw line",
+          "import_status": "draft_requires_recheck"
+        }
+      },
+      "court_group": "green_residential_courts",
+      "court_standard": "unknown outdoor court; verify markings and dimensions"
+    },
+    {
+      "image_id": "img_fdb12abde441259bde1d",
+      "file": "images/img_fdb12abde441259bde1d.png",
+      "sha256": "e47c5919aa6406829ee3e4543925ca80d5e10f5bed305c94169de5d8c4d0cd4c",
+      "pixel_sha256": "b25f7f75db7bd79f86bf15495237efebcfd3a155eaf6575e75d938c1eb0877f0",
+      "width": 640,
+      "height": 640,
+      "source": {
+        "kind": "curated_photo",
+        "path": "data/court_keypoints_outdoor/candidates/candidate_011.jpg",
+        "sha256": "b4b5cfc5dee4f18753c20feabd89084226d433163fa34d4e59a55711c9b57971",
+        "upstream_group": "IMG_20240102_104503_jpg",
+        "upstream_filename": "IMG_20240102_104503_jpg.rf.ddb17f1d53c7412fc7b1149939e88d32.jpg",
+        "candidate_id": 11,
+        "license": "CC BY 4.0 (upstream uploader declaration; verify attribution/rights)",
+        "source_url": "https://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation",
+        "prior_experiment_use": true,
+        "original_resolution": [
+          640,
+          640
+        ],
+        "archive": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+        "archive_member": "train/IMG_20240102_104503_jpg.rf.ddb17f1d53c7412fc7b1149939e88d32.jpg",
+        "archive_origin_verified_by": "decoded native pixel equality",
+        "upstream_readme": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own\n\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n",
+        "label_candidate": {
+          "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_011.json",
+          "sha256": "3af77cfd465a1a28eac4bdbba990bb941ce68f1bf724ef0a314880e7ea9c27d7",
+          "original_status": "visually_reviewed",
+          "original_note": "A,D = baseline; B,C = free-throw line",
+          "import_status": "draft_requires_recheck"
+        }
+      },
+      "court_group": "green_residential_courts",
+      "court_standard": "unknown outdoor court; verify markings and dimensions"
+    },
+    {
+      "image_id": "img_7a5c72dd2154403c45d8",
+      "file": "images/img_7a5c72dd2154403c45d8.png",
+      "sha256": "cb76c1ff6eabcb53fd6ad7bc7da16719df7df47fd2287238282d27d500946a1e",
+      "pixel_sha256": "d0ecb86ae9090bb3b9264a2f56fe9528a9ab993210850d2989c83b911587b9ed",
+      "width": 640,
+      "height": 640,
+      "source": {
+        "kind": "curated_photo",
+        "path": "data/court_keypoints_outdoor/candidates/candidate_012.jpg",
+        "sha256": "ee17de0f202899b5e67e36b7d4637bfdd0a150df492fe792ca52694e099b0944",
+        "upstream_group": "IMG_20240102_104518_jpg",
+        "upstream_filename": "IMG_20240102_104518_jpg.rf.0a25f0c235c4dc871d55d111f0691e1a.jpg",
+        "candidate_id": 12,
+        "license": "CC BY 4.0 (upstream uploader declaration; verify attribution/rights)",
+        "source_url": "https://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation",
+        "prior_experiment_use": true,
+        "original_resolution": [
+          640,
+          640
+        ],
+        "archive": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+        "archive_member": "train/IMG_20240102_104518_jpg.rf.0a25f0c235c4dc871d55d111f0691e1a.jpg",
+        "archive_origin_verified_by": "decoded native pixel equality",
+        "upstream_readme": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own\n\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n",
+        "label_candidate": {
+          "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_012.json",
+          "sha256": "bb26ef0248fac3f930b20aff388660debeab975e799d34aee12318247f9aa3d2",
+          "original_status": "visually_reviewed",
+          "original_note": "A,D = baseline; B,C = free-throw line",
+          "import_status": "draft_requires_recheck"
+        }
+      },
+      "court_group": "green_residential_courts",
+      "court_standard": "unknown outdoor court; verify markings and dimensions"
+    },
+    {
+      "image_id": "img_635538b11d248b1db691",
+      "file": "images/img_635538b11d248b1db691.png",
+      "sha256": "95449cca1b62c7e62954147c8a0dc210c2782faf2d31dc8d828c1f61aa480f4c",
+      "pixel_sha256": "8443fc53d44460be15c817b37347544465131cfbc85e7ae395d45302c0ac3c38",
+      "width": 640,
+      "height": 640,
+      "source": {
+        "kind": "curated_photo",
+        "path": "data/court_keypoints_outdoor/candidates/candidate_013.jpg",
+        "sha256": "908feec49020b503b56e6a6aff2f5793ebefd96fc00cf8077aa873b92da0b3ef",
+        "upstream_group": "IMG_20240102_104530_jpg",
+        "upstream_filename": "IMG_20240102_104530_jpg.rf.e6075ee1a5e77d318215b810d104019a.jpg",
+        "candidate_id": 13,
+        "license": "CC BY 4.0 (upstream uploader declaration; verify attribution/rights)",
+        "source_url": "https://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation",
+        "prior_experiment_use": true,
+        "original_resolution": [
+          640,
+          640
+        ],
+        "archive": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+        "archive_member": "train/IMG_20240102_104530_jpg.rf.e6075ee1a5e77d318215b810d104019a.jpg",
+        "archive_origin_verified_by": "decoded native pixel equality",
+        "upstream_readme": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own\n\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n",
+        "label_candidate": {
+          "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_013.json",
+          "sha256": "3c3a6011e7035c8c1f62bb3941fd80a64cf52d1a1cd872c1d275bfd59e47fa1c",
+          "original_status": "visually_reviewed",
+          "original_note": "A,D = baseline; B,C = free-throw line",
+          "import_status": "draft_requires_recheck"
+        }
+      },
+      "court_group": "green_residential_courts",
+      "court_standard": "unknown outdoor court; verify markings and dimensions"
+    },
+    {
+      "image_id": "img_68451b5ba542611874df",
+      "file": "images/img_68451b5ba542611874df.png",
+      "sha256": "08105c752d3e08863bbf379f1dfce4e4b672a272c394529ffc0edfc6463ec5fc",
+      "pixel_sha256": "4916349f39d5ad4e03e7556c6aa6a49d29ebd9de110e68831f0428daf9c2229f",
+      "width": 640,
+      "height": 640,
+      "source": {
+        "kind": "curated_photo",
+        "path": "data/court_keypoints_outdoor/candidates/candidate_014.jpg",
+        "sha256": "dfa195b486930fd89768ef8ef88512b4d2184502aaa9d514c74c6ef5dd3a9a6c",
+        "upstream_group": "IMG_20240102_104537_jpg",
+        "upstream_filename": "IMG_20240102_104537_jpg.rf.0f1d2c268d6bcae2f0801a7e22cd53f2.jpg",
+        "candidate_id": 14,
+        "license": "CC BY 4.0 (upstream uploader declaration; verify attribution/rights)",
+        "source_url": "https://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation",
+        "prior_experiment_use": true,
+        "original_resolution": [
+          640,
+          640
+        ],
+        "archive": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+        "archive_member": "train/IMG_20240102_104537_jpg.rf.0f1d2c268d6bcae2f0801a7e22cd53f2.jpg",
+        "archive_origin_verified_by": "decoded native pixel equality",
+        "upstream_readme": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own\n\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n",
+        "label_candidate": {
+          "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_014.json",
+          "sha256": "6e82b24e1a3ff7812555bdc746098254b0b51f9f0894fd50eb282e78b1be0f5b",
+          "original_status": "visually_reviewed",
+          "original_note": "A,D = baseline; B,C = free-throw line",
+          "import_status": "draft_requires_recheck"
+        }
+      },
+      "court_group": "green_residential_courts",
+      "court_standard": "unknown outdoor court; verify markings and dimensions"
+    },
+    {
+      "image_id": "img_2d56752219079947953a",
+      "file": "images/img_2d56752219079947953a.png",
+      "sha256": "9304e88d0aafa6b7b06426db2b9749cee96348b0e1bb6450f5156ffa464bf22a",
+      "pixel_sha256": "b689ba45e6f1d5d38b6a53591b356f54018f7ea4aea05771763aaa8eb0769284",
+      "width": 640,
+      "height": 640,
+      "source": {
+        "kind": "curated_photo",
+        "path": "data/court_keypoints_outdoor/candidates/candidate_015.jpg",
+        "sha256": "c66f4990ef54ecebe9b60417003066bf7d7c4c28b828a9dac39d77a7465665a8",
+        "upstream_group": "IMG_20240102_104542_jpg",
+        "upstream_filename": "IMG_20240102_104542_jpg.rf.dad7718a29c19676adcfd85c162c26ec.jpg",
+        "candidate_id": 15,
+        "license": "CC BY 4.0 (upstream uploader declaration; verify attribution/rights)",
+        "source_url": "https://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation",
+        "prior_experiment_use": true,
+        "original_resolution": [
+          640,
+          640
+        ],
+        "archive": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+        "archive_member": "train/IMG_20240102_104542_jpg.rf.dad7718a29c19676adcfd85c162c26ec.jpg",
+        "archive_origin_verified_by": "decoded native pixel equality",
+        "upstream_readme": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own\n\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n",
+        "label_candidate": {
+          "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_015.json",
+          "sha256": "7520f1eb09b836045af1494b5d99a82d6f237363090ba7eaab3219f781d3bd90",
+          "original_status": "visually_reviewed",
+          "original_note": "A,D = baseline; B,C = free-throw line",
+          "import_status": "draft_requires_recheck"
+        }
+      },
+      "court_group": "green_residential_courts",
+      "court_standard": "unknown outdoor court; verify markings and dimensions"
+    },
+    {
+      "image_id": "img_1eaae545a32023df4412",
+      "file": "images/img_1eaae545a32023df4412.png",
+      "sha256": "544755f470f791e9c98bc7c16e7382309e36ef7446ddb92c1561c600035ce73a",
+      "pixel_sha256": "8d26d938029d627e50d90084944eaf146ce5bfa08b93f46886f74d8bba26c66f",
+      "width": 640,
+      "height": 640,
+      "source": {
+        "kind": "curated_photo",
+        "path": "data/court_keypoints_outdoor/candidates/candidate_016.jpg",
+        "sha256": "8320563f328ec1c4288a6a995084443234bdbb7d1937fdbe1675a4bd771ba777",
+        "upstream_group": "IMG_20240102_104602_jpg",
+        "upstream_filename": "IMG_20240102_104602_jpg.rf.e5caf5958963e85ee2ae1e73d5960863.jpg",
+        "candidate_id": 16,
+        "license": "CC BY 4.0 (upstream uploader declaration; verify attribution/rights)",
+        "source_url": "https://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation",
+        "prior_experiment_use": true,
+        "original_resolution": [
+          640,
+          640
+        ],
+        "archive": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+        "archive_member": "train/IMG_20240102_104602_jpg.rf.e5caf5958963e85ee2ae1e73d5960863.jpg",
+        "archive_origin_verified_by": "decoded native pixel equality",
+        "upstream_readme": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own\n\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n",
+        "label_candidate": {
+          "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_016.json",
+          "sha256": "de0f72017ccfefb54e50a69313002f2117362a6942870f152042d08c3cbcdfcd",
+          "original_status": "visually_reviewed",
+          "original_note": "A,D = baseline; B,C = free-throw line",
+          "import_status": "draft_requires_recheck"
+        }
+      },
+      "court_group": "green_residential_courts",
+      "court_standard": "unknown outdoor court; verify markings and dimensions"
+    },
+    {
+      "image_id": "img_7b8e538347e658b7a4d6",
+      "file": "images/img_7b8e538347e658b7a4d6.png",
+      "sha256": "f93d342bc8b78f986722941488e00ad21bab9de0f1b80cd8c9e82ccb597fdaa0",
+      "pixel_sha256": "c9822b5adba908c10656340d5430741cca92bd57874204b8450ed81cd6695f22",
+      "width": 640,
+      "height": 640,
+      "source": {
+        "kind": "curated_photo",
+        "path": "data/court_keypoints_outdoor/candidates/candidate_017.jpg",
+        "sha256": "15d8d5995ee1aa7b0f0cf4fc63e7ad1912224a283dd1cb4cfa8555a281a32f20",
+        "upstream_group": "IMG_20240102_104607_jpg",
+        "upstream_filename": "IMG_20240102_104607_jpg.rf.a103521f679b92f5ad07bc179ec47ebe.jpg",
+        "candidate_id": 17,
+        "license": "CC BY 4.0 (upstream uploader declaration; verify attribution/rights)",
+        "source_url": "https://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation",
+        "prior_experiment_use": true,
+        "original_resolution": [
+          640,
+          640
+        ],
+        "archive": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+        "archive_member": "train/IMG_20240102_104607_jpg.rf.a103521f679b92f5ad07bc179ec47ebe.jpg",
+        "archive_origin_verified_by": "decoded native pixel equality",
+        "upstream_readme": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own\n\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n",
+        "label_candidate": {
+          "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_017.json",
+          "sha256": "5ececf726671f650eeae26c106a9f895585cc8dd7ced524db224c1c723e79020",
+          "original_status": "visually_reviewed",
+          "original_note": "A,D = baseline; B,C = free-throw line",
+          "import_status": "draft_requires_recheck"
+        }
+      },
+      "court_group": "green_residential_courts",
+      "court_standard": "unknown outdoor court; verify markings and dimensions"
+    },
+    {
+      "image_id": "img_a4f86f04cb34221609b5",
+      "file": "images/img_a4f86f04cb34221609b5.png",
+      "sha256": "95251c76afe6d7002af03cc3d2e837a58fc68201532f0da1be57961d8d8bcf2c",
+      "pixel_sha256": "81d6a4050acfd6d630419bcd02317a1dce4f4b292f5b7d92dd87fcd52079ffa1",
+      "width": 640,
+      "height": 640,
+      "source": {
+        "kind": "curated_photo",
+        "path": "data/court_keypoints_outdoor/candidates/candidate_018.jpg",
+        "sha256": "1571a7017b19c9efb623a51b7cd62369c2a440145fd4e4acb6b00cdb1fa8b8a6",
+        "upstream_group": "IMG_20240102_104637_jpg",
+        "upstream_filename": "IMG_20240102_104637_jpg.rf.4c6b548f331b8ea9889b242b82343358.jpg",
+        "candidate_id": 18,
+        "license": "CC BY 4.0 (upstream uploader declaration; verify attribution/rights)",
+        "source_url": "https://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation",
+        "prior_experiment_use": true,
+        "original_resolution": [
+          640,
+          640
+        ],
+        "archive": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+        "archive_member": "train/IMG_20240102_104637_jpg.rf.4c6b548f331b8ea9889b242b82343358.jpg",
+        "archive_origin_verified_by": "decoded native pixel equality",
+        "upstream_readme": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own\n\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n",
+        "label_candidate": {
+          "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_018.json",
+          "sha256": "2e7955496d8a26aea9530e872c21248e62a8e8dabd33b98e1d4ca1e89c9ab29d",
+          "original_status": "visually_reviewed",
+          "original_note": "A,D = baseline; B,C = free-throw line",
+          "import_status": "draft_requires_recheck"
+        }
+      },
+      "court_group": "green_residential_courts",
+      "court_standard": "unknown outdoor court; verify markings and dimensions"
+    },
+    {
+      "image_id": "img_91af3dd0aa8d24c38e5f",
+      "file": "images/img_91af3dd0aa8d24c38e5f.png",
+      "sha256": "0bb9432335c0ea78a77f374ecfd05910621c6aa28303447ea995daa07a3c5e71",
+      "pixel_sha256": "0a1ddf4eebedb6feb9d94ae20a68cb7d8edb891c80d9d226214cd3892b11351a",
+      "width": 640,
+      "height": 640,
+      "source": {
+        "kind": "curated_photo",
+        "path": "data/court_keypoints_outdoor/candidates/candidate_019.jpg",
+        "sha256": "a1f007dc909acfce07f79c58ec48886a8a30a5837970bb28fe52815f93e2bc1f",
+        "upstream_group": "IMG_20240102_104650_jpg",
+        "upstream_filename": "IMG_20240102_104650_jpg.rf.2a406c9b073d668941e65c0c52259731.jpg",
+        "candidate_id": 19,
+        "license": "CC BY 4.0 (upstream uploader declaration; verify attribution/rights)",
+        "source_url": "https://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation",
+        "prior_experiment_use": true,
+        "original_resolution": [
+          640,
+          640
+        ],
+        "archive": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+        "archive_member": "train/IMG_20240102_104650_jpg.rf.2a406c9b073d668941e65c0c52259731.jpg",
+        "archive_origin_verified_by": "decoded native pixel equality",
+        "upstream_readme": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own\n\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n",
+        "label_candidate": {
+          "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_019.json",
+          "sha256": "adc2604d880b6f1d8d8d94fdea6ae2a81512f2fead1875a583c91e6c19d4724f",
+          "original_status": "visually_reviewed",
+          "original_note": "A,D = baseline; B,C = free-throw line",
+          "import_status": "draft_requires_recheck"
+        }
+      },
+      "court_group": "green_residential_courts",
+      "court_standard": "unknown outdoor court; verify markings and dimensions"
+    },
+    {
+      "image_id": "img_0cf5ea357138a0bb0cbb",
+      "file": "images/img_0cf5ea357138a0bb0cbb.png",
+      "sha256": "6539227e9f88875ae11db840a34e66a98a652192083f8f8a8a4fc86ead464a09",
+      "pixel_sha256": "df705522987bd5033b9dfc789875e4b65bda3a97ed0ae3b8e24a514da5d59dc2",
+      "width": 640,
+      "height": 640,
+      "source": {
+        "kind": "curated_photo",
+        "path": "data/court_keypoints_outdoor/candidates/candidate_020.jpg",
+        "sha256": "29b34ac9ae68afea4f1dee9904e8ccba4f8837292949cc00e558f17241407ddd",
+        "upstream_group": "IMG_20240102_104656_jpg",
+        "upstream_filename": "IMG_20240102_104656_jpg.rf.9c22e35d2fb14256e9ae7130b0d62c44.jpg",
+        "candidate_id": 20,
+        "license": "CC BY 4.0 (upstream uploader declaration; verify attribution/rights)",
+        "source_url": "https://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation",
+        "prior_experiment_use": true,
+        "original_resolution": [
+          640,
+          640
+        ],
+        "archive": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+        "archive_member": "train/IMG_20240102_104656_jpg.rf.9c22e35d2fb14256e9ae7130b0d62c44.jpg",
+        "archive_origin_verified_by": "decoded native pixel equality",
+        "upstream_readme": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own\n\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n",
+        "label_candidate": {
+          "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_020.json",
+          "sha256": "dc402817fddbd5a5ccccd99c927533585a7123d657705bba2b1e6048ea8605bc",
+          "original_status": "visually_reviewed",
+          "original_note": "A,D = baseline; B,C = free-throw line",
+          "import_status": "draft_requires_recheck"
+        }
+      },
+      "court_group": "green_residential_courts",
+      "court_standard": "unknown outdoor court; verify markings and dimensions"
+    },
+    {
+      "image_id": "img_0d63fe04619496b32107",
+      "file": "images/img_0d63fe04619496b32107.png",
+      "sha256": "21b0551a1e5b4689a0fab7a104463bb03524fb4659b9f47f8cf98359fc700386",
+      "pixel_sha256": "9866de00e7f370d6dcd9010a1bbfa7a61dcfa220dd08ae8e9dbee09c48e7ebde",
+      "width": 640,
+      "height": 640,
+      "source": {
+        "kind": "curated_photo",
+        "path": "data/court_keypoints_outdoor/candidates/candidate_030.jpg",
+        "sha256": "31f1b21e9fea0c0140eeface0283101f3f4f6c8093b50bfd7d7033ae2aa96763",
+        "upstream_group": "Screenshot-2023-12-20-211021_png",
+        "upstream_filename": "Screenshot-2023-12-20-211021_png.rf.f52121ce1364e9d76db698076c97056c.jpg",
+        "candidate_id": 30,
+        "license": "CC BY 4.0 (upstream uploader declaration; verify attribution/rights)",
+        "source_url": "https://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation",
+        "prior_experiment_use": true,
+        "original_resolution": [
+          640,
+          640
+        ],
+        "archive": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+        "archive_member": "train/Screenshot-2023-12-20-211021_png.rf.f52121ce1364e9d76db698076c97056c.jpg",
+        "archive_origin_verified_by": "decoded native pixel equality",
+        "upstream_readme": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own\n\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n",
+        "label_candidate": {
+          "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_030.json",
+          "sha256": "95824434deb8ca16227987df6cf8ed941262fb07d0d98fc24999471c87a8e8b5",
+          "original_status": "visually_reviewed",
+          "original_note": "A,D = baseline; B,C = free-throw line",
+          "import_status": "draft_requires_recheck"
+        }
+      },
+      "court_group": "grey_asphalt_court",
+      "court_standard": "unknown outdoor court; verify markings and dimensions"
+    },
+    {
+      "image_id": "img_3e875c9d619b0c40e2fd",
+      "file": "images/img_3e875c9d619b0c40e2fd.png",
+      "sha256": "f70aa0dd9b325552daf84edbf23fe82346efdb90778d010c545aef522c1865b4",
+      "pixel_sha256": "cf4637a69a1938713f4f8c05a801b93572515844144a083fa16a9c048907d211",
+      "width": 640,
+      "height": 640,
+      "source": {
+        "kind": "curated_photo",
+        "path": "data/court_keypoints_outdoor/candidates/candidate_031.jpg",
+        "sha256": "837547a7745db316309fdb970e6b1069b183713f7ea5ddc34b7373e0b83572ea",
+        "upstream_group": "Screenshot-2023-12-20-211039_png",
+        "upstream_filename": "Screenshot-2023-12-20-211039_png.rf.28687d21cac5f7a322f829046f9146dc.jpg",
+        "candidate_id": 31,
+        "license": "CC BY 4.0 (upstream uploader declaration; verify attribution/rights)",
+        "source_url": "https://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation",
+        "prior_experiment_use": true,
+        "original_resolution": [
+          640,
+          640
+        ],
+        "archive": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+        "archive_member": "train/Screenshot-2023-12-20-211039_png.rf.28687d21cac5f7a322f829046f9146dc.jpg",
+        "archive_origin_verified_by": "decoded native pixel equality",
+        "upstream_readme": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own\n\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n",
+        "label_candidate": {
+          "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_031.json",
+          "sha256": "a050a8a0bfdbd0a5a16910531055063fb353cf908dff26856c3de66fe4c237b3",
+          "original_status": "visually_reviewed",
+          "original_note": "A,D = baseline; B,C = free-throw line",
+          "import_status": "draft_requires_recheck"
+        }
+      },
+      "court_group": "grey_asphalt_court",
+      "court_standard": "unknown outdoor court; verify markings and dimensions"
+    },
+    {
+      "image_id": "img_7a6928c83ca14e009bc8",
+      "file": "images/img_7a6928c83ca14e009bc8.png",
+      "sha256": "a65b87d2722757146cf0f3b826fa321294e498f0de3e13a590eac93a61bfdc06",
+      "pixel_sha256": "75a261f685ae1e49c141dc9a2ff42419544cc5701096c43ed9c3b0c8d53ee120",
+      "width": 640,
+      "height": 640,
+      "source": {
+        "kind": "curated_photo",
+        "path": "data/court_keypoints_outdoor/candidates/candidate_032.jpg",
+        "sha256": "1f004e5b2c18df16954cb790b2ee0329650fb8b60d0509bad4f7810afd3a9ada",
+        "upstream_group": "Screenshot-2023-12-20-211056_png",
+        "upstream_filename": "Screenshot-2023-12-20-211056_png.rf.0e16f92cbb1c4d2abf93b0920c7dad7c.jpg",
+        "candidate_id": 32,
+        "license": "CC BY 4.0 (upstream uploader declaration; verify attribution/rights)",
+        "source_url": "https://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation",
+        "prior_experiment_use": true,
+        "original_resolution": [
+          640,
+          640
+        ],
+        "archive": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+        "archive_member": "train/Screenshot-2023-12-20-211056_png.rf.0e16f92cbb1c4d2abf93b0920c7dad7c.jpg",
+        "archive_origin_verified_by": "decoded native pixel equality",
+        "upstream_readme": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own\n\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n",
+        "label_candidate": {
+          "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_032.json",
+          "sha256": "7a45b67ee0f8c25f1fa10e76cfc4c73466c4211492eae8c65814b3abd66c2324",
+          "original_status": "visually_reviewed",
+          "original_note": "A,D = baseline; B,C = free-throw line",
+          "import_status": "draft_requires_recheck"
+        }
+      },
+      "court_group": "grey_asphalt_court",
+      "court_standard": "unknown outdoor court; verify markings and dimensions"
+    },
+    {
+      "image_id": "img_3d60e5f48df472daf888",
+      "file": "images/img_3d60e5f48df472daf888.png",
+      "sha256": "f4018b145a591e2a511e7e9903f8dc6e76ff5196a84ef360f2d40794b1d74083",
+      "pixel_sha256": "4f9375d0ee2459c8947c0fd03869c126d637587cd1f3ae89582ee4eee33728d7",
+      "width": 640,
+      "height": 640,
+      "source": {
+        "kind": "curated_photo",
+        "path": "data/court_keypoints_outdoor/candidates/candidate_141.jpg",
+        "sha256": "a86fa1b898c65b51e44ca3c6ccd5b7ea0c43141ad72d972894366899e8d11c16",
+        "upstream_group": "th-14-_jpg",
+        "upstream_filename": "th-14-_jpg.rf.2ee30437d48a16094467fc0c488e5fe7.jpg",
+        "candidate_id": 141,
+        "license": "CC BY 4.0 (upstream uploader declaration; verify attribution/rights)",
+        "source_url": "https://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation",
+        "prior_experiment_use": true,
+        "original_resolution": [
+          640,
+          640
+        ],
+        "archive": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+        "archive_member": "train/th-14-_jpg.rf.2ee30437d48a16094467fc0c488e5fe7.jpg",
+        "archive_origin_verified_by": "decoded native pixel equality",
+        "upstream_readme": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own\n\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n",
+        "label_candidate": {
+          "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_141.json",
+          "sha256": "8f9f52ffcd419162a8a6ae1dd8abce057b05c115705f5c8776a7c4f0791f2de4",
+          "original_status": "geometry_review_required",
+          "original_note": "A,D = baseline; B,C = free-throw line",
+          "import_status": "draft_requires_recheck"
+        }
+      },
+      "court_group": "external_unknown_court_collection",
+      "court_standard": "nonstandard/trapezoidal paint; incompatible with nominal rectangular paint"
+    },
+    {
+      "image_id": "img_186c6bb36920d6cfd1f2",
+      "file": "images/img_186c6bb36920d6cfd1f2.png",
+      "sha256": "dde95a4590b860f2bbf5c16fb46c557cab6ba5c7924a81986ed34f4a12062ca9",
+      "pixel_sha256": "33e3af2010b48fd978a94936d597e3b08b824213e51645f02cc23052152eca86",
+      "width": 640,
+      "height": 640,
+      "source": {
+        "kind": "curated_photo",
+        "path": "data/court_keypoints_outdoor/candidates/candidate_142.jpg",
+        "sha256": "5c852f5577eed4362a3960d516bbaf15c6c3d8dde9956ab8e6286062c4e454c4",
+        "upstream_group": "th-15-_jpg",
+        "upstream_filename": "th-15-_jpg.rf.a18506fe5bfce1c8a02d987e7ef6448a.jpg",
+        "candidate_id": 142,
+        "license": "CC BY 4.0 (upstream uploader declaration; verify attribution/rights)",
+        "source_url": "https://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation",
+        "prior_experiment_use": true,
+        "original_resolution": [
+          640,
+          640
+        ],
+        "archive": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+        "archive_member": "train/th-15-_jpg.rf.a18506fe5bfce1c8a02d987e7ef6448a.jpg",
+        "archive_origin_verified_by": "decoded native pixel equality",
+        "upstream_readme": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own\n\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n",
+        "label_candidate": {
+          "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_142.json",
+          "sha256": "8898d4e6ae915fa2ae5fe90191fcdd4249898a1c1d830e25b948ce6733980dee",
+          "original_status": "visually_reviewed",
+          "original_note": "A,D = baseline; B,C = free-throw line",
+          "import_status": "draft_requires_recheck"
+        }
+      },
+      "court_group": "grey_3x3_court",
+      "court_standard": "unknown outdoor court; verify markings and dimensions"
+    },
+    {
+      "image_id": "img_4345082cc2a408a83730",
+      "file": "images/img_4345082cc2a408a83730.png",
+      "sha256": "5cfeba706282e4dfd125b8f49266ecfa9f57c6a1ff854ca12ab39898ac375d33",
+      "pixel_sha256": "a02614717f666481dedb3d2cc104816ab8c943c8b661d2461323ba07a569a435",
+      "width": 640,
+      "height": 640,
+      "source": {
+        "kind": "curated_photo",
+        "path": "data/court_keypoints_outdoor/candidates/candidate_146.jpg",
+        "sha256": "5fccfff8e7e875a2afa55436e744463ad947b6c3229a955bd02f942d5f87e213",
+        "upstream_group": "th-23-_jpg",
+        "upstream_filename": "th-23-_jpg.rf.04c8cdf9add3eda0c1d6aa1821506e18.jpg",
+        "candidate_id": 146,
+        "license": "CC BY 4.0 (upstream uploader declaration; verify attribution/rights)",
+        "source_url": "https://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation",
+        "prior_experiment_use": true,
+        "original_resolution": [
+          640,
+          640
+        ],
+        "archive": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+        "archive_member": "train/th-23-_jpg.rf.04c8cdf9add3eda0c1d6aa1821506e18.jpg",
+        "archive_origin_verified_by": "decoded native pixel equality",
+        "upstream_readme": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own\n\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n"
+      },
+      "court_group": "external_unknown_court_collection",
+      "court_standard": "unknown outdoor court; verify markings and dimensions"
+    },
+    {
+      "image_id": "img_78cab113d533e8d28b70",
+      "file": "images/img_78cab113d533e8d28b70.png",
+      "sha256": "59210fd7823a67c73d6c91011db0215f9641fef2b6160f7e03bad48a3e668d0a",
+      "pixel_sha256": "346233c605e667449eb78b288b8f402402204d51f0ae72f8b237984d5ec262d3",
+      "width": 640,
+      "height": 640,
+      "source": {
+        "kind": "curated_photo",
+        "path": "data/court_keypoints_outdoor/candidates/candidate_148.jpg",
+        "sha256": "03e1c540090883b902493601a94ef3ce2f1f6e4f491265caee1825f9312274fa",
+        "upstream_group": "th-26-_jpg",
+        "upstream_filename": "th-26-_jpg.rf.f286a5f7e89f519f4bfdbffdc4d92a9f.jpg",
+        "candidate_id": 148,
+        "license": "CC BY 4.0 (upstream uploader declaration; verify attribution/rights)",
+        "source_url": "https://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation",
+        "prior_experiment_use": true,
+        "original_resolution": [
+          640,
+          640
+        ],
+        "archive": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+        "archive_member": "train/th-26-_jpg.rf.f286a5f7e89f519f4bfdbffdc4d92a9f.jpg",
+        "archive_origin_verified_by": "decoded native pixel equality",
+        "upstream_readme": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own\n\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n"
+      },
+      "court_group": "external_unknown_court_collection",
+      "court_standard": "unknown outdoor court; verify markings and dimensions"
+    },
+    {
+      "image_id": "img_9a30b31bd068b42120e1",
+      "file": "images/img_9a30b31bd068b42120e1.png",
+      "sha256": "edc2630310b4c116e7ee795852457b50a60b92fdb2678d03cb579f70d752dd67",
+      "pixel_sha256": "02a70ff150d9bf8b36a0b7063a8b605c1e40dd2fbee8e22a393d890ed8a8466f",
+      "width": 640,
+      "height": 640,
+      "source": {
+        "kind": "curated_photo",
+        "path": "data/court_keypoints_outdoor/candidates/candidate_149.jpg",
+        "sha256": "57740847b8a1e61b694fdfd91b6af823342b1477283d0372c8df2956e96dff89",
+        "upstream_group": "th-3-_jpg",
+        "upstream_filename": "th-3-_jpg.rf.1b8303e2526f5bbca30eb13599957395.jpg",
+        "candidate_id": 149,
+        "license": "CC BY 4.0 (upstream uploader declaration; verify attribution/rights)",
+        "source_url": "https://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation",
+        "prior_experiment_use": true,
+        "original_resolution": [
+          640,
+          640
+        ],
+        "archive": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+        "archive_member": "train/th-3-_jpg.rf.1b8303e2526f5bbca30eb13599957395.jpg",
+        "archive_origin_verified_by": "decoded native pixel equality",
+        "upstream_readme": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own\n\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n"
+      },
+      "court_group": "external_unknown_court_collection",
+      "court_standard": "unknown outdoor court; verify markings and dimensions"
+    },
+    {
+      "image_id": "img_7e6dd54e9e1526bb877c",
+      "file": "images/img_7e6dd54e9e1526bb877c.png",
+      "sha256": "4452a7c2c78cd4cf2842be9fb075820a2a7da95569db2de92276354bfd3fe56a",
+      "pixel_sha256": "2bc75e49f99b57b918da6af56db64452439fff7d7014b579fd63d0af3d78064d",
+      "width": 3840,
+      "height": 2160,
+      "source": {
+        "kind": "video_frame",
+        "video": "IMG_3110.MOV",
+        "path": "data/videos/IMG_3110.MOV",
+        "video_sha256": "9d5cefded6059f305db22fc9f94e9ac706e7778f3e2efd6a6db5fa1c9dde12c2",
+        "frame_index": 0,
+        "timestamp_seconds": 0.0,
+        "fps": 30.001842042099035,
+        "total_frames": 17916,
+        "original_resolution": [
+          3840,
+          2160
+        ],
+        "sampling_method": "uniform_candidates_then_coarse_Lab_diversity_v1",
+        "license": "unknown; confirm recording rights",
+        "source_url": null
+      },
+      "court_group": "local_court_recordings_unverified",
+      "court_standard": "unknown; manual geometry review required"
+    },
+    {
+      "image_id": "img_560654f3bcd0b2c30f44",
+      "file": "images/img_560654f3bcd0b2c30f44.png",
+      "sha256": "2cd8b496e431befe60091fad98c0d0cb39d9face1f86c8152c140a5789ccb313",
+      "pixel_sha256": "abc0a6d1ed5f2723a093b82ebf41e300bc4e702e7c71c1d2376f486193520445",
+      "width": 3840,
+      "height": 2160,
+      "source": {
+        "kind": "video_frame",
+        "video": "IMG_3110.MOV",
+        "path": "data/videos/IMG_3110.MOV",
+        "video_sha256": "9d5cefded6059f305db22fc9f94e9ac706e7778f3e2efd6a6db5fa1c9dde12c2",
+        "frame_index": 1885,
+        "timestamp_seconds": 62.82947551536801,
+        "fps": 30.001842042099035,
+        "total_frames": 17916,
+        "original_resolution": [
+          3840,
+          2160
+        ],
+        "sampling_method": "uniform_candidates_then_coarse_Lab_diversity_v1",
+        "license": "unknown; confirm recording rights",
+        "source_url": null
+      },
+      "court_group": "local_court_recordings_unverified",
+      "court_standard": "unknown; manual geometry review required"
+    },
+    {
+      "image_id": "img_ac65adfb0a203e360706",
+      "file": "images/img_ac65adfb0a203e360706.png",
+      "sha256": "86648ec2955d25cad4893193b72cab089e9b79aa1845b62a05c53e70fff65f18",
+      "pixel_sha256": "8ae70dedb8db032d3e8503ddadecbeb2c48265085ffd589339973ef0bbd9d3b4",
+      "width": 3840,
+      "height": 2160,
+      "source": {
+        "kind": "video_frame",
+        "video": "IMG_3110.MOV",
+        "path": "data/videos/IMG_3110.MOV",
+        "video_sha256": "9d5cefded6059f305db22fc9f94e9ac706e7778f3e2efd6a6db5fa1c9dde12c2",
+        "frame_index": 5280,
+        "timestamp_seconds": 175.98919401652154,
+        "fps": 30.001842042099035,
+        "total_frames": 17916,
+        "original_resolution": [
+          3840,
+          2160
+        ],
+        "sampling_method": "uniform_candidates_then_coarse_Lab_diversity_v1",
+        "license": "unknown; confirm recording rights",
+        "source_url": null
+      },
+      "court_group": "local_court_recordings_unverified",
+      "court_standard": "unknown; manual geometry review required"
+    },
+    {
+      "image_id": "img_415ddc8d29c9610f0fb9",
+      "file": "images/img_415ddc8d29c9610f0fb9.png",
+      "sha256": "3e8b059b48955bd52aed76593efb26d9c54a8a69141da757ea1a1b0a6e9d62d9",
+      "pixel_sha256": "fada7f69d89c35ea3ab3b674a013956cd819121f27bb273bc210fa8414247dcd",
+      "width": 3840,
+      "height": 2160,
+      "source": {
+        "kind": "video_frame",
+        "video": "IMG_3110.MOV",
+        "path": "data/videos/IMG_3110.MOV",
+        "video_sha256": "9d5cefded6059f305db22fc9f94e9ac706e7778f3e2efd6a6db5fa1c9dde12c2",
+        "frame_index": 5657,
+        "timestamp_seconds": 188.55508911959515,
+        "fps": 30.001842042099035,
+        "total_frames": 17916,
+        "original_resolution": [
+          3840,
+          2160
+        ],
+        "sampling_method": "uniform_candidates_then_coarse_Lab_diversity_v1",
+        "license": "unknown; confirm recording rights",
+        "source_url": null
+      },
+      "court_group": "local_court_recordings_unverified",
+      "court_standard": "unknown; manual geometry review required"
+    },
+    {
+      "image_id": "img_13785d1332f5f327d5c6",
+      "file": "images/img_13785d1332f5f327d5c6.png",
+      "sha256": "a08a51bb2bb3020cba09a274dc2862856ad57bba35d534e82fbe62d1b8e2e6c9",
+      "pixel_sha256": "0032cd7a50b87ae1d3028ff2d70bdc4cd1be9d4de8813e1081f920bc67bf4e21",
+      "width": 3840,
+      "height": 2160,
+      "source": {
+        "kind": "video_frame",
+        "video": "IMG_3110.MOV",
+        "path": "data/videos/IMG_3110.MOV",
+        "video_sha256": "9d5cefded6059f305db22fc9f94e9ac706e7778f3e2efd6a6db5fa1c9dde12c2",
+        "frame_index": 17160,
+        "timestamp_seconds": 571.964880553695,
+        "fps": 30.001842042099035,
+        "total_frames": 17916,
+        "original_resolution": [
+          3840,
+          2160
+        ],
+        "sampling_method": "uniform_candidates_then_coarse_Lab_diversity_v1",
+        "license": "unknown; confirm recording rights",
+        "source_url": null
+      },
+      "court_group": "local_court_recordings_unverified",
+      "court_standard": "unknown; manual geometry review required"
+    },
+    {
+      "image_id": "img_e7bdfa5eb6f29d810c02",
+      "file": "images/img_e7bdfa5eb6f29d810c02.png",
+      "sha256": "31aae61fa6cc1a2760b68918e9f3aa81c5cbc34f1b6aa69196dbdd52fc047f4f",
+      "pixel_sha256": "6d3016f352c749ad7aa8a09889af84cde4192e3282ebe4ac4819e1cc6a17d128",
+      "width": 3840,
+      "height": 2160,
+      "source": {
+        "kind": "video_frame",
+        "video": "IMG_3111.MOV",
+        "path": "data/videos/IMG_3111.MOV",
+        "video_sha256": "e6536106024e41e950b25d54ad737ac264a6bf1080473926fe9177c72c43647b",
+        "frame_index": 0,
+        "timestamp_seconds": 0.0,
+        "fps": 30.00179424420002,
+        "total_frames": 44311,
+        "original_resolution": [
+          3840,
+          2160
+        ],
+        "sampling_method": "uniform_candidates_then_coarse_Lab_diversity_v1",
+        "license": "unknown; confirm recording rights",
+        "source_url": null
+      },
+      "court_group": "local_court_recordings_unverified",
+      "court_standard": "unknown; manual geometry review required"
+    },
+    {
+      "image_id": "img_9de3a27f3c7bb6143184",
+      "file": "images/img_9de3a27f3c7bb6143184.png",
+      "sha256": "ab06d47b727533135ff10abb5185da1ee2abf55fc64af168020810cb9671dd84",
+      "pixel_sha256": "c89d8e1999b42f20cd4bae90080c1eb32241e08226e851089ffc7c4b2f20f88a",
+      "width": 960,
+      "height": 540,
+      "source": {
+        "kind": "video_frame",
+        "video": "video_test_5.mp4",
+        "path": "data/videos/video_test_5.mp4",
+        "video_sha256": "33c8337dca309217b8ec3608ed5baa4a204a13e1a9c0f7edbfa8612fb14ae3e5",
+        "frame_index": 0,
+        "timestamp_seconds": 0.0,
+        "fps": 29.97002997002997,
+        "total_frames": 3378,
+        "original_resolution": [
+          960,
+          540
+        ],
+        "sampling_method": "uniform_candidates_then_coarse_Lab_diversity_v1",
+        "license": "unknown; confirm recording rights",
+        "source_url": null
+      },
+      "court_group": "video_test_5_court_unverified",
+      "court_standard": "unknown; manual geometry review required"
+    }
+  ],
+  "excluded_images": [
+    {
+      "image": {
+        "image_id": "img_b52ddf5c79fd8b213249",
+        "file": "images/img_b52ddf5c79fd8b213249.png",
+        "sha256": "909dae570f3d632d7c6d21a7d02ab1d7514a600d049467b9dd85096859be17ec",
+        "pixel_sha256": "47bf3b95176953a8f4c4731e1b314f51a7facef59f74e7fbe5bacd2f370fb958",
+        "width": 960,
+        "height": 540,
+        "source": {
+          "kind": "video_frame",
+          "video": "video_test_5.mp4",
+          "path": "data/videos/video_test_5.mp4",
+          "video_sha256": "33c8337dca309217b8ec3608ed5baa4a204a13e1a9c0f7edbfa8612fb14ae3e5",
+          "frame_index": 3377,
+          "timestamp_seconds": 112.67923333333333,
+          "fps": 29.97002997002997,
+          "total_frames": 3378,
+          "original_resolution": [
+            960,
+            540
+          ],
+          "sampling_method": "uniform_candidates_then_coarse_Lab_diversity_v1",
+          "license": "unknown; confirm recording rights",
+          "source_url": null
+        },
+        "court_group": "video_test_5_court_unverified",
+        "court_standard": "unknown; manual geometry review required"
+      },
+      "reason": "nearly_uniform_frame_without_useful_court_detail"
+    }
+  ]
+}

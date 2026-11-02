@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "image_id": "img_0d63fe04619496b32107",
+  "image": {
+    "image_id": "img_0d63fe04619496b32107",
+    "file": "images/img_0d63fe04619496b32107.png",
+    "sha256": "21b0551a1e5b4689a0fab7a104463bb03524fb4659b9f47f8cf98359fc700386",
+    "pixel_sha256": "9866de00e7f370d6dcd9010a1bbfa7a61dcfa220dd08ae8e9dbee09c48e7ebde",
+    "width": 640,
+    "height": 640,
+    "source": {
+      "kind": "curated_photo",
+      "path": "data/court_keypoints_outdoor/candidates/candidate_030.jpg",
+      "sha256": "31f1b21e9fea0c0140eeface0283101f3f4f6c8093b50bfd7d7033ae2aa96763",
+      "upstream_group": "Screenshot-2023-12-20-211021_png",
+      "upstream_filename": "Screenshot-2023-12-20-211021_png.rf.f52121ce1364e9d76db698076c97056c.jpg",
+      "candidate_id": 30,
+      "license": "CC BY 4.0 (upstream uploader declaration; verify attribution/rights)",
+      "source_url": "https://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation",
+      "prior_experiment_use": true,
+      "original_resolution": [
+        640,
+        640
+      ],
+      "archive": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+      "archive_member": "train/Screenshot-2023-12-20-211021_png.rf.f52121ce1364e9d76db698076c97056c.jpg",
+      "archive_origin_verified_by": "decoded native pixel equality",
+      "upstream_readme": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own\n\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n",
+      "label_candidate": {
+        "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_030.json",
+        "sha256": "95824434deb8ca16227987df6cf8ed941262fb07d0d98fc24999471c87a8e8b5",
+        "original_status": "visually_reviewed",
+        "original_note": "A,D = baseline; B,C = free-throw line",
+        "import_status": "draft_requires_recheck"
+      }
+    },
+    "court_group": "grey_asphalt_court",
+    "court_standard": "unknown outdoor court; verify markings and dimensions"
+  },
+  "landmark_schema": {
+    "schema_version": 1,
+    "schema_id": "courtvision_paint_abcd_v1",
+    "coordinate_units": "metres",
+    "image_coordinates": "native pixels; origin top-left; x right, y down; no EXIF rotation",
+    "court_coordinates": "CourtVision half court: x across width; baseline y=0",
+    "geometry_source": "courtvision.camera_alignment.canonical_paint / court_utils.get_court_settings",
+    "court_template": {
+      "width": 15.0,
+      "length": 14.0,
+      "hoop_y": 1.575,
+      "paint_width": 4.9,
+      "free_throw_y": 5.8,
+      "free_throw_radius": 1.8,
+      "three_point_radius": 6.75,
+      "corner_offset": 0.9,
+      "backboard_y": 1.2,
+      "backboard_width": 1.8,
+      "no_charge_radius": 1.3
+    },
+    "landmarks": [
+      {
+        "id": "A",
+        "name": "left baseline paint corner",
+        "court_xy": [
+          5.05,
+          0.0
+        ]
+      },
+      {
+        "id": "B",
+        "name": "left free-throw paint corner",
+        "court_xy": [
+          5.05,
+          5.8
+        ]
+      },
+      {
+        "id": "C",
+        "name": "right free-throw paint corner",
+        "court_xy": [
+          9.95,
+          5.8
+        ]
+      },
+      {
+        "id": "D",
+        "name": "right baseline paint corner",
+        "court_xy": [
+          9.95,
+          0.0
+        ]
+      }
+    ]
+  },
+  "review_status": "reviewed",
+  "updated_at": "2026-11-02T14:32:58.554635+00:00",
+  "geometry_review": "unverified",
+  "geometry_note": "",
+  "notes": "Imported existing coordinates; recheck identity, visibility, pixel frame and court geometry before review.",
+  "landmarks": [
+    {
+      "id": "A",
+      "state": "visible",
+      "xy": [
+        153.0,
+        231.0
+      ]
+    },
+    {
+      "id": "B",
+      "state": "visible",
+      "xy": [
+        311.0,
+        205.0
+      ]
+    },
+    {
+      "id": "C",
+      "state": "visible",
+      "xy": [
+        391.0,
+        255.0
+      ]
+    },
+    {
+      "id": "D",
+      "state": "visible",
+      "xy": [
+        136.0,
+        326.0
+      ]
+    }
+  ]
+}

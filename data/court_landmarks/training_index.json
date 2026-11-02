@@ -1,0 +1,169 @@
+{
+  "schema": {
+    "schema_version": 1,
+    "schema_id": "courtvision_paint_abcd_v1",
+    "coordinate_units": "metres",
+    "image_coordinates": "native pixels; origin top-left; x right, y down; no EXIF rotation",
+    "court_coordinates": "CourtVision half court: x across width; baseline y=0",
+    "geometry_source": "courtvision.camera_alignment.canonical_paint / court_utils.get_court_settings",
+    "court_template": {
+      "width": 15.0,
+      "length": 14.0,
+      "hoop_y": 1.575,
+      "paint_width": 4.9,
+      "free_throw_y": 5.8,
+      "free_throw_radius": 1.8,
+      "three_point_radius": 6.75,
+      "corner_offset": 0.9,
+      "backboard_y": 1.2,
+      "backboard_width": 1.8,
+      "no_charge_radius": 1.3
+    },
+    "landmarks": [
+      {
+        "id": "A",
+        "name": "left baseline paint corner",
+        "court_xy": [
+          5.05,
+          0.0
+        ]
+      },
+      {
+        "id": "B",
+        "name": "left free-throw paint corner",
+        "court_xy": [
+          5.05,
+          5.8
+        ]
+      },
+      {
+        "id": "C",
+        "name": "right free-throw paint corner",
+        "court_xy": [
+          9.95,
+          5.8
+        ]
+      },
+      {
+        "id": "D",
+        "name": "right baseline paint corner",
+        "court_xy": [
+          9.95,
+          0.0
+        ]
+      }
+    ]
+  },
+  "records": [],
+  "skipped": [
+    {
+      "image_id": "img_28e27d95fad250a8b02b",
+      "reason": "not_reviewed"
+    },
+    {
+      "image_id": "img_75ba524dbca2596bda12",
+      "reason": "not_reviewed"
+    },
+    {
+      "image_id": "img_fdb12abde441259bde1d",
+      "reason": "not_reviewed"
+    },
+    {
+      "image_id": "img_7a5c72dd2154403c45d8",
+      "reason": "not_reviewed"
+    },
+    {
+      "image_id": "img_635538b11d248b1db691",
+      "reason": "not_reviewed"
+    },
+    {
+      "image_id": "img_68451b5ba542611874df",
+      "reason": "not_reviewed"
+    },
+    {
+      "image_id": "img_2d56752219079947953a",
+      "reason": "not_reviewed"
+    },
+    {
+      "image_id": "img_1eaae545a32023df4412",
+      "reason": "not_reviewed"
+    },
+    {
+      "image_id": "img_7b8e538347e658b7a4d6",
+      "reason": "not_reviewed"
+    },
+    {
+      "image_id": "img_a4f86f04cb34221609b5",
+      "reason": "not_reviewed"
+    },
+    {
+      "image_id": "img_91af3dd0aa8d24c38e5f",
+      "reason": "not_reviewed"
+    },
+    {
+      "image_id": "img_0cf5ea357138a0bb0cbb",
+      "reason": "not_reviewed"
+    },
+    {
+      "image_id": "img_0d63fe04619496b32107",
+      "reason": "not_reviewed"
+    },
+    {
+      "image_id": "img_3e875c9d619b0c40e2fd",
+      "reason": "not_reviewed"
+    },
+    {
+      "image_id": "img_7a6928c83ca14e009bc8",
+      "reason": "not_reviewed"
+    },
+    {
+      "image_id": "img_3d60e5f48df472daf888",
+      "reason": "not_reviewed"
+    },
+    {
+      "image_id": "img_186c6bb36920d6cfd1f2",
+      "reason": "not_reviewed"
+    },
+    {
+      "image_id": "img_4345082cc2a408a83730",
+      "reason": "no_saved_label"
+    },
+    {
+      "image_id": "img_78cab113d533e8d28b70",
+      "reason": "no_saved_label"
+    },
+    {
+      "image_id": "img_9a30b31bd068b42120e1",
+      "reason": "no_saved_label"
+    },
+    {
+      "image_id": "img_7e6dd54e9e1526bb877c",
+      "reason": "no_saved_label"
+    },
+    {
+      "image_id": "img_560654f3bcd0b2c30f44",
+      "reason": "no_saved_label"
+    },
+    {
+      "image_id": "img_ac65adfb0a203e360706",
+      "reason": "no_saved_label"
+    },
+    {
+      "image_id": "img_415ddc8d29c9610f0fb9",
+      "reason": "no_saved_label"
+    },
+    {
+      "image_id": "img_13785d1332f5f327d5c6",
+      "reason": "no_saved_label"
+    },
+    {
+      "image_id": "img_e7bdfa5eb6f29d810c02",
+      "reason": "no_saved_label"
+    },
+    {
+      "image_id": "img_9de3a27f3c7bb6143184",
+      "reason": "no_saved_label"
+    }
+  ],
+  "note": "Pixel keypoint targets only. Geometry-compatible=false samples must not supervise nominal-template homography. Apply both masks; zero placeholders are not observed locations. Review split_proposal.json separately."
+}
