@@ -72,16 +72,19 @@ def load_reviews(root, video):
     return empty_reviews(video)
 
 
-def map_events(video, analysis, document, alignments):
+def map_events(video, analysis, document, alignments, *, associations=None):
     validate_reviews(document,video)
     originals = analysis.shots if analysis else []
-    associated = chart.associate_shots(analysis) if analysis else []
+    associated = associations if associations is not None else chart.associate_shots(analysis) if analysis else []
+    if [r['shot_id'] for r in associated] != [s['shot_id'] for s in originals]:
+        raise ValueError('Associations must match the original automatic events in order.')
     auto = chart.map_shots(associated,video,alignments)
     rows = []
     for shot,row in zip(originals,auto):
         row.update(display_outcome=row["predicted_outcome"],source="automatic",
                    model_outcome=row["predicted_outcome"],reviewed_outcome=None,
-                   release_frame=shot.get("release_frame") if shot.get("release_frame") is not None else shot["start_frame"],
+                   release_frame=row.get("estimated_release_frame") if row.get("estimated_release_frame") is not None else
+                       shot.get("release_frame") if shot.get("release_frame") is not None else shot["start_frame"],
                    decision_frame=shot["end_frame"],prediction_fingerprint=prediction_key(shot),
                    shooter_label=row.get("shooter_id") or "unlocated shooter",superseded=False)
         rows.append(row)
@@ -138,7 +141,7 @@ class CourtCanvas:
         for player in timeline.get("players",[]):
             p = self.point(*player["court"])
             cv2.circle(image,p,6,(210,105,25),-1)
-            cv2.putText(image,str(player["index"]+1),(p[0]+7,p[1]+3),0,.35,(160,70,15),1,cv2.LINE_AA)
+            cv2.putText(image,player.get("player_id") or "?",(p[0]+7,p[1]+3),0,.35,(160,70,15),1,cv2.LINE_AA)
         for row in active_events(rows,frame):
             if row["mapping_status"]!="mapped":
                 continue
@@ -198,29 +201,55 @@ def video_panel(image):
 
 
 def ensure_proxy(root,video,count,progress=print):
+    if type(count) is not int or not 1 <= count <= video.frames:
+        raise ValueError("Playback frame count must be inside the selected video.")
     folder=Path(root)/"outputs/integration/video_proxies"/video.sha256[:16]
     folder.mkdir(parents=True,exist_ok=True)
     path=folder/f"frames_0_{count-1}.mp4"
     sidecar=path.with_suffix(".json")
     if path.exists() and sidecar.exists():
         m=json.loads(sidecar.read_text())
-        if m.get("sha256")==chart.pipeline.sha256(path) and m.get("source_sha256")==video.sha256:
-            return path
+        if (m.get("sha256")==chart.pipeline.sha256(path) and m.get("source_sha256")==video.sha256
+                and m.get("frames")==count and abs(m.get("fps",0)-video.fps)<1e-6):
+            try:
+                validate_rendered_video(path,count,video.fps,960,540)
+                progress(f"Reusing complete playback proxy: {count}/{count} frames")
+                return path
+            except ValueError:
+                progress("Incomplete playback proxy rejected; regenerating the selected range.")
     temporary=chart.unique_directory(folder,"encode")/"video.mp4"
     writer=VideoWriter(temporary,960,540,video.fps)
     cap=cv2.VideoCapture(str(video.path))
     try:
         for f in range(count):
             ok,im=cap.read()
-            if not ok:raise ValueError(f"Cannot decode source frame {f}.")
+            if not ok or im.shape[:2] != (video.height,video.width):
+                raise ValueError(f"Cannot decode source frame {f} at the selected resolution.")
             writer.write(video_panel(im))
-            if (f+1)%150==0:progress(f"Playback proxy: {f+1}/{count} source frames")
+            if (f+1)%150==0 or f==count-1:progress(f"Playback proxy: {f+1}/{count} source frames")
     finally:
         cap.release();writer.close()
+    validate_rendered_video(temporary,count,video.fps,960,540)
     temporary.replace(path)
     chart.json_write(sidecar,dict(source_sha256=video.sha256,frames=count,fps=video.fps,
                                   sha256=chart.pipeline.sha256(path),audio=False))
     return path
+
+
+def validate_rendered_video(path, count, fps, width, height):
+    """Check encoded scope and the last real frame before publishing completion."""
+    cap=cv2.VideoCapture(str(path))
+    try:
+        if (not cap.isOpened() or int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) != count
+                or abs(cap.get(cv2.CAP_PROP_FPS)-fps) > .01
+                or [int(cap.get(k)) for k in (cv2.CAP_PROP_FRAME_WIDTH,cv2.CAP_PROP_FRAME_HEIGHT)] != [width,height]):
+            raise ValueError("Encoded video frame count, FPS or resolution differs from the selected scope.")
+        cap.set(cv2.CAP_PROP_POS_FRAMES,count-1)
+        ok,image=cap.read()
+        if not ok or image.shape[:2] != (height,width):
+            raise ValueError("Encoded video is incomplete: final selected frame cannot be decoded.")
+    finally:
+        cap.release()
 
 
 @dataclass
@@ -231,10 +260,19 @@ class RenderBundle:
     proxy: Path
 
 
-def prepare_export(root, video, timeline, rows, *, analysis=None, reviews=None, progress=print):
+def prepare_export(root, video, timeline, rows, *, analysis=None, reviews=None, frame_count=None, progress=print):
     count = len(timeline)
     if not 1 <= count <= video.frames or any(t["frame"] != f for f,t in enumerate(timeline)):
         raise ValueError("Render timeline must contain ordered original frames starting at zero.")
+    if frame_count is not None and (type(frame_count) is not int or count != frame_count):
+        raise ValueError("Render timeline does not cover the requested frame count; shorter playback rejected.")
+    if any(t.get("video_sha256",video.sha256) != video.sha256 for t in timeline):
+        raise ValueError("Render timeline belongs to another video.")
+    if any(r.get("video_sha256",video.sha256) != video.sha256 for r in rows):
+        raise ValueError("Shot rows belong to another video.")
+    if analysis is not None:
+        from .video_workflow import require_analysis
+        require_analysis(analysis,video,count)
     if chart.pipeline.sha256(video.path) != video.sha256:
         raise ValueError("Video changed after selection; rerun from the video-loading cell.")
     document = reviews if reviews is not None else empty_reviews(video)
@@ -280,10 +318,12 @@ def export_bundle(bundle,progress=print, *, player_records=()):
             "release_frame","decision_frame","location_frame","shooter_label","foot_x","foot_y",
             "court_x","court_y","mapping_status","exclusion_reason","outcome_source","reviewer",
             "prediction_id","source_video","video_sha256"]
+    fields += [f for f in chart.CSV_FIELDS if f not in fields]
     with (folder/"mapped_shots.csv").open("w",newline="",encoding="utf-8") as f:
         writer=csv.DictWriter(f,fieldnames=fields,extrasaction="ignore");writer.writeheader();writer.writerows(rows)
     chart.json_write(folder/"reviewed_shots.json",data["reviews"])
     player_fields = ["video_sha256", "frame", "time_seconds", "player_index", "confidence",
+                     "player_id", "identity_status", "identity_score",
                      "foot_x", "foot_y", "court_x", "court_y", "mapping_status", "exclusion_reason",
                      "calibration_id", "alignment_status", "alignment_inliers", "alignment_error_px"]
     with (folder/"mapped_players.csv").open("w", newline="", encoding="utf-8") as handle:
@@ -310,12 +350,14 @@ def export_bundle(bundle,progress=print, *, player_records=()):
             if not data["timeline"][f]["players"]:
                 cv2.putText(frame,data["timeline"][f]["status"][:90],(15,585),0,.5,(0,210,255),1,cv2.LINE_AA)
             writer.write(frame)
-            if (f+1)%150==0:progress(f"MP4 export: {f+1}/{data['frame_count']} frames")
+            if (f+1)%150==0 or f==data['frame_count']-1:progress(f"MP4 export: {f+1}/{data['frame_count']} frames")
         end_card=final_summary_frame(data,rows,canvas)
         cv2.imwrite(str(folder/"final_summary.png"),end_card)
         for _ in range(summary_frames):writer.write(end_card)
     finally:
         cap.release();writer.close()
+    validate_rendered_video(folder/"video_and_court.mp4",data["frame_count"]+summary_frames,
+                            data["video"]["fps"],1500,600)
     summary=dict(video=data["video"],playback_frames=data["frame_count"],analyzed_frames=data["analyzed_frames"],
         **mapping_coverage(data),
         static_summary_start_frame=data["frame_count"],static_summary_frames=summary_frames,

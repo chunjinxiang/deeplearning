@@ -29,6 +29,12 @@ CSV_FIELDS = [
     "foot_x", "foot_y", "court_x", "court_y", "mapping_status", "exclusion_reason",
     "alignment_status", "alignment_inliers", "alignment_error_px", "calibration_id",
     "location_sensitivity_m",
+    "pipeline_release_frame", "association_reason", "identity_score",
+    "release_window_start", "release_window_end", "association_ball_source",
+    "association_frames", "flight_fit_error_px", "flight_max_observation_gap", "ground_contact_reason",
+    "shot_detection_status", "homography_status", "failure_stage",
+    "proximity_evidence_frames", "association_diagnostics",
+    "detection_frame",
 ]
 
 
@@ -38,7 +44,15 @@ def project_path(root, value):
 
 
 def json_write(path, value):
-    Path(path).write_text(json.dumps(value, indent=2, allow_nan=False), encoding="utf-8")
+    # Completion metadata is published atomically; interrupted writes cannot
+    # replace a previously complete stage with truncated JSON.
+    path = Path(path)
+    temporary = path.with_name(path.name + "." + uuid.uuid4().hex + ".tmp")
+    try:
+        temporary.write_text(json.dumps(value, indent=2, allow_nan=False), encoding="utf-8")
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def unique_directory(parent, prefix):
@@ -227,21 +241,21 @@ def load_analysis(directory, video, model_hash, config, max_frames=None, *, dete
     return Analysis(shots, observations, metadata, directory, True)
 
 
-def run_analysis(root, video, model_path, config_path, *, max_frames=300, device="cpu",
+def run_analysis(root, video, model_path, config_path, *, max_frames=None, device="cpu",
                  cache_directory=None, reuse=True, progress=print, detector_mode="custom",
-                 hoop_references=None, basic_ball_crops=True):
+                 hoop_references=None, basic_ball_crops=True, run_if_missing=True):
     if detector_mode == "basic_demo":
         from .basic_detector import run_basic_analysis
         return run_basic_analysis(root, video, model_path, config_path,
                                   hoop_references=hoop_references or [], max_frames=max_frames,
                                   device=device, cache_directory=cache_directory, reuse=reuse, progress=progress,
-                                  ball_crops=basic_ball_crops)
+                                  ball_crops=basic_ball_crops, run_if_missing=run_if_missing)
     if detector_mode != "custom":
         raise ValueError("Choose detector_mode='custom' or 'basic_demo'.")
     root = Path(root)
     model_path, config_path = project_path(root, model_path), project_path(root, config_path)
     config = load_config(config_path)
-    if max_frames is not None and (not isinstance(max_frames, int) or max_frames < 1):
+    if max_frames is not None and (type(max_frames) is not int or max_frames < 1):
         raise ValueError("max_frames must be a positive integer or None for the complete video.")
     if not model_path.is_file():
         raise FileNotFoundError(f"Required basketball checkpoint is missing: {model_path}")
@@ -262,6 +276,10 @@ def run_analysis(root, video, model_path, config_path, *, max_frames=300, device
                 continue
             progress(f"Reusing verified predictions: {result.directory}")
             return result
+    if not run_if_missing:
+        count = min(video.frames, max_frames) if max_frames is not None else video.frames
+        raise ValueError(f"No verified complete scoring cache for frames 0-{count-1}. "
+                         "Set RUN_TEAM_ANALYSIS=True to analyze the selected range.")
     folder = unique_directory(root / "outputs/integration/runs", video.path.stem)
     output = folder / "pipeline"
     progress(f"Running analyze_video from Frame 0 ({max_frames or 'all'} frames). "
@@ -291,93 +309,27 @@ def _box_similarity(a, b):
 
 
 def associate_shooter(shot, observations, options=None):
-    """Conservative local box continuity + repeated upper-body ball proximity.
-
-    IDs are local to one event, not team identities. Scores are evidence ratios,
-    not calibrated probabilities. Partial descending arcs have no release evidence.
-    """
-    options = options or {}
-    search = int(options.get("search_frames", 15))
-    distance_limit = float(options.get("max_ball_distance_heights", .75))
-    margin = float(options.get("ambiguity_margin_heights", .15))
-    release = shot.get("release_frame")
-    reliable = (isinstance(release, int) and shot["start_frame"] <= release <= shot["end_frame"]
-                and shot.get("attempt_evidence") == "observed_ascent" and not shot.get("partial_arc", False))
-    result = dict(shooter_status="unknown_shooter", shooter_id=None, association_score=0.,
-                  association_evidence_frames=0, estimated_release_frame=release,
-                  release_quality="estimated_ascent" if reliable else "event_start_fallback",
-                  location_frame=None, foot_x=None, foot_y=None)
-    if shot.get("partial_arc", False):
-        return {**result, "exclusion_reason": "partial_arc_has_no_supported_release"}
-    anchor = release if reliable else int(shot["start_frame"])
-    window = [r for r in observations if max(0, anchor-search) <= r["frame"] <= min(anchor+3, shot["end_frame"])]
-    tracks, active, votes = {}, {}, []
-    next_id = 1
-    for row in window:
-        players = [p for p in row["players"] if p["confidence"] >= .25]
-        similarities = {(tid, j): _box_similarity(last[1], p["xyxy"])
-                        for tid, last in active.items() if row["frame"] - last[0] <= 2
-                        for j, p in enumerate(players)}
-        current = {}
-        for j, player in enumerate(players):
-            candidates = sorted(((score, tid) for (tid, k), score in similarities.items() if k == j and score >= .3), reverse=True)
-            tid = None
-            if candidates:
-                score, candidate = candidates[0]
-                rivals = [s for (t, k), s in similarities.items() if t == candidate and k != j]
-                if (len(candidates) < 2 or score-candidates[1][0] >= .1) and (not rivals or score-max(rivals) >= .1):
-                    tid = candidate
-            if tid is None:
-                tid, next_id = next_id, next_id+1
-            tracks.setdefault(tid, []).append((row["frame"], player["xyxy"]))
-            current[tid] = (row["frame"], player["xyxy"])
-        active = current
-        if row["ball_x"] is None or row["interpolated"] or row["confidence"] <= 0:
-            continue
-        bx, by = row["ball_x"], row["ball_y"]
-        distances = []
-        for tid, (_, box) in current.items():
-            x1, y1, x2, y2 = box
-            h = y2-y1
-            if by > y1+.65*h:
-                continue
-            dx = max(x1-bx, 0, bx-x2)
-            dy = max(y1-by, 0, by-(y1+.5*h))
-            distances.append((math.hypot(dx, dy)/h, tid))
-        distances.sort()
-        if not distances or distances[0][0] > distance_limit:
-            continue
-        if len(distances) > 1 and distances[1][0]-distances[0][0] < margin:
-            votes.append((None, row["frame"]))
-        else:
-            votes.append((distances[0][1], row["frame"]))
-    counts = Counter(tid for tid, _ in votes if tid is not None)
-    if not counts:
-        return {**result, "exclusion_reason": "no_unambiguous_ball_player_evidence"}
-    ranked = counts.most_common()
-    winner, count = ranked[0]
-    score = count / max(1, len(votes))
-    evidence_frames = [f for tid, f in votes if tid == winner]
-    if count < 3 or max(evidence_frames)-min(evidence_frames) < 2 or score < .7 or (len(ranked) > 1 and count-ranked[1][1] < 2):
-        return {**result, "association_score": score, "association_evidence_frames": count,
-                "exclusion_reason": "ambiguous_or_insufficient_temporal_association"}
-    candidates = [(f, box) for f, box in tracks[winner] if abs(f-anchor) <= 3]
-    if not candidates or min(abs(f-anchor) for f in evidence_frames) > 3:
-        return {**result, "exclusion_reason": "no_player_evidence_near_estimated_release"}
-    frame, box = min(candidates, key=lambda entry: (abs(entry[0]-anchor), entry[0] > anchor))
-    foot = Detection("player", 1., tuple(box)).floor_contact
-    return {**result, "shooter_status": "associated_estimate", "shooter_id": f"local_{winner}",
-            "association_score": score, "association_evidence_frames": count,
-            "location_frame": frame, "foot_x": foot[0], "foot_y": foot[1], "exclusion_reason": ""}
+    """Associate an existing event using persistent identities and release evidence."""
+    from .player_identity import track_players
+    from .shooter_association import associate_shooter as associate
+    if not all("player_id" in p for row in observations for p in row["players"]):
+        observations = track_players(observations)
+    return associate(shot, observations, options)
 
 
-def associate_shots(analysis, manual_locations=None):
+def associate_shots(analysis, manual_locations=None, *, player_observations=None):
     manual_locations = manual_locations or {}
     if set(manual_locations) - {s["shot_id"] for s in analysis.shots}:
         raise ValueError("Manual location references a shot outside this analysis.")
+    from .shooter_association import release_observations
+    evidence = release_observations(analysis, player_observations)
+    options = dict(analysis.metadata["config"].get("shooter", {}))
+    options["lookback_frames"] = analysis.metadata["config"].get("attempt", {}).get("lookback_frames", 60)
     rows = []
-    for shot in analysis.shots:
-        association = associate_shooter(shot, analysis.observations, analysis.metadata["config"].get("shooter"))
+    previous_end = -1
+    for shot in sorted(analysis.shots, key=lambda s: s.get("geometric_start_frame", s["start_frame"])):
+        association = associate_shooter(shot, evidence, {**options, "previous_event_end": previous_end})
+        previous_end = max(previous_end, shot["end_frame"])
         if shot["shot_id"] in manual_locations:
             manual = manual_locations[shot["shot_id"]]
             frame = manual["frame"]
@@ -387,9 +339,11 @@ def associate_shots(analysis, manual_locations=None):
                 raise ValueError("Manual location needs confirmation, finite original pixels and a processed frame.")
             association.update(shooter_status="manual_confirmed", shooter_id="manual",
                                location_frame=frame, foot_x=float(manual["x"]), foot_y=float(manual["y"]),
-                               association_score=None, association_evidence_frames=0, exclusion_reason="")
+                               association_score=None, association_evidence_frames=0, exclusion_reason="",
+                               association_reason="manual_confirmed_ground_contact")
         rows.append({**shot, **association})
-    return rows
+    order = {s["shot_id"]: i for i, s in enumerate(analysis.shots)}
+    return sorted(rows, key=lambda s: order[s["shot_id"]])
 
 
 def map_shots(associated, video, alignments):
@@ -402,9 +356,13 @@ def map_shots(associated, video, alignments):
         row.update(source_video=str(video.path), video_sha256=video.sha256,
                    event_frame=event_frame, event_time_seconds=event_frame/video.fps,
                    raw_outcome=shot["outcome"], predicted_outcome=normalize_outcome(shot["outcome"]),
-                   mapping_status="excluded", outcome_confidence=None)
+                   mapping_status="excluded", outcome_confidence=None,
+                   shot_detection_status="detected" if shot.get("outcome_source") != "reviewed" else "reviewed_event",
+                   homography_status="not_attempted", failure_stage=None,
+                   detection_frame=shot.get("geometric_start_frame", shot["start_frame"]))
         frame = shot["location_frame"]
         if frame is None:
+            row["failure_stage"] = "ground_contact" if shot.get("shooter_id") else "shooter_association"
             rows.append(row)
             continue
         row["location_time_seconds"] = frame/video.fps
@@ -412,9 +370,12 @@ def map_shots(associated, video, alignments):
         row.update(alignment_status=alignment.get("status", "missing_calibration"),
                    alignment_inliers=alignment.get("inliers"), alignment_error_px=alignment.get("error_px"),
                    calibration_id=alignment.get("calibration_id"))
+        row["homography_status"] = "valid" if alignment.get("valid") else "invalid_or_missing"
+        row["failure_stage"] = "homography"
         x, y = shot["foot_x"], shot["foot_y"]
-        if not (0 <= x < video.width and 0 <= y < video.height):
+        if not (0 <= x < video.width and 0 <= y < video.height-1):
             row["exclusion_reason"] = "ground_contact_outside_video"
+            row["failure_stage"] = "ground_contact"
         elif not alignment.get("valid", False):
             row["exclusion_reason"] = alignment.get("reason", "no_verified_homography")
         else:
@@ -424,13 +385,15 @@ def map_shots(associated, video, alignments):
                 nearby = np.array([image_to_court(x+dx, y+dy, H) for dx, dy in ((3,0),(-3,0),(0,3),(0,-3))])
                 sensitivity = float(np.linalg.norm(nearby-point, axis=1).max())
                 row["location_sensitivity_m"] = sensitivity
-                if sensitivity > 1.0:
+                if not np.isfinite([*point, sensitivity]).all():
+                    row["exclusion_reason"] = "invalid_projection"
+                elif sensitivity > 1.0:
                     row["exclusion_reason"] = "projection_too_sensitive_to_pixel_error"
                 elif not (0 <= point[0] <= court["width"] and 0 <= point[1] <= court["length"]):
                     row["exclusion_reason"] = "outside_calibrated_half_court"
                 else:
                     row.update(court_x=float(point[0]), court_y=float(point[1]),
-                               mapping_status="mapped", exclusion_reason="")
+                               mapping_status="mapped", exclusion_reason="", failure_stage=None)
             except (ValueError, np.linalg.LinAlgError):
                 row["exclusion_reason"] = "invalid_projection"
         rows.append(row)

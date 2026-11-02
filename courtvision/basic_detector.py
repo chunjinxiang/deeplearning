@@ -257,6 +257,33 @@ def discover_hoops(root, video):
     return result
 
 
+def select_hoop_references(root, video, count, paths=None):
+    """Select saved anchors for a prefix without extending their reviewed bounds.
+
+    Prefer tracked references and wider coverage when anchors share a frame.
+    This keeps an older short fixed reference from shadowing a newer tracked one.
+    Actual template validation still runs before any new inference.
+    """
+    if not isinstance(count, int) or isinstance(count, bool) or not 1 <= count <= video.frames:
+        raise ValueError("Scoring frame count must be inside the selected video.")
+    if paths is None:
+        paths = [path for _, path in discover_hoops(root, video)]
+    references = [load_hoop_reference(chart.project_path(root, p), video) for p in paths]
+    references = [r for r in references if r["start_frame"] < count]
+    references.sort(key=lambda r: (r["mode"] != "tracked",
+                                    -(r["end_frame"]-r["start_frame"]), r["reference_id"]))
+    selected = {}
+    for frame in range(count):
+        eligible = [r for r in references if r["start_frame"] <= frame <= r["end_frame"]]
+        if not eligible:
+            raise ValueError(f"No confirmed hoop reference covers frame {frame} of 0-{count-1}. "
+                             "Add a reviewed tracked reference or a verified fixed-camera segment; "
+                             "saved bounds are never extended automatically.")
+        ref = min(eligible, key=lambda r: abs(r["reference_frame"]-frame))
+        selected[ref["reference_id"]] = ref
+    return [r for r in references if r["reference_id"] in selected]
+
+
 def select_hoop(video, reference_frame, *, title="drag tight RIM box"):
     """Desktop drag rectangle; notebook text coordinates remain available headlessly."""
     frame = chart.read_frame(video, reference_frame)
@@ -431,7 +458,8 @@ def _load(directory, video, model_hash, config, count, identity):
 
 
 def run_basic_analysis(root, video, model_path, config_path, *, hoop_references, max_frames=300,
-                       device="cpu", cache_directory=None, reuse=True, progress=print, ball_crops=True):
+                       device="cpu", cache_directory=None, reuse=True, progress=print, ball_crops=True,
+                       run_if_missing=True):
     root = Path(root)
     model, config_path = chart.project_path(root, model_path), chart.project_path(root, config_path)
     config = chart.load_config(config_path)
@@ -461,6 +489,9 @@ def run_basic_analysis(root, video, model_path, config_path, *, hoop_references,
                 return result
             except (ValueError, KeyError, TypeError, OSError):
                 continue
+    if not run_if_missing:
+        raise ValueError(f"No verified complete scoring cache for frames 0-{count-1}. "
+                         "Set RUN_TEAM_ANALYSIS=True to analyze the selected range.")
     folder = chart.unique_directory(root/"outputs/integration/basic_runs", video.path.stem)
     tracks = track_hoops(video, hoop_references, count, progress)
     chart.json_write(folder/"hoop_tracks.json", {str(k): v for k,v in tracks.items()})

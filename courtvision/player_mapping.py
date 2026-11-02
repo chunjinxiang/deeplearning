@@ -62,6 +62,9 @@ def detect_players(root, video, model_path, frame_count, *, analysis=None, model
 
 def map_players(video, observations, alignments, frame_count, *, confidence=.25):
     """Return the render timeline and every detected contact, including excluded records."""
+    from .player_identity import track_players
+    if not all("player_id" in p for r in observations for p in r["players"]):
+        observations = track_players(observations)
     by_frame = {r["frame"]:r for r in observations}
     timeline, records = [], []
     for f in range(frame_count):
@@ -81,22 +84,24 @@ def map_players(video, observations, alignments, frame_count, *, confidence=.25)
                 reason = alignment.get("reason", "invalid_alignment")
             elif point is None:
                 reason = "outside_half_court_or_unstable_projection"
-            boxes.append(dict(index=index, box=p["xyxy"], confidence=p["confidence"], foot=foot))
+            identity = dict(player_id=p.get("player_id"), identity_status=p.get("identity_status"),
+                            identity_score=p.get("identity_score"))
+            boxes.append(dict(index=index, box=p["xyxy"], confidence=p["confidence"], foot=foot, **identity))
             if not reason:
-                mapped.append(dict(index=index, foot=foot, court=point, box=p["xyxy"], confidence=p["confidence"]))
+                mapped.append(dict(index=index, foot=foot, court=point, box=p["xyxy"], confidence=p["confidence"], **identity))
             else:
                 excluded_reasons.append(reason)
             records.append(dict(video_sha256=video.sha256, frame=f, time_seconds=f/video.fps,
-                player_index=index+1, confidence=p["confidence"], foot_x=foot[0], foot_y=foot[1],
+                player_index=index+1, **identity, confidence=p["confidence"], foot_x=foot[0], foot_y=foot[1],
                 court_x=point[0] if not reason else None, court_y=point[1] if not reason else None,
                 mapping_status="mapped" if not reason else "excluded", exclusion_reason=reason,
                 calibration_id=alignment.get("calibration_id"), alignment_status=alignment.get("status"),
                 alignment_inliers=alignment.get("inliers"), alignment_error_px=alignment.get("error_px")))
         missing_reason = (alignment.get("reason") or "; ".join(sorted(set(excluded_reasons)))
                           or "no player detections")
-        status = (f"{len(mapped)} mapped observations; frame-local labels" if mapped else
+        status = (f"{len(mapped)} mapped observations; persistent IDs, ? = uncertain" if mapped else
                   "No reliable mapped players: "+missing_reason.replace("_", " "))
-        timeline.append(dict(frame=f, time_seconds=f/video.fps, players=mapped, player_boxes=boxes,
+        timeline.append(dict(frame=f, video_sha256=video.sha256, time_seconds=f/video.fps, players=mapped, player_boxes=boxes,
                              alignment=alignment, observation_available=observation is not None, status=status))
     return timeline, records
 
@@ -112,6 +117,11 @@ def complete_player_observations(root, video, analysis, frame_count, *, device="
         raise ValueError("Player observation scope must be within the selected video.")
     if analysis.metadata["hashes"]["video"] != video.sha256:
         raise ValueError("Player observations belong to a different video.")
+    from .video_workflow import require_frame_rows
+    require_frame_rows(analysis.observations, analysis.metadata["frames"], "Cached player observations")
+    if (analysis.metadata.get("image_size", [video.width,video.height]) != [video.width,video.height]
+            or abs(analysis.metadata.get("fps",video.fps)-video.fps) > 1e-6):
+        raise ValueError("Cached player resolution/FPS differs from the selected video.")
     if len(analysis.observations) >= frame_count:
         return analysis.observations[:frame_count]
     mode = "basic_demo" if "basic_demo" in analysis.metadata else "custom"

@@ -8,3 +8,4 @@ pandas>=2,<3
 PyYAML>=6,<7
 ipykernel>=6,<8
 imageio-ffmpeg>=0.6,<1
+scipy>=1.11,<2

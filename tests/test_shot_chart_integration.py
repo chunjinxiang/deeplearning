@@ -16,7 +16,11 @@ from courtvision.core import Detection
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def observation(frame, players=None, ball=(100, 65)):
+def observation(frame, players=None, ball="flight"):
+    # A held ball alone is deliberately insufficient association evidence.
+    if ball == "flight":
+        t = frame-5
+        ball = (100, 70 if t < 0 else 50-8*t+.3*t*t)
     return dict(frame=frame, time_seconds=frame/30, ball_x=ball[0], ball_y=ball[1],
                 confidence=.9, interpolated=False, hoop=[90, 20, 110, 30],
                 players=players if players is not None else [dict(xyxy=[80, 50, 120, 150], confidence=.9)])
@@ -24,6 +28,7 @@ def observation(frame, players=None, ball=(100, 65)):
 
 def shot(outcome="made"):
     return dict(shot_id="fixture_001", start_frame=5, end_frame=15, release_frame=5,
+                geometric_start_frame=12,
                 attempt_evidence="observed_ascent", partial_arc=False,
                 outcome=outcome, outcome_source="geometric_prediction")
 
@@ -120,6 +125,26 @@ class IntegrationTests(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             chart.load_analysis(self.root / "absent", self.video, "model_hash", analysis.metadata["config"])
 
+    def test_1800_frame_cache_cannot_be_faked_by_updating_300_frame_metadata(self):
+        video = replace(self.video, frames=2000)
+        analysis = self.analysis()
+        analysis.observations = [observation(i) for i in range(300)]
+        analysis.metadata["frames"] = 1800
+        with self.assertRaisesRegex(ValueError, "every processed frame"):
+            chart.validate_outputs(analysis.shots, analysis.observations, analysis.metadata,
+                                   video, "model_hash", analysis.metadata["config"], 1800)
+
+    def test_custom_cache_only_mode_does_not_start_inference(self):
+        self.make_video()
+        model = self.root / "model.pt"
+        model.write_bytes(b"controlled fixture, not a checkpoint")
+        with patch.object(chart, "check_model", return_value={}), \
+                patch.object(chart.pipeline, "analyze_video") as scorer:
+            with self.assertRaisesRegex(ValueError, "No verified complete scoring cache.*0-39"):
+                chart.run_analysis(self.root, self.video, model, ROOT/"configs/pipeline.json",
+                                   max_frames=40, run_if_missing=False, progress=lambda _: None)
+            scorer.assert_not_called()
+
     def test_homography_roundtrip_and_confirmation(self):
         self.make_video()
         cal = self.calibration()
@@ -181,8 +206,9 @@ class IntegrationTests(unittest.TestCase):
             chart.associate_shots(analysis, {"fixture_001":dict(frame=5,x=100,y=150,confirmed=False)})
 
     def test_mapping_exclusions_normalization_and_unknown_outcome(self):
-        analysis = self.analysis([shot("miss"), {**shot("unknown"),"shot_id":"fixture_002"}])
+        analysis = self.analysis([shot("miss")])
         associations = chart.associate_shots(analysis)
+        associations.append({**associations[0], "outcome":"unknown", "shot_id":"fixture_002"})
         cal = self.calibration()
         aligned = {5:dict(H=cal.H.tolist(),valid=True,status="fixture",calibration_id="test")}
         mapped = chart.map_shots(associations, self.video, aligned)
@@ -261,7 +287,7 @@ class IntegrationTests(unittest.TestCase):
                 self.frame = 0
             def predict(self, frame):
                 self.frame += 1
-                y = [180,170,160,150,140,130,120,110,90,80,90,100,115,130,145,160,170,180,190,200][self.frame-1]
+                y = 80 + 1.2*(self.frame-1-9)**2
                 return [Detection("ball",.9,(118,y-2,122,y+2)), Detection("hoop",.9,(100,100,140,110)),
                         Detection("player",.9,(80,130,120,230))]
         with patch.object(chart,"check_model",return_value={0:"ball",1:"hoop",2:"player"}), \

@@ -182,9 +182,13 @@ class BasicDetectorTests(unittest.TestCase):
         targets = {r["location_frame"] for r in associated if r["location_frame"] is not None}
         alignments = camera.align_video(video,[cal],targets,result.observations,progress=lambda _:None)
         rows = chart.map_shots(associated,video,alignments)
-        self.assertTrue(all(r["mapping_status"] == "mapped" for r in rows),rows)
+        # This retry fixture has an abrupt, piecewise-linear ball reversal.
+        # Scoring still runs, but the stricter release check must not force a
+        # shooter from mere proximity to that inconsistent flight.
+        self.assertTrue(all(r["mapping_status"] == "excluded" for r in rows),rows)
+        self.assertEqual(rows[0]["exclusion_reason"], "release_flight_inconsistent")
         folder,summary = chart.export_results(self.root,video,result,rows,alignments)
-        self.assertGreater(summary["shots_mapped"],0)
+        self.assertEqual(summary["shots_mapped"],0)
         for name in ("shot_chart.png","mapped_shots.csv","run_summary.json"):
             self.assertTrue((folder/name).is_file())
         self.assertEqual(summary["pipeline_metadata"]["detector_mode"],"basic_demo")
@@ -209,6 +213,42 @@ class BasicDetectorTests(unittest.TestCase):
         with patch.object(basic,"BasicDetector",FixtureDetector), self.assertRaisesRegex(ValueError,"frame scope"):
             chart.run_analysis(self.root,video,self.model,self.config,detector_mode="basic_demo",
                 hoop_references=[ref],max_frames=None,cache_directory=result.directory,progress=lambda _:None)
+
+    def test_cache_only_mode_rejects_shorter_cache_without_running_scoring(self):
+        video = self.video(count=30)
+        ref = self.reference(video, mode="fixed")
+        original = self.run_fixture(video, ref)
+        with patch.object(FixtureDetector, "predict", side_effect=AssertionError("Unexpected inference")):
+            reused = self.run_fixture(video, ref, run_if_missing=False)
+            self.assertTrue(reused.reused)
+            self.assertEqual(reused.directory, original.directory)
+            with patch.object(basic, "BasicDetector", FixtureDetector), \
+                    patch.object(basic.pipeline, "analyze_video") as scorer:
+                with self.assertRaisesRegex(ValueError, "No verified complete scoring cache.*0-29"):
+                    chart.run_analysis(self.root, video, self.model, self.config,
+                        detector_mode="basic_demo", hoop_references=[ref], max_frames=30,
+                        basic_ball_crops=False, run_if_missing=False, progress=lambda _: None)
+                scorer.assert_not_called()
+
+    def test_reference_selection_does_not_extend_300_frames_to_1800(self):
+        video = chart.VideoInfo(self.path, 30., 2000, 320, 240, "fixture_hash")
+        old = self.reference(video, mode="fixed", end_frame=299)
+        first = self.reference(video, mode="tracked", end_frame=1499)
+        second = self.reference(video, mode="tracked", reference_frame=1500,
+                                start_frame=1500, end_frame=1799)
+        folder = self.root / "outputs/integration/hoops" / video.sha256[:16]
+        for index, ref in enumerate([old, first, second]):
+            path = folder / str(index) / "hoop.json"
+            path.parent.mkdir(parents=True)
+            chart.json_write(path, ref)
+        with self.assertRaisesRegex(ValueError, "frame 300 of 0-1799"):
+            basic.select_hoop_references(self.root, video, 1800, paths=[folder/"0/hoop.json"])
+        selected = basic.select_hoop_references(self.root, video, 1800)
+        self.assertEqual({r["reference_id"] for r in selected},
+                         {first["reference_id"], second["reference_id"]})
+        self.assertEqual(old["end_frame"], 299)
+        with self.assertRaisesRegex(ValueError, "frame 1800"):
+            basic.select_hoop_references(self.root, video, 1801)
 
     def test_zero_ball_is_reported_without_fabricated_events(self):
         video = self.video()
