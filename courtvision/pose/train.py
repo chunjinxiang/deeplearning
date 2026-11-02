@@ -13,13 +13,15 @@ Per leave-one-player-out fold:
   contrastive loss on player identity. Both act on the model's projection head (``model.head``);
   the embedding is ``model(x)``.
 - Objective "masked" (masked motion modelling): 40% of joint-frames of both views are masked
-  (whole joints, time spans and random points; masked entries look like dropped joints) and
-  ``model.reconstruct(embedding)`` predicts x, y of every joint-frame. Loss = MSE on the masked
+  (whole joints, time spans and random points) and ``model.masked_forward(x, mask)`` returns the
+  embedding and predicted x, y of every joint-frame (the CNN sees masked entries as dropped
+  joints; the transformer replaces them with a learned mask token). Loss = MSE on the masked
   entries that were visible + ``lambda_nce`` x NT-Xent between the two masked views. Evaluation
   embeddings use unmasked input.
 - AdamW (lr 1e-3, weight decay 0.05), linear warm-up then cosine decay, gradient clipping, up to
-  150 epochs, early stopping on the validation loss of the trained objective (validation masks are
-  fixed; never on fault AUC). The best checkpoint is kept. Per-epoch logs go to
+  150 epochs, early stopping on the validation loss of the trained objective, or on its
+  reconstruction part only (``stop_on="recon"``); validation masks are fixed; never on fault AUC.
+  Optional bf16 autocast on CUDA (``amp``). The best checkpoint is kept. Per-epoch logs go to
   outputs/pose/runs/<model>/fold<k>/seed<s>/log.csv.
 """
 import copy
@@ -54,6 +56,8 @@ class TrainConfig:
     objective: str = "contrastive"          # or "masked"
     mask_ratio: float = 0.4
     lambda_nce: float = 0.5                 # NT-Xent weight in the masked objective
+    stop_on: str = "loss"                   # early stopping on "loss" or "recon" (validation)
+    amp: bool = False                       # bf16 autocast on CUDA
 
 
 def mixed_batches(rows, batch_size, min_batch, rng):
@@ -201,22 +205,30 @@ def train_encoder(make_model, spl, train_rows, validation_rows, config=TrainConf
     def to_tensor(array):
         return torch.tensor(array, device=device)
 
+    autocast = torch.autocast("cuda", dtype=torch.bfloat16, enabled=config.amp and str(device).startswith("cuda"))
+
     def losses(v1, v2, masks=None, labels=None):
         """Loss parts for one batch of two views (model input arrays); masks only for the masked objective."""
         zero = torch.zeros((), device=device)
         parts = {"ntxent": zero, "supcon": zero, "recon": zero}
         if masks is None:
-            z1, z2 = model.head(model(to_tensor(v1))), model.head(model(to_tensor(v2)))
+            with autocast:
+                z1, z2 = model.head(model(to_tensor(v1))).float(), model.head(model(to_tensor(v2))).float()
             parts["ntxent"] = nt_xent(z1, z2, config.temperature)
             if labels is not None and config.lambda_id > 0:
                 parts["supcon"] = supcon(torch.cat([z1, z2]), to_tensor(labels), config.temperature)
             parts["loss"] = parts["ntxent"] + config.lambda_id * parts["supcon"]
             return parts
-        e1, e2 = (model(to_tensor(apply_mask(v, m))) for v, m in zip((v1, v2), masks))
-        parts["recon"] = 0.5 * sum(masked_mse(model.reconstruct(e), to_tensor(v), to_tensor(m))
-                                   for e, v, m in zip((e1, e2), (v1, v2), masks))
-        if config.lambda_nce > 0:
-            parts["ntxent"] = nt_xent(model.head(e1), model.head(e2), config.temperature)
+        outputs = []
+        with autocast:
+            for v, m in zip((v1, v2), masks):
+                embedding, prediction = model.masked_forward(to_tensor(v), to_tensor(m))
+                outputs.append((embedding, prediction.float()))
+            heads = [model.head(e).float() for e, _ in outputs] if config.lambda_nce > 0 else None
+        parts["recon"] = 0.5 * sum(masked_mse(prediction, to_tensor(v), to_tensor(m))
+                                   for (_, prediction), v, m in zip(outputs, (v1, v2), masks))
+        if heads is not None:
+            parts["ntxent"] = nt_xent(*heads, config.temperature)
         parts["loss"] = parts["recon"] + config.lambda_nce * parts["ntxent"]
         return parts
 
@@ -257,8 +269,8 @@ def train_encoder(make_model, spl, train_rows, validation_rows, config=TrainConf
                         "train_supcon": np.mean(totals["supcon"]), "train_recon": np.mean(totals["recon"]),
                         "val_loss": held["loss"], "val_ntxent": held["ntxent"], "val_recon": held["recon"],
                         "learning_rate": scheduler.get_last_lr()[0], "seconds": time.perf_counter() - started})
-        if held["loss"] < best - 1e-4:
-            best, best_state, best_epoch, waited = held["loss"], copy.deepcopy(model.state_dict()), epoch, 0
+        if held[config.stop_on] < best - 1e-4:
+            best, best_state, best_epoch, waited = held[config.stop_on], copy.deepcopy(model.state_dict()), epoch, 0
         else:
             waited += 1
             if waited > config.patience:

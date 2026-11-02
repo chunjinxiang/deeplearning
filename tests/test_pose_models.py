@@ -44,6 +44,65 @@ class MaskedTemporalCNNTests(unittest.TestCase):
         self.assertTrue(all(k.startswith("decoder") for k in missing))
 
 
+    def test_masked_forward_zeroes_masked_entries(self):
+        torch.manual_seed(0)
+        model = models.MaskedTemporalCNN().eval()
+        x = torch.randn(2, 48, 17, 3)
+        mask = torch.rand(2, 48, 17) < 0.4
+        embedding, prediction = model.masked_forward(x, mask)
+        zeroed = x.clone()
+        zeroed[mask] = 0.0
+        torch.testing.assert_close(embedding, model(zeroed))
+        torch.testing.assert_close(prediction, model.reconstruct(model(zeroed)))
+
+
+class SpatioTemporalTransformerTests(unittest.TestCase):
+    def setUp(self):
+        torch.manual_seed(0)
+        self.model = models.SpatioTemporalTransformer().eval()
+        self.x = torch.randn(2, 48, 17, 3)
+        self.x[..., 2] = 1.0
+
+    def test_shapes_and_parameters(self):
+        self.assertEqual(tuple(self.model.tokens(self.x).shape), (2, 48, 17, 128))
+        embedding = self.model(self.x)
+        np.testing.assert_allclose(embedding.norm(dim=1).detach().numpy(), 1.0, atol=1e-5)
+        mask = torch.zeros(2, 48, 17, dtype=torch.bool)
+        pooled, prediction = self.model.masked_forward(self.x, mask)
+        self.assertEqual(tuple(prediction.shape), (2, 48, 17, 2))
+        counts = self.model.parameter_counts()
+        self.assertEqual(counts["encoder"] + counts["decoder"] + counts["projection_head"], counts["total"])
+        self.assertTrue(1_000_000 < counts["encoder"] < 1_600_000, counts)
+
+    def test_hidden_tokens_do_not_leak(self):
+        invisible = self.x.clone()
+        invisible[:, :, 3, 2] = 0.0                                            # joint 3 invisible in every frame
+        moved = invisible.clone()
+        moved[:, :, 3, :2] += 5.0                                              # its coordinates must not matter
+        with torch.no_grad():
+            torch.testing.assert_close(self.model.tokens(invisible), self.model.tokens(moved))
+            mask = torch.zeros(2, 48, 17, dtype=torch.bool)
+            mask[:, 10:20, 8] = True
+            shifted = self.x.clone()
+            shifted[:, 10:20, 8, :2] += 5.0                                    # masked tokens: same, by mask token
+            torch.testing.assert_close(self.model.masked_forward(self.x, mask)[1],
+                                       self.model.masked_forward(shifted, mask)[1])
+            visible = self.x.clone()
+            visible[:, 10, 8, :2] += 5.0                                       # a visible change spreads to others
+            self.assertFalse(torch.allclose(self.model.tokens(self.x)[:, 10, 0], self.model.tokens(visible)[:, 10, 0]))
+
+    def test_fully_hidden_frames_and_joints_stay_finite(self):
+        x = self.x.clone()
+        x[:, 7, :, 2] = 0.0                                                    # a whole frame invisible
+        x[:, :, 12, 2] = 0.0                                                   # a whole joint invisible
+        mask = torch.zeros(2, 48, 17, dtype=torch.bool)
+        mask[:, 20:26] = True                                                  # a whole time span masked
+        with torch.no_grad():
+            pooled, prediction = self.model.masked_forward(x, mask)
+            self.assertFalse(torch.isnan(prediction).any() or torch.isnan(pooled).any())
+            self.assertFalse(torch.isnan(self.model.tokens(x)).any())
+
+
 class ScorerTests(unittest.TestCase):
     def test_score_is_mean_cosine_distance_to_nearest_references(self):
         scorer = models.EncoderScorer(seed=0, device="cpu")

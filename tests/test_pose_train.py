@@ -33,6 +33,10 @@ class TinyMasked(Tiny):
     def reconstruct(self, embedding):
         return self.decoder(embedding).view(len(embedding), 48, 17, 2)
 
+    def masked_forward(self, x, mask):
+        embedding = self(x.masked_fill(mask[..., None], 0.0))
+        return embedding, self.reconstruct(embedding)
+
 
 class BatchAndMaskTests(unittest.TestCase):
     def test_single_player_batches(self):
@@ -151,6 +155,20 @@ class DataAndLoopTests(unittest.TestCase):
                 expected = history.val_recon + lambda_nce * history.val_ntxent
                 np.testing.assert_allclose(history.val_loss, expected, rtol=1e-5)
                 self.assertEqual((history.train_ntxent == 0).all(), lambda_nce == 0)
+
+    def test_small_transformer_stops_on_reconstruction(self):
+        from courtvision.pose import models
+        sequences, metadata = self.spl
+        train_rows = metadata.index[metadata.participant == "P0001"]
+        validation_rows = metadata.index[metadata.participant == "P0002"]
+        config = train.TrainConfig(epochs=3, warmup_epochs=1, batch_size=8, objective="masked", lambda_nce=0.1,
+                                   stop_on="recon", amp=True, learning_rate=3e-4)      # amp is ignored on CPU
+        model, history = train.train_encoder(lambda: models.SpatioTemporalTransformer(width=32, depth=1, hidden=64),
+                                             self.spl, train_rows, validation_rows, config, seed=0, device="cpu",
+                                             log=lambda m: None)
+        self.assertTrue(np.isfinite(history[["train_recon", "val_recon", "val_ntxent"]].to_numpy()).all())
+        self.assertEqual(model.fold_info["best_val_loss"], history.val_recon.min())     # stopped on recon only
+        self.assertTrue((history.train_ntxent > 0).all())
 
 
 if __name__ == "__main__":

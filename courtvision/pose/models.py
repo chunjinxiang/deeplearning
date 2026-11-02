@@ -93,13 +93,118 @@ class MaskedTemporalCNN(TemporalCNN):
         h = self.decoder_input(embedding).view(len(embedding), self.decoder_width, 12)
         return self.decoder(h).transpose(1, 2).reshape(len(embedding), 48, self.joints, 2)
 
+    def masked_forward(self, x, mask):
+        """Masked joint-frames are zeroed like dropped joints; returns (embedding, predicted x, y)."""
+        embedding = self(x.masked_fill(mask[..., None], 0.0))
+        return embedding, self.reconstruct(embedding)
+
     def parameter_counts(self):
         counts = super().parameter_counts()
         decoder = sum(p.numel() for p in [*self.decoder_input.parameters(), *self.decoder.parameters()])
         return {**counts, "encoder": counts["encoder"] - decoder, "decoder": decoder}
 
 
-MODELS = {"v1-tcnn": TemporalCNN, "tcnn-masked": MaskedTemporalCNN}
+class SpatioTemporalBlock(nn.Module):
+    """Pre-LN spatial attention over the joints of each frame, temporal attention over the frames of each
+    joint, then an MLP; residuals and dropout. ``invisible`` tokens [B, T, J] are left out as keys."""
+
+    def __init__(self, width=128, heads=4, hidden=256, dropout=0.1):
+        super().__init__()
+        self.spatial_norm, self.temporal_norm, self.mlp_norm = nn.LayerNorm(width), nn.LayerNorm(width), nn.LayerNorm(width)
+        self.spatial = nn.MultiheadAttention(width, heads, dropout=dropout, batch_first=True)
+        self.temporal = nn.MultiheadAttention(width, heads, dropout=dropout, batch_first=True)
+        self.mlp = nn.Sequential(nn.Linear(width, hidden), nn.GELU(), nn.Dropout(dropout), nn.Linear(hidden, width))
+        self.drop = nn.Dropout(dropout)
+
+    @staticmethod
+    def attend(attention, norm, x, keys_hidden):
+        """Self-attention over the second axis of x [N, L, C]; rows whose keys are all hidden see every key."""
+        keys_hidden = keys_hidden & ~keys_hidden.all(dim=1, keepdim=True)
+        h = norm(x)
+        return attention(h, h, h, key_padding_mask=keys_hidden, need_weights=False)[0]
+
+    def forward(self, x, invisible):
+        b, t, j, c = x.shape
+        spatial = self.attend(self.spatial, self.spatial_norm, x.reshape(b * t, j, c), invisible.reshape(b * t, j))
+        x = x + self.drop(spatial).reshape(b, t, j, c)
+        by_joint = x.transpose(1, 2).reshape(b * j, t, c)
+        temporal = self.attend(self.temporal, self.temporal_norm, by_joint, invisible.transpose(1, 2).reshape(b * j, t))
+        x = x + self.drop(temporal).reshape(b, j, t, c).transpose(1, 2)
+        return x + self.drop(self.mlp(self.mlp_norm(x)))
+
+
+class SpatioTemporalTransformer(nn.Module):
+    """v2 encoder: [B, 48, 17, 3] (x, y, visibility) -> token features [B, 48, 17, 128].
+
+    Linear(3, 128) + learned joint-id and frame embeddings; invisible (visibility 0) and masked tokens
+    get a learned mask token as input, and invisible tokens are left out of attention as keys. 6
+    spatio-temporal blocks and a final LayerNorm give ``tokens``. ``forward`` returns an
+    attention-pooled (learned query over the visible tokens) L2-normalised 128-d embedding, used only
+    for identity and the optional contrastive term (through ``head``). Training only: a 2-block
+    decoder on the token features predicts x, y of every joint-frame (``masked_forward``).
+    """
+
+    def __init__(self, joints=17, frames=48, width=128, depth=6, heads=4, hidden=256, dropout=0.1, decoder_depth=2):
+        super().__init__()
+        self.input = nn.Linear(3, width)
+        self.mask_token = nn.Parameter(torch.randn(width) * 0.02)
+        self.joint_embedding = nn.Parameter(torch.randn(joints, width) * 0.02)
+        self.frame_embedding = nn.Parameter(torch.randn(frames, width) * 0.02)
+        self.input_drop = nn.Dropout(dropout)
+        self.blocks = nn.ModuleList(SpatioTemporalBlock(width, heads, hidden, dropout) for _ in range(depth))
+        self.norm = nn.LayerNorm(width)
+        self.pool_query = nn.Parameter(torch.randn(1, 1, width) * 0.02)
+        self.pool = nn.MultiheadAttention(width, heads, batch_first=True)
+        self.head = nn.Sequential(nn.Linear(width, width), nn.GELU(), nn.Linear(width, width))
+        self.decoder = nn.ModuleList(SpatioTemporalBlock(width, heads, hidden, dropout) for _ in range(decoder_depth))
+        self.decoder_norm = nn.LayerNorm(width)
+        self.predict = nn.Linear(width, 2)
+
+    @staticmethod
+    def invisible(x):
+        return x[..., 2] <= 0
+
+    def tokens(self, x, mask=None):
+        """Token features [B, 48, 17, 128]; ``mask`` [B, 48, 17] marks tokens hidden by masked modelling."""
+        invisible = self.invisible(x)
+        unknown = invisible if mask is None else invisible | mask
+        embedded = self.input(x)
+        h = torch.where(unknown[..., None], self.mask_token.to(embedded.dtype), embedded)
+        h = self.input_drop(h + self.joint_embedding + self.frame_embedding[:, None])
+        for block in self.blocks:
+            h = block(h, invisible)
+        return self.norm(h)
+
+    def pooled(self, tokens, invisible):
+        b, t, j, c = tokens.shape
+        hidden = invisible.reshape(b, t * j)
+        hidden = hidden & ~hidden.all(dim=1, keepdim=True)
+        flat = tokens.reshape(b, t * j, c)
+        pooled = self.pool(self.pool_query.expand(b, -1, -1).to(flat.dtype), flat, flat,
+                           key_padding_mask=hidden, need_weights=False)[0]
+        return F.normalize(pooled[:, 0], dim=1)
+
+    def forward(self, x):
+        return self.pooled(self.tokens(x), self.invisible(x))
+
+    def masked_forward(self, x, mask):
+        """(pooled embedding, predicted x, y [B, 48, 17, 2]) with ``mask``ed tokens replaced by the mask token."""
+        invisible = self.invisible(x)
+        tokens = self.tokens(x, mask)
+        h = tokens
+        for block in self.decoder:
+            h = block(h, invisible)
+        return self.pooled(tokens, invisible), self.predict(self.decoder_norm(h))
+
+    def parameter_counts(self):
+        def count(*modules):
+            return sum(p.numel() for m in modules for p in m.parameters())
+        head, decoder = count(self.head), count(self.decoder, self.decoder_norm, self.predict)
+        total = count(self)
+        return {"encoder": total - head - decoder, "projection_head": head, "decoder": decoder, "total": total}
+
+
+MODELS = {"v1-tcnn": TemporalCNN, "tcnn-masked": MaskedTemporalCNN, "v2-stt": SpatioTemporalTransformer}
 
 
 # Training variants compared in pose_02 section 2.2: run name -> (architecture, training configuration).
@@ -111,6 +216,11 @@ VARIANTS = {
     "e3-mask-nce0.5": ("tcnn-masked", train.TrainConfig(objective="masked", lambda_nce=0.5)),
     "e4-single-mask-nce0.5": ("tcnn-masked", train.TrainConfig(objective="masked", lambda_nce=0.5,
                                                                batching="single_player")),
+    # v2 (pose_02 section 3): masked motion modelling, early stopping on validation reconstruction.
+    "v2-stt-nce0": ("v2-stt", train.TrainConfig(objective="masked", lambda_nce=0.0, learning_rate=3e-4,
+                                                 stop_on="recon", amp=True)),
+    "v2-stt-nce0.1": ("v2-stt", train.TrainConfig(objective="masked", lambda_nce=0.1, learning_rate=3e-4,
+                                                   stop_on="recon", amp=True)),
 }
 SCORINGS = {"cosine": "", "mahalanobis": "-maha"}           # result-name suffix per score
 
