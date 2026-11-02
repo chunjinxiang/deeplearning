@@ -12,13 +12,32 @@ faults as supervision, and is evaluated only on fault types it never trained on.
   query tokens and an MLP (``models.SpatioTemporalBlock``); pre-LayerNorm, residuals.
 - Heads: a per-token deviation logit [48, 17] (the deviation map); a shot logit from attention
   pooling over the map; fault-type logits (the training fault types + "clean").
+
+Training (episodes, per player fold; ``train_comparator``):
+- Episode: one training player; K = 10 clean reference shots; a clean query (a different shot) and
+  two faulted copies of another different shot with the same training fault type and magnitudes
+  m1 < m2 drawn uniformly in that fault's range. In ``mixed_camera_rate`` of the episodes every shot
+  is seen by its own random virtual camera (the two faulted copies share one); otherwise one camera
+  is shared by all. Keypoint noise and joint dropout as in ``train.py``; the B5 input is computed on
+  the views before joint dropout.
+- Loss: soft Dice + BCE on the token map (target: the fault's affected joints x frames, zeros for
+  clean); BCE on the shot logit (faulted vs clean); margin ranking so shot(m2) > shot(m1); 0.2 x
+  fault-type cross-entropy.
+- AdamW (encoder 1e-4, new parts 3e-4), warm-up + cosine, bf16 autocast on CUDA, gradient
+  clipping, early stopping on the loss of fixed validation episodes of the validation player
+  (training fault types only). Logs and checkpoints in outputs/pose/runs/comparator-<config>/...
 """
+import copy
+import time
+from dataclasses import asdict, dataclass
+
 import numpy as np
+import pandas as pd
 import torch
 import torch.nn.functional as F
 from torch import nn
 
-from courtvision.pose import dense, models, train
+from courtvision.pose import dense, evaluate, faults, models, project, train
 
 V2_VARIANT = "v2-stt-nce0"                      # task 9's selected v2 variant initialises the encoder
 K = 10
@@ -120,3 +139,221 @@ def b5_input(queries, references):
     """log1p of B5's dense Mahalanobis map of each query [Q, T, J] against the references (NaN -> 0)."""
     maps = dense.DenseScorer(dense.RawTokens(), "mahalanobis").deviation_map(np.asarray(queries), np.asarray(references))
     return np.log1p(np.nan_to_num(maps, nan=0.0)).astype(np.float32)
+
+
+# ---------------------------------------------------------------- episodes
+
+RANGES = {kind: (min(abs(m) for m in values if m), max(abs(m) for m in values)) for kind, values in faults.MAGNITUDES.items()}
+SIGNED = {"timing_shift"}
+
+
+@dataclass
+class ComparatorConfig:
+    use_b5: bool = True
+    mixed_camera_rate: float = 0.5
+    epochs: int = 80
+    warmup_epochs: int = 3
+    episodes_per_epoch: int = 256
+    batch_episodes: int = 8
+    encoder_learning_rate: float = 1e-4
+    learning_rate: float = 3e-4
+    weight_decay: float = 0.05
+    clip_norm: float = 1.0
+    patience: int = 12
+    validation_episodes: int = 192
+    noise: float = 0.01
+    dropout: float = 0.05
+    min_gap: float = 0.15                 # m2 - m1 >= min_gap x the fault's range
+    margin: float = 1.0
+    type_weight: float = 0.2
+    workers: int = 4
+    amp: bool = True
+
+
+CONFIGS = {"base": ComparatorConfig(), "no-b5": ComparatorConfig(use_b5=False),
+           "shared-camera": ComparatorConfig(mixed_camera_rate=0.0)}
+
+
+def sample_magnitudes(kind, rng, min_gap=0.15):
+    """Two magnitudes |m1| < |m2|, uniform in the fault's range and at least ``min_gap`` of the range apart."""
+    low, high = RANGES[kind]
+    while True:
+        a, b = np.sort(rng.uniform(low, high, 2))
+        if b - a >= min_gap * (high - low):
+            break
+    sign = rng.choice([-1.0, 1.0]) if kind in SIGNED else 1.0
+    return float(sign * a), float(sign * b)
+
+
+def make_episode(sequences, metadata, rows, train_faults, rng, mixed_camera_rate=0.5, noise=0.0, dropout=0.0,
+                 min_gap=0.15, k=K):
+    """One episode from ``rows`` (one player's trial indices): K references, a clean query and two faulted copies.
+
+    Returns model inputs (queries [3, T, J, 3]: clean, m1, m2; references [K, T, J, 3]), the B5 input
+    [3, T, J], targets (map [3, T, J], shot [3], fault type [3]) and a description.
+    """
+    chosen = rng.choice(np.asarray(rows), k + 2, replace=False)
+    reference_rows, clean_row, base_row = chosen[:k], chosen[k], chosen[k + 1]
+    kind = train_faults[rng.integers(len(train_faults))]
+    m1, m2 = sample_magnitudes(kind, rng, min_gap)
+    mixed = rng.random() < mixed_camera_rate
+    shared = project.random_camera(rng)
+
+    def camera():
+        return project.random_camera(rng) if mixed else shared
+
+    def view(sequence, row, cam):
+        return project.augment(evaluate.view(sequence, metadata.loc[row], cam), rng, noise, 0.0)
+
+    references = [view(sequences[r], r, camera()) for r in reference_rows]
+    clean = view(sequences[clean_row], clean_row, camera())
+    fault_camera = camera()
+    torso_cm = metadata.loc[base_row, "torso_ft"] * 30.48
+    faulted = [view(faults.inject(sequences[base_row], kind, m, torso_cm=torso_cm)[0], base_row, fault_camera)
+               for m in (m1, m2)]
+    queries = np.array([clean, *faulted])
+    b5 = b5_input(queries, np.array(references))
+    queries = np.array([project.augment(q, rng, 0.0, dropout) for q in queries])
+    references = np.array([project.augment(r, rng, 0.0, dropout) for r in references])
+    type_index = 1 + train_faults.index(kind)
+    return {"queries": train.model_input(queries), "references": train.model_input(references), "b5": b5,
+            "map": np.array([np.zeros((48, 17)), evaluate.affected_mask(kind, m1),
+                             evaluate.affected_mask(kind, m2)], np.float32),
+            "shot": np.array([0.0, 1.0, 1.0], np.float32), "fault_type": np.array([0, type_index, type_index]),
+            "magnitude": np.array([0.0, abs(m1), abs(m2)], np.float32),
+            "info": {"player": metadata.loc[base_row, "participant"], "references": reference_rows.tolist(),
+                     "clean": int(clean_row), "base": int(base_row), "fault": kind, "m1": m1, "m2": m2,
+                     "mixed_cameras": bool(mixed)}}
+
+
+class EpisodeStream(torch.utils.data.IterableDataset):
+    """Endless seeded episodes from the given players (each DataLoader worker has its own stream)."""
+
+    def __init__(self, spl, rows_by_player, train_faults, config, seed):
+        self.sequences, self.metadata = spl
+        self.rows_by_player, self.train_faults, self.config, self.seed = rows_by_player, list(train_faults), config, seed
+
+    def __iter__(self):
+        worker = torch.utils.data.get_worker_info()
+        rng = np.random.default_rng([self.seed, 3000, worker.id if worker else 0])
+        players = sorted(self.rows_by_player)
+        while True:
+            player = players[rng.integers(len(players))]
+            episode = make_episode(self.sequences, self.metadata, self.rows_by_player[player], self.train_faults, rng,
+                                   self.config.mixed_camera_rate, self.config.noise, self.config.dropout,
+                                   self.config.min_gap)
+            episode.pop("info")
+            yield episode
+
+
+# ---------------------------------------------------------------- loss and training
+
+def soft_dice(logits, target, eps=1.0):
+    """Soft Dice loss over a whole batch of maps (sums over all queries, so clean queries with an empty
+    target only add false-positive mass instead of an unreachable per-query term)."""
+    p = torch.sigmoid(logits)
+    return 1 - (2 * (p * target).sum() + eps) / (p.sum() + target.sum() + eps)
+
+
+def comparator_loss(out, batch, config):
+    """Loss parts for a batch of episodes (queries ordered clean, m1, m2)."""
+    logits, target = out["map"].float(), batch["map"]
+    parts = {"dice": soft_dice(logits, target),
+             "map_bce": F.binary_cross_entropy_with_logits(logits, target),
+             "shot_bce": F.binary_cross_entropy_with_logits(out["shot"].float(), batch["shot"]),
+             "ranking": F.margin_ranking_loss(out["shot"][:, 2].float(), out["shot"][:, 1].float(),
+                                              torch.ones_like(out["shot"][:, 1]).float(), margin=config.margin),
+             "type_ce": F.cross_entropy(out["fault_type"].float().reshape(-1, out["fault_type"].shape[-1]),
+                                        batch["fault_type"].reshape(-1))}
+    parts["loss"] = (parts["dice"] + parts["map_bce"] + parts["shot_bce"] + parts["ranking"]
+                     + config.type_weight * parts["type_ce"])
+    return parts
+
+
+def stack(episodes):
+    return {key: torch.tensor(np.stack([e[key] for e in episodes])) for key in episodes[0] if key != "info"}
+
+
+def train_comparator(make_model, spl, train_rows, validation_rows, train_faults, config=ComparatorConfig(), seed=0,
+                     run_dir=None, device=None, log=print):
+    """Train one comparator; returns (model in eval mode with the best weights, per-epoch history)."""
+    device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+    train.set_seed(seed)
+    sequences, metadata = spl
+    model = make_model().to(device)
+    encoder_ids = {id(p) for p in encoder_parameters(model.encoder)}
+    used = [p for name, p in model.named_parameters() if not name.startswith("encoder.")]
+    optimiser = torch.optim.AdamW([{"params": encoder_parameters(model.encoder), "lr": config.encoder_learning_rate},
+                                   {"params": [p for p in used if id(p) not in encoder_ids], "lr": config.learning_rate}],
+                                  weight_decay=config.weight_decay)
+    steps_per_epoch = config.episodes_per_epoch // config.batch_episodes
+    scheduler = torch.optim.lr_scheduler.LambdaLR(optimiser, lambda step: train.learning_rate_factor(step, steps_per_epoch, config))
+    rows_by_player = {p: np.asarray(g.index) for p, g in metadata.loc[train_rows].groupby("participant")}
+    stream = EpisodeStream(spl, rows_by_player, train_faults, config, seed)
+    loader = iter(torch.utils.data.DataLoader(stream, batch_size=config.batch_episodes, num_workers=config.workers,
+                                              persistent_workers=config.workers > 0))
+    validation_rng = np.random.default_rng([seed, 2000])
+    validation = [make_episode(sequences, metadata, np.asarray(validation_rows), list(train_faults), validation_rng,
+                               config.mixed_camera_rate, min_gap=config.min_gap)
+                  for _ in range(config.validation_episodes)]
+    autocast = torch.autocast("cuda", dtype=torch.bfloat16, enabled=config.amp and str(device).startswith("cuda"))
+
+    def run(batch):
+        batch = {key: value.to(device) for key, value in batch.items()}
+        with autocast:
+            out = model(batch["queries"], batch["references"], batch["b5"] if config.use_b5 else None)
+        return out, comparator_loss(out, batch, config)
+
+    def validation_loss():
+        model.eval()
+        totals, shots, labels = {}, [], []
+        with torch.no_grad():
+            for start in range(0, len(validation), config.batch_episodes):
+                batch = stack(validation[start:start + config.batch_episodes])
+                out, parts = run(batch)
+                for key, value in parts.items():
+                    totals.setdefault(key, []).append(float(value) * len(batch["shot"]))
+                shots.append(out["shot"].float().cpu().numpy().ravel())
+                labels.append(batch["shot"].numpy().ravel())
+        held = {key: sum(values) / len(validation) for key, values in totals.items()}
+        shots, labels = np.concatenate(shots), np.concatenate(labels)
+        held["shot_auc"] = evaluate.auc(shots[labels == 0], shots[labels == 1])
+        return held
+
+    best, best_state, best_epoch, waited, history = np.inf, None, 0, 0, []
+    started = time.perf_counter()
+    for epoch in range(1, config.epochs + 1):
+        model.train()
+        totals = {}
+        for _ in range(steps_per_epoch):
+            _, parts = run(next(loader))
+            optimiser.zero_grad()
+            parts["loss"].backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), config.clip_norm)
+            optimiser.step()
+            scheduler.step()
+            for key, value in parts.items():
+                totals.setdefault(key, []).append(value.item())
+        held = validation_loss()
+        history.append({"epoch": epoch, **{f"train_{key}": np.mean(v) for key, v in totals.items()},
+                        **{f"val_{key}": v for key, v in held.items()},
+                        "learning_rate": scheduler.get_last_lr()[1], "seconds": time.perf_counter() - started})
+        if held["loss"] < best - 1e-4:
+            best, best_state, best_epoch, waited = held["loss"], copy.deepcopy(model.state_dict()), epoch, 0
+        else:
+            waited += 1
+            if waited > config.patience:
+                break
+    model.load_state_dict(best_state)
+    model.eval()
+    history = pd.DataFrame(history)
+    if run_dir is not None:
+        run_dir.mkdir(parents=True, exist_ok=True)
+        history.round(5).to_csv(run_dir / "log.csv", index=False, lineterminator="\n")
+        torch.save({"state_dict": best_state, "config": asdict(config), "seed": seed, "best_epoch": best_epoch,
+                    "best_val_loss": best, "train_faults": list(train_faults)}, run_dir / "model.pt")
+    log(f"  trained {len(history)} epochs (best {best_epoch}, validation loss {best:.3f}) "
+        f"in {time.perf_counter() - started:.0f} s")
+    model.fold_info = {"epochs": int(len(history)), "best_epoch": int(best_epoch), "best_val_loss": float(best),
+                       "train_seconds": float(history.seconds.iloc[-1])}
+    return model, history
