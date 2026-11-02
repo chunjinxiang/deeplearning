@@ -83,6 +83,17 @@ class SensitivityTests(unittest.TestCase):
             self.assertAlmostEqual(value, ratios[key])
 
 
+class ScoreSensitivityTests(unittest.TestCase):
+    def test_signed_ratio_of_shot_scores(self):
+        info = pd.DataFrame({"base": [0, 0, 1, 1, 2, 2], "fault": ["clean", "elbow_flare"] * 3,
+                             "magnitude": [0.0, 10.0] * 3})
+        scores = np.array([1.0, 3.0, 2.0, 4.0, 4.0, 6.0])                       # every fault adds 2
+        ratios = evaluate.score_sensitivity(scores, info)
+        self.assertAlmostEqual(ratios["elbow_flare|10"], 2.0 / 2.0)              # clean pair gaps 1, 3, 2 -> median 2
+        lowered = np.array([1.0, 0.0, 2.0, 1.0, 4.0, 3.0])
+        self.assertLess(evaluate.score_sensitivity(lowered, info)["elbow_flare|10"], 0)
+
+
 class CacheTests(unittest.TestCase):
     def test_cached_protocol_round_trip(self):
         import tempfile

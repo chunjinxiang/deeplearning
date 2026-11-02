@@ -25,6 +25,11 @@ SPL protocol, per leave-one-player-out fold (``data/pose/splits_lopo.json``):
 - Sensitivity ratio (models with ``embed``; fixed camera, so only the fault differs): per fault and
   magnitude, the median embedding shift between a shot and its faulted copy divided by the median
   distance between two different clean shots of the test player (Euclidean in embedding space).
+  Score sensitivity (every model that uses references; fixed camera, k = 10): the same ratio for
+  the shot score, signed: median of score(faulted) - score(clean) over the median |score
+  difference| between two different clean shots.
+- Identity uses ``scorer.identity_score`` when the model has one (e.g. a pooled embedding next to a
+  dense fault score), otherwise ``score``.
 
 Own footage has a separate split (``data/pose/splits_own.json``, ``build_own_split``): the own
 test set is used only for final own-footage results, never for decisions.
@@ -301,6 +306,22 @@ def sensitivity(scorer, protocol):
     return ratios
 
 
+def score_sensitivity(scores, info):
+    """Signed sensitivity ratio of the shot score per "fault|magnitude": median over base shots of
+    score(faulted) - score(clean), divided by the median |score difference| between two different clean shots."""
+    scores = np.asarray(scores, float)
+    info = info.reset_index(drop=True)
+    clean = info[info.fault == "clean"]
+    clean_score = dict(zip(clean.base, scores[clean.index]))
+    c = scores[clean.index]
+    spread = float(np.median(np.abs(c[:, None] - c[None])[np.triu_indices(len(c), 1)]))
+    ratios = {}
+    for (kind, magnitude), group in info[info.fault != "clean"].groupby(["fault", "magnitude"], sort=False):
+        shift = scores[group.index] - np.array([clean_score[b] for b in group.base])
+        ratios[f"{kind}|{magnitude:g}"] = float(np.median(shift)) / spread if spread > 0 else np.nan
+    return ratios
+
+
 # ---------------------------------------------------------------- running a model
 
 def evaluate(scorer, conditions=CONDITIONS, ks=KS, seed=SEED, n_bootstrap=BOOTSTRAP, log=print):
@@ -329,6 +350,7 @@ def evaluate(scorer, conditions=CONDITIONS, ks=KS, seed=SEED, n_bootstrap=BOOTST
         except NotImplementedError:                    # no embedding (B0, B1)
             pass
         fold_records.append(record)
+        identity_score = getattr(scorer, "identity_score", scorer.score)
         for condition in conditions:
             protocol = cached_protocol(test, condition, spl, seed)
             clean = (protocol.info.fault == "clean").to_numpy()
@@ -336,18 +358,21 @@ def evaluate(scorer, conditions=CONDITIONS, ks=KS, seed=SEED, n_bootstrap=BOOTST
                 tic = time.perf_counter()
                 scores = np.asarray(scorer.score(protocol.queries, protocol.references[:k]), float)
                 timing[(condition, k)].append((time.perf_counter() - tic) / len(scores))
+                if condition == "fixed" and k == MAX_K and getattr(scorer, "uses_references", True):
+                    record["score_sensitivity"] = score_sensitivity(scores, protocol.info)
                 identity = []                          # not defined for scores that ignore the references
                 if getattr(scorer, "uses_references", True):
-                    identity_scores = np.stack([scorer.score(protocol.queries[clean],
-                                                             identity_references(p, test, condition, spl, seed, k))
+                    identity_scores = np.stack([identity_score(protocol.queries[clean],
+                                                               identity_references(p, test, condition, spl, seed, k))
                                                 for p in players], axis=1)
                     identity = (np.array(players)[np.argmin(identity_scores, axis=1)] == test)
                 raw[(condition, k)].append(arrange(scores, protocol.info, identity, test))
         log(f"{scorer.name}: fold {fold['fold']} (test {test}) done in {time.perf_counter() - started:.0f} s")
     results = {"model": scorer.name, "parameters": int(scorer.parameters), "seed": seed,
                "training_seed": getattr(scorer, "training_seed", None), "folds": fold_records, "settings": {}}
-    if all("sensitivity" in f for f in fold_records):
-        results["sensitivity"] = pd.DataFrame([f["sensitivity"] for f in fold_records]).mean().to_dict()
+    for key in ("sensitivity", "score_sensitivity"):
+        if all(key in f for f in fold_records):
+            results[key] = pd.DataFrame([f[key] for f in fold_records]).mean().to_dict()
     for (condition, k), folds in raw.items():
         summary = aggregate(folds, n_bootstrap, seed)
         summary["ms_per_shot"] = 1000 * float(np.mean(timing[(condition, k)]))
@@ -389,10 +414,11 @@ def per_player(models, setting="fixed_k10"):
     return table.mean(axis=1).sort_index()
 
 
-def sensitivity_table(models):
-    """Sensitivity ratios averaged over folds and result files (e.g. seeds): fault, magnitude, ratio, std."""
+def sensitivity_table(models, key="sensitivity"):
+    """Sensitivity ratios (``key``: "sensitivity" or "score_sensitivity") averaged over folds and result
+    files (e.g. seeds): fault, magnitude, ratio, std."""
     models = [models] if isinstance(models, str) else list(models)
-    per_fold = pd.DataFrame([f["sensitivity"] for m in models for f in load_results(m)["folds"]])
+    per_fold = pd.DataFrame([f[key] for m in models for f in load_results(m)["folds"]])
     keys = [c.split("|") for c in per_fold.columns]
     return pd.DataFrame({"fault": [k for k, _ in keys], "magnitude": [float(m) for _, m in keys],
                          "ratio": per_fold.mean().to_numpy(), "std": per_fold.std().to_numpy()})
