@@ -1,0 +1,165 @@
+"""OpenCV live demo of the pose engine: webcam or video, click a player to follow, feedback after each shot.
+
+Run from the project root (pose environment):
+    python -m app.pose.live_demo --source 0                        # laptop webcam
+    python -m app.pose.live_demo --source videos/clip.mp4          # a recording, played at real speed
+    python -m app.pose.live_demo --source 0 --model accurate       # yolo11m-pose instead of yolo11n-pose
+
+Mouse: left click = follow that player; right click = back to automatic choice.
+Keys: E = enrol a new player (name and shooting hand are typed in the terminal), P = switch profile
+(auto -> each profile), C = clear the selection, Q = quit. See app/pose/README.md.
+"""
+import argparse
+import textwrap
+import time
+
+import cv2
+import numpy as np
+
+from app.pose import engine
+from courtvision.pose import live
+from courtvision.pose.extract import EDGES
+
+WINDOW = "CourtVision pose - live"
+DISPLAY_WIDTH = 1280
+LINES = list(EDGES) + [(0, 5), (0, 6)]               # body, plus the head drawn from the nose to the shoulders
+COLOURS = {"selected": (0, 200, 255), "shooter": (60, 220, 60), "other": (150, 150, 150)}   # BGR
+TEXT, PANEL, ALERT = (240, 240, 240), (30, 30, 30), (60, 60, 230)
+HELP = "Left click: follow player   Right click / C: automatic   E: enrol   P: profile   Q: quit"
+
+
+def put(image, text, origin, scale=0.55, colour=TEXT, thickness=1):
+    cv2.putText(image, text, origin, cv2.FONT_HERSHEY_SIMPLEX, scale, colour, thickness, cv2.LINE_AA)
+
+
+def panel(image, x1, y1, x2, y2, alpha=0.65):
+    region = image[y1:y2, x1:x2]
+    image[y1:y2, x1:x2] = (region * (1 - alpha) + np.array(PANEL) * alpha).astype(np.uint8)
+
+
+def draw_person(image, keypoints, scale, role):
+    colour, thick = COLOURS[role], (3 if role != "other" else 1)
+    points = keypoints[:, :2] * scale
+    seen = keypoints[:, 2] >= 0.3
+    for i, j in LINES:
+        if seen[i] and seen[j]:
+            cv2.line(image, tuple(points[i].astype(int)), tuple(points[j].astype(int)), colour, thick, cv2.LINE_AA)
+    for i in np.flatnonzero(seen[5:]) + 5:
+        cv2.circle(image, tuple(points[i].astype(int)), 3 if role != "other" else 2, colour, -1, cv2.LINE_AA)
+
+
+def draw_card(image, card):
+    """Score card (bottom right): score, the four phase bars and the feedback sentence."""
+    h, w = image.shape[:2]
+    x1, y1, x2, y2 = w - 480, h - 250, w - 15, h - 40
+    panel(image, x1, y1, x2, y2)
+    put(image, f"{card['player']}: {card['score']:.0f}/100", (x1 + 12, y1 + 30), 0.8, TEXT, 2)
+    for i, (phase, value) in enumerate(card["phases"].items()):
+        y = y1 + 55 + 24 * i
+        put(image, phase, (x1 + 12, y + 12), 0.5)
+        cv2.rectangle(image, (x1 + 140, y), (x1 + 140 + 200, y + 14), (90, 90, 90), 1)
+        cv2.rectangle(image, (x1 + 140, y), (x1 + 140 + int(2 * value), y + 14), (60, 200, 60), -1)
+        put(image, f"{value:.0f}", (x1 + 350, y + 12), 0.5)
+    for i, line in enumerate(textwrap.wrap(card["sentence"], 46)[:3]):
+        put(image, line, (x1 + 12, y1 + 170 + 20 * i), 0.5)
+
+
+def draw(frame, overlay, model_name, display_width=DISPLAY_WIDTH):
+    """The frame with skeletons, status panel, messages and the latest score card."""
+    scale = min(1.0, display_width / frame.shape[1])
+    image = cv2.resize(frame, (int(frame.shape[1] * scale), int(frame.shape[0] * scale)))
+    for track in sorted(overlay["tracks"], key=lambda t: t["role"] != "other", reverse=False):
+        draw_person(image, track["keypoints"], scale, track["role"])
+        if track["role"] == "selected":
+            x1, y1, x2, y2 = (track["box"] * scale).astype(int)
+            cv2.rectangle(image, (x1, y1), (x2, y2), COLOURS["selected"], 1)
+    highlight = overlay.get("highlight")
+    if highlight:
+        track = next((t for t in overlay["tracks"] if t["id"] == highlight["track"]), None)
+        if track is not None:
+            centre = tuple((track["keypoints"][highlight["joint"], :2] * scale).astype(int))
+            cv2.circle(image, centre, 16, (0, 0, 255), 3, cv2.LINE_AA)
+    panel(image, 10, 10, 420, 120)
+    put(image, f"{overlay['fps']:.1f} FPS   model: {model_name}", (20, 35))
+    put(image, f"player: {overlay['player'] or 'no profile (press E to enrol)'}", (20, 60))
+    put(image, f"phase: {overlay['phase']}", (20, 85))
+    put(image, f"following: {overlay['selection']}", (20, 110))
+    if overlay.get("message"):
+        put(image, overlay["message"], (image.shape[1] // 2 - 220, 60), 0.8, ALERT, 2)
+    if overlay.get("card"):
+        draw_card(image, overlay["card"])
+    panel(image, 0, image.shape[0] - 28, image.shape[1], image.shape[0], 0.5)
+    put(image, HELP, (10, image.shape[0] - 9), 0.5)
+    return image, scale
+
+
+def describe(event):
+    kind = event["type"]
+    if kind == "shot_scored":
+        return (f"shot scored: {event['player']} {event['score']:.0f}/100 - {event['sentence']} "
+                f"(feedback {event['stream_delay_s']:.2f} s after release, compute {event['compute_ms']:.0f} ms)")
+    if kind == "release":
+        return f"release at {event['time']:.2f} s ({event['side']} arm, elbow {event['elbow']:.0f} deg)"
+    return f"{kind}: " + ", ".join(f"{k}={v}" for k, v in event.items() if k not in ("type", "window"))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--source", default="0", help="webcam index, video file or stream URL")
+    parser.add_argument("--model", default="lite", choices=list(engine.DETECTORS))
+    parser.add_argument("--imgsz", type=int, default=None, help="detector input size (default per model)")
+    parser.add_argument("--profiles-dir", default=str(engine.PROFILES_DIR))
+    args = parser.parse_args()
+
+    detector = engine.PoseDetector(args.model, imgsz=args.imgsz)
+    eng = engine.Engine(detector=detector, store=engine.ProfileStore(args.profiles_dir))
+    source = engine.FrameSource(args.source)
+    print(f"Source: {args.source} ({source.fps:.0f} fps)  model: {detector.name}  profiles: {sorted(eng.profiles) or 'none'}")
+    print(HELP)
+    view = {"scale": 1.0}
+
+    def on_mouse(event, x, y, flags, param):
+        if event == cv2.EVENT_LBUTTONDOWN:
+            chosen = eng.select_player(x / view["scale"], y / view["scale"])
+            print("following player track", chosen if chosen is not None else "(nobody in view)")
+        elif event == cv2.EVENT_RBUTTONDOWN:
+            eng.clear_selection()
+            print("automatic player choice")
+
+    cv2.namedWindow(WINDOW, cv2.WINDOW_NORMAL)
+    cv2.setMouseCallback(WINDOW, on_mouse)
+    started = time.perf_counter()
+    try:
+        for frame, timestamp in source:
+            result = eng.process(frame, timestamp)
+            for event in result.events:
+                print(describe(event))
+            image, view["scale"] = draw(frame, result.overlay, detector.name)
+            cv2.imshow(WINDOW, image)
+            key = cv2.waitKey(1) & 0xFF
+            if key in (ord("q"), ord("Q"), 27):
+                break
+            if key in (ord("c"), ord("C")):
+                eng.clear_selection()
+                print("automatic player choice")
+            elif key in (ord("p"), ord("P")):
+                print("scoring mode:", eng.cycle_profile() or "no profiles yet (press E to enrol)")
+            elif key in (ord("e"), ord("E")):
+                name = input("Player name: ").strip() or "player"
+                hand = input("Shooting hand [right/left]: ").strip().lower() or "right"
+                if hand not in ("right", "left"):
+                    print("Hand must be right or left; enrolment not started.")
+                    continue
+                print(describe(eng.start_enrolment(name, hand)) + " - take the shots now")
+            if cv2.getWindowProperty(WINDOW, cv2.WND_PROP_VISIBLE) < 1:
+                break
+    finally:
+        source.close()
+        cv2.destroyAllWindows()
+    elapsed = time.perf_counter() - started
+    print(f"{source.frames} frames processed in {elapsed:.0f} s ({source.frames / max(elapsed, 1e-6):.1f} fps), "
+          f"{source.dropped} dropped to keep real speed")
+
+
+if __name__ == "__main__":
+    main()
