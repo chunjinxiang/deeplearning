@@ -1,0 +1,18 @@
+{
+  "source": "TrackID3x3",
+  "source_file": "IMG_0104.MOV",
+  "source_url": "https://drive.google.com/file/d/1B4WgkrIrPaIe-kIRd5Kq8XouUmezolL_/view",
+  "source_size_bytes": 1421638793,
+  "selection_start_seconds": 0,
+  "selection_duration_seconds": 60,
+  "selection_reason": "First 60 seconds selected for visual suitability review, before outcome labels or predictions",
+  "file": "outdoor_IMG_0104_first60s.mp4",
+  "sha256": "120d4d25ea8e97a7e225e7ece460be0dbc6a14c6b678dc56a50419e73d9ac062",
+  "fps": 29.97002997002997,
+  "decoded_frames": 1799,
+  "width": 3840,
+  "height": 2160,
+  "license": "CC BY 4.0 per TrackID3x3 README",
+  "transform": "Trim first 60 seconds; H.264 CRF 18; original frame dimensions; no audio",
+  "status": "inspection_only_no_outcome_labels_no_split_assignment"
+}
