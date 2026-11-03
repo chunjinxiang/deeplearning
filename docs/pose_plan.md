@@ -50,6 +50,19 @@ models (v1, CNN variants, v2, comparator) stay in `pose_02` as weaker attempts w
 | Both | 3D lifter trained on more data |
 | Neither | Keep the task 10 freeze |
 
+Task 10b Part A results (`pose_02` section 6):
+- Data scaling: v2 is flat (0.719-0.722 fixed, 0.583-0.586 random from 1 player to all 3); B2
+  rises only slightly at full data (+0.014 fixed, +0.010 random).
+- 3D oracle (leave-one-fault-type-out): B2-3D 0.882 without noise, but 0.794 / 0.709 / 0.632 / 0.589
+  with i.i.d. noise of 0.02 / 0.05 / 0.10 / 0.15 torso lengths; B5-kNN-3D 0.821, 0.748 at 0.05.
+- Read strictly, the table gives "neither". Because real lifting errors are smooth over time and
+  consistent per player (and may cancel against the player's references, which go through the
+  same lifter), **one time-boxed lifter test** (about 4 h) measures the real effect.
+
+ADOPT rule for the lifter test: lifting joins the final system if B2-lifted or B5-kNN-lifted beats
+B2-2D on random cameras for at least 4 of 5 players, and is not more than 0.02 below B2-2D on the
+fixed camera. **If the rule fails, the task 10 freeze becomes final.**
+
 ## Remaining tasks (in order)
 
 Decision after task 9: all deep models so far learned without seeing a fault, and better features
