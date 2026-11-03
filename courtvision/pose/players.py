@@ -45,6 +45,39 @@ def hue_order(hues):
     return (np.asarray(hues, float) + 30) % 180
 
 
+def hue_angle_distance(a, b):
+    """Distance on the hue circle, in OpenCV hue units (0-90)."""
+    difference = np.abs(np.asarray(a, float) - np.asarray(b, float)) % 180
+    return np.minimum(difference, 180 - difference)
+
+
+def circular_mean_hue(hues):
+    angle = np.radians(np.asarray(hues, float) * 2)
+    return (np.degrees(np.arctan2(np.sin(angle).mean(), np.cos(angle).mean())) / 2) % 180
+
+
+def assign_players(hues, reference_hues=()):
+    """Hue-based player and a confidence for each hue (no manual check).
+
+    The two-cluster split (``propose_players``) runs on ``reference_hues`` (e.g. shots with confirmed
+    labels) together with ``hues``, so the clusters are anchored by known shots. Confidence is
+    1 - d_near / (d_near + d_far) from the two cluster centres: 0.5 means halfway, 1 means at a centre.
+    Returns (labels, confidence, centres {player: hue}); NaN hues get "" and NaN confidence.
+    """
+    hues = np.asarray(hues, float)
+    combined = np.concatenate([np.asarray(reference_hues, float), hues])
+    labels = propose_players(combined)
+    centres = {player: circular_mean_hue(combined[(labels == player) & np.isfinite(combined)])
+               for player in ("red", "navy")}
+    mine = labels[len(combined) - len(hues):]
+    to_red, to_navy = hue_angle_distance(hues, centres["red"]), hue_angle_distance(hues, centres["navy"])
+    near = np.where(mine == "red", to_red, to_navy)
+    far = np.where(mine == "red", to_navy, to_red)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        confidence = np.where(np.isfinite(hues), 1 - near / (near + far), np.nan)
+    return mine, confidence, centres
+
+
 def torso_crop(video, frame_index, keypoints, capture_cache):
     capture = capture_cache.setdefault(video, cv2.VideoCapture(str(ROOT / video)))
     capture.set(cv2.CAP_PROP_POS_FRAMES, frame_index)

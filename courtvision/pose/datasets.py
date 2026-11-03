@@ -51,12 +51,12 @@ def to_feet(sequence, torso_ft, hip_height_ft):
     return sequence * torso_ft + [0.0, 0.0, hip_height_ft]
 
 
-def own_sequence(shot, offset=OWN_RELEASE_OFFSET):
+def own_sequence(shot, offset=OWN_RELEASE_OFFSET, keypoints_dir=KEYPOINTS):
     """(normalised [48, 17, 3], info) for a shot-index row, or (None, rejection reason)."""
     hand = KNOWN_HAND.get(shot.player_id)
     if hand is None:
         return None, "no confirmed player_id"
-    data = np.load(KEYPOINTS / f"{shot.shot_uid}.npz")
+    data = np.load(keypoints_dir / f"{shot.shot_uid}.npz")
     frames, times = data["frame_indices"], data["times"]
     found = release.own_shot_release(frames, times, data["keypoints"], shot.start_frame, shot.end_frame)
     if not found.found:

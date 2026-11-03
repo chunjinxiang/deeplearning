@@ -15,6 +15,91 @@ own form. For every new shot it outputs:
 Basketball is the main application. Rehabilitation exercise data is used only as
 **scalability evidence**: the same model on a different domain. No medical claims.
 
+## Status (2 Nov)
+
+- `pose_01` (data, EDA, preprocessing, fault injection) is done.
+- `pose_02` baselines are done; the best is B2 (PCA + Mahalanobis): mean AUC 0.830 fixed camera,
+  0.765 random cameras.
+- v1 (temporal CNN, multi-view NT-Xent) failed: it ignores the arms (AUC 0.50 on elbow flare,
+  guide-hand push and short follow-through) and is well below B2. Objective fixes (task 8) raised
+  the CNN to 0.636 fixed but not on random cameras.
+- Task 9: v2 (spatio-temporal transformer, masked motion modelling) with dense per-token
+  Mahalanobis scoring reached 0.724 fixed / 0.586 random, 0 of 5 players better than B2. On the
+  fixed camera this equals B5, the same dense scoring on raw coordinates (0.723), so the learned
+  features add almost nothing. The deviation map localises above chance on the fixed camera
+  (top token on an affected joint 72% vs 37% chance) but not on random cameras.
+- Task 10: the comparator, trained on 4 synthetic fault types and tested on the held-out 5th
+  (leave-one-fault-type-out x leave-one-player-out), scored 0.613 fixed / 0.533 random mean AUC
+  over the held-out faults, 0 of 5 players better than B2 (0.809 / 0.744 on the same query sets).
+  It learns the fault types it is trained on but does not generalise to unseen ones.
+
+**Decision (task 10): pose modelling is frozen.** B2 (PCA + Mahalanobis) is the scoring model and
+B5-kNN (dense per-token kNN on raw 2D coordinates) is the localiser for the deviation map. The deep
+models (v1, CNN variants, v2, comparator) stay in `pose_02` as weaker attempts with their results.
+
+**Reopened for two cheap checks (task 10b).** Before the freeze is final, two checks choose between
+"stay 2D with more data", "3D lifting", both, or the task 10 freeze:
+- Data scaling: learning curves of v2 and B2 with 1, 2 or 3 training players and half vs all trials.
+- 3D oracle: B2 and B5-kNN on the true SPL 3D sequences (canonical frame), leave-one-fault-type-out
+  on the same queries as task 10, with added 3D noise of 0.02-0.15 torso lengths.
+
+| Result | Decision |
+|---|---|
+| Curve rising + 3D gain small | Stay 2D, add data for pre-training |
+| Curve flat + 3D gain >= 0.05 over B2-2D random (0.744) and still above 0.744 at 0.05 noise | Build the 3D lifter |
+| Both | 3D lifter trained on more data |
+| Neither | Keep the task 10 freeze |
+
+Task 10b Part A results (`pose_02` section 6):
+- Data scaling: v2 is flat (0.719-0.722 fixed, 0.583-0.586 random from 1 player to all 3); B2
+  rises only slightly at full data (+0.014 fixed, +0.010 random).
+- 3D oracle (leave-one-fault-type-out): B2-3D 0.882 without noise, but 0.794 / 0.709 / 0.632 / 0.589
+  with i.i.d. noise of 0.02 / 0.05 / 0.10 / 0.15 torso lengths; B5-kNN-3D 0.821, 0.748 at 0.05.
+- Read strictly, the table gives "neither". Because real lifting errors are smooth over time and
+  consistent per player (and may cancel against the player's references, which go through the
+  same lifter), **one time-boxed lifter test** (about 4 h) measures the real effect.
+
+ADOPT rule for the lifter test: lifting joins the final system if B2-lifted or B5-kNN-lifted beats
+B2-2D on random cameras for at least 4 of 5 players, and is not more than 0.02 below B2-2D on the
+fixed camera. **If the rule fails, the task 10 freeze becomes final.**
+
+Task 10b Part B result (`pose_02` section 6.1): a minimal lifter (v2 encoder + per-token 3D head,
+SPL only) reached MPJPE 0.127 torso lengths (6.5 cm; PA-MPJPE 4.4 cm) under random cameras. Its
+errors are smooth (lag-1 autocorrelation 0.99) and mostly constant per player (82% of the error
+energy), unlike i.i.d. noise, but downstream it lost: B2-lifted 0.728 fixed / 0.657 random and
+B5-kNN-lifted 0.630 / 0.578, below B2-2D for 5 of 5 players on both cameras. The ADOPT rule fails.
+
+**Final decision (task 10b): the task 10 freeze is final.** B2 (2D, PCA + Mahalanobis) gives the
+score and B5-kNN (2D, dense per-token kNN) gives the deviation map. No 3D lifting in the final system.
+
+## Remaining tasks (in order)
+
+Decision after task 9: all deep models so far learned without seeing a fault, and better features
+did not help. The comparator (trained on synthetic faults, tested only on held-out fault types) is
+brought forward. Own-footage adaptation and Basketball-51 pre-training are postponed.
+
+10. Comparator (leave-one-fault-type-out x leave-one-player-out). Done: below B2.
+11. Decision point: **if the comparator does not beat B2 on held-out fault types, modelling is
+    frozen: B2 for the score, the best localiser for the deviation map.** Done: frozen with B2 for
+    the score and B5-kNN for the map.
+10b. Data-scaling and 3D oracle checks (above), then the owner's decision from the table. Done:
+    one time-boxed lifter test; the ADOPT rule failed, so the task 10 freeze is final.
+12. Live webcam pipeline.
+13. Tuning + Lite distillation.
+14. `pose_03` final evaluation.
+15. Rehab scalability.
+16. ONNX export + app integration.
+
+Postponed: pre-training + own-footage adaptation, Basketball-51 pre-training ablation.
+Tier 3 if ahead: phone camera.
+
+## Identity
+
+Identity works for any player through **enrolment**: 5-10 shots make a player profile; a new shot
+is assigned to the nearest profile; a shot too far from every profile is reported as
+"unknown player". Red and navy are only the players in our own dataset; shirt colour was only a
+labelling shortcut and is never a model input.
+
 ## Evidence that shapes the design (linear probe, 30 Oct, all 583 SPL trials)
 
 - Pose identifies the shooter with 97-99.5% accuracy, even from 1-10 reference shots.
@@ -30,7 +115,9 @@ Basketball is the main application. Rehabilitation exercise data is used only as
 |---|---|---|
 | SPL Open Data, commit `a3f9cffbde917b1e1747cedd6ec25dfab18c6051` | 5 shooters, 583 free throws, 3D joints (feet), ball xyz until just after release, `result`, `entry_angle`, `landing_x/y`. P0001: 2024-08-28 (125, 30 fps) and 2025-12-18 (88, 60 fps). P0002-P0005: 2025-12-18 (93/90/89/98, 60 fps) | Main training and leave-one-player-out evaluation |
 | Own footage, about 1 hour | About 400-500 shots, 2 players: red (right-handed), navy (left-handed). 4K, 30 fps | Real 2D domain; adaptation; own-footage tests |
-| Rehab-Pile (UI-PRMD first; one more dataset only if time allows) | Correct/incorrect repetitions, quality scores | Scalability evidence |
+| Unlabelled own shots | Shots found by the pose-only shot detector in the full recordings (`IMG_3110.MOV`, `IMG_3111.MOV`), excluding the time ranges of labelled clips (± 2 s). Player from torso hue; no outcome. Listed in `data/pose/unlabelled_index.csv` | Self-supervised pre-training and adaptation only; **never** for outcome or make/miss analysis |
+| Rehab-Pile (UI-PRMD first; one more dataset only if time allows) | Correct/incorrect repetitions, quality scores | Scalability evidence (Tier 2) |
+| Basketball-51 (NBA broadcast, many players, jump shots) | Pose-extracted 2- and 3-point clips | Planned Tier 2 experiment after the Tier 1 transformer works: self-supervised pre-training only, run as an ablation (pre-training with vs without it) |
 
 Rules:
 - Raw data lives in `data/raw/` (git-ignored). Commit only small manifests, splits and
@@ -38,9 +125,19 @@ Rules:
 - Always use the trial's real `time` values (frame rates differ between sessions).
 - Splits are by **player** (leave-one-player-out), never random by trial. Fit normalisation on
   training players only.
+- Own-footage split (`data/pose/splits_own.json`): **own test** = the training-eligible shots of
+  `same_session_holdout_v1` and `practice_mlp_test_v1` (the clips the shooting side also uses as
+  test; IMG_3111 1020-1200 s and IMG_3110 375-555 s). **Own adaptation** = all other
+  training-eligible labelled shots plus the mined unlabelled shots, excluding anything inside the
+  test clips' time ranges (± 2 s). The own test is used only for final own-footage results, never
+  for decisions.
 - Shot windows and outcomes for own footage come from the shooting pipeline via a shared CSV
   (`data/pose/shot_index.csv`: video, start/end frame, release frame, outcome, outcome source,
   shooter box). Pose code reads only that file.
+- Shooter from ball: the `shooter_box` and `release_frame` columns of `shot_index.csv` are to be
+  filled by the shooting pipeline's ball detection when available. Pose code uses them when
+  present and falls back to pose-only shooter tracking and release detection otherwise (the live
+  no-ball demo).
 
 ## Representation
 
@@ -65,6 +162,25 @@ Rules:
 The progression in `pose_02` must be visible: baselines → simple deep model (1D CNN or GRU) →
 transformer → pre-training → comparator → tuning.
 
+## Dashboard models
+
+The dashboard offers three pose options. Each has an info card showing parameters, model size,
+measured speed (pose estimator + model, on the deployment hardware) and accuracy from the
+leave-one-player-out evaluation. Cards are filled in only from measured results.
+
+| Option | Pose estimator | Model | Use |
+|---|---|---|---|
+| **Baseline** | yolo11m-pose | DTW on joint angles (no deep learning) | Reference point; explains what learning adds |
+| **Accurate** | yolo11m-pose | Transformer encoder + comparator (above) | Best accuracy; GPU |
+| **Lite** | yolo11n-pose | Smaller transformer (2-3 blocks, width 64) trained by knowledge distillation from Accurate, exported to ONNX INT8 | CPU cloud deployment; phone if time allows |
+
+Info card fields: parameters, size on disk, frames per second and latency after release,
+fault-detection AUC, identity accuracy, and the evaluation split they come from.
+
+After the task 10 decision the model column above is superseded: the score comes from B2 and the
+deviation map from B5-kNN (both with no deep learning); the transformer and comparator rows describe
+the original plan and are not deployed.
+
 ## Training
 
 - Self-supervised pre-training: masked motion modelling (mask about 40% of joint-frames;
@@ -72,7 +188,9 @@ transformer → pre-training → comparator → tuning.
   3D trial are positives, NT-Xent).
 - Synthetic fault injection on 3D before projection: elbow flare, reduced knee bend, short
   follow-through, timing shift, guide-hand push. Each has a magnitude. **Bone lengths must stay
-  within 2%** so the model cannot detect faults from artifacts.
+  within 2%** so the model cannot detect faults from artifacts. Timing-shift magnitudes are
+  28 / 55 / 83 / 111 ms (early or late), multiples of the 48-frame grid step (27.7 ms), so the
+  requested shift is exactly representable.
 - Comparator losses: fault type (cross-entropy), deviation map (BCE), ranking loss (bigger fault
   → worse score), real labels where available (rehab).
 - AdamW, lr 3e-4, warm-up + cosine, weight decay 0.05, early stopping on a held-out validation
@@ -86,6 +204,7 @@ transformer → pre-training → comparator → tuning.
 | Fault localisation (joint group, phase) | Well above chance; aim > 70% |
 | Rehab, human-labelled | AUC > 0.7 without rehab training; close to published ~75% after fine-tuning |
 | Enrolment with 5 shots (identity) | ≥ 97% |
+| Unknown-player (open-set) detection, `pose_03`: a held-out player's shots vs the enrolled profiles | Report AUC of "unknown" vs "enrolled" |
 | View invariance (same-trial retrieval across cameras) | > 90% top-1 |
 | Own footage: first half reference vs second half | No large drift; injected 2D faults still flagged |
 | Make/miss from pose | Report honestly (expected 0.5-0.6) |
@@ -93,6 +212,13 @@ transformer → pre-training → comparator → tuning.
 
 Baselines on identical splits: joint angles + DTW, PCA + logistic regression (linear probe),
 the old conv autoencoder. Sanity checks: shuffled labels drop to chance; no player leakage.
+
+Models trained without faults (v1, v2, pre-training) are evaluated on all faults. Any model trained
+on injected faults (the comparator) is evaluated leave-one-fault-type-out: trained on 4 fault
+types, tested on the held-out one.
+
+Success framing: if no deep model beats B2 on the fixed camera, report that honestly and build the
+case on random cameras, fault localisation, unknown-player detection, live use and rehab transfer.
 
 ## Tiers
 
