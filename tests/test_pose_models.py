@@ -132,6 +132,17 @@ class ScorerTests(unittest.TestCase):
         self.assertEqual((variant.config.batching, variant.config.objective), ("single_player", "masked"))
         self.assertEqual(models.EncoderScorer.from_variant("v1-tcnn-lid0", seed=0).name, "v1-tcnn-lid0-seed0")
 
+    def test_fold_comes_from_the_validation_player(self):
+        import pandas as pd
+
+        class Validation:
+            player = "P0004"                                                   # validation player of fold 2
+
+        scorer = models.EncoderScorer(seed=0, device="cpu", reuse=True, run_name="v2-stt-nce0-players1")
+        scorer.load = lambda run_dir: run_dir
+        run_dir = scorer.fit(None, pd.DataFrame({"participant": ["P0001"], "row": [0]}), validation=Validation())
+        self.assertEqual(run_dir.parts[-3:], ("v2-stt-nce0-players1", "fold2", "seed0"))
+
     def test_reuse_loads_checkpoint_and_training_time(self):
         import tempfile
         from pathlib import Path

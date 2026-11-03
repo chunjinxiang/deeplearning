@@ -59,21 +59,23 @@ def top_mean(maps, fraction=TOP):
 
 
 class RawTokens:
-    """B5 features: the raw normalised (x, y) of each joint-frame."""
+    """B5 features: the raw normalised coordinates of each joint-frame (every channel but the last, the
+    visibility: x, y for 2D views; x, y, z for the 3D oracle)."""
     parameters = 0
 
     def fit(self, train_sequences, metadata, validation=None):
         return self
 
     def tokens(self, sequences):
-        return np.nan_to_num(np.asarray(sequences, np.float32)[..., :2])
+        return np.nan_to_num(np.asarray(sequences, np.float32)[..., :-1])
 
 
 class EncoderTokens:
     """v2 features: token features of a trained ``models`` encoder (trained per fold, or loaded with reuse)."""
 
-    def __init__(self, variant, seed=0, reuse=False, device=None):
-        self.encoder = models.EncoderScorer.from_variant(variant, seed, "cosine", reuse=reuse, device=device)
+    def __init__(self, variant, seed=0, reuse=False, device=None, run_name=None):
+        self.encoder = models.EncoderScorer.from_variant(variant, seed, "cosine", reuse=reuse, device=device,
+                                                         run_name=run_name)
         self.training_seed = seed
 
     def fit(self, train_sequences, metadata, validation=None):
@@ -159,7 +161,7 @@ class DenseScorer(evaluate.Scorer):
     @staticmethod
     def visible(sequences):
         sequences = np.asarray(sequences)
-        return ~np.isnan(sequences[..., :2]).any(axis=-1) & (np.nan_to_num(sequences[..., 2]) > 0)
+        return ~np.isnan(sequences[..., :-1]).any(axis=-1) & (np.nan_to_num(sequences[..., -1]) > 0)
 
     def deviation_map(self, queries, references):
         """[N, 48, 17] deviation of every query token from the references at the same joint and nearby frames."""
@@ -203,9 +205,10 @@ class DenseScorer(evaluate.Scorer):
         return int(self.features.parameters)
 
 
-def v2_scorer(variant, seed, method="mahalanobis", reuse=False, device=None):
-    return DenseScorer(EncoderTokens(variant, seed, reuse, device), method,
-                       name=f"{variant}-{METHODS[method]}-seed{seed}")
+def v2_scorer(variant, seed, method="mahalanobis", reuse=False, device=None, run_name=None):
+    """v2 tokens with dense scoring; ``run_name`` (default: the variant) names the run directory and result."""
+    return DenseScorer(EncoderTokens(variant, seed, reuse, device, run_name), method,
+                       name=f"{run_name or variant}-{METHODS[method]}-seed{seed}")
 
 
 def raw_scorer(method="mahalanobis"):

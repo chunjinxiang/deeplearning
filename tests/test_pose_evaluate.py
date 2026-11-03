@@ -83,6 +83,62 @@ class SensitivityTests(unittest.TestCase):
             self.assertAlmostEqual(value, ratios[key])
 
 
+class CheckTests(unittest.TestCase):
+    """Task 10b: reduced training sets and the canonical-3D protocol."""
+
+    def test_training_subset(self):
+        _, metadata = synthetic_spl(per_player=10)
+        metadata = pd.concat([metadata, metadata.assign(participant="P0003"), metadata.assign(participant="P0004")],
+                             ignore_index=True)
+        fold = {"train": ["P0004", "P0002", "P0003"], "validation": ["P0001"], "test": ["P0005"]}
+        one = evaluate.training_subset(fold, metadata, players=1)
+        self.assertEqual(set(metadata.participant[one]), {"P0002"})              # lowest ID first
+        two = evaluate.training_subset(fold, metadata, players=2)
+        self.assertEqual(set(metadata.participant[two]), {"P0002", "P0003"})
+        half = evaluate.training_subset(fold, metadata, fraction=0.5)
+        self.assertEqual(metadata.participant[half].value_counts().to_dict(), {"P0002": 5, "P0003": 10, "P0004": 10})
+        self.assertEqual(half, evaluate.training_subset(fold, metadata, fraction=0.5))            # seeded
+        self.assertNotEqual(half, evaluate.training_subset(fold, metadata, fraction=0.5, seed=1))
+        self.assertFalse(set(metadata.participant[evaluate.training_subset(fold, metadata)]) & {"P0001", "P0005"})
+
+    def test_training_data_rows(self):
+        spl = synthetic_spl()
+        rows = [0, 3, 5]
+        views, meta = evaluate.training_data(["P0001"], spl, rows=rows, views=2)
+        self.assertEqual(len(views), 6)
+        self.assertEqual(sorted(meta.row.unique()), rows)
+
+    def test_protocol_3d_matches_the_2d_protocol(self):
+        sequences, metadata = synthetic_spl()
+        flat = evaluate.build_protocol(sequences, metadata, "P0001", "fixed", 0, MAGNITUDES)
+        deep = evaluate.protocol_3d("P0001", (sequences, metadata), 0, magnitudes=MAGNITUDES)
+        self.assertEqual(deep.reference_trials, flat.reference_trials)
+        pd.testing.assert_frame_equal(deep.info, flat.info)
+        self.assertEqual(deep.queries.shape[1:], (48, 17, 4))
+        np.testing.assert_array_equal(deep.queries[..., 3], 1.0)
+        clean = (deep.info.fault == "clean").to_numpy()
+        np.testing.assert_allclose(deep.queries[clean][0][..., :3], sequences[deep.info.base[clean].iloc[0]])
+        noisy = evaluate.protocol_3d("P0001", (sequences, metadata), 0, noise=0.05, magnitudes=MAGNITUDES)
+        again = evaluate.protocol_3d("P0001", (sequences, metadata), 0, noise=0.05, magnitudes=MAGNITUDES)
+        np.testing.assert_array_equal(noisy.queries, again.queries)                                  # seeded
+        difference = noisy.queries[..., :3] - deep.queries[..., :3]
+        self.assertAlmostEqual(float(difference.std()), 0.05, delta=0.005)
+        np.testing.assert_array_equal(noisy.queries[..., 3], 1.0)
+
+    def test_b2_and_b5_use_three_coordinates_on_3d_input(self):
+        from courtvision.pose import baselines, dense
+        sequences, metadata = synthetic_spl()
+        deep = evaluate.protocol_3d("P0001", (sequences, metadata), 0, magnitudes=MAGNITUDES)
+        b2 = baselines.PCAMahalanobis()
+        b2.candidates = (3, 5)                                                 # no validation: the 2nd is used
+        b2.fit(deep.queries, metadata.iloc[:len(deep.queries)])
+        self.assertEqual(b2.parameters, 5 * 48 * 17 * 3 + 48 * 17 * 3)
+        self.assertEqual(b2.score(deep.queries, deep.references).shape, (len(deep.queries),))
+        maps = dense.raw_scorer("knn").deviation_map(deep.queries, deep.references)
+        self.assertEqual(maps.shape, (len(deep.queries), 48, 17))
+        self.assertTrue(np.isfinite(maps).all())
+
+
 class LeaveOneFaultOutTests(unittest.TestCase):
     def test_restrict_keeps_clean_and_the_chosen_faults(self):
         sequences, metadata = synthetic_spl()

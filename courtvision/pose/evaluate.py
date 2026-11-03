@@ -45,6 +45,10 @@ is fitted without that fault type (its validation protocol is restricted to the 
 then tested on the test player's protocol restricted to clean + the held-out type (k = 10, both
 cameras). Localisation thresholds also come from the validation player's other 4 fault types.
 
+Checks (task 10b): ``training_subset`` restricts a fold's training data (fewer players or trials)
+for learning curves; ``protocol_3d`` is the same protocol on the canonical SPL 3D sequences (no
+camera; optional Gaussian noise in torso lengths) for the 3D oracle.
+
 Own footage has a separate split (``data/pose/splits_own.json``, ``build_own_split``): the own
 test set is used only for final own-footage results, never for decisions.
 
@@ -203,17 +207,89 @@ def cached_protocol(player, condition, spl=None, seed=SEED):
     return protocol
 
 
-def training_data(players, spl=None, seed=SEED, views=TRAIN_VIEWS):
-    """2D views of the given players' clean shots (``views`` seeded random cameras each)."""
+def training_data(players, spl=None, seed=SEED, views=TRAIN_VIEWS, rows=None):
+    """2D views of the given players' clean shots (``views`` seeded random cameras each); ``rows``
+    optionally keeps only those SPL trial indices. ``row`` in the metadata is the SPL trial index."""
     sequences, metadata = spl or load_spl()
-    rows = metadata[metadata.participant.isin(players)]
+    chosen = metadata[metadata.participant.isin(players)]
+    if rows is not None:
+        chosen = chosen[chosen.index.isin(rows)]
     out, meta = [], []
-    for i, row in rows.iterrows():
+    for i, row in chosen.iterrows():
         for v in range(views):
             out.append(view(sequences[i], row, shot_camera(i, seed, view=v + 1)))
             meta.append({"participant": row["participant"], "trial_id": row["trial_id"], "view": v,
-                         "result": row["result"]})
+                         "result": row["result"], "row": int(i)})
     return np.array(out), pd.DataFrame(meta)
+
+
+def training_subset(fold, metadata, players=None, fraction=1.0, seed=SEED):
+    """SPL trial indices of a reduced training set: the first ``players`` training players by participant
+    ID, and a seeded random ``fraction`` of each player's trials."""
+    chosen = sorted(fold["train"])[:players]
+    rows = []
+    for player in chosen:
+        mine = metadata.index[metadata.participant == player].to_numpy()
+        keep = int(round(fraction * len(mine)))
+        rows += sorted(np.random.default_rng([seed, player_number(player)]).permutation(mine)[:keep].tolist())
+    return sorted(rows)
+
+
+def protocol_3d(player, spl=None, seed=SEED, noise=0.0, magnitudes=None):
+    """``build_protocol`` on the canonical 3D sequences themselves (no camera): queries and references
+    [n, 48, 17, 4] = (x, y, z, visibility 1) in torso lengths, hip-centred at release, facing +y. The
+    reference trials, query bases and faults are the same as in the 2D protocols. ``noise``: Gaussian
+    noise (torso lengths) added independently to every query and reference, seeded by player and noise."""
+    path = PROTOCOL_CACHE / f"{player}_3d_seed{seed}.npz"
+    if magnitudes is None and path.exists():
+        data = np.load(path)
+        info = pd.DataFrame({k[5:]: data[k] for k in data.files if k.startswith("info_")})
+        protocol = Protocol(player, "3d", data["references"], data["queries"], info, data["reference_trials"].tolist())
+    else:
+        sequences, metadata = spl or load_spl()
+        magnitudes = magnitudes or faults.MAGNITUDES
+        mine = metadata[metadata.participant == player]
+        order = mine.index.to_numpy()[reference_order(len(mine), player, seed)]
+        reference_rows, query_rows = order[:MAX_K], order[MAX_K:]
+
+        def with_visibility(sequence):
+            return np.concatenate([sequence, np.ones(sequence.shape[:-1] + (1,))], axis=-1)
+
+        references = np.array([with_visibility(sequences[i]) for i in reference_rows])
+        queries, info = [], []
+        for base in query_rows:
+            row = metadata.loc[base]
+            variants = [("clean", 0.0, sequences[base])]
+            for kind, values in magnitudes.items():
+                for magnitude in values:
+                    if magnitude != 0:
+                        variants.append((kind, magnitude, faults.inject(sequences[base], kind, magnitude,
+                                                                        torso_cm=row["torso_ft"] * 30.48)[0]))
+            for kind, magnitude, sequence in variants:
+                queries.append(with_visibility(sequence))
+                info.append({"base": int(base), "trial_id": row["trial_id"], "fault": kind,
+                             "magnitude": float(magnitude), "result": row["result"]})
+        protocol = Protocol(player, "3d", references, np.array(queries), pd.DataFrame(info),
+                            [int(i) for i in reference_rows])
+        if magnitudes is faults.MAGNITUDES:
+            PROTOCOL_CACHE.mkdir(parents=True, exist_ok=True)
+            np.savez_compressed(path, references=protocol.references.astype(np.float32),
+                                queries=protocol.queries.astype(np.float32),
+                                reference_trials=np.array(protocol.reference_trials),
+                                **{f"info_{c}": (protocol.info[c].to_numpy(dtype=str) if protocol.info[c].dtype == object
+                                                 else protocol.info[c].to_numpy()) for c in protocol.info.columns})
+    if noise:
+        rng = np.random.default_rng([seed, player_number(player), int(round(noise * 1000))])
+        protocol.references = add_noise(protocol.references, noise, rng)
+        protocol.queries = add_noise(protocol.queries, noise, rng)
+    return protocol
+
+
+def add_noise(sequences, noise, rng):
+    """Gaussian noise (std ``noise``) on the coordinates (all channels but the last, the visibility)."""
+    out = np.array(sequences, float)
+    out[..., :-1] += rng.normal(0.0, noise, out[..., :-1].shape)
+    return out
 
 
 # ---------------------------------------------------------------- metrics
@@ -410,8 +486,11 @@ def localisation_summary(cells):
 
 # ---------------------------------------------------------------- running a model
 
-def evaluate(scorer, conditions=CONDITIONS, ks=KS, seed=SEED, n_bootstrap=BOOTSTRAP, log=print):
-    """Fit and score ``scorer`` on every fold; save the results JSON and summary rows."""
+def evaluate(scorer, conditions=CONDITIONS, ks=KS, seed=SEED, n_bootstrap=BOOTSTRAP, log=print, train_rows=None):
+    """Fit and score ``scorer`` on every fold; save the results JSON and summary rows.
+
+    ``train_rows(fold, metadata)`` optionally restricts each fold's training trials (learning curves).
+    """
     splits = json.loads(datasets.SPLITS.read_text(encoding="utf-8"))
     spl = load_spl()
     players = sorted(splits["trials_per_participant"])
@@ -420,12 +499,14 @@ def evaluate(scorer, conditions=CONDITIONS, ks=KS, seed=SEED, n_bootstrap=BOOTST
     fold_records = []
     for fold in splits["folds"]:
         started = time.perf_counter()
-        train, train_meta = training_data(fold["train"], spl, seed)
+        train, train_meta = training_data(fold["train"], spl, seed,
+                                          rows=train_rows(fold, spl[1]) if train_rows else None)
         validation = cached_protocol(fold["validation"][0], "fixed", spl, seed)
         tic = time.perf_counter()
         scorer.fit(train, train_meta, validation=validation)
         test = fold["test"][0]
         record = {"fold": fold["fold"], "test": test, "fit_seconds": time.perf_counter() - tic,
+                  "train_players": sorted(train_meta.participant.unique()), "train_trials": int(train_meta.row.nunique()),
                   **getattr(scorer, "fold_info", {})}
         record["validation_auc"] = {}
         for condition in conditions:
@@ -566,7 +647,7 @@ def restrict(protocol, kinds):
 
 
 def lofo_evaluate(name, fit_scorer, held_out_faults=None, conditions=CONDITIONS, seed=SEED, n_bootstrap=BOOTSTRAP,
-                  log=print, extra=None, folds=None):
+                  log=print, extra=None, folds=None, protocols=None):
     """Leave-one-fault-type-out x leave-one-player-out evaluation of one model.
 
     ``fit_scorer(fold, held_out, spl, validation)`` returns a scorer fitted for that player fold without
@@ -574,10 +655,12 @@ def lofo_evaluate(name, fit_scorer, held_out_faults=None, conditions=CONDITIONS,
     other fault types (for any tuning). ``folds``: fold ids to run (default: all). Also records, per
     fold, the mean AUC on the test player's other ("seen") fault types: for a model trained on faults
     this is its in-distribution AUC, so seen minus held-out is the generalisation gap. Saves
-    outputs/pose/results/lofo/<name>.json and rows in data/pose/results_lofo.csv.
+    outputs/pose/results/lofo/<name>.json and rows in data/pose/results_lofo.csv. ``protocols(player,
+    condition, spl, seed)`` supplies the protocols (default: the cached 2D ones; e.g. ``protocol_3d``).
     """
     splits = json.loads(datasets.SPLITS.read_text(encoding="utf-8"))
     spl = load_spl()
+    source = protocols or cached_protocol
     held_out_faults = held_out_faults or list(faults.MAGNITUDES)
     scores = {(h, c): [] for h in held_out_faults for c in conditions}
     cells = {(h, c): [] for h in held_out_faults for c in conditions}
@@ -587,17 +670,17 @@ def lofo_evaluate(name, fit_scorer, held_out_faults=None, conditions=CONDITIONS,
         for held_out in held_out_faults:
             training_faults = [f for f in faults.MAGNITUDES if f != held_out]
             started = time.perf_counter()
-            scorer = fit_scorer(fold, held_out, spl, restrict(cached_protocol(validation_player, "fixed", spl, seed),
+            scorer = fit_scorer(fold, held_out, spl, restrict(source(validation_player, conditions[0], spl, seed),
                                                               training_faults))
             record = {"fold": fold["fold"], "test": test, "held_out": held_out,
                       "fit_seconds": time.perf_counter() - started, **getattr(scorer, "fold_info", {}),
                       "validation_auc": {}, "seen_auc": {}, "threshold": {}}
             for condition in conditions:
-                held = restrict(cached_protocol(validation_player, condition, spl, seed), training_faults)
+                held = restrict(source(validation_player, condition, spl, seed), training_faults)
                 record["validation_auc"][condition] = held.mean_auc(scorer.score(held.queries, held.references[:MAX_K]))
-                seen = restrict(cached_protocol(test, condition, spl, seed), training_faults)
+                seen = restrict(source(test, condition, spl, seed), training_faults)
                 record["seen_auc"][condition] = seen.mean_auc(scorer.score(seen.queries, seen.references[:MAX_K]))
-                protocol = restrict(cached_protocol(test, condition, spl, seed), [held_out])
+                protocol = restrict(source(test, condition, spl, seed), [held_out])
                 fold_scores = np.asarray(scorer.score(protocol.queries, protocol.references[:MAX_K]), float)
                 scores[(held_out, condition)].append(arrange(fold_scores, protocol.info, (), test))
                 if hasattr(scorer, "deviation_map"):

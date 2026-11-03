@@ -1,6 +1,7 @@
 """Non-deep baselines (and the earlier pilot), each implementing ``evaluate.Scorer``.
 
 Input sequences are normalised 2D views [n, 48, 17, 3] (x, y up, confidence); only x, y are used.
+B2 also accepts 3D sequences [n, 48, 17, 4] (x, y, z, visibility): it uses every channel but the last.
 
 - B0 raw distance: mean per-joint 2D distance, frame by frame, to the nearest reference.
 - B1 DTW on joint angles: elbow, knee, shoulder elevation and wrist height (above the mid-hip) for
@@ -26,6 +27,11 @@ UP = np.array([0.0, 1.0])              # normalised 2D sequences have y pointing
 
 def xy(sequences):
     return np.asarray(sequences, float)[..., :2]
+
+
+def coordinates(sequences):
+    """Every channel but the last (visibility): x, y for 2D views, x, y, z for 3D sequences."""
+    return np.asarray(sequences, float)[..., :-1]
 
 
 class RawDistance(evaluate.Scorer):
@@ -112,7 +118,7 @@ class PCAMahalanobis(evaluate.Scorer):
 
     def fit(self, train_sequences, metadata, validation=None):
         from sklearn.decomposition import PCA
-        self.train = np.nan_to_num(xy(train_sequences).reshape(len(train_sequences), -1))
+        self.train = np.nan_to_num(coordinates(train_sequences).reshape(len(train_sequences), -1))
         largest = min(self.train.shape) - 1                     # PCA cannot have more components
         self.choices = {}
         for n in [c for c in self.candidates if c <= largest]:
@@ -126,7 +132,7 @@ class PCAMahalanobis(evaluate.Scorer):
         return self
 
     def project(self, sequences):
-        return self.pca.transform(np.nan_to_num(xy(sequences).reshape(len(sequences), -1)))
+        return self.pca.transform(np.nan_to_num(coordinates(sequences).reshape(len(sequences), -1)))
 
     def embed(self, sequences):
         return self.project(sequences)

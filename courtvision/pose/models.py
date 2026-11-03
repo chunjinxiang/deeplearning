@@ -243,23 +243,29 @@ class EncoderScorer(evaluate.Scorer):
         self.model = None
 
     @classmethod
-    def from_variant(cls, variant, seed=0, scoring="cosine", reuse=False, device=None):
+    def from_variant(cls, variant, seed=0, scoring="cosine", reuse=False, device=None, run_name=None):
         architecture, config = VARIANTS[variant]
         return cls(architecture, seed=seed, config=config, device=device, reuse=reuse, scoring=scoring,
-                   run_name=variant)
+                   run_name=run_name or variant)
 
     def fit(self, train_sequences, metadata, validation=None):
         """Uses the training players in ``metadata`` and the validation player; the given 2D views are not
         used, because the encoder makes its own online views of the 3D sequences. With ``reuse`` the
         fold's saved checkpoint is loaded instead of training (training time is read from its log)."""
         players = sorted(metadata.participant.unique())
-        fold = next(f["fold"] for f in json.loads(datasets.SPLITS.read_text(encoding="utf-8"))["folds"]
-                    if sorted(f["train"]) == players)
+        folds = json.loads(datasets.SPLITS.read_text(encoding="utf-8"))["folds"]
+        if validation is not None:                     # the validation player identifies the fold
+            fold = next(f["fold"] for f in folds if f["validation"][0] == validation.player)
+        else:
+            fold = next(f["fold"] for f in folds if sorted(f["train"]) == players)
         run_dir = train.RUNS / self.run_name / f"fold{fold}" / f"seed{self.training_seed}"
         if self.reuse:
             return self.load(run_dir)
         spl = evaluate.load_spl()
-        train_rows = spl[1].index[spl[1].participant.isin(players)]
+        if "row" in metadata:                          # exactly the trials passed in (learning curves)
+            train_rows = pd.Index(np.sort(metadata.row.unique()))
+        else:
+            train_rows = spl[1].index[spl[1].participant.isin(players)]
         validation_rows = spl[1].index[spl[1].participant == validation.player]
         self.model, self.history = train.train_encoder(MODELS[self.architecture], spl, train_rows, validation_rows,
                                                        self.config, self.training_seed, run_dir, self.device)
