@@ -106,6 +106,29 @@ eng.select_player(x, y); eng.clear_selection(); eng.start_enrolment("Ann", "righ
 - `unknown_player`;
 - `player_reacquired`, `player_lost`.
 
+## Replay test on own footage
+
+`python -m app.pose.replay` plays a practice clip through the engine at its real frame rate (frames are dropped when processing is slower) and writes the results to `data/pose/live_replay.json`.
+
+**Setup:**
+- **Clip:** `practice_session_02_camera_a_first_180s_cfr30.mp4`. It is 4K at 30 fps and has 21 labelled shots, all by the red player. It comes from the own adaptation set, not the reserved own test set.
+- **Enrolment:** the first 5 detected shots enrol the player; later shots are scored.
+- **Matching:** a detected release matches a labelled shot if it falls inside the labelled window ±15 frames, the same rule as the offline detector validation. On this clip the offline detector scored recall 0.905 and precision 0.95.
+- **Hardware:** RTX 5070 Ti.
+
+| Model | Player choice | Recall | False events | Processed FPS (dropped of 5400) | Engine ms/frame | Feedback after release (mean / max) | Scoring compute |
+|---|---|---|---|---|---|---|---|
+| lite (yolo11n, 640) | click on first frame | 0.05 (1/21) | 0 | 30.0 (4) | 13.8 | - | - |
+| lite (yolo11n, 640) | automatic | 0.52 (11/21) | 0 | 29.9 (18) | 13.8 | 0.48 / 0.53 s | 6 ms |
+| accurate (yolo11m, 1280) | click on first frame | 0.05 (1/21) | 0 | 29.2 (142) | 21.5 | - | - |
+| accurate (yolo11m, 1280) | automatic | **0.86 (18/21)** | 1 | 28.9 (200) | 21.9 | **0.47 / 0.50 s** | 6 ms |
+
+**Reading the results:**
+- **The selection is lost after the first shot.** In this clip the shooter walks out of the frame towards the camera to fetch the ball after every shot, for several seconds, so the clicked player is lost within 1 s. Selected mode therefore only covers the first shot. Automatic mode keeps working because only one person is in view.
+- **The one false event** (accurate, at 32.4 s) is a real overhead ball release from far out: probably an unlabelled long shot or throw. Because it came among the first 5 events, it became one of the enrolment references.
+- **Lite misses about half the shots.** At 640 px input the distant player is small in a 4K frame, and too many releases fail the rule.
+- **Feedback** arrives about 0.47 s after the release: 0.3 s for the window, plus 0.15 s confirmation, plus processing.
+
 ## Known limitations
 
 - **The score is coarse.** It is a percentile among only 5 reference shots, so it moves in large steps, and its level differs between players.
