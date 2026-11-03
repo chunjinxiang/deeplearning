@@ -656,11 +656,12 @@ def lofo_evaluate(name, fit_scorer, held_out_faults=None, conditions=CONDITIONS,
     fold, the mean AUC on the test player's other ("seen") fault types: for a model trained on faults
     this is its in-distribution AUC, so seen minus held-out is the generalisation gap. Saves
     outputs/pose/results/lofo/<name>.json and rows in data/pose/results_lofo.csv. ``protocols(player,
-    condition, spl, seed)`` supplies the protocols (default: the cached 2D ones; e.g. ``protocol_3d``).
+    condition, spl, seed, fold)`` supplies the protocols (default: the cached 2D ones; e.g. ``protocol_3d``,
+    or protocols lifted to 3D by the fold's own lifter, hence the fold id).
     """
     splits = json.loads(datasets.SPLITS.read_text(encoding="utf-8"))
     spl = load_spl()
-    source = protocols or cached_protocol
+    source = protocols or (lambda player, condition, spl, seed, fold=None: cached_protocol(player, condition, spl, seed))
     held_out_faults = held_out_faults or list(faults.MAGNITUDES)
     scores = {(h, c): [] for h in held_out_faults for c in conditions}
     cells = {(h, c): [] for h in held_out_faults for c in conditions}
@@ -670,17 +671,17 @@ def lofo_evaluate(name, fit_scorer, held_out_faults=None, conditions=CONDITIONS,
         for held_out in held_out_faults:
             training_faults = [f for f in faults.MAGNITUDES if f != held_out]
             started = time.perf_counter()
-            scorer = fit_scorer(fold, held_out, spl, restrict(source(validation_player, conditions[0], spl, seed),
-                                                              training_faults))
+            scorer = fit_scorer(fold, held_out, spl, restrict(source(validation_player, conditions[0], spl, seed,
+                                                                     fold=fold["fold"]), training_faults))
             record = {"fold": fold["fold"], "test": test, "held_out": held_out,
                       "fit_seconds": time.perf_counter() - started, **getattr(scorer, "fold_info", {}),
                       "validation_auc": {}, "seen_auc": {}, "threshold": {}}
             for condition in conditions:
-                held = restrict(source(validation_player, condition, spl, seed), training_faults)
+                held = restrict(source(validation_player, condition, spl, seed, fold=fold["fold"]), training_faults)
                 record["validation_auc"][condition] = held.mean_auc(scorer.score(held.queries, held.references[:MAX_K]))
-                seen = restrict(source(test, condition, spl, seed), training_faults)
+                seen = restrict(source(test, condition, spl, seed, fold=fold["fold"]), training_faults)
                 record["seen_auc"][condition] = seen.mean_auc(scorer.score(seen.queries, seen.references[:MAX_K]))
-                protocol = restrict(source(test, condition, spl, seed), [held_out])
+                protocol = restrict(source(test, condition, spl, seed, fold=fold["fold"]), [held_out])
                 fold_scores = np.asarray(scorer.score(protocol.queries, protocol.references[:MAX_K]), float)
                 scores[(held_out, condition)].append(arrange(fold_scores, protocol.info, (), test))
                 if hasattr(scorer, "deviation_map"):

@@ -55,7 +55,7 @@ def oracle(noises=NOISES, log=print):
         def protocol(player, seed, noise=noise):
             return evaluate.protocol_3d(player, None, seed, noise)
 
-        def source(player, condition, spl, seed):
+        def source(player, condition, spl, seed, fold=None):
             return protocol(player, seed)
 
         def fit_b2(fold, held_out, spl, validation, noise=noise):

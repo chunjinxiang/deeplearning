@@ -75,6 +75,36 @@ class LossTests(unittest.TestCase):
         self.assertAlmostEqual(float(lifting.velocity_error(shifted, target)), 0.0, places=6)
 
 
+class EvaluationTests(unittest.TestCase):
+    def test_procrustes_removes_scale_rotation_and_translation(self):
+        target = np.random.default_rng(0).normal(size=(4, 48, 17, 3))
+        angle = 0.7
+        rotation = np.array([[np.cos(angle), -np.sin(angle), 0], [np.sin(angle), np.cos(angle), 0], [0, 0, 1]])
+        moved = 1.3 * target @ rotation.T + [0.5, -0.2, 0.1]
+        error, aligned = lifting.joint_errors(moved, target)
+        self.assertGreater(error.mean(), 0.1)
+        self.assertLess(aligned.max(), 1e-9)
+        mirrored = target * [-1, 1, 1]                                         # a reflection is not a rotation
+        self.assertGreater(lifting.joint_errors(mirrored, target)[1].mean(), 0.1)
+
+    def test_error_structure(self):
+        rng = np.random.default_rng(0)
+        iid = lifting.error_structure(rng.normal(size=(50, 48, 17, 3)))
+        self.assertLess(abs(iid["autocorrelation lag 1"]), 0.02)
+        self.assertAlmostEqual(iid["share constant per player"], 1 / 50, delta=0.005)
+        self.assertAlmostEqual(iid["share constant per trial"], 1 / 48, delta=0.005)
+        constant = lifting.error_structure(np.broadcast_to(rng.normal(size=(1, 1, 17, 3)), (50, 48, 17, 3)))
+        self.assertAlmostEqual(constant["autocorrelation lag 5"], 1.0)
+        self.assertAlmostEqual(constant["share constant per player"], 1.0)
+        self.assertAlmostEqual(constant["share constant per trial"], 1.0)
+
+    def test_phase_frames_are_ordered(self):
+        frames = lifting.phase_frames(shot())
+        self.assertLessEqual(frames["load"], frames["set"])
+        self.assertLessEqual(frames["set"], frames["release"])
+        self.assertLess(frames["release"], frames["follow-through"])
+
+
 class TrainingTests(unittest.TestCase):
     def test_short_run_respects_the_minimum_epochs(self):
         from tests.test_pose_evaluate import synthetic_spl

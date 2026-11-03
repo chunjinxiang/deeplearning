@@ -281,21 +281,177 @@ def lift_protocol(protocol, model, device=None):
                              protocol.reference_trials)
 
 
+# ---------------------------------------------------------------- evaluation
+
+RESULTS = evaluate.RESULTS / "lifting"
+GAUSSIAN_NORM = float(np.sqrt(8 / np.pi))          # E||n|| for 3D Gaussian noise of std 1 per coordinate
+
+
+def procrustes_align(prediction, target):
+    """Align each frame of ``prediction`` [..., J, 3] to ``target`` by scale, rotation and translation."""
+    p_mean, t_mean = prediction.mean(axis=-2, keepdims=True), target.mean(axis=-2, keepdims=True)
+    p, t = prediction - p_mean, target - t_mean
+    u, s, vt = np.linalg.svd(np.einsum("...ji,...jk->...ik", p, t))
+    sign = np.sign(np.linalg.det(np.einsum("...ji,...kj->...ik", vt, u)))
+    d = np.ones(s.shape)
+    d[..., -1] = sign
+    rotation = np.einsum("...ji,...j,...kj->...ik", vt, d, u)                  # V D U^T
+    scale = (s * d).sum(axis=-1) / np.maximum((p ** 2).sum(axis=(-2, -1)), 1e-12)
+    return scale[..., None, None] * np.einsum("...jk,...ik->...ji", p, rotation) + t_mean
+
+
+def joint_errors(prediction, target):
+    """Per joint-frame Euclidean error [..., T, J] and its Procrustes-aligned version (PA)."""
+    return (np.linalg.norm(prediction - target, axis=-1),
+            np.linalg.norm(procrustes_align(prediction, target) - target, axis=-1))
+
+
+def error_structure(errors):
+    """How an error field e [N, T, J, 3] (one player's trials) behaves: autocorrelation over time at lag 1
+    and 5 (raw, and with each series' mean over time removed), and the share of its energy that is
+    constant per player (the mean over trials) and constant per trial (the mean over time)."""
+    e = np.asarray(errors, float)
+
+    def autocorrelation(x, lag):
+        a, b = x[:, :-lag], x[:, lag:]
+        return float((a * b).sum() / np.sqrt((a ** 2).sum() * (b ** 2).sum()))
+
+    within = e - e.mean(axis=1, keepdims=True)
+    energy = (e ** 2).sum()
+    return {"autocorrelation lag 1": autocorrelation(e, 1), "autocorrelation lag 5": autocorrelation(e, 5),
+            "within-trial autocorrelation lag 1": autocorrelation(within, 1),
+            "within-trial autocorrelation lag 5": autocorrelation(within, 5),
+            "share constant per player": float(len(e) * (e.mean(axis=0) ** 2).sum() / energy),
+            "share constant per trial": float(e.shape[1] * (e.mean(axis=1) ** 2).sum() / energy)}
+
+
+def lifting_errors(seed=evaluate.SEED, log=print):
+    """Per test player (its fold's lifter) and camera condition: MPJPE and PA-MPJPE (torso lengths and cm)
+    of the player's clean trials (references + clean queries of the protocol), the error structure, and
+    the same structure for i.i.d. Gaussian noise with the same MPJPE. Saved to outputs/pose/results/lifting/."""
+    sequences, metadata = evaluate.load_spl()
+    rows = []
+    for fold in json.loads(datasets.SPLITS.read_text(encoding="utf-8"))["folds"]:
+        model = load_lifter(fold["fold"])
+        player = fold["test"][0]
+        for condition in evaluate.CONDITIONS:
+            protocol = evaluate.cached_protocol(player, condition, None, seed)
+            clean = (protocol.info.fault == "clean").to_numpy()
+            trials = list(protocol.reference_trials) + protocol.info.base[clean].tolist()
+            views = np.concatenate([protocol.references, protocol.queries[clean]])
+            lifted, truth = lift(model, views).astype(float), sequences[trials]
+            error, aligned = joint_errors(lifted, truth)
+            torso_cm = metadata.loc[trials, "torso_ft"].to_numpy() * 30.48
+            mpjpe_torso = float(error.mean())
+            rng = np.random.default_rng([seed, evaluate.player_number(player), 7])
+            iid = rng.normal(0.0, mpjpe_torso / GAUSSIAN_NORM, truth.shape)
+            rows.append({"fold": fold["fold"], "test": player, "condition": condition, "trials": len(trials),
+                         "MPJPE (torso)": mpjpe_torso, "PA-MPJPE (torso)": float(aligned.mean()),
+                         "MPJPE (cm)": float((error.mean(axis=(1, 2)) * torso_cm).mean()),
+                         "PA-MPJPE (cm)": float((aligned.mean(axis=(1, 2)) * torso_cm).mean()),
+                         **{f"lifter: {k}": v for k, v in error_structure(lifted - truth).items()},
+                         **{f"iid: {k}": v for k, v in error_structure(iid).items()}})
+            log(f"lifter fold {fold['fold']} ({player}, {condition}): MPJPE {mpjpe_torso:.3f} torso, "
+                f"PA {rows[-1]['PA-MPJPE (torso)']:.3f}")
+    table = pd.DataFrame(rows)
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    table.to_csv(RESULTS / "errors.csv", index=False, lineterminator="\n")
+    return table
+
+
+def lifted_lofo(seed=evaluate.SEED, log=print):
+    """Leave-one-fault-type-out (as pose_02 section 5) for B2 and B5-kNN on lifted 3D: fitted on the lifted
+    training views of each fold, tested on the test player's lifted references and queries (fixed and
+    random cameras); everything goes through that fold's own lifter."""
+    import functools
+    from courtvision.pose import baselines, dense
+
+    @functools.lru_cache(maxsize=5)
+    def lifter(fold):
+        return load_lifter(fold)
+
+    @functools.lru_cache(maxsize=8)
+    def lifted(player, condition, fold):
+        return lift_protocol(evaluate.cached_protocol(player, condition, None, seed), lifter(fold))
+
+    @functools.lru_cache(maxsize=2)
+    def training(fold_id, players):
+        views, meta = evaluate.training_data(list(players), None, seed)
+        return with_visibility(lift(lifter(fold_id), views)), meta
+
+    def source(player, condition, spl, seed, fold=None):
+        return lifted(player, condition, fold)
+
+    def fit_b2(fold, held_out, spl, validation):
+        return baselines.PCAMahalanobis().fit(*training(fold["fold"], tuple(fold["train"])), validation=validation)
+
+    def fit_b5(fold, held_out, spl, validation):
+        return dense.raw_scorer("knn").fit(*training(fold["fold"], tuple(fold["train"])), validation=validation)
+
+    for name, fit in (("B2-lifted", fit_b2), ("B5-lifted-knn", fit_b5)):
+        evaluate.lofo_evaluate(name, fit, protocols=source, log=log, extra={"lifter": RUN_NAME})
+
+
+def phase_frames(sequence, times=GRID48):
+    """Frames of load (deepest knee bend before release), set (halfway from load to release), release and
+    follow-through (+0.25 s) in a canonical 3D sequence [48, 17, 3]."""
+    from courtvision.pose import kinematics
+    release = int(np.argmin(np.abs(times)))
+    knees = np.nanmean([kinematics.knee_angle(sequence, side) for side in kinematics.SIDES], axis=0)
+    load = int(np.nanargmin(knees[:release + 1]))
+    return {"load": load, "set": int(round((load + release) / 2)), "release": release,
+            "follow-through": int(np.argmin(np.abs(times - 0.25)))}
+
+
+def inference_time(fold=0, repeats=50):
+    """Median seconds to lift one shot [48, 17, 3] on each available device."""
+    view = evaluate.cached_protocol("P0001", "random").queries[:1]
+    timings = {}
+    for device in (["cuda"] if torch.cuda.is_available() else []) + ["cpu"]:
+        model = load_lifter(fold, device=device)
+        for _ in range(5):
+            lift(model, view, device)
+        samples = []
+        for _ in range(repeats):
+            if device == "cuda":
+                torch.cuda.synchronize()
+            tic = time.perf_counter()
+            lift(model, view, device)
+            if device == "cuda":
+                torch.cuda.synchronize()
+            samples.append(time.perf_counter() - tic)
+        timings[device] = float(np.median(samples))
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    (RESULTS / "inference_time.json").write_text(json.dumps(timings, indent=1), encoding="utf-8")
+    return timings
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["train"])
+    parser.add_argument("command", choices=["train", "errors", "downstream", "timing"])
     parser.add_argument("--folds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
     args = parser.parse_args()
-    spl = evaluate.load_spl()
-    metadata = spl[1]
-    print("Parameters:", Lifter().parameter_counts(), flush=True)
-    for fold in json.loads(datasets.SPLITS.read_text(encoding="utf-8"))["folds"]:
-        if fold["fold"] not in args.folds or (run_dir(fold["fold"]) / "model.pt").is_file():
-            continue
-        print(f"lifter fold {fold['fold']} (test {fold['test'][0]})", flush=True)
-        train_lifter(Lifter, spl, metadata.index[metadata.participant.isin(fold["train"])],
-                     metadata.index[metadata.participant == fold["validation"][0]], LifterConfig(), 0,
-                     run_dir(fold["fold"]), log=lambda m: print(m, flush=True))
+
+    def log(message):
+        print(message, flush=True)
+
+    if args.command == "errors":
+        lifting_errors(log=log)
+    elif args.command == "downstream":
+        lifted_lofo(log=log)
+    elif args.command == "timing":
+        log(json.dumps(inference_time(), indent=1))
+    else:
+        spl = evaluate.load_spl()
+        metadata = spl[1]
+        log(f"Parameters: {Lifter().parameter_counts()}")
+        for fold in json.loads(datasets.SPLITS.read_text(encoding="utf-8"))["folds"]:
+            if fold["fold"] not in args.folds or (run_dir(fold["fold"]) / "model.pt").is_file():
+                continue
+            log(f"lifter fold {fold['fold']} (test {fold['test'][0]})")
+            train_lifter(Lifter, spl, metadata.index[metadata.participant.isin(fold["train"])],
+                         metadata.index[metadata.participant == fold["validation"][0]], LifterConfig(), 0,
+                         run_dir(fold["fold"]), log=log)
 
 
 if __name__ == "__main__":

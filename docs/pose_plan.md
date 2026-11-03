@@ -63,6 +63,15 @@ ADOPT rule for the lifter test: lifting joins the final system if B2-lifted or B
 B2-2D on random cameras for at least 4 of 5 players, and is not more than 0.02 below B2-2D on the
 fixed camera. **If the rule fails, the task 10 freeze becomes final.**
 
+Task 10b Part B result (`pose_02` section 6.1): a minimal lifter (v2 encoder + per-token 3D head,
+SPL only) reached MPJPE 0.127 torso lengths (6.5 cm; PA-MPJPE 4.4 cm) under random cameras. Its
+errors are smooth (lag-1 autocorrelation 0.99) and mostly constant per player (82% of the error
+energy), unlike i.i.d. noise, but downstream it lost: B2-lifted 0.728 fixed / 0.657 random and
+B5-kNN-lifted 0.630 / 0.578, below B2-2D for 5 of 5 players on both cameras. The ADOPT rule fails.
+
+**Final decision (task 10b): the task 10 freeze is final.** B2 (2D, PCA + Mahalanobis) gives the
+score and B5-kNN (2D, dense per-token kNN) gives the deviation map. No 3D lifting in the final system.
+
 ## Remaining tasks (in order)
 
 Decision after task 9: all deep models so far learned without seeing a fault, and better features
@@ -73,7 +82,8 @@ brought forward. Own-footage adaptation and Basketball-51 pre-training are postp
 11. Decision point: **if the comparator does not beat B2 on held-out fault types, modelling is
     frozen: B2 for the score, the best localiser for the deviation map.** Done: frozen with B2 for
     the score and B5-kNN for the map.
-10b. Data-scaling and 3D oracle checks (above), then the owner's decision from the table.
+10b. Data-scaling and 3D oracle checks (above), then the owner's decision from the table. Done:
+    one time-boxed lifter test; the ADOPT rule failed, so the task 10 freeze is final.
 12. Live webcam pipeline.
 13. Tuning + Lite distillation.
 14. `pose_03` final evaluation.
