@@ -1,0 +1,17 @@
+{
+ "threshold": 1.9567831655015138,
+ "measure": "B2 distance / profile's median leave-one-out reference distance",
+ "rule": "equal error rate on the SPL folds",
+ "references": 5,
+ "components": 160,
+ "condition": "fixed camera (SPL virtual views)",
+ "genuine_shots": 533,
+ "genuine_rejected": 0.17636022514071295,
+ "unenrolled_player_accepted": 0.17636022514071295,
+ "nearest_profile_correct": 0.8405253283302064,
+ "open_set_auc": 0.8532818940543281,
+ "at_95pct_genuine_accept": {
+  "threshold": 3.6250030056536895,
+  "unenrolled_player_accepted": 0.8461538461538461
+ }
+}

@@ -65,6 +65,22 @@ def stream(shots=3, extend=True, cx=640.0, cy=400.0, size=400.0, start=0.0, peak
     return times, np.array([box(cx, cy, size)] * len(keypoints)), np.array(keypoints)
 
 
+PROFILE_FOLDERS = []
+
+
+def new_engine(**kwargs):
+    """An engine with its own empty profile folder (never the real outputs/pose/profiles)."""
+    folder = tempfile.TemporaryDirectory()
+    PROFILE_FOLDERS.append(folder)
+    kwargs.setdefault("store", engine.ProfileStore(folder.name))
+    return engine.Engine(**kwargs)
+
+
+def tearDownModule():
+    for folder in PROFILE_FOLDERS:
+        folder.cleanup()
+
+
 def run(eng, times, boxes, keypoints):
     events = []
     for t, b, k in zip(times, boxes, keypoints):
@@ -86,7 +102,7 @@ def tiny_b2():
 
 class ReleaseTests(unittest.TestCase):
     def test_one_release_per_shot(self):
-        eng = engine.Engine()
+        eng = new_engine()
         times, boxes, keypoints = stream(3)
         releases = [e for e in run(eng, times, boxes, keypoints) if e["type"] == "release"]
         self.assertEqual(len(releases), 3)
@@ -97,12 +113,12 @@ class ReleaseTests(unittest.TestCase):
             self.assertGreaterEqual(event["elbow"], engine.MIN_ELBOW_DEG)
 
     def test_no_release_for_a_raised_arm_without_extension(self):
-        eng = engine.Engine()
+        eng = new_engine()
         times, boxes, keypoints = stream(2, extend=False)
         self.assertFalse([e for e in run(eng, times, boxes, keypoints) if e["type"] == "release"])
 
     def test_release_waits_for_the_window_to_complete(self):
-        eng = engine.Engine()
+        eng = new_engine()
         times, boxes, keypoints = stream(1)
         for t, b, k in zip(times, boxes, keypoints):
             for event in eng.update(t, b[None], k[None]).events:
@@ -121,7 +137,7 @@ class ScoringTests(unittest.TestCase):
         for i in range(5):
             times, boxes, keypoints = stream(1, peak_elbows=[168 + 2 * i])
             references.append(live.shot_window(times, keypoints, 1.55, "right")[0])
-        eng = engine.Engine(b2=self.b2)
+        eng = new_engine(b2=self.b2)
         eng.set_profile(engine.Profile("tester", "right", np.array(references)))
         times, boxes, keypoints = stream(2, peak_elbows=[172, 160])
         keypoints = keypoints + rng.normal(0, 1.0, keypoints.shape) * [1, 1, 0]
@@ -141,10 +157,57 @@ class ScoringTests(unittest.TestCase):
         self.assertTrue(scored[-1]["sentence"].split(":")[0].lower() in live.PHASES)
 
     def test_no_profile_gives_an_unscored_shot(self):
-        eng = engine.Engine(b2=self.b2)
+        eng = new_engine(b2=self.b2)
         times, boxes, keypoints = stream(1)
         events = run(eng, times, boxes, keypoints)
         self.assertEqual([e["type"] for e in events if e["type"] != "release"], ["shot_unscored"])
+
+
+class ProfileTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.b2 = tiny_b2()
+
+    def test_enrolment_saves_and_reloads_a_profile(self):
+        with tempfile.TemporaryDirectory() as folder:
+            store = engine.ProfileStore(folder)
+            eng = new_engine(b2=self.b2, store=store)
+            eng.start_enrolment("Ann Lee", "right", shots=3)
+            times, boxes, keypoints = stream(4, peak_elbows=[168, 171, 174, 170])
+            events = run(eng, times, boxes, keypoints)
+            progress = [e["done"] for e in events if e["type"] == "enrolment_progress"]
+            self.assertEqual(progress, [1, 2, 3])
+            self.assertEqual([e["type"] for e in events].count("profile_saved"), 1)
+            self.assertEqual([e for e in events if e["type"] == "shot_scored"][0]["player"], "Ann Lee")
+            reloaded = engine.ProfileStore(folder).load("Ann Lee")
+            np.testing.assert_allclose(reloaded.references, eng.profiles["Ann Lee"].references, atol=1e-6)
+            self.assertEqual(reloaded.hand, "right")
+            self.assertTrue((Path(folder) / "Ann_Lee.json").is_file())
+            again = new_engine(b2=self.b2, store=engine.ProfileStore(folder))           # a new session loads it
+            self.assertEqual(again.mode, "Ann Lee")
+
+    def test_identification_and_unknown_player(self):
+        straight = [live.shot_window(*stream(1, peak_elbows=[170 + i])[::2], 1.55, "right")[0] for i in range(5)]
+        bent = []
+        for i in range(5):
+            times, boxes, keypoints = stream(1, size=300, peak_elbows=[150 + i])
+            bent.append(live.shot_window(times, keypoints, 1.5, "right")[0])
+        eng = new_engine(b2=self.b2, identity_threshold=100.0)
+        eng.profiles = {"straight": engine.Profile("straight", "right", np.array(straight)),
+                        "bent": engine.Profile("bent", "right", np.array(bent))}
+        eng.mode = "auto"
+        times, boxes, keypoints = stream(1, peak_elbows=[172])
+        scored = [e for e in run(eng, times, boxes, keypoints) if e["type"] == "shot_scored"]
+        self.assertEqual(scored[0]["player"], "straight")
+        self.assertEqual(scored[0]["identified"]["nearest"], "straight")
+        eng.identity_threshold = 1e-6                                          # nobody is close enough
+        times, boxes, keypoints = stream(1, peak_elbows=[172], start=10.0)
+        events = run(eng, times, boxes, keypoints)
+        self.assertEqual([e["type"] for e in events if e["type"] != "release"], ["unknown_player"])
+        self.assertEqual(eng.overlay()["player"], "auto: unknown player")
+        self.assertEqual(eng.cycle_profile(), "bent")
+        self.assertEqual(eng.cycle_profile(), "straight")
+        self.assertEqual(eng.cycle_profile(), "auto")
 
 
 class LiveScoringTests(unittest.TestCase):
@@ -169,7 +232,7 @@ class LiveScoringTests(unittest.TestCase):
         self.assertIn(card["top"]["direction"], ("further out", "higher", "lower", "closer in"))
 
     def test_mirrored_joint_for_left_handed_players(self):
-        eng = engine.Engine()
+        eng = new_engine()
         eng.profile = engine.Profile("lefty", "left", np.zeros((1, 48, 17, 3)))
         self.assertEqual(eng.mirrored_joint(8), 7)                             # window's shooting elbow = image left elbow
         self.assertEqual(eng.mirrored_joint(9), 10)
@@ -187,7 +250,7 @@ class SelectionTests(unittest.TestCase):
         return eng.update(t, np.array(boxes), np.array(keypoints))
 
     def test_click_selects_and_survives_a_short_gap(self):
-        eng = engine.Engine()
+        eng = new_engine()
         eng.frame_size = (1280, 800)
         for i in range(5):
             self.two_people(eng, i / FPS)
@@ -221,7 +284,7 @@ class SelectionTests(unittest.TestCase):
         self.assertIsNotNone(eng.shooter)
 
     def test_automatic_choice_is_the_largest_central_person(self):
-        eng = engine.Engine()
+        eng = new_engine()
         eng.frame_size = (1280, 800)
         self.two_people(eng, 0.0)
         shooter = next(tr for tr in eng.overlay()["tracks"] if tr["id"] == eng.shooter)

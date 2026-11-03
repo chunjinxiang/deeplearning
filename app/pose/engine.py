@@ -218,6 +218,44 @@ class Profile:
     references: np.ndarray                      # normalised reference windows [k, 48, 17, 3]
 
 
+PROFILES_DIR = extract.ROOT / "outputs/pose/profiles"
+
+
+class ProfileStore:
+    """Player profiles as <name>.json (name, shooting hand, when, model) + <name>.npz (reference windows)."""
+
+    def __init__(self, folder=PROFILES_DIR):
+        self.folder = Path(folder)
+
+    @staticmethod
+    def slug(name):
+        return "".join(c if c.isalnum() or c in "-_" else "_" for c in name.strip()) or "player"
+
+    def save(self, profile):
+        import json
+        self.folder.mkdir(parents=True, exist_ok=True)
+        stem = self.folder / self.slug(profile.name)
+        np.savez_compressed(stem.with_suffix(".npz"), references=np.asarray(profile.references, np.float32))
+        stem.with_suffix(".json").write_text(json.dumps(
+            {"name": profile.name, "hand": profile.hand, "references": int(len(profile.references)),
+             "created": time.strftime("%Y-%m-%d %H:%M:%S"), "score_model": f"B2 ({live.FINAL_COMPONENTS} components)",
+             "map_model": "B5-kNN"}, indent=1) + "\n", encoding="utf-8")
+        return stem
+
+    def load(self, name):
+        import json
+        stem = self.folder / self.slug(name)
+        info = json.loads(stem.with_suffix(".json").read_text(encoding="utf-8"))
+        return Profile(info["name"], info["hand"], np.load(stem.with_suffix(".npz"))["references"].astype(float))
+
+    def load_all(self):
+        import json
+        if not self.folder.is_dir():
+            return {}
+        names = [json.loads(p.read_text(encoding="utf-8"))["name"] for p in sorted(self.folder.glob("*.json"))]
+        return {name: self.load(name) for name in names}
+
+
 @dataclass
 class Result:
     overlay: dict
@@ -227,12 +265,19 @@ class Result:
 class Engine:
     """Frames -> overlay + events. ``detector`` may be None when detections are passed to ``update``."""
 
-    def __init__(self, detector=None, b2=None):
+    def __init__(self, detector=None, b2=None, store=None, identity_threshold=None):
         self.detector = detector
         self.b2 = b2
         self.tracker = StreamTracker()
         self.releases = ReleaseDetector()
         self.profile, self.scorer = None, None
+        self.store = store if store is not None else ProfileStore()
+        self.profiles = self.store.load_all()
+        self.scorers, self.enrolment, self.identified = {}, None, None
+        self.identity_threshold = identity_threshold
+        self.mode = "auto" if len(self.profiles) > 1 else (next(iter(self.profiles)) if self.profiles else None)
+        if self.mode not in (None, "auto"):
+            self.set_profile(self.profiles[self.mode])
         self.selected, self.selection_box, self.lost_since, self.lost = None, None, None, False
         self.others_at_loss = set()
         self.shooter, self.visible = None, []
@@ -246,12 +291,44 @@ class Engine:
     def set_profile(self, profile):
         """Score shots against this profile (``Profile``), or None for detection only."""
         self.profile = profile
-        self.scorer = live.FormScorer(profile.references, self.b2 or self.final_b2()) if profile else None
+        self.scorer = self.profile_scorer(profile) if profile else None
+        if profile is not None:
+            self.profiles.setdefault(profile.name, profile)
+            self.mode = profile.name
 
     def final_b2(self):
         if self.b2 is None:
             self.b2 = live.final_b2()
         return self.b2
+
+    def profile_scorer(self, profile):
+        if profile.name not in self.scorers or self.scorers[profile.name].references.shape != profile.references.shape:
+            self.scorers[profile.name] = live.FormScorer(profile.references, self.final_b2())
+        return self.scorers[profile.name]
+
+    def cycle_profile(self):
+        """Next scoring mode: "auto" (identify every shot among the saved profiles), then each profile."""
+        modes = (["auto"] if len(self.profiles) > 1 else []) + sorted(self.profiles)
+        if not modes:
+            return None
+        self.mode = modes[(modes.index(self.mode) + 1) % len(modes)] if self.mode in modes else modes[0]
+        if self.mode == "auto":
+            self.profile, self.scorer = None, None
+        else:
+            self.set_profile(self.profiles[self.mode])
+        return self.mode
+
+    def start_enrolment(self, name, hand, shots=live.ENROLMENT_SHOTS):
+        """The next ``shots`` valid shots of the current player become the references of a new profile."""
+        if hand not in ("right", "left"):
+            raise ValueError("hand must be 'right' or 'left'")
+        self.enrolment = {"name": name, "hand": hand, "shots": shots, "windows": []}
+        return {"type": "enrolment_started", "name": name, "hand": hand, "shots": shots}
+
+    def threshold(self):
+        if self.identity_threshold is None:
+            self.identity_threshold = live.load_identity_threshold()
+        return self.identity_threshold
 
     def select_player(self, x, y):
         """Follow the person whose box contains (x, y) (the smallest such box), else the nearest box."""
@@ -343,28 +420,69 @@ class Engine:
         return Result(self.overlay(), events)
 
     def shooting_side(self):
-        """The profile's shooting hand, or None (then the higher-rising wrist decides)."""
+        """The enrolling or active profile's shooting hand, or None (then the higher-rising wrist decides)."""
+        if self.enrolment:
+            return self.enrolment["hand"]
         return self.profile.hand if self.profile else None
 
     def on_release(self, found, times, keypoints, wall):
+        """Enrol, identify and score, or report the shot as unscored."""
+        if self.enrolment:
+            return self.enrol(*live.shot_window(times, keypoints, found["time"], self.enrolment["hand"]))
+        if self.mode == "auto" and self.profiles:
+            return self.identify_and_score(found, times, keypoints, wall)
         hand = self.profile.hand if self.profile else found["side"]
         window, reason = live.shot_window(times, keypoints, found["time"], hand)
         if window is None:
             return [{"type": "shot_skipped", "reason": reason}]
-        return self.handle_shot(window, found, wall)
-
-    def handle_shot(self, window, found, wall):
         if self.scorer is None:
-            return [{"type": "shot_unscored", "reason": "no player profile (press E to enrol)", "window": window}]
+            return [{"type": "shot_unscored", "reason": "no player profile (press E to enrol)"}]
         return [self.scored(self.profile, self.scorer, window, found, wall)]
+
+    def enrol(self, window, reason):
+        if window is None:
+            return [{"type": "shot_skipped", "reason": reason}]
+        enrolment = self.enrolment
+        enrolment["windows"].append(window)
+        events = [{"type": "enrolment_progress", "name": enrolment["name"], "done": len(enrolment["windows"]),
+                   "shots": enrolment["shots"]}]
+        if len(enrolment["windows"]) >= enrolment["shots"]:
+            profile = Profile(enrolment["name"], enrolment["hand"], np.array(enrolment["windows"]))
+            path = self.store.save(profile)
+            self.profiles[profile.name] = profile
+            self.enrolment = None
+            self.set_profile(profile)
+            events.append({"type": "profile_saved", "name": profile.name, "path": str(path.with_suffix(".json"))})
+        return events
+
+    def identify_and_score(self, found, times, keypoints, wall):
+        """Nearest profile by relative B2 distance; "unknown player" above the threshold."""
+        windows, distances = {}, {}
+        for name, profile in self.profiles.items():
+            if profile.hand not in windows:
+                windows[profile.hand] = live.shot_window(times, keypoints, found["time"], profile.hand)
+            window, reason = windows[profile.hand]
+            if window is None:
+                return [{"type": "shot_skipped", "reason": reason}]
+            distances[name] = self.profile_scorer(profile).relative_distance(window)
+        nearest = min(distances, key=distances.get)
+        if distances[nearest] > self.threshold():
+            self.identified = "unknown player"
+            return [{"type": "unknown_player", "nearest": nearest, "relative_distance": distances[nearest],
+                     "threshold": self.threshold()}]
+        self.identified = nearest
+        profile = self.profiles[nearest]
+        event = self.scored(profile, self.profile_scorer(profile), windows[profile.hand][0], found, wall)
+        event["identified"] = {"nearest": nearest, "relative_distances": distances}
+        return [event]
 
     def scored(self, profile, scorer, window, found, wall):
         tic = time.perf_counter()
         card = scorer.score(window)
         compute = time.perf_counter() - tic
         release_wall = next((w for s, w in self.stream_wall if s >= found["time"]), wall)
-        card.update({"player": profile.name, "release_time": found["time"], "track": self.shooter,
-                     "compute_ms": 1000 * compute, "stream_delay_s": self.now - found["time"],
+        card.update({"player": profile.name, "hand": profile.hand, "release_time": found["time"],
+                     "track": self.shooter, "compute_ms": 1000 * compute, "stream_delay_s": self.now - found["time"],
                      "latency_s": time.perf_counter() - release_wall})
         self.card, self.highlight_until = card, self.now + HIGHLIGHT_S
         return {"type": "shot_scored", **{k: v for k, v in card.items() if k != "map"}}
@@ -400,15 +518,21 @@ class Engine:
         if self.card is not None and self.now < self.highlight_until and self.shooter is not None:
             highlight = {"track": self.shooter, "joint": self.mirrored_joint(self.card["top"]["joint"])}
         message = "Player lost - click to re-select" if self.lost else None
+        if self.enrolment:
+            player = f"enrolling {self.enrolment['name']} ({len(self.enrolment['windows'])}/{self.enrolment['shots']})"
+        elif self.mode == "auto":
+            player = f"auto: {self.identified}" if self.identified else "auto (identify each shot)"
+        else:
+            player = self.profile.name if self.profile else None
         return {"tracks": tracks, "shooter": self.shooter, "phase": self.phase(), "fps": self.fps,
-                "player": self.profile.name if self.profile else None, "message": message,
+                "player": player, "mode": self.mode, "message": message,
                 "selection": "lost" if self.lost else ("selected" if self.selected is not None else "auto"),
                 "card": self.card, "highlight": highlight}
 
     def mirrored_joint(self, joint):
         """The image joint for a joint index of the (mirrored) normalised window: left-handed players were
         mirrored, so their left and right joints swap back."""
-        hand = self.profile.hand if self.profile else "right"
+        hand = (self.card or {}).get("hand") or (self.profile.hand if self.profile else "right")
         if hand == "right" or joint < 1:
             return joint
         return joint + 1 if joint % 2 == 1 else joint - 1
