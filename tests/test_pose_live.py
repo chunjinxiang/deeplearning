@@ -1,0 +1,232 @@
+"""Live pose engine on synthetic keypoint streams (no camera, no YOLO)."""
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from app.pose import engine
+from courtvision.pose import baselines, dense, live, preprocess
+
+FPS = 30.0
+
+
+def person(cx, cy, size, u_shoot=0.0, elbow_shoot=90.0, u_guide=0.0, elbow_guide=90.0):
+    """Keypoints [17, 3] in pixels (y down) of a standing person whose right (shooting) and left arms are
+    raised by u (0 = hanging, 1 = straight up) with the given elbow angles."""
+    k = np.zeros((17, 3))
+    k[:, 2] = 1.0
+    k[0, :2] = (cx, cy - 0.45 * size)
+    k[1, :2], k[2, :2] = (cx - 0.02 * size, cy - 0.47 * size), (cx + 0.02 * size, cy - 0.47 * size)
+    k[3, :2], k[4, :2] = (cx - 0.04 * size, cy - 0.46 * size), (cx + 0.04 * size, cy - 0.46 * size)
+    k[5, :2], k[6, :2] = (cx - 0.1 * size, cy - 0.3 * size), (cx + 0.1 * size, cy - 0.3 * size)
+    k[11, :2], k[12, :2] = (cx - 0.06 * size, cy), (cx + 0.06 * size, cy)
+    k[13, :2], k[14, :2] = (cx - 0.06 * size, cy + 0.25 * size), (cx + 0.06 * size, cy + 0.25 * size)
+    k[15, :2], k[16, :2] = (cx - 0.06 * size, cy + 0.5 * size), (cx + 0.06 * size, cy + 0.5 * size)
+    for shoulder, elbow, wrist, sign, u, angle in ((6, 8, 10, 1, u_shoot, elbow_shoot), (5, 7, 9, -1, u_guide, elbow_guide)):
+        theta = np.pi * u                                            # upper arm: 0 = down, pi = straight up
+        upper = np.array([sign * np.sin(theta), np.cos(theta)])
+        phi = sign * (np.pi - np.radians(angle))                     # forearm bends by 180 - elbow angle
+        forearm = np.array([[np.cos(phi), -np.sin(phi)], [np.sin(phi), np.cos(phi)]]) @ upper
+        k[elbow, :2] = k[shoulder, :2] + 0.17 * size * upper
+        k[wrist, :2] = k[elbow, :2] + 0.15 * size * forearm
+    return k
+
+
+def box(cx, cy, size):
+    return np.array([cx - 0.3 * size, cy - 0.55 * size, cx + 0.3 * size, cy + 0.55 * size])
+
+
+def shot_motion(extend=True, peak_elbow=175.0):
+    """Per-frame (u, elbow) of one shot: idle 1 s, rise 0.8 s, hold 0.3 s, lower 0.6 s, idle 1 s."""
+    frames = []
+    for t in np.arange(0, 1.0, 1 / FPS):
+        frames.append((0.0, 90.0))
+    for t in np.arange(0, 0.8, 1 / FPS):
+        u = t / 0.8
+        frames.append((u, 90.0 + (peak_elbow - 90.0) * min(1.0, u / 0.85) if extend else 90.0))
+    frames += [(1.0, peak_elbow if extend else 90.0)] * int(0.3 * FPS)
+    for t in np.arange(0, 0.6, 1 / FPS):
+        u = 1 - t / 0.6
+        frames.append((u, 90.0 + ((peak_elbow if extend else 90.0) - 90.0) * u))
+    frames += [(0.0, 90.0)] * int(1.0 * FPS)
+    return frames
+
+
+def stream(shots=3, extend=True, cx=640.0, cy=400.0, size=400.0, start=0.0, peak_elbows=None):
+    """(times, boxes, keypoints) of one person shooting ``shots`` times."""
+    times, keypoints = [], []
+    for s in range(shots):
+        peak = peak_elbows[s] if peak_elbows else 175.0
+        for u, elbow in shot_motion(extend, peak):
+            keypoints.append(person(cx, cy, size, u, elbow, 0.8 * u, 100.0))
+    times = start + np.arange(len(keypoints)) / FPS
+    return times, np.array([box(cx, cy, size)] * len(keypoints)), np.array(keypoints)
+
+
+def run(eng, times, boxes, keypoints):
+    events = []
+    for t, b, k in zip(times, boxes, keypoints):
+        events += eng.update(t, b[None], k[None]).events
+    return events
+
+
+def tiny_b2():
+    """A small B2 fitted on synthetic normalised windows (the live tests do not need the SPL data)."""
+    rng = np.random.default_rng(0)
+    windows = []
+    for i in range(30):
+        times, boxes, keypoints = stream(1, peak_elbows=[165 + rng.uniform(0, 14)])
+        keypoints = keypoints + rng.normal(0, 1.5, keypoints.shape) * [1, 1, 0]
+        window, _ = live.shot_window(times, keypoints, 1.55, "right")
+        windows.append(window)
+    return baselines.PCAMahalanobis(components=5).fit(np.array(windows), pd.DataFrame(index=range(30)))
+
+
+class ReleaseTests(unittest.TestCase):
+    def test_one_release_per_shot(self):
+        eng = engine.Engine()
+        times, boxes, keypoints = stream(3)
+        releases = [e for e in run(eng, times, boxes, keypoints) if e["type"] == "release"]
+        self.assertEqual(len(releases), 3)
+        shot_length = len(shot_motion()) / FPS
+        for i, event in enumerate(releases):
+            self.assertAlmostEqual(event["time"] - i * shot_length, 1.0 + 0.56, delta=0.2)   # around u = 0.7
+            self.assertEqual(event["side"], "right")
+            self.assertGreaterEqual(event["elbow"], engine.MIN_ELBOW_DEG)
+
+    def test_no_release_for_a_raised_arm_without_extension(self):
+        eng = engine.Engine()
+        times, boxes, keypoints = stream(2, extend=False)
+        self.assertFalse([e for e in run(eng, times, boxes, keypoints) if e["type"] == "release"])
+
+    def test_release_waits_for_the_window_to_complete(self):
+        eng = engine.Engine()
+        times, boxes, keypoints = stream(1)
+        for t, b, k in zip(times, boxes, keypoints):
+            for event in eng.update(t, b[None], k[None]).events:
+                if event["type"] == "release":
+                    self.assertGreaterEqual(t, event["time"] + engine.WINDOW_AFTER_S + engine.CONFIRM_S)
+
+
+class ScoringTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.b2 = tiny_b2()
+
+    def test_scoring_matches_the_offline_code(self):
+        rng = np.random.default_rng(1)
+        references = []
+        for i in range(5):
+            times, boxes, keypoints = stream(1, peak_elbows=[168 + 2 * i])
+            references.append(live.shot_window(times, keypoints, 1.55, "right")[0])
+        eng = engine.Engine(b2=self.b2)
+        eng.set_profile(engine.Profile("tester", "right", np.array(references)))
+        times, boxes, keypoints = stream(2, peak_elbows=[172, 160])
+        keypoints = keypoints + rng.normal(0, 1.0, keypoints.shape) * [1, 1, 0]
+        events = run(eng, times, boxes, keypoints)
+        scored = [e for e in events if e["type"] == "shot_scored"]
+        releases = [e for e in events if e["type"] == "release"]
+        self.assertEqual(len(scored), 2)
+        last = releases[-1]["time"]
+        offline_raw = preprocess.window(times, keypoints, last)                  # offline path, whole stream
+        offline, _ = preprocess.normalise_2d(offline_raw, "right")
+        expected = self.b2.score(offline[None], np.array(references))[0]
+        self.assertAlmostEqual(scored[-1]["distance"], float(expected), places=6)
+        expected_map = dense.raw_scorer("knn").deviation_map(offline[None], np.array(references))[0]
+        np.testing.assert_allclose(eng.card["map"], expected_map, atol=1e-9)
+        self.assertTrue(0 <= scored[-1]["score"] <= 100)
+        self.assertEqual(set(scored[-1]["phases"]), set(live.PHASES))
+        self.assertTrue(scored[-1]["sentence"].split(":")[0].lower() in live.PHASES)
+
+    def test_no_profile_gives_an_unscored_shot(self):
+        eng = engine.Engine(b2=self.b2)
+        times, boxes, keypoints = stream(1)
+        events = run(eng, times, boxes, keypoints)
+        self.assertEqual([e["type"] for e in events if e["type"] != "release"], ["shot_unscored"])
+
+
+class LiveScoringTests(unittest.TestCase):
+    def test_percentile_score(self):
+        references = [1.0, 2.0, 3.0, 4.0, 5.0]
+        self.assertEqual(live.percentile_score(0.5, references), 100.0)
+        self.assertEqual(live.percentile_score(9.0, references), 0.0)
+        self.assertAlmostEqual(live.percentile_score(3.0, references), 50.0)
+        self.assertAlmostEqual(live.percentile_score(3.5, references), 37.5)
+
+    def test_feedback_names_the_deviating_joint(self):
+        b2 = tiny_b2()
+        references = [live.shot_window(*stream(1, peak_elbows=[170 + i])[::2], 1.55, "right")[0] for i in range(5)]
+        times, boxes, keypoints = stream(1)
+        keypoints = keypoints.copy()
+        late = times > 1.3
+        keypoints[late, 8, 0] += 60.0                                          # shooting elbow pushed outwards
+        window, _ = live.shot_window(times, keypoints, 1.55, "right")
+        card = live.FormScorer(np.array(references), b2).score(window)
+        self.assertEqual(card["top"]["name"], "shooting elbow")
+        self.assertIn("shooting elbow", card["sentence"])
+        self.assertIn(card["top"]["direction"], ("further out", "higher", "lower", "closer in"))
+
+    def test_mirrored_joint_for_left_handed_players(self):
+        eng = engine.Engine()
+        eng.profile = engine.Profile("lefty", "left", np.zeros((1, 48, 17, 3)))
+        self.assertEqual(eng.mirrored_joint(8), 7)                             # window's shooting elbow = image left elbow
+        self.assertEqual(eng.mirrored_joint(9), 10)
+        self.assertEqual(eng.mirrored_joint(0), 0)
+        eng.profile = engine.Profile("righty", "right", np.zeros((1, 48, 17, 3)))
+        self.assertEqual(eng.mirrored_joint(8), 8)
+
+
+class SelectionTests(unittest.TestCase):
+    def two_people(self, eng, t, b_visible=True):
+        boxes, keypoints = [box(300, 400, 300)], [person(300, 400, 300)]
+        if b_visible:
+            boxes.append(box(900, 400, 400))
+            keypoints.append(person(900, 400, 400))
+        return eng.update(t, np.array(boxes), np.array(keypoints))
+
+    def test_click_selects_and_survives_a_short_gap(self):
+        eng = engine.Engine()
+        eng.frame_size = (1280, 800)
+        for i in range(5):
+            self.two_people(eng, i / FPS)
+        left = next(tr["id"] for tr in eng.overlay()["tracks"] if tr["box"][0] < 500)
+        self.assertEqual(eng.select_player(310, 420), left)                    # inside the left box
+        self.assertEqual(eng.overlay()["selection"], "selected")
+        right = eng.select_player(1250, 50)                                    # outside every box: nearest
+        self.assertNotEqual(right, left)
+        t = 5 / FPS
+        events = []
+        for i in range(int(0.6 * FPS)):                                       # right person gone 0.6 s
+            t += 1 / FPS
+            events += self.two_people(eng, t, b_visible=False).events
+        for i in range(3):
+            t += 1 / FPS
+            events += self.two_people(eng, t).events
+        self.assertIn("player_reacquired", [e["type"] for e in events])
+        self.assertNotIn("player_lost", [e["type"] for e in events])
+        current = eng.overlay()
+        chosen = next(tr for tr in current["tracks"] if tr["role"] == "selected")
+        self.assertGreater(chosen["box"][0], 500)                              # still the right person
+        for i in range(int(1.5 * FPS)):                                       # gone for 1.5 s: lost
+            t += 1 / FPS
+            events += self.two_people(eng, t, b_visible=False).events
+        self.assertIn("player_lost", [e["type"] for e in events])
+        self.assertEqual(eng.overlay()["message"], "Player lost - click to re-select")
+        self.assertIsNone(eng.shooter)
+        eng.clear_selection()
+        self.two_people(eng, t + 1 / FPS)
+        self.assertEqual(eng.overlay()["selection"], "auto")
+        self.assertIsNotNone(eng.shooter)
+
+    def test_automatic_choice_is_the_largest_central_person(self):
+        eng = engine.Engine()
+        eng.frame_size = (1280, 800)
+        self.two_people(eng, 0.0)
+        shooter = next(tr for tr in eng.overlay()["tracks"] if tr["id"] == eng.shooter)
+        self.assertGreater(shooter["box"][0], 500)                             # the larger person on the right
+
+
+if __name__ == "__main__":
+    unittest.main()

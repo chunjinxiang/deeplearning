@@ -35,6 +35,7 @@ QUALITY_CSV = ROOT / "data/pose/own_pose_quality.csv"
 COMPARISON_CSV = ROOT / "data/pose/own_pose_model_comparison.csv"
 PILOT_SHOTS = ROOT / "data/pose/stage1_shots.json"
 MODELS = {
+    "yolo11n-pose": "869e83fcdffdc7371fa4e34cd8e51c838cc729571d1635e5141e3075e9319dc0",   # live demo "Lite"
     "yolo11s-pose": "1060bda4a27012060eca246f9b2adeea22eabb045a1e58f8d229be29b7ebc2ba",
     "yolo11m-pose": "29b17eaf3a3117cbea906090dbedf9159f7c6a49db58ec8b99ed2dfde1cf6eb2",
 }

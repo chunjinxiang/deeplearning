@@ -1,0 +1,414 @@
+"""Live pose engine: frames in, overlay data and shot events out (no UI; the demo and a dashboard wrap it).
+
+Per frame: YOLO11-pose -> IoU tracking (rolling 3 s keypoint buffer per person) -> shooter choice (the
+clicked player, else the largest, most central person) -> streaming ball-free release detection. On each
+release the shot window (1.0 s before to 0.3 s after) goes through exactly the training preprocessing
+and is scored with the final models (``courtvision.pose.live``: B2 consistency score, B5-kNN deviation
+map, per-phase scores and one feedback sentence) against the active player profile.
+
+``Engine.process(frame, timestamp)`` returns a ``Result`` with ``overlay`` (what to draw) and ``events``
+(release, shot_scored, shot_skipped, player_selected, player_reacquired, player_lost, ...).
+``select_player(x, y)`` and ``clear_selection()`` let any UI choose the player to follow.
+"""
+import time
+from collections import deque
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+
+from courtvision.pose import extract, kinematics, live, release, shot_detect
+from courtvision.pose.preprocess import GRID48
+
+DETECTORS = {"lite": ("yolo11n-pose", 640), "accurate": ("yolo11m-pose", 1280)}
+BUFFER_S = 3.0                 # keypoints kept per track
+TRACK_TIMEOUT_S = 0.5          # a track unseen this long is dropped
+REACQUIRE_S = 1.0              # a lost selected player may be re-acquired within this time
+REACQUIRE_HEIGHTS = 1.5        # ... if a person appears within this many box heights of the last position
+WINDOW_AFTER_S = float(GRID48[-1])
+CONFIRM_S = 0.15               # extra wait after the window end before a release is final
+MIN_ELBOW_DEG = 140.0          # the shooting elbow must be this straight at release (a raised bent arm is no shot)
+HIGHLIGHT_S = 2.0              # the deviating joint stays highlighted this long
+FPS_FRAMES = 30
+
+
+# ---------------------------------------------------------------- frames and detections
+
+class FrameSource:
+    """Frames from a webcam index, a video file (played at its real frame rate, dropping frames when
+    processing is slower) or a stream URL. Iterating yields (frame, timestamp in seconds)."""
+
+    def __init__(self, setting, realtime=True):
+        import cv2
+        self.cv2 = cv2
+        self.setting = int(setting) if str(setting).isdigit() else str(setting)
+        self.is_file = isinstance(self.setting, str) and Path(self.setting).is_file()
+        self.capture = cv2.VideoCapture(self.setting)
+        if not self.capture.isOpened():
+            raise ValueError(f"Cannot open video source {setting!r}.")
+        self.fps = self.capture.get(cv2.CAP_PROP_FPS) or 30.0
+        self.realtime, self.dropped, self.frames = realtime, 0, 0
+
+    def __iter__(self):
+        start, index = time.perf_counter(), -1
+        while True:
+            if self.is_file and self.realtime:
+                behind = int((time.perf_counter() - start) * self.fps) - (index + 1)
+                for _ in range(max(0, behind)):                # drop frames to stay at real speed
+                    if not self.capture.grab():
+                        return
+                    index += 1
+                    self.dropped += 1
+            ok, frame = self.capture.read()
+            if not ok:
+                return
+            index += 1
+            self.frames += 1
+            if self.is_file:
+                if self.realtime:
+                    ahead = index / self.fps - (time.perf_counter() - start)
+                    if ahead > 0:
+                        time.sleep(ahead)
+                yield frame, index / self.fps
+            else:
+                yield frame, time.perf_counter() - start
+
+    def close(self):
+        self.capture.release()
+
+
+class PoseDetector:
+    """YOLO11-pose: "lite" = yolo11n-pose, "accurate" = yolo11m-pose. Returns boxes [N, 4] and keypoints
+    [N, 17, 3] (x, y, confidence) in frame pixels."""
+
+    def __init__(self, model="lite", device=None, imgsz=None):
+        import torch
+        name, size = DETECTORS[model]
+        self.name, self.imgsz = name, imgsz or size
+        self.device = device or ("cuda:0" if torch.cuda.is_available() else "cpu")
+        self.model = extract.load_model(name)
+
+    def __call__(self, frame):
+        result = self.model.predict(frame, imgsz=self.imgsz, conf=extract.DETECTION_CONF, device=self.device,
+                                    verbose=False)[0]
+        if not len(result.boxes):
+            return np.zeros((0, 4)), np.zeros((0, 17, 3))
+        return result.boxes.xyxy.cpu().numpy().astype(float), result.keypoints.data.cpu().numpy().astype(float)
+
+
+# ---------------------------------------------------------------- tracking and selection
+
+@dataclass
+class Track:
+    id: int
+    times: deque = field(default_factory=deque)
+    boxes: deque = field(default_factory=deque)
+    keypoints: deque = field(default_factory=deque)
+
+    def add(self, t, box, keypoints):
+        self.times.append(float(t))
+        self.boxes.append(np.asarray(box, float))
+        self.keypoints.append(np.asarray(keypoints, float))
+        while self.times and self.times[0] < t - BUFFER_S:
+            for buffer in (self.times, self.boxes, self.keypoints):
+                buffer.popleft()
+
+    @property
+    def last_time(self):
+        return self.times[-1]
+
+    @property
+    def box(self):
+        return self.boxes[-1]
+
+    def arrays(self):
+        return np.array(self.times), np.array(self.boxes), np.array(self.keypoints)
+
+
+def centre(box):
+    return np.array([(box[0] + box[2]) / 2, (box[1] + box[3]) / 2])
+
+
+def height(box):
+    return float(box[3] - box[1])
+
+
+class StreamTracker:
+    """Greedy IoU tracking (``extract.box_iou``) with a rolling keypoint buffer per track."""
+
+    def __init__(self, iou_threshold=extract.IOU_THRESHOLD):
+        self.iou_threshold, self.tracks, self.next_id = iou_threshold, {}, 0
+
+    def update(self, t, boxes, keypoints):
+        """Add one frame's detections; returns the ids of the tracks seen in this frame."""
+        for track_id in [i for i, tr in self.tracks.items() if t - tr.last_time > TRACK_TIMEOUT_S]:
+            del self.tracks[track_id]
+        active = list(self.tracks.values())
+        seen, taken = [], set()
+        if active and len(boxes):
+            iou = extract.box_iou(boxes, [tr.box for tr in active])
+            for d, a in sorted(np.ndindex(iou.shape), key=lambda p: -iou[p]):
+                if iou[d, a] < self.iou_threshold:
+                    break
+                if d in taken or active[a].id in seen:
+                    continue
+                taken.add(d)
+                active[a].add(t, boxes[d], keypoints[d])
+                seen.append(active[a].id)
+        for d in range(len(boxes)):
+            if d not in taken:
+                track = Track(self.next_id)
+                track.add(t, boxes[d], keypoints[d])
+                self.tracks[track.id] = track
+                seen.append(track.id)
+                self.next_id += 1
+        return seen
+
+
+# ---------------------------------------------------------------- release detection
+
+class ReleaseDetector:
+    """Streaming ball-free release detection on one track's buffer, with the offline rule
+    (``shot_detect.raise_events`` + ``release.ballfree_release``) plus a minimum elbow extension.
+
+    A release is reported once the post-release window is complete (release + 0.3 s + ``CONFIRM_S``);
+    releases within ``shot_detect.MERGE_S`` of the previous one belong to the same shot.
+    """
+
+    def __init__(self, min_elbow=MIN_ELBOW_DEG, confirm_s=CONFIRM_S, merge_s=shot_detect.MERGE_S):
+        self.min_elbow, self.confirm_s, self.merge_s = min_elbow, confirm_s, merge_s
+        self.last_release = -np.inf
+
+    def check(self, times, boxes, keypoints, now, side=None):
+        """The confirmed release of a new shot as a dict (time, side, peak_rise, elbow), or None."""
+        if len(times) < 3:
+            return None
+        rise = extract.wrist_rise(keypoints, boxes)
+        points = kinematics.image_points(keypoints)
+        candidates = []
+        for side_index, arm in enumerate(kinematics.SIDES):
+            if side is not None and arm != side:
+                continue
+            for first, last in shot_detect.raise_events(rise[:, side_index], times):
+                peak = first + int(np.nanargmax(rise[first:last + 1, side_index]))
+                found = release.ballfree_release(points, times, side=arm, up=kinematics.UP_IMAGE,
+                                                 search=(max(0, first - 1), peak))
+                if not found.found or times[found.frame] <= self.last_release + self.merge_s:
+                    continue
+                elbow = float(kinematics.elbow_angle(points[found.frame:found.frame + 1], arm)[0])
+                if elbow >= self.min_elbow:
+                    candidates.append({"time": float(times[found.frame]), "side": arm,
+                                       "peak_rise": float(rise[peak, side_index]), "elbow": elbow})
+        if not candidates:
+            return None
+        earliest = min(c["time"] for c in candidates)
+        if now < earliest + WINDOW_AFTER_S + self.confirm_s:
+            return None
+        best = max([c for c in candidates if c["time"] - earliest < self.merge_s], key=lambda c: c["peak_rise"])
+        self.last_release = best["time"]
+        return best
+
+
+# ---------------------------------------------------------------- engine
+
+@dataclass
+class Profile:
+    name: str
+    hand: str                                   # shooting hand: "right" or "left"
+    references: np.ndarray                      # normalised reference windows [k, 48, 17, 3]
+
+
+@dataclass
+class Result:
+    overlay: dict
+    events: list
+
+
+class Engine:
+    """Frames -> overlay + events. ``detector`` may be None when detections are passed to ``update``."""
+
+    def __init__(self, detector=None, b2=None):
+        self.detector = detector
+        self.b2 = b2
+        self.tracker = StreamTracker()
+        self.releases = ReleaseDetector()
+        self.profile, self.scorer = None, None
+        self.selected, self.selection_box, self.lost_since, self.lost = None, None, None, False
+        self.others_at_loss = set()
+        self.shooter, self.visible = None, []
+        self.card, self.highlight_until, self.last_release_time = None, -np.inf, -np.inf
+        self.frame_size = None
+        self.wall_times, self.stream_wall = deque(maxlen=FPS_FRAMES), deque()
+        self.now = 0.0
+
+    # ------------------------------------------------ profiles and selection
+
+    def set_profile(self, profile):
+        """Score shots against this profile (``Profile``), or None for detection only."""
+        self.profile = profile
+        self.scorer = live.FormScorer(profile.references, self.b2 or self.final_b2()) if profile else None
+
+    def final_b2(self):
+        if self.b2 is None:
+            self.b2 = live.final_b2()
+        return self.b2
+
+    def select_player(self, x, y):
+        """Follow the person whose box contains (x, y) (the smallest such box), else the nearest box."""
+        tracks = [self.tracker.tracks[i] for i in self.visible if i in self.tracker.tracks]
+        if not tracks:
+            return None
+        inside = [tr for tr in tracks if tr.box[0] <= x <= tr.box[2] and tr.box[1] <= y <= tr.box[3]]
+        if inside:
+            chosen = min(inside, key=lambda tr: (tr.box[2] - tr.box[0]) * (tr.box[3] - tr.box[1]))
+        else:
+            chosen = min(tracks, key=lambda tr: np.linalg.norm(centre(tr.box) - [x, y]))
+        self.selected, self.selection_box, self.lost_since, self.lost = chosen.id, chosen.box.copy(), None, False
+        self.shooter = chosen.id
+        return chosen.id
+
+    def clear_selection(self):
+        """Back to the automatic choice (largest, most central person)."""
+        self.selected, self.selection_box, self.lost_since, self.lost = None, None, None, False
+
+    def follow_selection(self, t, events):
+        if self.selected in self.visible:
+            self.selection_box, self.lost_since = self.tracker.tracks[self.selected].box.copy(), None
+            return self.selected
+        if self.lost:
+            return None
+        if self.lost_since is None:                    # people already tracked when the player vanished are others
+            self.lost_since, self.others_at_loss = t, set(self.visible)
+        last = centre(self.selection_box)
+        near = [self.tracker.tracks[i] for i in self.visible if i not in self.others_at_loss
+                and np.linalg.norm(centre(self.tracker.tracks[i].box) - last) <= REACQUIRE_HEIGHTS * height(self.selection_box)]
+        if near and t - self.lost_since <= REACQUIRE_S:
+            chosen = min(near, key=lambda tr: np.linalg.norm(centre(tr.box) - last))
+            self.selected, self.selection_box, self.lost_since = chosen.id, chosen.box.copy(), None
+            events.append({"type": "player_reacquired", "track": chosen.id})
+            return chosen.id
+        if t - self.lost_since > REACQUIRE_S:
+            self.lost = True
+            events.append({"type": "player_lost", "message": "Player lost - click to re-select"})
+        return None
+
+    def automatic_shooter(self):
+        """Largest, most central person; the current shooter is kept unless another is clearly better."""
+        if not self.visible:
+            return None
+        width, high = self.frame_size or (1.0, 1.0)
+        half_diagonal = np.hypot(width, high) / 2
+
+        def merit(track_id):
+            box = self.tracker.tracks[track_id].box
+            area = (box[2] - box[0]) * (box[3] - box[1])
+            offset = np.linalg.norm(centre(box) - [width / 2, high / 2]) / half_diagonal if self.frame_size else 0.0
+            return area * (1 - 0.5 * offset)
+
+        best = max(self.visible, key=merit)
+        if self.shooter in self.visible and merit(self.shooter) >= 0.8 * merit(best):
+            return self.shooter
+        return best
+
+    # ------------------------------------------------ frames
+
+    def process(self, frame, timestamp=None):
+        """Detect people in a frame and update the engine; returns a ``Result``."""
+        self.frame_size = (frame.shape[1], frame.shape[0])
+        boxes, keypoints = self.detector(frame)
+        return self.update(time.perf_counter() if timestamp is None else timestamp, boxes, keypoints)
+
+    def update(self, t, boxes, keypoints):
+        """One frame of detections (boxes [N, 4], keypoints [N, 17, 3] in pixels) at stream time t."""
+        wall = time.perf_counter()
+        self.now = t
+        self.wall_times.append(wall)
+        self.stream_wall.append((t, wall))
+        while self.stream_wall and self.stream_wall[0][0] < t - BUFFER_S:
+            self.stream_wall.popleft()
+        events = []
+        self.visible = self.tracker.update(t, np.asarray(boxes, float).reshape(-1, 4),
+                                           np.asarray(keypoints, float).reshape(-1, 17, 3))
+        self.shooter = self.follow_selection(t, events) if self.selected is not None else self.automatic_shooter()
+        if self.shooter is not None:
+            track = self.tracker.tracks[self.shooter]
+            times, track_boxes, track_keypoints = track.arrays()
+            side = self.shooting_side()
+            found = self.releases.check(times, track_boxes, track_keypoints, t, side)
+            if found:
+                self.last_release_time = found["time"]
+                events.append({"type": "release", "time": found["time"], "side": found["side"],
+                               "track": self.shooter, "elbow": found["elbow"]})
+                events += self.on_release(found, times, track_keypoints, wall)
+        return Result(self.overlay(), events)
+
+    def shooting_side(self):
+        """The profile's shooting hand, or None (then the higher-rising wrist decides)."""
+        return self.profile.hand if self.profile else None
+
+    def on_release(self, found, times, keypoints, wall):
+        hand = self.profile.hand if self.profile else found["side"]
+        window, reason = live.shot_window(times, keypoints, found["time"], hand)
+        if window is None:
+            return [{"type": "shot_skipped", "reason": reason}]
+        return self.handle_shot(window, found, wall)
+
+    def handle_shot(self, window, found, wall):
+        if self.scorer is None:
+            return [{"type": "shot_unscored", "reason": "no player profile (press E to enrol)", "window": window}]
+        return [self.scored(self.profile, self.scorer, window, found, wall)]
+
+    def scored(self, profile, scorer, window, found, wall):
+        tic = time.perf_counter()
+        card = scorer.score(window)
+        compute = time.perf_counter() - tic
+        release_wall = next((w for s, w in self.stream_wall if s >= found["time"]), wall)
+        card.update({"player": profile.name, "release_time": found["time"], "track": self.shooter,
+                     "compute_ms": 1000 * compute, "stream_delay_s": self.now - found["time"],
+                     "latency_s": time.perf_counter() - release_wall})
+        self.card, self.highlight_until = card, self.now + HIGHLIGHT_S
+        return {"type": "shot_scored", **{k: v for k, v in card.items() if k != "map"}}
+
+    # ------------------------------------------------ overlay
+
+    @property
+    def fps(self):
+        if len(self.wall_times) < 2:
+            return 0.0
+        return (len(self.wall_times) - 1) / max(self.wall_times[-1] - self.wall_times[0], 1e-6)
+
+    def phase(self):
+        if self.shooter is None:
+            return "no player"
+        if self.now - self.last_release_time <= WINDOW_AFTER_S:
+            return "release / follow-through"
+        if self.card is not None and self.now < self.highlight_until:
+            return "scored"
+        track = self.tracker.tracks[self.shooter]
+        side = self.shooting_side() or "right"
+        index = kinematics.SIDES.index(side)
+        rise = extract.wrist_rise(np.array([track.keypoints[-1]]), np.array([track.box]))[0, index]
+        return "set" if np.isfinite(rise) and rise > 0 else "ready"
+
+    def overlay(self):
+        tracks = []
+        for track_id in self.visible:
+            track = self.tracker.tracks[track_id]
+            role = "selected" if track_id == self.selected else ("shooter" if track_id == self.shooter else "other")
+            tracks.append({"id": track_id, "box": track.box, "keypoints": track.keypoints[-1], "role": role})
+        highlight = None
+        if self.card is not None and self.now < self.highlight_until and self.shooter is not None:
+            highlight = {"track": self.shooter, "joint": self.mirrored_joint(self.card["top"]["joint"])}
+        message = "Player lost - click to re-select" if self.lost else None
+        return {"tracks": tracks, "shooter": self.shooter, "phase": self.phase(), "fps": self.fps,
+                "player": self.profile.name if self.profile else None, "message": message,
+                "selection": "lost" if self.lost else ("selected" if self.selected is not None else "auto"),
+                "card": self.card, "highlight": highlight}
+
+    def mirrored_joint(self, joint):
+        """The image joint for a joint index of the (mirrored) normalised window: left-handed players were
+        mirrored, so their left and right joints swap back."""
+        hand = self.profile.hand if self.profile else "right"
+        if hand == "right" or joint < 1:
+            return joint
+        return joint + 1 if joint % 2 == 1 else joint - 1
