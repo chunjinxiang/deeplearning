@@ -1,0 +1,77 @@
+{
+  "source_file": "outdoor_IMG_0104_first60s.mp4",
+  "source_sha256": "120d4d25ea8e97a7e225e7ece460be0dbc6a14c6b678dc56a50419e73d9ac062",
+  "frame_numbering": "zero-based decoded frames; inclusive boundaries",
+  "fps": 29.97002997002997,
+  "source_group": "trackid3x3_outdoor_visit_unverified",
+  "session_identity": "unverified; conservatively group all TrackID3x3 Outdoor footage together until clarified",
+  "split": "unassigned",
+  "training_admission": false,
+  "review_method": "full-minute overview; dense basket crops; consecutive frames for decisive events; assisted visual annotation, no classifier predictions",
+  "scope": "Five clear reviewed attempts; not an exhaustive validated event-detection benchmark",
+  "counts": {
+    "made": 1,
+    "missed": 4
+  },
+  "excluded_intervals": 2,
+  "clips": [
+    {
+      "review_id": "1",
+      "file": "review_1.mp4",
+      "source_start_frame": 415,
+      "source_end_frame": 501,
+      "decoded_frames": 87,
+      "sha256": "e2ff2a58ab19239d4817c4009eeb45d97aae6b4c30739b7eaad67be1fd04bdb3"
+    },
+    {
+      "review_id": "2",
+      "file": "review_2.mp4",
+      "source_start_frame": 630,
+      "source_end_frame": 729,
+      "decoded_frames": 100,
+      "sha256": "f5049e39bdbec02f4a766051f465f05a4e084c59584b487735ba338d37c09ee5"
+    },
+    {
+      "review_id": "3",
+      "file": "review_3.mp4",
+      "source_start_frame": 855,
+      "source_end_frame": 975,
+      "decoded_frames": 121,
+      "sha256": "e2434ce3395ffdb953d6f96257553c5f8362a71d37602ae73e5aefdc52c9ac50"
+    },
+    {
+      "review_id": "4",
+      "file": "review_4.mp4",
+      "source_start_frame": 1165,
+      "source_end_frame": 1273,
+      "decoded_frames": 109,
+      "sha256": "6146c86520633d339a6f89193b1cea9ea22a40cb995420c59c37762136374b87"
+    },
+    {
+      "review_id": "5",
+      "file": "review_5.mp4",
+      "source_start_frame": 1685,
+      "source_end_frame": 1798,
+      "decoded_frames": 114,
+      "sha256": "0d9b3c6bb95c7bdb6cc77f57dcd5b567cf8cf82143a728c7c9eee226ab1e7c5e"
+    },
+    {
+      "review_id": "ambiguous",
+      "file": "review_ambiguous.mp4",
+      "source_start_frame": 380,
+      "source_end_frame": 450,
+      "decoded_frames": 71,
+      "sha256": "97e79960de0e19b25481e10ca630e96f1f19e08fe66a75548e566a941a3918eb"
+    },
+    {
+      "review_id": "pass",
+      "file": "review_pass.mp4",
+      "source_start_frame": 1045,
+      "source_end_frame": 1115,
+      "decoded_frames": 71,
+      "sha256": "cdfbd4229581c58657d63c9c940b22f266e98e5160b164f64fd20528b94953cc"
+    }
+  ],
+  "review_clips_are_model_inputs": false,
+  "model_input_rule": "Extract model inputs from the original unannotated source video only. Review videos and figures contain label text and must never be training inputs."
+}

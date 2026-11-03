@@ -1,0 +1,3 @@
+interval_id,start_frame,end_frame,status,outcome,use_for_training,reason
+1,395,429,ambiguous_attempt,unknown,False,Short ball flight between nearby players: shot versus pass not established. Do not count as a missed attempt.
+2,1065,1100,not_a_shot,not_applicable,False,"Ball travels to a teammate below and left of the basket; reviewed as a pass, not an attempt."
