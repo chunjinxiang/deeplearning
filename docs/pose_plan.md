@@ -72,6 +72,11 @@ B5-kNN-lifted 0.630 / 0.578, below B2-2D for 5 of 5 players on both cameras. The
 **Final decision (task 10b): the task 10 freeze is final.** B2 (2D, PCA + Mahalanobis) gives the
 score and B5-kNN (2D, dense per-token kNN) gives the deviation map. No 3D lifting in the final system.
 
+**Final pose modelling decision.** B2 scores consistency; B5-kNN gives the deviation map; both work on
+2D keypoints. The 3D lifter failed because it shrinks the faults it should reveal: the lifted change
+between a faulted and a clean shot was about 47% of the true 3D change for elbow flare and guide-hand
+push (61% short follow-through, 72% timing shift), so lifted scores lost to B2-2D for every player.
+
 ## Remaining tasks (in order)
 
 Decision after task 9: all deep models so far learned without seeing a fault, and better features
@@ -84,11 +89,16 @@ brought forward. Own-footage adaptation and Basketball-51 pre-training are postp
     the score and B5-kNN for the map.
 10b. Data-scaling and 3D oracle checks (above), then the owner's decision from the table. Done:
     one time-boxed lifter test; the ADOPT rule failed, so the task 10 freeze is final.
-12. Live webcam pipeline.
-13. Tuning + Lite distillation.
+
+Remaining pose tasks (after the final modelling decision):
+
+11. Live pipeline with click-to-select: webcam or video at real speed, streaming ball-free release
+    detection, B2 score and B5-kNN deviation map against the player's enrolled profile (`app/pose/`).
+12. Distil yolo11x-pose into a fine-tuned yolo11n-pose for the Lite live model.
+13. (Optional) temporal keypoint refiner.
 14. `pose_03` final evaluation.
 15. Rehab scalability.
-16. ONNX export + app integration.
+16. ONNX export and dashboard integration.
 
 Postponed: pre-training + own-footage adaptation, Basketball-51 pre-training ablation.
 Tier 3 if ahead: phone camera.
@@ -179,7 +189,8 @@ fault-detection AUC, identity accuracy, and the evaluation split they come from.
 
 After the task 10 decision the model column above is superseded: the score comes from B2 and the
 deviation map from B5-kNN (both with no deep learning); the transformer and comparator rows describe
-the original plan and are not deployed.
+the original plan and are not deployed. Lite and Accurate now differ only in the pose estimator
+(yolo11n-pose, later the distilled model of task 12, vs yolo11m-pose); both use B2 + B5-kNN.
 
 ## Training
 
