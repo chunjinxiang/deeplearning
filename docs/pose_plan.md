@@ -37,6 +37,19 @@ Basketball is the main application. Rehabilitation exercise data is used only as
 B5-kNN (dense per-token kNN on raw 2D coordinates) is the localiser for the deviation map. The deep
 models (v1, CNN variants, v2, comparator) stay in `pose_02` as weaker attempts with their results.
 
+**Reopened for two cheap checks (task 10b).** Before the freeze is final, two checks choose between
+"stay 2D with more data", "3D lifting", both, or the task 10 freeze:
+- Data scaling: learning curves of v2 and B2 with 1, 2 or 3 training players and half vs all trials.
+- 3D oracle: B2 and B5-kNN on the true SPL 3D sequences (canonical frame), leave-one-fault-type-out
+  on the same queries as task 10, with added 3D noise of 0.02-0.15 torso lengths.
+
+| Result | Decision |
+|---|---|
+| Curve rising + 3D gain small | Stay 2D, add data for pre-training |
+| Curve flat + 3D gain >= 0.05 over B2-2D random (0.744) and still above 0.744 at 0.05 noise | Build the 3D lifter |
+| Both | 3D lifter trained on more data |
+| Neither | Keep the task 10 freeze |
+
 ## Remaining tasks (in order)
 
 Decision after task 9: all deep models so far learned without seeing a fault, and better features
@@ -47,6 +60,7 @@ brought forward. Own-footage adaptation and Basketball-51 pre-training are postp
 11. Decision point: **if the comparator does not beat B2 on held-out fault types, modelling is
     frozen: B2 for the score, the best localiser for the deviation map.** Done: frozen with B2 for
     the score and B5-kNN for the map.
+10b. Data-scaling and 3D oracle checks (above), then the owner's decision from the table.
 12. Live webcam pipeline.
 13. Tuning + Lite distillation.
 14. `pose_03` final evaluation.
