@@ -1,0 +1,155 @@
+{
+  "version": 3,
+  "previous_version": "annotation_manifest_v2.json",
+  "recordings_with_labels": [
+    "IMG_0104.MOV",
+    "IMG_0105.MOV",
+    "IMG_0106.MOV",
+    "IMG_0107.MOV",
+    "IMG_0108.MOV",
+    "IMG_0109.MOV",
+    "IMG_0110.MOV",
+    "IMG_0111.MOV",
+    "IMG_0112.MOV",
+    "IMG_0113.MOV",
+    "IMG_0114.MOV",
+    "IMG_0115.MOV"
+  ],
+  "remaining_recordings": 0,
+  "counts": {
+    "missed": 239,
+    "made": 161
+  },
+  "total_assistant_labels": 400,
+  "new_recording_counts": {
+    "missed": 201,
+    "made": 149
+  },
+  "new_assistant_labels": 350,
+  "training_admitted": 0,
+  "reviewed_intervals": [
+    {
+      "source_recording": "IMG_0104.MOV",
+      "video_id": "IMG_0104_basket_cfr30.mp4",
+      "start_frame": 7200,
+      "end_frame": 11382,
+      "fps": 30,
+      "review_sha256": "bf1f276f1469ac3cc9f30cffde74b6ee409c9a0984514c995d2488d4d8e97994",
+      "source_sha256": "e2c1f0421ed44f2097b6f77277b1a87d6ad470b6066a70b64996a7d4f7e60a12"
+    },
+    {
+      "source_recording": "IMG_0105.MOV",
+      "video_id": "IMG_0105_basket_cfr30.mp4",
+      "start_frame": 0,
+      "end_frame": 13235,
+      "fps": 30,
+      "review_sha256": "04c60b1a63db79d3998105e040e68e64bb77fd1e2d9f04bb549fa83ee21327b7",
+      "source_sha256": "62fe188f106295a8489b51f5a363709df4e6029abde10dd2f9c91add040fec07"
+    },
+    {
+      "source_recording": "IMG_0106.MOV",
+      "video_id": "IMG_0106_basket_cfr30.mp4",
+      "start_frame": 0,
+      "end_frame": 11278,
+      "fps": 30,
+      "review_sha256": "34402c8ebb731d8e9be6afc5d9407d512019f62ce591c0969f84a6c3712743f7",
+      "source_sha256": "33fc37fc5dde05c9e18e1b178690ca3b5db4b23aec106cae6c58dd44d62b3bc9"
+    },
+    {
+      "source_recording": "IMG_0107.MOV",
+      "video_id": "IMG_0107_basket_cfr30.mp4",
+      "start_frame": 0,
+      "end_frame": 11927,
+      "fps": 30,
+      "review_sha256": "b27d719ca6d38e2c2b29f366bdcf2bf7c508fff3d1663d350a29291e17a1553b",
+      "source_sha256": "789d8a1e9464498f647c3aacb026130c68c9fab027ee86e5ac99f90e609295e2"
+    },
+    {
+      "source_recording": "IMG_0108.MOV",
+      "video_id": "IMG_0108_basket_cfr30.mp4",
+      "start_frame": 0,
+      "end_frame": 12103,
+      "fps": 30,
+      "review_sha256": "a178a5b0e95d3c80564efed9a5fc2276eb1387236495973d653c318e68f5feb0",
+      "source_sha256": "b7e4e9d10669c3f2e02ded461f6bc2c137f919d198b6f6299d366e44beb267d9"
+    },
+    {
+      "source_recording": "IMG_0109.MOV",
+      "video_id": "IMG_0109_basket_cfr30.mp4",
+      "start_frame": 0,
+      "end_frame": 10764,
+      "fps": 30,
+      "review_sha256": "a97dfff2b23e3df1634e6a7cd1a0226889dd8262ea56570eac77cba50f8b36a7",
+      "source_sha256": "41666638d02455f6dccabf85d48198f6a609edde72388592bdcf44a615060670"
+    },
+    {
+      "source_recording": "IMG_0110.MOV",
+      "video_id": "IMG_0110_basket_cfr30.mp4",
+      "start_frame": 0,
+      "end_frame": 10711,
+      "fps": 30,
+      "review_sha256": "1e9e618c4740a77cb01ea894d38b3ac7a06018ec12e5647e8876e7a2576d7d62",
+      "source_sha256": "852942cc14a2efda42a0c64ed0983576c15ae40d05911d3bd2a1be34b70f7b0c"
+    },
+    {
+      "source_recording": "IMG_0111.MOV",
+      "video_id": "IMG_0111_basket_cfr30.mp4",
+      "start_frame": 0,
+      "end_frame": 12228,
+      "fps": 30,
+      "review_sha256": "b8ef19ac5fa9586d3224bfa689517bb04f6b5650583872de1b283c32e7fa855b",
+      "source_sha256": "4ee7c1e603a7581593c1a7770361b591de8735a9e24355ba091dbf66415a3f26"
+    },
+    {
+      "source_recording": "IMG_0112.MOV",
+      "video_id": "IMG_0112_basket_cfr30.mp4",
+      "start_frame": 0,
+      "end_frame": 13277,
+      "fps": 30,
+      "review_sha256": "d73ba7f21ca113e3aabef1c6d3e36010151cd0663443cced9da6414e52db0065",
+      "source_sha256": "5ea7aa0aebf35401fab83c4148d90a5f6fb113230e22f88a0741ff5e446986de"
+    },
+    {
+      "source_recording": "IMG_0113.MOV",
+      "video_id": "IMG_0113_basket_cfr30.mp4",
+      "start_frame": 0,
+      "end_frame": 13075,
+      "fps": 30,
+      "review_sha256": "49e9b75ae892aef13d230ab961b46ca8d034d86e0191eabba58cab7b2f9e336a",
+      "source_sha256": "75cb1b0feb8089d7c54871dfd97fabb9e3a0683275200fa16e42413fe07c7a03"
+    },
+    {
+      "source_recording": "IMG_0114.MOV",
+      "video_id": "IMG_0114_basket_cfr30.mp4",
+      "start_frame": 0,
+      "end_frame": 11536,
+      "fps": 30,
+      "review_sha256": "b1293b767f69ad5b88950a89a2e6d79027a13814d95275a1e801d7f44047b06c",
+      "source_sha256": "c3666fd6560835533de2b7ca137a2b43b1ac2d9567a77aed402fae2813f39c0e"
+    },
+    {
+      "source_recording": "IMG_0115.MOV",
+      "video_id": "IMG_0115_basket_cfr30.mp4",
+      "start_frame": 0,
+      "end_frame": 11833,
+      "fps": 30,
+      "review_sha256": "82eb266f578a62550ba46732fb8a7c3f8efddbb4032fa24824a2041b78e9a38a",
+      "source_sha256": "5d33ea5f89a103062666ff3e6b66b3db967666754da6501806aeaff0e4c1d8a7"
+    }
+  ],
+  "reviewed_frame_numbering": "Zero-based CFR30 review-copy frames, inclusive endpoints; not original variable-frame-rate MOV indices.",
+  "boundary_definition": "Approximate action windows around release and outcome; not exact release annotations. Very rapid putbacks have short separate windows.",
+  "review_method": "Previous 50 annotations preserved. Remaining ten recordings: full-duration 1 fps overview, every-third-frame basket-area contact sheets for all proposed events, manual splitting of successive attempts. Unclear outcomes and possible low/blocked actions are excluded for closer review.",
+  "scope": "Provisional assistant-reviewed clear-attempt subset; neither independently human-confirmed nor guaranteed exhaustive event-detection ground truth. Sampled review can miss short events.",
+  "label_provenance": "Assistant visual annotations, not model predictions or author-provided outcomes.",
+  "uncertain_intervals": 63,
+  "incomplete_boundary_intervals": 3,
+  "label_file_sha256": "9e007b28f01b8088b049956b035fd91aceb409df073f2fca9b714af71d4ba09c",
+  "previous_label_file_sha256": "8b639143e36af3e44d0d84affc14bd8e257f9d83cde71276c19f6c0f316ad30e",
+  "overlap_exclusion": "IMG_0104 first 240 seconds excluded because already used. Previous 50 annotation rows unchanged. Individual action windows do not overlap; contextual review clips can overlap.",
+  "grouping": "All Outdoor recordings remain one train_candidate group; do not split adjacent footage across training and testing.",
+  "training_rule": "No new samples admitted until trajectory and label quality review. Unclear intervals have no made/missed label.",
+  "attribution": "TrackID3x3 dataset authors, https://github.com/open-starlab/TrackID3x3; CC BY 4.0 per saved source README. Adaptations: CFR conversion, crop, resize and new assistant annotations.",
+  "review_media_rule": "Only declared clean video_path may supply model inputs. Captioned figures and full-scene review clips are inspection artifacts.",
+  "no_model_inference_or_training": true
+}

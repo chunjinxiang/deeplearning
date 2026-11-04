@@ -1,0 +1,101 @@
+source_recording,start_frame,end_frame,reason,status
+IMG_0104.MOV,8580,8670,Ball passed away below the basket during stoppage; not a basket-directed attempt.,excluded_non_shot
+IMG_0104.MOV,9840,9980,Full-scene sequence shows a pass to the right corner followed by passing and dribbling; not a shot.,excluded_non_shot
+IMG_0104.MOV,10700,10800,Ball travels laterally below the rim in a pass; not a basket-directed attempt.,excluded_non_shot
+IMG_0105.MOV,350,650,"Drive and ball movement are visible, but the sequence does not provide a sufficiently clear basket-directed release/outcome to assign a shot label.",needs_review
+IMG_0105.MOV,3590,3720,Drive followed by passing to the right; no confirmed shot release near the basket.,excluded_non_shot
+IMG_0105.MOV,5100,5440,Players/bystander jump to dislodge a wedged ball during a stoppage; not additional shot attempts.,excluded_dead_ball
+IMG_0105.MOV,6270,6480,Dead-ball return and restart; no basket-directed attempt.,excluded_dead_ball
+IMG_0105.MOV,6750,6870,Ball checking/passing during restart; no basket-directed attempt.,excluded_dead_ball
+IMG_0105.MOV,8840,8990,Retrieval after the preceding miss followed by walking/dribbling out.,excluded_non_shot
+IMG_0105.MOV,9230,9360,Rebound followed by passing away from the basket.,excluded_non_shot
+IMG_0105.MOV,10310,10440,High pass to the left-side teammate; the full scene shows the receiver continuing the possession.,excluded_non_shot
+IMG_0105.MOV,10450,10570,Cross-court pass from the left toward the right-side teammate; not a basket-directed shot.,excluded_non_shot
+IMG_0105.MOV,11470,11570,Rebound and passing away from the basket.,excluded_non_shot
+IMG_0105.MOV,13190,13235,Final shot has no visible ending before the recording stops; outcome is not assigned.,incomplete_boundary
+IMG_0106.MOV,1234,1381,Ball travels across below the rim in a pass.,excluded_non_shot
+IMG_0106.MOV,7411,7474,Earlier below-rim action appears to be a pass; not assigned an outcome.,needs_review
+IMG_0106.MOV,8443,8563,Need consecutive frames around 8502-8514 to distinguish basket passage from front-of-net overlap.,needs_review
+IMG_0106.MOV,9592,9751,Need consecutive frames around 9658-9672 to distinguish basket passage from front-of-net overlap.,needs_review
+IMG_0106.MOV,10140,10249,Second shot near 10188-10194 needs closer review.,needs_review
+IMG_0106.MOV,10810,10861,Possible second action below the basket is not clearly a separate complete attempt.,needs_review
+IMG_0106.MOV,11197,11278,No complete attempt ending established before recording boundary.,incomplete_boundary
+IMG_0107.MOV,580,720,Possible short attempt or pass not resolved in coverage.,needs_review
+IMG_0107.MOV,800,910,Drive without clear basket interaction in sampled coverage.,needs_review
+IMG_0107.MOV,1233,1333,Second below-rim action may be a pass.,needs_review
+IMG_0107.MOV,2463,2530,Third below-rim action: attempt versus pass uncertain.,needs_review
+IMG_0107.MOV,3110,3170,Net overlap on second action; outcome uncertain.,needs_review
+IMG_0107.MOV,3171,3382,Dead-ball return and holding the ball.,excluded_non_shot
+IMG_0107.MOV,3541,3757,Stoppage after the made basket.,excluded_non_shot
+IMG_0107.MOV,4678,4927,Front-rim overlap does not establish basket passage.,needs_review
+IMG_0107.MOV,6514,6637,Horizontal below-rim action appears to be a pass.,needs_review
+IMG_0107.MOV,8401,8445,Possible blocked putback or pass.,needs_review
+IMG_0107.MOV,10120,10291,Front-left overlap needs closer review.,needs_review
+IMG_0107.MOV,10866,10993,Lateral pass below the rim.,excluded_non_shot
+IMG_0107.MOV,11236,11404,Front-left overlap needs closer review.,needs_review
+IMG_0108.MOV,5060,5182,Second front-left overlap needs closer review.,needs_review
+IMG_0108.MOV,5980,6115,Right rim/net overlap uncertain.,needs_review
+IMG_0108.MOV,8346,8440,Below-rim lateral pass.,excluded_non_shot
+IMG_0108.MOV,9361,9577,Dead-ball recovery.,excluded_non_shot
+IMG_0108.MOV,10309,10462,Right rim/net overlap uncertain.,needs_review
+IMG_0108.MOV,6160,6300,Possible short or blocked attempt outside motion proposals.,needs_review
+IMG_0109.MOV,448,568,Front/right rim overlap uncertain.,needs_review
+IMG_0109.MOV,1246,1318,Possible short putback or recovery.,needs_review
+IMG_0109.MOV,1924,2010,Lateral pass before the shot.,excluded_non_shot
+IMG_0109.MOV,3821,3967,Second below-rim action may be a blocked attempt or pass.,needs_review
+IMG_0109.MOV,6754,6868,Horizontal pass below rim.,excluded_non_shot
+IMG_0109.MOV,8452,8578,Front-left overlap uncertain.,needs_review
+IMG_0109.MOV,10576,10702,Later action contains below-rim pass and unresolved possible putback.,needs_review
+IMG_0109.MOV,4400,4530,Possible short or blocked attempt outside motion proposals.,needs_review
+IMG_0110.MOV,1606,1732,Front/right rim overlap uncertain.,needs_review
+IMG_0110.MOV,5266,5370,Lateral pass before the shot.,excluded_non_shot
+IMG_0110.MOV,5677,5842,Front/right rim overlap uncertain.,needs_review
+IMG_0110.MOV,9500,9580,Below-rim pass after basket.,excluded_non_shot
+IMG_0110.MOV,10170,10210,Possible short attempt or pass before the later make.,needs_review
+IMG_0111.MOV,1447,1579,Front/side net overlap or short action cannot be resolved confidently from sampled frames.,needs_review
+IMG_0111.MOV,2242,2377,Front/side net overlap or short action cannot be resolved confidently from sampled frames.,needs_review
+IMG_0111.MOV,4840,4960,Front/side net overlap or short action cannot be resolved confidently from sampled frames.,needs_review
+IMG_0111.MOV,6946,7087,Front/side net overlap or short action cannot be resolved confidently from sampled frames.,needs_review
+IMG_0111.MOV,7177,7324,Front/side net overlap or short action cannot be resolved confidently from sampled frames.,needs_review
+IMG_0111.MOV,7777,7903,Front/side net overlap or short action cannot be resolved confidently from sampled frames.,needs_review
+IMG_0111.MOV,11920,12043,Front/side net overlap or short action cannot be resolved confidently from sampled frames.,needs_review
+IMG_0111.MOV,6685,6769,Lateral below-rim pass before shot.,excluded_non_shot
+IMG_0111.MOV,9921,10006,Below-rim pass after rebound.,excluded_non_shot
+IMG_0111.MOV,5840,5960,Possible blocked short attempt outside motion proposals.,needs_review
+IMG_0111.MOV,10050,10220,Possible blocked short action outside motion proposals.,needs_review
+IMG_0112.MOV,0,127,No complete shot in the sampled boundary window.,incomplete_boundary
+IMG_0112.MOV,2257,2386,Right net overlap unclear.,needs_review
+IMG_0112.MOV,2608,2709,First shot right net overlap unclear.,needs_review
+IMG_0112.MOV,3501,3709,Second shot front-left net overlap unclear.,needs_review
+IMG_0112.MOV,4750,4888,Right net overlap unclear.,needs_review
+IMG_0112.MOV,6423,6478,Possible tip immediately after rebound.,needs_review
+IMG_0112.MOV,7131,7186,Pass after basket.,excluded_non_shot
+IMG_0112.MOV,9283,9397,Lateral below-rim pass.,excluded_non_shot
+IMG_0112.MOV,11773,11887,Low short action may be a blocked attempt or pass.,needs_review
+IMG_0112.MOV,4910,5060,Possible blocked attempts outside motion proposals.,needs_review
+IMG_0113.MOV,1003,1135,Right net overlap uncertain.,needs_review
+IMG_0113.MOV,1897,2014,Lateral pass below rim.,excluded_non_shot
+IMG_0113.MOV,6709,6865,Right net overlap uncertain.,needs_review
+IMG_0113.MOV,8551,8671,Side net overlap uncertain.,needs_review
+IMG_0113.MOV,11010,11075,Shot with front/right net overlap between passes.,needs_review
+IMG_0113.MOV,10903,11009,Lateral pass before shot.,excluded_non_shot
+IMG_0113.MOV,11076,11155,Pass after shot.,excluded_non_shot
+IMG_0113.MOV,12400,12523,Ball appears wedged at rim; exclude unusual unresolved ending.,needs_review
+IMG_0113.MOV,1136,1230,Possible blocked shot outside proposals.,needs_review
+IMG_0113.MOV,7680,7800,Possible blocked short attempt outside proposals.,needs_review
+IMG_0114.MOV,712,844,Ball overlaps front/left net; passage unclear from sampled frames.,needs_review
+IMG_0114.MOV,1890,2011,Second attempt overlaps right net; close review required.,needs_review
+IMG_0114.MOV,2391,2473,Later movement is a lateral pass away from basket.,excluded_non_shot
+IMG_0114.MOV,5224,5338,"Lateral pass below rim, no shot arc.",excluded_non_shot
+IMG_0114.MOV,11143,11212,Contested immediate tip after first miss; release/outcome ambiguous.,needs_review
+IMG_0114.MOV,11434,11536,Low ball movement below rim at end; unclear attempted shot or pass.,needs_review
+IMG_0114.MOV,9180,9300,Coverage overview shows possible blocked action; retain for closer review.,needs_review
+IMG_0115.MOV,1438,1573,Front/left net overlap; entry unclear in sampled sequence.,needs_review
+IMG_0115.MOV,3961,4099,Front/left net overlap; close frame review needed.,needs_review
+IMG_0115.MOV,6997,7117,Ball overlaps rim and net briefly; uncertain passage.,needs_review
+IMG_0115.MOV,11083,11242,Ball passes close to front/right net; unclear basket passage.,needs_review
+IMG_0115.MOV,2884,2944,Earlier lateral pass across the rim area.,excluded_non_shot
+IMG_0115.MOV,4930,5024,Earlier low contested action; shot release unclear.,needs_review
+IMG_0115.MOV,10882,10990,Lateral pass below basket.,excluded_non_shot
+IMG_0115.MOV,11726,11818,Lateral pass after successful free throw.,excluded_non_shot
+IMG_0115.MOV,5930,6070,Coverage overview shows possible low blocked attempt or pass.,needs_review

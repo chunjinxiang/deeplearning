@@ -1,0 +1,53 @@
+{
+  "version": 2,
+  "previous_version": "annotation_manifest_v1.json",
+  "recordings_with_labels": [
+    "IMG_0104.MOV",
+    "IMG_0105.MOV"
+  ],
+  "remaining_recordings": 10,
+  "counts": {
+    "missed": 38,
+    "made": 12
+  },
+  "total_assistant_labels": 50,
+  "new_recording_counts": {
+    "missed": 26,
+    "made": 8
+  },
+  "new_assistant_labels": 34,
+  "training_admitted": 0,
+  "reviewed_intervals": [
+    {
+      "source_recording": "IMG_0104.MOV",
+      "video_id": "IMG_0104_basket_cfr30.mp4",
+      "start_frame": 7200,
+      "end_frame": 11382,
+      "fps": 30,
+      "review_sha256": "bf1f276f1469ac3cc9f30cffde74b6ee409c9a0984514c995d2488d4d8e97994"
+    },
+    {
+      "source_recording": "IMG_0105.MOV",
+      "video_id": "IMG_0105_basket_cfr30.mp4",
+      "start_frame": 0,
+      "end_frame": 13235,
+      "fps": 30,
+      "review_sha256": "04c60b1a63db79d3998105e040e68e64bb77fd1e2d9f04bb549fa83ee21327b7"
+    }
+  ],
+  "reviewed_frame_numbering": "Zero-based CFR30 review-copy frames, inclusive endpoints; not original variable-frame-rate MOV indices.",
+  "boundary_definition": "Approximate action windows from before observed release to visible outcome; not exact release-time annotations.",
+  "review_method": "IMG_0104: prior v1 review retained. IMG_0105: 1 fps overview of entire recording, every fourth frame around 44 candidate intervals, consecutive rim/net frames for 15 difficult outcomes, wider-scene checks for passes/stoppages and putback separation.",
+  "scope": "Assistant-reviewed clear-attempt subset, not independently verified or guaranteed exhaustive event-detection ground truth.",
+  "label_provenance": "Assistant visual annotations, not model predictions or author-provided made/missed labels; not independently human-confirmed.",
+  "uncertain_intervals": 1,
+  "incomplete_boundary_intervals": 1,
+  "label_file_sha256": "8b639143e36af3e44d0d84affc14bd8e257f9d83cde71276c19f6c0f316ad30e",
+  "previous_label_file_sha256": "d2cd55b94fe6bd94d56adb9bbbe00cead9a60b696281aeded9b64eaad7a7ca00",
+  "overlap_exclusion": "IMG_0104 first 240 seconds excluded. The original 16 new labels are unchanged. Separate first shot and putback action windows do not overlap; their contextual review clips may overlap.",
+  "grouping": "All Outdoor recordings remain one train_candidate group; never split adjacent footage across training and testing.",
+  "training_rule": "No batch samples admitted until trajectory extraction and quality review. Unclear and incomplete intervals have no made/missed training label.",
+  "attribution": "TrackID3x3 dataset authors, https://github.com/open-starlab/TrackID3x3; CC BY 4.0 per saved source README. Adaptations: CFR conversion, crop, resize and new assistant annotations.",
+  "review_media_rule": "Only declared clean video_path may supply model inputs. Captioned figures and review clips are inspection artifacts.",
+  "no_model_inference_or_training": true
+}
