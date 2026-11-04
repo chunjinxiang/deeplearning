@@ -173,18 +173,99 @@ class ProfileTests(unittest.TestCase):
             store = engine.ProfileStore(folder)
             eng = new_engine(b2=self.b2, store=store)
             eng.start_enrolment("Ann Lee", "right", shots=3)
-            times, boxes, keypoints = stream(4, peak_elbows=[168, 171, 174, 170])
-            events = run(eng, times, boxes, keypoints)
-            progress = [e["done"] for e in events if e["type"] == "enrolment_progress"]
-            self.assertEqual(progress, [1, 2, 3])
+            events = []
+            shot = len(shot_motion())
+            times, boxes, keypoints = stream(5, peak_elbows=[168, 171, 174, 170, 172])
+            for i in range(5):                                                 # accept all but the second shot
+                part = slice(i * shot, (i + 1) * shot)
+                events += run(eng, times[part], boxes[part], keypoints[part])
+                while eng.review():
+                    events += eng.answer_review(i != 1)
+            decisions = [(e["number"], e["decision"]) for e in events if e["type"] == "enrolment_progress"]
+            self.assertEqual(decisions, [(1, "accepted"), (2, "rejected"), (3, "accepted"), (4, "accepted")])
             self.assertEqual([e["type"] for e in events].count("profile_saved"), 1)
             self.assertEqual([e for e in events if e["type"] == "shot_scored"][0]["player"], "Ann Lee")
             reloaded = engine.ProfileStore(folder).load("Ann Lee")
             np.testing.assert_allclose(reloaded.references, eng.profiles["Ann Lee"].references, atol=1e-6)
+            self.assertEqual(len(reloaded.references), 3)
             self.assertEqual(reloaded.hand, "right")
+            self.assertEqual([s["decision"] for s in reloaded.review["shots"]],
+                             ["accepted", "rejected", "accepted", "accepted"])
+            self.assertEqual(reloaded.review["rule"], live.OUTLIER_RULE)
+            self.assertIsNotNone(reloaded.review["shots"][0]["loo_distance"])
             self.assertTrue((Path(folder) / "Ann_Lee.json").is_file())
             again = new_engine(b2=self.b2, store=engine.ProfileStore(folder))           # a new session loads it
             self.assertEqual(again.mode, "Ann Lee")
+
+    def test_shots_wait_in_a_queue_while_the_video_runs(self):
+        eng = new_engine(b2=self.b2)
+        eng.start_enrolment("Bo", "right", shots=2)
+        times, boxes, keypoints = stream(3, peak_elbows=[168, 171, 174])
+        events = run(eng, times, boxes, keypoints)
+        self.assertEqual([e["queued"] for e in events if e["type"] == "enrolment_candidate"], [1, 2, 3])
+        self.assertEqual(eng.overlay()["review"]["kind"], "candidate")
+        self.assertEqual(eng.overlay()["review"]["number"], 1)
+        eng.answer_review(True)
+        saved = eng.answer_review(True)
+        self.assertEqual(saved[-1]["type"], "profile_saved")
+        self.assertIsNone(eng.enrolment)
+        self.assertEqual(eng.profiles["Bo"].review["shots"][2]["decision"], "not needed")
+
+    def enrol_with_outlier(self, eng, shots=6):
+        """Accepted windows where shot 3 is planted far from the others."""
+        rng = np.random.default_rng(0)
+        eng.start_enrolment("Cy", "right", shots=shots)
+        enrolment = eng.enrolment
+        base = stream(1)
+        for i in range(shots):
+            keypoints = base[2] + rng.normal(0, 1.0, base[2].shape) * [1, 1, 0]
+            if i == 2:
+                keypoints = keypoints + [120.0, 0.0, 0.0] * (np.arange(17) % 2)[:, None]
+            window, reason = live.shot_window(base[0], keypoints, 1.55, "right")
+            eng.enrol(window, reason, {"time": 1.55 + i})
+        return enrolment
+
+    def test_outlier_is_flagged_and_can_be_dropped(self):
+        eng = new_engine(b2=self.b2)
+        self.enrol_with_outlier(eng)
+        events = []
+        for _ in range(6):
+            events += eng.answer_review(True)
+        flagged = [e for e in events if e["type"] == "enrolment_outliers"]
+        self.assertEqual(flagged[0]["numbers"], [3])
+        self.assertEqual(eng.overlay()["review"]["kind"], "outlier")
+        self.assertGreater(eng.overlay()["review"]["distance"], eng.overlay()["review"]["limit"])
+        events = eng.answer_review(False)
+        self.assertEqual(events[-1]["type"], "profile_saved")
+        self.assertEqual(events[-1]["references"], 5)
+        record = eng.profiles["Cy"].review["shots"][2]
+        self.assertEqual((record["flagged"], record["outlier_decision"]), (True, "dropped"))
+
+    def test_outlier_can_be_kept(self):
+        eng = new_engine(b2=self.b2)
+        self.enrol_with_outlier(eng)
+        for _ in range(6):
+            eng.answer_review(True)
+        self.assertEqual(eng.answer_review(True)[-1]["references"], 6)
+        self.assertEqual(eng.profiles["Cy"].review["shots"][2]["outlier_decision"], "kept")
+
+    def test_dropping_below_the_minimum_collects_more_shots(self):
+        eng = new_engine(b2=self.b2)
+        enrolment = self.enrol_with_outlier(eng, shots=5)
+        for _ in range(5):
+            eng.answer_review(True)
+        self.assertEqual(eng.overlay()["review"]["kind"], "outlier")
+        events = eng.answer_review(False)
+        self.assertEqual(events[-1]["decision"], "more shots needed")
+        self.assertEqual(enrolment["stage"], "collect")
+        self.assertEqual(eng.overlay()["player"], "enrolling Cy (4/5)")
+        times, boxes, keypoints = stream(1)
+        run(eng, times, boxes, keypoints)
+        events = []
+        while eng.review():                                                    # the new shot may be flagged in turn
+            events += eng.answer_review(True)
+        self.assertEqual(events[-1]["type"], "profile_saved")
+        self.assertEqual(events[-1]["references"], 5)
 
     def test_identification_and_unknown_player(self):
         straight = [live.shot_window(*stream(1, peak_elbows=[170 + i])[::2], 1.55, "right")[0] for i in range(5)]

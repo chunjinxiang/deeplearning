@@ -253,13 +253,15 @@ class Profile:
     name: str
     hand: str                                   # shooting hand: "right" or "left"
     references: np.ndarray                      # normalised reference windows [k, 48, 17, 3]
+    review: dict = None                         # enrolment review decisions
 
 
 PROFILES_DIR = extract.ROOT / "outputs/pose/profiles"
 
 
 class ProfileStore:
-    """Player profiles as <name>.json (name, shooting hand, when, model) + <name>.npz (reference windows)."""
+    """Player profiles as <name>.json (name, shooting hand, when, model, review decisions) + <name>.npz
+    (reference windows)."""
 
     def __init__(self, folder=PROFILES_DIR):
         self.folder = Path(folder)
@@ -276,14 +278,15 @@ class ProfileStore:
         stem.with_suffix(".json").write_text(json.dumps(
             {"name": profile.name, "hand": profile.hand, "references": int(len(profile.references)),
              "created": time.strftime("%Y-%m-%d %H:%M:%S"), "score_model": f"B2 ({live.FINAL_COMPONENTS} components)",
-             "map_model": "B5-kNN"}, indent=1) + "\n", encoding="utf-8")
+             "map_model": "B5-kNN", "review": profile.review}, indent=1) + "\n", encoding="utf-8")
         return stem
 
     def load(self, name):
         import json
         stem = self.folder / self.slug(name)
         info = json.loads(stem.with_suffix(".json").read_text(encoding="utf-8"))
-        return Profile(info["name"], info["hand"], np.load(stem.with_suffix(".npz"))["references"].astype(float))
+        return Profile(info["name"], info["hand"], np.load(stem.with_suffix(".npz"))["references"].astype(float),
+                       info.get("review"))
 
     def load_all(self):
         import json
@@ -357,11 +360,118 @@ class Engine:
         return self.mode
 
     def start_enrolment(self, name, hand, shots=live.ENROLMENT_SHOTS):
-        """The next ``shots`` valid shots of the current player become the references of a new profile."""
+        """Start reviewed enrolment: each detected shot waits in a queue for ``review_candidate``; once
+        ``shots`` are accepted, outliers go through ``review_outlier``; then the profile is saved."""
         if hand not in ("right", "left"):
             raise ValueError("hand must be 'right' or 'left'")
-        self.enrolment = {"name": name, "hand": hand, "shots": shots, "windows": []}
+        self.enrolment = {"name": name, "hand": hand, "target": shots, "stage": "collect", "queue": [], "accepted": [],
+                          "flagged": [], "log": [], "outliers": None}
         return {"type": "enrolment_started", "name": name, "hand": hand, "shots": shots}
+
+    def enrol(self, window, reason, found):
+        """Queue a detected shot for review; the live video keeps running meanwhile."""
+        enrolment = self.enrolment
+        if enrolment["stage"] != "collect":
+            return [{"type": "shot_skipped", "reason": "enrolment review in progress"}]
+        record = {"number": len(enrolment["log"]) + 1, "release_time": found["time"], "decision": None,
+                  "loo_distance": None, "flagged": False, "outlier_decision": None}
+        enrolment["log"].append(record)
+        if window is None:
+            record["decision"] = f"unusable: {reason}"
+            return [{"type": "shot_skipped", "reason": reason}]
+        enrolment["queue"].append({"record": record, "window": window})
+        return [{"type": "enrolment_candidate", "number": record["number"], "time": found["time"],
+                 "queued": len(enrolment["queue"])}]
+
+    def review(self):
+        """What is waiting for a Y/N answer: a candidate shot, a flagged outlier, or None."""
+        enrolment = self.enrolment
+        if not enrolment:
+            return None
+        if enrolment["stage"] == "outliers" and enrolment["flagged"]:
+            item = enrolment["flagged"][0]
+            return {"kind": "outlier", "number": item["record"]["number"], "window": item["window"],
+                    "distance": item["record"]["loo_distance"], "limit": enrolment["outliers"]["limit"],
+                    "median": enrolment["outliers"]["median"], "left": len(enrolment["flagged"])}
+        if enrolment["queue"]:
+            item = enrolment["queue"][0]
+            return {"kind": "candidate", "number": item["record"]["number"], "window": item["window"],
+                    "accepted": len(enrolment["accepted"]), "target": enrolment["target"],
+                    "left": len(enrolment["queue"])}
+        return None
+
+    def answer_review(self, yes):
+        """Y or N on whatever ``review`` shows; returns the resulting events."""
+        current = self.review()
+        if current is None:
+            return []
+        return self.review_outlier(yes) if current["kind"] == "outlier" else self.review_candidate(yes)
+
+    def review_candidate(self, accept):
+        """Accept or reject the oldest candidate shot."""
+        enrolment = self.enrolment
+        item = enrolment["queue"].pop(0)
+        item["record"]["decision"] = "accepted" if accept else "rejected"
+        if accept:
+            enrolment["accepted"].append(item)
+        events = [{"type": "enrolment_progress", "name": enrolment["name"], "number": item["record"]["number"],
+                   "decision": item["record"]["decision"], "done": len(enrolment["accepted"]),
+                   "shots": enrolment["target"]}]
+        if len(enrolment["accepted"]) >= enrolment["target"]:
+            for spare in enrolment["queue"]:
+                spare["record"]["decision"] = "not needed"
+            enrolment["queue"] = []
+            events += self.check_outliers()
+        return events
+
+    def check_outliers(self):
+        """Flag enrolment shots far from the others (``live.flag_outliers``) for a keep or drop decision."""
+        enrolment = self.enrolment
+        outliers = live.flag_outliers(self.final_b2(), [item["window"] for item in enrolment["accepted"]])
+        enrolment["outliers"] = outliers
+        for item, distance in zip(enrolment["accepted"], outliers["distances"]):
+            item["record"]["loo_distance"] = distance
+        flagged = [enrolment["accepted"][i] for i in outliers["flagged"]
+                   if enrolment["accepted"][i]["record"]["outlier_decision"] is None]
+        for item in flagged:
+            item["record"]["flagged"] = True
+        if not flagged:
+            return self.finish_enrolment()
+        enrolment["stage"], enrolment["flagged"] = "outliers", flagged
+        return [{"type": "enrolment_outliers", "numbers": [item["record"]["number"] for item in flagged],
+                 "limit": outliers["limit"], "rule": live.OUTLIER_RULE}]
+
+    def review_outlier(self, keep):
+        """Keep or drop the oldest flagged shot; fewer than ``live.MIN_PROFILE_SHOTS`` left means more shots."""
+        enrolment = self.enrolment
+        item = enrolment["flagged"].pop(0)
+        item["record"]["outlier_decision"] = "kept" if keep else "dropped"
+        events = [{"type": "enrolment_outlier_decision", "number": item["record"]["number"],
+                   "decision": item["record"]["outlier_decision"]}]
+        if not keep:
+            enrolment["accepted"].remove(item)
+        if enrolment["flagged"]:
+            return events
+        needed = min(live.MIN_PROFILE_SHOTS, enrolment["target"])
+        if len(enrolment["accepted"]) < needed:
+            enrolment["stage"], enrolment["target"] = "collect", needed
+            return events + [{"type": "enrolment_progress", "name": enrolment["name"], "number": None,
+                              "decision": "more shots needed", "done": len(enrolment["accepted"]), "shots": needed}]
+        return events + self.finish_enrolment()
+
+    def finish_enrolment(self):
+        enrolment = self.enrolment
+        review = {"rule": live.OUTLIER_RULE, "median": enrolment["outliers"]["median"],
+                  "limit": enrolment["outliers"]["limit"], "shots": enrolment["log"]}
+        profile = Profile(enrolment["name"], enrolment["hand"],
+                          np.array([item["window"] for item in enrolment["accepted"]]), review)
+        path = self.store.save(profile)
+        self.profiles[profile.name] = profile
+        self.scorers.pop(profile.name, None)
+        self.enrolment = None
+        self.set_profile(profile)
+        return [{"type": "profile_saved", "name": profile.name, "references": len(profile.references),
+                 "path": str(path.with_suffix(".json"))}]
 
     def threshold(self):
         if self.identity_threshold is None:
@@ -522,7 +632,7 @@ class Engine:
     def on_release(self, found, times, keypoints, wall):
         """Enrol, identify and score, or report the shot as unscored."""
         if self.enrolment:
-            return self.enrol(*live.shot_window(times, keypoints, found["time"], self.enrolment["hand"]))
+            return self.enrol(*live.shot_window(times, keypoints, found["time"], self.enrolment["hand"]), found)
         if self.mode == "auto" and self.profiles:
             return self.identify_and_score(found, times, keypoints, wall)
         hand = self.profile.hand if self.profile else found["side"]
@@ -532,22 +642,6 @@ class Engine:
         if self.scorer is None:
             return [{"type": "shot_unscored", "reason": "no player profile (press E to enrol)"}]
         return [self.scored(self.profile, self.scorer, window, found, wall)]
-
-    def enrol(self, window, reason):
-        if window is None:
-            return [{"type": "shot_skipped", "reason": reason}]
-        enrolment = self.enrolment
-        enrolment["windows"].append(window)
-        events = [{"type": "enrolment_progress", "name": enrolment["name"], "done": len(enrolment["windows"]),
-                   "shots": enrolment["shots"]}]
-        if len(enrolment["windows"]) >= enrolment["shots"]:
-            profile = Profile(enrolment["name"], enrolment["hand"], np.array(enrolment["windows"]))
-            path = self.store.save(profile)
-            self.profiles[profile.name] = profile
-            self.enrolment = None
-            self.set_profile(profile)
-            events.append({"type": "profile_saved", "name": profile.name, "path": str(path.with_suffix(".json"))})
-        return events
 
     def identify_and_score(self, found, times, keypoints, wall):
         """Nearest profile by relative B2 distance; "unknown player" above the threshold."""
@@ -614,7 +708,7 @@ class Engine:
         searching = self.selected is not None and self.lost_since is not None and not self.lost
         message = LOST_MESSAGE if self.lost else ("Looking for the player..." if searching else None)
         if self.enrolment:
-            player = f"enrolling {self.enrolment['name']} ({len(self.enrolment['windows'])}/{self.enrolment['shots']})"
+            player = f"enrolling {self.enrolment['name']} ({len(self.enrolment['accepted'])}/{self.enrolment['target']})"
         elif self.mode == "auto":
             player = f"auto: {self.identified}" if self.identified else "auto (identify each shot)"
         else:
@@ -623,7 +717,7 @@ class Engine:
                 "player": player, "mode": self.mode, "message": message,
                 "selection": ("lost" if self.lost else "searching" if searching
                               else "selected" if self.selected is not None else "auto"),
-                "card": self.card, "highlight": highlight}
+                "card": self.card, "highlight": highlight, "review": self.review()}
 
     def mirrored_joint(self, joint):
         """The image joint for a joint index of the (mirrored) normalised window: left-handed players were

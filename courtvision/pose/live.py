@@ -29,7 +29,10 @@ from courtvision.pose.shot_index import ROOT
 FINAL_COMPONENTS = 160
 MODELS_DIR = ROOT / "outputs/pose/models"
 IDENTITY_JSON = ROOT / "data/pose/identity_threshold.json"
-ENROLMENT_SHOTS = 5
+ENROLMENT_SHOTS = 10
+MIN_PROFILE_SHOTS = 5               # enrolment goes on collecting while fewer shots than this remain
+OUTLIER_SDS = 3.0                   # enrolment outlier rule, see ``flag_outliers``
+OUTLIER_RULE = "B2 leave-one-out distance above median + 3 x 1.4826 x MAD of the enrolment shots"
 PHASES = {"load": (-1.0, -0.45), "set": (-0.45, -0.1), "release": (-0.1, 0.05), "follow-through": (0.05, 0.31)}
 PHASE_FRAMES = {name: np.flatnonzero((GRID48 >= start) & (GRID48 < end)) for name, (start, end) in PHASES.items()}
 # After mirroring every player shoots with the right hand (COCO even indices are the right side).
@@ -67,6 +70,23 @@ def shot_window(times, keypoints, release_time, hand):
     return sequence, ""
 
 
+def leave_one_out_distances(b2, windows):
+    """B2 distance of each window [k, 48, 17, 3] to the other windows."""
+    windows = np.asarray(windows, float)
+    return np.array([b2.score(windows[i:i + 1], windows[np.arange(len(windows)) != i])[0] for i in range(len(windows))])
+
+
+def flag_outliers(b2, windows, sds=OUTLIER_SDS):
+    """Enrolment shots far from the others: a shot is flagged when its leave-one-out B2 distance is above
+    median + ``sds`` x 1.4826 x MAD (robust SDs), with the MAD floored at 1% of the median."""
+    distances = leave_one_out_distances(b2, windows)
+    median = float(np.median(distances))
+    mad = max(float(np.median(np.abs(distances - median))), 0.01 * median)
+    limit = median + sds * 1.4826 * mad
+    return {"distances": distances.tolist(), "median": median, "mad": mad, "limit": limit,
+            "flagged": np.flatnonzero(distances > limit).tolist()}
+
+
 def percentile_score(value, references):
     """0-100: 100 at or below the smallest reference value, 0 at or above the largest, linear in between
     along the sorted references (the shot's place among the profile's own reference distances)."""
@@ -85,7 +105,7 @@ class FormScorer:
         self.knn = dense.raw_scorer("knn")
         k = len(self.references)
         others = [self.references[np.arange(k) != i] for i in range(k)]
-        self.loo_distances = np.array([self.b2.score(self.references[i:i + 1], others[i])[0] for i in range(k)])
+        self.loo_distances = leave_one_out_distances(self.b2, self.references)
         self.typical_distance = float(np.median(self.loo_distances))
         loo_maps = np.array([self.knn.deviation_map(self.references[i:i + 1], others[i])[0] for i in range(k)])
         self.loo_cells = self.cells(loo_maps)                                  # [k, phases, joints]

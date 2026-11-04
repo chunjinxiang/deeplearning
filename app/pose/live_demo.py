@@ -6,8 +6,9 @@ Run from the project root (pose environment):
     python -m app.pose.live_demo --source 0 --model accurate       # yolo11m-pose instead of yolo11n-pose
 
 Mouse: left click = follow that player; right click = back to automatic choice.
-Keys: E = enrol a new player (name and shooting hand are typed in the terminal), P = switch profile
-(auto -> each profile), C = clear the selection, Q = quit. See app/pose/README.md.
+Keys: E = enrol a new player (name and shooting hand are typed in the terminal), Y / N = answer the
+enrolment review, P = switch profile (auto -> each profile), C = clear the selection, Q = quit.
+See app/pose/README.md.
 """
 import argparse
 import textwrap
@@ -19,13 +20,15 @@ import numpy as np
 from app.pose import engine
 from courtvision.pose import live
 from courtvision.pose.extract import EDGES
+from courtvision.pose.preprocess import GRID48
 
 WINDOW = "CourtVision pose - live"
 DISPLAY_WIDTH = 1280
 LINES = list(EDGES) + [(0, 5), (0, 6)]               # body, plus the head drawn from the nose to the shoulders
 COLOURS = {"selected": (0, 200, 255), "shooter": (60, 220, 60), "other": (150, 150, 150)}   # BGR
 TEXT, PANEL, ALERT = (240, 240, 240), (30, 30, 30), (60, 60, 230)
-HELP = "Left click: follow player   Right click / C: automatic   E: enrol   P: profile   Q: quit"
+HELP = "Left click: follow player   Right click / C: automatic   E: enrol   Y/N: review   P: profile   Q: quit"
+PREVIEW_TIMES = {"load": -0.6, "release": 0.0, "follow-through": 0.25}
 
 
 def put(image, text, origin, scale=0.55, colour=TEXT, thickness=1):
@@ -64,6 +67,33 @@ def draw_card(image, card):
         put(image, line, (x1 + 12, y1 + 170 + 20 * i), 0.5)
 
 
+def draw_pose(image, pose, origin, scale):
+    """A normalised pose [17, 3] (torso lengths, y up) as a small stick figure around ``origin``."""
+    points = np.column_stack([origin[0] + scale * pose[:, 0], origin[1] - scale * pose[:, 1]])
+    for i, j in LINES:
+        if np.isfinite(points[[i, j]]).all():
+            cv2.line(image, tuple(points[i].astype(int)), tuple(points[j].astype(int)), (0, 200, 255), 1, cv2.LINE_AA)
+
+
+def draw_review(image, review):
+    """Enrolment review panel (bottom left): three small poses of the shot and the question to answer."""
+    h = image.shape[0]
+    x1, y1, x2, y2 = 15, h - 290, 415, h - 40
+    panel(image, x1, y1, x2, y2, 0.85)
+    if review["kind"] == "candidate":
+        title = f"Shot {review['number']}: use it as a reference? Y / N"
+        detail = f"{review['accepted']} of {review['target']} accepted, {review['left']} waiting"
+    else:
+        title = f"Shot {review['number']} looks unusual: keep it? Y / N"
+        detail = f"distance {review['distance']:.0f}, usual {review['median']:.0f}, limit {review['limit']:.0f}"
+    put(image, title, (x1 + 10, y1 + 24), 0.55, TEXT, 1)
+    put(image, detail, (x1 + 10, y1 + 46), 0.48)
+    for i, (phase, moment) in enumerate(PREVIEW_TIMES.items()):
+        frame = int(np.argmin(np.abs(GRID48 - moment)))
+        draw_pose(image, review["window"][frame], (x1 + 70 + 130 * i, y1 + 135), 42)
+        put(image, phase, (x1 + 22 + 130 * i, y2 - 12), 0.45)
+
+
 def draw(frame, overlay, model_name, display_width=DISPLAY_WIDTH):
     """The frame with skeletons, status panel, messages and the latest score card."""
     scale = min(1.0, display_width / frame.shape[1])
@@ -88,6 +118,8 @@ def draw(frame, overlay, model_name, display_width=DISPLAY_WIDTH):
         put(image, overlay["message"], (image.shape[1] // 2 - 220, 60), 0.8, ALERT, 2)
     if overlay.get("card"):
         draw_card(image, overlay["card"])
+    if overlay.get("review"):
+        draw_review(image, overlay["review"])
     panel(image, 0, image.shape[0] - 28, image.shape[1], image.shape[0], 0.5)
     put(image, HELP, (10, image.shape[0] - 9), 0.5)
     return image, scale
@@ -100,7 +132,7 @@ def describe(event):
                 f"(feedback {event['stream_delay_s']:.2f} s after release, compute {event['compute_ms']:.0f} ms)")
     if kind == "release":
         return f"release at {event['time']:.2f} s ({event['side']} arm, elbow {event['elbow']:.0f} deg)"
-    return f"{kind}: " + ", ".join(f"{k}={v}" for k, v in event.items() if k not in ("type", "window"))
+    return f"{kind}: " + ", ".join(f"{k}={v}" for k, v in event.items() if k != "type")
 
 
 def main():
@@ -109,6 +141,7 @@ def main():
     parser.add_argument("--model", default="lite", choices=list(engine.DETECTORS))
     parser.add_argument("--imgsz", type=int, default=None, help="detector input size (default per model)")
     parser.add_argument("--profiles-dir", default=str(engine.PROFILES_DIR))
+    parser.add_argument("--enrol-shots", type=int, default=live.ENROLMENT_SHOTS, help="shots in a new profile")
     args = parser.parse_args()
 
     detector = engine.PoseDetector(args.model, imgsz=args.imgsz)
@@ -142,6 +175,9 @@ def main():
             if key in (ord("c"), ord("C")):
                 eng.clear_selection()
                 print("automatic player choice")
+            elif key in (ord("y"), ord("Y"), ord("n"), ord("N")):
+                for event in eng.answer_review(key in (ord("y"), ord("Y"))):
+                    print(describe(event))
             elif key in (ord("p"), ord("P")):
                 print("scoring mode:", eng.cycle_profile() or "no profiles yet (press E to enrol)")
             elif key in (ord("e"), ord("E")):
@@ -150,7 +186,7 @@ def main():
                 if hand not in ("right", "left"):
                     print("Hand must be right or left; enrolment not started.")
                     continue
-                print(describe(eng.start_enrolment(name, hand)) + " - take the shots now")
+                print(describe(eng.start_enrolment(name, hand, args.enrol_shots)) + " - take the shots now")
             if cv2.getWindowProperty(WINDOW, cv2.WND_PROP_VISIBLE) < 1:
                 break
     finally:

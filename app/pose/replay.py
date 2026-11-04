@@ -71,6 +71,8 @@ def replay(model="lite", mode="click", video_id=CLIP, enrol=5, log=print):
             result = eng.process(frame, t)
             if click is not None and source.frames == 1:
                 eng.select_player(*click)
+            while eng.review():                                 # no reviewer here: accept every candidate
+                result.events.extend(eng.answer_review(True))
             process_seconds.append(time.perf_counter() - tic)
             for event in result.events:
                 events.append({**{k: v for k, v in event.items() if k not in ("window", "identified")},
