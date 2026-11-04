@@ -18,9 +18,11 @@ supervised lifting in the camera or canonical frame). Backbone 1e-5, heads 1e-4.
 
 Usage: python -m courtvision.pose.motionbert sanity | check-weights
        python -m courtvision.pose.motionbert evaluate [--variants ...] [--seeds 0]
+       python -m courtvision.pose.motionbert retention --variants mb-frozen mb-lift-camera mb-lift-canonical
+       python -m courtvision.pose.motionbert relocalise --variants mb-frozen
 """
 import argparse
-import hashlib
+import gc
 import json
 import sys
 import urllib.request
@@ -31,7 +33,7 @@ import pandas as pd
 import torch
 from torch import nn
 
-from courtvision.pose import baselines, datasets, dense, evaluate, extract, lifting, preprocess, project, train
+from courtvision.pose import baselines, datasets, dense, evaluate, extract, faults, lifting, preprocess, project, train
 from courtvision.pose.shot_index import ROOT
 
 if str(ROOT) not in sys.path:
@@ -46,6 +48,7 @@ LITE = dict(dim_in=3, dim_out=3, dim_feat=256, dim_rep=512, depth=5, num_heads=8
 FIXED_EXTENT = 5.0                # torso lengths across the [-1, 1] box in "fixed" normalisation
 BACKBONE_LR, HEAD_LR = 1e-5, 1e-4
 FIGURE = ROOT / "outputs/pose/figures/motionbert_sanity.png"
+RETENTION_JSON = ROOT / "data/pose/motionbert_fault_retention.json"
 
 # H36M joint -> the COCO joints it is the mean of (repeats weight a joint's share).
 H36M_SOURCES = [(11, 12, 11, 12), (12,) * 4, (14,) * 4, (16,) * 4, (11,) * 4, (13,) * 4, (15,) * 4, (11, 12, 5, 6),
@@ -55,6 +58,8 @@ H36M_NAMES = ["root", "right hip", "right knee", "right ankle", "left hip", "lef
 H36M_EDGES = [(0, 1), (1, 2), (2, 3), (0, 4), (4, 5), (5, 6), (0, 7), (7, 8), (8, 9), (9, 10), (8, 11), (11, 12), (12, 13),
               (8, 14), (14, 15), (15, 16)]
 ROOT_JOINT, NECK, LEFT_HIP, RIGHT_HIP, LEFT_SHOULDER, RIGHT_SHOULDER = 0, 8, 4, 1, 11, 14
+# COCO joint -> the H36M token that stands for it (the eyes and ears share the head token).
+COCO_FROM_H36M = [9, 10, 10, 10, 10, 11, 14, 12, 15, 13, 16, 4, 1, 5, 2, 6, 3]
 
 
 # ---------------------------------------------------------------- weights and model
@@ -200,8 +205,13 @@ class Variant:
 VARIANTS = {"mb-frozen": Variant(), "mb-frozen-fixed": Variant(normalisation="fixed"),
             "mb-masked": Variant("masked"), "mb-lift-camera": Variant("lift-camera"),
             "mb-lift-canonical": Variant("lift-canonical")}
-MASKED_CONFIG = train.TrainConfig(objective="masked", lambda_nce=0.0, stop_on="recon", amp=True)      # v2's budget
+# v2's budget, at batch 32: this objective runs two views per step, so 64 needs about 25 GB and spills out of a 16 GB GPU.
+MASKED_CONFIG = train.TrainConfig(objective="masked", lambda_nce=0.0, stop_on="recon", amp=True, batch_size=32)
 LIFT_CONFIG = lifting.LifterConfig()
+
+
+def flushed(message):
+    print(message, flush=True)
 
 
 def fold_of(metadata, validation):
@@ -285,6 +295,9 @@ class MotionBERTTokens:
         if self.reuse and (folder / "model.pt").is_file():
             self.load(folder)
             return self
+        self.model = None                              # free the previous fold's model and cached inference memory
+        gc.collect()
+        torch.cuda.empty_cache()
         spl = evaluate.load_spl()
         players = sorted(metadata.participant.unique())
         train_rows = spl[1].index[spl[1].participant.isin(players)]
@@ -298,11 +311,11 @@ class MotionBERTTokens:
         if self.variant.objective == "masked":
             prepare = lambda views: normalise(coco_to_h36m(views), self.variant.normalisation)[0]    # noqa: E731
             self.model, _ = train.train_encoder(make_model, spl, train_rows, validation_rows, MASKED_CONFIG,
-                                                self.training_seed, folder, self.device, prepare=prepare)
+                                                self.training_seed, folder, self.device, prepare=prepare, log=flushed)
         else:
             samples = LiftSamples(self.variant.objective.split("-")[1], self.variant.normalisation)
             self.model, _ = lifting.train_lifter(make_model, spl, train_rows, validation_rows, LIFT_CONFIG, self.training_seed,
-                                                 folder, self.device, sample=samples.train,
+                                                 folder, self.device, log=flushed, sample=samples.train,
                                                  validation_sample=samples.validation, loss=motion_loss)
         self.fold_info = dict(self.model.fold_info)
         return self
@@ -340,11 +353,22 @@ class MotionBERTTokens:
 
 
 class H36MDense(dense.DenseScorer):
-    """Dense scoring on H36M tokens: visibility must follow the tokens' joint order, not COCO's."""
+    """Dense scoring on H36M tokens: visibility follows the tokens' joint order, the shot score uses the tokens as
+    they are, and ``deviation_map`` is in COCO joint order, as localisation and the app expect."""
 
     @staticmethod
     def visible(sequences):
         return dense.DenseScorer.visible(coco_to_h36m(train.model_input(sequences)))
+
+    def token_map(self, queries, references):
+        """[N, 48, 17] deviation of every H36M token."""
+        return super().deviation_map(queries, references)
+
+    def deviation_map(self, queries, references):
+        return self.token_map(queries, references)[..., COCO_FROM_H36M]
+
+    def score(self, queries, references):
+        return dense.top_mean(self.token_map(queries, references), self.top)
 
 
 def dense_scorer(name="mb-frozen", seed=0, method="mahalanobis"):
@@ -443,7 +467,7 @@ def scorers_for(name, seed):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["sanity", "check-weights", "evaluate"])
+    parser.add_argument("command", choices=["sanity", "check-weights", "evaluate", "retention", "relocalise"])
     parser.add_argument("--variants", nargs="+", default=list(VARIANTS), choices=list(VARIANTS))
     parser.add_argument("--kinds", nargs="+", default=["dense", "pooled", "3d"], choices=["dense", "pooled", "3d"])
     parser.add_argument("--seeds", type=int, nargs="+", default=[0])
@@ -454,6 +478,15 @@ def main():
     elif args.command == "sanity":
         sanity()
         print(f"Saved {FIGURE.relative_to(ROOT)}")
+    elif args.command == "relocalise":
+        for name in args.variants:
+            relocalise(name, log=lambda m: print(m, flush=True))
+    elif args.command == "retention":
+        saved = json.loads(RETENTION_JSON.read_text(encoding="utf-8")) if RETENTION_JSON.is_file() else {}
+        for name in [None] + args.variants:                # None: our lifter from task 10b
+            saved[name or "lifter (task 10b)"] = fault_retention(name, log=lambda m: print(m, flush=True))
+            RETENTION_JSON.write_text(json.dumps(saved, indent=1) + "\n", encoding="utf-8", newline="\n")
+        print(json.dumps(saved, indent=1))
     else:
         for name in args.variants:
             for seed in args.seeds:
@@ -462,6 +495,76 @@ def main():
                     evaluate.evaluate(scorer, ks=(10,), log=lambda m: print(m, flush=True))
                     if kind == "3d":
                         evaluate.lofo_evaluate(f"{name}-3d-b2-lofo-seed{seed}", lofo_fit(name, seed), log=lambda m: print(m, flush=True))
+
+
+def retention_ratios(lifted, truth, faulted, clean, kind):
+    """Per shot, three ratios for one fault, both inputs H36M [n, 48, 17, 3] in torso lengths.
+
+    all_joints: the task 10b measure, mean change over all joints, lifted over true. A model that moves every joint a
+    little when a fault changes its input scores high on this without keeping the fault, so it needs the other two.
+    fault_joints: the same on the fault's own joints, root-relative in both, as MotionBERT's output is.
+    leak: mean lifted change on the other joints over the true change on the fault's joints.
+    """
+    def change(points):
+        return np.linalg.norm(points[faulted] - points[clean], axis=-1).mean(axis=1)
+
+    def relative(points):
+        return points - points[..., ROOT_JOINT:ROOT_JOINT + 1, :]
+
+    joints = sorted({COCO_FROM_H36M[j] for j in faults.AFFECTED_JOINTS[kind]})
+    others = [j for j in range(lifted.shape[-2]) if j not in joints and j != ROOT_JOINT]
+    true_change, lifted_change = change(relative(truth)), change(relative(lifted))
+    on_fault = true_change[:, joints].mean(axis=1)
+    return {"all_joints": change(lifted).mean(axis=1) / change(truth).mean(axis=1),
+            "fault_joints": lifted_change[:, joints].mean(axis=1) / on_fault,
+            "leak": lifted_change[:, others].mean(axis=1) / on_fault}
+
+
+def fault_retention(variant=None, seed=0, log=print):
+    """How much of an injected fault survives lifting: ``retention_ratios`` at each fault's largest size, on the fixed
+    camera, median per fold, then mean over folds. ``all_joints`` is the measure behind the 47-72% of our lifter
+    (task 10b). ``variant`` None measures that lifter again, on the same H36M joints as the backbone."""
+    folds = json.loads(datasets.SPLITS.read_text(encoding="utf-8"))["folds"]
+    spl = evaluate.load_spl()
+    rows = {}
+    for fold in folds:
+        player = fold["test"][0]
+        flat, deep = evaluate.cached_protocol(player, "fixed", spl), evaluate.protocol_3d(player)
+        if variant is None:
+            lifted = coco_to_h36m_3d(lifting.lift(lifting.load_lifter(fold["fold"]), flat.queries))
+        else:
+            backbone = MotionBERTTokens(variant, seed)
+            views, metadata = evaluate.training_data(fold["train"], spl, evaluate.SEED)
+            backbone.fit(views, metadata, evaluate.cached_protocol(fold["validation"][0], "fixed", spl))
+            lifted = backbone.output_3d(flat.queries)
+        truth = coco_to_h36m_3d(deep.queries[..., :3])
+        info = flat.info.reset_index(drop=True)
+        clean = dict(zip(info.base[info.fault == "clean"], info.index[info.fault == "clean"]))
+        for (kind, magnitude), group in info[info.fault != "clean"].groupby(["fault", "magnitude"]):
+            if abs(magnitude) != max(abs(m) for m in info.magnitude[info.fault == kind]):
+                continue
+            rows_faulted, rows_clean = group.index.to_numpy(), np.array([clean[b] for b in group.base])
+            ratios = retention_ratios(lifted, truth, rows_faulted, rows_clean, kind)
+            for measure, values in ratios.items():
+                rows.setdefault(measure, {}).setdefault(kind, []).append(float(np.median(values)))
+        log(f"{variant or 'lifter'}: fold {fold['fold']} done")
+    return {measure: {kind: float(np.mean(values)) for kind, values in kinds.items()} for measure, kinds in rows.items()}
+
+
+def relocalise(name, seed=0, log=print):
+    """Recompute localisation of a saved dense result with the COCO-order map; its shot scores do not change."""
+    scorer = dense_scorer(name, seed)
+    results = evaluate.load_results(scorer.name)
+    folds = json.loads(datasets.SPLITS.read_text(encoding="utf-8"))["folds"]
+    spl = evaluate.load_spl()
+    for fold, record in zip(folds, results["folds"]):
+        views, metadata = evaluate.training_data(fold["train"], spl, evaluate.SEED)
+        scorer.fit(views, metadata, validation=evaluate.cached_protocol(fold["validation"][0], "fixed", spl))
+        record["localisation"] = evaluate.fold_localisation(scorer, fold, evaluate.CONDITIONS, spl)
+        log(f"{scorer.name}: localisation of fold {fold['fold']} done")
+    results["localisation"] = evaluate.localisation_results(results["folds"], evaluate.CONDITIONS)
+    evaluate.save_results(results)
+    return results["localisation"]
 
 
 def lofo_fit(name, seed):

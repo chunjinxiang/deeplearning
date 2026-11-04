@@ -36,6 +36,7 @@ from courtvision.pose import evaluate, project
 from courtvision.pose.shot_index import ROOT
 
 RUNS = ROOT / "outputs/pose/runs"
+PROGRESS_EVERY = 10                         # epochs between progress lines
 
 
 @dataclass
@@ -275,6 +276,8 @@ def train_encoder(make_model, spl, train_rows, validation_rows, config=TrainConf
                         "train_supcon": np.mean(totals["supcon"]), "train_recon": np.mean(totals["recon"]),
                         "val_loss": held["loss"], "val_ntxent": held["ntxent"], "val_recon": held["recon"],
                         "learning_rate": scheduler.get_last_lr()[0], "seconds": time.perf_counter() - started})
+        if epoch % PROGRESS_EVERY == 0:
+            log(f"  epoch {epoch}: validation {held[config.stop_on]:.4f}, {time.perf_counter() - started:.0f} s")
         if held[config.stop_on] < best - 1e-4:
             best, best_state, best_epoch, waited = held[config.stop_on], copy.deepcopy(model.state_dict()), epoch, 0
         else:

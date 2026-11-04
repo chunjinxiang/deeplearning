@@ -242,6 +242,8 @@ def train_lifter(make_model, spl, train_rows, validation_rows, config=LifterConf
         history.append({"epoch": epoch, **{f"train_{k}": np.mean(v) for k, v in totals.items()},
                         "val_mpjpe": held, "learning_rate": scheduler.get_last_lr()[0],
                         "seconds": time.perf_counter() - started})
+        if epoch % train.PROGRESS_EVERY == 0:
+            log(f"  epoch {epoch}: validation MPJPE {held:.4f}, {time.perf_counter() - started:.0f} s")
         if held < best - 1e-5:
             best, best_state, best_epoch, waited = held, copy.deepcopy(model.state_dict()), epoch, 0
         else:

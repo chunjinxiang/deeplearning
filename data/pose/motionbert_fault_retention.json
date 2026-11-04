@@ -1,0 +1,94 @@
+{
+ "lifter (task 10b)": {
+  "all_joints": {
+   "elbow_flare": 0.4541289687156677,
+   "guide_hand_push": 0.4623099207878113,
+   "reduced_knee_bend": 1.0290101885795593,
+   "short_follow_through": 0.5950601458549499,
+   "timing_shift": 0.7776397645473481
+  },
+  "fault_joints": {
+   "elbow_flare": 0.2585830420255661,
+   "guide_hand_push": 0.21891169548034667,
+   "reduced_knee_bend": 2.534528136253357,
+   "short_follow_through": 0.22446578741073608,
+   "timing_shift": 0.6700473964214325
+  },
+  "leak": {
+   "elbow_flare": 0.02968018837273121,
+   "guide_hand_push": 0.030906041711568834,
+   "reduced_knee_bend": 2.354140019416809,
+   "short_follow_through": 0.025123926065862178,
+   "timing_shift": 0.11949611902236938
+  }
+ },
+ "mb-frozen": {
+  "all_joints": {
+   "elbow_flare": 1.2527846336364745,
+   "guide_hand_push": 1.3935395717620849,
+   "reduced_knee_bend": 0.39092464447021485,
+   "short_follow_through": 1.3367664575576783,
+   "timing_shift": 0.8668204069137573
+  },
+  "fault_joints": {
+   "elbow_flare": 0.7736235857009888,
+   "guide_hand_push": 0.8233712494373322,
+   "reduced_knee_bend": 1.1297693967819213,
+   "short_follow_through": 0.7329896509647369,
+   "timing_shift": 0.8321779727935791
+  },
+  "leak": {
+   "elbow_flare": 0.06811099648475646,
+   "guide_hand_push": 0.08209443017840386,
+   "reduced_knee_bend": 1.8070208191871644,
+   "short_follow_through": 0.041236011683940886,
+   "timing_shift": 0.10118510760366917
+  }
+ },
+ "mb-lift-camera": {
+  "all_joints": {
+   "elbow_flare": 1.8828039407730102,
+   "guide_hand_push": 2.6056962251663207,
+   "reduced_knee_bend": 0.9247753858566284,
+   "short_follow_through": 2.1663196086883545,
+   "timing_shift": 1.0404280841350555
+  },
+  "fault_joints": {
+   "elbow_flare": 0.979075264930725,
+   "guide_hand_push": 1.1957748174667358,
+   "reduced_knee_bend": 2.7591890573501585,
+   "short_follow_through": 0.8448211252689362,
+   "timing_shift": 0.9453877687454224
+  },
+  "leak": {
+   "elbow_flare": 0.12900280058383942,
+   "guide_hand_push": 0.19775965958833694,
+   "reduced_knee_bend": 3.2395050525665283,
+   "short_follow_through": 0.08822110295295715,
+   "timing_shift": 0.17339019253849983
+  }
+ },
+ "mb-lift-canonical": {
+  "all_joints": {
+   "elbow_flare": 1.7770206928253174,
+   "guide_hand_push": 1.7937450647354125,
+   "reduced_knee_bend": 1.0298052430152893,
+   "short_follow_through": 1.8667823672294617,
+   "timing_shift": 0.8843628883361816
+  },
+  "fault_joints": {
+   "elbow_flare": 0.6399040818214417,
+   "guide_hand_push": 0.6346991896629334,
+   "reduced_knee_bend": 2.5641877174377443,
+   "short_follow_through": 0.5120611190795898,
+   "timing_shift": 0.7495485663414001
+  },
+  "leak": {
+   "elbow_flare": 0.171869158744812,
+   "guide_hand_push": 0.18044750094413758,
+   "reduced_knee_bend": 2.601115036010742,
+   "short_follow_through": 0.09463632181286812,
+   "timing_shift": 0.18975280821323395
+  }
+ }
+}

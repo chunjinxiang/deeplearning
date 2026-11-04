@@ -147,6 +147,74 @@ class WeightTests(unittest.TestCase):
                 self.assertEqual(motionbert.weights(path), path)
 
 
+class FakeFeatures:
+    """Tokens where one H36M joint stands out, so its place in the map shows the joint order."""
+    parameters = 0
+    fold_info = {}
+
+    def __init__(self, loud):
+        self.loud = loud
+
+    def tokens(self, sequences):
+        out = np.zeros(np.asarray(sequences).shape[:3] + (2,), np.float32)
+        out[:, :, self.loud, 0] = 1.0
+        return out
+
+
+class RetentionTests(unittest.TestCase):
+    def shots(self):
+        rng = np.random.default_rng(0)
+        clean = rng.normal(size=(1, 48, 17, 3)).astype(np.float32)
+        faulted = clean.copy()
+        faulted[:, :, motionbert.COCO_FROM_H36M[8]] += [0.3, 0.0, 0.0]     # the elbow and wrist of elbow_flare
+        faulted[:, :, motionbert.COCO_FROM_H36M[10]] += [0.3, 0.0, 0.0]
+        return np.concatenate([clean, faulted])
+
+    def ratios(self, lifted, truth):
+        return motionbert.retention_ratios(lifted, truth, np.array([1]), np.array([0]), "elbow_flare")
+
+    def test_a_perfect_lift_keeps_all_of_the_fault(self):
+        truth = self.shots()
+        ratios = self.ratios(truth, truth)
+        self.assertAlmostEqual(float(ratios["fault_joints"][0]), 1.0, places=5)
+        self.assertAlmostEqual(float(ratios["leak"][0]), 0.0, places=5)
+
+    def test_a_lift_that_halves_the_fault_keeps_half(self):
+        truth = self.shots()
+        lifted = truth.copy()
+        lifted[1] = (truth[0] + truth[1]) / 2
+        self.assertAlmostEqual(float(self.ratios(lifted, truth)["fault_joints"][0]), 0.5, places=5)
+
+    def test_jitter_on_other_joints_shows_as_leak_not_as_kept_fault(self):
+        truth = self.shots()
+        lifted = truth.copy()
+        lifted[1, :, 4] += [0.3, 0.0, 0.0]
+        ratios = self.ratios(lifted, truth)
+        self.assertAlmostEqual(float(ratios["fault_joints"][0]), 1.0, places=5)
+        self.assertGreater(float(ratios["leak"][0]), 0.0)
+        self.assertGreater(float(ratios["all_joints"][0]), 1.0)
+
+
+class LocalisationTests(unittest.TestCase):
+    def test_every_coco_joint_maps_to_the_token_built_from_it(self):
+        for coco, token in enumerate(motionbert.COCO_FROM_H36M):
+            self.assertIn(coco, motionbert.H36M_SOURCES[token] if coco not in (3, 4) else (3, 4))
+
+    def test_the_map_is_in_coco_order_and_the_score_is_unchanged(self):
+        wrist = motionbert.H36M_NAMES.index("right wrist")
+        scorer = motionbert.H36MDense(FakeFeatures(wrist), "knn")
+        queries, references = coco_window(2), coco_window(3)
+        scorer.tokens = None
+        scorer.project = lambda sequences: np.where(
+            (np.arange(17) == wrist)[None, None, :, None], 1.0 if len(sequences) == 2 else 0.0, 0.0
+        ) * np.ones((len(sequences), 48, 17, 2))
+        tokens = scorer.token_map(queries, references)
+        coco = scorer.deviation_map(queries, references)
+        self.assertEqual(int(np.nanargmax(tokens[0, 0])), wrist)
+        self.assertEqual(int(np.nanargmax(coco[0, 0])), 10)                   # COCO right wrist
+        np.testing.assert_allclose(scorer.score(queries, references), dense.top_mean(tokens, scorer.top))
+
+
 class ScorerTests(unittest.TestCase):
     def test_dense_visibility_follows_the_h36m_joint_order(self):
         window = coco_window(1)
