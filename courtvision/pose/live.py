@@ -13,10 +13,10 @@ UI-free, so the live demo, the dashboard and the tests share it.
   SPL under leave-one-player-out so a typical clean shot of an unseen player scores 80 and a typical
   medium synthetic fault 40. If the file is missing, it falls back to the percentile of the shot among
   the references' own distances. It measures repeatability of the player's own motion, never make/miss.
-- Identification: nearest profile by *relative* B2 distance (the distance divided by the profile's
-  median leave-one-out reference distance, so profiles with looser references are not favoured);
-  "unknown player" above ``identity_threshold`` (default: the equal-error-rate threshold on the SPL
-  folds, where rejecting a known player and accepting an unknown one are equally likely).
+- Identification (a suggestion only): nearest profile by *relative* B2 distance, so profiles with looser
+  references are not favoured; "unknown player" above ``identity_threshold`` (the equal-error-rate
+  threshold on the SPL folds, where rejecting a known player and accepting an unknown one are equally
+  likely). ``identity_confidence`` says how unusual such a close shot would be for an unenrolled player.
 
 Usage: python -m courtvision.pose.live threshold | calibrate
 """
@@ -311,14 +311,14 @@ def fit_score_calibration(k=ENROLMENT_SHOTS, write=True, log=print):
 
 # ---------------------------------------------------------------- identification threshold
 
-def identity_threshold(k=ENROLMENT_SHOTS, seed=evaluate.SEED, write=True):
-    """Default "unknown player" threshold on the relative B2 distance, from the SPL folds (fixed camera).
+def identity_block(k, seed=evaluate.SEED):
+    """Genuine vs unenrolled relative distances on the SPL folds (fixed camera) with k references.
 
     Per fold, B2 with ``FINAL_COMPONENTS`` components is fitted on the training players; each test
     player's clean queries are scored against their own first k references (genuine) and against every
     other player's k references seen through the same camera; the nearest of those is the impostor a
-    real unenrolled player would meet. The default threshold is the equal-error rate point: the share
-    of genuine shots rejected equals the share of unenrolled shots accepted.
+    real unenrolled player would meet. The threshold is the equal-error rate point: the share of genuine
+    shots rejected equals the share of unenrolled shots accepted.
     """
     splits = json.loads(datasets.SPLITS.read_text(encoding="utf-8"))
     spl = evaluate.load_spl()
@@ -330,8 +330,8 @@ def identity_threshold(k=ENROLMENT_SHOTS, seed=evaluate.SEED, write=True):
         test = fold["test"][0]
         protocol = evaluate.cached_protocol(test, "fixed", spl, seed)
         clean = protocol.queries[(protocol.info.fault == "clean").to_numpy()]
-        own = FormScorer(protocol.references[:k], b2)
-        others = [FormScorer(evaluate.identity_references(p, test, "fixed", spl, seed, k), b2)
+        own = FormScorer(protocol.references[:k], b2, calibration=None)
+        others = [FormScorer(evaluate.identity_references(p, test, "fixed", spl, seed, k), b2, calibration=None)
                   for p in players if p != test]
         mine = np.array([own.relative_distance(q) for q in clean])
         nearest = np.array([min(o.relative_distance(q) for o in others) for q in clean])
@@ -342,23 +342,38 @@ def identity_threshold(k=ENROLMENT_SHOTS, seed=evaluate.SEED, write=True):
     candidates = np.sort(np.concatenate([genuine, impostor]))
     gaps = np.array([abs((genuine > t).mean() - (impostor <= t).mean()) for t in candidates])
     threshold = float(candidates[int(np.argmin(gaps))])
-    result = {"threshold": threshold, "measure": "B2 distance / profile's median leave-one-out reference distance",
-              "rule": "equal error rate on the SPL folds", "references": k, "components": FINAL_COMPONENTS,
-              "condition": "fixed camera (SPL virtual views)", "genuine_shots": int(len(genuine)),
-              "genuine_rejected": float((genuine > threshold).mean()),
-              "unenrolled_player_accepted": float((impostor <= threshold).mean()),
-              "nearest_profile_correct": float(np.concatenate(correct).mean()),
-              "open_set_auc": evaluate.auc(genuine, impostor),
-              "at_95pct_genuine_accept": {"threshold": float(np.percentile(genuine, 95)),
-                                          "unenrolled_player_accepted":
-                                              float((impostor <= np.percentile(genuine, 95)).mean())}}
+    return {"threshold": threshold, "references": k, "genuine_shots": int(len(genuine)),
+            "genuine_rejected": float((genuine > threshold).mean()),
+            "unenrolled_player_accepted": float((impostor <= threshold).mean()),
+            "nearest_profile_correct": float(np.concatenate(correct).mean()),
+            "open_set_auc": evaluate.auc(genuine, impostor),
+            "impostor_percentiles": np.percentile(impostor, np.arange(0, 101, 2)).round(4).tolist()}
+
+
+def identity_threshold(ks=(ENROLMENT_SHOTS, 5), write=True):
+    """Unknown-player thresholds per number of references (equal-error rate on the SPL folds)."""
+    blocks = {str(k): identity_block(k) for k in ks}
+    result = {"threshold": blocks[str(ks[0])]["threshold"], "references": ks[0],
+              "measure": "B2 distance / profile's median leave-one-out reference distance",
+              "rule": "equal error rate on the SPL folds", "components": FINAL_COMPONENTS,
+              "condition": "fixed camera (SPL virtual views)",
+              "confidence": "share of unenrolled SPL players' shots further from the profile than this shot",
+              "by_references": blocks}
     if write:
         IDENTITY_JSON.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
     return result
 
 
-def load_identity_threshold():
-    return json.loads(IDENTITY_JSON.read_text(encoding="utf-8"))["threshold"]
+def load_identity_block(references=ENROLMENT_SHOTS):
+    """The threshold block for the number of references closest to a profile's."""
+    blocks = json.loads(IDENTITY_JSON.read_text(encoding="utf-8"))["by_references"]
+    return blocks[min(blocks, key=lambda k: abs(int(k) - references))]
+
+
+def identity_confidence(relative_distance, block):
+    """Share of unenrolled SPL players' shots that lie further from a profile than this shot."""
+    percentiles = np.asarray(block["impostor_percentiles"])
+    return float(1.0 - np.interp(relative_distance, percentiles, np.linspace(0.0, 1.0, len(percentiles))))
 
 
 if __name__ == "__main__":

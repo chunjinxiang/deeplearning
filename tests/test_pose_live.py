@@ -2,6 +2,7 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 import pandas as pd
@@ -242,7 +243,7 @@ class ProfileTests(unittest.TestCase):
             self.assertIsNotNone(reloaded.review["shots"][0]["loo_distance"])
             self.assertTrue((Path(folder) / "Ann_Lee.json").is_file())
             again = new_engine(b2=self.b2, store=engine.ProfileStore(folder))           # a new session loads it
-            self.assertEqual(again.mode, "Ann Lee")
+            self.assertEqual(again.profile.name, "Ann Lee")
 
     def test_shots_wait_in_a_queue_while_the_video_runs(self):
         eng = new_engine(b2=self.b2)
@@ -314,28 +315,71 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(events[-1]["type"], "profile_saved")
         self.assertEqual(events[-1]["references"], 5)
 
-    def test_identification_and_unknown_player(self):
+    def two_profiles(self, threshold=100.0):
         straight = [live.shot_window(*stream(1, peak_elbows=[170 + i])[::2], 1.55, "right")[0] for i in range(5)]
         bent = []
         for i in range(5):
             times, boxes, keypoints = stream(1, size=300, peak_elbows=[150 + i])
             bent.append(live.shot_window(times, keypoints, 1.5, "right")[0])
-        eng = new_engine(b2=self.b2, identity_threshold=100.0)
+        eng = new_engine(b2=self.b2, identity_threshold=threshold)
         eng.profiles = {"straight": engine.Profile("straight", "right", np.array(straight)),
                         "bent": engine.Profile("bent", "right", np.array(bent))}
-        eng.mode = "auto"
+        return eng
+
+    def test_identity_is_only_a_suggestion(self):
+        eng = self.two_profiles()
+        eng.set_profile(eng.profiles["bent"])
         times, boxes, keypoints = stream(1, peak_elbows=[172])
-        scored = [e for e in run(eng, times, boxes, keypoints) if e["type"] == "shot_scored"]
-        self.assertEqual(scored[0]["player"], "straight")
-        self.assertEqual(scored[0]["identified"]["nearest"], "straight")
-        eng.identity_threshold = 1e-6                                          # nobody is close enough
-        times, boxes, keypoints = stream(1, peak_elbows=[172], start=10.0)
         events = run(eng, times, boxes, keypoints)
-        self.assertEqual([e["type"] for e in events if e["type"] != "release"], ["unknown_player"])
-        self.assertEqual(eng.overlay()["player"], "auto: unknown player")
-        self.assertEqual(eng.cycle_profile(), "bent")
-        self.assertEqual(eng.cycle_profile(), "straight")
-        self.assertEqual(eng.cycle_profile(), "auto")
+        scored = [e for e in events if e["type"] == "shot_scored"]
+        self.assertEqual(scored[0]["player"], "bent")                          # scored against the active profile
+        suggestion = [e for e in events if e["type"] == "identity_suggestion"][0]
+        self.assertEqual((suggestion["kind"], suggestion["name"]), ("match", "straight"))
+        self.assertIn("Looks like straight (", suggestion["text"])
+        self.assertEqual(eng.profile.name, "bent")                             # never switched automatically
+        self.assertEqual(eng.overlay()["suggestion"]["name"], "straight")
+        self.assertEqual(eng.accept_suggestion()["name"], "straight")
+        self.assertEqual(eng.profile.name, "straight")
+        self.assertIsNone(eng.overlay()["suggestion"])
+        self.assertIsNone(eng.accept_suggestion())
+
+    def test_no_suggestion_when_the_active_profile_is_the_nearest(self):
+        eng = self.two_profiles()
+        eng.set_profile(eng.profiles["straight"])
+        times, boxes, keypoints = stream(1, peak_elbows=[172])
+        self.assertNotIn("identity_suggestion", [e["type"] for e in run(eng, times, boxes, keypoints)])
+
+    def test_unknown_player_and_no_active_profile(self):
+        eng = self.two_profiles(threshold=1e-6)                                # nobody is close enough
+        times, boxes, keypoints = stream(1, peak_elbows=[172])
+        events = run(eng, times, boxes, keypoints)
+        self.assertEqual([e["type"] for e in events if e["type"] != "release"], ["shot_unscored", "identity_suggestion"])
+        self.assertEqual(eng.overlay()["suggestion"]["text"], "Unknown player - enrol?")
+        self.assertIsNone(eng.accept_suggestion())
+        self.assertIsNone(eng.profile)
+
+    def test_switching_profiles_by_hand(self):
+        eng = self.two_profiles()
+        self.assertEqual([eng.cycle_profile() for _ in range(3)], ["bent", "straight", "bent"])
+
+    def test_confidence_is_the_share_of_unenrolled_shots_further_away(self):
+        block = {"impostor_percentiles": np.linspace(1.0, 3.0, 51).tolist()}
+        self.assertAlmostEqual(live.identity_confidence(0.5, block), 1.0)
+        self.assertAlmostEqual(live.identity_confidence(2.0, block), 0.5)
+        self.assertAlmostEqual(live.identity_confidence(4.0, block), 0.0)
+
+    def test_identity_file_has_both_enrolment_sizes(self):
+        self.assertEqual(live.load_identity_block(10)["references"], 10)
+        self.assertEqual(live.load_identity_block(6)["references"], 5)
+
+
+class ResolutionTests(unittest.TestCase):
+    def test_lite_uses_more_pixels_for_video_files_than_for_a_webcam(self):
+        with mock.patch.object(engine.extract, "load_model", return_value=None):
+            self.assertEqual(engine.PoseDetector("lite", device="cpu").imgsz, 960)
+            self.assertEqual(engine.PoseDetector("lite", device="cpu", live=True).imgsz, 640)
+            self.assertEqual(engine.PoseDetector("lite", device="cpu", live=True, imgsz=800).imgsz, 800)
+            self.assertEqual(engine.PoseDetector("accurate", device="cpu", live=True).imgsz, 1280)
 
 
 class LiveScoringTests(unittest.TestCase):

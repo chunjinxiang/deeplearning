@@ -5,7 +5,8 @@ clicked player, else the largest, most central person; a clicked player who disa
 by torso colour for up to 10 s) -> streaming ball-free release detection. On each
 release the shot window (1.0 s before to 0.3 s after) goes through exactly the training preprocessing
 and is scored with the final models (``courtvision.pose.live``: B2 consistency score, B5-kNN deviation
-map, per-phase scores and one feedback sentence) against the active player profile.
+map, per-phase scores and one feedback sentence) against the active player profile. Identity is only a
+suggestion ("Looks like <name>"): the active profile changes only when the user accepts it.
 
 ``Engine.process(frame, timestamp)`` returns a ``Result`` with ``overlay`` (what to draw) and ``events``
 (release, shot_scored, shot_skipped, player_selected, player_reacquired, player_lost, ...).
@@ -22,7 +23,7 @@ import numpy as np
 from courtvision.pose import extract, kinematics, live, release, shot_detect
 from courtvision.pose.preprocess import GRID48
 
-DETECTORS = {"lite": ("yolo11n-pose", 640), "accurate": ("yolo11m-pose", 1280)}
+DETECTORS = {"lite": ("yolo11n-pose", {"file": 960, "live": 640}), "accurate": ("yolo11m-pose", {"file": 1280, "live": 1280})}
 BUFFER_S = 3.0                 # keypoints kept per track
 TRACK_TIMEOUT_S = 0.5          # a track unseen this long is dropped
 REACQUIRE_S = 10.0             # a lost selected player is searched for by torso colour this long
@@ -92,12 +93,13 @@ class FrameSource:
 
 class PoseDetector:
     """YOLO11-pose: "lite" = yolo11n-pose, "accurate" = yolo11m-pose. Returns boxes [N, 4] and keypoints
-    [N, 17, 3] (x, y, confidence) in frame pixels."""
+    [N, 17, 3] (x, y, confidence) in frame pixels. The input size defaults by source: video files
+    can afford more than a laptop webcam (``live=True``); ``imgsz`` overrides it."""
 
-    def __init__(self, model="lite", device=None, imgsz=None):
+    def __init__(self, model="lite", device=None, imgsz=None, live=False):
         import torch
-        name, size = DETECTORS[model]
-        self.name, self.imgsz = name, imgsz or size
+        name, sizes = DETECTORS[model]
+        self.name, self.imgsz = name, imgsz or sizes["live" if live else "file"]
         self.device = device or ("cuda:0" if torch.cuda.is_available() else "cpu")
         self.model = extract.load_model(name)
 
@@ -313,11 +315,10 @@ class Engine:
         self.profile, self.scorer = None, None
         self.store = store if store is not None else ProfileStore()
         self.profiles = self.store.load_all()
-        self.scorers, self.enrolment, self.identified = {}, None, None
+        self.scorers, self.enrolment, self.suggestion = {}, None, None
         self.identity_threshold = identity_threshold
-        self.mode = "auto" if len(self.profiles) > 1 else (next(iter(self.profiles)) if self.profiles else None)
-        if self.mode not in (None, "auto"):
-            self.set_profile(self.profiles[self.mode])
+        if len(self.profiles) == 1:
+            self.set_profile(next(iter(self.profiles.values())))
         self.selected, self.selection_box, self.lost_since, self.lost = None, None, None, False
         self.others_at_loss, self.streaks, self.reacquisitions = set(), {}, []
         self.signature, self.reference_height = None, None
@@ -335,7 +336,6 @@ class Engine:
         self.scorer = self.profile_scorer(profile) if profile else None
         if profile is not None:
             self.profiles.setdefault(profile.name, profile)
-            self.mode = profile.name
 
     def final_b2(self):
         if self.b2 is None:
@@ -347,17 +347,30 @@ class Engine:
             self.scorers[profile.name] = live.FormScorer(profile.references, self.final_b2())
         return self.scorers[profile.name]
 
+    def prepare_profiles(self):
+        """Build every profile's scorer now, so the first shot is not slowed down."""
+        for profile in self.profiles.values():
+            self.profile_scorer(profile)
+
     def cycle_profile(self):
-        """Next scoring mode: "auto" (identify every shot among the saved profiles), then each profile."""
-        modes = (["auto"] if len(self.profiles) > 1 else []) + sorted(self.profiles)
-        if not modes:
+        """The next saved profile becomes active; returns its name, or None if there are no profiles."""
+        names = sorted(self.profiles)
+        if not names:
             return None
-        self.mode = modes[(modes.index(self.mode) + 1) % len(modes)] if self.mode in modes else modes[0]
-        if self.mode == "auto":
-            self.profile, self.scorer = None, None
-        else:
-            self.set_profile(self.profiles[self.mode])
-        return self.mode
+        current = self.profile.name if self.profile else None
+        name = names[(names.index(current) + 1) % len(names)] if current in names else names[0]
+        self.set_profile(self.profiles[name])
+        self.suggestion = None
+        return name
+
+    def accept_suggestion(self):
+        """Make the suggested player the active profile; identity never switches it on its own."""
+        if not self.suggestion or self.suggestion["kind"] != "match":
+            return None
+        name = self.suggestion["name"]
+        self.set_profile(self.profiles[name])
+        self.suggestion = None
+        return {"type": "profile_accepted", "name": name}
 
     def start_enrolment(self, name, hand, shots=live.ENROLMENT_SHOTS):
         """Start reviewed enrolment: each detected shot waits in a queue for ``review_candidate``; once
@@ -473,10 +486,30 @@ class Engine:
         return [{"type": "profile_saved", "name": profile.name, "references": len(profile.references),
                  "path": str(path.with_suffix(".json"))}]
 
-    def threshold(self):
-        if self.identity_threshold is None:
-            self.identity_threshold = live.load_identity_threshold()
-        return self.identity_threshold
+    def suggest(self, found, times, keypoints):
+        """Nearest profile by relative B2 distance as a suggestion, or "unknown player" above the threshold."""
+        distances = {}
+        for name, profile in self.profiles.items():
+            window, _ = live.shot_window(times, keypoints, found["time"], profile.hand)
+            if window is not None:
+                distances[name] = self.profile_scorer(profile).relative_distance(window)
+        if not distances:
+            return []
+        nearest = min(distances, key=distances.get)
+        block = live.load_identity_block(len(self.profiles[nearest].references))
+        threshold = block["threshold"] if self.identity_threshold is None else self.identity_threshold
+        confidence = live.identity_confidence(distances[nearest], block)
+        active = self.profile.name if self.profile else None
+        if distances[nearest] > threshold:
+            self.suggestion = {"kind": "unknown", "name": None, "confidence": confidence, "text": "Unknown player - enrol?"}
+        elif nearest != active:
+            self.suggestion = {"kind": "match", "name": nearest, "confidence": confidence,
+                               "text": f"Looks like {nearest} ({confidence:.0%}) - press A to accept"}
+        else:
+            self.suggestion = None
+        if self.suggestion is None:
+            return []
+        return [{"type": "identity_suggestion", **self.suggestion, "relative_distances": distances, "threshold": threshold}]
 
     def select_player(self, x, y):
         """Follow the person whose box contains (x, y) (the smallest such box), else the nearest box."""
@@ -633,36 +666,15 @@ class Engine:
         """Enrol, identify and score, or report the shot as unscored."""
         if self.enrolment:
             return self.enrol(*live.shot_window(times, keypoints, found["time"], self.enrolment["hand"]), found)
-        if self.mode == "auto" and self.profiles:
-            return self.identify_and_score(found, times, keypoints, wall)
         hand = self.profile.hand if self.profile else found["side"]
         window, reason = live.shot_window(times, keypoints, found["time"], hand)
         if window is None:
             return [{"type": "shot_skipped", "reason": reason}]
         if self.scorer is None:
-            return [{"type": "shot_unscored", "reason": "no player profile (press E to enrol)"}]
-        return [self.scored(self.profile, self.scorer, window, found, wall)]
-
-    def identify_and_score(self, found, times, keypoints, wall):
-        """Nearest profile by relative B2 distance; "unknown player" above the threshold."""
-        windows, distances = {}, {}
-        for name, profile in self.profiles.items():
-            if profile.hand not in windows:
-                windows[profile.hand] = live.shot_window(times, keypoints, found["time"], profile.hand)
-            window, reason = windows[profile.hand]
-            if window is None:
-                return [{"type": "shot_skipped", "reason": reason}]
-            distances[name] = self.profile_scorer(profile).relative_distance(window)
-        nearest = min(distances, key=distances.get)
-        if distances[nearest] > self.threshold():
-            self.identified = "unknown player"
-            return [{"type": "unknown_player", "nearest": nearest, "relative_distance": distances[nearest],
-                     "threshold": self.threshold()}]
-        self.identified = nearest
-        profile = self.profiles[nearest]
-        event = self.scored(profile, self.profile_scorer(profile), windows[profile.hand][0], found, wall)
-        event["identified"] = {"nearest": nearest, "relative_distances": distances}
-        return [event]
+            events = [{"type": "shot_unscored", "reason": "no active profile (press E to enrol, P to choose)"}]
+        else:
+            events = [self.scored(self.profile, self.scorer, window, found, wall)]
+        return events + self.suggest(found, times, keypoints)
 
     def scored(self, profile, scorer, window, found, wall):
         tic = time.perf_counter()
@@ -709,12 +721,10 @@ class Engine:
         message = LOST_MESSAGE if self.lost else ("Looking for the player..." if searching else None)
         if self.enrolment:
             player = f"enrolling {self.enrolment['name']} ({len(self.enrolment['accepted'])}/{self.enrolment['target']})"
-        elif self.mode == "auto":
-            player = f"auto: {self.identified}" if self.identified else "auto (identify each shot)"
         else:
             player = self.profile.name if self.profile else None
         return {"tracks": tracks, "shooter": self.shooter, "phase": self.phase(), "fps": self.fps,
-                "player": player, "mode": self.mode, "message": message,
+                "player": player, "message": message, "suggestion": self.suggestion,
                 "selection": ("lost" if self.lost else "searching" if searching
                               else "selected" if self.selected is not None else "auto"),
                 "card": self.card, "highlight": highlight, "review": self.review()}

@@ -7,8 +7,8 @@ Run from the project root (pose environment):
 
 Mouse: left click = follow that player; right click = back to automatic choice.
 Keys: E = enrol a new player (name and shooting hand are typed in the terminal), Y / N = answer the
-enrolment review, P = switch profile (auto -> each profile), C = clear the selection, Q = quit.
-See app/pose/README.md.
+enrolment review, A = accept the "Looks like ..." suggestion, P = next profile, C = clear the selection,
+Q = quit. See app/pose/README.md.
 """
 import argparse
 import textwrap
@@ -27,7 +27,7 @@ DISPLAY_WIDTH = 1280
 LINES = list(EDGES) + [(0, 5), (0, 6)]               # body, plus the head drawn from the nose to the shoulders
 COLOURS = {"selected": (0, 200, 255), "shooter": (60, 220, 60), "other": (150, 150, 150)}   # BGR
 TEXT, PANEL, ALERT = (240, 240, 240), (30, 30, 30), (60, 60, 230)
-HELP = "Left click: follow player   Right click / C: automatic   E: enrol   Y/N: review   P: profile   Q: quit"
+HELP = "Left click: follow player   Right click / C: automatic   E: enrol   Y/N: review   A: accept   P: profile   Q: quit"
 PREVIEW_TIMES = {"load": -0.6, "release": 0.0, "follow-through": 0.25}
 
 
@@ -116,6 +116,9 @@ def draw(frame, overlay, model_name, display_width=DISPLAY_WIDTH):
     put(image, f"following: {overlay['selection']}", (20, 110))
     if overlay.get("message"):
         put(image, overlay["message"], (image.shape[1] // 2 - 220, 60), 0.8, ALERT, 2)
+    if overlay.get("suggestion"):
+        panel(image, 10, 125, 480, 158)
+        put(image, overlay["suggestion"]["text"], (20, 148), 0.55, COLOURS["selected"])
     if overlay.get("card"):
         draw_card(image, overlay["card"])
     if overlay.get("review"):
@@ -139,15 +142,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--source", default="0", help="webcam index, video file or stream URL")
     parser.add_argument("--model", default="lite", choices=list(engine.DETECTORS))
-    parser.add_argument("--imgsz", type=int, default=None, help="detector input size (default per model)")
+    parser.add_argument("--imgsz", type=int, default=None,
+                        help="detector input size (default: lite 960 for video files, 640 for webcam or stream; accurate 1280)")
     parser.add_argument("--profiles-dir", default=str(engine.PROFILES_DIR))
     parser.add_argument("--enrol-shots", type=int, default=live.ENROLMENT_SHOTS, help="shots in a new profile")
     args = parser.parse_args()
 
-    detector = engine.PoseDetector(args.model, imgsz=args.imgsz)
-    eng = engine.Engine(detector=detector, store=engine.ProfileStore(args.profiles_dir))
     source = engine.FrameSource(args.source)
-    print(f"Source: {args.source} ({source.fps:.0f} fps)  model: {detector.name}  profiles: {sorted(eng.profiles) or 'none'}")
+    detector = engine.PoseDetector(args.model, imgsz=args.imgsz, live=not source.is_file)
+    eng = engine.Engine(detector=detector, store=engine.ProfileStore(args.profiles_dir))
+    eng.prepare_profiles()
+    print(f"Source: {args.source} ({source.fps:.0f} fps)  model: {detector.name} at {detector.imgsz} px  "
+          f"profiles: {sorted(eng.profiles) or 'none'}")
     print(HELP)
     view = {"scale": 1.0}
 
@@ -178,8 +184,11 @@ def main():
             elif key in (ord("y"), ord("Y"), ord("n"), ord("N")):
                 for event in eng.answer_review(key in (ord("y"), ord("Y"))):
                     print(describe(event))
+            elif key in (ord("a"), ord("A")):
+                accepted = eng.accept_suggestion()
+                print(describe(accepted) if accepted else "nothing to accept")
             elif key in (ord("p"), ord("P")):
-                print("scoring mode:", eng.cycle_profile() or "no profiles yet (press E to enrol)")
+                print("active profile:", eng.cycle_profile() or "no profiles yet (press E to enrol)")
             elif key in (ord("e"), ord("E")):
                 name = input("Player name: ").strip() or "player"
                 hand = input("Shooting hand [right/left]: ").strip().lower() or "right"
