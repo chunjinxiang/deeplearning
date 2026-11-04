@@ -60,6 +60,7 @@ JOINT_NAMES = ["head"] * 5 + ["guide shoulder", "shooting shoulder", "guide elbo
                              "shooting hand", "guide-side hip", "shooting-side hip", "guide-side knee",
                              "shooting-side knee", "guide-side foot", "shooting-side foot"]
 QUIET_Z = 1.5                       # largest deviation below this many reference SDs: "close to your usual shots"
+QUIET_SCORE = 85.0                  # from this score on, the sentence says the same whatever the largest deviation
 
 
 def final_b2(path=None, rebuild=False):
@@ -214,7 +215,8 @@ class FormScorer:
         phase = list(PHASES)[phase_index]
         direction = self.direction(query, phase, int(joint))
         label = f"{JOINT_NAMES[joint]} {direction} than your usual shots"
-        sentence = (f"{phase.capitalize()}: {label}" if z[phase_index, joint] >= QUIET_Z
+        deviates = z[phase_index, joint] >= QUIET_Z and score < QUIET_SCORE
+        sentence = (f"{phase.capitalize()}: {label}" if deviates
                     else f"{phase.capitalize()}: close to your usual shots (largest difference: {label})")
         return {"distance": distance, "relative_distance": relative, "score": score,
                 "normalised_distance": distance / self.divisor, "score_norm": self.norm,

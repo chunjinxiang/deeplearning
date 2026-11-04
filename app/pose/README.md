@@ -81,6 +81,8 @@ A profile is `outputs/pose/profiles/<name>.npz` (the reference shots) plus `<nam
 
 **Enrol from the spots you will shoot from, not all from one place.** Which shots you enrol matters more than anything else for the score (see "What the score means").
 
+**Identity and the score only hold for the kind of shot that was enrolled.** Both compare a shot with the enrolled shots. A quick putback after a set-shot enrolment scores low and can be flagged as an unknown player, even though nothing is wrong with it.
+
 ## What the screen shows
 
 - **Skeletons:**

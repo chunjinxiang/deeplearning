@@ -251,6 +251,19 @@ class NormalisationTests(unittest.TestCase):
         old = {"overall": self.calibration["overall"], "phases": self.calibration["phases"]}
         self.assertEqual(live.FormScorer(self.references, self.b2, calibration=old).norm, "median")
 
+    def test_a_high_score_reads_close_to_your_usual_shots(self):
+        low = {"slope": 4.0, "midpoint": -9.0, "spread_c": 0}                   # every distance scores near 0
+        high = {"slope": 4.0, "midpoint": 9.0, "spread_c": 0}                   # every distance scores near 100
+        query = self.references[0] + 0.5
+        cards = {}
+        for name, entry in (("low", low), ("high", high)):
+            calibration = {"overall": entry, "phases": {p: entry for p in live.PHASES}}
+            cards[name] = live.FormScorer(self.references, self.b2, calibration=calibration).score(query)
+        self.assertGreaterEqual(cards["high"]["top"]["z"], live.QUIET_Z)
+        self.assertNotIn("close to your usual shots", cards["low"]["sentence"])
+        self.assertIn("close to your usual shots (largest difference: ", cards["high"]["sentence"])
+        self.assertEqual(cards["low"]["top"], cards["high"]["top"])
+
     def test_an_unknown_norm_is_refused(self):
         with self.assertRaises(ValueError):
             live.FormScorer(self.references, self.b2, calibration=None, norm="absolute")
