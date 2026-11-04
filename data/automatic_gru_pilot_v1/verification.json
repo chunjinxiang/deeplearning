@@ -1,0 +1,17 @@
+{
+  "failure_review_cell": 41,
+  "automatic_heading_cell": 43,
+  "automatic_replay_cell": 44,
+  "fresh_kernel_replay": true,
+  "automatic_records_reproduced": true,
+  "source_label_windows_not_used_in_predictions": true,
+  "all_candidates_retained": true,
+  "earlier_notebook_cells_preserved": true,
+  "other_notebooks_unchanged": true,
+  "checkpoints_unchanged": true,
+  "labels_unchanged": true,
+  "no_training": true,
+  "outcome_source": "learned GRU; legacy geometric baseline kept separately",
+  "limitation": "Known legacy rule-based candidate generator, camera-specific filters, offline repeat footage.",
+  "predictions_sha256": "0ccd2ca4ea1fc19f7c0b8471ef26bae84c1ced307c1bab7f1db9468484a75b40"
+}

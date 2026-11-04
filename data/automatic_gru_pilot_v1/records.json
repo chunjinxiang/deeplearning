@@ -1,0 +1,611 @@
+[
+  {
+    "index": 0,
+    "shot_id": "practice_session_02_camera_a_test_375_555_cfr30_001",
+    "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+    "split": "automatic_repeat_evaluation",
+    "proposal_frame": 50,
+    "start": 35,
+    "end": 140,
+    "crop": [
+      836,
+      387,
+      1902,
+      1453
+    ],
+    "hoop": [
+      1279.798982564787,
+      742.4892702781603,
+      1457.467525822929,
+      891.9515481774849
+    ],
+    "seed_frame": 112,
+    "seed_box": [
+      771.1431884765625,
+      523.6610107421875,
+      837.0093994140625,
+      589.988037109375
+    ],
+    "seed_confidence": 0.9622674584388733
+  },
+  {
+    "index": 1,
+    "shot_id": "practice_session_02_camera_a_test_375_555_cfr30_002",
+    "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+    "split": "automatic_repeat_evaluation",
+    "proposal_frame": 292,
+    "start": 277,
+    "end": 382,
+    "crop": [
+      833,
+      386,
+      1903,
+      1456
+    ],
+    "hoop": [
+      1278.9591951256084,
+      742.5961438955792,
+      1457.3437455983112,
+      891.5319266734131
+    ],
+    "seed_frame": 342,
+    "seed_box": [
+      151.454345703125,
+      934.162841796875,
+      226.3123779296875,
+      1005.198486328125
+    ],
+    "seed_confidence": 0.9525138139724731
+  },
+  {
+    "index": 2,
+    "shot_id": "practice_session_02_camera_a_test_375_555_cfr30_003",
+    "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+    "split": "automatic_repeat_evaluation",
+    "proposal_frame": 595,
+    "start": 580,
+    "end": 685,
+    "crop": [
+      830,
+      384,
+      1906,
+      1460
+    ],
+    "hoop": [
+      1277.9316937869949,
+      742.420723222458,
+      1457.2539368153032,
+      892.0225570010882
+    ],
+    "seed_frame": 655,
+    "seed_box": [
+      550.29296875,
+      564.833740234375,
+      608.31396484375,
+      620.265380859375
+    ],
+    "seed_confidence": 0.9708147048950195
+  },
+  {
+    "index": 3,
+    "shot_id": "practice_session_02_camera_a_test_375_555_cfr30_004",
+    "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+    "split": "automatic_repeat_evaluation",
+    "proposal_frame": 846,
+    "start": 831,
+    "end": 936,
+    "crop": [
+      831,
+      384,
+      1905,
+      1458
+    ],
+    "hoop": [
+      1278.2372097237276,
+      742.4390125164971,
+      1457.180127561647,
+      892.0358757302174
+    ],
+    "seed_frame": 870,
+    "seed_box": [
+      577.079833984375,
+      233.5946044921875,
+      643.083251953125,
+      301.96435546875
+    ],
+    "seed_confidence": 0.9716221690177917
+  },
+  {
+    "index": 4,
+    "shot_id": "practice_session_02_camera_a_test_375_555_cfr30_005",
+    "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+    "split": "automatic_repeat_evaluation",
+    "proposal_frame": 1143,
+    "start": 1128,
+    "end": 1233,
+    "crop": [
+      833,
+      386,
+      1903,
+      1456
+    ],
+    "hoop": [
+      1278.7414971036176,
+      742.2767912658499,
+      1457.0574259942061,
+      891.9723393014033
+    ],
+    "seed_frame": 1177,
+    "seed_box": [
+      478.39111328125,
+      523.5452880859375,
+      546.7958984375,
+      591.2315673828125
+    ],
+    "seed_confidence": 0.9715738892555237
+  },
+  {
+    "index": 5,
+    "shot_id": "practice_session_02_camera_a_test_375_555_cfr30_006",
+    "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+    "split": "automatic_repeat_evaluation",
+    "proposal_frame": 1512,
+    "start": 1497,
+    "end": 1602,
+    "crop": [
+      836,
+      388,
+      1900,
+      1452
+    ],
+    "hoop": [
+      1279.6676719770385,
+      742.4718793387578,
+      1457.0095239033587,
+      891.2140862359048
+    ],
+    "seed_frame": 1548,
+    "seed_box": [
+      404.8526611328125,
+      651.5908203125,
+      473.8704833984375,
+      721.19580078125
+    ],
+    "seed_confidence": 0.9539023637771606
+  },
+  {
+    "index": 6,
+    "shot_id": "practice_session_02_camera_a_test_375_555_cfr30_007",
+    "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+    "split": "automatic_repeat_evaluation",
+    "proposal_frame": 1859,
+    "start": 1844,
+    "end": 1949,
+    "crop": [
+      836,
+      387,
+      1901,
+      1452
+    ],
+    "hoop": [
+      1279.4672599765158,
+      742.4562729939485,
+      1456.9411738184983,
+      891.5548625041818
+    ],
+    "seed_frame": 1892,
+    "seed_box": [
+      435.75732421875,
+      545.7449951171875,
+      512.171630859375,
+      619.861572265625
+    ],
+    "seed_confidence": 0.9616146683692932
+  },
+  {
+    "index": 7,
+    "shot_id": "practice_session_02_camera_a_test_375_555_cfr30_008",
+    "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+    "split": "automatic_repeat_evaluation",
+    "proposal_frame": 1981,
+    "start": 1966,
+    "end": 2071,
+    "crop": [
+      834,
+      386,
+      1902,
+      1454
+    ],
+    "hoop": [
+      1279.111197128243,
+      742.4223816790527,
+      1457.1022945890181,
+      891.5399386492959
+    ],
+    "seed_frame": 2054,
+    "seed_box": [
+      612.6324462890625,
+      665.919921875,
+      685.6180419921875,
+      735.641357421875
+    ],
+    "seed_confidence": 0.9731965661048889
+  },
+  {
+    "index": 8,
+    "shot_id": "practice_session_02_camera_a_test_375_555_cfr30_009",
+    "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+    "split": "automatic_repeat_evaluation",
+    "proposal_frame": 2295,
+    "start": 2280,
+    "end": 2385,
+    "crop": [
+      836,
+      388,
+      1901,
+      1453
+    ],
+    "hoop": [
+      1279.5219799564334,
+      742.6167889795997,
+      1457.0738378394253,
+      891.4744682945188
+    ],
+    "seed_frame": 2336,
+    "seed_box": [
+      801.0689697265625,
+      812.825927734375,
+      870.1229248046875,
+      880.341552734375
+    ],
+    "seed_confidence": 0.9563691020011902
+  },
+  {
+    "index": 9,
+    "shot_id": "practice_session_02_camera_a_test_375_555_cfr30_010",
+    "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+    "split": "automatic_repeat_evaluation",
+    "proposal_frame": 2415,
+    "start": 2400,
+    "end": 2505,
+    "crop": [
+      835,
+      387,
+      1902,
+      1454
+    ],
+    "hoop": [
+      1279.2500205370625,
+      742.5786795975288,
+      1457.015380036802,
+      891.5735121980742
+    ],
+    "seed_frame": 2436,
+    "seed_box": [
+      924.037841796875,
+      175.1300048828125,
+      988.986083984375,
+      243.2518310546875
+    ],
+    "seed_confidence": 0.937920093536377
+  },
+  {
+    "index": 10,
+    "shot_id": "practice_session_02_camera_a_test_375_555_cfr30_011",
+    "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+    "split": "automatic_repeat_evaluation",
+    "proposal_frame": 2709,
+    "start": 2694,
+    "end": 2799,
+    "crop": [
+      832,
+      385,
+      1903,
+      1456
+    ],
+    "hoop": [
+      1278.5026456840724,
+      742.3588215314887,
+      1456.970867388864,
+      891.2538134149111
+    ],
+    "seed_frame": 2788,
+    "seed_box": [
+      401.223388671875,
+      893.33544921875,
+      477.118408203125,
+      963.29443359375
+    ],
+    "seed_confidence": 0.9676581025123596
+  },
+  {
+    "index": 11,
+    "shot_id": "practice_session_02_camera_a_test_375_555_cfr30_012",
+    "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+    "split": "automatic_repeat_evaluation",
+    "proposal_frame": 2970,
+    "start": 2955,
+    "end": 3060,
+    "crop": [
+      832,
+      385,
+      1904,
+      1457
+    ],
+    "hoop": [
+      1278.498627072022,
+      742.6079407311088,
+      1457.1688429001624,
+      892.238927977178
+    ],
+    "seed_frame": 3048,
+    "seed_box": [
+      323.2685546875,
+      923.700927734375,
+      396.069580078125,
+      993.713623046875
+    ],
+    "seed_confidence": 0.9661834836006165
+  },
+  {
+    "index": 12,
+    "shot_id": "practice_session_02_camera_a_test_375_555_cfr30_013",
+    "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+    "split": "automatic_repeat_evaluation",
+    "proposal_frame": 3258,
+    "start": 3243,
+    "end": 3348,
+    "crop": [
+      835,
+      387,
+      1901,
+      1453
+    ],
+    "hoop": [
+      1279.304451244203,
+      742.5028380480594,
+      1457.0291149321731,
+      891.1910997922789
+    ],
+    "seed_frame": 3305,
+    "seed_box": [
+      157.5123291015625,
+      868.7646484375,
+      243.4068603515625,
+      951.931396484375
+    ],
+    "seed_confidence": 0.9681652784347534
+  },
+  {
+    "index": 13,
+    "shot_id": "practice_session_02_camera_a_test_375_555_cfr30_014",
+    "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+    "split": "automatic_repeat_evaluation",
+    "proposal_frame": 3617,
+    "start": 3602,
+    "end": 3707,
+    "crop": [
+      836,
+      387,
+      1901,
+      1452
+    ],
+    "hoop": [
+      1279.48175616667,
+      742.4529007004371,
+      1457.0248920947038,
+      891.4525871580317
+    ],
+    "seed_frame": 3617,
+    "seed_box": [
+      803.325439453125,
+      351.0062255859375,
+      908.189697265625,
+      452.322021484375
+    ],
+    "seed_confidence": 0.9672812223434448
+  },
+  {
+    "index": 14,
+    "shot_id": "practice_session_02_camera_a_test_375_555_cfr30_015",
+    "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+    "split": "automatic_repeat_evaluation",
+    "proposal_frame": 3790,
+    "start": 3775,
+    "end": 3880,
+    "crop": [
+      823,
+      380,
+      1910,
+      1467
+    ],
+    "hoop": [
+      1276.2564846930118,
+      742.639866887111,
+      1457.4533126935446,
+      891.1961349492551
+    ],
+    "seed_frame": 3858,
+    "seed_box": [
+      670.6688232421875,
+      842.3883056640625,
+      744.0096435546875,
+      915.2935791015625
+    ],
+    "seed_confidence": 0.9608486294746399
+  },
+  {
+    "index": 15,
+    "shot_id": "practice_session_02_camera_a_test_375_555_cfr30_016",
+    "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+    "split": "automatic_repeat_evaluation",
+    "proposal_frame": 4053,
+    "start": 4038,
+    "end": 4143,
+    "crop": [
+      816,
+      376,
+      1916,
+      1476
+    ],
+    "hoop": [
+      1274.7471830380002,
+      742.8443672844743,
+      1458.0451935075596,
+      888.6541370589679
+    ],
+    "seed_frame": 4133,
+    "seed_box": [
+      590.834716796875,
+      677.187255859375,
+      642.200927734375,
+      728.435302734375
+    ],
+    "seed_confidence": 0.9771828055381775
+  },
+  {
+    "index": 16,
+    "shot_id": "practice_session_02_camera_a_test_375_555_cfr30_017",
+    "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+    "split": "automatic_repeat_evaluation",
+    "proposal_frame": 4275,
+    "start": 4260,
+    "end": 4365,
+    "crop": [
+      817,
+      376,
+      1917,
+      1476
+    ],
+    "hoop": [
+      1274.845020860499,
+      742.7319831897701,
+      1458.184723928615,
+      888.5147610531171
+    ],
+    "seed_frame": 4320,
+    "seed_box": [
+      647.0093994140625,
+      212.420654296875,
+      716.4613037109375,
+      280.893310546875
+    ],
+    "seed_confidence": 0.9621000289916992
+  },
+  {
+    "index": 17,
+    "shot_id": "practice_session_02_camera_a_test_375_555_cfr30_018",
+    "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+    "split": "automatic_repeat_evaluation",
+    "proposal_frame": 4437,
+    "start": 4422,
+    "end": 4527,
+    "crop": [
+      818,
+      377,
+      1915,
+      1474
+    ],
+    "hoop": [
+      1275.094589284884,
+      742.7581555945388,
+      1458.0022825187687,
+      889.089179611032
+    ],
+    "seed_frame": 4446,
+    "seed_box": [
+      1009.6142578125,
+      317.547119140625,
+      1070.494140625,
+      378.763427734375
+    ],
+    "seed_confidence": 0.9729412794113159
+  },
+  {
+    "index": 18,
+    "shot_id": "practice_session_02_camera_a_test_375_555_cfr30_019",
+    "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+    "split": "automatic_repeat_evaluation",
+    "proposal_frame": 4727,
+    "start": 4712,
+    "end": 4817,
+    "crop": [
+      826,
+      382,
+      1908,
+      1464
+    ],
+    "hoop": [
+      1277.2061261184963,
+      742.7398949049889,
+      1457.4852944500733,
+      888.6706475469614
+    ],
+    "seed_frame": 4754,
+    "seed_box": [
+      611.250244140625,
+      272.18975830078125,
+      674.718994140625,
+      338.69378662109375
+    ],
+    "seed_confidence": 0.9478389620780945
+  },
+  {
+    "index": 19,
+    "shot_id": "practice_session_02_camera_a_test_375_555_cfr30_020",
+    "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+    "split": "automatic_repeat_evaluation",
+    "proposal_frame": 4847,
+    "start": 4832,
+    "end": 4937,
+    "crop": [
+      831,
+      385,
+      1905,
+      1459
+    ],
+    "hoop": [
+      1278.1525751737636,
+      742.7741074642423,
+      1457.1455047327722,
+      888.091871747143
+    ],
+    "seed_frame": 4886,
+    "seed_box": [
+      642.7308349609375,
+      295.53314208984375,
+      704.9603271484375,
+      359.33807373046875
+    ],
+    "seed_confidence": 0.96692955493927
+  },
+  {
+    "index": 20,
+    "shot_id": "practice_session_02_camera_a_test_375_555_cfr30_021",
+    "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+    "split": "automatic_repeat_evaluation",
+    "proposal_frame": 5056,
+    "start": 5041,
+    "end": 5146,
+    "crop": [
+      832,
+      386,
+      1903,
+      1457
+    ],
+    "hoop": [
+      1278.4473958421574,
+      742.6104756567311,
+      1456.9427444278685,
+      887.8053943964733
+    ],
+    "seed_frame": 5089,
+    "seed_box": [
+      467.1702880859375,
+      237.07568359375,
+      536.1868896484375,
+      297.032958984375
+    ],
+    "seed_confidence": 0.9529073238372803
+  }
+]

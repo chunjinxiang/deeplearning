@@ -1,0 +1,64 @@
+model,shot_id,actual,predicted,prediction_id,correct
+Legacy geometric baseline,1,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_001,True
+Legacy geometric baseline,2,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_002,True
+Legacy geometric baseline,3,missed,made,practice_session_02_camera_a_test_375_555_cfr30_003,False
+Legacy geometric baseline,4,missed,made,practice_session_02_camera_a_test_375_555_cfr30_004,False
+Legacy geometric baseline,5,missed,made,practice_session_02_camera_a_test_375_555_cfr30_005,False
+Legacy geometric baseline,6,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_006,True
+Legacy geometric baseline,7,missed,made,practice_session_02_camera_a_test_375_555_cfr30_007,False
+Legacy geometric baseline,8,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_008,True
+Legacy geometric baseline,9,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_009,True
+Legacy geometric baseline,10,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_010,True
+Legacy geometric baseline,11,made,unknown,practice_session_02_camera_a_test_375_555_cfr30_011,False
+Legacy geometric baseline,12,made,unknown,practice_session_02_camera_a_test_375_555_cfr30_012,False
+Legacy geometric baseline,13,missed,made,practice_session_02_camera_a_test_375_555_cfr30_013,False
+Legacy geometric baseline,14,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_014,True
+Legacy geometric baseline,15,made,unknown,practice_session_02_camera_a_test_375_555_cfr30_015,False
+Legacy geometric baseline,16,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_016,True
+Legacy geometric baseline,17,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_017,True
+Legacy geometric baseline,18,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_018,True
+Legacy geometric baseline,19,made,made,practice_session_02_camera_a_test_375_555_cfr30_019,True
+Legacy geometric baseline,20,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_020,True
+Legacy geometric baseline,21,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_021,True
+Own 109 + public 17,1,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_001,True
+Own 109 + public 17,2,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_002,True
+Own 109 + public 17,3,missed,made,practice_session_02_camera_a_test_375_555_cfr30_003,False
+Own 109 + public 17,4,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_004,True
+Own 109 + public 17,5,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_005,True
+Own 109 + public 17,6,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_006,True
+Own 109 + public 17,7,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_007,True
+Own 109 + public 17,8,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_008,True
+Own 109 + public 17,9,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_009,True
+Own 109 + public 17,10,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_010,True
+Own 109 + public 17,11,made,made,practice_session_02_camera_a_test_375_555_cfr30_011,True
+Own 109 + public 17,12,made,made,practice_session_02_camera_a_test_375_555_cfr30_012,True
+Own 109 + public 17,13,missed,made,practice_session_02_camera_a_test_375_555_cfr30_013,False
+Own 109 + public 17,14,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_014,True
+Own 109 + public 17,15,made,made,practice_session_02_camera_a_test_375_555_cfr30_015,True
+Own 109 + public 17,16,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_016,True
+Own 109 + public 17,17,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_017,True
+Own 109 + public 17,18,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_018,True
+Own 109 + public 17,19,made,made,practice_session_02_camera_a_test_375_555_cfr30_019,True
+Own 109 + public 17,20,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_020,True
+Own 109 + public 17,21,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_021,True
+Expanded 525,1,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_001,True
+Expanded 525,2,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_002,True
+Expanded 525,3,missed,made,practice_session_02_camera_a_test_375_555_cfr30_003,False
+Expanded 525,4,missed,made,practice_session_02_camera_a_test_375_555_cfr30_004,False
+Expanded 525,5,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_005,True
+Expanded 525,6,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_006,True
+Expanded 525,7,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_007,True
+Expanded 525,8,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_008,True
+Expanded 525,9,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_009,True
+Expanded 525,10,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_010,True
+Expanded 525,11,made,made,practice_session_02_camera_a_test_375_555_cfr30_011,True
+Expanded 525,12,made,made,practice_session_02_camera_a_test_375_555_cfr30_012,True
+Expanded 525,13,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_013,True
+Expanded 525,14,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_014,True
+Expanded 525,15,made,made,practice_session_02_camera_a_test_375_555_cfr30_015,True
+Expanded 525,16,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_016,True
+Expanded 525,17,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_017,True
+Expanded 525,18,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_018,True
+Expanded 525,19,made,missed,practice_session_02_camera_a_test_375_555_cfr30_019,False
+Expanded 525,20,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_020,True
+Expanded 525,21,missed,missed,practice_session_02_camera_a_test_375_555_cfr30_021,True

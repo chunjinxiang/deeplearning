@@ -1,0 +1,41 @@
+{
+  "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+  "source_video_sha256": "8e0ec5af55fc6638e83d2178d2ae1eec0618f22033cccded1177610feb2ec2bf",
+  "fps": 30.0,
+  "frames": 5400,
+  "proposal_count": 21,
+  "proposal_source": "Existing frozen legacy automatic attempt detector; geometric outcome discarded.",
+  "window_seconds_before_start": 0.5,
+  "window_seconds_after_start": 3,
+  "window_policy": "Fixed duration from automatic proposal start only; no labelled boundaries or geometric end frame.",
+  "prompt_policy": "Highest-confidence cached YOLO ball box fully within automatic six-hoop-width crop; ties earliest frame.",
+  "sampler": "Unchanged 32-step basket-focused sampler and six trajectory features.",
+  "models": {
+    "Own 109 + public 17": "outputs/trackid_trajectory_expansion_v1",
+    "Expanded 525": "outputs/trackid_outdoor_training_v1"
+  },
+  "no_observation_policy": "unknown only if no valid sampled positions; retain all other candidates without confidence threshold.",
+  "evaluation_matching": "Existing greedy largest temporal overlap, one-to-one, using original proposal intervals; no tolerance tuning.",
+  "boundary_scope": "Same 5400-frame practice clip; offline processing, not streaming.",
+  "training": false,
+  "automatic_prompt_corrections": false,
+  "protected_checkpoints": {
+    "outputs/trackid_trajectory_expansion_v1/frozen_manifest.json": "82d316d7f05faada5c7ca58f327968e0bd2935ca394fc151c2ac415528351e51",
+    "outputs/trackid_trajectory_expansion_v1/mixed_seed_17.pt": "d967eb635a41a0036316ddb5bec068c31c82d328574f990d72b8019abacac359",
+    "outputs/trackid_trajectory_expansion_v1/mixed_seed_29.pt": "7319589461986e46f2140a901125893352b45e22d836b7cdd3522344f1605f87",
+    "outputs/trackid_trajectory_expansion_v1/mixed_seed_43.pt": "990e0d4b8f4559f37a34ed7aed17b5b0c5931fe14ad805a7581def699ebe91f9",
+    "outputs/trackid_outdoor_training_v1/frozen_manifest.json": "9a10271b39c2b75b699911b2964ff7bb2e08a56aa77ff64bec0a4f8d9ca9df2c",
+    "outputs/trackid_outdoor_training_v1/expanded_seed_17.pt": "03bbcf7ca3bc1b6e9b3d8441460fa97a7cef22445369fec64432eae42449be8a",
+    "outputs/trackid_outdoor_training_v1/expanded_seed_29.pt": "7e1cf2c7d1dbfabb2c4c71a503d4733a0a8c40fa27ef590338637573fc1e6f42",
+    "outputs/trackid_outdoor_training_v1/expanded_seed_43.pt": "ee3e73353f2806d0d46144788de0391e96d51cf8754c1695f7f3ad3d1c85d64e"
+  },
+  "source_hashes": {
+    "metadata.json": "823d7846ae1f25c6a45513f3cde0860b7daa392bd93ed67788de15d52792c5d0",
+    "shots.csv": "fdf344aa219b26bff4b6c644a13bd6482002d7a1f713e3edf6a5948f12dc79ba",
+    "observations.json": "912879ca1592bf266ae7b34bb84b58d59c6076035bb1272e992b70afdcdb9eff",
+    "practice_session_02_camera_a_test_375_555_cfr30_detections.csv": "869e76b142fd9b4fbe741a19d24a6139fbbc1edb10483d67d12fdd1675c77a34"
+  },
+  "records_sha256": "49243067ffd8a1e5d476b744ee7cbbd3d4501d3b8d152702c332c246602a8266",
+  "sam_weights_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+  "label_access": "No label file opened during input preparation. Labels will be used only to evaluate completed predictions."
+}

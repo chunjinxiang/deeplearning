@@ -1,0 +1,50 @@
+[
+  {
+    "model": "Legacy geometric baseline",
+    "ground_truth_attempts": 21,
+    "predicted_attempts": 21,
+    "matched": 21,
+    "not_detected": 0,
+    "extra_predictions": 0,
+    "attempt_recall_pct": 100.0,
+    "attempt_precision_pct": 100.0,
+    "correct": 13,
+    "correct_outcome_pct": 61.904761904761905,
+    "unknown_matched": 3,
+    "balanced_recall_pct": 47.794117647058826,
+    "made_recall_pct": 25.0,
+    "missed_recall_pct": 70.58823529411765
+  },
+  {
+    "model": "Own 109 + public 17",
+    "ground_truth_attempts": 21,
+    "predicted_attempts": 21,
+    "matched": 21,
+    "not_detected": 0,
+    "extra_predictions": 0,
+    "attempt_recall_pct": 100.0,
+    "attempt_precision_pct": 100.0,
+    "correct": 19,
+    "correct_outcome_pct": 90.47619047619048,
+    "unknown_matched": 0,
+    "balanced_recall_pct": 94.11764705882352,
+    "made_recall_pct": 100.0,
+    "missed_recall_pct": 88.23529411764706
+  },
+  {
+    "model": "Expanded 525",
+    "ground_truth_attempts": 21,
+    "predicted_attempts": 21,
+    "matched": 21,
+    "not_detected": 0,
+    "extra_predictions": 0,
+    "attempt_recall_pct": 100.0,
+    "attempt_precision_pct": 100.0,
+    "correct": 18,
+    "correct_outcome_pct": 85.71428571428571,
+    "unknown_matched": 0,
+    "balanced_recall_pct": 81.61764705882352,
+    "made_recall_pct": 75.0,
+    "missed_recall_pct": 88.23529411764706
+  }
+]
