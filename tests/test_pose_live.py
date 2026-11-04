@@ -509,6 +509,31 @@ class ReacquireTests(unittest.TestCase):
         events = self.step([(900, 400, 400, RED)], 30)
         self.assertNotIn("player_reacquired", [e["type"] for e in events])
 
+    def test_a_silent_track_swap_starts_a_new_search(self):
+        self.select_red()
+        before = self.eng.selected
+        events = self.step([(400, 400, 400, NAVY)], engine.SWAP_FRAMES + 2)    # same box, another shirt
+        self.assertEqual([e["type"] for e in events], ["player_swap_detected"])
+        self.assertEqual(self.eng.overlay()["selection"], "searching")
+        self.assertIsNone(self.eng.shooter)
+        events = self.step([(400, 400, 400, NAVY), (800, 400, 400, RED)], 4)
+        record = [e for e in events if e["type"] == "player_reacquired"][0]
+        self.assertEqual(record["old_track"], before)
+        chosen = next(tr for tr in self.eng.overlay()["tracks"] if tr["role"] == "selected")
+        self.assertGreater(chosen["box"][0], 500)
+
+    def test_an_overlapping_person_does_not_change_the_signature(self):
+        self.select_red()
+        signature = self.eng.signature.copy()
+        self.step([(400, 400, 400, RED), (420, 400, 400, NAVY)], 30)
+        np.testing.assert_array_equal(self.eng.signature, signature)
+
+    def test_a_matching_new_person_overlapped_by_another_waits(self):
+        self.select_red()
+        self.step([], 20)
+        events = self.step([(700, 400, 300, RED), (740, 400, 300, NAVY)], 5)
+        self.assertNotIn("player_reacquired", [e["type"] for e in events])
+
     def test_a_cut_off_person_gives_no_signature(self):
         frame, boxes, keypoints = painted([(1250, 400, 400, RED)])
         self.assertIsNone(engine.torso_signature(frame, keypoints[0], boxes[0]))

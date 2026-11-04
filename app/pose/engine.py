@@ -34,7 +34,9 @@ HEIGHT_RATIO = (0.33, 3.0)     # size check: new box height / height while confi
                                # the player can walk towards the camera before leaving the frame)
 SIGNATURE_BINS = (12, 4)       # hue x saturation histogram of the shoulder-to-hip box
 SIGNATURE_CONF = 0.6           # torso joints must be this confident for a signature
-SIGNATURE_RATE = 0.1           # running-average weight of each new signature
+SIGNATURE_RATE = 0.02          # running-average weight of each new signature (slow: about 2 s half-life)
+OVERLAP_IOU = 0.02             # another person's box overlapping more than this makes a torso unreliable
+SWAP_FRAMES = 15               # clear frames in a row with the wrong colour: the track has swapped to someone else
 COLOUR_THRESHOLD = 0.6         # Bhattacharyya distance; on practice_session_02 training_180_360 (not a replay
                                # clip) averaged signature vs single frame: same player 96% pass, red vs navy 0%
 COLOUR_FRAMES = 3              # frames in a row a candidate must match
@@ -321,6 +323,7 @@ class Engine:
             self.set_profile(next(iter(self.profiles.values())))
         self.selected, self.selection_box, self.lost_since, self.lost = None, None, None, False
         self.others_at_loss, self.streaks, self.reacquisitions = set(), {}, []
+        self.mismatches, self.rejected_track, self.swaps = 0, None, []
         self.signature, self.reference_height = None, None
         self.shooter, self.visible = None, []
         self.card, self.highlight_until, self.last_release_time = None, -np.inf, -np.inf
@@ -409,7 +412,8 @@ class Engine:
         if enrolment["queue"]:
             item = enrolment["queue"][0]
             return {"kind": "candidate", "number": item["record"]["number"], "window": item["window"],
-                    "accepted": len(enrolment["accepted"]), "target": enrolment["target"],
+                    "time": item["record"]["release_time"], "accepted": len(enrolment["accepted"]),
+                    "target": enrolment["target"],
                     "left": len(enrolment["queue"])}
         return None
 
@@ -523,6 +527,7 @@ class Engine:
             chosen = min(tracks, key=lambda tr: np.linalg.norm(centre(tr.box) - [x, y]))
         self.selected, self.selection_box, self.lost_since, self.lost = chosen.id, chosen.box.copy(), None, False
         self.signature, self.reference_height, self.streaks = None, height(chosen.box), {}
+        self.mismatches, self.rejected_track = 0, None
         self.shooter = chosen.id
         return chosen.id
 
@@ -530,15 +535,37 @@ class Engine:
         """Back to the automatic choice (largest, most central person)."""
         self.selected, self.selection_box, self.lost_since, self.lost = None, None, None, False
         self.signature, self.reference_height, self.streaks = None, None, {}
+        self.mismatches, self.rejected_track = 0, None
 
-    def remember_torso(self, track, frame):
-        """Running average of the followed player's torso colour, only from confident frames."""
-        signature = torso_signature(frame, track.keypoints[-1], track.box)
+    def overlapped(self, track):
+        """Is another visible person's box on top of this one? Then its torso may show their colours."""
+        others = [self.tracker.tracks[i].box for i in self.visible if i != track.id]
+        return bool(others) and float(extract.box_iou([track.box], others).max()) > OVERLAP_IOU
+
+    def check_torso(self, track, frame, t, events):
+        """Learn the followed player's torso colour from clear, confident, matching frames, and notice when
+        the track has silently swapped to someone else. Returns False after a swap."""
+        signature = None if self.overlapped(track) else torso_signature(frame, track.keypoints[-1], track.box)
         if signature is None:
-            return
-        self.signature = signature if self.signature is None else (
-            (1 - SIGNATURE_RATE) * self.signature + SIGNATURE_RATE * signature)
-        self.reference_height = height(track.box)
+            return True
+        if self.signature is None:
+            self.signature, self.reference_height = signature, height(track.box)
+            return True
+        distance = colour_distance(self.signature, signature)
+        if distance <= COLOUR_THRESHOLD:
+            self.mismatches = 0
+            self.signature = (1 - SIGNATURE_RATE) * self.signature + SIGNATURE_RATE * signature
+            self.reference_height = height(track.box)
+            return True
+        self.mismatches += 1
+        if self.mismatches < SWAP_FRAMES:
+            return True
+        self.mismatches, self.rejected_track, self.lost_since = 0, track.id, t
+        self.others_at_loss, self.streaks = {track.id}, {}
+        record = {"time": float(t), "track": track.id, "colour_distance": distance}
+        self.swaps.append(record)
+        events.append({"type": "player_swap_detected", **record})
+        return False
 
     def attach(self, track, t, events, method, **details):
         """Follow ``track`` from now on; every re-acquisition is logged."""
@@ -547,6 +574,7 @@ class Engine:
         self.reacquisitions.append(record)
         events.append({"type": "player_reacquired", **record})
         self.selected, self.selection_box, self.lost_since, self.streaks = track.id, track.box.copy(), None, {}
+        self.rejected_track, self.mismatches = None, 0
         return track.id
 
     def colour_match(self, gap, frame):
@@ -558,7 +586,7 @@ class Engine:
             if track_id in self.others_at_loss:
                 continue
             track = self.tracker.tracks[track_id]
-            signature = torso_signature(frame, track.keypoints[-1], track.box)
+            signature = None if self.overlapped(track) else torso_signature(frame, track.keypoints[-1], track.box)
             if signature is None:
                 continue
             distance = colour_distance(self.signature, signature)
@@ -576,17 +604,17 @@ class Engine:
         return track, details
 
     def follow_selection(self, t, events, frame=None):
-        if self.selected in self.visible:
+        if self.selected in self.visible and self.selected != self.rejected_track:
             track = self.tracker.tracks[self.selected]
             self.selection_box, self.lost_since = track.box.copy(), None
-            self.remember_torso(track, frame)
-            return self.selected
+            if self.check_torso(track, frame, t, events):
+                return self.selected
         if self.lost:
             return None
         if self.lost_since is None:                    # people seen before the player vanished are others
             self.lost_since = t
             self.others_at_loss = {i for i in self.visible if self.tracker.tracks[i].times[0] < t}
-            self.streaks = {}
+            self.streaks, self.mismatches = {}, 0
         gap = t - self.lost_since
         if self.signature is not None and frame is not None:
             found = self.colour_match(gap, frame) if gap <= REACQUIRE_S else None

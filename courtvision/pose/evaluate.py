@@ -486,10 +486,12 @@ def localisation_summary(cells):
 
 # ---------------------------------------------------------------- running a model
 
-def evaluate(scorer, conditions=CONDITIONS, ks=KS, seed=SEED, n_bootstrap=BOOTSTRAP, log=print, train_rows=None):
+def evaluate(scorer, conditions=CONDITIONS, ks=KS, seed=SEED, n_bootstrap=BOOTSTRAP, log=print, train_rows=None,
+             views=TRAIN_VIEWS):
     """Fit and score ``scorer`` on every fold; save the results JSON and summary rows.
 
-    ``train_rows(fold, metadata)`` optionally restricts each fold's training trials (learning curves).
+    ``train_rows(fold, metadata)`` optionally restricts each fold's training trials (learning curves);
+    ``views`` is the number of random-camera training views per trial.
     """
     splits = json.loads(datasets.SPLITS.read_text(encoding="utf-8"))
     spl = load_spl()
@@ -499,7 +501,7 @@ def evaluate(scorer, conditions=CONDITIONS, ks=KS, seed=SEED, n_bootstrap=BOOTST
     fold_records = []
     for fold in splits["folds"]:
         started = time.perf_counter()
-        train, train_meta = training_data(fold["train"], spl, seed,
+        train, train_meta = training_data(fold["train"], spl, seed, views=views,
                                           rows=train_rows(fold, spl[1]) if train_rows else None)
         validation = cached_protocol(fold["validation"][0], "fixed", spl, seed)
         tic = time.perf_counter()

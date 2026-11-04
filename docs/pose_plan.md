@@ -94,6 +94,11 @@ Remaining pose tasks (after the final modelling decision):
 
 11. Live pipeline with click-to-select: webcam or video at real speed, streaming ball-free release
     detection, B2 score and B5-kNN deviation map against the player's enrolled profile (`app/pose/`).
+    Done.
+11b. Make the live pipeline robust for the demo: re-acquire the clicked player by torso colour,
+    reviewed enrolment (10 shots, Y/N, outlier flags), consistency score calibrated on SPL
+    (`data/pose/score_calibration.json`), identity as a suggestion only, Lite input 960 px for video
+    files and 640 px for the webcam. Done.
 12. Distil yolo11x-pose into a fine-tuned yolo11n-pose for the Lite live model.
 13. (Optional) temporal keypoint refiner.
 14. `pose_03` final evaluation.
