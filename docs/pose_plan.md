@@ -100,6 +100,8 @@ Remaining pose tasks (after the final modelling decision):
     (`data/pose/score_calibration.json`), identity as a suggestion only, Lite input 960 px for video
     files and 640 px for the webcam. Done.
 11c. Make the score meaningful on real footage. Done, in part: see "Task 11c result" below.
+10d. Fine-tune a pretrained skeleton backbone (MotionBERT), time box about 2 days. Done: recorded as an
+    ablation, see "Task 10d result" below.
 12. Distil yolo11x-pose into a fine-tuned yolo11n-pose for the Lite live model.
 13. (Optional) temporal keypoint refiner.
 14. `pose_03` final evaluation.
@@ -121,6 +123,40 @@ Tier 3 if ahead: phone camera.
   On later real shots the 2D faults drop the score by at most about 5 points (AUC 0.47-0.64), against 42-60
   points at the same sizes on SPL. Normal variation in multi-spot practice is about as large as the faults.
   Fixing this would reopen the modelling freeze, so it needs its own decision.
+
+## Task 10d result (`pose_02` section 6.2, `data/pose/motionbert_generalisation.json`, `data/pose/motionbert_fault_retention.json`)
+
+**Question.** Does a backbone pretrained on large-scale motion data give features that are less sensitive to viewing
+angle while staying sensitive to form faults? The answer here is no: its 3D output is much better than our lifter's,
+but the score is not less sensitive to view.
+
+**Rule, fixed before any result.** MotionBERT becomes a selectable "Deep" scorer only if it is within 0.02 of B2 on SPL
+random cameras, and either has a higher fault AUC than B2 at each of 20, 30 and 45 degrees or a higher fault AUC on own
+footage. The app's default does not change either way.
+
+**Result: it fails both parts, so it is an ablation.** There is no `--scorer motionbert` flag, and B2 stays the default.
+
+| Check, best variant (frozen, B2 on its 3D output) | MotionBERT | B2 | Needs |
+|---|---|---|---|
+| SPL random cameras, mean AUC | 0.733 | 0.765 | at least 0.745 |
+| SPL fixed camera, mean AUC | 0.839 | 0.830 | not in the rule |
+| Fault AUC at 20 / 30 / 45 degrees | 0.811 / 0.772 / 0.721 | 0.828 / 0.791 / 0.740 | above B2 at each |
+| Clean r at 20 / 30 / 45 degrees | 1.81 / 2.45 / 3.47 | 1.66 / 2.20 / 2.98 | not in the rule |
+| Own-footage fault AUC | 0.523 | 0.535 | above B2 |
+
+- **Fine-tuning did not help.** On random cameras the best fine-tuned variant is `mb-masked` pooled at 0.713, against 0.733
+  for frozen, and it was the most view-sensitive MotionBERT variant tested. `mb-lift-canonical`, an addition aimed at the
+  view question, reached 0.671 at best. One seed only, as no variant beat the best frozen one.
+- **The 3D output beats our lifter.** On leave-one-fault-type-out queries, frozen scores 0.823 fixed and 0.721 random,
+  against 0.728 and 0.657 for the lifter and 0.809 and 0.744 for B2.
+- **The 47-72% quoted for the lifter in task 10b overstates what it keeps.** That measure averages over all joints, so
+  jitter on every joint counts as kept fault. On the fault's own joints the lifter keeps 22-26% of arm faults and 67% of
+  timing shift, and frozen MotionBERT keeps 73-83%. Reduced knee bend cannot be read this way, because root-relative
+  coordinates remove most of it; on the all-joints measure frozen keeps 39% and the lifter 103%.
+- **Own footage does not separate the models.** The difference from B2 is -0.012 (CI -0.037 to 0.003) on 66 later shots
+  from 3 recordings, and both are close to chance. The open problem from task 11c stays open.
+- **Localisation does not replace B5-kNN.** On random cameras frozen dense has a joint hit of 0.47, against 0.69 for B5-kNN.
+- **Latency is not the obstacle.** One 48-frame window takes 6.3 ms on GPU and 38.3 ms on CPU, plus 0.1 ms for the adapter.
 
 ## Identity
 
