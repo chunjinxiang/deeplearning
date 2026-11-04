@@ -56,7 +56,7 @@ def draw_card(image, card):
     h, w = image.shape[:2]
     x1, y1, x2, y2 = w - 480, h - 250, w - 15, h - 40
     panel(image, x1, y1, x2, y2)
-    put(image, f"{card['player']}: {card['score']:.0f}/100", (x1 + 12, y1 + 30), 0.8, TEXT, 2)
+    put(image, f"{card['player']}: consistency {card['score']:.0f}/100", (x1 + 12, y1 + 30), 0.8, TEXT, 2)
     for i, (phase, value) in enumerate(card["phases"].items()):
         y = y1 + 55 + 24 * i
         put(image, phase, (x1 + 12, y + 12), 0.5)

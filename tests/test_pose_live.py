@@ -163,6 +163,53 @@ class ScoringTests(unittest.TestCase):
         self.assertEqual([e["type"] for e in events if e["type"] != "release"], ["shot_unscored"])
 
 
+class CalibrationTests(unittest.TestCase):
+    def samples(self):
+        rows = []
+        for player, shift in (("A", 0.9), ("B", 1.0), ("C", 1.1)):
+            for i in range(20):
+                base = {"player": player, "fault": "clean", "level": 0}
+                rows.append({**base, "relative_distance": shift + 0.01 * i, **{p: shift for p in live.PHASES}})
+                rows.append({"player": player, "fault": "elbow_flare", "level": 2, "relative_distance": 2 * shift + 0.01 * i,
+                             **{p: 2 * shift for p in live.PHASES}})
+                rows.append({"player": player, "fault": "short_follow_through", "level": 2,
+                             "relative_distance": 2 * shift, **{p: 3 * shift for p in live.PHASES}})
+        return pd.DataFrame(rows)
+
+    def test_anchors_are_reproduced_and_the_score_falls_with_distance(self):
+        mapping = live.anchored_mapping(1.0, 1.6)
+        self.assertAlmostEqual(live.calibrated(1.0, mapping), 80.0)
+        self.assertAlmostEqual(live.calibrated(1.6, mapping), 40.0)
+        scores = [live.calibrated(r, mapping) for r in (0.5, 1.0, 2.0, 4.0)]
+        self.assertEqual(scores, sorted(scores, reverse=True))
+        self.assertTrue(all(0 < s < 100 for s in scores))
+
+    def test_fit_uses_each_player_equally_and_only_active_faults_for_a_phase(self):
+        mapping = live.fit_mapping(self.samples())
+        overall = mapping["overall"]
+        self.assertAlmostEqual(overall["clean_value"], np.mean([0.9, 1.0, 1.1]) + 0.095, places=6)
+        self.assertAlmostEqual(live.calibrated(overall["clean_value"], (overall["slope"], overall["midpoint"])), 80.0)
+        self.assertAlmostEqual(mapping["phases"]["set"]["fault_value"], 2.0)      # elbow flare, not follow-through
+        self.assertAlmostEqual(mapping["phases"]["follow-through"]["fault_value"], 3.0)   # and the other way round
+
+    def test_fallback_when_the_file_is_missing(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertIsNone(live.load_score_calibration(Path(folder) / "none.json"))
+        references = np.array([live.shot_window(*stream(1, peak_elbows=[170 + i])[::2], 1.55, "right")[0] for i in range(5)])
+        scorer = live.FormScorer(references, tiny_b2(), calibration=None)
+        card = scorer.score(references[0])
+        self.assertEqual(card["score_method"], "percentile")
+        self.assertEqual(card["score"], card["percentile_score"])
+
+    def test_the_saved_mapping_is_used(self):
+        references = np.array([live.shot_window(*stream(1, peak_elbows=[170 + i])[::2], 1.55, "right")[0] for i in range(5)])
+        entry = {"slope": 4.0, "midpoint": 0.2}
+        scorer = live.FormScorer(references, tiny_b2(), calibration={"overall": entry, "phases": {p: entry for p in live.PHASES}})
+        card = scorer.score(references[0])
+        self.assertEqual(card["score_method"], "calibrated")
+        self.assertAlmostEqual(card["score"], live.calibrated(card["relative_distance"], (4.0, 0.2)))
+
+
 class ProfileTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

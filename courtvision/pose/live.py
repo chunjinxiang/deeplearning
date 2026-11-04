@@ -6,29 +6,38 @@ UI-free, so the live demo, the dashboard and the tests share it.
   numbers) fitted on all SPL players' 2D training views; cached in outputs/pose/models/.
 - ``shot_window``: exactly the training preprocessing of an own-footage shot (``datasets.own_sequence``):
   resample to the 48-frame grid around the release, normalise in 2D, mirror by the shooting hand.
-- ``FormScorer``: a shot against a profile's references. Score 0-100 = percentile of the shot's B2
-  distance among the references' own leave-one-out distances (100 = as close as the closest reference);
-  per-phase scores the same way on the B5-kNN deviation map; the top deviating joint and phase as one
-  plain sentence.
+- ``FormScorer``: a shot against a profile's references: consistency score 0-100, per-phase scores from
+  the B5-kNN deviation map, and the top deviating joint and phase as one plain sentence. The score comes
+  from the relative distance r (B2 distance / the profile's median leave-one-out distance) through the
+  mapping in data/pose/score_calibration.json (``fit_score_calibration``): a logistic in log r fitted on
+  SPL under leave-one-player-out so a typical clean shot of an unseen player scores 80 and a typical
+  medium synthetic fault 40. If the file is missing, it falls back to the percentile of the shot among
+  the references' own distances. It measures repeatability of the player's own motion, never make/miss.
 - Identification: nearest profile by *relative* B2 distance (the distance divided by the profile's
   median leave-one-out reference distance, so profiles with looser references are not favoured);
   "unknown player" above ``identity_threshold`` (default: the equal-error-rate threshold on the SPL
   folds, where rejecting a known player and accepting an unknown one are equally likely).
 
-Usage: python -m courtvision.pose.live threshold
+Usage: python -m courtvision.pose.live threshold | calibrate
 """
 import json
 import pickle
+import time
 
 import numpy as np
+import pandas as pd
 
-from courtvision.pose import baselines, datasets, dense, evaluate, preprocess
+from courtvision.pose import baselines, datasets, dense, evaluate, faults, preprocess
 from courtvision.pose.preprocess import GRID48
 from courtvision.pose.shot_index import ROOT
 
 FINAL_COMPONENTS = 160
 MODELS_DIR = ROOT / "outputs/pose/models"
 IDENTITY_JSON = ROOT / "data/pose/identity_threshold.json"
+CALIBRATION_JSON = ROOT / "data/pose/score_calibration.json"
+ANCHOR_CLEAN, ANCHOR_FAULT = 80.0, 40.0   # calibrated score of a typical clean shot and of a typical medium fault
+MEDIUM_LEVELS = (2, 3)              # the middle two of each fault's four magnitudes
+SPL_COMMIT = "a3f9cffbde917b1e1747cedd6ec25dfab18c6051"
 ENROLMENT_SHOTS = 10
 MIN_PROFILE_SHOTS = 5               # enrolment goes on collecting while fewer shots than this remain
 OUTLIER_SDS = 3.0                   # enrolment outlier rule, see ``flag_outliers``
@@ -99,7 +108,7 @@ def percentile_score(value, references):
 class FormScorer:
     """Scores shots against one profile's normalised reference windows [k, 48, 17, 3]."""
 
-    def __init__(self, references, b2=None):
+    def __init__(self, references, b2=None, calibration="file"):
         self.references = np.asarray(references, float)
         self.b2 = b2 or final_b2()
         self.knn = dense.raw_scorer("knn")
@@ -110,6 +119,7 @@ class FormScorer:
         loo_maps = np.array([self.knn.deviation_map(self.references[i:i + 1], others[i])[0] for i in range(k)])
         self.loo_cells = self.cells(loo_maps)                                  # [k, phases, joints]
         self.loo_phases = np.nanmean(self.loo_cells, axis=2)                   # [k, phases]
+        self.calibration = load_score_calibration() if calibration == "file" else calibration
 
     @staticmethod
     def cells(maps):
@@ -138,7 +148,19 @@ class FormScorer:
         distance = float(self.b2.score(query[None], self.references)[0])
         deviation = self.knn.deviation_map(query[None], self.references)[0]
         cells = self.cells(deviation)
-        phases = {name: percentile_score(np.nanmean(cells[i]), self.loo_phases[:, i]) for i, name in enumerate(PHASES)}
+        phase_means = np.nanmean(cells, axis=1)
+        relative = distance / self.typical_distance
+        percentile = percentile_score(distance, self.loo_distances)
+        if self.calibration:
+            overall = self.calibration["overall"]
+            score = calibrated(relative, (overall["slope"], overall["midpoint"]))
+            typical = np.median(self.loo_phases, axis=0)
+            phases = {name: calibrated(phase_means[i] / typical[i], (self.calibration["phases"][name]["slope"],
+                                                                     self.calibration["phases"][name]["midpoint"]))
+                      for i, name in enumerate(PHASES)}
+        else:
+            score = percentile
+            phases = {name: percentile_score(phase_means[i], self.loo_phases[:, i]) for i, name in enumerate(PHASES)}
         spread = np.nanstd(self.loo_cells, axis=0)
         z = (cells - np.nanmean(self.loo_cells, axis=0)) / np.maximum(spread, 0.05 * np.abs(np.nanmean(self.loo_cells, axis=0)) + 1e-6)
         phase_index, joint = np.unravel_index(int(np.nanargmax(z)), z.shape)
@@ -147,11 +169,144 @@ class FormScorer:
         label = f"{JOINT_NAMES[joint]} {direction} than your usual shots"
         sentence = (f"{phase.capitalize()}: {label}" if z[phase_index, joint] >= QUIET_Z
                     else f"{phase.capitalize()}: close to your usual shots (largest difference: {label})")
-        return {"distance": distance, "relative_distance": distance / self.typical_distance,
-                "score": percentile_score(distance, self.loo_distances), "phases": phases,
+        return {"distance": distance, "relative_distance": relative, "score": score,
+                "score_method": "calibrated" if self.calibration else "percentile", "percentile_score": percentile,
+                "phases": phases,
                 "map": deviation, "top": {"phase": phase, "joint": int(joint), "name": JOINT_NAMES[joint],
                                           "direction": direction, "z": float(z[phase_index, joint])},
                 "sentence": sentence}
+
+
+# ---------------------------------------------------------------- score calibration
+
+def anchored_mapping(clean, fault, high=ANCHOR_CLEAN, low=ANCHOR_FAULT):
+    """(slope, midpoint) of score = 100 / (1 + exp(slope x (log r - midpoint))) through (clean, high), (fault, low)."""
+    y_clean, y_fault = np.log(100.0 / high - 1), np.log(100.0 / low - 1)
+    slope = (y_fault - y_clean) / (np.log(fault) - np.log(clean))
+    return float(slope), float(np.log(clean) - y_clean / slope)
+
+
+def calibrated(value, mapping):
+    """Score 0-100 of a relative distance under a (slope, midpoint) mapping: higher value, lower score."""
+    return float(100.0 / (1.0 + np.exp(mapping[0] * (np.log(max(value, 1e-9)) - mapping[1]))))
+
+
+def calibrated_array(values, mapping):
+    return 100.0 / (1.0 + np.exp(mapping[0] * (np.log(np.maximum(values, 1e-9)) - mapping[1])))
+
+
+def load_score_calibration(path=None):
+    """The fitted score mapping, or None if the file is missing (then scores fall back to percentiles)."""
+    path = path or CALIBRATION_JSON
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+
+def fault_level(kind, magnitude):
+    """Rank of a fault's size: 1 (smallest) to 4 (largest)."""
+    sizes = sorted({abs(m) for m in faults.MAGNITUDES[kind] if m})
+    return sizes.index(abs(magnitude)) + 1
+
+
+def fault_touches(kind, phase):
+    start, end = faults.PHASES[kind]
+    first, last = PHASES[phase]
+    return start < last and end > first
+
+
+def calibration_samples(condition="fixed", k=ENROLMENT_SHOTS, seed=evaluate.SEED, log=print):
+    """One row per query of every test player (leave-one-player-out): relative B2 distance and relative
+    phase deviations against the player's own first k references, ``condition`` camera."""
+    splits = json.loads(datasets.SPLITS.read_text(encoding="utf-8"))
+    spl = evaluate.load_spl()
+    frames = []
+    for fold in splits["folds"]:
+        views, metadata = evaluate.training_data(fold["train"], spl, seed)
+        b2 = baselines.PCAMahalanobis(FINAL_COMPONENTS).fit(views, metadata)
+        protocol = evaluate.cached_protocol(fold["test"][0], condition, spl, seed)
+        scorer = FormScorer(protocol.references[:k], b2, calibration=None)
+        table = protocol.info.reset_index(drop=True)[["base", "fault", "magnitude"]].copy()
+        table["player"] = protocol.player
+        table["relative_distance"] = b2.score(protocol.queries, scorer.references) / scorer.typical_distance
+        cells = scorer.cells(scorer.knn.deviation_map(protocol.queries, scorer.references))
+        table[list(PHASES)] = np.nanmean(cells, axis=2) / np.median(scorer.loo_phases, axis=0)
+        table["level"] = [0 if f == "clean" else fault_level(f, m) for f, m in zip(table.fault, table.magnitude)]
+        frames.append(table)
+        log(f"calibration samples: {protocol.player}, {condition}: {len(table)} queries")
+    return pd.concat(frames, ignore_index=True)
+
+
+def fit_mapping(samples):
+    """Mappings from a ``calibration_samples`` table; every player counts equally (mean of per-player medians).
+    A phase's fault anchor uses only the faults active in that phase."""
+    def typical(rows, column):
+        return float(rows.groupby("player")[column].median().mean())
+
+    clean, medium = samples[samples.fault == "clean"], samples[samples.level.isin(MEDIUM_LEVELS)]
+
+    def entry(column, faulted):
+        low, high = typical(clean, column), typical(faulted, column)
+        slope, midpoint = anchored_mapping(low, high)
+        return {"slope": slope, "midpoint": midpoint, "clean_value": low, "fault_value": high}
+
+    return {"overall": entry("relative_distance", medium),
+            "phases": {phase: entry(phase, medium[[fault_touches(k, phase) for k in medium.fault]]) for phase in PHASES}}
+
+
+def score_rows(values, entry):
+    return calibrated_array(np.asarray(values, float), (entry["slope"], entry["midpoint"]))
+
+
+def summary(scores):
+    return {"median": float(np.median(scores)), "p25": float(np.percentile(scores, 25)),
+            "p75": float(np.percentile(scores, 75))}
+
+
+def nested_report(samples):
+    """Calibrated score distributions when the mapping is fitted without the player it is applied to."""
+    frames = []
+    for player in samples.player.unique():
+        mapping = fit_mapping(samples[samples.player != player])
+        rows = samples[samples.player == player].copy()
+        rows["score"] = score_rows(rows.relative_distance, mapping["overall"])
+        for phase in PHASES:
+            rows[f"score {phase}"] = score_rows(rows[phase], mapping["phases"][phase])
+        frames.append(rows)
+    rows = pd.concat(frames, ignore_index=True)
+    clean, medium = rows[rows.fault == "clean"], rows[rows.level.isin(MEDIUM_LEVELS)]
+    strong = rows[rows.level == 4]
+    return {"clean": summary(clean.score), "medium_faults": summary(medium.score), "largest_faults": summary(strong.score),
+            "clean_between_70_and_90": float(clean.score.between(70, 90).mean()),
+            "clean_at_least_70": float((clean.score >= 70).mean()),
+            "medium_faults_below_60": float((medium.score < 60).mean()),
+            "per_player": {p: {"clean": summary(g[g.fault == "clean"].score),
+                               "medium_faults": summary(g[g.level.isin(MEDIUM_LEVELS)].score)}
+                           for p, g in rows.groupby("player")},
+            "per_fault_and_level": {f"{k}|{level}": summary(g.score) for (k, level), g in
+                                    rows[rows.fault != "clean"].groupby(["fault", "level"])},
+            "phases_clean": {phase: summary(clean[f"score {phase}"]) for phase in PHASES}}
+
+
+def fit_score_calibration(k=ENROLMENT_SHOTS, write=True, log=print):
+    """Fit the score mapping on SPL under leave-one-player-out and save data/pose/score_calibration.json."""
+    fixed, random = calibration_samples("fixed", k, log=log), calibration_samples("random", k, log=log)
+    mapping = fit_mapping(fixed)
+    result = {"method": "logistic in log relative distance: score = 100 / (1 + exp(slope x (log r - midpoint)))",
+              "relative_distance": "B2 distance to the references / median leave-one-out distance of the references",
+              "anchors": {"typical clean shot": ANCHOR_CLEAN, "typical medium fault": ANCHOR_FAULT,
+                          "medium fault": "magnitude levels 2-3 of 4", "typical": "mean of per-player medians"},
+              **mapping,
+              "source": {"data": f"SPL Open Data 3D free throws, commit {SPL_COMMIT}, 2D virtual views",
+                         "scheme": "leave-one-player-out: unseen players' shots against their own references",
+                         "players": int(fixed.player.nunique()), "references": k, "components": FINAL_COMPONENTS,
+                         "camera": "fixed (one camera per player)", "clean_shots": int((fixed.fault == "clean").sum()),
+                         "faulted_shots": int((fixed.fault != "clean").sum())},
+              "date": time.strftime("%Y-%m-%d"),
+              "note": "A consistency score: how close a shot is to the player's own references. It is not a make/miss "
+                      "probability and does not predict made shots.",
+              "report_fixed_camera_nested": nested_report(fixed), "report_random_camera_nested": nested_report(random)}
+    if write:
+        CALIBRATION_JSON.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
+    return result
 
 
 # ---------------------------------------------------------------- identification threshold
@@ -210,3 +365,5 @@ if __name__ == "__main__":
     import sys
     if sys.argv[1:] == ["threshold"]:
         print(json.dumps(identity_threshold(), indent=1))
+    elif sys.argv[1:] == ["calibrate"]:
+        print(json.dumps(fit_score_calibration(), indent=1))
