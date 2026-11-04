@@ -17,7 +17,7 @@ Every re-acquisition is listed in data/pose/live_replay_reacquisitions.csv with 
 column, next to a contact sheet of before/after crops in outputs/pose/replay/ (crops start at the
 shoulders, so they show no faces).
 
-Usage: python -m app.pose.replay [--runs accurate-1280-auto lite-960-click ...]
+Usage: python -m app.pose.replay [--runs accurate-1280-auto lite-960-click ...] [--output results.json]
 """
 import argparse
 import csv
@@ -29,7 +29,7 @@ import cv2
 import numpy as np
 
 from app.pose import engine
-from courtvision.pose import shot_detect
+from courtvision.pose import live, shot_detect
 from courtvision.pose.shot_index import ROOT
 
 CLIP = "practice_session_02_camera_a_first_180s_cfr30.mp4"                 # one player, same clip as task 11
@@ -137,6 +137,7 @@ def replay(name, model, imgsz, mode, video_id, player="red", hand="right", enrol
         source.close()
         profile = eng.profiles.get(player)
     fps = source.fps
+    norm = live.load_score_calibration()["norms"]["median"]
     releases = [e for e in events if e["type"] == "release"]
     release_frames = [int(round(e["time"] * fps)) for e in releases]
     mine = labelled[labelled.player_id == player].reset_index(drop=True)
@@ -167,6 +168,8 @@ def replay(name, model, imgsz, mode, video_id, player="red", hand="right", enrol
               "latency_wall_s": {"mean": float(np.mean(walls)), "max": float(np.max(walls))} if walls else None,
               "scoring_compute_ms": float(np.mean([e["compute_ms"] for e in scored])) if scored else None,
               "scores": [round(e["score"], 1) for e in scored],
+              "median_norm_scores": [round(live.calibrated(e["relative_distance"], (norm["slope"], norm["midpoint"])), 1)
+                                     for e in scored],
               "score_method": scored[0]["score_method"] if scored else None,
               "relative_distances": [round(e["relative_distance"], 2) for e in scored]}
     if reviews:
@@ -181,12 +184,17 @@ def replay(name, model, imgsz, mode, video_id, player="red", hand="right", enrol
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--runs", nargs="+", default=list(RUNS), choices=list(RUNS))
+    parser.add_argument("--output", default=None, help="write only these runs here, leaving the task 11b files as they are")
     args = parser.parse_args()
     results, rows = [], []
     for name in args.runs:
         result, review = replay(name, *RUNS[name], log=lambda m: print(m, flush=True))
         results.append(result)
         rows += review
+    if args.output:
+        (ROOT / args.output).write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8", newline="\n")
+        print(f"Saved {args.output}")
+        return
     output = {"task11": json.loads(TASK11_JSON.read_text(encoding="utf-8")), "task11b": results}
     RESULTS_JSON.write_text(json.dumps(output, indent=1) + "\n", encoding="utf-8", newline="\n")
     with open(REVIEW_CSV, "w", newline="\n", encoding="utf-8") as f:

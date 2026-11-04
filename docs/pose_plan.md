@@ -99,6 +99,7 @@ Remaining pose tasks (after the final modelling decision):
     reviewed enrolment (10 shots, Y/N, outlier flags), consistency score calibrated on SPL
     (`data/pose/score_calibration.json`), identity as a suggestion only, Lite input 960 px for video
     files and 640 px for the webcam. Done.
+11c. Make the score meaningful on real footage. Done, in part: see "Task 11c result" below.
 12. Distil yolo11x-pose into a fine-tuned yolo11n-pose for the Lite live model.
 13. (Optional) temporal keypoint refiner.
 14. `pose_03` final evaluation.
@@ -107,6 +108,19 @@ Remaining pose tasks (after the final modelling decision):
 
 Postponed: pre-training + own-footage adaptation, Basketball-51 pre-training ablation.
 Tier 3 if ahead: phone camera.
+
+## Task 11c result (`data/pose/score_diagnosis.json`, `data/pose/live_score_eval.json`)
+
+- The score was already relative to each profile, so the gap to SPL was not a scale problem. With 10 references
+  spread over the session, real shots match SPL (r about 1.0); with the first 10 they do not (1.21-2.65).
+- Main explanation: shooting spot and view. Keypoint noise, confidence, height alone and release timing were
+  ruled out. The spot measure predicts r only weakly per shot, so there is no on-screen warning.
+- The score now divides by the enrolment median + 1 robust SD (`--score-norm median` keeps the earlier score).
+  SPL stays at clean 80, medium faults 46. Later real shots: 5 / 38 / 72 before, 6 / 45 / 82 after.
+- **Open problem for `pose_03`:** the own-footage target "injected 2D faults still flagged" is not met.
+  On later real shots the 2D faults drop the score by at most about 5 points (AUC 0.47-0.64), against 42-60
+  points at the same sizes on SPL. Normal variation in multi-spot practice is about as large as the faults.
+  Fixing this would reopen the modelling freeze, so it needs its own decision.
 
 ## Identity
 

@@ -9,6 +9,7 @@ Both compare the shot with the player's own enrolled reference shots.
 - `engine.py`: the UI-free engine. A dashboard can wrap it.
 - `live_demo.py`: the OpenCV window described below.
 - `replay.py`: the replay test on own footage.
+- `score_eval.py`: the score on later own-footage shots, with 2D synthetic faults.
 
 ## Run
 
@@ -27,11 +28,25 @@ python -m app.pose.live_demo --source 0 --model accurate         # yolo11m-pose 
 | `--model accurate` | yolo11m-pose at 1280 px input: better keypoints, wants a GPU |
 | `--imgsz N` | overrides the detector input size |
 | `--enrol-shots N` | shots in a new profile (default 10) |
+| `--score-norm spread` (default) | score relative to the profile's enrolment median + spread |
+| `--score-norm median` | the earlier score, relative to the enrolment median only, for comparison |
 | `--profiles-dir DIR` | where profiles are saved (default `outputs/pose/profiles/`, git-ignored) |
 
 Video files are played at their real speed. If processing is slower than the video, frames are dropped rather than slowing the clip down, as a live camera would.
 
 On first use, the pose weights are downloaded to `.cache/models/` and checked against their recorded sha256. The first run also fits the final B2 model on the SPL data, takes a few seconds, and caches it in `outputs/pose/models/b2_final.pkl`.
+
+## Demo helper: convert a video to 1080p
+
+Decoding 4K takes about 16 ms per frame on this machine, so Accurate sits right at the 33 ms budget. For the demo, convert the video to 1080p first:
+
+```
+ffmpeg -i videos/demo.mov -vf scale=-2:1080 -r 30 -c:v libx264 -crf 20 -preset fast -an videos/demo_1080p.mp4
+```
+
+This keeps the aspect ratio, fixes the frame rate at 30 fps and drops the audio. ffmpeg is not installed on the machine used here, so the command has not been run. The replay results below are on 4K clips, so check shot detection on the converted video before relying on it.
+
+**Lite runs in automatic mode only until task 12.** With a click, Lite loses the player too often (recall 2/21 and 5/21). In the demo, use Lite with one person in view and no click, and use Accurate to follow a clicked player.
 
 ## Mouse and keys
 
@@ -62,7 +77,9 @@ The colour is learned only from clear, confident, matching frames. If the follow
 3. After 10 accepted shots, each shot's B2 distance to the other shots is computed. A shot is **flagged** when its distance is above the median + 3 × 1.4826 × MAD (more than 3 robust SDs above the others). Each flagged shot is shown with **"looks unusual: keep it? Y / N"**.
 4. If fewer than 5 shots remain, enrolment goes on collecting more. Otherwise the profile is saved and becomes active.
 
-A profile is `outputs/pose/profiles/<name>.npz` (the reference shots) plus `<name>.json`. The JSON records every candidate's decision (accepted, rejected, not needed, unusable), its distance, whether it was flagged, the keep or drop answer, and the rule.
+A profile is `outputs/pose/profiles/<name>.npz` (the reference shots) plus `<name>.json`. The JSON records every candidate's decision (accepted, rejected, not needed, unusable), its distance, whether it was flagged, the keep or drop answer, and the rule. It also stores the median and spread of the leave-one-out distances, and where each shot was taken in the frame. Older profiles still load: their median and spread are computed on load.
+
+**Enrol from the spots you will shoot from, not all from one place.** Which shots you enrol matters more than anything else for the score (see "What the score means").
 
 ## What the screen shows
 
@@ -93,23 +110,80 @@ The score says **how close this shot is to your own reference shots**. It measur
 
 **It is not a make/miss probability and does not predict made shots.** A high score means "like your usual shots", not "good form" and not "this will go in".
 
-**How it is computed.** The B2 distance to your references is divided by your references' typical distance to each other (their median leave-one-out distance), giving a relative distance r. Then:
+**How it is computed.** The B2 distance to your references is divided by what is normal for your profile: the median of your references' leave-one-out distances plus one robust SD (1.4826 × MAD) of them. Call the result s. Then:
 
-score = 100 / (1 + exp(3.55 × (log r − 0.36)))
+score = 100 / (1 + exp(3.58 × (log s − 0.20)))
 
-The mapping is stored in `data/pose/score_calibration.json`, with the method, values, source and date. It was fitted on SPL under leave-one-player-out, on unseen players against their own 10 references, so that a typical clean shot scores **80** and a typical medium synthetic fault scores **40**. Phase bars use the same form, per phase. If the file is missing, the app falls back to a percentile among your references.
+The earlier score (`--score-norm median`) divided by the median only: 100 / (1 + exp(3.55 × (log r − 0.36))).
+
+The mappings are stored in `data/pose/score_calibration.json`, with the method, values, source and date. They were fitted on SPL under leave-one-player-out, on unseen players against their own 10 references, so that a typical clean shot scores **80** and a typical medium synthetic fault scores **40**. The number of robust SDs was set by a rule on SPL, not on our footage: the largest of 0, 1 or 2 where clean stays within 3 of 80, medium faults stay at least 25 below clean, and the clean score moves by at most 7 (SD) between enrolment sets. 1 passes (6.9); 2 does not (9.2). Phase bars and identity still use the median alone. If the file is missing, the app falls back to a percentile among your references.
 
 **Results on SPL** (fixed camera; each player's score from a mapping fitted on the other four):
 
-| Shots | Median | Middle 50% |
-|---|---|---|
-| Clean | 80 | 72-86 |
-| Medium faults | 46 | 24-64 |
-| Largest faults | 19 | 9-44 |
+| Shots | Median, median only | Median, with spread | Middle 50%, with spread |
+|---|---|---|---|
+| Clean | 80 | 80 | 72-86 |
+| Medium faults | 46 | 46 | 24-64 |
+| Largest faults | 19 | 20 | 9-44 |
 
-Every player's clean median is 79-81. 70% of clean shots land in 70-90, and 77% at 70 or above; 70% of medium faults are below 60. By fault, the median score at the largest size is: short follow-through 12, timing shift 12, knee bend 22, elbow flare 41, guide-hand push 42. So arm faults lower the score less.
+Every player's clean median is 77-84 with the spread (79-81 with the median only). By fault, the median score at the largest size with the median only is: short follow-through 12, timing shift 12, knee bend 22, elbow flare 41, guide-hand push 42. So arm faults lower the score less.
 
-**Expect lower numbers on real footage.** On the replay clip the median score of real shots was 30, not 80 (see below). The score was fitted on clean motion capture, and real footage adds keypoint noise and differences in where the shot was taken from and how far away. Treat changes in your own score as more meaningful than its absolute level, and enrol from the spot you will shoot from.
+### Why real shots scored lower
+
+`python -m courtvision.pose.score_diagnosis` writes `data/pose/score_diagnosis.json` and `outputs/pose/figures/score_diagnosis.png`. It uses the labelled own adaptation shots: 3 player-recordings, 96 shots. Navy in recording 02 has only 4 such shots, so it is skipped, and the reserved own test clips are not used.
+
+**The earlier score was already relative to each profile**, so dividing by the median enrolment distance could not close the gap. What matters is **which shots are enrolled**:
+
+| Relative distance r of real shots | 01 navy | 01 red | 02 red |
+|---|---|---|---|
+| First 10 shots as references (what enrolment does) | 2.65 | 1.29 | 1.21 |
+| 10 random shots of the session | 1.02 | 1.01 | 0.94 |
+| 10 shots evenly spaced over the session | 1.02 | 1.05 | 0.84 |
+| 10 shots farthest in spot from the shot | 1.69 | 1.69 | 1.81 |
+| SPL clean, unseen players | 0.98 | | |
+
+**Main explanation: where the player shoots from.** Our players move around the frame, while SPL is one free-throw line:
+- Turning the view alone raises r on SPL clean shots: 10° 1.19, 20° 1.66, 30° 2.20, 45° 2.98. That is the range of the real values.
+- Between shots, joints differ by 0.26-0.48 torso lengths against the first 10 shots, and 0.09-0.37 against the 10 nearest-spot shots (SPL: 0.03-0.05).
+
+**Ruled out as the main cause:**
+- **Keypoint noise.** Smoothing changes r by less than 0.01, and adding noise to SPL to match our jitter (about 4 times SPL's) moves r only from 0.98 to 1.02.
+- **Keypoint confidence.** Spearman with r is 0.37, -0.10 and 0.10, so no consistent effect.
+- **Height in the frame alone.** Spearman is -0.54, 0.35 and -0.36, so the sign flips.
+- **Release timing.** The best offset within ±3 frames lowers r by 0.03-0.31.
+
+**Not proven:** the spot measure (hip position and box height) predicts r only weakly on single shots: pooled Spearman 0.09 with the 3rd-nearest enrolment shot. It cannot say which way the player was facing. So there is no on-screen "different spot" warning. Each shot's `spot_distance` is logged for later analysis.
+
+### Results on later real shots
+
+`python -m app.pose.score_eval` writes `data/pose/live_score_eval.json`. Each player enrols their first 10 usable shots, flagged outliers are dropped, and all later usable shots are scored. Shots come from the stored Accurate keypoints.
+
+| Player, recording (later shots) | References kept | Absolute | Median only (before) | Median + spread (after) |
+|---|---|---|---|---|
+| 01 navy (25) | 7 | 3 (1-7) | 5 (1-11) | **6 (1-13)** |
+| 01 red (15) | 9 | 31 (25-47) | 38 (32-55) | **45 (39-62)** |
+| 02 red (26) | 9 | 69 (45-87) | 72 (48-88) | **82 (63-93)** |
+
+Median score, with the middle 50% in brackets. "Absolute" divides by the pooled SPL typical distance and is shown for comparison only.
+
+- **Enrolling across the session lifts the score far more:** 10 shots spread over the first half give 19 / 61 / 91, and over the whole session 83 / 77 / 93. The whole-session figure is a best case, not something a live enrolment could do.
+- **With mined shots added** (automatically labelled, so a weaker check), recording 01 falls further: navy 2 (84 shots), red 34 (64 shots).
+- **Replay of the 21-shot clip through the live path:** median 28 before, 38 after, on 7 shots.
+
+### Faults hardly change the score on real shots
+
+The 2D faults were applied to the same later shots. The same faults on SPL, seen from behind, are the control:
+
+| Fault | SPL clean → faulted (AUC) | 01 navy: drop (AUC) | 01 red: drop (AUC) | 02 red: drop (AUC) |
+|---|---|---|---|---|
+| Elbow flare 15° | 80 → 37 (0.96) | -0.2 (0.47) | 3.9 (0.60) | 0.2 (0.51) |
+| Elbow flare 20° | 80 → 27 (0.98) | -0.1 (0.47) | 5.3 (0.64) | 0.5 (0.53) |
+| Short follow-through 0.6 | 80 → 19 (0.99) | 0.5 (0.54) | 3.0 (0.58) | 0.6 (0.54) |
+| Short follow-through 0.8 | 80 → 11 (0.99) | 0.9 (0.55) | 4.1 (0.59) | 1.0 (0.55) |
+
+**So on our footage the score does not reliably show a fault of these sizes.** The faults move the wrist 0.20-0.32 torso lengths, far above SPL's normal variation but about the same as ours. Dividing by a profile constant cannot change this: it moves all scores together. The phase bars from B5-kNN do no better (AUC 0.42-0.56).
+
+**What the score can be trusted for on real footage:** a rough "how like your enrolled shots was this one". Do not read a small score change as a form change. The SPL fault results above do not carry over to multi-spot practice footage.
 
 ## Identity is only a suggestion
 
@@ -181,6 +255,8 @@ eng.accept_suggestion(); eng.cycle_profile()
 
 **Two-player check** (added because the main clip has one player, so it cannot show a wrong re-attachment): accurate, click on red, `practice_session_01_camera_a_training_360_540_cfr30.mp4`, with 11 red and 8 navy shots. Recall of red's shots 8/11, 2 false events, 0 events on navy, 5 re-acquisitions, lost once (151 s), 28.2 FPS, profile not completed.
 
+Task 11c rerun of accurate 1280 automatic (`data/pose/live_replay_11c.json`): recall 18/21, 1 false event, 28.0 FPS (355 dropped), feedback 0.47 s. Scores on the same 7 shots: median 28 before, 38 after. Recall on this rerun is one shot below task 11b, with no detection code changed; which frames get dropped varies from run to run.
+
 **Reading the results:**
 - **The clicked player now survives leaving the frame** with Accurate: 18/21 vs 1/21.
 - **The first version re-attached to the wrong player.** In the two-player clip the colour average drifted while the players overlapped, and the engine moved from red to navy at 153 s. That is why colour is now learned only from clear, matching frames. After the fix, the wrong event is gone, at the price of a "lost" message at 151 s.
@@ -189,7 +265,7 @@ eng.accept_suggestion(); eng.cycle_profile()
 - **Accurate's FPS fell from about 29 to about 26, but not because of the engine:** engine time per frame improved. Decoding this 4K clip takes about 16 ms per frame, so Accurate sits right at the 33 ms budget and FPS moves with the machine's load (26.0-28.2 across runs). Recall was not hurt. A webcam needs far less decoding.
 - **Latency** is unchanged at about 0.47 s after release.
 - **The stray throw at 32.4 s** is still detected, but enrolment review now keeps it out of the references.
-- **Calibrated scores are much lower than on SPL:** median about 30 rather than 80. The score does spread out instead of sitting at 0. The shots in this clip come from very different spots: the player's height in the frame varies threefold (406-1233 px). B2 works on the 2D view, so that probably accounts for much of the low score, though this has not been tested. Check it with shots from one spot.
+- **Calibrated scores are much lower than on SPL:** median about 30 rather than 80 in task 11b. Task 11c explains this: see "Why real shots scored lower".
 
 Re-acquisitions for review: `data/pose/live_replay_reacquisitions.csv` has an empty `correct (owner)` column; the before/after crops are in `outputs/pose/replay/` (git-ignored; crops start at the shoulders).
 
@@ -197,7 +273,8 @@ Re-acquisitions for review: `data/pose/live_replay_reacquisitions.csv` has an em
 
 ## Known limitations
 
-- **Absolute scores are not comparable with SPL** on real footage (see above).
+- **Scores on real footage depend on which shots were enrolled,** and are not comparable with SPL (see "Why real shots scored lower").
+- **The score does not reliably show the synthetic faults on our multi-spot footage** (see "Faults hardly change the score on real shots").
 - **Torso colour needs different shirts.** Two players in similar colours cannot be told apart, and re-acquisition was tested on red and navy only.
 - **A player away for more than 10 s must be clicked again.** Automatic mode keeps working when one person is in view.
 - **Phase bars are noisier than the headline score,** and on SPL random cameras they read high (94-100 for clean shots). Use a fixed camera.
