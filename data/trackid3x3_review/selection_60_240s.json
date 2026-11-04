@@ -1,0 +1,20 @@
+{
+  "source": "TrackID3x3",
+  "source_recording": "IMG_0104.MOV",
+  "source_url": "https://drive.google.com/file/d/1B4WgkrIrPaIe-kIRd5Kq8XouUmezolL_/view",
+  "source_group": "trackid3x3_outdoor_visit_unverified",
+  "file": "outdoor_IMG_0104_60_240s.mp4",
+  "sha256": "c510723c97942b0bb5d36643c124a683205498c55bc4afe2d92d148fa03f40cf",
+  "selection_start_seconds": 60,
+  "selection_duration_seconds": 180,
+  "selection_policy": "Next continuous three minutes chosen before labels or model predictions; preserve first-minute pilot separately",
+  "fps": 29.97002997002997,
+  "decoded_frames": 5395,
+  "width": 3840,
+  "height": 2160,
+  "frame_numbering": "Zero-based local decoded clip frames",
+  "transform": "Trim 60-240 seconds; preserve dimensions; H264 CRF18; no audio",
+  "split": "unassigned",
+  "license": "CC BY 4.0 per saved TrackID3x3 README",
+  "conversion_note": "FFmpeg reported one dropped frame during conversion; labels use exported local decoded frame indices, not inferred original indices."
+}

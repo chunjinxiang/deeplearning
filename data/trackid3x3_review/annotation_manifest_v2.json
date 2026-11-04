@@ -1,0 +1,220 @@
+{
+  "version": 2,
+  "source_group": "trackid3x3_outdoor_visit_unverified",
+  "session_identity": "Unverified; all excerpts of this recording stay together; conservatively group Outdoor until clarified",
+  "split": "unassigned",
+  "training_admission": false,
+  "frame_numbering": "Zero-based decoded frames within each video; inclusive endpoints",
+  "counts": {
+    "made": 7,
+    "missed": 10
+  },
+  "new_counts": {
+    "made": 6,
+    "missed": 6
+  },
+  "previous_label_file": "shot_ground_truth_assistant_v1.csv",
+  "previous_label_sha256": "2db0f05ea9dc13af7b56ed6a4dbba978c8dc93610380fc6f7aaafd8c0edc809a",
+  "label_file_sha256": "300c1ecf96963f6b4cc3142eb6c63120ae5ff01c9ab720267655ff260b55965f",
+  "excluded_file_sha256": "c5a2e947bc2a947ce1511c0442304c4affa2a7ffb14919c0ec8a66b8c9d18591",
+  "review_method": "1-second overview for candidate discovery; every-fourth-frame action context; every consecutive frame around decisive basket events; full-court release context when outside basket crop. No model outcome predictions.",
+  "label_provenance": "Assistant visual annotations; not independently human-confirmed or supplied by dataset authors.",
+  "scope": "Reviewed clear-attempt subset, not a validated exhaustive shot-detection benchmark. Ambiguous actions and selected passes are documented separately.",
+  "review_clips_are_model_inputs": false,
+  "model_input_rule": "Use original unannotated source clips only; review videos/figures contain outcome text and must never enter training.",
+  "sources": [
+    {
+      "video_id": "outdoor_IMG_0104_first60s.mp4",
+      "selection_file": "selection.json",
+      "sha256": "120d4d25ea8e97a7e225e7ece460be0dbc6a14c6b678dc56a50419e73d9ac062",
+      "frames": 1799,
+      "fps": 29.97002997002997,
+      "source_start_seconds": 0
+    },
+    {
+      "video_id": "outdoor_IMG_0104_60_240s.mp4",
+      "selection_file": "selection_60_240s.json",
+      "sha256": "c510723c97942b0bb5d36643c124a683205498c55bc4afe2d92d148fa03f40cf",
+      "frames": 5395,
+      "fps": 29.97002997002997,
+      "source_start_seconds": 60
+    }
+  ],
+  "new_clips": [
+    {
+      "review_id": "6",
+      "file": "review_6.mp4",
+      "source_video": "outdoor_IMG_0104_60_240s.mp4",
+      "source_start_frame": 195,
+      "source_end_frame": 305,
+      "decoded_frames": 111,
+      "sha256": "ce4ebc1afea26268e76e59ee8bbda87dc5ea75d780e6c155451830900e6e06d2"
+    },
+    {
+      "review_id": "7",
+      "file": "review_7.mp4",
+      "source_video": "outdoor_IMG_0104_60_240s.mp4",
+      "source_start_frame": 490,
+      "source_end_frame": 600,
+      "decoded_frames": 111,
+      "sha256": "7dcd9835e442130ba68bfe4cc085f6ea8822a89ea0907f81e5727c3b495e5f48"
+    },
+    {
+      "review_id": "8",
+      "file": "review_8.mp4",
+      "source_video": "outdoor_IMG_0104_60_240s.mp4",
+      "source_start_frame": 1235,
+      "source_end_frame": 1365,
+      "decoded_frames": 131,
+      "sha256": "61c1f52a4dad699501e5628b06108bfcfe76ba006098e86262d5fa94f26854e0"
+    },
+    {
+      "review_id": "9",
+      "file": "review_9.mp4",
+      "source_video": "outdoor_IMG_0104_60_240s.mp4",
+      "source_start_frame": 1680,
+      "source_end_frame": 1825,
+      "decoded_frames": 146,
+      "sha256": "6381a183d5558cae51ac22faed56d69e9bc4f74f61b82138539fc84831dec0b5"
+    },
+    {
+      "review_id": "10",
+      "file": "review_10.mp4",
+      "source_video": "outdoor_IMG_0104_60_240s.mp4",
+      "source_start_frame": 2295,
+      "source_end_frame": 2408,
+      "decoded_frames": 114,
+      "sha256": "b471d2dd2ba01bbaf9a9aaf0204734dcca1f2c722447633fdb4e5cbc0da60f01"
+    },
+    {
+      "review_id": "11",
+      "file": "review_11.mp4",
+      "source_video": "outdoor_IMG_0104_60_240s.mp4",
+      "source_start_frame": 2700,
+      "source_end_frame": 2825,
+      "decoded_frames": 126,
+      "sha256": "28e21e931eda6e8037b4c776a42cd6ee5c4473d94110c7bcbc92ff40e488259f"
+    },
+    {
+      "review_id": "12",
+      "file": "review_12.mp4",
+      "source_video": "outdoor_IMG_0104_60_240s.mp4",
+      "source_start_frame": 3420,
+      "source_end_frame": 3532,
+      "decoded_frames": 113,
+      "sha256": "2465d3aa009762989e7d34f8c8799e3540242dfdc7c726ea9be0f26d0623906b"
+    },
+    {
+      "review_id": "13",
+      "file": "review_13.mp4",
+      "source_video": "outdoor_IMG_0104_60_240s.mp4",
+      "source_start_frame": 3880,
+      "source_end_frame": 3995,
+      "decoded_frames": 116,
+      "sha256": "887359d833eb52def925f1653c30d90abe88884d706df21e6eb9c74eea7728f4"
+    },
+    {
+      "review_id": "14",
+      "file": "review_14.mp4",
+      "source_video": "outdoor_IMG_0104_60_240s.mp4",
+      "source_start_frame": 4465,
+      "source_end_frame": 4572,
+      "decoded_frames": 108,
+      "sha256": "38da666767755c7f9803aebf6c30be76c18fc3cdb99f7d65a8ddee29a69b79a9"
+    },
+    {
+      "review_id": "15",
+      "file": "review_15.mp4",
+      "source_video": "outdoor_IMG_0104_60_240s.mp4",
+      "source_start_frame": 4600,
+      "source_end_frame": 4720,
+      "decoded_frames": 121,
+      "sha256": "d59a6fe99af2df0c10fdb47f1144a772082503f2b11ff8c64bec6da662002c20"
+    },
+    {
+      "review_id": "16",
+      "file": "review_16.mp4",
+      "source_video": "outdoor_IMG_0104_60_240s.mp4",
+      "source_start_frame": 4965,
+      "source_end_frame": 5098,
+      "decoded_frames": 134,
+      "sha256": "9237dd92dfbdfbf7e870125061bc36ab3c74fbdf1ad83e6f6935814fe955e0d1"
+    },
+    {
+      "review_id": "17",
+      "file": "review_17.mp4",
+      "source_video": "outdoor_IMG_0104_60_240s.mp4",
+      "source_start_frame": 5200,
+      "source_end_frame": 5320,
+      "decoded_frames": 121,
+      "sha256": "7cc358a230ceed3a0099d2e6dda5bf0e565b3debdd9fe30226708018e2f181e2"
+    },
+    {
+      "review_id": "boundary",
+      "file": "review_boundary.mp4",
+      "source_video": "outdoor_IMG_0104_60_240s.mp4",
+      "source_start_frame": 0,
+      "source_end_frame": 40,
+      "decoded_frames": 41,
+      "sha256": "06ced229bd3917cbecee3948f691cbe501b6abfb0c9819f5bf78b741bbe42d34"
+    },
+    {
+      "review_id": "pass_a",
+      "file": "review_pass_a.mp4",
+      "source_video": "outdoor_IMG_0104_60_240s.mp4",
+      "source_start_frame": 155,
+      "source_end_frame": 215,
+      "decoded_frames": 61,
+      "sha256": "82293bf914c118ef5b18cb23672208247ec480f84c1eab1d882ef00b8b47dd13"
+    },
+    {
+      "review_id": "pass_e",
+      "file": "review_pass_e.mp4",
+      "source_video": "outdoor_IMG_0104_60_240s.mp4",
+      "source_start_frame": 1800,
+      "source_end_frame": 1860,
+      "decoded_frames": 61,
+      "sha256": "629316dfa5332442f078583ea10b242334079a2d9a9dc82f3a47b49ecf1ad472"
+    },
+    {
+      "review_id": "pass_f",
+      "file": "review_pass_f.mp4",
+      "source_video": "outdoor_IMG_0104_60_240s.mp4",
+      "source_start_frame": 2185,
+      "source_end_frame": 2260,
+      "decoded_frames": 76,
+      "sha256": "f61657c5a4e492bdf90680e4763c6ba40e0b3455fa4303d555888361a9e5b3e0"
+    },
+    {
+      "review_id": "pass_i",
+      "file": "review_pass_i.mp4",
+      "source_video": "outdoor_IMG_0104_60_240s.mp4",
+      "source_start_frame": 2855,
+      "source_end_frame": 2920,
+      "decoded_frames": 66,
+      "sha256": "91f90082e417cae88dfea486920ec693022eea22f35c6d5382ac1eba5b8e428d"
+    },
+    {
+      "review_id": "ambiguous_j",
+      "file": "review_ambiguous_j.mp4",
+      "source_video": "outdoor_IMG_0104_60_240s.mp4",
+      "source_start_frame": 2955,
+      "source_end_frame": 3020,
+      "decoded_frames": 66,
+      "sha256": "b8abb21354243a85452188560b936e83e0ce9e359eaa62f8d5a42c136dd07b5e"
+    },
+    {
+      "review_id": "pass_o",
+      "file": "review_pass_o.mp4",
+      "source_video": "outdoor_IMG_0104_60_240s.mp4",
+      "source_start_frame": 4835,
+      "source_end_frame": 4915,
+      "decoded_frames": 81,
+      "sha256": "b79f53a055f752b730b1a5779d3edc37383ce76bb0ab588872d39707ad630d30"
+    }
+  ],
+  "previous_review_manifest": "annotation_manifest.json",
+  "license": "CC BY 4.0 per source_README_snapshot.txt",
+  "attribution": "TrackID3x3 dataset authors, https://github.com/open-starlab/TrackID3x3; adaptations: trim, crop, resize, review captions.",
+  "no_training_or_evaluation_run": true
+}

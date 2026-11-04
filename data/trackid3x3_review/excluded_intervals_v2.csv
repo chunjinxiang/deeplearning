@@ -1,0 +1,10 @@
+interval_id,start_frame,end_frame,status,outcome,use_for_training,reason,video_id,review_id
+1,395,429,ambiguous_attempt,unknown,False,Short ball flight between nearby players: shot versus pass not established. Do not count as a missed attempt.,outdoor_IMG_0104_first60s.mp4,pilot_ambiguous
+2,1065,1100,not_a_shot,not_applicable,False,"Ball travels to a teammate below and left of the basket; reviewed as a pass, not an attempt.",outdoor_IMG_0104_first60s.mp4,pilot_pass
+3,0,30,incomplete_boundary,unknown,False,Continuation/recovery from the previous excerpt; no new complete attempt labelled.,outdoor_IMG_0104_60_240s.mp4,boundary
+4,165,205,not_a_shot,not_applicable,False,Jump pass to a teammate on the left; full-court context reviewed.,outdoor_IMG_0104_60_240s.mp4,pass_a
+5,1810,1850,not_a_shot,not_applicable,False,Pass across below the basket following recovery; not another shot.,outdoor_IMG_0104_60_240s.mp4,pass_e
+6,2195,2250,not_a_shot,not_applicable,False,Pass across to a teammate on the right after a pump fake; flight stays below the rim.,outdoor_IMG_0104_60_240s.mp4,pass_f
+7,2865,2910,not_a_shot,not_applicable,False,Pass out from beneath the basket after the preceding make.,outdoor_IMG_0104_60_240s.mp4,pass_i
+8,2965,3010,ambiguous_attempt,unknown,False,Contested drive and loss of possession; cannot confidently distinguish a blocked attempt from a turnover.,outdoor_IMG_0104_60_240s.mp4,ambiguous_j
+9,4845,4905,not_a_shot,not_applicable,False,Cross-court pass from the right to a teammate on the left; no shot.,outdoor_IMG_0104_60_240s.mp4,pass_o
