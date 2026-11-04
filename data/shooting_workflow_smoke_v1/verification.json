@@ -1,0 +1,35 @@
+{
+  "frames": 600,
+  "duration_seconds": 20.0,
+  "seconds": {
+    "detection": 14.85458810000273,
+    "tracking": 21.649360600000364,
+    "features_and_scoring": 0.028488899995863903,
+    "render_and_validation": 3.135198299998592,
+    "total": 39.85496640000201
+  },
+  "candidate_count": 3,
+  "truncated_candidates": 1,
+  "accuracy_evaluated": false,
+  "training": false,
+  "all_encoded_frames_decoded": true,
+  "completed_run_reused_without_inference": true,
+  "tests_passed": 9,
+  "saved_prediction_comparisons": 170,
+  "automatic_window_prompt_comparisons": 21,
+  "heading_cell": 49,
+  "code_cell": 50,
+  "fresh_process_cell_replay": true,
+  "source_video_sha256": "ed953d706b377f109200c843eac55cd4bb018c505138aa82b75f695418eb07a4",
+  "run_report_sha256": "b1b100f1da8a988e03aec2b3c55802919c54bd5169966274e9991ec36955cb87",
+  "review_video_sha256": "7c5baf290980514345468c7747d2ef84d67b24f0eccb215c7a8cc8487feaef7c",
+  "scope": "Integration check on a re-encoded excerpt of previously evaluated footage, not new test accuracy.",
+  "implementation_sha256": {
+    "analyze_video.py": "681c37efa34915af5aa6715858cce28dca5f6ec3457e051452fdfb0714c10b13",
+    "review_video.py": "c6ad629c688867309fe39f1a232965db4f282a114d43b1a254e1af7c31c40ff1",
+    "trajectory_classifier.py": "a2f10ff831bb42f2dec0b5a0e390e3e34910caf7848ff8cd6a060aa18c746f3f",
+    "pipeline.py": "868f0f5c515162160847155780ad41fb782a1d701cbb08631189eac80213c6cf",
+    "core.py": "ec9ada06386325dfe40ae71b20285fab9b16739d39f2044124f32de830b3503e",
+    "practice_candidate.py": "573755eb8ce2b7bfb3c73e2f7e88d50978df392a16f34ec1f921ddba07640fef"
+  }
+}

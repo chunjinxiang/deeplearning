@@ -22,21 +22,21 @@ MODEL_FOLDERS = {
 }
 
 
-def render_review(root, output, models="both"):
+def render_review(root, output, models="both", run_directory=None):
     root, output = Path(root), Path(output)
     if output.exists():
         raise FileExistsError(f"Preserve the existing review video: {output}")
     selected = list(MODEL_FOLDERS) if models == "both" else [models]
     if any(k not in MODEL_FOLDERS for k in selected):
         raise ValueError("Choose prior, expanded, or both.")
-    data = root/"data/automatic_gru_pilot_v1"
-    cache = root/"outputs/automatic_gru_pilot_v1"
+    data = Path(run_directory) if run_directory is not None else root/"data/automatic_gru_pilot_v1"
+    cache = Path(run_directory) if run_directory is not None else root/"outputs/automatic_gru_pilot_v1"
     plan = json.loads((data/"plan.json").read_text())
     sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
     records = json.loads((data/"records.json").read_text())
     if sha(data/"records.json") != plan["records_sha256"]:
         raise ValueError("Automatic records changed.")
-    video = root/"videos"/plan["video_id"]
+    video = Path(plan["source_video_path"]) if "source_video_path" in plan else root/"videos"/plan["video_id"]
     if sha(video) != plan["source_video_sha256"]:
         raise ValueError("Source video differs from the evaluated clip.")
     for name, expected in plan["protected_checkpoints"].items():
@@ -51,9 +51,11 @@ def render_review(root, output, models="both"):
         p = pd.read_csv(folder/"positions.csv")
         np.testing.assert_array_equal(p.frame, np.arange(r["start"], r["end"]+1))
         xy = p[["x", "y"]].to_numpy()
-        features, _ = trajectory_input(xy, r["start"], r["end"], r["hoop"], plan["fps"])
+        features = np.zeros((32, 6), dtype=np.float32)
+        if r["hoop"] is not None:
+            features, _ = trajectory_input(xy, r["start"], r["end"], r["hoop"], plan["fps"])
         raw.append(features);tracks.append(xy);paths.append(folder/"positions.csv")
-    raw = np.asarray(raw)
+    raw = np.asarray(raw, dtype=np.float32).reshape(-1, 32, 6)
     expected_input = np.load(cache/"automatic_inputs.npz", allow_pickle=False)["raw"]
     np.testing.assert_array_equal(raw, expected_input)
     reference = pd.read_csv(cache/"predictions.csv")
@@ -67,7 +69,7 @@ def render_review(root, output, models="both"):
         expected = reference[reference.model.eq(title)].set_index("prediction_id").loc[[r["shot_id"] for r in records]]
         if expected.predicted.tolist() != [p["predicted"] for p in result]:
             raise AssertionError("Shared scorer differs from notebook outcomes.")
-        np.testing.assert_allclose(expected.made_score, [p["made_score"] for p in result], atol=1e-7, rtol=0)
+        np.testing.assert_allclose(expected.made_score.to_numpy(dtype=float), np.array([p["made_score"] for p in result], dtype=float), atol=1e-7, rtol=0, equal_nan=True)
         durations=[]
         for _ in range(5):
             start=time.perf_counter();scorer.predict(raw);durations.append(time.perf_counter()-start)
@@ -103,8 +105,9 @@ def render_review(root, output, models="both"):
                 def point(x,y):return (int(round(x*sx)),int(round(y*sy)))
                 for i in active:
                     r=records[i];xy=tracks[i];local=count-r['start']
-                    x1,y1,x2,y2=r['hoop']
-                    cv2.rectangle(frame,point(x1,y1),point(x2,y2),(70,210,210),1)
+                    if r['hoop'] is not None:
+                        x1,y1,x2,y2=r['hoop']
+                        cv2.rectangle(frame,point(x1,y1),point(x2,y2),(70,210,210),1)
                     for j in range(max(1,local-14),local+1):
                         if np.isfinite(xy[j-1:j+1]).all():
                             cv2.line(frame,point(*xy[j-1]),point(*xy[j]),(220,80,230),2)
@@ -112,7 +115,8 @@ def render_review(root, output, models="both"):
                         cv2.circle(frame,point(*xy[local]),6,(220,80,230),2)
                 canvas=np.full((height,width+panel,3),24,np.uint8)
                 canvas[:,:width]=frame
-                crop=records[current or 0]['crop'];l,t=point(*crop[:2]);r,b=point(*crop[2:])
+                crop=(records[current or 0]['crop'] if records else None) or [0,0,source_width,source_height]
+                l,t=point(*crop[:2]);r,b=point(*crop[2:])
                 zoom=frame[max(0,t):min(height,b),max(0,l):min(width,r)]
                 canvas[:panel,width:]=cv2.resize(zoom,(panel,panel))
                 cv2.rectangle(canvas,(0,0),(width-1,58),(20,20,20),-1)
@@ -127,7 +131,9 @@ def render_review(root, output, models="both"):
                     rec=records[current]
                     text(f'Automatic attempt {current+1:02d}',width+10,414,.65)
                     done=count>=rec['end']
-                    text('Window complete' if done else 'Tracking - final outcome pending',width+10,439,.5)
+                    truncated = rec['proposal_frame']-round(.5*fps)<0 or rec['proposal_frame']+round(3*fps)>=expected_frames
+                    status = 'TRUNCATED WINDOW - review needed' if truncated else ('Window complete' if done else 'Tracking - final outcome pending')
+                    text(status,width+10,439,.48)
                     for row,key in enumerate(selected):
                         y=474+row*82
                         label='Prior GRU (126 train)' if key=='prior' else 'Expanded GRU (525 train)'
@@ -166,10 +172,10 @@ def render_review(root, output, models="both"):
     report=dict(video=str(output),source_video_sha256=sha(video),video_sha256=sha(output),
         models=selected,frames=count,fps=fps,duration_seconds=count/fps,encoded_size=[width+panel,height],
         render_seconds=render_seconds,scoring_timings=timings,all_frames_decoded=True,audio='silent review copy',
-        input_positions_sha256={str(p.relative_to(root)):sha(p) for p in paths},
-        labels_used_by_renderer=False,predictions_equal_notebook=True,
+        input_positions_sha256={str(p):sha(p) for p in paths},
+        labels_used_by_renderer=False,predictions_equal_saved_run=True,predictions_equal_notebook=run_directory is None,
         prediction_display='After each complete automatic extraction window; cached SAM itself uses future frames.',
-        runtime_note='Rendering/scoring measured now; prior SAM extraction about 3.6 min. Full-video YOLO timing unavailable. No end-to-end real-time claim.')
+        runtime_note=('See workflow report.json for measured stage timings.' if run_directory is not None else 'Rendering/scoring measured now; prior SAM extraction about 3.6 min. Full-video YOLO timing unavailable. No end-to-end real-time claim.'))
     output.with_suffix('.json').write_text(json.dumps(report,indent=2))
     print(json.dumps({k:report[k] for k in ['video','frames','render_seconds','all_frames_decoded']},indent=2))
     return report
