@@ -1,0 +1,20 @@
+{
+  "source": "Basketball-51 existing local training partition",
+  "source_manifest_sha256": "3488af6cf1e3c96199e7ee8fdf913e97e1dc0cbd8923e552e32edfe8288b1a6e",
+  "source_url": "https://www.kaggle.com/datasets/sarbagyashakya/basketball-51-dataset",
+  "selection": "150 made and 150 missed free throws, deterministic hash order, round-robin by training game group.",
+  "requested_clips": 300,
+  "game_groups": 30,
+  "role": "trajectory_input_candidates_not_admitted_training_samples",
+  "training_or_evaluation_run": false,
+  "existing_visual_pretraining_overlap": "Already used by the visual branch. New candidate inputs for the trajectory branch, not new footage for the whole project.",
+  "leakage_checks": "Existing train split only; zero group overlap with original validation/test partitions; all 300 content hashes match original manifest.",
+  "limitations": [
+    "Broadcast domain",
+    "Free throws only: not representative of every shot type",
+    "Near duplicates across re-encodings were not exhaustively detected"
+  ],
+  "exclusions": "Reserved Drone collection and all existing own validation/repeat-test footage excluded.",
+  "admission": "Check complete basket interaction and tracking quality without model outcome predictions. Record every rejection; do not count clips as usable until reviewed.",
+  "source_license_note": "Broadcast footage; uploader licence is recorded, not independently verified ownership. Do not redistribute video in Git."
+}

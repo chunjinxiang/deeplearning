@@ -1,0 +1,28 @@
+{
+  "previewed_clips": [
+    "ft1_v111_001503_x264",
+    "ft0_v111_001758_x264",
+    "ft1_v121_005520_x264",
+    "ft0_v121_001312_x264",
+    "ft1_v131_014119_x264",
+    "ft0_v131_013545_x264",
+    "ft1_v150_003709_x264",
+    "ft0_v150_003818_x264",
+    "ft1_v158_011105_x264",
+    "ft0_v158_004217_x264",
+    "ft1_v168_014021_x264",
+    "ft0_v168_003813_x264"
+  ],
+  "previewed_count": 12,
+  "method": "Twelve evenly sampled frames per clip for 12 deterministic examples, six training games; no outcome model predictions viewed.",
+  "findings": [
+    "Distant baskets and tiny balls",
+    "Split-screen advertisements",
+    "Camera cuts and camera tilts across basket action",
+    "Some side-view clips retain basket interaction"
+  ],
+  "full_batch_review_complete": false,
+  "individual_outcome_labels_confirmed": false,
+  "prompt_review_scope": "First 50 proposal contact-sheet entries viewed; all 250 still unverified pending detailed full-action/track review.",
+  "accepted_training_trajectories": 0
+}

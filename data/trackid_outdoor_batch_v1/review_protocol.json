@@ -1,0 +1,20 @@
+{
+  "crop_xyxy": [
+    1200,
+    300,
+    2400,
+    1500
+  ],
+  "output_fps": 30,
+  "scale": "none; original pixels retained in crop",
+  "encoder": "h264_nvenc",
+  "preset": "p3",
+  "cq": 18,
+  "audio": false,
+  "frame_numbering": "zero-based local review-copy frames; source-relative seconds = frame / 30",
+  "reviewed_views": "10-second and midpoint frames of all 12 files; available end frames also reviewed",
+  "new_data_exclusion": "Do not relabel/count IMG_0104 before 240 seconds as new training data",
+  "source_group": "trackid3x3_outdoor_visit_unverified",
+  "split": "train_candidate",
+  "note": "Crop is for basket-interaction review. Original full frames remain available for release, context and ambiguous outcomes."
+}

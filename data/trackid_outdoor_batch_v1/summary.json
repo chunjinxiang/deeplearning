@@ -1,0 +1,16 @@
+{
+  "recordings": 12,
+  "downloaded_bytes": 16901230544,
+  "distinct_content_hashes": 12,
+  "decoded_review_frames": 143361,
+  "review_minutes": 79.645,
+  "new_minutes": 75.645,
+  "author_event_hints": 22,
+  "coverage_blocks": 156,
+  "complete_attempts_newly_labelled": 0,
+  "new_trajectories_admitted": 0,
+  "fallback": "Basketball-51 batch paused; retained as development history.",
+  "pilot": "Original YOLO sampled 837 frames of IMG_0104 after 240 seconds and proposed only one review interval. Sampled overlays show missed visible balls and head false positives; not used as exhaustive shot mining.",
+  "no_outcome_classifier_inference_or_training": true,
+  "note": "NVENC hardware video encoding is not deep-learning training. All full source videos decoded; every converted review frame decoded again."
+}

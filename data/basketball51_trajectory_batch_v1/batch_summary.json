@@ -1,0 +1,21 @@
+{
+  "candidates": 300,
+  "made": 150,
+  "missed": 150,
+  "game_groups": 30,
+  "sampled_frames": 11016,
+  "prompt_proposed": 250,
+  "no_prompt": 50,
+  "counts_by_outcome": {
+    "made": {
+      "size": 150,
+      "sum": 122
+    },
+    "missed": {
+      "size": 150,
+      "sum": 128
+    }
+  },
+  "admitted_new_trajectories": 0,
+  "training_run": false
+}

@@ -1,0 +1,579 @@
+[
+  {
+    "video_id": "IMG_0104.MOV",
+    "relative_path": "videos/IMG_0104.MOV",
+    "bytes": 1421638793,
+    "sha256": "e2c1f0421ed44f2097b6f77277b1a87d6ad470b6066a70b64996a7d4f7e60a12",
+    "fps": 29.974101324732576,
+    "reported_frames": 11400,
+    "width": 3840,
+    "height": 2160,
+    "duration_seconds": 380.3283333333334,
+    "sampled_decode_checks": [
+      {
+        "frame": 0,
+        "readable": true
+      },
+      {
+        "frame": 300,
+        "readable": true
+      },
+      {
+        "frame": 5700,
+        "readable": true
+      },
+      {
+        "frame": 11398,
+        "readable": false
+      },
+      {
+        "frame": 11399,
+        "readable": false
+      }
+    ],
+    "sparse_author_events": [
+      {
+        "frame": 1234,
+        "event_type": "FG",
+        "source_outcome": "missed"
+      },
+      {
+        "frame": 8530,
+        "event_type": "FG",
+        "source_outcome": "missed"
+      }
+    ],
+    "exclude_prefix_seconds": 240,
+    "source_group": "trackid3x3_outdoor_visit_unverified",
+    "split": "train_candidate",
+    "status": "sample_decode_verified_full_decode_pending"
+  },
+  {
+    "video_id": "IMG_0105.MOV",
+    "relative_path": "videos/IMG_0105.MOV",
+    "bytes": 1590207934,
+    "sha256": "62fe188f106295a8489b51f5a363709df4e6029abde10dd2f9c91add040fec07",
+    "fps": 29.98198089294686,
+    "reported_frames": 13228,
+    "width": 3840,
+    "height": 2160,
+    "duration_seconds": 441.1983333333333,
+    "sampled_decode_checks": [
+      {
+        "frame": 0,
+        "readable": true
+      },
+      {
+        "frame": 300,
+        "readable": true
+      },
+      {
+        "frame": 6614,
+        "readable": true
+      },
+      {
+        "frame": 13226,
+        "readable": false
+      },
+      {
+        "frame": 13227,
+        "readable": false
+      }
+    ],
+    "sparse_author_events": [
+      {
+        "frame": 1257,
+        "event_type": "FG",
+        "source_outcome": "missed"
+      },
+      {
+        "frame": 1682,
+        "event_type": "FT",
+        "source_outcome": "made"
+      },
+      {
+        "frame": 2338,
+        "event_type": "FG",
+        "source_outcome": "missed"
+      },
+      {
+        "frame": 5000,
+        "event_type": "FG",
+        "source_outcome": "missed"
+      }
+    ],
+    "exclude_prefix_seconds": 0,
+    "source_group": "trackid3x3_outdoor_visit_unverified",
+    "split": "train_candidate",
+    "status": "sample_decode_verified_full_decode_pending"
+  },
+  {
+    "video_id": "IMG_0106.MOV",
+    "relative_path": "videos/IMG_0106.MOV",
+    "bytes": 1354953016,
+    "sha256": "33fc37fc5dde05c9e18e1b178690ca3b5db4b23aec106cae6c58dd44d62b3bc9",
+    "fps": 29.981912969464837,
+    "reported_frames": 11272,
+    "width": 3840,
+    "height": 2160,
+    "duration_seconds": 375.96,
+    "sampled_decode_checks": [
+      {
+        "frame": 0,
+        "readable": true
+      },
+      {
+        "frame": 300,
+        "readable": true
+      },
+      {
+        "frame": 5636,
+        "readable": true
+      },
+      {
+        "frame": 11270,
+        "readable": false
+      },
+      {
+        "frame": 11271,
+        "readable": false
+      }
+    ],
+    "sparse_author_events": [
+      {
+        "frame": 2302,
+        "event_type": "FG",
+        "source_outcome": "made"
+      }
+    ],
+    "exclude_prefix_seconds": 0,
+    "source_group": "trackid3x3_outdoor_visit_unverified",
+    "split": "train_candidate",
+    "status": "sample_decode_verified_full_decode_pending"
+  },
+  {
+    "video_id": "IMG_0107.MOV",
+    "relative_path": "videos/IMG_0107.MOV",
+    "bytes": 1433298468,
+    "sha256": "789d8a1e9464498f647c3aacb026130c68c9fab027ee86e5ac99f90e609295e2",
+    "fps": 29.9818916517161,
+    "reported_frames": 11921,
+    "width": 3840,
+    "height": 2160,
+    "duration_seconds": 397.6066666666667,
+    "sampled_decode_checks": [
+      {
+        "frame": 0,
+        "readable": true
+      },
+      {
+        "frame": 300,
+        "readable": true
+      },
+      {
+        "frame": 5960,
+        "readable": true
+      },
+      {
+        "frame": 11919,
+        "readable": false
+      },
+      {
+        "frame": 11920,
+        "readable": false
+      }
+    ],
+    "sparse_author_events": [
+      {
+        "frame": 3076,
+        "event_type": "FG",
+        "source_outcome": "missed"
+      },
+      {
+        "frame": 5219,
+        "event_type": "FG",
+        "source_outcome": "made"
+      }
+    ],
+    "exclude_prefix_seconds": 0,
+    "source_group": "trackid3x3_outdoor_visit_unverified",
+    "split": "train_candidate",
+    "status": "sample_decode_verified_full_decode_pending"
+  },
+  {
+    "video_id": "IMG_0108.MOV",
+    "relative_path": "videos/IMG_0108.MOV",
+    "bytes": 1454621442,
+    "sha256": "b7e4e9d10669c3f2e02ded461f6bc2c137f919d198b6f6299d366e44beb267d9",
+    "fps": 29.98190725609907,
+    "reported_frames": 12097,
+    "width": 3840,
+    "height": 2160,
+    "duration_seconds": 403.4766666666667,
+    "sampled_decode_checks": [
+      {
+        "frame": 0,
+        "readable": true
+      },
+      {
+        "frame": 300,
+        "readable": true
+      },
+      {
+        "frame": 6048,
+        "readable": true
+      },
+      {
+        "frame": 12095,
+        "readable": false
+      },
+      {
+        "frame": 12096,
+        "readable": false
+      }
+    ],
+    "sparse_author_events": [
+      {
+        "frame": 329,
+        "event_type": "FG",
+        "source_outcome": "made"
+      },
+      {
+        "frame": 11302,
+        "event_type": "FG",
+        "source_outcome": "made"
+      },
+      {
+        "frame": 11959,
+        "event_type": "FG",
+        "source_outcome": "missed"
+      }
+    ],
+    "exclude_prefix_seconds": 0,
+    "source_group": "trackid3x3_outdoor_visit_unverified",
+    "split": "train_candidate",
+    "status": "sample_decode_verified_full_decode_pending"
+  },
+  {
+    "video_id": "IMG_0109.MOV",
+    "relative_path": "videos/IMG_0109.MOV",
+    "bytes": 1293838444,
+    "sha256": "41666638d02455f6dccabf85d48198f6a609edde72388592bdcf44a615060670",
+    "fps": 29.981886582137385,
+    "reported_frames": 10759,
+    "width": 3840,
+    "height": 2160,
+    "duration_seconds": 358.84999999999997,
+    "sampled_decode_checks": [
+      {
+        "frame": 0,
+        "readable": true
+      },
+      {
+        "frame": 300,
+        "readable": true
+      },
+      {
+        "frame": 5379,
+        "readable": true
+      },
+      {
+        "frame": 10757,
+        "readable": false
+      },
+      {
+        "frame": 10758,
+        "readable": false
+      }
+    ],
+    "sparse_author_events": [
+      {
+        "frame": 751,
+        "event_type": "FG",
+        "source_outcome": "made"
+      }
+    ],
+    "exclude_prefix_seconds": 0,
+    "source_group": "trackid3x3_outdoor_visit_unverified",
+    "split": "train_candidate",
+    "status": "sample_decode_verified_full_decode_pending"
+  },
+  {
+    "video_id": "IMG_0110.MOV",
+    "relative_path": "videos/IMG_0110.MOV",
+    "bytes": 1287035963,
+    "sha256": "852942cc14a2efda42a0c64ed0983576c15ae40d05911d3bd2a1be34b70f7b0c",
+    "fps": 29.981936905189755,
+    "reported_frames": 10706,
+    "width": 3840,
+    "height": 2160,
+    "duration_seconds": 357.08166666666665,
+    "sampled_decode_checks": [
+      {
+        "frame": 0,
+        "readable": true
+      },
+      {
+        "frame": 300,
+        "readable": true
+      },
+      {
+        "frame": 5353,
+        "readable": true
+      },
+      {
+        "frame": 10704,
+        "readable": false
+      },
+      {
+        "frame": 10705,
+        "readable": false
+      }
+    ],
+    "sparse_author_events": [
+      {
+        "frame": 4186,
+        "event_type": "FG",
+        "source_outcome": "made"
+      }
+    ],
+    "exclude_prefix_seconds": 0,
+    "source_group": "trackid3x3_outdoor_visit_unverified",
+    "split": "train_candidate",
+    "status": "sample_decode_verified_full_decode_pending"
+  },
+  {
+    "video_id": "IMG_0111.MOV",
+    "relative_path": "videos/IMG_0111.MOV",
+    "bytes": 1469316500,
+    "sha256": "4ee7c1e603a7581593c1a7770361b591de8735a9e24355ba091dbf66415a3f26",
+    "fps": 29.9819696059071,
+    "reported_frames": 12222,
+    "width": 3840,
+    "height": 2160,
+    "duration_seconds": 407.645,
+    "sampled_decode_checks": [
+      {
+        "frame": 0,
+        "readable": true
+      },
+      {
+        "frame": 300,
+        "readable": true
+      },
+      {
+        "frame": 6111,
+        "readable": true
+      },
+      {
+        "frame": 12220,
+        "readable": false
+      },
+      {
+        "frame": 12221,
+        "readable": false
+      }
+    ],
+    "sparse_author_events": [
+      {
+        "frame": 342,
+        "event_type": "FG",
+        "source_outcome": "missed"
+      },
+      {
+        "frame": 3904,
+        "event_type": "FG",
+        "source_outcome": "made"
+      },
+      {
+        "frame": 5884,
+        "event_type": "FG",
+        "source_outcome": "missed"
+      }
+    ],
+    "exclude_prefix_seconds": 0,
+    "source_group": "trackid3x3_outdoor_visit_unverified",
+    "split": "train_candidate",
+    "status": "sample_decode_verified_full_decode_pending"
+  },
+  {
+    "video_id": "IMG_0112.MOV",
+    "relative_path": "videos/IMG_0112.MOV",
+    "bytes": 1596012071,
+    "sha256": "5ea7aa0aebf35401fab83c4148d90a5f6fb113230e22f88a0741ff5e446986de",
+    "fps": 29.981924988703117,
+    "reported_frames": 13270,
+    "width": 3840,
+    "height": 2160,
+    "duration_seconds": 442.6,
+    "sampled_decode_checks": [
+      {
+        "frame": 0,
+        "readable": true
+      },
+      {
+        "frame": 300,
+        "readable": true
+      },
+      {
+        "frame": 6635,
+        "readable": true
+      },
+      {
+        "frame": 13268,
+        "readable": true
+      },
+      {
+        "frame": 13269,
+        "readable": true
+      }
+    ],
+    "sparse_author_events": [
+      {
+        "frame": 4296,
+        "event_type": "FG",
+        "source_outcome": "missed"
+      },
+      {
+        "frame": 5652,
+        "event_type": "FG",
+        "source_outcome": "made"
+      },
+      {
+        "frame": 11822,
+        "event_type": "FG",
+        "source_outcome": "missed"
+      }
+    ],
+    "exclude_prefix_seconds": 0,
+    "source_group": "trackid3x3_outdoor_visit_unverified",
+    "split": "train_candidate",
+    "status": "sample_decode_verified_full_decode_pending"
+  },
+  {
+    "video_id": "IMG_0113.MOV",
+    "relative_path": "videos/IMG_0113.MOV",
+    "bytes": 1369229878,
+    "sha256": "75cb1b0feb8089d7c54871dfd97fabb9e3a0683275200fa16e42413fe07c7a03",
+    "fps": 29.98198969856644,
+    "reported_frames": 13068,
+    "width": 3840,
+    "height": 2160,
+    "duration_seconds": 435.8616666666667,
+    "sampled_decode_checks": [
+      {
+        "frame": 0,
+        "readable": true
+      },
+      {
+        "frame": 300,
+        "readable": true
+      },
+      {
+        "frame": 6534,
+        "readable": true
+      },
+      {
+        "frame": 13066,
+        "readable": true
+      },
+      {
+        "frame": 13067,
+        "readable": true
+      }
+    ],
+    "sparse_author_events": [
+      {
+        "frame": 6328,
+        "event_type": "FG",
+        "source_outcome": "missed"
+      }
+    ],
+    "exclude_prefix_seconds": 0,
+    "source_group": "trackid3x3_outdoor_visit_unverified",
+    "split": "train_candidate",
+    "status": "sample_decode_verified_full_decode_pending"
+  },
+  {
+    "video_id": "IMG_0114.MOV",
+    "relative_path": "videos/IMG_0114.MOV",
+    "bytes": 1208448851,
+    "sha256": "c3666fd6560835533de2b7ca137a2b43b1ac2d9567a77aed402fae2813f39c0e",
+    "fps": 29.98192763251986,
+    "reported_frames": 11530,
+    "width": 3840,
+    "height": 2160,
+    "duration_seconds": 384.565,
+    "sampled_decode_checks": [
+      {
+        "frame": 0,
+        "readable": true
+      },
+      {
+        "frame": 300,
+        "readable": true
+      },
+      {
+        "frame": 5765,
+        "readable": true
+      },
+      {
+        "frame": 11528,
+        "readable": true
+      },
+      {
+        "frame": 11529,
+        "readable": true
+      }
+    ],
+    "sparse_author_events": [
+      {
+        "frame": 4308,
+        "event_type": "FG",
+        "source_outcome": "made"
+      }
+    ],
+    "exclude_prefix_seconds": 0,
+    "source_group": "trackid3x3_outdoor_visit_unverified",
+    "split": "train_candidate",
+    "status": "sample_decode_verified_full_decode_pending"
+  },
+  {
+    "video_id": "IMG_0115.MOV",
+    "relative_path": "videos/IMG_0115.MOV",
+    "bytes": 1422629184,
+    "sha256": "5d33ea5f89a103062666ff3e6b66b3db967666754da6501806aeaff0e4c1d8a7",
+    "fps": 29.98200116612163,
+    "reported_frames": 11827,
+    "width": 3840,
+    "height": 2160,
+    "duration_seconds": 394.47,
+    "sampled_decode_checks": [
+      {
+        "frame": 0,
+        "readable": true
+      },
+      {
+        "frame": 300,
+        "readable": true
+      },
+      {
+        "frame": 5913,
+        "readable": true
+      },
+      {
+        "frame": 11825,
+        "readable": true
+      },
+      {
+        "frame": 11826,
+        "readable": true
+      }
+    ],
+    "sparse_author_events": [],
+    "exclude_prefix_seconds": 0,
+    "source_group": "trackid3x3_outdoor_visit_unverified",
+    "split": "train_candidate",
+    "status": "sample_decode_verified_full_decode_pending"
+  }
+]
