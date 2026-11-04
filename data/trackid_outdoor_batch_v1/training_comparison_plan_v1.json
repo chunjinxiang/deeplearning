@@ -1,0 +1,40 @@
+{
+  "experiment": "Outdoor full-batch trajectory data expansion",
+  "architecture": "BasketOutcomeGRU: GRU(6,16), dropout 0.2, Linear(16,2); skip missing steps",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "epochs": 30,
+  "batch_size": 16,
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.001
+  },
+  "loss": "Training-label inverse-frequency weighted cross entropy",
+  "checkpoint": "Final epoch for all three seeds",
+  "combination": "Equal mean softmax probabilities, argmax; no threshold or seed selection",
+  "normalization": "Fit on combined training data only",
+  "control": "Frozen own 109 + previous public 17; also report own-only reference",
+  "admission": {
+    "full_batch_review_required": 400,
+    "min_valid_samples": 24,
+    "min_unique_frames": 24,
+    "visual": "No unresolved wrong-object mask in basket window; sampled assistant review only"
+  },
+  "source_group": "trackid3x3_outdoor_visit_unverified",
+  "labels": "Provisional assistant visual labels; no outcome-model predictions used",
+  "validation": "Same familiar 23 development attempts; not independent generalisation",
+  "excluded": [
+    "own repeat-21",
+    "TrackID Drone",
+    "any validation attempt"
+  ],
+  "training_run": false,
+  "labels_sha256": "9e007b28f01b8088b049956b035fd91aceb409df073f2fca9b714af71d4ba09c",
+  "sampling_sha256": "dd083b921326d19ea69b3ef6d803d569763a9b1daacd8353502f109018f28dc2",
+  "control_input_sha256": "e3048b7ea4ab5c06ba9907aeb63c6e1789050421f905612b9194bbea8545e432",
+  "validation_input_sha256": "f491ee6d183310219d0fe0f374a12bbe12617db0eec5f396f96f447b965e292d"
+}
