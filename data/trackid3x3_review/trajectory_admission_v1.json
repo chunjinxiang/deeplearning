@@ -1,0 +1,40 @@
+{
+  "source_labels_sha256": "300c1ecf96963f6b4cc3142eb6c63120ae5ff01c9ab720267655ff260b55965f",
+  "source_group": "trackid3x3_outdoor_visit_unverified",
+  "split": "train",
+  "shot_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "use_for": "Public-data trajectory GRU pilot only",
+  "label_status": "assistant_reviewed_not_user_confirmed",
+  "prompt_source": "assistant_visual_box",
+  "hoop_source": "assistant_fixed_camera_annotation",
+  "review": "Sampled SAM overlay review for every shot; not dense tracking ground truth.",
+  "validation_unchanged": true,
+  "all_source_excerpts_one_group": true,
+  "original_annotation_csv_preserved": true,
+  "source_license": "CC BY 4.0",
+  "source_url": "https://github.com/open-starlab/TrackID3x3",
+  "assistance_caveat": "This batch uses assisted prompts and a fixed wider crop. Do not claim automatic detection or a pure quantity-only ablation.",
+  "artifact_sha256": {
+    "records.json": "2ef2974d70415c32d536585452bd62f9899c2c01250bb901c0dbccaddc2d292b",
+    "public_inputs.npz": "28dc2186cb6f66d0ee752db2103982ad5aec9b5efb76aa7d0289ba353c990bc0",
+    "track_review.json": "75a27bc52a00ca94bef3c3cff9ebb4c435f65070cf6645649025dd8707427f8b"
+  }
+}

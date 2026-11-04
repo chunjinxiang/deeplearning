@@ -1,0 +1,529 @@
+[
+  {
+    "index": 0,
+    "video_id": "trackid3x3_review/outdoor_IMG_0104_first60s.mp4",
+    "shot_id": 1,
+    "split": "input_audit",
+    "start": 430,
+    "end": 486,
+    "crop": [
+      1450,
+      450,
+      2250,
+      1250
+    ],
+    "hoop": [
+      1790.0,
+      838.0,
+      1855.0,
+      912.0
+    ],
+    "seed_frame": 438,
+    "seed_box": [
+      283,
+      515,
+      321,
+      553
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_box",
+    "hoop_source": "assistant_fixed_camera_annotation",
+    "review_status": "assistant_reviewed_not_user_confirmed"
+  },
+  {
+    "index": 1,
+    "video_id": "trackid3x3_review/outdoor_IMG_0104_first60s.mp4",
+    "shot_id": 2,
+    "split": "input_audit",
+    "start": 645,
+    "end": 714,
+    "crop": [
+      1450,
+      450,
+      2250,
+      1250
+    ],
+    "hoop": [
+      1790.0,
+      838.0,
+      1855.0,
+      912.0
+    ],
+    "seed_frame": 693,
+    "seed_box": [
+      349,
+      296,
+      387,
+      334
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_box",
+    "hoop_source": "assistant_fixed_camera_annotation",
+    "review_status": "assistant_reviewed_not_user_confirmed"
+  },
+  {
+    "index": 2,
+    "video_id": "trackid3x3_review/outdoor_IMG_0104_first60s.mp4",
+    "shot_id": 3,
+    "split": "input_audit",
+    "start": 870,
+    "end": 960,
+    "crop": [
+      1450,
+      450,
+      2250,
+      1250
+    ],
+    "hoop": [
+      1790.0,
+      838.0,
+      1855.0,
+      912.0
+    ],
+    "seed_frame": 921,
+    "seed_box": [
+      309,
+      304,
+      347,
+      342
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_box",
+    "hoop_source": "assistant_fixed_camera_annotation",
+    "review_status": "assistant_reviewed_not_user_confirmed"
+  },
+  {
+    "index": 3,
+    "video_id": "trackid3x3_review/outdoor_IMG_0104_first60s.mp4",
+    "shot_id": 4,
+    "split": "input_audit",
+    "start": 1180,
+    "end": 1258,
+    "crop": [
+      1450,
+      450,
+      2250,
+      1250
+    ],
+    "hoop": [
+      1790.0,
+      838.0,
+      1855.0,
+      912.0
+    ],
+    "seed_frame": 1218,
+    "seed_box": [
+      339,
+      349,
+      377,
+      387
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_box",
+    "hoop_source": "assistant_fixed_camera_annotation",
+    "review_status": "assistant_reviewed_not_user_confirmed"
+  },
+  {
+    "index": 4,
+    "video_id": "trackid3x3_review/outdoor_IMG_0104_first60s.mp4",
+    "shot_id": 5,
+    "split": "input_audit",
+    "start": 1700,
+    "end": 1790,
+    "crop": [
+      1450,
+      450,
+      2250,
+      1250
+    ],
+    "hoop": [
+      1790.0,
+      838.0,
+      1855.0,
+      912.0
+    ],
+    "seed_frame": 1749,
+    "seed_box": [
+      341,
+      349,
+      379,
+      387
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_box",
+    "hoop_source": "assistant_fixed_camera_annotation",
+    "review_status": "assistant_reviewed_not_user_confirmed"
+  },
+  {
+    "index": 5,
+    "video_id": "trackid3x3_review/outdoor_IMG_0104_60_240s.mp4",
+    "shot_id": 6,
+    "split": "input_audit",
+    "start": 215,
+    "end": 285,
+    "crop": [
+      1450,
+      450,
+      2250,
+      1250
+    ],
+    "hoop": [
+      1790.0,
+      838.0,
+      1855.0,
+      912.0
+    ],
+    "seed_frame": 258,
+    "seed_box": [
+      161,
+      241,
+      199,
+      279
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_box",
+    "hoop_source": "assistant_fixed_camera_annotation",
+    "review_status": "assistant_reviewed_not_user_confirmed"
+  },
+  {
+    "index": 6,
+    "video_id": "trackid3x3_review/outdoor_IMG_0104_60_240s.mp4",
+    "shot_id": 7,
+    "split": "input_audit",
+    "start": 510,
+    "end": 580,
+    "crop": [
+      1450,
+      450,
+      2250,
+      1250
+    ],
+    "hoop": [
+      1790.0,
+      838.0,
+      1855.0,
+      912.0
+    ],
+    "seed_frame": 560,
+    "seed_box": [
+      344,
+      346,
+      382,
+      384
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_box",
+    "hoop_source": "assistant_fixed_camera_annotation",
+    "review_status": "assistant_reviewed_not_user_confirmed"
+  },
+  {
+    "index": 7,
+    "video_id": "trackid3x3_review/outdoor_IMG_0104_60_240s.mp4",
+    "shot_id": 8,
+    "split": "input_audit",
+    "start": 1255,
+    "end": 1345,
+    "crop": [
+      1450,
+      450,
+      2250,
+      1250
+    ],
+    "hoop": [
+      1790.0,
+      838.0,
+      1855.0,
+      912.0
+    ],
+    "seed_frame": 1304,
+    "seed_box": [
+      371,
+      348,
+      409,
+      386
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_box",
+    "hoop_source": "assistant_fixed_camera_annotation",
+    "review_status": "assistant_reviewed_not_user_confirmed"
+  },
+  {
+    "index": 8,
+    "video_id": "trackid3x3_review/outdoor_IMG_0104_60_240s.mp4",
+    "shot_id": 9,
+    "split": "input_audit",
+    "start": 1700,
+    "end": 1805,
+    "crop": [
+      1450,
+      450,
+      2250,
+      1250
+    ],
+    "hoop": [
+      1790.0,
+      838.0,
+      1855.0,
+      912.0
+    ],
+    "seed_frame": 1750,
+    "seed_box": [
+      377,
+      356,
+      415,
+      394
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_box",
+    "hoop_source": "assistant_fixed_camera_annotation",
+    "review_status": "assistant_reviewed_not_user_confirmed"
+  },
+  {
+    "index": 9,
+    "video_id": "trackid3x3_review/outdoor_IMG_0104_60_240s.mp4",
+    "shot_id": 10,
+    "split": "input_audit",
+    "start": 2315,
+    "end": 2388,
+    "crop": [
+      1450,
+      450,
+      2250,
+      1250
+    ],
+    "hoop": [
+      1790.0,
+      838.0,
+      1855.0,
+      912.0
+    ],
+    "seed_frame": 2365,
+    "seed_box": [
+      375,
+      347,
+      413,
+      385
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_box",
+    "hoop_source": "assistant_fixed_camera_annotation",
+    "review_status": "assistant_reviewed_not_user_confirmed"
+  },
+  {
+    "index": 10,
+    "video_id": "trackid3x3_review/outdoor_IMG_0104_60_240s.mp4",
+    "shot_id": 11,
+    "split": "input_audit",
+    "start": 2720,
+    "end": 2805,
+    "crop": [
+      1450,
+      450,
+      2250,
+      1250
+    ],
+    "hoop": [
+      1790.0,
+      838.0,
+      1855.0,
+      912.0
+    ],
+    "seed_frame": 2780,
+    "seed_box": [
+      355,
+      358,
+      393,
+      396
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_box",
+    "hoop_source": "assistant_fixed_camera_annotation",
+    "review_status": "assistant_reviewed_not_user_confirmed"
+  },
+  {
+    "index": 11,
+    "video_id": "trackid3x3_review/outdoor_IMG_0104_60_240s.mp4",
+    "shot_id": 12,
+    "split": "input_audit",
+    "start": 3440,
+    "end": 3512,
+    "crop": [
+      1450,
+      450,
+      2250,
+      1250
+    ],
+    "hoop": [
+      1790.0,
+      838.0,
+      1855.0,
+      912.0
+    ],
+    "seed_frame": 3496,
+    "seed_box": [
+      347,
+      321,
+      385,
+      359
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_box",
+    "hoop_source": "assistant_fixed_camera_annotation",
+    "review_status": "assistant_reviewed_not_user_confirmed"
+  },
+  {
+    "index": 12,
+    "video_id": "trackid3x3_review/outdoor_IMG_0104_60_240s.mp4",
+    "shot_id": 13,
+    "split": "input_audit",
+    "start": 3900,
+    "end": 3975,
+    "crop": [
+      1450,
+      450,
+      2250,
+      1250
+    ],
+    "hoop": [
+      1790.0,
+      838.0,
+      1855.0,
+      912.0
+    ],
+    "seed_frame": 3951,
+    "seed_box": [
+      356,
+      349,
+      394,
+      387
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_box",
+    "hoop_source": "assistant_fixed_camera_annotation",
+    "review_status": "assistant_reviewed_not_user_confirmed"
+  },
+  {
+    "index": 13,
+    "video_id": "trackid3x3_review/outdoor_IMG_0104_60_240s.mp4",
+    "shot_id": 14,
+    "split": "input_audit",
+    "start": 4485,
+    "end": 4552,
+    "crop": [
+      1450,
+      450,
+      2250,
+      1250
+    ],
+    "hoop": [
+      1790.0,
+      838.0,
+      1855.0,
+      912.0
+    ],
+    "seed_frame": 4524,
+    "seed_box": [
+      367,
+      364,
+      405,
+      402
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_box",
+    "hoop_source": "assistant_fixed_camera_annotation",
+    "review_status": "assistant_reviewed_not_user_confirmed"
+  },
+  {
+    "index": 14,
+    "video_id": "trackid3x3_review/outdoor_IMG_0104_60_240s.mp4",
+    "shot_id": 15,
+    "split": "input_audit",
+    "start": 4620,
+    "end": 4700,
+    "crop": [
+      1450,
+      450,
+      2250,
+      1250
+    ],
+    "hoop": [
+      1790.0,
+      838.0,
+      1855.0,
+      912.0
+    ],
+    "seed_frame": 4677,
+    "seed_box": [
+      355,
+      367,
+      393,
+      405
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_box",
+    "hoop_source": "assistant_fixed_camera_annotation",
+    "review_status": "assistant_reviewed_not_user_confirmed"
+  },
+  {
+    "index": 15,
+    "video_id": "trackid3x3_review/outdoor_IMG_0104_60_240s.mp4",
+    "shot_id": 16,
+    "split": "input_audit",
+    "start": 4985,
+    "end": 5078,
+    "crop": [
+      1450,
+      450,
+      2250,
+      1250
+    ],
+    "hoop": [
+      1790.0,
+      838.0,
+      1855.0,
+      912.0
+    ],
+    "seed_frame": 5040,
+    "seed_box": [
+      321,
+      349,
+      359,
+      387
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_box",
+    "hoop_source": "assistant_fixed_camera_annotation",
+    "review_status": "assistant_reviewed_not_user_confirmed"
+  },
+  {
+    "index": 16,
+    "video_id": "trackid3x3_review/outdoor_IMG_0104_60_240s.mp4",
+    "shot_id": 17,
+    "split": "input_audit",
+    "start": 5220,
+    "end": 5300,
+    "crop": [
+      1450,
+      450,
+      2250,
+      1250
+    ],
+    "hoop": [
+      1790.0,
+      838.0,
+      1855.0,
+      912.0
+    ],
+    "seed_frame": 5271,
+    "seed_box": [
+      367,
+      324,
+      405,
+      362
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_box",
+    "hoop_source": "assistant_fixed_camera_annotation",
+    "review_status": "assistant_reviewed_not_user_confirmed"
+  }
+]
