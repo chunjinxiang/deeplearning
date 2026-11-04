@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "recordings_with_labels": [
+    "IMG_0104.MOV"
+  ],
+  "remaining_recordings": 11,
+  "reviewed_interval": {
+    "video_id": "IMG_0104_basket_cfr30.mp4",
+    "start_frame": 7200,
+    "end_frame": 11382,
+    "fps": 30
+  },
+  "counts": {
+    "missed": 12,
+    "made": 4
+  },
+  "total_assistant_labels": 16,
+  "training_admitted": 0,
+  "reviewed_frame_numbering": "Zero-based frames of the 30 fps review copy, inclusive boundaries. Do not use these indices directly on the variable-frame-rate MOV.",
+  "boundary_definition": "Window starts before the observed release and ends after the outcome is clear; approximate action windows, not exact release-time annotations.",
+  "review_method": "2 fps coverage overview; every fourth frame around discovered actions; consecutive frames around all four makes and two right-rim misses; full-scene context review.",
+  "scope": "Assistant-reviewed clear-attempt subset; not certified exhaustive event detection ground truth. Other 11 recordings unreviewed.",
+  "label_provenance": "Assistant visual labels, not independently human-confirmed or authored outcome labels.",
+  "source_review_sha256": "bf1f276f1469ac3cc9f30cffde74b6ee409c9a0984514c995d2488d4d8e97994",
+  "label_file_sha256": "d2cd55b94fe6bd94d56adb9bbbe00cead9a60b696281aeded9b64eaad7a7ca00",
+  "overlap_exclusion": "All new labels begin after 240 seconds; earlier 17-shot training annotations unchanged.",
+  "grouping": "All Outdoor recordings stay in one group. This batch is training-candidate data, never a fresh test set.",
+  "training_rule": "Do not admit these samples until trajectory extraction and quality review. Annotation labels are not model predictions.",
+  "attribution": "TrackID3x3 dataset authors, https://github.com/open-starlab/TrackID3x3; CC BY 4.0 per saved source README. Adaptations: CFR conversion, crop, resize and new assistant annotations.",
+  "review_media_rule": "Review clips and captioned figures are for inspection. Extract model inputs only from the declared clean video_path.",
+  "no_model_inference_or_training": true
+}
