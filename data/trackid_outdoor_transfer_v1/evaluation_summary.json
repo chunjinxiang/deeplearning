@@ -1,0 +1,82 @@
+[
+  {
+    "dataset": "Own repeat 21",
+    "model": "Own 109",
+    "n": 21,
+    "correct": 19,
+    "accuracy_pct": 90.47619047619048,
+    "balanced_accuracy_pct": 84.55882352941177,
+    "made_recall_pct": 75.0,
+    "missed_recall_pct": 94.11764705882352
+  },
+  {
+    "dataset": "Own repeat 21",
+    "model": "Own 109 + public 17",
+    "n": 21,
+    "correct": 20,
+    "accuracy_pct": 95.23809523809524,
+    "balanced_accuracy_pct": 97.05882352941177,
+    "made_recall_pct": 100.0,
+    "missed_recall_pct": 94.11764705882352
+  },
+  {
+    "dataset": "Own repeat 21",
+    "model": "Expanded 525",
+    "n": 21,
+    "correct": 19,
+    "accuracy_pct": 90.47619047619048,
+    "balanced_accuracy_pct": 84.55882352941177,
+    "made_recall_pct": 75.0,
+    "missed_recall_pct": 94.11764705882352
+  },
+  {
+    "dataset": "Own repeat 21",
+    "model": "Always missed",
+    "n": 21,
+    "correct": 17,
+    "accuracy_pct": 80.95238095238095,
+    "balanced_accuracy_pct": 50.0,
+    "made_recall_pct": 0.0,
+    "missed_recall_pct": 100.0
+  },
+  {
+    "dataset": "Public Drone 20",
+    "model": "Own 109",
+    "n": 20,
+    "correct": 13,
+    "accuracy_pct": 65.0,
+    "balanced_accuracy_pct": 65.47619047619048,
+    "made_recall_pct": 66.66666666666666,
+    "missed_recall_pct": 64.28571428571429
+  },
+  {
+    "dataset": "Public Drone 20",
+    "model": "Own 109 + public 17",
+    "n": 20,
+    "correct": 13,
+    "accuracy_pct": 65.0,
+    "balanced_accuracy_pct": 65.47619047619048,
+    "made_recall_pct": 66.66666666666666,
+    "missed_recall_pct": 64.28571428571429
+  },
+  {
+    "dataset": "Public Drone 20",
+    "model": "Expanded 525",
+    "n": 20,
+    "correct": 17,
+    "accuracy_pct": 85.0,
+    "balanced_accuracy_pct": 79.76190476190477,
+    "made_recall_pct": 66.66666666666666,
+    "missed_recall_pct": 92.85714285714286
+  },
+  {
+    "dataset": "Public Drone 20",
+    "model": "Always missed",
+    "n": 20,
+    "correct": 14,
+    "accuracy_pct": 70.0,
+    "balanced_accuracy_pct": 50.0,
+    "made_recall_pct": 0.0,
+    "missed_recall_pct": 100.0
+  }
+]

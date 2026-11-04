@@ -1,0 +1,12 @@
+shot_id,dataset,actual,before,after,previously_correct,now_correct
+4,Own repeat 21,missed,missed,made,True,False
+13,Own repeat 21,missed,made,missed,False,True
+19,Own repeat 21,made,made,missed,True,False
+1,Public Drone 20,made,made,missed,True,False
+2,Public Drone 20,missed,made,missed,False,True
+3,Public Drone 20,made,missed,made,False,True
+7,Public Drone 20,missed,made,missed,False,True
+8,Public Drone 20,missed,missed,made,True,False
+12,Public Drone 20,missed,made,missed,False,True
+14,Public Drone 20,missed,made,missed,False,True
+19,Public Drone 20,missed,made,missed,False,True

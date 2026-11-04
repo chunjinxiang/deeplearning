@@ -1,0 +1,15 @@
+{
+  "heading_cell": 37,
+  "replay_cell": 38,
+  "earlier_cells_preserved": true,
+  "training_notebooks_unchanged": true,
+  "fresh_kernel_replay": true,
+  "all_41_retained": true,
+  "exact_original_sampler_verified": true,
+  "previous_drone_predictions_reproduced": true,
+  "checkpoints_labels_tracks_unchanged": true,
+  "no_training": true,
+  "no_new_sam_inference": true,
+  "plan_sha256": "2d33fa889126ed0da9d2dc15956140985d021f33e290cf28562337fb06e0712b",
+  "prediction_sha256": "718fbbb5c9b1ecfea7766b0b0ff158dad787beeccb9fd9696313aa1f399e5cc4"
+}
