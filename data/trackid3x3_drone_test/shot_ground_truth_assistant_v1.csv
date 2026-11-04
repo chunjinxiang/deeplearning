@@ -1,0 +1,21 @@
+shot_id,video_id,start_frame,end_frame,outcome,seed_frame,review_note,label_source,user_confirmed,source_group,split
+1,trackid3x3_drone_1-1_first180s.mp4,290,350,made,315,Ball passes through net at 328-332.,assistant_visual_review,False,trackid3x3_drone_collection,external_test
+2,trackid3x3_drone_1-1_first180s.mp4,660,735,missed,690,Rim rebound exits left; recovered at 725-730.,assistant_visual_review,False,trackid3x3_drone_collection,external_test
+3,trackid3x3_drone_1-1_first180s.mp4,755,830,made,780,Rim bounces settle through net at 804-818.,assistant_visual_review,False,trackid3x3_drone_collection,external_test
+4,trackid3x3_drone_1-1_first180s.mp4,925,985,made,950,Ball passes through net at 964-968.,assistant_visual_review,False,trackid3x3_drone_collection,external_test
+5,trackid3x3_drone_1-1_first180s.mp4,1165,1230,missed,1190,Rim bounces; exits outside right at 1208-1216.,assistant_visual_review,False,trackid3x3_drone_collection,external_test
+6,trackid3x3_drone_1-1_first180s.mp4,1700,1760,made,1725,Free throw goes through net at 1738-1744.,assistant_visual_review,False,trackid3x3_drone_collection,external_test
+7,trackid3x3_drone_1-1_first180s.mp4,1920,2010,missed,1955,"Ball rebounds up and left, caught at 2000.",assistant_visual_review,False,trackid3x3_drone_collection,external_test
+8,trackid3x3_drone_1-1_first180s.mp4,2075,2160,missed,2100,"Ball rolls on rim, then exits left at 2140-2146.",assistant_visual_review,False,trackid3x3_drone_collection,external_test
+9,trackid3x3_drone_1-1_first180s.mp4,2195,2250,made,2220,Ball passes through net at 2228-2236.,assistant_visual_review,False,trackid3x3_drone_collection,external_test
+10,trackid3x3_drone_1-1_first180s.mp4,2605,2670,made,2635,Ball passes through net at 2642-2648.,assistant_visual_review,False,trackid3x3_drone_collection,external_test
+11,trackid3x3_drone_1-1_first180s.mp4,2730,2820,missed,2760,Rim rebound exits outside right at 2797-2803.,assistant_visual_review,False,trackid3x3_drone_collection,external_test
+12,trackid3x3_drone_1-1_first180s.mp4,2880,2950,missed,2910,Ball exits left at 2929-2935 and is caught.,assistant_visual_review,False,trackid3x3_drone_collection,external_test
+13,trackid3x3_drone_1-1_first180s.mp4,3470,3530,missed,3495,Ball exits outside left at 3510-3514.,assistant_visual_review,False,trackid3x3_drone_collection,external_test
+14,trackid3x3_drone_1-1_first180s.mp4,3665,3730,missed,3690,Ball descends outside right at 3704-3710.,assistant_visual_review,False,trackid3x3_drone_collection,external_test
+15,trackid3x3_drone_1-1_first180s.mp4,3830,3915,missed,3865,Rim rebound flies right at 3886-3905.,assistant_visual_review,False,trackid3x3_drone_collection,external_test
+16,trackid3x3_drone_1-1_first180s.mp4,4020,4110,missed,4050,Ball rebounds off rim up/right; recovered at 4095.,assistant_visual_review,False,trackid3x3_drone_collection,external_test
+17,trackid3x3_drone_1-1_first180s.mp4,4245,4320,missed,4275,Ball exits outside right at 4296-4300.,assistant_visual_review,False,trackid3x3_drone_collection,external_test
+18,trackid3x3_drone_1-1_first180s.mp4,4575,4670,missed,4605,Rim bounce exits outside right at 4652-4656.,assistant_visual_review,False,trackid3x3_drone_collection,external_test
+19,trackid3x3_drone_1-1_first180s.mp4,4960,5040,missed,4995,Rim rebound exits left at 5011-5030.,assistant_visual_review,False,trackid3x3_drone_collection,external_test
+20,trackid3x3_drone_1-1_first180s.mp4,5205,5290,missed,5245,Rim rebound exits right at 5257-5280.,assistant_visual_review,False,trackid3x3_drone_collection,external_test

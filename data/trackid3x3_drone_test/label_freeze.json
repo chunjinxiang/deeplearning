@@ -1,0 +1,10 @@
+{
+  "labels_sha256": "2ade0d7f2ed584dbc5882b545c99a24e31731adae5586bfc561967f45bcb2732",
+  "n": 20,
+  "made": 6,
+  "missed": 14,
+  "exclusion_count": 1,
+  "predictions_viewed": false,
+  "training_allowed": false,
+  "note": "Assisted labels, not official dataset outcome annotations. No claim of exhaustive event-detection ground truth."
+}

@@ -1,0 +1,10 @@
+{
+  "file": "drone_1-1_first180s.mp4",
+  "sha256": "76c936658cf103cb207117e6b04a4bb82288e70591573e497c6c066af1cd7062",
+  "fps": 30.0,
+  "decoded_frames": 5400,
+  "width": 3840,
+  "height": 2160,
+  "frame_numbering": "zero-based local exported frames",
+  "transform": "First 180s, preserve dimensions, H264 CRF18, audio removed"
+}

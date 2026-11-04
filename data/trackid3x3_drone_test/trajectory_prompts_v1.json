@@ -1,0 +1,602 @@
+[
+  {
+    "index": 0,
+    "shot_id": 1,
+    "video_id": "trackid3x3_drone_1-1_first180s.mp4",
+    "split": "external_test",
+    "start": 290,
+    "end": 350,
+    "crop": [
+      1500,
+      500,
+      2300,
+      1300
+    ],
+    "hoop": [
+      1927,
+      903,
+      1981,
+      949
+    ],
+    "seed_frame": 315,
+    "seed_box": [
+      600,
+      259,
+      634,
+      293
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_ball_box",
+    "hoop_source": "assistant_per_attempt_rim_net_calibration"
+  },
+  {
+    "index": 1,
+    "shot_id": 2,
+    "video_id": "trackid3x3_drone_1-1_first180s.mp4",
+    "split": "external_test",
+    "start": 660,
+    "end": 735,
+    "crop": [
+      1500,
+      500,
+      2300,
+      1300
+    ],
+    "hoop": [
+      1927,
+      910,
+      1981,
+      956
+    ],
+    "seed_frame": 690,
+    "seed_box": [
+      279,
+      329,
+      313,
+      363
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_ball_box",
+    "hoop_source": "assistant_per_attempt_rim_net_calibration"
+  },
+  {
+    "index": 2,
+    "shot_id": 3,
+    "video_id": "trackid3x3_drone_1-1_first180s.mp4",
+    "split": "external_test",
+    "start": 755,
+    "end": 830,
+    "crop": [
+      1500,
+      500,
+      2300,
+      1300
+    ],
+    "hoop": [
+      1931,
+      911,
+      1985,
+      957
+    ],
+    "seed_frame": 780,
+    "seed_box": [
+      423,
+      349,
+      457,
+      383
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_ball_box",
+    "hoop_source": "assistant_per_attempt_rim_net_calibration"
+  },
+  {
+    "index": 3,
+    "shot_id": 4,
+    "video_id": "trackid3x3_drone_1-1_first180s.mp4",
+    "split": "external_test",
+    "start": 925,
+    "end": 985,
+    "crop": [
+      1500,
+      500,
+      2300,
+      1300
+    ],
+    "hoop": [
+      1937,
+      911,
+      1991,
+      957
+    ],
+    "seed_frame": 950,
+    "seed_box": [
+      244,
+      247,
+      278,
+      281
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_ball_box",
+    "hoop_source": "assistant_per_attempt_rim_net_calibration"
+  },
+  {
+    "index": 4,
+    "shot_id": 5,
+    "video_id": "trackid3x3_drone_1-1_first180s.mp4",
+    "split": "external_test",
+    "start": 1165,
+    "end": 1230,
+    "crop": [
+      1500,
+      500,
+      2300,
+      1300
+    ],
+    "hoop": [
+      1934,
+      907,
+      1988,
+      953
+    ],
+    "seed_frame": 1190,
+    "seed_box": [
+      479,
+      370,
+      513,
+      404
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_ball_box",
+    "hoop_source": "assistant_per_attempt_rim_net_calibration"
+  },
+  {
+    "index": 5,
+    "shot_id": 6,
+    "video_id": "trackid3x3_drone_1-1_first180s.mp4",
+    "split": "external_test",
+    "start": 1700,
+    "end": 1760,
+    "crop": [
+      1500,
+      500,
+      2300,
+      1300
+    ],
+    "hoop": [
+      1932,
+      908,
+      1986,
+      954
+    ],
+    "seed_frame": 1725,
+    "seed_box": [
+      447,
+      353,
+      481,
+      387
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_ball_box",
+    "hoop_source": "assistant_per_attempt_rim_net_calibration"
+  },
+  {
+    "index": 6,
+    "shot_id": 7,
+    "video_id": "trackid3x3_drone_1-1_first180s.mp4",
+    "split": "external_test",
+    "start": 1920,
+    "end": 2010,
+    "crop": [
+      1500,
+      500,
+      2300,
+      1300
+    ],
+    "hoop": [
+      1928,
+      911,
+      1982,
+      957
+    ],
+    "seed_frame": 1955,
+    "seed_box": [
+      297,
+      250,
+      331,
+      284
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_ball_box",
+    "hoop_source": "assistant_per_attempt_rim_net_calibration"
+  },
+  {
+    "index": 7,
+    "shot_id": 8,
+    "video_id": "trackid3x3_drone_1-1_first180s.mp4",
+    "split": "external_test",
+    "start": 2075,
+    "end": 2160,
+    "crop": [
+      1500,
+      500,
+      2300,
+      1300
+    ],
+    "hoop": [
+      1928,
+      910,
+      1982,
+      956
+    ],
+    "seed_frame": 2100,
+    "seed_box": [
+      441,
+      349,
+      475,
+      383
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_ball_box",
+    "hoop_source": "assistant_per_attempt_rim_net_calibration"
+  },
+  {
+    "index": 8,
+    "shot_id": 9,
+    "video_id": "trackid3x3_drone_1-1_first180s.mp4",
+    "split": "external_test",
+    "start": 2195,
+    "end": 2250,
+    "crop": [
+      1500,
+      500,
+      2300,
+      1300
+    ],
+    "hoop": [
+      1924,
+      913,
+      1978,
+      959
+    ],
+    "seed_frame": 2220,
+    "seed_box": [
+      463,
+      369,
+      497,
+      403
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_ball_box",
+    "hoop_source": "assistant_per_attempt_rim_net_calibration"
+  },
+  {
+    "index": 9,
+    "shot_id": 10,
+    "video_id": "trackid3x3_drone_1-1_first180s.mp4",
+    "split": "external_test",
+    "start": 2605,
+    "end": 2670,
+    "crop": [
+      1500,
+      500,
+      2300,
+      1300
+    ],
+    "hoop": [
+      1934,
+      913,
+      1988,
+      959
+    ],
+    "seed_frame": 2635,
+    "seed_box": [
+      425,
+      367,
+      459,
+      401
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_ball_box",
+    "hoop_source": "assistant_per_attempt_rim_net_calibration"
+  },
+  {
+    "index": 10,
+    "shot_id": 11,
+    "video_id": "trackid3x3_drone_1-1_first180s.mp4",
+    "split": "external_test",
+    "start": 2730,
+    "end": 2820,
+    "crop": [
+      1500,
+      500,
+      2300,
+      1300
+    ],
+    "hoop": [
+      1925,
+      908,
+      1979,
+      954
+    ],
+    "seed_frame": 2760,
+    "seed_box": [
+      506,
+      287,
+      540,
+      321
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_ball_box",
+    "hoop_source": "assistant_per_attempt_rim_net_calibration"
+  },
+  {
+    "index": 11,
+    "shot_id": 12,
+    "video_id": "trackid3x3_drone_1-1_first180s.mp4",
+    "split": "external_test",
+    "start": 2880,
+    "end": 2950,
+    "crop": [
+      1500,
+      500,
+      2300,
+      1300
+    ],
+    "hoop": [
+      1931,
+      909,
+      1985,
+      955
+    ],
+    "seed_frame": 2910,
+    "seed_box": [
+      472,
+      364,
+      506,
+      398
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_ball_box",
+    "hoop_source": "assistant_per_attempt_rim_net_calibration"
+  },
+  {
+    "index": 12,
+    "shot_id": 13,
+    "video_id": "trackid3x3_drone_1-1_first180s.mp4",
+    "split": "external_test",
+    "start": 3470,
+    "end": 3530,
+    "crop": [
+      1500,
+      500,
+      2300,
+      1300
+    ],
+    "hoop": [
+      1930,
+      898,
+      1984,
+      944
+    ],
+    "seed_frame": 3495,
+    "seed_box": [
+      563,
+      326,
+      597,
+      360
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_ball_box",
+    "hoop_source": "assistant_per_attempt_rim_net_calibration"
+  },
+  {
+    "index": 13,
+    "shot_id": 14,
+    "video_id": "trackid3x3_drone_1-1_first180s.mp4",
+    "split": "external_test",
+    "start": 3665,
+    "end": 3730,
+    "crop": [
+      1500,
+      500,
+      2300,
+      1300
+    ],
+    "hoop": [
+      1941,
+      904,
+      1995,
+      950
+    ],
+    "seed_frame": 3690,
+    "seed_box": [
+      659,
+      270,
+      693,
+      304
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_ball_box",
+    "hoop_source": "assistant_per_attempt_rim_net_calibration"
+  },
+  {
+    "index": 14,
+    "shot_id": 15,
+    "video_id": "trackid3x3_drone_1-1_first180s.mp4",
+    "split": "external_test",
+    "start": 3830,
+    "end": 3915,
+    "crop": [
+      1500,
+      500,
+      2300,
+      1300
+    ],
+    "hoop": [
+      1943,
+      901,
+      1997,
+      947
+    ],
+    "seed_frame": 3865,
+    "seed_box": [
+      274,
+      246,
+      308,
+      280
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_ball_box",
+    "hoop_source": "assistant_per_attempt_rim_net_calibration"
+  },
+  {
+    "index": 15,
+    "shot_id": 16,
+    "video_id": "trackid3x3_drone_1-1_first180s.mp4",
+    "split": "external_test",
+    "start": 4020,
+    "end": 4110,
+    "crop": [
+      1500,
+      500,
+      2300,
+      1300
+    ],
+    "hoop": [
+      1936,
+      903,
+      1990,
+      949
+    ],
+    "seed_frame": 4050,
+    "seed_box": [
+      537,
+      278,
+      571,
+      312
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_ball_box",
+    "hoop_source": "assistant_per_attempt_rim_net_calibration"
+  },
+  {
+    "index": 16,
+    "shot_id": 17,
+    "video_id": "trackid3x3_drone_1-1_first180s.mp4",
+    "split": "external_test",
+    "start": 4245,
+    "end": 4320,
+    "crop": [
+      1500,
+      500,
+      2300,
+      1300
+    ],
+    "hoop": [
+      1935,
+      905,
+      1989,
+      951
+    ],
+    "seed_frame": 4275,
+    "seed_box": [
+      328,
+      355,
+      362,
+      389
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_ball_box",
+    "hoop_source": "assistant_per_attempt_rim_net_calibration"
+  },
+  {
+    "index": 17,
+    "shot_id": 18,
+    "video_id": "trackid3x3_drone_1-1_first180s.mp4",
+    "split": "external_test",
+    "start": 4575,
+    "end": 4670,
+    "crop": [
+      1500,
+      500,
+      2300,
+      1300
+    ],
+    "hoop": [
+      1949,
+      903,
+      2003,
+      949
+    ],
+    "seed_frame": 4605,
+    "seed_box": [
+      486,
+      259,
+      520,
+      293
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_ball_box",
+    "hoop_source": "assistant_per_attempt_rim_net_calibration"
+  },
+  {
+    "index": 18,
+    "shot_id": 19,
+    "video_id": "trackid3x3_drone_1-1_first180s.mp4",
+    "split": "external_test",
+    "start": 4960,
+    "end": 5040,
+    "crop": [
+      1500,
+      500,
+      2300,
+      1300
+    ],
+    "hoop": [
+      1959,
+      902,
+      2013,
+      948
+    ],
+    "seed_frame": 4995,
+    "seed_box": [
+      359,
+      315,
+      393,
+      349
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_ball_box",
+    "hoop_source": "assistant_per_attempt_rim_net_calibration"
+  },
+  {
+    "index": 19,
+    "shot_id": 20,
+    "video_id": "trackid3x3_drone_1-1_first180s.mp4",
+    "split": "external_test",
+    "start": 5205,
+    "end": 5290,
+    "crop": [
+      1500,
+      500,
+      2300,
+      1300
+    ],
+    "hoop": [
+      1948,
+      901,
+      2002,
+      947
+    ],
+    "seed_frame": 5245,
+    "seed_box": [
+      365,
+      283,
+      399,
+      317
+    ],
+    "seed_confidence": null,
+    "prompt_source": "assistant_visual_ball_box",
+    "hoop_source": "assistant_per_attempt_rim_net_calibration"
+  }
+]

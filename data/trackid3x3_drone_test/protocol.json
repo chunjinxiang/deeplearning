@@ -1,0 +1,27 @@
+{
+  "source": "TrackID3x3 Drone",
+  "source_recording": "1-1.mov",
+  "source_url": "https://drive.google.com/file/d/1Xd5dcy3N5SyvdQ887lownjvL38fLl5JD/view",
+  "paper": "https://arxiv.org/html/2503.18282v2",
+  "license": "CC BY 4.0 per official repository dataset section",
+  "source_group": "trackid3x3_drone_collection",
+  "role": "external_source_evaluation_candidate",
+  "source_start_seconds": 0,
+  "source_duration_seconds": 180,
+  "selection": "First 180 seconds of alphabetically first raw drone recording, chosen before inspecting video, outcomes or predictions.",
+  "grouping": "Reserve the entire Drone subset from classifier training; do not assume separate files are separate visits.",
+  "inclusion": "All complete attempts with visually resolvable outcomes in this fixed interval; retain ambiguous and boundary attempts in exclusions.",
+  "label_provenance": "Assistant visual review, with uncertain cases requiring confirmation; not official dataset outcome labels.",
+  "comparison": "Frozen own109 and own109+public17 GRU averages, seeds 17/29/43, final epoch30; no threshold or checkpoint changes.",
+  "limitation": "Known-attempt classification; assisted input preparation if needed must be reported. Not automatic event-detection accuracy.",
+  "checkpoints": {
+    "basket_interaction_candidate\\seed_17.pt": "d9894b953b86efa6fc7fc2cd079cedaeada6cb251a0d3e1defbe13b55a640947",
+    "basket_interaction_candidate\\seed_29.pt": "43b0513c617bce7fab5270710bc1bb1892c02d8f31c0b9d123756cb5efbf833f",
+    "basket_interaction_candidate\\seed_43.pt": "cf0c2ba76344c68df710b89891119202153558dd9082b4e88a1cb8d17edc020b",
+    "trackid_trajectory_expansion\\mixed_seed_17.pt": "d967eb635a41a0036316ddb5bec068c31c82d328574f990d72b8019abacac359",
+    "trackid_trajectory_expansion\\mixed_seed_29.pt": "7319589461986e46f2140a901125893352b45e22d836b7cdd3522344f1605f87",
+    "trackid_trajectory_expansion\\mixed_seed_43.pt": "990e0d4b8f4559f37a34ed7aed17b5b0c5931fe14ad805a7581def699ebe91f9"
+  },
+  "predictions_run": false,
+  "training_run": false
+}

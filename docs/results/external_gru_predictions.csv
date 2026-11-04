@@ -1,0 +1,41 @@
+training,shot_id,actual,predicted,made_score,correct
+Own 109,1,made,made,0.9124082922935486,True
+Own 109,2,missed,made,0.8317034840583801,False
+Own 109,3,made,missed,0.18288344144821167,False
+Own 109,4,made,made,0.7630398869514465,True
+Own 109,5,missed,missed,0.1615857034921646,True
+Own 109,6,made,missed,0.13686740398406982,False
+Own 109,7,missed,made,0.704797089099884,False
+Own 109,8,missed,missed,0.3169300854206085,True
+Own 109,9,made,made,0.6988194584846497,True
+Own 109,10,made,made,0.8726015090942383,True
+Own 109,11,missed,missed,0.08840102702379227,True
+Own 109,12,missed,made,0.679848849773407,False
+Own 109,13,missed,missed,0.2110579013824463,True
+Own 109,14,missed,made,0.6056200861930847,False
+Own 109,15,missed,missed,0.04370966553688049,True
+Own 109,16,missed,missed,0.050601523369550705,True
+Own 109,17,missed,missed,0.10482911020517349,True
+Own 109,18,missed,missed,0.09038734436035156,True
+Own 109,19,missed,made,0.7971978187561035,False
+Own 109,20,missed,missed,0.04517681896686554,True
+Own 109 + public 17,1,made,made,0.8891251087188721,True
+Own 109 + public 17,2,missed,made,0.7600550651550293,False
+Own 109 + public 17,3,made,missed,0.1021556630730629,False
+Own 109 + public 17,4,made,made,0.7587506175041199,True
+Own 109 + public 17,5,missed,missed,0.09938589483499527,True
+Own 109 + public 17,6,made,missed,0.09606926888227463,False
+Own 109 + public 17,7,missed,made,0.5575451850891113,False
+Own 109 + public 17,8,missed,missed,0.21596859395503998,True
+Own 109 + public 17,9,made,made,0.664499819278717,True
+Own 109 + public 17,10,made,made,0.8513365387916565,True
+Own 109 + public 17,11,missed,missed,0.058384399861097336,True
+Own 109 + public 17,12,missed,made,0.5293694138526917,False
+Own 109 + public 17,13,missed,missed,0.15608781576156616,True
+Own 109 + public 17,14,missed,made,0.9128578305244446,False
+Own 109 + public 17,15,missed,missed,0.042231976985931396,True
+Own 109 + public 17,16,missed,missed,0.043066348880529404,True
+Own 109 + public 17,17,missed,missed,0.07070524245500565,True
+Own 109 + public 17,18,missed,missed,0.05702855810523033,True
+Own 109 + public 17,19,missed,made,0.693897545337677,False
+Own 109 + public 17,20,missed,missed,0.04282088205218315,True
