@@ -1,0 +1,38 @@
+{
+  "frames": 5400,
+  "duration_seconds": 180.0,
+  "models": [
+    "prior",
+    "expanded"
+  ],
+  "all_frames_decoded": true,
+  "render_seconds": 32.326378300000215,
+  "scoring_timings": {
+    "prior": {
+      "load_seconds": 0.005827000000863336,
+      "median_batch_seconds": 0.006007299998600502,
+      "attempts": 21,
+      "repetitions": 5,
+      "scope": "CPU scoring only; inputs cached, models loaded; not total video latency"
+    },
+    "expanded": {
+      "load_seconds": 0.0031522000062977895,
+      "median_batch_seconds": 0.007303599995793775,
+      "attempts": 21,
+      "repetitions": 5,
+      "scope": "CPU scoring only; inputs cached, models loaded; not total video latency"
+    }
+  },
+  "runtime_note": "Rendering/scoring measured now; prior SAM extraction about 3.6 min. Full-video YOLO timing unavailable. No end-to-end real-time claim.",
+  "source_video_sha256": "8e0ec5af55fc6638e83d2178d2ae1eec0618f22033cccded1177610feb2ec2bf",
+  "video_sha256": "5e747ee8da0a6384518c73ede7a95fb622006fc7646060e86fbe2139cd29fe81",
+  "regression_tests_passed": 4,
+  "prediction_parity_count": 170,
+  "heading_cell": 46,
+  "review_cell": 47,
+  "fresh_kernel_replay": true,
+  "video_embedded_in_committed_notebook": false,
+  "protected_notebooks_and_app_entrypoint_unchanged": true,
+  "shared_scorer_sha256": "a2f10ff831bb42f2dec0b5a0e390e3e34910caf7848ff8cd6a060aa18c746f3f",
+  "renderer_sha256": "d27ebc96953e3694c04de6afceb5f52a73dc5d08fe151ed0d897d5ec0d7b0901"
+}
