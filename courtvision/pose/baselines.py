@@ -121,7 +121,7 @@ class PCAMahalanobis(evaluate.Scorer):
 
     def fit(self, train_sequences, metadata, validation=None):
         from sklearn.decomposition import PCA
-        self.train = np.nan_to_num(coordinates(train_sequences).reshape(len(train_sequences), -1))
+        self.train = self.features(train_sequences)
         largest = min(self.train.shape) - 1                     # PCA cannot have more components
         self.choices = {}
         for n in ([] if self.fixed_components else [c for c in self.candidates if c <= largest]):
@@ -137,8 +137,12 @@ class PCAMahalanobis(evaluate.Scorer):
         self.fold_info = {"components": int(best), "validation_mean_auc": {int(n): v for n, v in self.choices.items()}}
         return self
 
+    def features(self, sequences):
+        """What the PCA sees: the flattened coordinates."""
+        return np.nan_to_num(coordinates(sequences).reshape(len(sequences), -1))
+
     def project(self, sequences):
-        return self.pca.transform(np.nan_to_num(coordinates(sequences).reshape(len(sequences), -1)))
+        return self.pca.transform(self.features(sequences))
 
     def embed(self, sequences):
         return self.project(sequences)
