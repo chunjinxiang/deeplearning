@@ -1,0 +1,29 @@
+[
+  {
+    "training_data": "Own 109",
+    "correct": 17,
+    "n": 23,
+    "accuracy_pct": 73.91304347826087,
+    "balanced_accuracy_pct": 65.17857142857143,
+    "made_recall_pct": 42.857142857142854,
+    "missed_recall_pct": 87.5
+  },
+  {
+    "training_data": "Own 109 + public 17",
+    "correct": 17,
+    "n": 23,
+    "accuracy_pct": 73.91304347826087,
+    "balanced_accuracy_pct": 69.19642857142857,
+    "made_recall_pct": 57.14285714285714,
+    "missed_recall_pct": 81.25
+  },
+  {
+    "training_data": "Expanded reviewed batch",
+    "correct": 21,
+    "n": 23,
+    "accuracy_pct": 91.30434782608695,
+    "balanced_accuracy_pct": 85.71428571428572,
+    "made_recall_pct": 71.42857142857143,
+    "missed_recall_pct": 100.0
+  }
+]

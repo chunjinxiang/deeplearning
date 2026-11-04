@@ -1056,9 +1056,553 @@
     "264": {
       "status": "sampled_visual_review_complete",
       "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "265": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "266": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "267": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "268": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "269": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "270": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "271": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "272": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "273": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "274": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "275": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "276": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "277": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "278": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "279": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "280": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "281": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "282": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "283": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "284": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "285": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "286": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "287": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "288": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "289": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "290": {
+      "status": "sampled_visual_review_complete",
+      "note": "Short 39-frame attempt. Denser selected-window review confirms approach and departure; 32 distinct positions in 10536-10567. Clipped window retained."
+    },
+    "291": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "292": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "293": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "294": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "295": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "296": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "297": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "298": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "299": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "300": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "301": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "302": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "303": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "304": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "305": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "306": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "307": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "308": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "309": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "310": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "311": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "312": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "313": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "314": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "315": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "316": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "317": {
+      "status": "repaired_sampled_review_complete",
+      "note": "Extra rim/net component removed using ball point plus negative net points. Repaired eight-frame overlay inspected; original retained."
+    },
+    "318": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "319": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "320": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "321": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "322": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "323": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "324": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "325": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "326": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "327": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "328": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "329": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "330": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "331": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "332": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "333": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "334": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "335": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "336": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "337": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "338": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "339": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "340": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "341": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "342": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "343": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "344": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "345": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "346": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "347": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "348": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "349": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "350": {
+      "status": "sampled_visual_review_complete",
+      "note": "Tail mask on player after ball leaves is outside selected window 6475-6519; basket samples follow ball. Full action track not certified."
+    },
+    "351": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "352": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "353": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "354": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "355": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "356": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "357": {
+      "status": "sampled_visual_review_complete",
+      "note": "Short 32-frame close-range action; eight samples show approach and departure. All 32 frames are distinct; clipped boundary retained."
+    },
+    "358": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "359": {
+      "status": "repaired_sampled_review_complete",
+      "note": "Net contamination removed with ball point and negative net points; repaired eight-frame overlay inspected. Original preserved."
+    },
+    "360": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "361": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "362": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "363": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "364": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "365": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "366": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "367": {
+      "status": "sampled_visual_review_complete",
+      "note": "Basket samples follow the ball, but selected window has only 21/32 positions; fails the predeclared coverage minimum. Retain label and exclude this input."
+    },
+    "368": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "369": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "370": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "371": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "372": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "373": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "374": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "375": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "376": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "377": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "378": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "379": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "380": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "381": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "382": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "383": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "384": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "385": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "386": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "387": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "388": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "389": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "390": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "391": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "392": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "393": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "394": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "395": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "396": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "397": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "398": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "399": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
+    },
+    "400": {
+      "status": "sampled_visual_review_complete",
+      "note": "Eight whole-action overlay samples reviewed; not pixel-level ground truth or final training admission."
     }
   },
-  "training_admitted": 0,
+  "training_admitted": 399,
   "repairs": [
     {
       "shot_id": 70,
@@ -1461,6 +2005,192 @@
         "assistant_prompts": true
       },
       "cache_folder": "trajectory_prompt_repair_v3"
+    },
+    {
+      "shot_id": 317,
+      "record": {
+        "shot_id": 317,
+        "video_id": "IMG_0113_basket_cfr30.mp4",
+        "video_path": "outputs/trackid_outdoor_batch_v1/review_copies/IMG_0113_basket_cfr30.mp4",
+        "start": 8260,
+        "end": 8404,
+        "crop": [
+          250,
+          150,
+          1050,
+          950
+        ],
+        "hoop": [
+          590,
+          538,
+          655,
+          612
+        ],
+        "seed_frame": 8321,
+        "seed_box": [
+          293,
+          316,
+          333,
+          356
+        ],
+        "prompt_source": "assistant_dense_QA_ball_positive_net_negative",
+        "review_status": "assistant_seed_reviewed",
+        "alternatives": [
+          {
+            "score": 1.050943543035643,
+            "frame": 8344,
+            "box": [
+              589,
+              538,
+              627,
+              568
+            ]
+          },
+          {
+            "score": 0.9458967150689852,
+            "frame": 8332,
+            "box": [
+              603,
+              513,
+              642,
+              552
+            ]
+          },
+          {
+            "score": 0.6250254562381845,
+            "frame": 8320,
+            "box": [
+              534,
+              473,
+              578,
+              509
+            ]
+          },
+          {
+            "score": 0.3759127135842886,
+            "frame": 8344,
+            "box": [
+              601,
+              505,
+              625,
+              530
+            ]
+          }
+        ],
+        "hoop_review": "fixed-camera rim/net region visually checked across all 12 recordings",
+        "training_admitted": false,
+        "review_scope": "Seed box only; dense trajectory and outcome annotation still need QA.",
+        "index": 317,
+        "seed_image_sha256": "5d1bf3f58106327089e68253eefe59e7c829dee9c869d087db511a5980c0502e",
+        "prompt_points": [
+          [
+            313,
+            336
+          ],
+          [
+            350,
+            412
+          ],
+          [
+            356,
+            442
+          ]
+        ],
+        "prompt_labels": [
+          1,
+          0,
+          0
+        ],
+        "repair_reason": "Full-resolution overlay confirms extra rim/net component in original ball mask."
+      },
+      "protocol": {
+        "records_sha256": "ffc3a7ec4c0d75e8a95c76b932f92c3fe3e0b28c166198c41db818414cc589db",
+        "weights_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+        "model": "SAM2.1 Hiera Tiny",
+        "config": "configs/sam2.1/sam2.1_hiera_t.yaml",
+        "frames": 145,
+        "training": false,
+        "assistant_prompts": true
+      },
+      "cache_folder": "trajectory_prompt_repair_v4"
+    },
+    {
+      "shot_id": 359,
+      "record": {
+        "shot_id": 359,
+        "video_id": "IMG_0114_basket_cfr30.mp4",
+        "video_path": "outputs/trackid_outdoor_batch_v1/review_copies/IMG_0114_basket_cfr30.mp4",
+        "start": 8699,
+        "end": 8775,
+        "crop": [
+          250,
+          150,
+          1050,
+          950
+        ],
+        "hoop": [
+          590,
+          538,
+          655,
+          612
+        ],
+        "seed_frame": 8709,
+        "seed_box": [
+          269,
+          354,
+          313,
+          400
+        ],
+        "prompt_source": "assistant_dense_QA_ball_positive_net_negative",
+        "review_status": "assistant_seed_reviewed",
+        "alternatives": [
+          {
+            "score": 0.7077259275176407,
+            "frame": 8718,
+            "box": [
+              578,
+              521,
+              620,
+              563
+            ]
+          }
+        ],
+        "hoop_review": "fixed-camera rim/net region visually checked across all 12 recordings",
+        "training_admitted": false,
+        "review_scope": "Seed box only; dense trajectory and outcome annotation still need QA.",
+        "index": 359,
+        "seed_image_sha256": "2219c74feb08a0efaee576177367f55ff8a0f6a9e86ff2fb5c12a7005246f26c",
+        "prompt_points": [
+          [
+            291,
+            377
+          ],
+          [
+            350,
+            415
+          ],
+          [
+            356,
+            446
+          ]
+        ],
+        "prompt_labels": [
+          1,
+          0,
+          0
+        ],
+        "repair_reason": "Full-resolution overlay shows net pixels joining ball at frame 8731."
+      },
+      "protocol": {
+        "records_sha256": "33ea1ad2e53389cb4fca0b19f2bbbde3facdf2a9a3f0142bc1befa5660cc17df",
+        "weights_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+        "model": "SAM2.1 Hiera Tiny",
+        "config": "configs/sam2.1/sam2.1_hiera_t.yaml",
+        "frames": 77,
+        "training": false,
+        "assistant_prompts": true
+      },
+      "cache_folder": "trajectory_prompt_repair_v5"
     }
   ],
   "comparison": [
@@ -1535,7 +2265,45 @@
       "input_start": 10026,
       "input_end": 10070,
       "window_max_mask_area": 1089
+    },
+    {
+      "shot_id": 317,
+      "version": "original",
+      "dense_valid": 119,
+      "selected_valid": 32,
+      "input_start": 8313,
+      "input_end": 8357,
+      "window_max_mask_area": 2496
+    },
+    {
+      "shot_id": 317,
+      "version": "repaired",
+      "dense_valid": 119,
+      "selected_valid": 32,
+      "input_start": 8311,
+      "input_end": 8355,
+      "window_max_mask_area": 1124
+    },
+    {
+      "shot_id": 359,
+      "version": "original",
+      "dense_valid": 77,
+      "selected_valid": 32,
+      "input_start": 8699,
+      "input_end": 8742,
+      "window_max_mask_area": 2937
+    },
+    {
+      "shot_id": 359,
+      "version": "repaired",
+      "dense_valid": 77,
+      "selected_valid": 32,
+      "input_start": 8699,
+      "input_end": 8742,
+      "window_max_mask_area": 1445
     }
   ],
-  "training_run": false
+  "admission_record": "training_admission_v1.csv",
+  "training_run": false,
+  "note": "This is the input review record. Classifier training is documented separately in shot_02."
 }

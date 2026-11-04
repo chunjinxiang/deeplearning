@@ -1,0 +1,19 @@
+{
+  "reviewed_count": 400,
+  "new_eligible": 399,
+  "new_excluded": 1,
+  "new_counts": {
+    "missed": 239,
+    "made": 160
+  },
+  "total_training": 525,
+  "training_inputs_sha256": "dcc66458a86f4b2deff596e8a728f2169d45de0b2ef009838397221b24d4406b",
+  "admission_sha256": "4df55ea5ec7fa169139f79ad3be3447d681a1c45b45d3bcb44163ba2454b8637",
+  "label_sha256": "9e007b28f01b8088b049956b035fd91aceb409df073f2fca9b714af71d4ba09c",
+  "review_sha256": "d45390a43120056d1cfd1d4218239ebe8ee5b1384de766e60daea13c8d214c72",
+  "control_input_sha256": "e3048b7ea4ab5c06ba9907aeb63c6e1789050421f905612b9194bbea8545e432",
+  "provisional_assistant_labels": true,
+  "source_group": "trackid3x3_outdoor_visit_unverified",
+  "no_evaluation_inputs_added": true,
+  "admission_scope": "Sampled visual quality checks plus predeclared coverage minimum; not pixel-level tracking certification."
+}
