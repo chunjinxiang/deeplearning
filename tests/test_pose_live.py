@@ -241,6 +241,108 @@ class LiveScoringTests(unittest.TestCase):
         self.assertEqual(eng.mirrored_joint(8), 8)
 
 
+RED, NAVY = (30, 30, 200), (120, 40, 20)                                     # BGR shirts
+
+
+def painted(people, size=(800, 1280)):
+    """A plain frame with each (cx, cy, height, colour) person's torso painted; returns (frame, boxes, keypoints)."""
+    frame = np.full(size + (3,), 90, np.uint8)
+    boxes, keypoints = [], []
+    for cx, cy, tall, colour in people:
+        k = person(cx, cy, tall)
+        x1, y1 = k[[5, 6, 11, 12], :2].min(axis=0).astype(int)
+        x2, y2 = k[[5, 6, 11, 12], :2].max(axis=0).astype(int)
+        frame[y1:y2, x1:x2] = colour
+        boxes.append(box(cx, cy, tall))
+        keypoints.append(k)
+    return frame, np.array(boxes).reshape(-1, 4), np.array(keypoints).reshape(-1, 17, 3)
+
+
+class ReacquireTests(unittest.TestCase):
+    def setUp(self):
+        self.eng = new_engine()
+        self.eng.frame_size = (1280, 800)
+        self.t = 0.0
+
+    def step(self, people, frames=1):
+        events = []
+        for _ in range(frames):
+            self.t += 1 / FPS
+            frame, boxes, keypoints = painted(people)
+            events += self.eng.update(self.t, boxes, keypoints, frame).events
+        return events
+
+    def select_red(self):
+        self.step([(400, 400, 400, RED)], 10)
+        self.eng.select_player(400, 400)
+        self.step([(400, 400, 400, RED)], 10)
+        self.assertIsNotNone(self.eng.signature)
+
+    def test_same_colour_reattaches_after_a_long_gap(self):
+        self.select_red()
+        self.assertEqual(self.step([], int(5 * FPS)), [])
+        self.assertEqual(self.eng.overlay()["selection"], "searching")
+        self.assertIsNone(self.eng.shooter)
+        events = self.step([(700, 400, 300, RED)], 3)
+        record = [e for e in events if e["type"] == "player_reacquired"]
+        self.assertEqual(len(record), 1)
+        self.assertEqual(record[0]["method"], "colour")
+        self.assertAlmostEqual(record[0]["gap_s"], 5.1, delta=0.2)
+        self.assertLess(record[0]["colour_distance"], 0.1)
+        self.assertEqual(len(self.eng.reacquisitions), 1)
+        self.assertEqual(self.eng.overlay()["selection"], "selected")
+        self.assertEqual(self.eng.shooter, record[0]["new_track"])
+
+    def test_a_different_colour_never_reattaches_and_expires_after_10_s(self):
+        self.select_red()
+        events = self.step([], int(3 * FPS)) + self.step([(500, 400, 400, NAVY)], int(8 * FPS))
+        self.assertNotIn("player_reacquired", [e["type"] for e in events])
+        self.assertEqual([e["type"] for e in events].count("player_lost"), 1)
+        self.assertEqual(self.eng.overlay()["message"], engine.LOST_MESSAGE)
+        self.assertEqual(self.eng.overlay()["selection"], "lost")
+
+    def test_the_closest_colour_wins(self):
+        self.select_red()
+        self.step([], 10)
+        pink = (70, 50, 190)
+        events = self.step([(300, 400, 300, pink), (800, 400, 300, RED)], 3)
+        record = [e for e in events if e["type"] == "player_reacquired"][0]
+        tracks = {tr["id"]: tr for tr in self.eng.overlay()["tracks"]}
+        self.assertGreater(tracks[record["new_track"]]["box"][0], 500)
+
+    def test_implausible_position_is_refused(self):
+        self.select_red()
+        self.step([], 6)                                                       # 0.2 s lost: about 1.7 heights allowed
+        far = self.step([(1190, 400, 400, RED)], 5)
+        self.assertFalse([e for e in far if e["type"] == "player_reacquired"])
+
+    def test_implausible_size_is_refused(self):
+        self.select_red()
+        self.step([], 6)
+        small = self.step([(400, 400, 100, RED)], 5)                            # a quarter of the height
+        self.assertFalse([e for e in small if e["type"] == "player_reacquired"])
+
+    def test_one_matching_frame_is_not_enough(self):
+        self.select_red()
+        self.step([], 20)                                                      # 0.67 s: the old track has been dropped
+        self.assertFalse(self.step([(500, 400, 400, RED)], engine.COLOUR_FRAMES - 1))
+        self.assertTrue(self.eng.streaks)
+        self.step([], 1)
+        self.assertFalse(self.eng.streaks)                                     # the run of matches restarts
+
+    def test_a_person_seen_with_the_player_is_not_the_player(self):
+        self.step([(300, 400, 400, RED), (900, 400, 400, RED)], 10)
+        self.eng.select_player(300, 400)
+        self.step([(300, 400, 400, RED), (900, 400, 400, RED)], 10)
+        events = self.step([(900, 400, 400, RED)], 30)
+        self.assertNotIn("player_reacquired", [e["type"] for e in events])
+
+    def test_a_cut_off_person_gives_no_signature(self):
+        frame, boxes, keypoints = painted([(1250, 400, 400, RED)])
+        self.assertIsNone(engine.torso_signature(frame, keypoints[0], boxes[0]))
+        self.assertIsNone(engine.torso_signature(None, keypoints[0], boxes[0]))
+
+
 class SelectionTests(unittest.TestCase):
     def two_people(self, eng, t, b_visible=True):
         boxes, keypoints = [box(300, 400, 300)], [person(300, 400, 300)]
@@ -276,7 +378,7 @@ class SelectionTests(unittest.TestCase):
             t += 1 / FPS
             events += self.two_people(eng, t, b_visible=False).events
         self.assertIn("player_lost", [e["type"] for e in events])
-        self.assertEqual(eng.overlay()["message"], "Player lost - click to re-select")
+        self.assertEqual(eng.overlay()["message"], engine.LOST_MESSAGE)
         self.assertIsNone(eng.shooter)
         eng.clear_selection()
         self.two_people(eng, t + 1 / FPS)

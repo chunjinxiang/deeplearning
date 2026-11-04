@@ -1,7 +1,8 @@
 """Live pose engine: frames in, overlay data and shot events out (no UI; the demo and a dashboard wrap it).
 
 Per frame: YOLO11-pose -> IoU tracking (rolling 3 s keypoint buffer per person) -> shooter choice (the
-clicked player, else the largest, most central person) -> streaming ball-free release detection. On each
+clicked player, else the largest, most central person; a clicked player who disappears is re-acquired
+by torso colour for up to 10 s) -> streaming ball-free release detection. On each
 release the shot window (1.0 s before to 0.3 s after) goes through exactly the training preprocessing
 and is scored with the final models (``courtvision.pose.live``: B2 consistency score, B5-kNN deviation
 map, per-phase scores and one feedback sentence) against the active player profile.
@@ -15,6 +16,7 @@ from collections import deque
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import cv2
 import numpy as np
 
 from courtvision.pose import extract, kinematics, live, release, shot_detect
@@ -23,13 +25,24 @@ from courtvision.pose.preprocess import GRID48
 DETECTORS = {"lite": ("yolo11n-pose", 640), "accurate": ("yolo11m-pose", 1280)}
 BUFFER_S = 3.0                 # keypoints kept per track
 TRACK_TIMEOUT_S = 0.5          # a track unseen this long is dropped
-REACQUIRE_S = 1.0              # a lost selected player may be re-acquired within this time
-REACQUIRE_HEIGHTS = 1.5        # ... if a person appears within this many box heights of the last position
+REACQUIRE_S = 10.0             # a lost selected player is searched for by torso colour this long
+FALLBACK_REACQUIRE_S = 1.0     # without a colour signature (no frames): nearest person, this long
+REACQUIRE_HEIGHTS = 1.5        # position check: within this many box heights of the last position ...
+REACQUIRE_SPEED = 1.0          # ... plus this many box heights per second lost
+HEIGHT_RATIO = (0.33, 3.0)     # size check: new box height / height while confidently tracked (wide:
+                               # the player can walk towards the camera before leaving the frame)
+SIGNATURE_BINS = (12, 4)       # hue x saturation histogram of the shoulder-to-hip box
+SIGNATURE_CONF = 0.6           # torso joints must be this confident for a signature
+SIGNATURE_RATE = 0.1           # running-average weight of each new signature
+COLOUR_THRESHOLD = 0.6         # Bhattacharyya distance; on practice_session_02 training_180_360 (not a replay
+                               # clip) averaged signature vs single frame: same player 96% pass, red vs navy 0%
+COLOUR_FRAMES = 3              # frames in a row a candidate must match
 WINDOW_AFTER_S = float(GRID48[-1])
 CONFIRM_S = 0.15               # extra wait after the window end before a release is final
 MIN_ELBOW_DEG = 140.0          # the shooting elbow must be this straight at release (a raised bent arm is no shot)
 HIGHLIGHT_S = 2.0              # the deviating joint stays highlighted this long
 FPS_FRAMES = 30
+LOST_MESSAGE = "player lost - click to reselect"
 
 
 # ---------------------------------------------------------------- frames and detections
@@ -123,6 +136,30 @@ class Track:
 
     def arrays(self):
         return np.array(self.times), np.array(self.boxes), np.array(self.keypoints)
+
+
+def torso_signature(frame, keypoints, box, min_conf=SIGNATURE_CONF):
+    """Normalised H-S histogram of the shoulder-to-hip box, or None unless the torso is confidently seen
+    and the person's box is inside the frame (a person cut off by the edge gives a partial torso)."""
+    if frame is None or (keypoints[[5, 6, 11, 12], 2] < min_conf).any():
+        return None
+    high, wide = frame.shape[:2]
+    if box[0] <= 1 or box[1] <= 1 or box[2] >= wide - 2 or box[3] >= high - 2:
+        return None
+    torso = extract.torso_box(keypoints)
+    if torso is None:
+        return None
+    x1, y1, x2, y2 = np.clip(torso, 0, [wide, high] * 2)
+    if x2 - x1 < 2 or y2 - y1 < 2:
+        return None
+    hsv = cv2.cvtColor(frame[y1:y2, x1:x2], cv2.COLOR_BGR2HSV)
+    histogram = cv2.calcHist([hsv], [0, 1], None, list(SIGNATURE_BINS), [0, 180, 0, 256])
+    return histogram / max(float(histogram.sum()), 1.0)
+
+
+def colour_distance(a, b):
+    """Bhattacharyya distance between two signatures: 0 = the same colours, 1 = no overlap."""
+    return float(cv2.compareHist(a.astype(np.float32), b.astype(np.float32), cv2.HISTCMP_BHATTACHARYYA))
 
 
 def centre(box):
@@ -279,7 +316,8 @@ class Engine:
         if self.mode not in (None, "auto"):
             self.set_profile(self.profiles[self.mode])
         self.selected, self.selection_box, self.lost_since, self.lost = None, None, None, False
-        self.others_at_loss = set()
+        self.others_at_loss, self.streaks, self.reacquisitions = set(), {}, []
+        self.signature, self.reference_height = None, None
         self.shooter, self.visible = None, []
         self.card, self.highlight_until, self.last_release_time = None, -np.inf, -np.inf
         self.frame_size = None
@@ -341,32 +379,87 @@ class Engine:
         else:
             chosen = min(tracks, key=lambda tr: np.linalg.norm(centre(tr.box) - [x, y]))
         self.selected, self.selection_box, self.lost_since, self.lost = chosen.id, chosen.box.copy(), None, False
+        self.signature, self.reference_height, self.streaks = None, height(chosen.box), {}
         self.shooter = chosen.id
         return chosen.id
 
     def clear_selection(self):
         """Back to the automatic choice (largest, most central person)."""
         self.selected, self.selection_box, self.lost_since, self.lost = None, None, None, False
+        self.signature, self.reference_height, self.streaks = None, None, {}
 
-    def follow_selection(self, t, events):
+    def remember_torso(self, track, frame):
+        """Running average of the followed player's torso colour, only from confident frames."""
+        signature = torso_signature(frame, track.keypoints[-1], track.box)
+        if signature is None:
+            return
+        self.signature = signature if self.signature is None else (
+            (1 - SIGNATURE_RATE) * self.signature + SIGNATURE_RATE * signature)
+        self.reference_height = height(track.box)
+
+    def attach(self, track, t, events, method, **details):
+        """Follow ``track`` from now on; every re-acquisition is logged."""
+        record = {"time": float(t), "gap_s": float(t - self.lost_since), "old_track": self.selected,
+                  "new_track": track.id, "method": method, **details}
+        self.reacquisitions.append(record)
+        events.append({"type": "player_reacquired", **record})
+        self.selected, self.selection_box, self.lost_since, self.streaks = track.id, track.box.copy(), None, {}
+        return track.id
+
+    def colour_match(self, gap, frame):
+        """(track, details) of the closest new person whose torso colour, size and position have matched
+        the lost player for ``COLOUR_FRAMES`` frames in a row, or None."""
+        last, allowed = centre(self.selection_box), (REACQUIRE_HEIGHTS + REACQUIRE_SPEED * gap) * self.reference_height
+        streaks, ready = {}, []
+        for track_id in self.visible:
+            if track_id in self.others_at_loss:
+                continue
+            track = self.tracker.tracks[track_id]
+            signature = torso_signature(frame, track.keypoints[-1], track.box)
+            if signature is None:
+                continue
+            distance = colour_distance(self.signature, signature)
+            ratio = height(track.box) / self.reference_height
+            moved = float(np.linalg.norm(centre(track.box) - last))
+            if distance <= COLOUR_THRESHOLD and HEIGHT_RATIO[0] <= ratio <= HEIGHT_RATIO[1] and moved <= allowed:
+                streaks[track_id] = self.streaks.get(track_id, 0) + 1
+                if streaks[track_id] >= COLOUR_FRAMES:
+                    ready.append((distance, track, {"colour_distance": distance, "size_ratio": ratio,
+                                                    "moved_heights": moved / self.reference_height}))
+        self.streaks = streaks
+        if not ready:
+            return None
+        _, track, details = min(ready, key=lambda item: item[0])
+        return track, details
+
+    def follow_selection(self, t, events, frame=None):
         if self.selected in self.visible:
-            self.selection_box, self.lost_since = self.tracker.tracks[self.selected].box.copy(), None
+            track = self.tracker.tracks[self.selected]
+            self.selection_box, self.lost_since = track.box.copy(), None
+            self.remember_torso(track, frame)
             return self.selected
         if self.lost:
             return None
-        if self.lost_since is None:                    # people already tracked when the player vanished are others
-            self.lost_since, self.others_at_loss = t, set(self.visible)
-        last = centre(self.selection_box)
-        near = [self.tracker.tracks[i] for i in self.visible if i not in self.others_at_loss
-                and np.linalg.norm(centre(self.tracker.tracks[i].box) - last) <= REACQUIRE_HEIGHTS * height(self.selection_box)]
-        if near and t - self.lost_since <= REACQUIRE_S:
-            chosen = min(near, key=lambda tr: np.linalg.norm(centre(tr.box) - last))
-            self.selected, self.selection_box, self.lost_since = chosen.id, chosen.box.copy(), None
-            events.append({"type": "player_reacquired", "track": chosen.id})
-            return chosen.id
-        if t - self.lost_since > REACQUIRE_S:
+        if self.lost_since is None:                    # people seen before the player vanished are others
+            self.lost_since = t
+            self.others_at_loss = {i for i in self.visible if self.tracker.tracks[i].times[0] < t}
+            self.streaks = {}
+        gap = t - self.lost_since
+        if self.signature is not None and frame is not None:
+            found = self.colour_match(gap, frame) if gap <= REACQUIRE_S else None
+            if found:
+                return self.attach(found[0], t, events, "colour", **found[1])
+            limit = REACQUIRE_S
+        else:                                          # no colour available: nearest new person, briefly
+            last = centre(self.selection_box)
+            near = [self.tracker.tracks[i] for i in self.visible if i not in self.others_at_loss
+                    and np.linalg.norm(centre(self.tracker.tracks[i].box) - last) <= REACQUIRE_HEIGHTS * height(self.selection_box)]
+            if near and gap <= FALLBACK_REACQUIRE_S:
+                return self.attach(min(near, key=lambda tr: np.linalg.norm(centre(tr.box) - last)), t, events, "position")
+            limit = FALLBACK_REACQUIRE_S
+        if gap > limit:
             self.lost = True
-            events.append({"type": "player_lost", "message": "Player lost - click to re-select"})
+            events.append({"type": "player_lost", "message": LOST_MESSAGE})
         return None
 
     def automatic_shooter(self):
@@ -393,10 +486,11 @@ class Engine:
         """Detect people in a frame and update the engine; returns a ``Result``."""
         self.frame_size = (frame.shape[1], frame.shape[0])
         boxes, keypoints = self.detector(frame)
-        return self.update(time.perf_counter() if timestamp is None else timestamp, boxes, keypoints)
+        return self.update(time.perf_counter() if timestamp is None else timestamp, boxes, keypoints, frame)
 
-    def update(self, t, boxes, keypoints):
-        """One frame of detections (boxes [N, 4], keypoints [N, 17, 3] in pixels) at stream time t."""
+    def update(self, t, boxes, keypoints, frame=None):
+        """One frame of detections (boxes [N, 4], keypoints [N, 17, 3] in pixels) at stream time t; ``frame``
+        (BGR image) is only needed for torso colours."""
         wall = time.perf_counter()
         self.now = t
         self.wall_times.append(wall)
@@ -406,7 +500,7 @@ class Engine:
         events = []
         self.visible = self.tracker.update(t, np.asarray(boxes, float).reshape(-1, 4),
                                            np.asarray(keypoints, float).reshape(-1, 17, 3))
-        self.shooter = self.follow_selection(t, events) if self.selected is not None else self.automatic_shooter()
+        self.shooter = self.follow_selection(t, events, frame) if self.selected is not None else self.automatic_shooter()
         if self.shooter is not None:
             track = self.tracker.tracks[self.shooter]
             times, track_boxes, track_keypoints = track.arrays()
@@ -517,7 +611,8 @@ class Engine:
         highlight = None
         if self.card is not None and self.now < self.highlight_until and self.shooter is not None:
             highlight = {"track": self.shooter, "joint": self.mirrored_joint(self.card["top"]["joint"])}
-        message = "Player lost - click to re-select" if self.lost else None
+        searching = self.selected is not None and self.lost_since is not None and not self.lost
+        message = LOST_MESSAGE if self.lost else ("Looking for the player..." if searching else None)
         if self.enrolment:
             player = f"enrolling {self.enrolment['name']} ({len(self.enrolment['windows'])}/{self.enrolment['shots']})"
         elif self.mode == "auto":
@@ -526,7 +621,8 @@ class Engine:
             player = self.profile.name if self.profile else None
         return {"tracks": tracks, "shooter": self.shooter, "phase": self.phase(), "fps": self.fps,
                 "player": player, "mode": self.mode, "message": message,
-                "selection": "lost" if self.lost else ("selected" if self.selected is not None else "auto"),
+                "selection": ("lost" if self.lost else "searching" if searching
+                              else "selected" if self.selected is not None else "auto"),
                 "card": self.card, "highlight": highlight}
 
     def mirrored_joint(self, joint):
