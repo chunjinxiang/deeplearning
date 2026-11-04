@@ -1,0 +1,9 @@
+{
+  "records_sha256": "eab8a260972a8226e47b8e2ad907171f72f4d08760ee768a5cf1304d4df4a833",
+  "weights_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+  "model": "SAM2.1 Hiera Tiny",
+  "config": "configs/sam2.1/sam2.1_hiera_t.yaml",
+  "frames": 50836,
+  "training": false,
+  "assistant_prompts": true
+}

@@ -1,0 +1,21 @@
+{
+  "labels_sha256": "9e007b28f01b8088b049956b035fd91aceb409df073f2fca9b714af71d4ba09c",
+  "purpose": "Assisted training inputs only, no outcome prediction or automatic event-detection evaluation.",
+  "proposal": "Colour and frame-difference blobs above the rim at seven fixed fractions of each annotated action; visual review required.",
+  "outcomes_and_evidence_frames_used_for_prompt_selection": false,
+  "crop": [
+    250,
+    150,
+    1050,
+    950
+  ],
+  "hoop": [
+    590,
+    538,
+    655,
+    612
+  ],
+  "coordinates": "Zero-based CFR30 1200px basket review copy; hoop transferred from earlier fixed-camera visual annotation, requires per-recording check.",
+  "extraction": "Frozen SAM2.1 Tiny, single reviewed box, forward and backward propagation; no mask corrections inferred from outcome labels.",
+  "training_admitted": 0
+}
