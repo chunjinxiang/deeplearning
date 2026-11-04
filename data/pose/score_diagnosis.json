@@ -1,0 +1,485 @@
+{
+ "shots": "own adaptation shots, labelled; first 10 in session order are the references",
+ "skipped_too_few_shots": {
+  "02 navy": 4
+ },
+ "note": "absolute B2 distances are no evidence on noise: the Mahalanobis distance divides by the references' own covariance. Raw joint deviations are in torso lengths.",
+ "spl": {
+  "players": [
+   {
+    "player": "P0001",
+    "typical_distance": 17.26703878124748,
+    "clean_distance": 17.105914463489086,
+    "r": 0.9906686769051924,
+    "r_matched_noise": 0.9606669233460677
+   },
+   {
+    "player": "P0002",
+    "typical_distance": 12.206550853844885,
+    "clean_distance": 11.6278660013594,
+    "r": 0.952592271198116,
+    "r_matched_noise": 1.0348967597581074
+   },
+   {
+    "player": "P0003",
+    "typical_distance": 15.515284173629137,
+    "clean_distance": 15.15297186555456,
+    "r": 0.9766480391838142,
+    "r_matched_noise": 1.0168753231936107
+   },
+   {
+    "player": "P0004",
+    "typical_distance": 13.625200646073846,
+    "clean_distance": 13.049841341557991,
+    "r": 0.9577724160207765,
+    "r_matched_noise": 0.9651529488086903
+   },
+   {
+    "player": "P0005",
+    "typical_distance": 16.009063025030272,
+    "clean_distance": 15.648000556267181,
+    "r": 0.9774463709588395,
+    "r_matched_noise": 1.018266562663785
+   }
+  ],
+  "r": 0.9766480391838142,
+  "r_matched_noise": 1.0168753231936107,
+  "yaw_curve": {
+   "0": 0.9770599338259934,
+   "5": 1.0352646914273993,
+   "10": 1.1927611864404644,
+   "20": 1.661507670853061,
+   "30": 2.195111897361995,
+   "45": 2.9765355365621935
+  },
+  "joint_deviation_behind_camera": {
+   "shoulders": 0.03253592616997046,
+   "shooting arm": 0.048697177719136314,
+   "guide arm": 0.04686856295469375,
+   "hips": 0.02667728279855632,
+   "legs": 0.03147846654088561
+  },
+  "jitter": 0.006249296199530363
+ },
+ "own": {
+  "01 navy": {
+   "shots": 35,
+   "later_shots": 25,
+   "typical_distance_first_10": 8.450455733169601,
+   "spread_first_10": 1.3665581991543352,
+   "later_distance": 22.426039509417656,
+   "reference_choice": {
+    "first 10": 2.653826044125798,
+    "10 random": 1.022764445609353,
+    "10 evenly spaced": 1.022984013375117,
+    "10 nearest spot": 0.9817477811411403,
+    "10 farthest spot": 1.6870575922834834
+   },
+   "spearman_with_r": {
+    "box_height": -0.5430769230769231,
+    "confidence": 0.3738461538461539,
+    "seconds": 0.7961538461538461,
+    "spot_1": 0.08461538461538462,
+    "spot_3": 0.16538461538461538,
+    "spot_5": 0.18076923076923077
+   },
+   "bins": {
+    "box_height": [
+     {
+      "from": 0.0,
+      "to": 550.0,
+      "shots": 4,
+      "median_r": 6.455998676989329
+     },
+     {
+      "from": 550.0,
+      "to": 800.0,
+      "shots": 17,
+      "median_r": 2.2853427310614003
+     },
+     {
+      "from": 800.0,
+      "to": 5000.0,
+      "shots": 4,
+      "median_r": 2.723504114875075
+     }
+    ],
+    "confidence": [
+     {
+      "from": 0.0,
+      "to": 0.93,
+      "shots": 14,
+      "median_r": 2.296825113024709
+     },
+     {
+      "from": 0.93,
+      "to": 0.97,
+      "shots": 9,
+      "median_r": 3.750990488754511
+     },
+     {
+      "from": 0.97,
+      "to": 1.01,
+      "shots": 2,
+      "median_r": 6.271151233334826
+     }
+    ],
+    "spot_distance": [
+     {
+      "from": 0.0,
+      "to": 0.05,
+      "shots": 1,
+      "median_r": 7.52598167055366
+     },
+     {
+      "from": 0.05,
+      "to": 0.1,
+      "shots": 1,
+      "median_r": 9.265916783609082
+     },
+     {
+      "from": 0.1,
+      "to": 0.2,
+      "shots": 2,
+      "median_r": 4.331200683242783
+     },
+     {
+      "from": 0.2,
+      "to": 9.0,
+      "shots": 21,
+      "median_r": 2.3083074949880173
+     }
+    ]
+   },
+   "r_smoothed": 2.647622085162673,
+   "r_best_release_offset": 2.3376310317082,
+   "joint_deviation_first_10": {
+    "shoulders": 0.36961156129837036,
+    "shooting arm": 0.42761728167533875,
+    "guide arm": 0.4781293570995331,
+    "hips": 0.2910318374633789,
+    "legs": 0.28595227003097534
+   },
+   "joint_deviation_nearest_spot": {
+    "shoulders": 0.14263027906417847,
+    "shooting arm": 0.22790923714637756,
+    "guide arm": 0.2041204571723938,
+    "hips": 0.1400703638792038,
+    "legs": 0.14048108458518982
+   },
+   "frame_position": {
+    "hip_x_range": [
+     0.29038341840108234,
+     0.9135341008504232
+    ],
+    "box_height_range_px": [
+     378.9254150390625,
+     948.18896484375
+    ]
+   }
+  },
+  "01 red": {
+   "shots": 25,
+   "later_shots": 15,
+   "typical_distance_first_10": 14.01279624698922,
+   "spread_first_10": 2.083085256165244,
+   "later_distance": 18.107991317232454,
+   "reference_choice": {
+    "first 10": 1.292246814844191,
+    "10 random": 1.0087154289898281,
+    "10 evenly spaced": 1.049703351300922,
+    "10 nearest spot": 0.9748483010368436,
+    "10 farthest spot": 1.692759392218552
+   },
+   "spearman_with_r": {
+    "box_height": 0.35,
+    "confidence": -0.09999999999999999,
+    "seconds": 0.25,
+    "spot_1": 0.2964285714285714,
+    "spot_3": 0.035714285714285705,
+    "spot_5": 0.04642857142857142
+   },
+   "bins": {
+    "box_height": [
+     {
+      "from": 0.0,
+      "to": 550.0,
+      "shots": 4,
+      "median_r": 1.0867887339450328
+     },
+     {
+      "from": 550.0,
+      "to": 800.0,
+      "shots": 5,
+      "median_r": 1.2086205696123233
+     },
+     {
+      "from": 800.0,
+      "to": 5000.0,
+      "shots": 6,
+      "median_r": 1.3019777072759648
+     }
+    ],
+    "confidence": [
+     {
+      "from": 0.0,
+      "to": 0.93,
+      "shots": 7,
+      "median_r": 1.2971090489130606
+     },
+     {
+      "from": 0.93,
+      "to": 0.97,
+      "shots": 1,
+      "median_r": 1.2086205696123233
+     },
+     {
+      "from": 0.97,
+      "to": 1.01,
+      "shots": 7,
+      "median_r": 1.2006797197928276
+     }
+    ],
+    "spot_distance": [
+     {
+      "from": 0.05,
+      "to": 0.1,
+      "shots": 2,
+      "median_r": 2.1765989285011087
+     },
+     {
+      "from": 0.1,
+      "to": 0.2,
+      "shots": 2,
+      "median_r": 1.242894003207931
+     },
+     {
+      "from": 0.2,
+      "to": 9.0,
+      "shots": 11,
+      "median_r": 1.2971090489130606
+     }
+    ]
+   },
+   "r_smoothed": 1.2883916191699512,
+   "r_best_release_offset": 1.25786784332951,
+   "joint_deviation_first_10": {
+    "shoulders": 0.30518487095832825,
+    "shooting arm": 0.4480656087398529,
+    "guide arm": 0.3407142460346222,
+    "hips": 0.2563025951385498,
+    "legs": 0.26178252696990967
+   },
+   "joint_deviation_nearest_spot": {
+    "shoulders": 0.10618779808282852,
+    "shooting arm": 0.160959392786026,
+    "guide arm": 0.16976262629032135,
+    "hips": 0.09046243876218796,
+    "legs": 0.11055471003055573
+   },
+   "frame_position": {
+    "hip_x_range": [
+     0.28284805615743003,
+     0.694921875
+    ],
+    "box_height_range_px": [
+     490.9967041015625,
+     844.9933471679688
+    ]
+   }
+  },
+  "02 red": {
+   "shots": 36,
+   "later_shots": 26,
+   "typical_distance_first_10": 10.0412311173938,
+   "spread_first_10": 2.4412218688119287,
+   "later_distance": 12.142994394038183,
+   "reference_choice": {
+    "first 10": 1.2093133055172518,
+    "10 random": 0.9426025162607009,
+    "10 evenly spaced": 0.8412582891846279,
+    "10 nearest spot": 0.9863436542295527,
+    "10 farthest spot": 1.80697425351635
+   },
+   "spearman_with_r": {
+    "box_height": -0.3586324786324786,
+    "confidence": 0.09811965811965812,
+    "seconds": 0.05025641025641025,
+    "spot_1": 0.08854700854700855,
+    "spot_3": -0.2526495726495726,
+    "spot_5": 0.6116239316239316
+   },
+   "bins": {
+    "box_height": [
+     {
+      "from": 0.0,
+      "to": 550.0,
+      "shots": 6,
+      "median_r": 1.3293826413549865
+     },
+     {
+      "from": 550.0,
+      "to": 800.0,
+      "shots": 17,
+      "median_r": 1.2045252578774017
+     },
+     {
+      "from": 800.0,
+      "to": 5000.0,
+      "shots": 3,
+      "median_r": 0.8955141438047824
+     }
+    ],
+    "confidence": [
+     {
+      "from": 0.0,
+      "to": 0.93,
+      "shots": 4,
+      "median_r": 1.5330817507049024
+     },
+     {
+      "from": 0.93,
+      "to": 0.97,
+      "shots": 11,
+      "median_r": 1.0858320071649463
+     },
+     {
+      "from": 0.97,
+      "to": 1.01,
+      "shots": 11,
+      "median_r": 1.5212817208231102
+     }
+    ],
+    "spot_distance": [
+     {
+      "from": 0.05,
+      "to": 0.1,
+      "shots": 9,
+      "median_r": 1.2141013531571019
+     },
+     {
+      "from": 0.1,
+      "to": 0.2,
+      "shots": 14,
+      "median_r": 1.280004081926907
+     },
+     {
+      "from": 0.2,
+      "to": 9.0,
+      "shots": 3,
+      "median_r": 0.8955141438047824
+     }
+    ]
+   },
+   "r_smoothed": 1.209060205111177,
+   "r_best_release_offset": 1.1764300425874543,
+   "joint_deviation_first_10": {
+    "shoulders": 0.30782443284988403,
+    "shooting arm": 0.36078375577926636,
+    "guide arm": 0.47599121928215027,
+    "hips": 0.3332214653491974,
+    "legs": 0.32902657985687256
+   },
+   "joint_deviation_nearest_spot": {
+    "shoulders": 0.19744957983493805,
+    "shooting arm": 0.30292537808418274,
+    "guide arm": 0.36957815289497375,
+    "hips": 0.18043608218431473,
+    "legs": 0.19113387912511826
+   },
+   "frame_position": {
+    "hip_x_range": [
+     0.3400338808695475,
+     0.8736583073933919
+    ],
+    "box_height_range_px": [
+     453.9852294921875,
+     1275.5809936523438
+    ]
+   }
+  }
+ },
+ "pooled_later_shots": {
+  "spearman_with_r": {
+   "box_height": -0.013297150610583449,
+   "confidence": -0.21711721114706195,
+   "seconds": 0.1817973071704415,
+   "spot_1": 0.20384093518421878,
+   "spot_3": 0.08669241206554641,
+   "spot_5": 0.09796472184531888
+  },
+  "bins": {
+   "box_height": [
+    {
+     "from": 0.0,
+     "to": 550.0,
+     "shots": 14,
+     "median_r": 1.3874768964999808
+    },
+    {
+     "from": 550.0,
+     "to": 800.0,
+     "shots": 39,
+     "median_r": 1.9232382498841338
+    },
+    {
+     "from": 800.0,
+     "to": 5000.0,
+     "shots": 13,
+     "median_r": 1.470296763117562
+    }
+   ],
+   "confidence": [
+    {
+     "from": 0.0,
+     "to": 0.93,
+     "shots": 25,
+     "median_r": 1.9376691614276682
+    },
+    {
+     "from": 0.93,
+     "to": 0.97,
+     "shots": 21,
+     "median_r": 1.470296763117562
+    },
+    {
+     "from": 0.97,
+     "to": 1.01,
+     "shots": 20,
+     "median_r": 1.4829728251879906
+    }
+   ],
+   "spot_distance": [
+    {
+     "from": 0.0,
+     "to": 0.05,
+     "shots": 1,
+     "median_r": 7.52598167055366
+    },
+    {
+     "from": 0.05,
+     "to": 0.1,
+     "shots": 12,
+     "median_r": 1.4098509085514794
+    },
+    {
+     "from": 0.1,
+     "to": 0.2,
+     "shots": 18,
+     "median_r": 1.3609156831782048
+    },
+    {
+     "from": 0.2,
+     "to": 9.0,
+     "shots": 35,
+     "median_r": 1.9549448835714551
+    }
+   ]
+  }
+ },
+ "own_jitter": 0.02399463951587677,
+ "fault_size_torso_lengths": {
+  "elbow flare 15 deg": 0.20106807750954203,
+  "short follow-through 0.6": 0.317152929343906
+ }
+}

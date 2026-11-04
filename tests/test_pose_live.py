@@ -1,4 +1,5 @@
 """Live pose engine on synthetic keypoint streams (no camera, no YOLO)."""
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -211,10 +212,105 @@ class CalibrationTests(unittest.TestCase):
         self.assertAlmostEqual(card["score"], live.calibrated(card["relative_distance"], (4.0, 0.2)))
 
 
+class NormalisationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.b2 = tiny_b2()
+        cls.references = np.array([live.shot_window(*stream(1, peak_elbows=[165 + 2 * i])[::2], 1.55, "right")[0]
+                                   for i in range(6)])
+        median, spread = {"slope": 4.0, "midpoint": 0.2, "spread_c": 0}, {"slope": 3.0, "midpoint": 0.1, "spread_c": 2}
+        cls.calibration = {"overall": median, "norms": {"median": median, "spread": spread},
+                           "phases": {p: median for p in live.PHASES}}
+
+    def test_normalisation_is_the_median_and_a_floored_mad(self):
+        stats = live.profile_normalisation([1.0, 2.0, 3.0, 10.0])
+        self.assertEqual((stats["median"], stats["mad"], stats["shots"]), (2.5, 1.0, 4))
+        self.assertAlmostEqual(live.profile_normalisation([2.0, 2.0, 2.0])["mad"], 0.02)
+        self.assertAlmostEqual(live.denominator(stats, 2), 2.5 + 2 * live.ROBUST_SD)
+
+    def test_median_mode_is_the_earlier_score(self):
+        scorer = live.FormScorer(self.references, self.b2, calibration=self.calibration, norm="median")
+        card = scorer.score(self.references[0])
+        self.assertEqual(card["score_norm"], "median")
+        self.assertEqual(card["normalised_distance"], card["relative_distance"])
+        self.assertAlmostEqual(card["score"], live.calibrated(card["relative_distance"], (4.0, 0.2)))
+
+    def test_spread_mode_divides_by_median_plus_spread_and_keeps_the_relative_distance(self):
+        scorer = live.FormScorer(self.references, self.b2, calibration=self.calibration)
+        card = scorer.score(self.references[0])
+        stats = live.profile_normalisation(scorer.loo_distances)
+        self.assertEqual(card["score_norm"], "spread")
+        self.assertAlmostEqual(card["normalised_distance"], card["distance"] / live.denominator(stats, 2))
+        self.assertAlmostEqual(card["relative_distance"], card["distance"] / stats["median"])     # identity's measure
+        self.assertAlmostEqual(card["score"], live.calibrated(card["normalised_distance"], (3.0, 0.1)))
+
+    def test_stored_normalisation_is_used_and_an_old_calibration_falls_back_to_the_median(self):
+        stored = {"median": 2.0, "mad": 0.5, "shots": 6}
+        scorer = live.FormScorer(self.references, self.b2, calibration=self.calibration, normalisation=stored)
+        self.assertAlmostEqual(scorer.divisor, 2.0 + 2 * live.ROBUST_SD * 0.5)
+        old = {"overall": self.calibration["overall"], "phases": self.calibration["phases"]}
+        self.assertEqual(live.FormScorer(self.references, self.b2, calibration=old).norm, "median")
+
+    def test_an_unknown_norm_is_refused(self):
+        with self.assertRaises(ValueError):
+            live.FormScorer(self.references, self.b2, calibration=None, norm="absolute")
+
+    def test_the_spread_rule_takes_the_largest_passing_c(self):
+        good = {"clean": 80.0, "medium": 45.0, "enrolment_sd": 5.0}
+        self.assertEqual(live.choose_spread({0: good, 1: good, 2: {**good, "enrolment_sd": 9.0}}), 1)
+        self.assertEqual(live.choose_spread({0: good, 1: {**good, "clean": 84.0}, 2: {**good, "medium": 60.0}}), 0)
+        self.assertEqual(live.choose_spread({0: {**good, "enrolment_sd": 9.0}}), 0)
+
+    def test_spot_distance_is_to_the_third_nearest_enrolment_shot(self):
+        spots = [[0.1, 0.0], [0.1, 0.0], [0.5, 0.0], [0.9, 0.0]]
+        self.assertAlmostEqual(live.spot_distance([0.1, 0.0], spots), 0.4)
+        self.assertAlmostEqual(live.spot_distance([0.1, 0.0], spots[:2]), 0.0)     # fewer shots than the neighbour
+        spot = live.shot_spot(np.tile([960.0, 540.0, 1.0], (17, 1)), [0, 0, 100, 540], (1920, 1080))
+        self.assertAlmostEqual(spot[0], 0.5)
+        self.assertAlmostEqual(spot[1], 0.5 * np.log(0.5))
+
+
 class ProfileTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.b2 = tiny_b2()
+
+    def test_enrolment_saves_normalisation_and_spots_and_logs_the_spot_distance(self):
+        with tempfile.TemporaryDirectory() as folder:
+            eng = new_engine(b2=self.b2, store=engine.ProfileStore(folder))
+            eng.frame_size = (1920, 1080)
+            eng.start_enrolment("Cy", "right", shots=3)
+            times, boxes, keypoints = stream(3, peak_elbows=[168, 171, 174])
+            run(eng, times, boxes, keypoints)
+            while eng.review():
+                eng.answer_review(True)
+            profile = engine.ProfileStore(folder).load("Cy")
+            self.assertEqual(profile.normalisation["shots"], 3)
+            self.assertEqual(len(profile.spots), 3)
+            scorer = eng.profile_scorer(profile)
+            self.assertAlmostEqual(scorer.normalisation["median"], profile.normalisation["median"])
+            near = run(eng, times[:len(shot_motion())] + 10, boxes[:len(shot_motion())], keypoints[:len(shot_motion())])
+            close = [e for e in near if e["type"] == "shot_scored"][0]["spot_distance"]
+            eng.set_profile(engine.Profile("Cy", "right", profile.references, spots=[[0.99, 0.0]] * 3))
+            far = run(eng, times[:len(shot_motion())] + 20, boxes[:len(shot_motion())], keypoints[:len(shot_motion())])
+            self.assertGreater([e for e in far if e["type"] == "shot_scored"][0]["spot_distance"], close)
+
+    def test_an_old_profile_loads_and_skips_the_spot_check(self):
+        with tempfile.TemporaryDirectory() as folder:
+            store = engine.ProfileStore(folder)
+            references = np.array([live.shot_window(*stream(1, peak_elbows=[170 + i])[::2], 1.55, "right")[0] for i in range(4)])
+            store.save(engine.Profile("Old", "right", references))
+            info = Path(folder) / "Old.json"
+            text = json.loads(info.read_text(encoding="utf-8"))
+            del text["normalisation"], text["spots"]
+            info.write_text(json.dumps(text), encoding="utf-8")
+            profile = store.load("Old")
+            self.assertIsNone(profile.normalisation)
+            eng = new_engine(b2=self.b2, store=store)
+            eng.frame_size = (1920, 1080)
+            times, boxes, keypoints = stream(1)
+            card = [e for e in run(eng, times, boxes, keypoints) if e["type"] == "shot_scored"][0]
+            self.assertNotIn("spot_distance", card)
 
     def test_enrolment_saves_and_reloads_a_profile(self):
         with tempfile.TemporaryDirectory() as folder:

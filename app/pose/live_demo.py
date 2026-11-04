@@ -146,11 +146,13 @@ def main():
                         help="detector input size (default: lite 960 for video files, 640 for webcam or stream; accurate 1280)")
     parser.add_argument("--profiles-dir", default=str(engine.PROFILES_DIR))
     parser.add_argument("--enrol-shots", type=int, default=live.ENROLMENT_SHOTS, help="shots in a new profile")
+    parser.add_argument("--score-norm", default="spread", choices=live.SCORE_NORMS,
+                        help="spread: enrolment median + spread; median: the earlier score, for comparison")
     args = parser.parse_args()
 
     source = engine.FrameSource(args.source)
     detector = engine.PoseDetector(args.model, imgsz=args.imgsz, live=not source.is_file)
-    eng = engine.Engine(detector=detector, store=engine.ProfileStore(args.profiles_dir))
+    eng = engine.Engine(detector=detector, store=engine.ProfileStore(args.profiles_dir), score_norm=args.score_norm)
     eng.prepare_profiles()
     print(f"Source: {args.source} ({source.fps:.0f} fps)  model: {detector.name} at {detector.imgsz} px  "
           f"profiles: {sorted(eng.profiles) or 'none'}")

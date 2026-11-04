@@ -13,6 +13,9 @@ UI-free, so the live demo, the dashboard and the tests share it.
   SPL under leave-one-player-out so a typical clean shot of an unseen player scores 80 and a typical
   medium synthetic fault 40. If the file is missing, it falls back to the percentile of the shot among
   the references' own distances. It measures repeatability of the player's own motion, never make/miss.
+  Score normalisation (``FormScorer(norm=...)``): "spread" divides the B2 distance by the enrolment median
+  + c robust SDs of the profile's leave-one-out distances, so a loosely repeated enrolment tolerates more;
+  "median" (r itself) is the earlier score, kept for comparison. Phase bars and identity always use r.
 - Identification (a suggestion only): nearest profile by *relative* B2 distance, so profiles with looser
   references are not favoured; "unknown player" above ``identity_threshold`` (the equal-error-rate
   threshold on the SPL folds, where rejecting a known player and accepting an unknown one are equally
@@ -42,6 +45,14 @@ ENROLMENT_SHOTS = 10
 MIN_PROFILE_SHOTS = 5               # enrolment goes on collecting while fewer shots than this remain
 OUTLIER_SDS = 3.0                   # enrolment outlier rule, see ``flag_outliers``
 OUTLIER_RULE = "B2 leave-one-out distance above median + 3 x 1.4826 x MAD of the enrolment shots"
+ROBUST_SD = 1.4826                  # MAD to standard deviation for normally distributed values
+SCORE_NORMS = ("spread", "median")  # see ``FormScorer``; "spread" is the default, "median" the earlier score
+SPREAD_CANDIDATES = (0, 1, 2)       # robust SDs added to the median; ``choose_spread`` picks one on SPL
+SPREAD_CLEAN_TOLERANCE = 3.0        # rule: nested SPL clean median stays within this of the 80 anchor ...
+SPREAD_MIN_FAULT_GAP = 25.0         # ... medium faults stay at least this far below clean ...
+SPREAD_MAX_ENROLMENT_SD = 7.0       # ... and the SD of the clean score across enrolment sets stays below this
+ENROLMENT_DRAWS = 15                # random enrolment sets per player for that SD
+SPOT_NEIGHBOUR = 3                  # a shot's spot is compared with its 3rd nearest enrolment shot
 PHASES = {"load": (-1.0, -0.45), "set": (-0.45, -0.1), "release": (-0.1, 0.05), "follow-through": (0.05, 0.31)}
 PHASE_FRAMES = {name: np.flatnonzero((GRID48 >= start) & (GRID48 < end)) for name, (start, end) in PHASES.items()}
 # After mirroring every player shoots with the right hand (COCO even indices are the right side).
@@ -89,11 +100,36 @@ def flag_outliers(b2, windows, sds=OUTLIER_SDS):
     """Enrolment shots far from the others: a shot is flagged when its leave-one-out B2 distance is above
     median + ``sds`` x 1.4826 x MAD (robust SDs), with the MAD floored at 1% of the median."""
     distances = leave_one_out_distances(b2, windows)
-    median = float(np.median(distances))
-    mad = max(float(np.median(np.abs(distances - median))), 0.01 * median)
-    limit = median + sds * 1.4826 * mad
-    return {"distances": distances.tolist(), "median": median, "mad": mad, "limit": limit,
+    stats = profile_normalisation(distances)
+    limit = stats["median"] + sds * ROBUST_SD * stats["mad"]
+    return {"distances": distances.tolist(), "median": stats["median"], "mad": stats["mad"], "limit": limit,
             "flagged": np.flatnonzero(distances > limit).tolist()}
+
+
+def profile_normalisation(distances):
+    """Median and spread (MAD, floored at 1% of the median) of a profile's leave-one-out B2 distances."""
+    distances = np.asarray(distances, float)
+    median = float(np.median(distances))
+    return {"median": median, "mad": max(float(np.median(np.abs(distances - median))), 0.01 * median),
+            "shots": int(len(distances))}
+
+
+def denominator(stats, c):
+    """What a B2 distance is divided by: the profile's median + c robust SDs."""
+    return stats["median"] + c * ROBUST_SD * stats["mad"]
+
+
+def shot_spot(keypoints, box, frame_size):
+    """Where a shot was taken in the frame: (hip x / frame width, half the log of box height / frame height),
+    from one frame's keypoints [17, 3] and box. Half, because a size change matters less than a sideways move."""
+    width, high = frame_size
+    return [float(np.mean(np.asarray(keypoints)[[11, 12], 0]) / width), float(0.5 * np.log((box[3] - box[1]) / high))]
+
+
+def spot_distance(spot, spots, neighbour=SPOT_NEIGHBOUR):
+    """Distance from a shot's spot to the ``neighbour``-th nearest of the enrolment spots."""
+    distances = np.sort(np.linalg.norm(np.asarray(spots, float) - np.asarray(spot, float), axis=1))
+    return float(distances[min(neighbour, len(distances)) - 1])
 
 
 def percentile_score(value, references):
@@ -106,9 +142,16 @@ def percentile_score(value, references):
 
 
 class FormScorer:
-    """Scores shots against one profile's normalised reference windows [k, 48, 17, 3]."""
+    """Scores shots against one profile's normalised reference windows [k, 48, 17, 3].
 
-    def __init__(self, references, b2=None, calibration="file"):
+    ``norm`` chooses the headline score: "spread" (default) or "median" (the earlier score). A calibration
+    without a mapping for "spread" scores by the median. ``normalisation`` is the profile's stored
+    ``profile_normalisation``; without one (older profiles) it is computed from the references.
+    """
+
+    def __init__(self, references, b2=None, calibration="file", norm="spread", normalisation=None):
+        if norm not in SCORE_NORMS:
+            raise ValueError(f"norm must be one of {SCORE_NORMS}")
         self.references = np.asarray(references, float)
         self.b2 = b2 or final_b2()
         self.knn = dense.raw_scorer("knn")
@@ -120,6 +163,11 @@ class FormScorer:
         self.loo_cells = self.cells(loo_maps)                                  # [k, phases, joints]
         self.loo_phases = np.nanmean(self.loo_cells, axis=2)                   # [k, phases]
         self.calibration = load_score_calibration() if calibration == "file" else calibration
+        self.normalisation = normalisation or profile_normalisation(self.loo_distances)
+        norms = (self.calibration or {}).get("norms", {})
+        self.norm = norm if norm in norms else "median"
+        self.score_entry = norms[self.norm] if self.norm in norms else (self.calibration or {}).get("overall")
+        self.divisor = denominator(self.normalisation, self.score_entry.get("spread_c", 0) if self.score_entry else 0)
 
     @staticmethod
     def cells(maps):
@@ -152,8 +200,7 @@ class FormScorer:
         relative = distance / self.typical_distance
         percentile = percentile_score(distance, self.loo_distances)
         if self.calibration:
-            overall = self.calibration["overall"]
-            score = calibrated(relative, (overall["slope"], overall["midpoint"]))
+            score = calibrated(distance / self.divisor, (self.score_entry["slope"], self.score_entry["midpoint"]))
             typical = np.median(self.loo_phases, axis=0)
             phases = {name: calibrated(phase_means[i] / typical[i], (self.calibration["phases"][name]["slope"],
                                                                      self.calibration["phases"][name]["midpoint"]))
@@ -170,6 +217,7 @@ class FormScorer:
         sentence = (f"{phase.capitalize()}: {label}" if z[phase_index, joint] >= QUIET_Z
                     else f"{phase.capitalize()}: close to your usual shots (largest difference: {label})")
         return {"distance": distance, "relative_distance": relative, "score": score,
+                "normalised_distance": distance / self.divisor, "score_norm": self.norm,
                 "score_method": "calibrated" if self.calibration else "percentile", "percentile_score": percentile,
                 "phases": phases,
                 "map": deviation, "top": {"phase": phase, "joint": int(joint), "name": JOINT_NAMES[joint],
@@ -226,7 +274,10 @@ def calibration_samples(condition="fixed", k=ENROLMENT_SHOTS, seed=evaluate.SEED
         scorer = FormScorer(protocol.references[:k], b2, calibration=None)
         table = protocol.info.reset_index(drop=True)[["base", "fault", "magnitude"]].copy()
         table["player"] = protocol.player
-        table["relative_distance"] = b2.score(protocol.queries, scorer.references) / scorer.typical_distance
+        distances = b2.score(protocol.queries, scorer.references)
+        table["relative_distance"] = distances / scorer.typical_distance
+        for c in SPREAD_CANDIDATES:
+            table[f"spread_{c}"] = distances / denominator(scorer.normalisation, c)
         cells = scorer.cells(scorer.knn.deviation_map(protocol.queries, scorer.references))
         table[list(PHASES)] = np.nanmean(cells, axis=2) / np.median(scorer.loo_phases, axis=0)
         table["level"] = [0 if f == "clean" else fault_level(f, m) for f, m in zip(table.fault, table.magnitude)]
@@ -286,15 +337,73 @@ def nested_report(samples):
             "phases_clean": {phase: summary(clean[f"score {phase}"]) for phase in PHASES}}
 
 
+def norm_samples(samples, c):
+    """A ``calibration_samples`` table whose relative distance is the one normalised with c robust SDs."""
+    return samples.assign(relative_distance=samples[f"spread_{c}"])
+
+
+def enrolment_stability(k=ENROLMENT_SHOTS, seed=evaluate.SEED, draws=ENROLMENT_DRAWS):
+    """How much a player's clean score depends on which shots were enrolled: for random enrolment sets of clean
+    shots (leave-one-player-out, fixed camera), the median normalised distance of the other shots per c."""
+    splits = json.loads(datasets.SPLITS.read_text(encoding="utf-8"))
+    spl = evaluate.load_spl()
+    rng, rows = np.random.default_rng(seed), []
+    for fold in splits["folds"]:
+        views, metadata = evaluate.training_data(fold["train"], spl, seed)
+        b2 = baselines.PCAMahalanobis(FINAL_COMPONENTS).fit(views, metadata)
+        protocol = evaluate.cached_protocol(fold["test"][0], "fixed", spl, seed)
+        clean = protocol.queries[(protocol.info.fault == "clean").to_numpy()]
+        for draw in range(draws):
+            order = rng.permutation(len(clean))
+            references, queries = clean[order[:k]], clean[order[k:]]
+            stats = profile_normalisation(leave_one_out_distances(b2, references))
+            distances = b2.score(queries, references)
+            rows.append({"player": protocol.player, "draw": draw,
+                         **{f"spread_{c}": float(np.median(distances) / denominator(stats, c)) for c in SPREAD_CANDIDATES}})
+    return pd.DataFrame(rows)
+
+
+def choose_spread(checks):
+    """The largest c whose ``checks`` row (clean, medium, enrolment_sd) passes the rule; c = 0 is the fallback."""
+    passing = [c for c, row in sorted(checks.items())
+               if abs(row["clean"] - ANCHOR_CLEAN) <= SPREAD_CLEAN_TOLERANCE
+               and row["clean"] - row["medium"] >= SPREAD_MIN_FAULT_GAP and row["enrolment_sd"] <= SPREAD_MAX_ENROLMENT_SD]
+    return max(passing, default=0)
+
+
+def spread_checks(fixed, stability):
+    """The rule's numbers for every candidate c, from fixed-camera samples and ``enrolment_stability``."""
+    checks = {}
+    for c in SPREAD_CANDIDATES:
+        samples = norm_samples(fixed, c)
+        report, entry = nested_report(samples), fit_mapping(samples)["overall"]
+        scores = stability.assign(score=score_rows(stability[f"spread_{c}"], entry))
+        checks[c] = {"clean": report["clean"]["median"], "medium": report["medium_faults"]["median"],
+                     "largest": report["largest_faults"]["median"],
+                     "enrolment_sd": float(scores.groupby("player").score.std().mean())}
+    return checks
+
+
 def fit_score_calibration(k=ENROLMENT_SHOTS, write=True, log=print):
     """Fit the score mapping on SPL under leave-one-player-out and save data/pose/score_calibration.json."""
     fixed, random = calibration_samples("fixed", k, log=log), calibration_samples("random", k, log=log)
     mapping = fit_mapping(fixed)
+    checks = spread_checks(fixed, enrolment_stability(k))
+    c = choose_spread(checks)
+    spread = norm_samples(fixed, c)
+    norms = {"median": {**mapping["overall"], "spread_c": 0},
+             "spread": {**fit_mapping(spread)["overall"], "spread_c": c}}
     result = {"method": "logistic in log relative distance: score = 100 / (1 + exp(slope x (log r - midpoint)))",
               "relative_distance": "B2 distance to the references / median leave-one-out distance of the references",
               "anchors": {"typical clean shot": ANCHOR_CLEAN, "typical medium fault": ANCHOR_FAULT,
                           "medium fault": "magnitude levels 2-3 of 4", "typical": "mean of per-player medians"},
               **mapping,
+              "norms": norms,
+              "spread": {"denominator": f"median + c x {ROBUST_SD} x MAD of the profile's leave-one-out distances",
+                         "c": c, "candidates": {str(key): value for key, value in checks.items()},
+                         "rule": f"largest c with nested clean median within {SPREAD_CLEAN_TOLERANCE:g} of {ANCHOR_CLEAN:g}, "
+                                 f"medium faults at least {SPREAD_MIN_FAULT_GAP:g} below clean, and SD of the clean score "
+                                 f"across enrolment sets at most {SPREAD_MAX_ENROLMENT_SD:g}"},
               "source": {"data": f"SPL Open Data 3D free throws, commit {SPL_COMMIT}, 2D virtual views",
                          "scheme": "leave-one-player-out: unseen players' shots against their own references",
                          "players": int(fixed.player.nunique()), "references": k, "components": FINAL_COMPONENTS,
@@ -303,7 +412,9 @@ def fit_score_calibration(k=ENROLMENT_SHOTS, write=True, log=print):
               "date": time.strftime("%Y-%m-%d"),
               "note": "A consistency score: how close a shot is to the player's own references. It is not a make/miss "
                       "probability and does not predict made shots.",
-              "report_fixed_camera_nested": nested_report(fixed), "report_random_camera_nested": nested_report(random)}
+              "report_fixed_camera_nested": nested_report(fixed), "report_random_camera_nested": nested_report(random),
+              "report_spread_fixed_camera_nested": nested_report(spread),
+              "report_spread_random_camera_nested": nested_report(norm_samples(random, c))}
     if write:
         CALIBRATION_JSON.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
     return result

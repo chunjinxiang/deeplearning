@@ -258,14 +258,16 @@ class Profile:
     hand: str                                   # shooting hand: "right" or "left"
     references: np.ndarray                      # normalised reference windows [k, 48, 17, 3]
     review: dict = None                         # enrolment review decisions
+    normalisation: dict = None                  # median and spread of the leave-one-out B2 distances
+    spots: list = None                          # where each reference was taken in the frame (``live.shot_spot``)
 
 
 PROFILES_DIR = extract.ROOT / "outputs/pose/profiles"
 
 
 class ProfileStore:
-    """Player profiles as <name>.json (name, shooting hand, when, model, review decisions) + <name>.npz
-    (reference windows)."""
+    """Player profiles as <name>.json (name, shooting hand, when, model, review decisions, distance
+    normalisation, enrolment spots) + <name>.npz (reference windows)."""
 
     def __init__(self, folder=PROFILES_DIR):
         self.folder = Path(folder)
@@ -282,7 +284,8 @@ class ProfileStore:
         stem.with_suffix(".json").write_text(json.dumps(
             {"name": profile.name, "hand": profile.hand, "references": int(len(profile.references)),
              "created": time.strftime("%Y-%m-%d %H:%M:%S"), "score_model": f"B2 ({live.FINAL_COMPONENTS} components)",
-             "map_model": "B5-kNN", "review": profile.review}, indent=1) + "\n", encoding="utf-8")
+             "map_model": "B5-kNN", "review": profile.review, "normalisation": profile.normalisation,
+             "spots": profile.spots}, indent=1) + "\n", encoding="utf-8")
         return stem
 
     def load(self, name):
@@ -290,7 +293,7 @@ class ProfileStore:
         stem = self.folder / self.slug(name)
         info = json.loads(stem.with_suffix(".json").read_text(encoding="utf-8"))
         return Profile(info["name"], info["hand"], np.load(stem.with_suffix(".npz"))["references"].astype(float),
-                       info.get("review"))
+                       info.get("review"), info.get("normalisation"), info.get("spots"))
 
     def load_all(self):
         import json
@@ -309,9 +312,10 @@ class Result:
 class Engine:
     """Frames -> overlay + events. ``detector`` may be None when detections are passed to ``update``."""
 
-    def __init__(self, detector=None, b2=None, store=None, identity_threshold=None):
+    def __init__(self, detector=None, b2=None, store=None, identity_threshold=None, score_norm="spread"):
         self.detector = detector
         self.b2 = b2
+        self.score_norm = score_norm                   # ``live.FormScorer``: "spread", or "median" to compare
         self.tracker = StreamTracker()
         self.releases = ReleaseDetector()
         self.profile, self.scorer = None, None
@@ -347,7 +351,8 @@ class Engine:
 
     def profile_scorer(self, profile):
         if profile.name not in self.scorers or self.scorers[profile.name].references.shape != profile.references.shape:
-            self.scorers[profile.name] = live.FormScorer(profile.references, self.final_b2())
+            self.scorers[profile.name] = live.FormScorer(profile.references, self.final_b2(), norm=self.score_norm,
+                                                         normalisation=profile.normalisation)
         return self.scorers[profile.name]
 
     def prepare_profiles(self):
@@ -384,7 +389,7 @@ class Engine:
                           "flagged": [], "log": [], "outliers": None}
         return {"type": "enrolment_started", "name": name, "hand": hand, "shots": shots}
 
-    def enrol(self, window, reason, found):
+    def enrol(self, window, reason, found, spot=None):
         """Queue a detected shot for review; the live video keeps running meanwhile."""
         enrolment = self.enrolment
         if enrolment["stage"] != "collect":
@@ -395,7 +400,7 @@ class Engine:
         if window is None:
             record["decision"] = f"unusable: {reason}"
             return [{"type": "shot_skipped", "reason": reason}]
-        enrolment["queue"].append({"record": record, "window": window})
+        enrolment["queue"].append({"record": record, "window": window, "spot": spot})
         return [{"type": "enrolment_candidate", "number": record["number"], "time": found["time"],
                  "queued": len(enrolment["queue"])}]
 
@@ -480,8 +485,11 @@ class Engine:
         enrolment = self.enrolment
         review = {"rule": live.OUTLIER_RULE, "median": enrolment["outliers"]["median"],
                   "limit": enrolment["outliers"]["limit"], "shots": enrolment["log"]}
-        profile = Profile(enrolment["name"], enrolment["hand"],
-                          np.array([item["window"] for item in enrolment["accepted"]]), review)
+        windows = np.array([item["window"] for item in enrolment["accepted"]])
+        spots = [item["spot"] for item in enrolment["accepted"]]
+        profile = Profile(enrolment["name"], enrolment["hand"], windows, review,
+                          live.profile_normalisation(live.leave_one_out_distances(self.final_b2(), windows)),
+                          None if any(spot is None for spot in spots) else spots)
         path = self.store.save(profile)
         self.profiles[profile.name] = profile
         self.scorers.pop(profile.name, None)
@@ -681,7 +689,7 @@ class Engine:
                 self.last_release_time = found["time"]
                 events.append({"type": "release", "time": found["time"], "side": found["side"],
                                "track": self.shooter, "elbow": found["elbow"]})
-                events += self.on_release(found, times, track_keypoints, wall)
+                events += self.on_release(found, times, track_boxes, track_keypoints, wall)
         return Result(self.overlay(), events)
 
     def shooting_side(self):
@@ -690,10 +698,18 @@ class Engine:
             return self.enrolment["hand"]
         return self.profile.hand if self.profile else None
 
-    def on_release(self, found, times, keypoints, wall):
+    def shot_spot(self, found, times, boxes, keypoints):
+        """Where the release happened in the frame, or None when the frame size is unknown."""
+        if self.frame_size is None:
+            return None
+        index = int(np.argmin(np.abs(times - found["time"])))
+        return live.shot_spot(keypoints[index], boxes[index], self.frame_size)
+
+    def on_release(self, found, times, boxes, keypoints, wall):
         """Enrol, identify and score, or report the shot as unscored."""
+        spot = self.shot_spot(found, times, boxes, keypoints)
         if self.enrolment:
-            return self.enrol(*live.shot_window(times, keypoints, found["time"], self.enrolment["hand"]), found)
+            return self.enrol(*live.shot_window(times, keypoints, found["time"], self.enrolment["hand"]), found, spot)
         hand = self.profile.hand if self.profile else found["side"]
         window, reason = live.shot_window(times, keypoints, found["time"], hand)
         if window is None:
@@ -701,13 +717,15 @@ class Engine:
         if self.scorer is None:
             events = [{"type": "shot_unscored", "reason": "no active profile (press E to enrol, P to choose)"}]
         else:
-            events = [self.scored(self.profile, self.scorer, window, found, wall)]
+            events = [self.scored(self.profile, self.scorer, window, found, wall, spot)]
         return events + self.suggest(found, times, keypoints)
 
-    def scored(self, profile, scorer, window, found, wall):
+    def scored(self, profile, scorer, window, found, wall, spot=None):
         tic = time.perf_counter()
         card = scorer.score(window)
         compute = time.perf_counter() - tic
+        if spot is not None and profile.spots:
+            card["spot_distance"] = live.spot_distance(spot, profile.spots)     # logged; not a reliability flag
         release_wall = next((w for s, w in self.stream_wall if s >= found["time"]), wall)
         card.update({"player": profile.name, "hand": profile.hand, "release_time": found["time"],
                      "track": self.shooter, "compute_ms": 1000 * compute, "stream_delay_s": self.now - found["time"],
