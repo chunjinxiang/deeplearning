@@ -153,6 +153,13 @@ def main(device="cuda:0"):
     index = index[columns].sort_values(["video_id", "detected_release_frame"])
     index.round({"hue_confidence": 3, "torso_h": 1}).to_csv(INDEX_CSV, index=False, lineterminator="\n")
 
+    build_sequences(index)
+    review_sheet(index.assign(video_path="videos/" + index.video_id))
+    print(pd.crosstab([index.recording_id, index.player_id], index.status, margins=True))
+
+
+def build_sequences(index):
+    """Windows of the usable mined shots. The shooting hand comes from the shot's hue-based player, which is unconfirmed."""
     sequences, rows, rejected = [], [], []
     for shot in index[index.status == "ok"].itertuples():
         sequence, info = datasets.own_sequence(shot, keypoints_dir=KEYPOINTS_DIR)
@@ -164,11 +171,11 @@ def main(device="cuda:0"):
                      "hue_confidence": shot.hue_confidence, "video_id": shot.video_id, **info})
     datasets.save(SEQUENCES, np.array(sequences), pd.DataFrame(rows))
     extract.log(f"sequences: {len(sequences)} kept, {len(rejected)} rejected {rejected}", OUT_DIR)
-    review_sheet(index.assign(video_path="videos/" + index.video_id))
-    print(pd.crosstab([index.recording_id, index.player_id], index.status, margins=True))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--device", default="cuda:0")
-    main(parser.parse_args().device)
+    parser.add_argument("--sequences-only", action="store_true", help="rebuild the windows from the saved index")
+    arguments = parser.parse_args()
+    build_sequences(pd.read_csv(INDEX_CSV)) if arguments.sequences_only else main(arguments.device)

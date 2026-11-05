@@ -58,7 +58,7 @@ def own_sequence(shot, offset=OWN_RELEASE_OFFSET, keypoints_dir=KEYPOINTS):
         return None, "no confirmed player_id"
     data = np.load(keypoints_dir / f"{shot.shot_uid}.npz")
     frames, times = data["frame_indices"], data["times"]
-    found = release.own_shot_release(frames, times, data["keypoints"], shot.start_frame, shot.end_frame)
+    found = release.own_shot_release(frames, times, data["keypoints"], shot.start_frame, shot.end_frame, side=hand)
     if not found.found:
         return None, f"no release: {found.reason}"
     index = int(np.clip(found.frame + offset, 0, len(frames) - 1))
@@ -136,6 +136,18 @@ def fold_rows(metadata, fold, part):
     return np.flatnonzero(metadata.participant.isin(fold[part]).to_numpy())
 
 
+def rebuild_own():
+    """Rebuild only own_2d.npz, keeping the first earlier version as own_2d_wristrule.npz. SPL and the splits stay."""
+    path, before = SEQUENCES / "own_2d.npz", SEQUENCES / "own_2d_wristrule.npz"
+    if not before.is_file():
+        path.replace(before)
+    own_seq, own_meta, own_rejected = build_own()
+    save(path, own_seq, own_meta)
+    print(f"Own: {own_seq.shape} kept, {len(own_rejected)} rejected")
+    if len(own_rejected):
+        print(own_rejected.to_string(index=False))
+
+
 def main():
     SEQUENCES.mkdir(parents=True, exist_ok=True)
     spl_seq, spl_meta, spl_rejected = build_spl()
@@ -153,5 +165,6 @@ def main():
 
 
 if __name__ == "__main__":
-    argparse.ArgumentParser(description=__doc__).parse_args()
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--own-only", action="store_true", help="rebuild own_2d.npz only")
+    rebuild_own() if parser.parse_args().own_only else main()

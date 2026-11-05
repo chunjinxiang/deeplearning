@@ -1,0 +1,295 @@
+{
+ "known_hand": {
+  "windows": {
+   "adaptation_shots": 100,
+   "shots_with_a_new_release": 11,
+   "shift_frames": {
+    "median": -1.0,
+    "smallest": -25.0,
+    "largest": 1.0
+   },
+   "by_player": {
+    "red": 10,
+    "navy": 1
+   },
+   "lost_shots": [],
+   "gained_shots": [],
+   "lost_adaptation_shots": []
+  },
+  "b2_own_footage": {
+   "before": {
+    "mean_auc": 0.535402027175104,
+    "players": {
+     "01 navy": {
+      "r": 3.2509667270003524,
+      "mean_auc": 0.5042
+     },
+     "01 red": {
+      "r": 1.6457881478129244,
+      "mean_auc": 0.5811111111111111
+     },
+     "02 red": {
+      "r": 1.102658934035232,
+      "mean_auc": 0.5208949704142012
+     }
+    }
+   },
+   "after": {
+    "mean_auc": 0.5371023449484987,
+    "players": {
+     "01 navy": {
+      "r": 3.141439551310822,
+      "mean_auc": 0.508
+     },
+     "01 red": {
+      "r": 1.6457881478129244,
+      "mean_auc": 0.5855555555555556
+     },
+     "02 red": {
+      "r": 1.2504590936117814,
+      "mean_auc": 0.5177514792899408
+     }
+    },
+    "later_shots": {
+     "01 navy": 25,
+     "01 red": 15,
+     "02 red": 26
+    }
+   }
+  },
+  "score_eval": {
+   "before": {
+    "01 navy": {
+     "later_shots": 25,
+     "median_score": 5.997140978509971,
+     "faults": {
+      "elbow_flare|1": {
+       "paired_drop": -0.10203488434419405,
+       "auc": 0.4768
+      },
+      "elbow_flare|2": {
+       "paired_drop": -0.15775607960441373,
+       "auc": 0.4704
+      },
+      "elbow_flare|3": {
+       "paired_drop": -0.160469146133559,
+       "auc": 0.4704
+      },
+      "elbow_flare|4": {
+       "paired_drop": -0.13297819001831357,
+       "auc": 0.4736
+      },
+      "short_follow_through|1": {
+       "paired_drop": 0.03924730483414107,
+       "auc": 0.5184
+      },
+      "short_follow_through|2": {
+       "paired_drop": 0.22044035948416862,
+       "auc": 0.5264
+      },
+      "short_follow_through|3": {
+       "paired_drop": 0.5435958572967028,
+       "auc": 0.544
+      },
+      "short_follow_through|4": {
+       "paired_drop": 0.8646588043395376,
+       "auc": 0.5536
+      }
+     }
+    },
+    "01 red": {
+     "later_shots": 15,
+     "median_score": 45.151870897104295,
+     "faults": {
+      "elbow_flare|1": {
+       "paired_drop": 1.1704319594127384,
+       "auc": 0.5466666666666666
+      },
+      "elbow_flare|2": {
+       "paired_drop": 2.4710786721102522,
+       "auc": 0.5733333333333334
+      },
+      "elbow_flare|3": {
+       "paired_drop": 3.855072484928094,
+       "auc": 0.6
+      },
+      "elbow_flare|4": {
+       "paired_drop": 5.28117875194954,
+       "auc": 0.64
+      },
+      "short_follow_through|1": {
+       "paired_drop": 0.7937225843930591,
+       "auc": 0.5466666666666666
+      },
+      "short_follow_through|2": {
+       "paired_drop": 1.7790562846821842,
+       "auc": 0.5688888888888889
+      },
+      "short_follow_through|3": {
+       "paired_drop": 2.9588210382468247,
+       "auc": 0.5822222222222222
+      },
+      "short_follow_through|4": {
+       "paired_drop": 4.145373384246817,
+       "auc": 0.5911111111111111
+      }
+     }
+    },
+    "02 red": {
+     "later_shots": 26,
+     "median_score": 82.22725446713235,
+     "faults": {
+      "elbow_flare|1": {
+       "paired_drop": -0.04125690380997682,
+       "auc": 0.4985207100591716
+      },
+      "elbow_flare|2": {
+       "paired_drop": 0.03527795838837733,
+       "auc": 0.5044378698224852
+      },
+      "elbow_flare|3": {
+       "paired_drop": 0.20177372211150413,
+       "auc": 0.5133136094674556
+      },
+      "elbow_flare|4": {
+       "paired_drop": 0.4761321355984087,
+       "auc": 0.5251479289940828
+      },
+      "short_follow_through|1": {
+       "paired_drop": 0.09279364470441465,
+       "auc": 0.514792899408284
+      },
+      "short_follow_through|2": {
+       "paired_drop": 0.29506900901784583,
+       "auc": 0.5266272189349113
+      },
+      "short_follow_through|3": {
+       "paired_drop": 0.6321716564269906,
+       "auc": 0.5369822485207101
+      },
+      "short_follow_through|4": {
+       "paired_drop": 1.0132987276160392,
+       "auc": 0.5473372781065089
+      }
+     }
+    }
+   },
+   "after": {
+    "01 navy": {
+     "later_shots": 25,
+     "median_score": 6.175713524075896,
+     "faults": {
+      "elbow_flare|1": {
+       "paired_drop": -0.1552487876829609,
+       "auc": 0.4768
+      },
+      "elbow_flare|2": {
+       "paired_drop": -0.198862164021973,
+       "auc": 0.4736
+      },
+      "elbow_flare|3": {
+       "paired_drop": -0.1729659026248882,
+       "auc": 0.472
+      },
+      "elbow_flare|4": {
+       "paired_drop": -0.13184410187230444,
+       "auc": 0.4784
+      },
+      "short_follow_through|1": {
+       "paired_drop": 0.11963676576460092,
+       "auc": 0.5216
+      },
+      "short_follow_through|2": {
+       "paired_drop": 0.33334498121064104,
+       "auc": 0.5328
+      },
+      "short_follow_through|3": {
+       "paired_drop": 0.6111220062809268,
+       "auc": 0.544
+      },
+      "short_follow_through|4": {
+       "paired_drop": 0.9683103124305799,
+       "auc": 0.5648
+      }
+     }
+    },
+    "01 red": {
+     "later_shots": 15,
+     "median_score": 45.151870897104295,
+     "faults": {
+      "elbow_flare|1": {
+       "paired_drop": 1.1704319594127384,
+       "auc": 0.5555555555555556
+      },
+      "elbow_flare|2": {
+       "paired_drop": 2.4710786721102522,
+       "auc": 0.5822222222222222
+      },
+      "elbow_flare|3": {
+       "paired_drop": 3.946693355731753,
+       "auc": 0.5866666666666667
+      },
+      "elbow_flare|4": {
+       "paired_drop": 5.59337787951258,
+       "auc": 0.6533333333333333
+      },
+      "short_follow_through|1": {
+       "paired_drop": 0.8349771594529969,
+       "auc": 0.5555555555555556
+      },
+      "short_follow_through|2": {
+       "paired_drop": 2.104513063626925,
+       "auc": 0.5777777777777777
+      },
+      "short_follow_through|3": {
+       "paired_drop": 3.5622238905013717,
+       "auc": 0.5777777777777777
+      },
+      "short_follow_through|4": {
+       "paired_drop": 5.129589413954093,
+       "auc": 0.5955555555555555
+      }
+     }
+    },
+    "02 red": {
+     "later_shots": 26,
+     "median_score": 77.56555719174435,
+     "faults": {
+      "elbow_flare|1": {
+       "paired_drop": -0.015177578492625798,
+       "auc": 0.49556213017751477
+      },
+      "elbow_flare|2": {
+       "paired_drop": 0.05919840365865525,
+       "auc": 0.5059171597633136
+      },
+      "elbow_flare|3": {
+       "paired_drop": 0.241118488056431,
+       "auc": 0.5118343195266272
+      },
+      "elbow_flare|4": {
+       "paired_drop": 0.49506311846606543,
+       "auc": 0.5177514792899408
+      },
+      "short_follow_through|1": {
+       "paired_drop": 0.11881745994308801,
+       "auc": 0.5162721893491125
+      },
+      "short_follow_through|2": {
+       "paired_drop": 0.3511438064212058,
+       "auc": 0.522189349112426
+      },
+      "short_follow_through|3": {
+       "paired_drop": 0.6826328651831446,
+       "auc": 0.5310650887573964
+      },
+      "short_follow_through|4": {
+       "paired_drop": 1.0150762339613735,
+       "auc": 0.5414201183431953
+      }
+     }
+    }
+   }
+  }
+ }
+}

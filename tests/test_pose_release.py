@@ -130,6 +130,17 @@ class OwnShotReleaseTests(unittest.TestCase):
         keypoints[..., 2] = 0.1                                           # nothing confident
         self.assertFalse(release.own_shot_release(frames, frames / FPS, keypoints, 140, 150).found)
 
+    def test_a_known_side_overrides_the_wrist_that_rises_highest(self):
+        points = arm_motion()
+        keypoints = np.concatenate([np.stack([points[..., 1] * 100, 800 - points[..., 2] * 100], axis=-1),
+                                    np.ones((T, 17, 1))], axis=-1)
+        frames = np.arange(100, 100 + T)
+        free = release.own_shot_release(frames, frames / FPS, keypoints, 140, 150)
+        self.assertEqual(release.own_shot_release(frames, frames / FPS, keypoints, 140, 150, side=free.hand).frame, free.frame)
+        other = "left" if free.hand == "right" else "right"
+        forced = release.own_shot_release(frames, frames / FPS, keypoints, 140, 150, side=other)
+        self.assertTrue(not forced.found or forced.hand == other)
+
 
 if __name__ == "__main__":
     unittest.main()
