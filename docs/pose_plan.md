@@ -72,6 +72,11 @@ B5-kNN-lifted 0.630 / 0.578, below B2-2D for 5 of 5 players on both cameras. The
 **Final decision (task 10b): the task 10 freeze is final.** B2 (2D, PCA + Mahalanobis) gives the
 score and B5-kNN (2D, dense per-token kNN) gives the deviation map. No 3D lifting in the final system.
 
+**Final pose modelling decision.** B2 scores consistency; B5-kNN gives the deviation map; both work on
+2D keypoints. The 3D lifter failed because it shrinks the faults it should reveal: the lifted change
+between a faulted and a clean shot was about 47% of the true 3D change for elbow flare and guide-hand
+push (61% short follow-through, 72% timing shift), so lifted scores lost to B2-2D for every player.
+
 ## Remaining tasks (in order)
 
 Decision after task 9: all deep models so far learned without seeing a fault, and better features
@@ -84,14 +89,174 @@ brought forward. Own-footage adaptation and Basketball-51 pre-training are postp
     the score and B5-kNN for the map.
 10b. Data-scaling and 3D oracle checks (above), then the owner's decision from the table. Done:
     one time-boxed lifter test; the ADOPT rule failed, so the task 10 freeze is final.
-12. Live webcam pipeline.
-13. Tuning + Lite distillation.
+
+Remaining pose tasks (after the final modelling decision):
+
+11. Live pipeline with click-to-select: webcam or video at real speed, streaming ball-free release
+    detection, B2 score and B5-kNN deviation map against the player's enrolled profile (`app/pose/`).
+    Done.
+11b. Make the live pipeline robust for the demo: re-acquire the clicked player by torso colour,
+    reviewed enrolment (10 shots, Y/N, outlier flags), consistency score calibrated on SPL
+    (`data/pose/score_calibration.json`), identity as a suggestion only, Lite input 960 px for video
+    files and 640 px for the webcam. Done.
+11c. Make the score meaningful on real footage. Done, in part: see "Task 11c result" below.
+10d. Fine-tune a pretrained skeleton backbone (MotionBERT), time box about 2 days. Done: recorded as an
+    ablation, see "Task 10d result" below.
+10e. Combine models to beat B2 (middle layers, score fusion, view-augmented enrolment), time box 1.5 days.
+    Done: no combination qualifies, all recorded as ablations, see "Task 10e result" below.
+12. Distil yolo11x-pose into a fine-tuned yolo11n-pose for the Lite live model. Done: the student with
+    TrackID3x3 frames qualifies and is now Lite, see "Task 12 result" below.
+13. (Optional) temporal keypoint refiner.
 14. `pose_03` final evaluation.
 15. Rehab scalability.
-16. ONNX export + app integration.
+16. ONNX export and dashboard integration.
 
 Postponed: pre-training + own-footage adaptation, Basketball-51 pre-training ablation.
 Tier 3 if ahead: phone camera.
+
+## Task 11c result (`data/pose/score_diagnosis.json`, `data/pose/live_score_eval.json`)
+
+- The score was already relative to each profile, so the gap to SPL was not a scale problem. With 10 references
+  spread over the session, real shots match SPL (r about 1.0); with the first 10 they do not (1.21-2.65).
+- Main explanation: shooting spot and view. Keypoint noise, confidence, height alone and release timing were
+  ruled out. The spot measure predicts r only weakly per shot, so there is no on-screen warning.
+- The score now divides by the enrolment median + 1 robust SD (`--score-norm median` keeps the earlier score).
+  SPL stays at clean 80, medium faults 46. Later real shots: 5 / 38 / 72 before, 6 / 45 / 82 after.
+- **Open problem for `pose_03`:** the own-footage target "injected 2D faults still flagged" is not met.
+  On later real shots the 2D faults drop the score by at most about 5 points (AUC 0.47-0.64), against 42-60
+  points at the same sizes on SPL. Normal variation in multi-spot practice is about as large as the faults.
+  Fixing this would reopen the modelling freeze, so it needs its own decision.
+
+## Task 10d result (`pose_02` section 6.2, `data/pose/motionbert_generalisation.json`, `data/pose/motionbert_fault_retention.json`)
+
+**Question.** Does a backbone pretrained on large-scale motion data give features that are less sensitive to viewing
+angle while staying sensitive to form faults? The answer here is no: its 3D output is much better than our lifter's,
+but the score is not less sensitive to view.
+
+**Rule, fixed before any result.** MotionBERT becomes a selectable "Deep" scorer only if it is within 0.02 of B2 on SPL
+random cameras, and either has a higher fault AUC than B2 at each of 20, 30 and 45 degrees or a higher fault AUC on own
+footage. The app's default does not change either way.
+
+**Result: it fails both parts, so it is an ablation.** There is no `--scorer motionbert` flag, and B2 stays the default.
+
+| Check, best variant (frozen, B2 on its 3D output) | MotionBERT | B2 | Needs |
+|---|---|---|---|
+| SPL random cameras, mean AUC | 0.733 | 0.765 | at least 0.745 |
+| SPL fixed camera, mean AUC | 0.839 | 0.830 | not in the rule |
+| Fault AUC at 20 / 30 / 45 degrees | 0.811 / 0.772 / 0.721 | 0.828 / 0.791 / 0.740 | above B2 at each |
+| Clean r at 20 / 30 / 45 degrees | 1.81 / 2.45 / 3.47 | 1.66 / 2.20 / 2.98 | not in the rule |
+| Own-footage fault AUC | 0.523 | 0.535 | above B2 |
+
+- **Fine-tuning did not help.** On random cameras the best fine-tuned variant is `mb-masked` pooled at 0.713, against 0.733
+  for frozen, and it was the most view-sensitive MotionBERT variant tested. `mb-lift-canonical`, an addition aimed at the
+  view question, reached 0.671 at best. One seed only, as no variant beat the best frozen one.
+- **The 3D output beats our lifter.** On leave-one-fault-type-out queries, frozen scores 0.823 fixed and 0.721 random,
+  against 0.728 and 0.657 for the lifter and 0.809 and 0.744 for B2.
+- **The 47-72% quoted for the lifter in task 10b overstates what it keeps.** That measure averages over all joints, so
+  jitter on every joint counts as kept fault. On the fault's own joints the lifter keeps 22-26% of arm faults and 67% of
+  timing shift, and frozen MotionBERT keeps 73-83%. Reduced knee bend cannot be read this way, because root-relative
+  coordinates remove most of it; on the all-joints measure frozen keeps 39% and the lifter 103%.
+- **Own footage does not separate the models.** The difference from B2 is -0.012 (CI -0.037 to 0.003) on 66 later shots
+  from 3 recordings, and both are close to chance. The open problem from task 11c stays open.
+- **Localisation does not replace B5-kNN.** On random cameras frozen dense has a joint hit of 0.47, against 0.69 for B5-kNN.
+- **Latency is not the obstacle.** One 48-frame window takes 6.3 ms on GPU and 38.3 ms on CPU, plus 0.1 ms for the adapter.
+
+## Task 10e result (`pose_02` section 6.3, `data/pose/combined_models.json`)
+
+**Rule, fixed before any result.** A combination counts as better than B2 only if the CI of its own-footage difference
+from live B2 is not entirely below 0, and either it is at least 0.01 above B2 on SPL random cameras (leave-one-fault-type-
+out) or at least 0.03 above B2's fault AUC at 30 and 45 degrees, in both directions of the turn.
+
+**Result: no combination qualifies, so all are ablations.** There is no new app flag, and B2 stays the default.
+
+| Model | LOFO random (needs 0.754) | +30 / +45 (needs 0.821 / 0.770) | -30 / -45 (needs 0.810 / 0.760) | Own AUC | CI of difference from B2 |
+|---|---|---|---|---|---|
+| B2 | 0.744 | 0.791 / 0.740 | 0.780 / 0.730 | 0.537 | |
+| Block 1 alone | **0.766** | 0.816 / 0.765 | **0.825 / 0.776** | 0.520 | -0.038 to -0.007 |
+| B2 + block 1, equal | **0.763** | 0.808 / 0.756 | 0.804 / 0.752 | 0.526 | -0.028 to -0.001 |
+| B2 + block 1, validation weight | **0.760** | 0.804 / 0.753 | 0.800 / 0.749 | 0.525 | -0.027 to -0.003 |
+| B2 + 3D output, equal | 0.734 | 0.787 / 0.739 | 0.780 / 0.734 | 0.531 | -0.022 to 0.008 |
+| B2 + 3D output, validation weight | 0.743 | 0.793 / 0.744 | 0.785 / 0.738 | 0.530 | -0.023 to 0.002 |
+| Views, best on SPL (`nearest`) | 0.722 | 0.797 / 0.748 | 0.785 / 0.732 | 0.541 | -0.013 to 0.022 |
+| Views, `min` | 0.744 | 0.795 / 0.747 | 0.784 / 0.731 | 0.537 | -0.002 to 0.000 |
+
+- **Known hand.** Offline own windows now use the player's hand. 11 of 100 shots get a new release (median -1 frame,
+  once -25), none is lost, and B2's own-footage AUC moves from 0.535 to 0.537. The task 10d own-footage numbers above
+  used the earlier windows. `data/pose/score_diagnosis.json` stays as the record of task 11c.
+- **Block 1, the first MotionBERT layer, is the one real gain, on SPL view shift only.** All 5 players gain at 30 and 45
+  degrees, both directions, with the CI above 0 even with players resampled. Its LOFO gain does not hold up the same
+  way: P0003 gains 0.102, and without them the mean gain is 0.002. On own footage it is below B2.
+- **A close call.** Against B2 fitted on the same 5 folds (own AUC 0.532), B2 + block 1 at equal weights has a CI of -0.013
+  to 0.001, which would pass. The rule was fixed on live B2 before the result, so this does not change the decision.
+- **MotionBERT flattens depth for a shooter seen from behind.** The shooting wrist is on average 0.72 torso lengths in
+  front of the hips, and MotionBERT puts it at 0.06. Views rendered from it are barely closer to the true view than no
+  rendering. Rendered from the true 3D, `min` reaches 0.808 / 0.770 and 0.805 / 0.763, so a better lifter would help,
+  but not by a large margin. Views do not absorb faults.
+- **The open problem from task 11c stays open.** Every model is near chance on own footage (0.52-0.54), so a gain on
+  SPL's virtual cameras does not reach it. The recording-session test remains the final check.
+
+## Task 12 result (`pose_02` section 7, `data/pose/distill_results.json`, `data/pose/live_replay_12.json`)
+
+**Decision:** `own+trackid` (960 px) is the app's Lite model, and stock yolo11n-pose stays behind `--model lite-stock`. `own` is an ablation. Weights are not committed: `distill-own-trackid-960.pt`, sha256 `2aff9b54a2db6395d6a26c51e9265cd0cb29f23d5b773e0ba7f07237044df856`. Without the file the app warns and uses stock.
+
+| Check, fixed before any result | Stock | `own` | `own+trackid` |
+|---|---|---|---|
+| PCK at 0.1 on TrackID3x3 test, mean of Indoor and Outdoor | 0.162 | 0.158 | 0.605 |
+| Paired CI of the difference, images (2 s blocks) | | -0.008 to +0.001 (-0.024 to +0.018): **fails** | +0.437 to +0.449 (+0.417 to +0.472) |
+| Click recall, 960 px on the 1080p clip, 3 runs | 9, 9, 9 | 14, 14, 14 | 13, 13, 13 |
+| FPS | 30.0 | 30.0 | 30.0 |
+
+**Data:** own training 8,916 frames, validation 2,199 (time blocks, including the replay clip); TrackID Indoor S6 training 1,477. Test: 6 Indoor clips (S4, S5), Outdoor `IMG_0104` (all of it), Drone as extra. All replay runs are at 1080p, at the owner's instruction; task 11b's were at 4K, so they are not like for like.
+
+**What to keep in mind:**
+- **Indoor is inflated.** Test clips are the same setting as the S6 training clips, and the nano student beats the teacher there (0.865 against 0.642) only by finding more players: 98% against 70%, with the same joint accuracy as Accurate once found. Outdoor is the fairer test: 0.344 against stock's 0.117, finding 51% against 14%.
+- **The gain is on small and middle players.** On Outdoor's largest third, stock is slightly better (0.347 against 0.304). Joints of people found are less exact than Accurate's (0.68 against 0.96).
+- **The replay gain is not proven:** 5 shots gained and 1 lost, exact sign test p = 0.22 on 21 shots.
+- **It generalises worse to a new view:** Drone 0.002, against 0.018 for stock and 0.154 for `own`.
+- **Keypoints got steadier:** jitter 0.0029 against stock's 0.0069 and Accurate's 0.0035, on only 16 still windows.
+- **B2 agreement with Accurate is mixed:** validation-block Spearman 1.00, 0.81, 0.99 against stock's 0.94, 0.92, 0.65, with 8-11 shots each.
+- **Hip and knee confidence fell,** as expected from visibility 0 on TrackID frames: 0.85 and 0.81 against stock's 0.99 and 0.98 on Outdoor. All 96 own shots stayed usable.
+- **The student trained at 640 px is not used (not in the rule).** On TrackID it beats the 960 weights run at 640 on Outdoor (0.224 against 0.077). In the replay it reaches 14/21 automatically, but only 2/21 with a click (one run), as it lost the player. The webcam stays on the 960 weights at 640 px (13/21 in both modes). sha256 of all three students are in `data/pose/distill_results.json`.
+- **Validation labels come from the teacher,** so mAP measures agreement with it. Neither student stopped early (both ran 100 epochs), and validation was easy from epoch 1.
+- **Indoor sessions may share players,** and the data doesn't say. `basket_S5T5_post` has noisier labels than the other clips.
+
+## Recording-session test (pre-registered 5 Nov, before any session footage exists)
+
+The recording session is the locked final test. This section was written before any session footage existed, and it
+fixes the scorers, tests and rule in advance.
+
+**Scorers.** Three frozen scorers, with no further tuning: B2, MotionBERT block 1 (pooled) and B2 + block 1 (equal
+weights). Any further model may be added to this list only until 12 Nov, before any score is computed on session footage.
+
+**Enrolment.** Each shooter enrols on their first 10 block-1 shots from phone A.
+
+**Tests.**
+1. Acted faults vs normal shots at spot A, phone A.
+2. The same shots seen from phone B (a real angle change).
+3. Spot B shots on phone A.
+
+Tests 2 and 3 are also compared with each other, to separate the effect of camera angle from the effect of shooting
+position.
+
+**Rule.** Block 1 or the fusion becomes the app's selectable "Deep" scorer only if both of these hold:
+- its fault AUC on test 2 beats B2, with a bootstrap CI (resampling shooters and shots) above 0;
+- it is not worse than B2 on test 1 (CI not entirely below 0).
+
+Otherwise it is reported as an ablation. B2 stays the default either way.
+
+**Analysis details, fixed at the same time.**
+- Keypoints: `yolo11m-pose` at 1280 px, the shooter's known hand and `release.own_shot_release`. The Lite model of task 12
+  is not used here, so that task cannot change this test.
+- Frozen means fitted on all 5 SPL players, as live B2 is. B2 keeps 160 components. Fusion z-scores each model against the
+  shooter's enrolment leave-one-out distances.
+- Enrolment takes the first 10 usable block-1 shots, with no outlier review. Unusable shots are counted and reported.
+- Fault AUC is the mean over shooters of each shooter's AUC, acted faults against normal shots. CIs are 95%, paired against
+  B2, with shooters resampled and then shots within each shooter.
+
+**Known before the session.**
+- Block 1 and the fusion have no fit on all 5 SPL players yet: task 10e used 5 fold models. That small code change must
+  come before any scoring and must not use session footage.
+- With 2-3 shooters, resampling shooters gives very few distinct draws, so a CI above 0 will be hard to reach.
 
 ## Identity
 
@@ -114,7 +279,7 @@ labelling shortcut and is never a model input.
 | Source | What | Use |
 |---|---|---|
 | SPL Open Data, commit `a3f9cffbde917b1e1747cedd6ec25dfab18c6051` | 5 shooters, 583 free throws, 3D joints (feet), ball xyz until just after release, `result`, `entry_angle`, `landing_x/y`. P0001: 2024-08-28 (125, 30 fps) and 2025-12-18 (88, 60 fps). P0002-P0005: 2025-12-18 (93/90/89/98, 60 fps) | Main training and leave-one-player-out evaluation |
-| Own footage, about 1 hour | About 400-500 shots, 2 players: red (right-handed), navy (left-handed). 4K, 30 fps | Real 2D domain; adaptation; own-footage tests |
+| Own footage, about 35 min (`IMG_3110`, `IMG_3111`) | About 400-500 shots, 2 players: red (right-handed), navy (left-handed). 4K, 30 fps | Real 2D domain; adaptation; own-footage tests |
 | Unlabelled own shots | Shots found by the pose-only shot detector in the full recordings (`IMG_3110.MOV`, `IMG_3111.MOV`), excluding the time ranges of labelled clips (± 2 s). Player from torso hue; no outcome. Listed in `data/pose/unlabelled_index.csv` | Self-supervised pre-training and adaptation only; **never** for outcome or make/miss analysis |
 | Rehab-Pile (UI-PRMD first; one more dataset only if time allows) | Correct/incorrect repetitions, quality scores | Scalability evidence (Tier 2) |
 | Basketball-51 (NBA broadcast, many players, jump shots) | Pose-extracted 2- and 3-point clips | Planned Tier 2 experiment after the Tier 1 transformer works: self-supervised pre-training only, run as an ablation (pre-training with vs without it) |
@@ -150,7 +315,7 @@ Rules:
 
 ## Model
 
-1. **Pose estimator:** YOLO11-pose, pretrained, frozen. Not trained by us.
+1. **Pose estimator:** YOLO11-pose, pretrained and frozen for Accurate. Lite is yolo11n-pose fine-tuned by us in task 12; nothing else is trained on it.
 2. **Motion encoder (ours):** spatio-temporal transformer. Joint embedding + joint-id + frame
    embeddings, then 6 blocks of (spatial attention over joints → temporal attention over frames
    → feed-forward 128-256-128), pre-LayerNorm, residual connections, dropout 0.1. Attention
@@ -179,7 +344,8 @@ fault-detection AUC, identity accuracy, and the evaluation split they come from.
 
 After the task 10 decision the model column above is superseded: the score comes from B2 and the
 deviation map from B5-kNN (both with no deep learning); the transformer and comparator rows describe
-the original plan and are not deployed.
+the original plan and are not deployed. Lite and Accurate now differ only in the pose estimator
+(the distilled yolo11n-pose of task 12 vs yolo11m-pose); both use B2 + B5-kNN.
 
 ## Training
 

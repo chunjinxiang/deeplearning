@@ -88,6 +88,44 @@ def elbow_flare(sequence, degrees, times=GRID48):
     return out, labels("elbow_flare", degrees, "deg", joints, weight)
 
 
+def rotate_2d(points, pivot, angle):
+    """Rotate points [..., 2] about ``pivot`` by ``angle`` radians (counter-clockwise with y up)."""
+    v = points - pivot
+    cos, sin = np.cos(angle)[..., None], np.sin(angle)[..., None]
+    return pivot + np.concatenate([v[..., :1] * cos - v[..., 1:] * sin, v[..., :1] * sin + v[..., 1:] * cos], axis=-1)
+
+
+def elbow_flare_2d(sequence, degrees, times=GRID48):
+    """``elbow_flare`` on a normalised 2D window [48, 17, C] (x, y up; right-handed after mirroring) seen from
+    behind the shooter: the shooting arm rotates about the shoulder in the image plane, away from the body."""
+    joints = [R_ELBOW, R_WRIST]
+    if degrees == 0:
+        return unchanged(sequence, "elbow_flare_2d", degrees, "deg", joints)
+    weight = ramp(times, *PHASES["elbow_flare"])
+    out = np.array(sequence, float)
+    shoulder = out[:, R_SHOULDER, :2]
+    for joint in joints:
+        out[:, joint, :2] = rotate_2d(out[:, joint, :2], shoulder, -np.radians(degrees) * weight)
+    return out, labels("elbow_flare_2d", degrees, "deg", joints, weight)
+
+
+def short_follow_through_2d(sequence, fraction, times=GRID48):
+    """``short_follow_through`` on a normalised 2D window: after release the forearm rotates about the elbow,
+    in the image plane, towards 90 degrees from the upper arm as seen in the image."""
+    joints = [R_WRIST]
+    if fraction == 0:
+        return unchanged(sequence, "short_follow_through_2d", fraction, "fraction", joints)
+    weight = ramp(times, *PHASES["short_follow_through"], rise=0.05)
+    out = np.array(sequence, float)
+    shoulder, elbow, wrist = out[:, R_SHOULDER, :2], out[:, R_ELBOW, :2], out[:, R_WRIST, :2]
+    upper, fore = shoulder - elbow, wrist - elbow
+    cosine = np.sum(upper * fore, axis=1) / (np.linalg.norm(upper, axis=1) * np.linalg.norm(fore, axis=1))
+    angle = np.arccos(np.clip(cosine, -1, 1))
+    towards_upper = -np.sign(upper[:, 0] * fore[:, 1] - upper[:, 1] * fore[:, 0])
+    out[:, R_WRIST, :2] = rotate_2d(wrist, elbow, towards_upper * fraction * weight * np.clip(angle - np.pi / 2, 0, None))
+    return out, labels("short_follow_through_2d", fraction, "fraction", joints, weight)
+
+
 def solve_knee(hip, ankle, thigh, shank, bend_towards):
     """Knee position for given hip and ankle with fixed segment lengths, bending like ``bend_towards``."""
     axis = hip - ankle

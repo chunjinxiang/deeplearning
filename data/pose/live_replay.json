@@ -1,0 +1,209 @@
+[
+ {
+  "model": "lite",
+  "detector": "yolo11n-pose",
+  "imgsz": 640,
+  "mode": "click",
+  "clip": "practice_session_02_camera_a_first_180s_cfr30.mp4",
+  "labelled_shots": 21,
+  "releases": 1,
+  "matched": 1,
+  "recall": 0.047619047619047616,
+  "false_events": 0,
+  "false_event_times_s": [],
+  "missed_shots": [
+   "trajectory_training_batch_v2_002",
+   "trajectory_training_batch_v2_003",
+   "trajectory_training_batch_v2_004",
+   "trajectory_training_batch_v2_005",
+   "trajectory_training_batch_v2_006",
+   "trajectory_training_batch_v2_007",
+   "trajectory_training_batch_v2_008",
+   "trajectory_training_batch_v2_009",
+   "trajectory_training_batch_v2_010",
+   "trajectory_training_batch_v2_011",
+   "trajectory_training_batch_v2_012",
+   "trajectory_training_batch_v2_013",
+   "trajectory_training_batch_v2_014",
+   "trajectory_training_batch_v2_015",
+   "trajectory_training_batch_v2_016",
+   "trajectory_training_batch_v2_017",
+   "trajectory_training_batch_v2_018",
+   "trajectory_training_batch_v2_019",
+   "trajectory_training_batch_v2_020",
+   "trajectory_training_batch_v2_021"
+  ],
+  "player_lost_events": 1,
+  "enrolled": 1,
+  "scored_shots": 0,
+  "processed_frames": 5396,
+  "dropped_frames": 4,
+  "processed_fps": 29.977188959185057,
+  "video_fps": 30.0,
+  "engine_ms_per_frame": 13.768717289715521,
+  "feedback_after_release_s": {
+   "mean": null,
+   "max": null
+  },
+  "latency_wall_s": {
+   "mean": null,
+   "max": null
+  },
+  "scoring_compute_ms": null,
+  "scores": []
+ },
+ {
+  "model": "lite",
+  "detector": "yolo11n-pose",
+  "imgsz": 640,
+  "mode": "auto",
+  "clip": "practice_session_02_camera_a_first_180s_cfr30.mp4",
+  "labelled_shots": 21,
+  "releases": 11,
+  "matched": 11,
+  "recall": 0.5238095238095238,
+  "false_events": 0,
+  "false_event_times_s": [],
+  "missed_shots": [
+   "trajectory_training_batch_v2_003",
+   "trajectory_training_batch_v2_005",
+   "trajectory_training_batch_v2_012",
+   "trajectory_training_batch_v2_013",
+   "trajectory_training_batch_v2_014",
+   "trajectory_training_batch_v2_015",
+   "trajectory_training_batch_v2_016",
+   "trajectory_training_batch_v2_017",
+   "trajectory_training_batch_v2_019",
+   "trajectory_training_batch_v2_021"
+  ],
+  "player_lost_events": 0,
+  "enrolled": 5,
+  "scored_shots": 5,
+  "processed_frames": 5382,
+  "dropped_frames": 18,
+  "processed_fps": 29.903494256544285,
+  "video_fps": 30.0,
+  "engine_ms_per_frame": 13.77197296597186,
+  "feedback_after_release_s": {
+   "mean": 0.48000000000000115,
+   "max": 0.5333333333333314
+  },
+  "latency_wall_s": {
+   "mean": 0.48721005998086186,
+   "max": 0.5413836999796331
+  },
+  "scoring_compute_ms": 6.276759994216263,
+  "scores": [
+   38.7,
+   100.0,
+   79.0,
+   22.8,
+   77.0
+  ]
+ },
+ {
+  "model": "accurate",
+  "detector": "yolo11m-pose",
+  "imgsz": 1280,
+  "mode": "click",
+  "clip": "practice_session_02_camera_a_first_180s_cfr30.mp4",
+  "labelled_shots": 21,
+  "releases": 1,
+  "matched": 1,
+  "recall": 0.047619047619047616,
+  "false_events": 0,
+  "false_event_times_s": [],
+  "missed_shots": [
+   "trajectory_training_batch_v2_002",
+   "trajectory_training_batch_v2_003",
+   "trajectory_training_batch_v2_004",
+   "trajectory_training_batch_v2_005",
+   "trajectory_training_batch_v2_006",
+   "trajectory_training_batch_v2_007",
+   "trajectory_training_batch_v2_008",
+   "trajectory_training_batch_v2_009",
+   "trajectory_training_batch_v2_010",
+   "trajectory_training_batch_v2_011",
+   "trajectory_training_batch_v2_012",
+   "trajectory_training_batch_v2_013",
+   "trajectory_training_batch_v2_014",
+   "trajectory_training_batch_v2_015",
+   "trajectory_training_batch_v2_016",
+   "trajectory_training_batch_v2_017",
+   "trajectory_training_batch_v2_018",
+   "trajectory_training_batch_v2_019",
+   "trajectory_training_batch_v2_020",
+   "trajectory_training_batch_v2_021"
+  ],
+  "player_lost_events": 1,
+  "enrolled": 1,
+  "scored_shots": 0,
+  "processed_frames": 5258,
+  "dropped_frames": 142,
+  "processed_fps": 29.212896846801353,
+  "video_fps": 30.0,
+  "engine_ms_per_frame": 21.520795510540168,
+  "feedback_after_release_s": {
+   "mean": null,
+   "max": null
+  },
+  "latency_wall_s": {
+   "mean": null,
+   "max": null
+  },
+  "scoring_compute_ms": null,
+  "scores": []
+ },
+ {
+  "model": "accurate",
+  "detector": "yolo11m-pose",
+  "imgsz": 1280,
+  "mode": "auto",
+  "clip": "practice_session_02_camera_a_first_180s_cfr30.mp4",
+  "labelled_shots": 21,
+  "releases": 19,
+  "matched": 18,
+  "recall": 0.8571428571428571,
+  "false_events": 1,
+  "false_event_times_s": [
+   32.43
+  ],
+  "missed_shots": [
+   "trajectory_training_batch_v2_006",
+   "trajectory_training_batch_v2_019",
+   "trajectory_training_batch_v2_020"
+  ],
+  "player_lost_events": 0,
+  "enrolled": 5,
+  "scored_shots": 13,
+  "processed_frames": 5200,
+  "dropped_frames": 200,
+  "processed_fps": 28.89125167965138,
+  "video_fps": 30.0,
+  "engine_ms_per_frame": 21.934751884434192,
+  "feedback_after_release_s": {
+   "mean": 0.469230769230771,
+   "max": 0.5
+  },
+  "latency_wall_s": {
+   "mean": 0.4767384307387357,
+   "max": 0.5162794999778271
+  },
+  "scoring_compute_ms": 5.84408463552021,
+  "scores": [
+   0.0,
+   0.0,
+   0.0,
+   7.5,
+   22.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   100.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+]

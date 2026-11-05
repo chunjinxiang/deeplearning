@@ -1,0 +1,29 @@
+{
+ "model": "MotionBERT-Lite (DSTformer)",
+ "paper": "Zhu et al., ICCV 2023, arXiv:2210.06551",
+ "code": {
+  "repository": "https://github.com/Walter0807/MotionBERT",
+  "commit": "705d3a95354db8bdb696b3492e47a3b5537174ff",
+  "kept": ["lib/model/DSTformer.py", "lib/model/drop.py", "LICENSE"],
+  "location": "third_party/motionbert/"
+ },
+ "weights": {
+  "repository": "https://huggingface.co/walterzhu/MotionBERT",
+  "revision": "370a9196aa3c89198b134c82476143b01c0fb32c",
+  "file": "checkpoint/pretrain/MB_lite/latest_epoch.bin",
+  "size_bytes": 64099897,
+  "sha256": "6a6ad0055c7ad50da083af0549a24c52ec1c21f89e440912645054d74be0a461",
+  "location": ".cache/models/motionbert_lite.bin (git-ignored)"
+ },
+ "config": {
+  "source": "configs/pretrain/MB_lite.yaml",
+  "dim_feat": 256, "dim_rep": 512, "depth": 5, "num_heads": 8, "mlp_ratio": 4, "maxlen": 243, "num_joints": 17
+ },
+ "parameters": 16001549,
+ "licence": {
+  "code": "Apache-2.0 (third_party/motionbert/LICENSE)",
+  "weights": "The Hugging Face repository has no licence tag; its LICENSE file is byte-identical to the Apache-2.0 file in the code repository.",
+  "training_data": "The weights were pretrained on AMASS and Human3.6M, which have their own terms. As far as we know these are research-only: fine for this course project, to be checked before any commercial use."
+ },
+ "checked": "2026-11-04"
+}

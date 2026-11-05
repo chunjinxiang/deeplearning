@@ -56,6 +56,7 @@ Usage: python -m courtvision.pose.evaluate own-split
 """
 import argparse
 import json
+import pickle
 import time
 import warnings
 from dataclasses import dataclass, field
@@ -75,6 +76,7 @@ LOFO_CSV = ROOT / "data/pose/results_lofo.csv"
 OWN_SPLIT = ROOT / "data/pose/splits_own.json"
 SEED, MAX_K, TRAIN_VIEWS, BOOTSTRAP = 0, 10, 2, 1000
 CONDITIONS, KS = ("fixed", "random"), (10, 5)
+PARTIAL = ROOT / "outputs/pose/results/partial"     # finished folds of interrupted runs
 OWN_TEST_CLIPS = ("same_session_holdout_v1", "practice_mlp_test_v1")
 MARGIN_S = 2.0
 
@@ -137,22 +139,25 @@ class Protocol:
         return fold_metrics(arrange(np.asarray(scores, float), self.info))["mean_auc"]
 
 
-def build_protocol(sequences_3d, metadata, player, condition, seed=SEED, magnitudes=None):
+def build_protocol(sequences_3d, metadata, player, condition, seed=SEED, magnitudes=None, cameras=None):
     """Protocol for one player from facing-normalised 3D sequences and their metadata rows.
 
     metadata needs participant, trial_id, result, torso_ft and hip_height_ft; its index is the
-    global trial index used to seed per-shot cameras.
+    global trial index used to seed per-shot cameras. ``cameras`` = (references' camera, queries'
+    camera) replaces the condition's cameras (the view-shift test).
     """
     magnitudes = magnitudes or faults.MAGNITUDES
     mine = metadata[metadata.participant == player]
     order = mine.index.to_numpy()[reference_order(len(mine), player, seed)]
     reference_rows, query_rows = order[:MAX_K], order[MAX_K:]
     camera_of = (lambda i: fixed_camera(player, seed)) if condition == "fixed" else (lambda i: shot_camera(i, seed))
-    references = np.array([view(sequences_3d[i], metadata.loc[i], camera_of(i)) for i in reference_rows])
+    reference_camera = (lambda i: cameras[0]) if cameras else camera_of
+    query_camera = (lambda i: cameras[1]) if cameras else camera_of
+    references = np.array([view(sequences_3d[i], metadata.loc[i], reference_camera(i)) for i in reference_rows])
     queries, info = [], []
     for base in query_rows:
         row = metadata.loc[base]
-        camera = camera_of(base)
+        camera = query_camera(base)
         torso_cm = row["torso_ft"] * 30.48
         variants = [("clean", 0.0, sequences_3d[base])]
         for kind, values in magnitudes.items():
@@ -188,8 +193,8 @@ def load_spl():
     return sequences.astype(float), metadata
 
 
-def cached_protocol(player, condition, spl=None, seed=SEED):
-    """build_protocol on the SPL dataset, cached in outputs/pose/protocol/."""
+def cached_protocol(player, condition, spl=None, seed=SEED, cameras=None):
+    """build_protocol on the SPL dataset, cached in outputs/pose/protocol/ (``condition`` names the file)."""
     path = PROTOCOL_CACHE / f"{player}_{condition}_seed{seed}.npz"
     if path.exists():
         data = np.load(path)
@@ -197,7 +202,7 @@ def cached_protocol(player, condition, spl=None, seed=SEED):
         return Protocol(player, condition, data["references"], data["queries"], info,
                         data["reference_trials"].tolist())
     sequences, metadata = spl or load_spl()
-    protocol = build_protocol(sequences, metadata, player, condition, seed)
+    protocol = build_protocol(sequences, metadata, player, condition, seed, cameras=cameras)
     PROTOCOL_CACHE.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(path, references=protocol.references.astype(np.float32),
                         queries=protocol.queries.astype(np.float32),
@@ -486,10 +491,12 @@ def localisation_summary(cells):
 
 # ---------------------------------------------------------------- running a model
 
-def evaluate(scorer, conditions=CONDITIONS, ks=KS, seed=SEED, n_bootstrap=BOOTSTRAP, log=print, train_rows=None):
+def evaluate(scorer, conditions=CONDITIONS, ks=KS, seed=SEED, n_bootstrap=BOOTSTRAP, log=print, train_rows=None,
+             views=TRAIN_VIEWS):
     """Fit and score ``scorer`` on every fold; save the results JSON and summary rows.
 
-    ``train_rows(fold, metadata)`` optionally restricts each fold's training trials (learning curves).
+    ``train_rows(fold, metadata)`` optionally restricts each fold's training trials (learning curves);
+    ``views`` is the number of random-camera training views per trial.
     """
     splits = json.loads(datasets.SPLITS.read_text(encoding="utf-8"))
     spl = load_spl()
@@ -497,9 +504,17 @@ def evaluate(scorer, conditions=CONDITIONS, ks=KS, seed=SEED, n_bootstrap=BOOTST
     raw = {(c, k): [] for c in conditions for k in ks}
     timing = {(c, k): [] for c in conditions for k in ks}
     fold_records = []
+    parameters = None
+    settings = {"conditions": list(conditions), "ks": list(ks), "seed": seed, "views": views, "subset": train_rows is not None}
+    saved = load_partial(scorer.name, settings)
+    if saved:
+        raw, timing, fold_records, parameters = saved["raw"], saved["timing"], saved["fold_records"], saved["parameters"]
+        log(f"{scorer.name}: resuming after {len(fold_records)} finished folds")
     for fold in splits["folds"]:
+        if any(record["fold"] == fold["fold"] for record in fold_records):
+            continue
         started = time.perf_counter()
-        train, train_meta = training_data(fold["train"], spl, seed,
+        train, train_meta = training_data(fold["train"], spl, seed, views=views,
                                           rows=train_rows(fold, spl[1]) if train_rows else None)
         validation = cached_protocol(fold["validation"][0], "fixed", spl, seed)
         tic = time.perf_counter()
@@ -517,14 +532,7 @@ def evaluate(scorer, conditions=CONDITIONS, ks=KS, seed=SEED, n_bootstrap=BOOTST
         except NotImplementedError:                    # no embedding (B0, B1)
             pass
         if hasattr(scorer, "deviation_map"):
-            record["localisation"] = {}
-            for condition in conditions:
-                held = cached_protocol(fold["validation"][0], condition, spl, seed)
-                threshold = choose_threshold(scorer.deviation_map(held.queries, held.references[:MAX_K]), held.info)
-                protocol = cached_protocol(test, condition, spl, seed)
-                cells = localisation(scorer.deviation_map(protocol.queries, protocol.references[:MAX_K]),
-                                     protocol.info, threshold)
-                record["localisation"][condition] = {"threshold": threshold, **localisation_summary(cells)}
+            record["localisation"] = fold_localisation(scorer, fold, conditions, spl, seed)
         fold_records.append(record)
         identity_score = getattr(scorer, "identity_score", scorer.score)
         for condition in conditions:
@@ -543,25 +551,66 @@ def evaluate(scorer, conditions=CONDITIONS, ks=KS, seed=SEED, n_bootstrap=BOOTST
                                                 for p in players], axis=1)
                     identity = (np.array(players)[np.argmin(identity_scores, axis=1)] == test)
                 raw[(condition, k)].append(arrange(scores, protocol.info, identity, test))
+        parameters = int(scorer.parameters)
+        save_partial(scorer.name, settings, raw=raw, timing=timing, fold_records=fold_records, parameters=parameters)
         log(f"{scorer.name}: fold {fold['fold']} (test {test}) done in {time.perf_counter() - started:.0f} s")
-    results = {"model": scorer.name, "parameters": int(scorer.parameters), "seed": seed,
+    results = {"model": scorer.name, "parameters": parameters, "seed": seed,
                "training_seed": getattr(scorer, "training_seed", None), "folds": fold_records, "settings": {}}
     for key in ("sensitivity", "score_sensitivity"):
         if all(key in f for f in fold_records):
             results[key] = pd.DataFrame([f[key] for f in fold_records]).mean().to_dict()
     if all("localisation" in f for f in fold_records):
-        results["localisation"] = {
-            condition: localisation_summary(pd.concat([pd.DataFrame(f["localisation"][condition]["by_cell"])
-                                                       for f in fold_records]).groupby(["fault", "magnitude"],
-                                                                                       sort=False).mean().reset_index())
-            for condition in conditions}
+        results["localisation"] = localisation_results(fold_records, conditions)
     for (condition, k), folds in raw.items():
         summary = aggregate(folds, n_bootstrap, seed)
         summary["ms_per_shot"] = 1000 * float(np.mean(timing[(condition, k)]))
         summary["queries"] = int(sum(f.matrix.size for f in folds))
         results["settings"][f"{condition}_k{k}"] = summary
     save_results(results)
+    clear_partial(scorer.name)
     return results
+
+
+def load_partial(name, settings):
+    """What an interrupted run of this name saved under the same settings, or None."""
+    path = PARTIAL / f"{name}.pkl"
+    if not path.is_file():
+        return None
+    with open(path, "rb") as f:
+        state = pickle.load(f)
+    return state if state["settings"] == settings else None
+
+
+def save_partial(name, settings, **state):
+    """Keep finished folds, so an interrupted run loses only the fold in progress (written whole or not at all)."""
+    PARTIAL.mkdir(parents=True, exist_ok=True)
+    temporary = PARTIAL / f"{name}.part"
+    with open(temporary, "wb") as f:
+        pickle.dump({"settings": settings, **state}, f)
+    temporary.replace(PARTIAL / f"{name}.pkl")
+
+
+def clear_partial(name):
+    (PARTIAL / f"{name}.pkl").unlink(missing_ok=True)
+
+
+def fold_localisation(scorer, fold, conditions, spl, seed=SEED):
+    """Localisation of a fitted dense scorer on one fold, with thresholds from the validation player."""
+    out = {}
+    for condition in conditions:
+        held = cached_protocol(fold["validation"][0], condition, spl, seed)
+        threshold = choose_threshold(scorer.deviation_map(held.queries, held.references[:MAX_K]), held.info)
+        protocol = cached_protocol(fold["test"][0], condition, spl, seed)
+        cells = localisation(scorer.deviation_map(protocol.queries, protocol.references[:MAX_K]), protocol.info, threshold)
+        out[condition] = {"threshold": threshold, **localisation_summary(cells)}
+    return out
+
+
+def localisation_results(fold_records, conditions):
+    return {condition: localisation_summary(pd.concat([pd.DataFrame(f["localisation"][condition]["by_cell"])
+                                                       for f in fold_records]).groupby(["fault", "magnitude"],
+                                                                                       sort=False).mean().reset_index())
+            for condition in conditions}
 
 
 def save_results(results):
@@ -666,9 +715,16 @@ def lofo_evaluate(name, fit_scorer, held_out_faults=None, conditions=CONDITIONS,
     scores = {(h, c): [] for h in held_out_faults for c in conditions}
     cells = {(h, c): [] for h in held_out_faults for c in conditions}
     records = []
+    settings = {"held_out": list(held_out_faults), "conditions": list(conditions), "seed": seed, "folds": folds}
+    saved = load_partial(f"lofo-{name}", settings)
+    if saved:
+        scores, cells, records = saved["scores"], saved["cells"], saved["records"]
+        log(f"{name}: resuming after {len(records)} finished held-out runs")
     for fold in [f for f in splits["folds"] if folds is None or f["fold"] in folds]:
         test, validation_player = fold["test"][0], fold["validation"][0]
         for held_out in held_out_faults:
+            if any(r["fold"] == fold["fold"] and r["held_out"] == held_out for r in records):
+                continue
             training_faults = [f for f in faults.MAGNITUDES if f != held_out]
             started = time.perf_counter()
             scorer = fit_scorer(fold, held_out, spl, restrict(source(validation_player, conditions[0], spl, seed,
@@ -690,6 +746,7 @@ def lofo_evaluate(name, fit_scorer, held_out_faults=None, conditions=CONDITIONS,
                     cells[(held_out, condition)].append(localisation(maps, protocol.info, threshold))
                     record["threshold"][condition] = threshold
             records.append(record)
+            save_partial(f"lofo-{name}", settings, scores=scores, cells=cells, records=records)
             log(f"{name}: fold {fold['fold']} (test {test}), held out {held_out}: "
                 f"{time.perf_counter() - started:.0f} s")
     results = {"model": name, "seed": seed, **(extra or {}), "folds": records, "held_out": {}}
@@ -703,6 +760,7 @@ def lofo_evaluate(name, fit_scorer, held_out_faults=None, conditions=CONDITIONS,
             entry["localisation"] = localisation_summary(mean)["by_fault"][held_out]
         results["held_out"].setdefault(held_out, {})[condition] = entry
     save_lofo(results)
+    clear_partial(f"lofo-{name}")
     return results
 
 

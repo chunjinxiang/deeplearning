@@ -1,0 +1,235 @@
+{
+ "dataset": "TrackID3x3",
+ "paper": "Yamada et al., TrackID3x3: A Dataset for 3x3 Basketball Player Tracking and Identification, MMSports 2025, arXiv:2503.18282v2",
+ "repository": "https://github.com/open-starlab/TrackID3x3",
+ "version": "no release tag; ground_truth at commit 9822a3dde59fc80fbb5eaacd443e79e8b059d94e",
+ "drive_folder": "https://drive.google.com/drive/folders/1aWqMwQKr5xKMjqms7-raYluSlxPsGvwX",
+ "licence": "Dataset: CC BY 4.0, per the repository README. Repository code has its own licences; none is used here.",
+ "fetched": "2026-11-05",
+ "outdoor_videos": {
+  "how": "supplied from a teammate's copy, folder data/raw/trackid3v3 (spelled 3v3 on disk)",
+  "files": 12,
+  "bytes": 16901230544,
+  "sha256_matching_teammate_inventory": "12 of 12"
+ },
+ "indoor_videos": {
+  "how": "downloaded from the authors' Drive: only the 13 clips with keypoints",
+  "files": 13,
+  "bytes": 24025323,
+  "drive_ids": {
+   "basket_S6T1_post": "1kPtT2Vs4w5xTu63tLmH3L2xos7RxPe43",
+   "basket_S6T2_post": "1BV9izBdD3I1EySL68JCXbaBj_cIAkftB",
+   "basket_S6T3_post": "1I_RV0VqY7hYmiwdWhY1eKMqbbLZG8eXO",
+   "basket_S6T4_post": "1FP7dWpNQkJgidEFGsYSNoagQl20cqmZC",
+   "basket_S6T5_post": "12ecH5JiEPwM7CtkDznUdgcWTBd1MLghZ",
+   "basket_S6T6_post": "1Kteoy297i8rSFHpjedTTqLjPmlJmOEtq",
+   "basket_S6T7_post": "1RH0at5qWCfD5l1qRwOCYaKI9iDkUFqr_",
+   "basket_S4T4_post": "1OrTLSgrjdb3jiRfsdF0YLc52yY1a0eQ_",
+   "basket_S4T6_post": "1YH3eO3uteVVSVfuQtyVN45fYu1SKxqJZ",
+   "basket_S4T7_post": "104zpR-dfyIn8_0TJMAUBNBwbH3kVG5SV",
+   "basket_S5T4_post": "1AWmAqb1kR-81cgynY-wwCSQMmVU4ory-",
+   "basket_S5T5_post": "1J0jbmFLCqxb7QSuqYy1PNHzmmta4_mmq",
+   "basket_S5T7_post": "1YFxLKSxl5D3ovYsMfzq-CAPOeHIYG_dU"
+  }
+ },
+ "drone": {
+  "how": "one video downloaded from the authors' Drive, an extra outside the decision rule. The 500 label files name no video; 1-1.mov was found to fit by the alignment check",
+  "video": "1-1.mov",
+  "drive_id": "1Xd5dcy3N5SyvdQ887lownjvL38fLl5JD",
+  "label_files": 500,
+  "frame_offset": 0,
+  "boxes": "none usable: Drone MOT files are per segment, so box height comes from the keypoints"
+ },
+ "labels": {
+  "how": "downloaded from the repository at the pinned commit, pose and MOT files of the videos used",
+  "files": 28,
+  "bytes": 47889265
+ },
+ "not_available": [
+  "Outdoor keypoints exist for IMG_0104 only (frames 0-3599); the other 11 Outdoor videos have none",
+  "the supplied folder had no labels, no Indoor and no Drone videos",
+  "Indoor has keypoints on 13 of 42 clips",
+  "no official train/test split for pose",
+  "keypoints have no visibility flag, so occluded joints are labelled too"
+ ],
+ "raw_data": "not committed: data/raw/ is git-ignored; data/pose/trackid3x3_manifest.csv lists every file",
+ "alignment_check": {
+  "method": "yolo11m-pose at 1280 px; nearest detection to each labelled person; frames decoded in order; error in MOT box heights",
+  "drone_1_1": {
+   "median_error_box_heights": {
+    "-1": 0.031,
+    "0": 0.0254,
+    "1": 0.0346
+   },
+   "frames": 40,
+   "imgsz": 1920
+  },
+  "outdoor": {
+   "median_error_box_heights": {
+    "-1": 0.0386,
+    "0": 0.0256,
+    "1": 0.0383
+   },
+   "swapped_better": 0.092,
+   "people": 1196,
+   "with_mot_box": 1.0,
+   "decoded_to_frame": 3592
+  },
+  "basket_S6T1_post": {
+   "median_error_box_heights": {
+    "-1": 0.0658,
+    "0": 0.0496,
+    "1": 0.0757
+   },
+   "swapped_better": 0.1222,
+   "people": 90,
+   "with_mot_box": 1.0,
+   "decoded_to_frame": 202,
+   "labelled_frames": 203
+  },
+  "basket_S6T2_post": {
+   "median_error_box_heights": {
+    "-1": 0.0636,
+    "0": 0.0385,
+    "1": 0.0569
+   },
+   "swapped_better": 0.1667,
+   "people": 90,
+   "with_mot_box": 0.9889,
+   "decoded_to_frame": 298,
+   "labelled_frames": 299
+  },
+  "basket_S6T3_post": {
+   "median_error_box_heights": {
+    "-1": 0.0724,
+    "0": 0.0571,
+    "1": 0.0839
+   },
+   "swapped_better": 0.2222,
+   "people": 90,
+   "with_mot_box": 1.0,
+   "decoded_to_frame": 100,
+   "labelled_frames": 101
+  },
+  "basket_S6T4_post": {
+   "median_error_box_heights": {
+    "-1": 0.0603,
+    "0": 0.0372,
+    "1": 0.0662
+   },
+   "swapped_better": 0.0889,
+   "people": 90,
+   "with_mot_box": 1.0,
+   "decoded_to_frame": 298,
+   "labelled_frames": 299
+  },
+  "basket_S6T5_post": {
+   "median_error_box_heights": {
+    "-1": 0.1062,
+    "0": 0.0497,
+    "1": 0.0906
+   },
+   "swapped_better": 0.1778,
+   "people": 90,
+   "with_mot_box": 1.0,
+   "decoded_to_frame": 174,
+   "labelled_frames": 175
+  },
+  "basket_S6T6_post": {
+   "median_error_box_heights": {
+    "-1": 0.0648,
+    "0": 0.0453,
+    "1": 0.0595
+   },
+   "swapped_better": 0.1111,
+   "people": 90,
+   "with_mot_box": 1.0,
+   "decoded_to_frame": 194,
+   "labelled_frames": 195
+  },
+  "basket_S6T7_post": {
+   "median_error_box_heights": {
+    "-1": 0.0744,
+    "0": 0.0489,
+    "1": 0.0692
+   },
+   "swapped_better": 0.2111,
+   "people": 90,
+   "with_mot_box": 1.0,
+   "decoded_to_frame": 204,
+   "labelled_frames": 205
+  },
+  "basket_S4T4_post": {
+   "median_error_box_heights": {
+    "-1": 0.0673,
+    "0": 0.0575,
+    "1": 0.0628
+   },
+   "swapped_better": 0.2222,
+   "people": 90,
+   "with_mot_box": 1.0,
+   "decoded_to_frame": 234,
+   "labelled_frames": 235
+  },
+  "basket_S4T6_post": {
+   "median_error_box_heights": {
+    "-1": 0.0765,
+    "0": 0.0525,
+    "1": 0.0778
+   },
+   "swapped_better": 0.1778,
+   "people": 90,
+   "with_mot_box": 1.0,
+   "decoded_to_frame": 222,
+   "labelled_frames": 223
+  },
+  "basket_S4T7_post": {
+   "median_error_box_heights": {
+    "-1": 0.0997,
+    "0": 0.066,
+    "1": 0.0763
+   },
+   "swapped_better": 0.2222,
+   "people": 90,
+   "with_mot_box": 1.0,
+   "decoded_to_frame": 164,
+   "labelled_frames": 165
+  },
+  "basket_S5T4_post": {
+   "median_error_box_heights": {
+    "-1": 0.0887,
+    "0": 0.0568,
+    "1": 0.1119
+   },
+   "swapped_better": 0.1667,
+   "people": 90,
+   "with_mot_box": 1.0,
+   "decoded_to_frame": 204,
+   "labelled_frames": 205
+  },
+  "basket_S5T5_post": {
+   "median_error_box_heights": {
+    "-1": 0.1371,
+    "0": 0.1244,
+    "1": 0.1381
+   },
+   "swapped_better": 0.2556,
+   "people": 90,
+   "with_mot_box": 1.0,
+   "decoded_to_frame": 148,
+   "labelled_frames": 149
+  },
+  "basket_S5T7_post": {
+   "median_error_box_heights": {
+    "-1": 0.0529,
+    "0": 0.0418,
+    "1": 0.0584
+   },
+   "swapped_better": 0.2,
+   "people": 90,
+   "with_mot_box": 1.0,
+   "decoded_to_frame": 146,
+   "labelled_frames": 147
+  }
+ }
+}

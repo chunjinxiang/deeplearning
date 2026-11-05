@@ -36,6 +36,7 @@ from courtvision.pose import evaluate, project
 from courtvision.pose.shot_index import ROOT
 
 RUNS = ROOT / "outputs/pose/runs"
+PROGRESS_EVERY = 10                         # epochs between progress lines
 
 
 @dataclass
@@ -177,15 +178,21 @@ def set_seed(seed):
 
 
 def train_encoder(make_model, spl, train_rows, validation_rows, config=TrainConfig(), seed=0, run_dir=None,
-                  device=None, log=print):
-    """Train one encoder; returns (model in eval mode with the best weights, per-epoch history)."""
+                  device=None, log=print, prepare=None):
+    """Train one encoder; returns (model in eval mode with the best weights, per-epoch history).
+
+    ``prepare`` turns model input arrays into what this model takes, for inputs and targets alike. A model with
+    ``parameter_groups()`` sets its own learning rates; the warm-up and cosine schedule scale them all.
+    """
     import torch
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     set_seed(seed)
     sequences, metadata = spl
     rng = np.random.default_rng(seed)
     model = make_model().to(device)
-    optimiser = torch.optim.AdamW(model.parameters(), lr=config.learning_rate, weight_decay=config.weight_decay)
+    groups = model.parameter_groups() if hasattr(model, "parameter_groups") else model.parameters()
+    optimiser = torch.optim.AdamW(groups, lr=config.learning_rate, weight_decay=config.weight_decay)
+    prepare = prepare or (lambda views: views)
     train_players = metadata.participant.loc[train_rows].to_numpy()
 
     def batches(generator):
@@ -197,7 +204,7 @@ def train_encoder(make_model, spl, train_rows, validation_rows, config=TrainConf
     scheduler = torch.optim.lr_scheduler.LambdaLR(optimiser, lambda step: learning_rate_factor(step, steps_per_epoch, config))
     players = {p: i for i, p in enumerate(sorted(metadata.participant.unique()))}
     masked = config.objective == "masked"
-    validation = two_views(sequences, metadata, validation_rows, np.random.default_rng([seed, 1000]))
+    validation = tuple(prepare(v) for v in two_views(sequences, metadata, validation_rows, np.random.default_rng([seed, 1000])))
     if masked:
         mask_rng = np.random.default_rng([seed, 1001])
         validation_masks = [mask_joint_frames(len(validation_rows), config.mask_ratio, mask_rng) for _ in validation]
@@ -253,7 +260,7 @@ def train_encoder(make_model, spl, train_rows, validation_rows, config=TrainConf
         model.train()
         totals = {"loss": [], "ntxent": [], "supcon": [], "recon": []}
         for rows in batches(rng):
-            v1, v2 = two_views(sequences, metadata, rows, rng, config.noise, config.dropout)
+            v1, v2 = (prepare(v) for v in two_views(sequences, metadata, rows, rng, config.noise, config.dropout))
             labels = np.array([players[p] for p in metadata.participant.loc[rows]] * 2)
             masks = [mask_joint_frames(len(rows), config.mask_ratio, rng) for _ in range(2)] if masked else None
             parts = losses(v1, v2, masks, labels)
@@ -269,6 +276,8 @@ def train_encoder(make_model, spl, train_rows, validation_rows, config=TrainConf
                         "train_supcon": np.mean(totals["supcon"]), "train_recon": np.mean(totals["recon"]),
                         "val_loss": held["loss"], "val_ntxent": held["ntxent"], "val_recon": held["recon"],
                         "learning_rate": scheduler.get_last_lr()[0], "seconds": time.perf_counter() - started})
+        if epoch % PROGRESS_EVERY == 0:
+            log(f"  epoch {epoch}: validation {held[config.stop_on]:.4f}, {time.perf_counter() - started:.0f} s")
         if held[config.stop_on] < best - 1e-4:
             best, best_state, best_epoch, waited = held[config.stop_on], copy.deepcopy(model.state_dict()), epoch, 0
         else:

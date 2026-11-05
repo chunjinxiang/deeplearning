@@ -175,15 +175,23 @@ def lift(model, views, device=None, batch_size=256):
     return np.concatenate(out) if out else np.zeros((0, 48, 17, 3), np.float32)
 
 
+def validation_pair(sequences, metadata, row, rng, config):
+    """(lifter input, canonical 3D target) of one validation view."""
+    return lift_input(evaluate.view(sequences[row], metadata.loc[row], project.random_camera(rng))), sequences[row]
+
+
 def train_lifter(make_model, spl, train_rows, validation_rows, config=LifterConfig(), seed=0, run_dir=None,
-                 device=None, log=print):
-    """Train one lifter; returns (model in eval mode with the best weights, per-epoch history)."""
+                 device=None, log=print, sample=make_sample, validation_sample=validation_pair, loss=lifter_loss):
+    """Train one lifter; returns (model in eval mode with the best weights, per-epoch history). ``sample``,
+    ``validation_sample`` and ``loss`` replace the input and target pairs and the loss; a model with
+    ``parameter_groups()`` sets its own learning rates."""
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     train.set_seed(seed)
     sequences, metadata = spl
     rng = np.random.default_rng(seed)
     model = make_model().to(device)
-    optimiser = torch.optim.AdamW(model.parameters(), lr=config.learning_rate, weight_decay=config.weight_decay)
+    groups = model.parameter_groups() if hasattr(model, "parameter_groups") else model.parameters()
+    optimiser = torch.optim.AdamW(groups, lr=config.learning_rate, weight_decay=config.weight_decay)
     samples = len(train_rows) * config.samples_per_trial
     steps_per_epoch = max(1, samples // config.batch_size + (samples % config.batch_size >= config.min_batch))
     scheduler = torch.optim.lr_scheduler.LambdaLR(optimiser, lambda step: train.learning_rate_factor(step, steps_per_epoch, config))
@@ -192,9 +200,9 @@ def train_lifter(make_model, spl, train_rows, validation_rows, config=LifterConf
     validation_inputs, validation_targets = [], []
     for row in validation_rows:
         for _ in range(config.validation_views):
-            validation_inputs.append(lift_input(evaluate.view(sequences[row], metadata.loc[row],
-                                                              project.random_camera(validation_rng))))
-            validation_targets.append(sequences[row])
+            inputs, target = validation_sample(sequences, metadata, row, validation_rng, config)
+            validation_inputs.append(inputs)
+            validation_targets.append(target)
     validation_inputs, validation_targets = np.array(validation_inputs), np.array(validation_targets, np.float32)
 
     def validation_mpjpe():
@@ -217,12 +225,12 @@ def train_lifter(make_model, spl, train_rows, validation_rows, config=LifterConf
             rows = order[start:start + config.batch_size]
             if len(rows) < config.min_batch:
                 continue
-            batch = [make_sample(sequences, metadata, row, rng, config) for row in rows]
+            batch = [sample(sequences, metadata, row, rng, config) for row in rows]
             x = torch.tensor(np.stack([b[0] for b in batch]), device=device)
             y = torch.tensor(np.stack([b[1] for b in batch]), device=device)
             with autocast:
                 prediction = model(x)
-            parts = lifter_loss(prediction.float(), y, config)
+            parts = loss(prediction.float(), y, config)
             optimiser.zero_grad()
             parts["loss"].backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), config.clip_norm)
@@ -234,6 +242,8 @@ def train_lifter(make_model, spl, train_rows, validation_rows, config=LifterConf
         history.append({"epoch": epoch, **{f"train_{k}": np.mean(v) for k, v in totals.items()},
                         "val_mpjpe": held, "learning_rate": scheduler.get_last_lr()[0],
                         "seconds": time.perf_counter() - started})
+        if epoch % train.PROGRESS_EVERY == 0:
+            log(f"  epoch {epoch}: validation MPJPE {held:.4f}, {time.perf_counter() - started:.0f} s")
         if held < best - 1e-5:
             best, best_state, best_epoch, waited = held, copy.deepcopy(model.state_dict()), epoch, 0
         else:

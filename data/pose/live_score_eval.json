@@ -1,0 +1,641 @@
+{
+ "shots": "own adaptation shots in session order; the reserved own test clips are not used",
+ "enrolment": "first 10 usable shots, flagged outliers dropped",
+ "spread_c": 1,
+ "spl_control": {
+  "elbow_flare|1": {
+   "magnitude": 5.0,
+   "score_clean": 80.20541981857512,
+   "score_faulted": 71.96583503325857,
+   "paired_drop": 7.622705437286984,
+   "auc": 0.7169906595801351
+  },
+  "elbow_flare|2": {
+   "magnitude": 10.0,
+   "score_clean": 80.20541981857512,
+   "score_faulted": 53.44337673567027,
+   "paired_drop": 26.000353974484376,
+   "auc": 0.8975269050092113
+  },
+  "elbow_flare|3": {
+   "magnitude": 15.0,
+   "score_clean": 80.20541981857512,
+   "score_faulted": 37.2668712555833,
+   "paired_drop": 42.270139315028445,
+   "auc": 0.960082022456952
+  },
+  "elbow_flare|4": {
+   "magnitude": 20.0,
+   "score_clean": 80.20541981857512,
+   "score_faulted": 26.545509201769665,
+   "paired_drop": 53.283477749574146,
+   "auc": 0.9761164537760653
+  },
+  "short_follow_through|1": {
+   "magnitude": 0.2,
+   "score_clean": 80.20541981857512,
+   "score_faulted": 60.77243218533688,
+   "paired_drop": 17.946651848011903,
+   "auc": 0.8371489500282013
+  },
+  "short_follow_through|2": {
+   "magnitude": 0.4,
+   "score_clean": 80.20541981857512,
+   "score_faulted": 34.626873277781705,
+   "paired_drop": 44.09384139403593,
+   "auc": 0.9667196853557994
+  },
+  "short_follow_through|3": {
+   "magnitude": 0.6,
+   "score_clean": 80.20541981857512,
+   "score_faulted": 18.99655882833786,
+   "paired_drop": 60.21772217657915,
+   "auc": 0.98558571671832
+  },
+  "short_follow_through|4": {
+   "magnitude": 0.8,
+   "score_clean": 80.20541981857512,
+   "score_faulted": 10.639725113826605,
+   "paired_drop": 68.9483726232398,
+   "auc": 0.9898905579495981
+  }
+ },
+ "players": {
+  "01 navy": {
+   "labelled_shots": 35,
+   "references": 8,
+   "dropped_outliers": 2,
+   "normalisation": {
+    "median": 12.695475332711219,
+    "mad": 1.7672261033604189,
+    "shots": 8
+   },
+   "scores": {
+    "spread": {
+     "shots": 25,
+     "median": 6.175713524075896,
+     "p25": 2.493945520308039,
+     "p75": 12.330855984401177
+    },
+    "median": {
+     "shots": 25,
+     "median": 5.835759516402957,
+     "p25": 2.371097273819364,
+     "p75": 11.624275673154857
+    },
+    "absolute": {
+     "shots": 25,
+     "median": 9.91366035021523,
+     "p25": 4.134262935424224,
+     "p75": 18.933752651725772
+    }
+   },
+   "same_spot": {
+    "limit": 0.1,
+    "share": 0.08,
+    "same_spot_scores": {
+     "shots": 2,
+     "median": 0.11636492403507853,
+     "p25": 0.09257155990331813,
+     "p75": 0.14015828816683892
+    },
+    "other_spot_scores": {
+     "shots": 23,
+     "median": 7.6383867700503885,
+     "p25": 2.614948910606739,
+     "p75": 12.35905489365689
+    }
+   },
+   "enrol_across_first_half": {
+    "spread": {
+     "shots": 18,
+     "median": 17.32529628734757,
+     "p25": 3.6871578231975297,
+     "p75": 38.26230635313906
+    },
+    "median": {
+     "shots": 18,
+     "median": 16.089181957867183,
+     "p25": 3.434069506900269,
+     "p75": 35.97491250039971
+    },
+    "absolute": {
+     "shots": 18,
+     "median": 26.531635038522083,
+     "p25": 6.27082416892168,
+     "p75": 51.31810605750436
+    }
+   },
+   "enrol_across_session_not_deployable": {
+    "spread": {
+     "shots": 25,
+     "median": 78.52418832148517,
+     "p25": 62.04305850944104,
+     "p75": 88.63642497998741
+    },
+    "median": {
+     "shots": 25,
+     "median": 70.10651314966707,
+     "p25": 51.36169756531323,
+     "p75": 83.24708552557307
+    },
+    "absolute": {
+     "shots": 25,
+     "median": 77.05592243103109,
+     "p25": 60.19454754586681,
+     "p75": 87.67856880024456
+    }
+   },
+   "faults": {
+    "elbow_flare|1": {
+     "magnitude": 5,
+     "score_clean": 6.175713524075896,
+     "score_faulted": 6.283410494212733,
+     "paired_drop": -0.1552487876829609,
+     "auc": 0.4768,
+     "shots_lower": 0.08,
+     "phase": "release",
+     "phase_paired_drop": 0.002418765666397652,
+     "phase_auc": 0.5232
+    },
+    "elbow_flare|2": {
+     "magnitude": 10,
+     "score_clean": 6.175713524075896,
+     "score_faulted": 6.341074348789546,
+     "paired_drop": -0.198862164021973,
+     "auc": 0.4736,
+     "shots_lower": 0.12,
+     "phase": "release",
+     "phase_paired_drop": 0.00413529484286301,
+     "phase_auc": 0.5344
+    },
+    "elbow_flare|3": {
+     "magnitude": 15,
+     "score_clean": 6.175713524075896,
+     "score_faulted": 6.444635645068552,
+     "paired_drop": -0.1729659026248882,
+     "auc": 0.472,
+     "shots_lower": 0.16,
+     "phase": "release",
+     "phase_paired_drop": 0.007408080253575925,
+     "phase_auc": 0.5472
+    },
+    "elbow_flare|4": {
+     "magnitude": 20,
+     "score_clean": 6.175713524075896,
+     "score_faulted": 6.502612837122743,
+     "paired_drop": -0.13184410187230444,
+     "auc": 0.4784,
+     "shots_lower": 0.28,
+     "phase": "release",
+     "phase_paired_drop": 0.008997144757472895,
+     "phase_auc": 0.5584
+    },
+    "short_follow_through|1": {
+     "magnitude": 0.2,
+     "score_clean": 6.175713524075896,
+     "score_faulted": 5.9859075759860065,
+     "paired_drop": 0.11963676576460092,
+     "auc": 0.5216,
+     "shots_lower": 0.92,
+     "phase": "follow-through",
+     "phase_paired_drop": -8.259696095178374e-05,
+     "phase_auc": 0.4816
+    },
+    "short_follow_through|2": {
+     "magnitude": 0.4,
+     "score_clean": 6.175713524075896,
+     "score_faulted": 5.6847236519667925,
+     "paired_drop": 0.33334498121064104,
+     "auc": 0.5328,
+     "shots_lower": 1.0,
+     "phase": "follow-through",
+     "phase_paired_drop": -0.0002220524995461652,
+     "phase_auc": 0.4704
+    },
+    "short_follow_through|3": {
+     "magnitude": 0.6,
+     "score_clean": 6.175713524075896,
+     "score_faulted": 5.360772067754651,
+     "paired_drop": 0.6111220062809268,
+     "auc": 0.544,
+     "shots_lower": 1.0,
+     "phase": "follow-through",
+     "phase_paired_drop": -0.00018392527752048092,
+     "phase_auc": 0.472
+    },
+    "short_follow_through|4": {
+     "magnitude": 0.8,
+     "score_clean": 6.175713524075896,
+     "score_faulted": 5.061045865726138,
+     "paired_drop": 0.9683103124305799,
+     "auc": 0.5648,
+     "shots_lower": 1.0,
+     "phase": "follow-through",
+     "phase_paired_drop": -0.0002124356662963553,
+     "phase_auc": 0.4704
+    }
+   }
+  },
+  "01 red": {
+   "labelled_shots": 25,
+   "references": 9,
+   "dropped_outliers": 1,
+   "normalisation": {
+    "median": 16.404542262165744,
+    "mad": 3.0933878466483975,
+    "shots": 9
+   },
+   "scores": {
+    "spread": {
+     "shots": 15,
+     "median": 45.151870897104295,
+     "p25": 38.72003884561933,
+     "p75": 62.21988834937623
+    },
+    "median": {
+     "shots": 15,
+     "median": 38.07269607526432,
+     "p25": 32.11160260905266,
+     "p75": 55.01106712475997
+    },
+    "absolute": {
+     "shots": 15,
+     "median": 30.532933887653556,
+     "p25": 25.270745635409973,
+     "p75": 46.65373923475045
+    }
+   },
+   "same_spot": {
+    "limit": 0.1,
+    "share": 0.13333333333333333,
+    "same_spot_scores": {
+     "shots": 2,
+     "median": 42.38228663416326,
+     "p25": 23.819425269800327,
+     "p75": 60.94514799852618
+    },
+    "other_spot_scores": {
+     "shots": 13,
+     "median": 45.151870897104295,
+     "p25": 38.9550360506051,
+     "p75": 60.55081048088838
+    }
+   },
+   "enrol_across_first_half": {
+    "spread": {
+     "shots": 13,
+     "median": 61.07894693938758,
+     "p25": 49.44408680430356,
+     "p75": 67.78712620470056
+    },
+    "median": {
+     "shots": 13,
+     "median": 51.22514573315732,
+     "p25": 39.660785248221316,
+     "p75": 58.41328878680235
+    },
+    "absolute": {
+     "shots": 13,
+     "median": 45.306331073486255,
+     "p25": 34.142820573211445,
+     "p75": 52.55891031358404
+    }
+   },
+   "enrol_across_session_not_deployable": {
+    "spread": {
+     "shots": 15,
+     "median": 74.18811149340247,
+     "p25": 69.69701252222089,
+     "p75": 82.58570544356644
+    },
+    "median": {
+     "shots": 15,
+     "median": 73.66318032054501,
+     "p25": 69.16144788151345,
+     "p75": 82.12682820880266
+    },
+    "absolute": {
+     "shots": 15,
+     "median": 76.99333369656782,
+     "p25": 72.85054104544992,
+     "p75": 84.60453456965334
+    }
+   },
+   "faults": {
+    "elbow_flare|1": {
+     "magnitude": 5,
+     "score_clean": 45.151870897104295,
+     "score_faulted": 44.01036303130623,
+     "paired_drop": 1.1704319594127384,
+     "auc": 0.5555555555555556,
+     "shots_lower": 0.8666666666666667,
+     "phase": "release",
+     "phase_paired_drop": -0.00023184236273545225,
+     "phase_auc": 0.4622222222222222
+    },
+    "elbow_flare|2": {
+     "magnitude": 10,
+     "score_clean": 45.151870897104295,
+     "score_faulted": 42.262821452079606,
+     "paired_drop": 2.4710786721102522,
+     "auc": 0.5822222222222222,
+     "shots_lower": 0.9333333333333333,
+     "phase": "release",
+     "phase_paired_drop": -0.0005145123629283072,
+     "phase_auc": 0.4488888888888889
+    },
+    "elbow_flare|3": {
+     "magnitude": 15,
+     "score_clean": 45.151870897104295,
+     "score_faulted": 40.33089566404896,
+     "paired_drop": 3.946693355731753,
+     "auc": 0.5866666666666667,
+     "shots_lower": 0.9333333333333333,
+     "phase": "release",
+     "phase_paired_drop": -0.0008812357501688933,
+     "phase_auc": 0.4444444444444444
+    },
+    "elbow_flare|4": {
+     "magnitude": 20,
+     "score_clean": 45.151870897104295,
+     "score_faulted": 38.901317445883606,
+     "paired_drop": 5.59337787951258,
+     "auc": 0.6533333333333333,
+     "shots_lower": 0.9333333333333333,
+     "phase": "release",
+     "phase_paired_drop": -0.0012836200072803786,
+     "phase_auc": 0.4311111111111111
+    },
+    "short_follow_through|1": {
+     "magnitude": 0.2,
+     "score_clean": 45.151870897104295,
+     "score_faulted": 43.980407580426686,
+     "paired_drop": 0.8349771594529969,
+     "auc": 0.5555555555555556,
+     "shots_lower": 0.9333333333333333,
+     "phase": "follow-through",
+     "phase_paired_drop": -0.000691443596331501,
+     "phase_auc": 0.4622222222222222
+    },
+    "short_follow_through|2": {
+     "magnitude": 0.4,
+     "score_clean": 45.151870897104295,
+     "score_faulted": 42.66821261825767,
+     "paired_drop": 2.104513063626925,
+     "auc": 0.5777777777777777,
+     "shots_lower": 1.0,
+     "phase": "follow-through",
+     "phase_paired_drop": -0.0015557931647962485,
+     "phase_auc": 0.4444444444444444
+    },
+    "short_follow_through|3": {
+     "magnitude": 0.6,
+     "score_clean": 45.151870897104295,
+     "score_faulted": 41.3167156159757,
+     "paired_drop": 3.5622238905013717,
+     "auc": 0.5777777777777777,
+     "shots_lower": 0.9333333333333333,
+     "phase": "follow-through",
+     "phase_paired_drop": -0.00257735947513754,
+     "phase_auc": 0.43555555555555553
+    },
+    "short_follow_through|4": {
+     "magnitude": 0.8,
+     "score_clean": 45.151870897104295,
+     "score_faulted": 40.0222814831502,
+     "paired_drop": 5.129589413954093,
+     "auc": 0.5955555555555555,
+     "shots_lower": 0.9333333333333333,
+     "phase": "follow-through",
+     "phase_paired_drop": -0.0035895767418712135,
+     "phase_auc": 0.4266666666666667
+    }
+   }
+  },
+  "02 red": {
+   "labelled_shots": 36,
+   "references": 9,
+   "dropped_outliers": 1,
+   "normalisation": {
+    "median": 14.009701218211768,
+    "mad": 4.26730542208934,
+    "shots": 9
+   },
+   "scores": {
+    "spread": {
+     "shots": 26,
+     "median": 77.56555719174435,
+     "p25": 55.43781562317663,
+     "p75": 90.7616809940942
+    },
+    "median": {
+     "shots": 26,
+     "median": 61.979588954470046,
+     "p25": 37.16949942230951,
+     "p75": 82.12262520266114
+    },
+    "absolute": {
+     "shots": 26,
+     "median": 67.10678259336237,
+     "p25": 42.54575815413524,
+     "p75": 85.17849054550118
+    }
+   },
+   "same_spot": {
+    "limit": 0.1,
+    "share": 0.07692307692307693,
+    "same_spot_scores": {
+     "shots": 2,
+     "median": 96.76366531782685,
+     "p25": 96.49009155672658,
+     "p75": 97.03723907892712
+    },
+    "other_spot_scores": {
+     "shots": 24,
+     "median": 71.5790312272461,
+     "p25": 52.53431156176065,
+     "p75": 86.60773850154374
+    }
+   },
+   "enrol_across_first_half": {
+    "spread": {
+     "shots": 18,
+     "median": 91.6451620632088,
+     "p25": 85.5285388749235,
+     "p75": 97.97547254030736
+    },
+    "median": {
+     "shots": 18,
+     "median": 83.2352444354378,
+     "p25": 72.89467967422732,
+     "p75": 95.62813836284482
+    },
+    "absolute": {
+     "shots": 18,
+     "median": 87.41129639875228,
+     "p25": 78.99840025780797,
+     "p75": 96.81860860758188
+    }
+   },
+   "enrol_across_session_not_deployable": {
+    "spread": {
+     "shots": 26,
+     "median": 93.54083287466571,
+     "p25": 86.14494927874033,
+     "p75": 96.8596669115543
+    },
+    "median": {
+     "shots": 26,
+     "median": 86.99583848593106,
+     "p25": 74.34818520719024,
+     "p75": 93.39965474114801
+    },
+    "absolute": {
+     "shots": 26,
+     "median": 95.70020545490524,
+     "p25": 90.58690240664279,
+     "p75": 97.92032760498424
+    }
+   },
+   "faults": {
+    "elbow_flare|1": {
+     "magnitude": 5,
+     "score_clean": 77.56555719174435,
+     "score_faulted": 77.65837119724334,
+     "paired_drop": -0.015177578492625798,
+     "auc": 0.49556213017751477,
+     "shots_lower": 0.38461538461538464,
+     "phase": "release",
+     "phase_paired_drop": 0.08851661559437085,
+     "phase_auc": 0.5103550295857988
+    },
+    "elbow_flare|2": {
+     "magnitude": 10,
+     "score_clean": 77.56555719174435,
+     "score_faulted": 77.54725264133327,
+     "paired_drop": 0.05919840365865525,
+     "auc": 0.5059171597633136,
+     "shots_lower": 0.5769230769230769,
+     "phase": "release",
+     "phase_paired_drop": 0.3268568478152585,
+     "phase_auc": 0.522189349112426
+    },
+    "elbow_flare|3": {
+     "magnitude": 15,
+     "score_clean": 77.56555719174435,
+     "score_faulted": 77.30141667452659,
+     "paired_drop": 0.241118488056431,
+     "auc": 0.5118343195266272,
+     "shots_lower": 0.5769230769230769,
+     "phase": "release",
+     "phase_paired_drop": 0.5365372326494393,
+     "phase_auc": 0.5207100591715976
+    },
+    "elbow_flare|4": {
+     "magnitude": 20,
+     "score_clean": 77.56555719174435,
+     "score_faulted": 76.736700499835,
+     "paired_drop": 0.49506311846606543,
+     "auc": 0.5177514792899408,
+     "shots_lower": 0.6538461538461539,
+     "phase": "release",
+     "phase_paired_drop": 0.2702138631178195,
+     "phase_auc": 0.5207100591715976
+    },
+    "short_follow_through|1": {
+     "magnitude": 0.2,
+     "score_clean": 77.56555719174435,
+     "score_faulted": 77.37159685840174,
+     "paired_drop": 0.11881745994308801,
+     "auc": 0.5162721893491125,
+     "shots_lower": 0.8461538461538461,
+     "phase": "follow-through",
+     "phase_paired_drop": -0.0002721253164675952,
+     "phase_auc": 0.492603550295858
+    },
+    "short_follow_through|2": {
+     "magnitude": 0.4,
+     "score_clean": 77.56555719174435,
+     "score_faulted": 76.85220442528136,
+     "paired_drop": 0.3511438064212058,
+     "auc": 0.522189349112426,
+     "shots_lower": 0.8846153846153846,
+     "phase": "follow-through",
+     "phase_paired_drop": 0.020979015940942695,
+     "phase_auc": 0.5
+    },
+    "short_follow_through|3": {
+     "magnitude": 0.6,
+     "score_clean": 77.56555719174435,
+     "score_faulted": 76.13622464553461,
+     "paired_drop": 0.6826328651831446,
+     "auc": 0.5310650887573964,
+     "shots_lower": 0.9615384615384616,
+     "phase": "follow-through",
+     "phase_paired_drop": 0.08336461726713948,
+     "phase_auc": 0.5103550295857988
+    },
+    "short_follow_through|4": {
+     "magnitude": 0.8,
+     "score_clean": 77.56555719174435,
+     "score_faulted": 75.09205348857,
+     "paired_drop": 1.0150762339613735,
+     "auc": 0.5414201183431953,
+     "shots_lower": 0.9615384615384616,
+     "phase": "follow-through",
+     "phase_paired_drop": 0.619803211194236,
+     "phase_auc": 0.5251479289940828
+    }
+   }
+  }
+ },
+ "with_mined_shots": {
+  "01 navy": {
+   "mined_shots": 57,
+   "scores": {
+    "spread": {
+     "shots": 82,
+     "median": 3.05056206534666,
+     "p25": 0.25946292614810695,
+     "p75": 7.563063095106481
+    },
+    "median": {
+     "shots": 82,
+     "median": 2.895887735104,
+     "p25": 0.2514862018387824,
+     "p75": 7.139636035155713
+    },
+    "absolute": {
+     "shots": 82,
+     "median": 5.029161841905552,
+     "p25": 0.4456883988910608,
+     "p75": 12.012250256865157
+    }
+   }
+  },
+  "01 red": {
+   "mined_shots": 49,
+   "scores": {
+    "spread": {
+     "shots": 64,
+     "median": 33.601564389313594,
+     "p25": 15.227086412973925,
+     "p75": 44.50655152724833
+    },
+    "median": {
+     "shots": 64,
+     "median": 27.51574673613753,
+     "p25": 11.9708596480142,
+     "p75": 37.46529380890735
+    },
+    "absolute": {
+     "shots": 64,
+     "median": 21.34705495976462,
+     "p25": 8.860623638092989,
+     "p75": 29.987923489825334
+    }
+   }
+  }
+ }
+}

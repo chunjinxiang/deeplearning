@@ -3,7 +3,7 @@ import unittest
 
 import numpy as np
 
-from courtvision.pose import faults
+from courtvision.pose import faults, kinematics
 from courtvision.pose.preprocess import GRID48
 
 THIGH = SHANK = 0.9
@@ -121,6 +121,46 @@ class FaultTests(unittest.TestCase):
         self.assertEqual(weight[(GRID48 < -0.4) | (GRID48 > 0.05)].max(), 0)
         self.assertAlmostEqual(weight.max(), 1)
         self.assertTrue(np.all(faults.ramp(GRID48, -1.0, 0.3) == 1))
+
+
+class Faults2DTests(unittest.TestCase):
+    def window(self):
+        """A right-handed 2D window seen from behind: the arm rises and straightens to the release."""
+        sequence = np.zeros((48, 17, 3))
+        sequence[..., 2] = 1.0
+        sequence[:, 5, :2], sequence[:, 6, :2] = [-0.3, 1.0], [0.3, 1.0]
+        rise = np.clip((GRID48 + 0.6) / 0.6, 0, 1)
+        sequence[:, 8, 0], sequence[:, 8, 1] = 0.35, 1.0 + 0.5 * rise
+        sequence[:, 10, 0], sequence[:, 10, 1] = 0.4 - 0.05 * rise, 1.1 + 0.9 * rise
+        return sequence
+
+    def test_zero_magnitude_changes_nothing(self):
+        sequence = self.window()
+        np.testing.assert_array_equal(faults.elbow_flare_2d(sequence, 0)[0], sequence)
+        np.testing.assert_array_equal(faults.short_follow_through_2d(sequence, 0)[0], sequence)
+
+    def test_elbow_flare_moves_the_arm_outwards_and_keeps_its_bones(self):
+        sequence = self.window()
+        out, labels = faults.elbow_flare_2d(sequence, 15)
+        moved = labels["frames"]
+        self.assertTrue(moved)
+        self.assertGreater(out[moved, 8, 0].mean(), sequence[moved, 8, 0].mean())
+        self.assertGreater(out[moved, 10, 0].mean(), sequence[moved, 10, 0].mean())
+        for a, b in ((6, 8), (8, 10)):
+            np.testing.assert_allclose(np.linalg.norm(out[:, a, :2] - out[:, b, :2], axis=1),
+                                       np.linalg.norm(sequence[:, a, :2] - sequence[:, b, :2], axis=1), atol=1e-9)
+        np.testing.assert_array_equal(np.delete(out, [8, 10], axis=1), np.delete(sequence, [8, 10], axis=1))
+
+    def test_short_follow_through_bends_the_elbow_after_release_only(self):
+        sequence = self.window()
+        out, labels = faults.short_follow_through_2d(sequence, 0.6)
+        after = GRID48 > 0.1
+        def angle(s):
+            return kinematics.joint_angle(s[:, 6, :2], s[:, 8, :2], s[:, 10, :2])
+        self.assertTrue((angle(out)[after] < angle(sequence)[after]).all())
+        np.testing.assert_array_equal(out[GRID48 < 0], sequence[GRID48 < 0])
+        np.testing.assert_allclose(np.linalg.norm(out[:, 8, :2] - out[:, 10, :2], axis=1),
+                                   np.linalg.norm(sequence[:, 8, :2] - sequence[:, 10, :2], axis=1), atol=1e-9)
 
 
 if __name__ == "__main__":

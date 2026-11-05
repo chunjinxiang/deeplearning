@@ -35,8 +35,10 @@ QUALITY_CSV = ROOT / "data/pose/own_pose_quality.csv"
 COMPARISON_CSV = ROOT / "data/pose/own_pose_model_comparison.csv"
 PILOT_SHOTS = ROOT / "data/pose/stage1_shots.json"
 MODELS = {
+    "yolo11n-pose": "869e83fcdffdc7371fa4e34cd8e51c838cc729571d1635e5141e3075e9319dc0",   # live demo "Lite"
     "yolo11s-pose": "1060bda4a27012060eca246f9b2adeea22eabb045a1e58f8d229be29b7ebc2ba",
     "yolo11m-pose": "29b17eaf3a3117cbea906090dbedf9159f7c6a49db58ec8b99ed2dfde1cf6eb2",
+    "yolo11x-pose": "013c43543b0751b8918486ba96e01ee44a59040683a07f96cc22bcc2cb7785f8",   # task 12 teacher
 }
 DEFAULT_MODEL = "yolo11m-pose"
 
@@ -269,9 +271,16 @@ def load_model(name):
     return YOLO(str(weights))
 
 
-def detect(model, images, device):
+def load_weights(path):
+    """A YOLO model from any weights file, such as a fine-tuned student."""
+    os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / ".cache/ultralytics"))
+    from ultralytics import YOLO
+    return YOLO(str(path))
+
+
+def detect(model, images, device, imgsz=IMGSZ):
     """Run pose on a batch; returns per image (boxes [N, 4], keypoints [N, 17, 3]) in pixels."""
-    results = model.predict(images, imgsz=IMGSZ, conf=DETECTION_CONF, device=device, verbose=False)
+    results = model.predict(images, imgsz=imgsz, conf=DETECTION_CONF, device=device, verbose=False)
     out = []
     for r in results:
         boxes = r.boxes.xyxy.cpu().numpy() if len(r.boxes) else np.zeros((0, 4))
@@ -280,7 +289,7 @@ def detect(model, images, device):
     return out
 
 
-def run_windows(model, video, windows, device, on_window, timings=None):
+def run_windows(model, video, windows, device, on_window, timings=None, imgsz=IMGSZ):
     """Decode a video once, run pose on every frame inside any window, and call
     on_window(key, frames, detections, thumbs, scale) as soon as each window is complete.
 
@@ -298,7 +307,7 @@ def run_windows(model, video, windows, device, on_window, timings=None):
         if not batch:
             return
         started = time.perf_counter()
-        results = detect(model, [image for _, image in batch], device)
+        results = detect(model, [image for _, image in batch], device, imgsz)
         if timings is not None:
             timings.append((time.perf_counter() - started, len(batch)))
         for (frame, image), result in zip(batch, results):
@@ -383,9 +392,10 @@ def extract_all(model_name=DEFAULT_MODEL, device="cuda:0"):
     extract_shots(load_shot_index(), OUT, QUALITY_CSV, model_name, device)
 
 
-def extract_shots(index, out_dir=OUT, quality_csv=QUALITY_CSV, model_name=DEFAULT_MODEL, device="cuda:0"):
+def extract_shots(index, out_dir=OUT, quality_csv=QUALITY_CSV, model_name=DEFAULT_MODEL, device="cuda:0", model=None, imgsz=IMGSZ):
     """Extract the shots in ``index`` (shot_uid, video_id, video_path, fps, start_frame, end_frame) into
-    ``out_dir`` and write their quality table; shots with an existing npz are skipped."""
+    ``out_dir`` and write their quality table; shots with an existing npz are skipped. ``model`` overrides the
+    named weights, with ``model_name`` as its label."""
     import torch
     if device.startswith("cuda") and not torch.cuda.is_available():
         raise RuntimeError("CUDA is not available; pass --device cpu to run slowly on CPU.")
@@ -393,7 +403,7 @@ def extract_shots(index, out_dir=OUT, quality_csv=QUALITY_CSV, model_name=DEFAUL
     todo = index[[not (out_dir / f"{uid}.npz").exists() for uid in index.shot_uid]]
     log(f"start: model {model_name}, device {torch.cuda.get_device_name(0) if device.startswith('cuda') else device}, "
         f"{len(todo)} of {len(index)} shots to extract", out_dir)
-    model = load_model(model_name)
+    model = model or load_model(model_name)
     started, done = time.perf_counter(), 0
     for video_path, shots in todo.groupby("video_path", sort=False):
         capture = cv2.VideoCapture(str(ROOT / video_path))
@@ -438,7 +448,7 @@ def extract_shots(index, out_dir=OUT, quality_csv=QUALITY_CSV, model_name=DEFAUL
                 f"(found {quality['shooter_found_fraction']:.2f}, {time.perf_counter() - shot_started:.1f}s analysis)",
                 out_dir)
 
-        run_windows(model, ROOT / video_path, windows, device, save)
+        run_windows(model, ROOT / video_path, windows, device, save, imgsz=imgsz)
         log(f"video {video_path}: {len(rows)} shots in {time.perf_counter() - video_started:.0f}s", out_dir)
     log(f"finished: {done} shots in {time.perf_counter() - started:.0f}s", out_dir)
     return write_quality_table(out_dir, quality_csv)
