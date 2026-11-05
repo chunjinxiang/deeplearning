@@ -96,14 +96,17 @@ class FrameSource:
 class PoseDetector:
     """YOLO11-pose: "lite" = yolo11n-pose, "accurate" = yolo11m-pose. Returns boxes [N, 4] and keypoints
     [N, 17, 3] (x, y, confidence) in frame pixels. The input size defaults by source: video files
-    can afford more than a laptop webcam (``live=True``); ``imgsz`` overrides it."""
+    can afford more than a laptop webcam (``live=True``); ``imgsz`` overrides it, and ``weights`` runs another
+    weights file at that model's input sizes."""
 
-    def __init__(self, model="lite", device=None, imgsz=None, live=False):
+    def __init__(self, model="lite", device=None, imgsz=None, live=False, weights=None):
         import torch
         name, sizes = DETECTORS[model]
         self.name, self.imgsz = name, imgsz or sizes["live" if live else "file"]
         self.device = device or ("cuda:0" if torch.cuda.is_available() else "cpu")
-        self.model = extract.load_model(name)
+        self.model = extract.load_model(name) if weights is None else extract.load_weights(weights)
+        if weights is not None:
+            self.name = Path(weights).stem
 
     def __call__(self, frame):
         result = self.model.predict(frame, imgsz=self.imgsz, conf=extract.DETECTION_CONF, device=self.device,

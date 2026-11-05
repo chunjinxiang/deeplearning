@@ -50,13 +50,14 @@ def labelled_shots(video_id):
     return own.sort_values("start_frame").reset_index(drop=True)
 
 
-def click_target(labelled, player, fps):
+def click_target(labelled, player, fps, scale=1.0):
     """(time of the scripted click, x, y): the player's box in their first labelled shot, clicked at the start
-    of the video when only they are in the clip, else when that shot starts."""
+    of the video when only they are in the clip, else when that shot starts. ``scale``: played width / stored width,
+    for a resized copy of the clip."""
     first = labelled[labelled.player_id == player].iloc[0]
     box = np.load(ROOT / "outputs/pose/own_keypoints" / f"{first.shot_uid}.npz")["boxes"][0]
     moment = 0.0 if labelled.player_id.nunique() == 1 else first.start_frame / fps
-    return moment, float((box[0] + box[2]) / 2), float((box[1] + box[3]) / 2)
+    return moment, scale * float((box[0] + box[2]) / 2), scale * float((box[1] + box[3]) / 2)
 
 
 def body_crop(frame, track):
@@ -96,10 +97,12 @@ def answer_reviews(eng, labelled, player, fps, events):
         events += eng.answer_review(yes)
 
 
-def replay(name, model, imgsz, mode, video_id, player="red", hand="right", enrol=10, log=print):
+def replay(name, model, imgsz, mode, video_id, player="red", hand="right", enrol=10, log=print, weights=None, video_file=None):
+    """``weights``: another detector file. ``video_file``: a resized copy of the clip, same frames as the labels."""
     labelled = labelled_shots(video_id)
-    video = ROOT / labelled.video_path.iloc[0]
-    detector = engine.PoseDetector(model, imgsz=imgsz)
+    stored = ROOT / labelled.video_path.iloc[0]
+    video = video_file or stored
+    detector = engine.PoseDetector(model, imgsz=imgsz, weights=weights)
     for _ in range(3):                                         # warm-up before the clock starts
         detector(np.zeros((720, 1280, 3), np.uint8))
     rows, last_crop, reviews = [], None, []
@@ -107,7 +110,11 @@ def replay(name, model, imgsz, mode, video_id, player="red", hand="right", enrol
         eng = engine.Engine(detector=detector, store=engine.ProfileStore(folder))
         eng.start_enrolment(player, hand, enrol)
         source = engine.FrameSource(str(video), realtime=True)
-        click = click_target(labelled, player, source.fps) if mode == "click" else None
+        width = source.capture.get(cv2.CAP_PROP_FRAME_WIDTH)
+        full = cv2.VideoCapture(str(stored))
+        scale = width / full.get(cv2.CAP_PROP_FRAME_WIDTH)
+        full.release()
+        click = click_target(labelled, player, source.fps, scale) if mode == "click" else None
         clicked = click is None
         events, process_seconds, started = [], [], time.perf_counter()
         for frame, t in source:
