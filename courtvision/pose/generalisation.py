@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from courtvision.pose import baselines, datasets, dense, evaluate, faults, fusion, live, motionbert, score_diagnosis
+from courtvision.pose import baselines, datasets, dense, evaluate, faults, fusion, live, motionbert, score_diagnosis, viewaug
 from courtvision.pose.shot_index import ROOT
 
 RESULTS_JSON = ROOT / "data/pose/motionbert_generalisation.json"
@@ -44,11 +44,19 @@ shared = {}                     # fits and distances that fusion and view varian
 
 def builder(spec):
     """(label, a function returning an unfitted scorer) from "B2", "v2", "<variant>:<dense|pooled|3d>",
-    or "fusion:<variant>:<pooled|3d>:<equal|weighted>"."""
+    "fusion:<variant>:<pooled|3d>:<equal|weighted>" or "viewaug[-aligned|-oracle|-pitch]:<nearest|nearest-raw|min>"."""
     if spec.startswith("fusion:"):
         _, name, kind, mode = spec.split(":")
         pair = shared.setdefault((name, kind), fusion.Pair(name, kind, live.FINAL_COMPONENTS))
         return spec, lambda: fusion.FusionScorer(pair, mode)
+    if spec.startswith("viewaug"):
+        group, mode = spec.split(":")
+        if group not in shared:
+            shared[group] = viewaug.Views(live.FINAL_COMPONENTS, aligned=group.endswith("aligned"),
+                                          pitches=viewaug.PITCHES if group.endswith("pitch") else (0.0,),
+                                          known=oracle_lifts() if group.endswith("oracle") else None)
+        views = shared[group]
+        return spec, lambda: viewaug.ViewAugmented(views, mode)
     if spec == "B2":
         return spec, lambda: baselines.PCAMahalanobis(live.FINAL_COMPONENTS)
     if spec == "v2":
@@ -72,6 +80,18 @@ def fold_scorers(make, spl, skip=()):
 
 def behind_camera(player):
     return replace(evaluate.fixed_camera(player), yaw=0.0, pitch=5.0, distance=9.0)
+
+
+def oracle_lifts():
+    """True 3D, root depth included, for each view-shift reference window: an upper limit for view augmentation."""
+    spl = evaluate.load_spl()
+    known = {}
+    for fold in json.loads(datasets.SPLITS.read_text(encoding="utf-8"))["folds"]:
+        protocol = shift_protocol(fold["test"][0], 0, spl)
+        points = viewaug.true_lift(spl[0][protocol.reference_trials[:K]], root_depth=True)
+        for window, lifted in zip(np.asarray(protocol.references[:K], float), points):
+            known[dense.array_key(window)] = lifted
+    return known
 
 
 def shift_protocol(player, angle, spl):
@@ -181,12 +201,18 @@ def own_footage(spec, n_bootstrap=1000, log=print):
     name, settings = "own-" + spec.replace(":", "_"), {"later": [len(later) for _, _, later in groups]}
     saved = evaluate.load_partial(name, settings)
     parts, done = (saved["parts"], saved["done"]) if saved else ([], [])
-    _, make = builder(spec)
-    for fold, scorer in fold_scorers(make, spl, done):
-        parts.append(own_distances([scorer], groups))
-        done.append(fold["fold"])
-        evaluate.save_partial(name, settings, parts=parts, done=done)
-        log(f"{spec}: own footage, fold {fold['fold']} done")
+    if spec.startswith("viewaug"):                     # no MotionBERT PCA per fold: only the views differ from live B2
+        group, mode = spec.split(":")
+        pitches = viewaug.PITCHES if group.endswith("pitch") else (0.0,)
+        views = shared.setdefault(f"{group} live", viewaug.live_views(group.endswith("aligned"), pitches))
+        parts = [own_distances([viewaug.ViewAugmented(views, mode).fit(None, None)], groups)]
+    else:
+        _, make = builder(spec)
+        for fold, scorer in fold_scorers(make, spl, done):
+            parts.append(own_distances([scorer], groups))
+            done.append(fold["fold"])
+            evaluate.save_partial(name, settings, parts=parts, done=done)
+            log(f"{spec}: own footage, fold {fold['fold']} done")
     model = {group: {key: np.concatenate([part[group][key] for part in parts]) for key in parts[0][group]} for group in parts[0]}
     rng = np.random.default_rng(evaluate.SEED)
     differences = []
