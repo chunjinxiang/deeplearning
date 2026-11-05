@@ -1,0 +1,32 @@
+{
+ "note": "Test videos are reserved for testing pose estimators: no task may train on them. No official split exists. Only videos with human keypoints appear here.",
+ "train": {
+  "indoor": [
+   "basket_S6T1_post",
+   "basket_S6T2_post",
+   "basket_S6T3_post",
+   "basket_S6T4_post",
+   "basket_S6T5_post",
+   "basket_S6T6_post",
+   "basket_S6T7_post"
+  ],
+  "outdoor": []
+ },
+ "test": {
+  "indoor": [
+   "basket_S4T4_post",
+   "basket_S4T6_post",
+   "basket_S4T7_post",
+   "basket_S5T4_post",
+   "basket_S5T5_post",
+   "basket_S5T7_post"
+  ],
+  "outdoor": [
+   "IMG_0104"
+  ]
+ },
+ "extra": {
+  "drone": "evaluated only if its video can be fetched and aligned; never in the decision rule"
+ },
+ "unused": "the other 11 Outdoor videos have no keypoints"
+}
