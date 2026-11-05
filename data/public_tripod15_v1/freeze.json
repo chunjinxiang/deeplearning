@@ -1,0 +1,12 @@
+{
+  "source_url": "https://drive.google.com/file/d/1GF7zUVn6m3_4onBUrpg2vh6FkFbec6Tm/view",
+  "source_table": "https://github.com/gbikushev/Basketball-Score-Detection-ComputerVision#testing-dataset",
+  "source_sha256": "80b977aa478d5079c8b217af6ff5cb624418beacfff627621f958b4c682f4b22",
+  "cfr30_sha256": "3df51b928d5222e8c219428798b811e6e52a14b2dabe01e3e4f7ebfebd64abf3",
+  "labels_sha256": "6be06ee7976b0cef6f842ef0fcf3078650dd5c4a4717ca5e4576a696510b07db",
+  "records_sha256": "27faed6a6de11bfab6d694355f84ad273035c72efae75a7d85c3c34f55e62a66",
+  "annotated_by": "assistant visual review before predictions; source aggregate available",
+  "input_policy": "All 16 visually identified attempts. Fixed 45 frames either side of reviewed rim event, one assisted ball box per attempt, fixed hoop box.",
+  "model": "Original-window 126-attempt frozen GRU only; fixed three seeds, argmax, no retries or tuning.",
+  "overlap": "Different named recording from the selected GRU training roster. Other clips in the public source collection have been used in CourtVision development."
+}

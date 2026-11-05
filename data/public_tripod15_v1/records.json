@@ -1,0 +1,434 @@
+[
+  {
+    "index": 0,
+    "shot_id": 1,
+    "video_id": "freethrows_indoors_tripod_1.mp4",
+    "start": 26,
+    "end": 116,
+    "hoop": [
+      419,
+      694,
+      482,
+      742
+    ],
+    "crop": [
+      262,
+      568,
+      640,
+      946
+    ],
+    "seed_frame": 63,
+    "seed_box": [
+      172,
+      88,
+      204,
+      120
+    ],
+    "input_status": "assisted_prompt"
+  },
+  {
+    "index": 1,
+    "shot_id": 2,
+    "video_id": "freethrows_indoors_tripod_1.mp4",
+    "start": 343,
+    "end": 433,
+    "hoop": [
+      419,
+      694,
+      482,
+      742
+    ],
+    "crop": [
+      262,
+      568,
+      640,
+      946
+    ],
+    "seed_frame": 380,
+    "seed_box": [
+      206,
+      10,
+      238,
+      42
+    ],
+    "input_status": "assisted_prompt"
+  },
+  {
+    "index": 2,
+    "shot_id": 3,
+    "video_id": "freethrows_indoors_tripod_1.mp4",
+    "start": 519,
+    "end": 609,
+    "hoop": [
+      419,
+      694,
+      482,
+      742
+    ],
+    "crop": [
+      262,
+      568,
+      640,
+      946
+    ],
+    "seed_frame": 560,
+    "seed_box": [
+      167,
+      82,
+      199,
+      114
+    ],
+    "input_status": "assisted_prompt"
+  },
+  {
+    "index": 3,
+    "shot_id": 4,
+    "video_id": "freethrows_indoors_tripod_1.mp4",
+    "start": 723,
+    "end": 813,
+    "hoop": [
+      419,
+      694,
+      482,
+      742
+    ],
+    "crop": [
+      262,
+      568,
+      640,
+      946
+    ],
+    "seed_frame": 764,
+    "seed_box": [
+      172,
+      78,
+      204,
+      110
+    ],
+    "input_status": "assisted_prompt"
+  },
+  {
+    "index": 4,
+    "shot_id": 5,
+    "video_id": "freethrows_indoors_tripod_1.mp4",
+    "start": 945,
+    "end": 1035,
+    "hoop": [
+      419,
+      694,
+      482,
+      742
+    ],
+    "crop": [
+      262,
+      568,
+      640,
+      946
+    ],
+    "seed_frame": 986,
+    "seed_box": [
+      190,
+      58,
+      222,
+      90
+    ],
+    "input_status": "assisted_prompt"
+  },
+  {
+    "index": 5,
+    "shot_id": 6,
+    "video_id": "freethrows_indoors_tripod_1.mp4",
+    "start": 1175,
+    "end": 1265,
+    "hoop": [
+      419,
+      694,
+      482,
+      742
+    ],
+    "crop": [
+      262,
+      568,
+      640,
+      946
+    ],
+    "seed_frame": 1216,
+    "seed_box": [
+      165,
+      94,
+      197,
+      126
+    ],
+    "input_status": "assisted_prompt"
+  },
+  {
+    "index": 6,
+    "shot_id": 7,
+    "video_id": "freethrows_indoors_tripod_1.mp4",
+    "start": 1436,
+    "end": 1526,
+    "hoop": [
+      419,
+      694,
+      482,
+      742
+    ],
+    "crop": [
+      262,
+      568,
+      640,
+      946
+    ],
+    "seed_frame": 1477,
+    "seed_box": [
+      153,
+      52,
+      185,
+      84
+    ],
+    "input_status": "assisted_prompt"
+  },
+  {
+    "index": 7,
+    "shot_id": 8,
+    "video_id": "freethrows_indoors_tripod_1.mp4",
+    "start": 1687,
+    "end": 1777,
+    "hoop": [
+      419,
+      694,
+      482,
+      742
+    ],
+    "crop": [
+      262,
+      568,
+      640,
+      946
+    ],
+    "seed_frame": 1732,
+    "seed_box": [
+      198,
+      96,
+      230,
+      128
+    ],
+    "input_status": "assisted_prompt"
+  },
+  {
+    "index": 8,
+    "shot_id": 9,
+    "video_id": "freethrows_indoors_tripod_1.mp4",
+    "start": 2026,
+    "end": 2116,
+    "hoop": [
+      419,
+      694,
+      482,
+      742
+    ],
+    "crop": [
+      262,
+      568,
+      640,
+      946
+    ],
+    "seed_frame": 2067,
+    "seed_box": [
+      165,
+      62,
+      197,
+      94
+    ],
+    "input_status": "assisted_prompt"
+  },
+  {
+    "index": 9,
+    "shot_id": 10,
+    "video_id": "freethrows_indoors_tripod_1.mp4",
+    "start": 2223,
+    "end": 2313,
+    "hoop": [
+      419,
+      694,
+      482,
+      742
+    ],
+    "crop": [
+      262,
+      568,
+      640,
+      946
+    ],
+    "seed_frame": 2264,
+    "seed_box": [
+      176,
+      84,
+      208,
+      116
+    ],
+    "input_status": "assisted_prompt"
+  },
+  {
+    "index": 10,
+    "shot_id": 11,
+    "video_id": "freethrows_indoors_tripod_1.mp4",
+    "start": 2360,
+    "end": 2450,
+    "hoop": [
+      419,
+      694,
+      482,
+      742
+    ],
+    "crop": [
+      262,
+      568,
+      640,
+      946
+    ],
+    "seed_frame": 2405,
+    "seed_box": [
+      218,
+      102,
+      250,
+      134
+    ],
+    "input_status": "assisted_prompt"
+  },
+  {
+    "index": 11,
+    "shot_id": 12,
+    "video_id": "freethrows_indoors_tripod_1.mp4",
+    "start": 2529,
+    "end": 2619,
+    "hoop": [
+      419,
+      694,
+      482,
+      742
+    ],
+    "crop": [
+      262,
+      568,
+      640,
+      946
+    ],
+    "seed_frame": 2570,
+    "seed_box": [
+      178,
+      90,
+      210,
+      122
+    ],
+    "input_status": "assisted_prompt"
+  },
+  {
+    "index": 12,
+    "shot_id": 13,
+    "video_id": "freethrows_indoors_tripod_1.mp4",
+    "start": 2718,
+    "end": 2808,
+    "hoop": [
+      419,
+      694,
+      482,
+      742
+    ],
+    "crop": [
+      262,
+      568,
+      640,
+      946
+    ],
+    "seed_frame": 2759,
+    "seed_box": [
+      180,
+      58,
+      212,
+      90
+    ],
+    "input_status": "assisted_prompt"
+  },
+  {
+    "index": 13,
+    "shot_id": 14,
+    "video_id": "freethrows_indoors_tripod_1.mp4",
+    "start": 2867,
+    "end": 2957,
+    "hoop": [
+      419,
+      694,
+      482,
+      742
+    ],
+    "crop": [
+      262,
+      568,
+      640,
+      946
+    ],
+    "seed_frame": 2900,
+    "seed_box": [
+      186,
+      42,
+      218,
+      74
+    ],
+    "input_status": "assisted_prompt"
+  },
+  {
+    "index": 14,
+    "shot_id": 15,
+    "video_id": "freethrows_indoors_tripod_1.mp4",
+    "start": 3017,
+    "end": 3107,
+    "hoop": [
+      419,
+      694,
+      482,
+      742
+    ],
+    "crop": [
+      262,
+      568,
+      640,
+      946
+    ],
+    "seed_frame": 3054,
+    "seed_box": [
+      190,
+      54,
+      222,
+      86
+    ],
+    "input_status": "assisted_prompt"
+  },
+  {
+    "index": 15,
+    "shot_id": 16,
+    "video_id": "freethrows_indoors_tripod_1.mp4",
+    "start": 3293,
+    "end": 3383,
+    "hoop": [
+      419,
+      694,
+      482,
+      742
+    ],
+    "crop": [
+      262,
+      568,
+      640,
+      946
+    ],
+    "seed_frame": 3338,
+    "seed_box": [
+      208,
+      106,
+      240,
+      138
+    ],
+    "input_status": "assisted_prompt"
+  }
+]
