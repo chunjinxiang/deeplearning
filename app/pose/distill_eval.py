@@ -61,7 +61,8 @@ def planned_runs(extra_students=()):
         for size in sizes:
             for mode in ("click", "auto"):
                 repeats = RULE_REPEATS if (size, mode) == (960, "click") else 1
-                runs += [(f"{label}-{size}-1080p-{mode}-{n}", label, "lite", size, mode, "1080p", n) for n in range(repeats)]
+                detector = "lite-stock" if label == "stock" else "lite"
+                runs += [(f"{label}-{size}-1080p-{mode}-{n}", label, detector, size, mode, "1080p", n) for n in range(repeats)]
     runs += [(f"accurate-1280-1080p-{mode}-0", "accurate", "accurate", 1280, mode, "1080p", 0) for mode in ("click", "auto")]
     return runs
 

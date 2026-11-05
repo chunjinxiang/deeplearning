@@ -34,7 +34,8 @@ from courtvision.pose.shot_index import ROOT
 
 CLIP = "practice_session_02_camera_a_first_180s_cfr30.mp4"                 # one player, same clip as task 11
 TWO_PLAYER_CLIP = "practice_session_01_camera_a_training_360_540_cfr30.mp4"
-RUNS = {f"{model}-{size}-{mode}": (model, size, mode, CLIP)
+# Tasks 11 and 11b measured stock Lite, and these keys name their saved rows, so "lite" here still means stock.
+RUNS = {f"{model}-{size}-{mode}": ("lite-stock" if model == "lite" else model, size, mode, CLIP)
         for model, size in (("accurate", 1280), ("lite", 640), ("lite", 960)) for mode in ("auto", "click")}
 RUNS["accurate-1280-click-two-players"] = ("accurate", 1280, "click", TWO_PLAYER_CLIP)
 TASK11_JSON = ROOT / "data/pose/live_replay.json"

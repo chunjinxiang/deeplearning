@@ -3,7 +3,8 @@
 Run from the project root (pose environment):
     python -m app.pose.live_demo --source 0                        # laptop webcam
     python -m app.pose.live_demo --source videos/clip.mp4          # a recording, played at real speed
-    python -m app.pose.live_demo --source 0 --model accurate       # yolo11m-pose instead of yolo11n-pose
+    python -m app.pose.live_demo --source 0 --model accurate       # yolo11m-pose instead of the fine-tuned yolo11n-pose
+    python -m app.pose.live_demo --source 0 --model lite-stock     # stock yolo11n-pose
 
 Mouse: left click = follow that player; right click = back to automatic choice.
 Keys: E = enrol a new player (name and shooting hand are typed in the terminal), Y / N = answer the

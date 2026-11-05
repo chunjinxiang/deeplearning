@@ -2,6 +2,7 @@
 import unittest
 
 from app.pose import distill_eval
+from app.pose import replay as replay_test
 
 
 def trackid_row(pck, low, high):
@@ -79,6 +80,11 @@ class PlannedRunTests(unittest.TestCase):
         for label in ("stock", "own", "own+trackid"):
             repeats = [r for r in self.runs if r[1] == label and r[3] == 960 and r[4] == "click" and r[5] == "1080p"]
             self.assertEqual(len(repeats), distill_eval.RULE_REPEATS)
+
+    def test_stock_rows_stay_stock_now_that_lite_is_the_student(self):
+        self.assertEqual({r[2] for r in self.runs if r[1] == "stock"}, {"lite-stock"})
+        self.assertIsNone(distill_eval.weights_of("stock"))
+        self.assertTrue(all(replay_test.RUNS[key][0] == "lite-stock" for key in replay_test.RUNS if key.startswith("lite")))
 
     def test_every_run_is_at_1080p(self):
         self.assertEqual({r[5] for r in self.runs}, {"1080p"})

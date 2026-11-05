@@ -13,6 +13,7 @@ suggestion ("Looks like <name>"): the active profile changes only when the user 
 ``select_player(x, y)`` and ``clear_selection()`` let any UI choose the player to follow.
 """
 import time
+import warnings
 from collections import deque
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -23,7 +24,13 @@ import numpy as np
 from courtvision.pose import extract, kinematics, live, release, shot_detect
 from courtvision.pose.preprocess import GRID48
 
-DETECTORS = {"lite": ("yolo11n-pose", {"file": 960, "live": 640}), "accurate": ("yolo11m-pose", {"file": 1280, "live": 1280})}
+LITE_SIZES = {"file": 960, "live": 640}
+LITE_STOCK = "yolo11n-pose"
+LITE_STUDENT = "distill-own-trackid-960"       # task 12; the weights are not committed
+LITE_STUDENT_SHA256 = "2aff9b54a2db6395d6a26c51e9265cd0cb29f23d5b773e0ba7f07237044df856"
+LITE_STUDENT_PATH = extract.ROOT / ".cache/models" / f"{LITE_STUDENT}.pt"
+DETECTORS = {"lite": (LITE_STUDENT, LITE_SIZES), "lite-stock": (LITE_STOCK, LITE_SIZES),
+             "accurate": ("yolo11m-pose", {"file": 1280, "live": 1280})}
 BUFFER_S = 3.0                 # keypoints kept per track
 TRACK_TIMEOUT_S = 0.5          # a track unseen this long is dropped
 REACQUIRE_S = 10.0             # a lost selected player is searched for by torso colour this long
@@ -93,15 +100,29 @@ class FrameSource:
         self.capture.release()
 
 
+def lite_student_weights():
+    """The distilled Lite weights, or None with a warning if they are not on this machine."""
+    if not LITE_STUDENT_PATH.is_file():
+        warnings.warn(f"{LITE_STUDENT_PATH.name} is not in .cache/models, so Lite falls back to stock {LITE_STOCK}, "
+                      "which finds far fewer distant players.", stacklevel=3)
+        return None
+    if extract.digest(LITE_STUDENT_PATH) != LITE_STUDENT_SHA256:
+        raise ValueError(f"{LITE_STUDENT_PATH.name} does not match the recorded sha256.")
+    return LITE_STUDENT_PATH
+
+
 class PoseDetector:
-    """YOLO11-pose: "lite" = yolo11n-pose, "accurate" = yolo11m-pose. Returns boxes [N, 4] and keypoints
-    [N, 17, 3] (x, y, confidence) in frame pixels. The input size defaults by source: video files
-    can afford more than a laptop webcam (``live=True``); ``imgsz`` overrides it, and ``weights`` runs another
-    weights file at that model's input sizes."""
+    """YOLO11-pose: "lite" = yolo11n-pose fine-tuned on our court (task 12), "lite-stock" = stock yolo11n-pose,
+    "accurate" = yolo11m-pose. Returns boxes [N, 4] and keypoints [N, 17, 3] (x, y, confidence) in frame pixels.
+    The input size defaults by source: video files can afford more than a laptop webcam (``live=True``); ``imgsz``
+    overrides it, and ``weights`` runs another weights file at that model's input sizes."""
 
     def __init__(self, model="lite", device=None, imgsz=None, live=False, weights=None):
         import torch
         name, sizes = DETECTORS[model]
+        if name == LITE_STUDENT and weights is None:
+            weights = lite_student_weights()
+            name = LITE_STOCK if weights is None else name
         self.name, self.imgsz = name, imgsz or sizes["live" if live else "file"]
         self.device = device or ("cuda:0" if torch.cuda.is_available() else "cpu")
         self.model = extract.load_model(name) if weights is None else extract.load_weights(weights)

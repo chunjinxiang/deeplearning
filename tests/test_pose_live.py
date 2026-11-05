@@ -485,10 +485,44 @@ class ProfileTests(unittest.TestCase):
 class ResolutionTests(unittest.TestCase):
     def test_lite_uses_more_pixels_for_video_files_than_for_a_webcam(self):
         with mock.patch.object(engine.extract, "load_model", return_value=None):
-            self.assertEqual(engine.PoseDetector("lite", device="cpu").imgsz, 960)
-            self.assertEqual(engine.PoseDetector("lite", device="cpu", live=True).imgsz, 640)
-            self.assertEqual(engine.PoseDetector("lite", device="cpu", live=True, imgsz=800).imgsz, 800)
+            self.assertEqual(engine.PoseDetector("lite-stock", device="cpu").imgsz, 960)
+            self.assertEqual(engine.PoseDetector("lite-stock", device="cpu", live=True).imgsz, 640)
+            self.assertEqual(engine.PoseDetector("lite-stock", device="cpu", live=True, imgsz=800).imgsz, 800)
             self.assertEqual(engine.PoseDetector("accurate", device="cpu", live=True).imgsz, 1280)
+
+
+class LiteModelTests(unittest.TestCase):
+    def detector(self, model="lite", present=True, digest=engine.LITE_STUDENT_SHA256, **options):
+        path = Path("student.pt")
+        with mock.patch.object(engine, "LITE_STUDENT_PATH", path), mock.patch.object(Path, "is_file", return_value=present),                 mock.patch.object(engine.extract, "digest", return_value=digest), \
+                mock.patch.object(engine.extract, "load_model", return_value="stock") as stock, \
+                mock.patch.object(engine.extract, "load_weights", return_value="student") as student:
+            return engine.PoseDetector(model, device="cpu", **options), stock, student
+
+    def test_lite_is_the_student_at_the_same_input_sizes(self):
+        detector, stock, _ = self.detector()
+        stock.assert_not_called()
+        self.assertEqual((detector.model, detector.imgsz), ("student", 960))
+        self.assertEqual(self.detector(live=True)[0].imgsz, 640)
+
+    def test_flag_keeps_stock(self):
+        detector, _, student = self.detector("lite-stock")
+        student.assert_not_called()
+        self.assertEqual((detector.model, detector.name), ("stock", "yolo11n-pose"))
+
+    def test_missing_weights_warn_and_use_stock(self):
+        with self.assertWarnsRegex(UserWarning, "falls back to stock"):
+            detector = self.detector(present=False)[0]
+        self.assertEqual((detector.model, detector.name), ("stock", "yolo11n-pose"))
+
+    def test_wrong_file_is_refused(self):
+        with self.assertRaisesRegex(ValueError, "sha256"):
+            self.detector(digest="0" * 64)
+
+    def test_given_weights_are_not_replaced(self):
+        detector, _, student = self.detector(weights="other.pt")
+        student.assert_called_once_with("other.pt")
+        self.assertEqual(detector.name, "other")
 
 
 class LiveScoringTests(unittest.TestCase):

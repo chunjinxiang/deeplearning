@@ -19,12 +19,14 @@ From the project root, in the pose environment (`requirements-pose.txt`):
 python -m app.pose.live_demo --source 0                          # laptop webcam
 python -m app.pose.live_demo --source videos/some_clip.mp4       # a recording, played at its real frame rate
 python -m app.pose.live_demo --source rtsp://...                 # a stream URL
-python -m app.pose.live_demo --source 0 --model accurate         # yolo11m-pose instead of yolo11n-pose
+python -m app.pose.live_demo --source 0 --model accurate         # yolo11m-pose instead of the fine-tuned yolo11n-pose
+python -m app.pose.live_demo --source 0 --model lite-stock       # stock yolo11n-pose
 ```
 
 | Option | Meaning |
 |---|---|
-| `--model lite` (default) | yolo11n-pose: 960 px input for video files, 640 px for a webcam or stream |
+| `--model lite` (default) | yolo11n-pose fine-tuned on our court (task 12): 960 px input for video files, 640 px for a webcam or stream |
+| `--model lite-stock` | stock yolo11n-pose at the same input sizes |
 | `--model accurate` | yolo11m-pose at 1280 px input: better keypoints, wants a GPU |
 | `--imgsz N` | overrides the detector input size |
 | `--enrol-shots N` | shots in a new profile (default 10) |
@@ -34,7 +36,11 @@ python -m app.pose.live_demo --source 0 --model accurate         # yolo11m-pose 
 
 Video files are played at their real speed. If processing is slower than the video, frames are dropped rather than slowing the clip down, as a live camera would.
 
-On first use, the pose weights are downloaded to `.cache/models/` and checked against their recorded sha256. The first run also fits the final B2 model on the SPL data, takes a few seconds, and caches it in `outputs/pose/models/b2_final.pkl`.
+On first use, the stock pose weights are downloaded to `.cache/models/` and checked against their recorded sha256.
+
+**The fine-tuned Lite weights are not in git or downloaded.** Copy `distill-own-trackid-960.pt` into `.cache/models/` by hand; it is checked against its sha256. Without the file, `--model lite` warns and uses stock yolo11n-pose, which finds far fewer distant players.
+
+The first run also fits the final B2 model on the SPL data, takes a few seconds, and caches it in `outputs/pose/models/b2_final.pkl`.
 
 ## Demo helper: convert a video to 1080p
 
@@ -44,9 +50,9 @@ Decoding 4K takes about 16 ms per frame on this machine, so Accurate sits right 
 ffmpeg -i videos/demo.mov -vf scale=-2:1080 -r 30 -c:v libx264 -crf 20 -preset fast -an videos/demo_1080p.mp4
 ```
 
-This keeps the aspect ratio, fixes the frame rate at 30 fps and drops the audio. ffmpeg is not installed on the machine used here, so the command has not been run. The replay results below are on 4K clips, so check shot detection on the converted video before relying on it.
+This keeps the aspect ratio, fixes the frame rate at 30 fps and drops the audio. ffmpeg is not on the path of the machine used here, so task 12 made its 1080p copy of the replay clip with the `imageio-ffmpeg` binary, using the same scale, codec and quality settings. The clip was already 30 fps, so `-r 30` itself has not been run. Accurate at 1080p ran at 30.0 FPS with 2 dropped frames, against 26.4 FPS with 646 dropped on the 4K clip.
 
-**Lite runs in automatic mode only until task 12.** With a click, Lite loses the player too often (recall 2/21 and 5/21). In the demo, use Lite with one person in view and no click, and use Accurate to follow a clicked player.
+**Lite now works with a click.** The fine-tuned model has the same recall in click and automatic mode at 1080p: 13/21, at both 960 and 640 px input. Accurate still catches more (18/21), so use it when a GPU is available. See "Task 12" under the replay test.
 
 ## Mouse and keys
 
@@ -259,6 +265,8 @@ eng.accept_suggestion(); eng.cycle_profile()
 
 Task 11c rerun of accurate 1280 automatic (`data/pose/live_replay_11c.json`): recall 18/21, 1 false event, 28.0 FPS (355 dropped), feedback 0.47 s. Scores on the same 7 shots: median 28 before, 38 after. Recall on this rerun is one shot below task 11b, with no detection code changed; which frames get dropped varies from run to run.
 
+In the task 11 and 11b rows and the notes below, "lite" means **stock** yolo11n-pose, on the **4K** clip. Task 12 follows.
+
 **Reading the results:**
 - **The clicked player now survives leaving the frame** with Accurate: 18/21 vs 1/21.
 - **The first version re-attached to the wrong player.** In the two-player clip the colour average drifted while the players overlapped, and the engine moved from red to navy at 153 s. That is why colour is now learned only from clear, matching frames. After the fix, the wrong event is gone, at the price of a "lost" message at 151 s.
@@ -273,7 +281,41 @@ Re-acquisitions for review: `data/pose/live_replay_reacquisitions.csv` has an em
 
 **B2 with 10 camera views per trial** was also tried: fixed 0.830 → 0.832, random 0.765 → 0.773. The gain is below the agreed +0.01, so the current B2 stays (`B2-PCA-Mahalanobis-views10` in `data/pose/results_summary.csv`).
 
+### Task 12: the fine-tuned Lite model
+
+yolo11n-pose was fine-tuned on our own court, with labels from yolo11x-pose at 1920 px, plus human keypoints from TrackID3x3 Indoor. The rule was fixed before any result: PCK at 0.1 on TrackID3x3 test must beat stock, and click recall must be higher than stock Lite's at 25 FPS or more. Evidence: `data/pose/distill_results.json`, `data/pose/live_replay_12.json`, `notebooks/pose_02_modelling.ipynb` section 7.
+
+All runs below are at **1080p**, the demo setting, so stock Lite was re-run there. **Task 11b measured 4K, so its rows above are not like for like:** stock Lite 960 goes from 13/21 to 9/21 in automatic mode, but from 5/21 to 9/21 with a click. Click at 960 px was run 3 times, and every repeat gave the same recall.
+
+| Model | Input | Mode | Recall | False events | FPS (dropped) | Engine ms/frame | Re-acquired / lost | Shots scored |
+|---|---|---|---|---|---|---|---|---|
+| stock | 960 | click | 9/21 | 1 | 30.0 (0-1) | 10.7 | 9 / 0 | 0 |
+| stock | 960 | automatic | 9/21 | 1 | 30.0 (0) | 11.1 | - | 0 |
+| stock | 640 | click | 2/21 | 0 | 30.0 (0) | 10.2 | 2 / 1 | 0 |
+| stock | 640 | automatic | 10/21 | 0 | 29.8 (33) | 10.6 | - | 0 |
+| own labels only | 960 | click | 14/21 | 1 | 30.0 (3) | 11.0 | 4 / 0 | 3 |
+| **fine-tuned (Lite)** | **960** | **click** | **13/21** | 1 | 30.0 (2-4) | 11.7 | 4 / 0 | 2 |
+| **fine-tuned (Lite)** | **960** | **automatic** | **13/21** | 1 | 30.0 (3) | 11.2 | - | 2 |
+| fine-tuned (Lite) | 640 | click | 13/21 | 1 | 30.0 (2) | 10.7 | 4 / 0 | 2 |
+| accurate | 1280 | click | 18/21 | 1 | 30.0 (2) | 18.7 | 4 / 0 | 7 |
+| accurate | 1280 | automatic | 18/21 | 1 | 30.0 (2) | 19.3 | - | 7 |
+| fine-tuned at 640 (not used) | 640 | click | 2/21 | 0 | 30.0 (0) | 11.6 | 1 / 1 | 0 |
+| fine-tuned at 640 (not used) | 640 | automatic | 14/21 | 1 | 29.9 (17) | 13.1 | - | 3 |
+
+**Reading the results:**
+- **The fine-tuned model is the first Lite that holds a clicked player:** 4 re-acquisitions and no lost player, the same as Accurate, against 9 for stock.
+- **The gain is not proven on 21 shots.** It caught 5 shots stock missed and missed 1 that stock caught (exact sign test p = 0.22). The rule asks only for "higher".
+- **Own labels only caught one more shot** (14/21), but failed the PCK check, so it stays an ablation.
+- **It costs no speed:** about 1 ms per frame at most, and latency after release is still 0.47 s.
+- **The extra student trained at 640 px is not used.** Automatic recall is 14/21, but with a click it lost the player, as stock does at 640 (2/21, one run). The webcam keeps the 960 weights at 640 px, which reached 13/21 in both modes on this clip.
+- **Scores:** only 2 shots were scored, because 13 caught leaves few after 10 are enrolled. B2 scores on own shots track Accurate's better than stock's on 2 of 3 recordings, and worse on the other. Treat them as no more comparable between detectors than before.
+
+On TrackID3x3 test (human labels), PCK at 0.1, Indoor / Outdoor: stock 0.206 / 0.117, fine-tuned 0.865 / 0.344, Accurate 0.586 / 0.792. **The Indoor figure is inflated:** the model trained on S6 clips of the same setting, and it finds 98% of players where Accurate finds 67%. Outdoor, a court it never saw, is the fairer figure: it finds 51% of players against stock's 14% and Accurate's 83%. On the largest Outdoor players, stock is slightly better (0.347 against 0.304), and on the Drone video the model is far worse than own labels only (0.002 against 0.154).
+
 ## Known limitations
+
+- **Lite still misses 8 of 21 shots at 1080p,** against 3 for Accurate. Its joints are also less exact: on Outdoor players it found, 68% were within 0.1 of box height, against 96% for Accurate.
+- **The fine-tuned Lite is fitted to these courts.** It may do much worse on an unfamiliar view: it fell to almost nothing on the TrackID3x3 Drone video. Its hip and knee confidence is also lower than stock's (0.85 and 0.81 against 0.99 and 0.98 on Outdoor).
 
 - **Scores on real footage depend on which shots were enrolled,** and are not comparable with SPL (see "Why real shots scored lower").
 - **The score does not reliably show the synthetic faults on our multi-spot footage** (see "Faults hardly change the score on real shots").
