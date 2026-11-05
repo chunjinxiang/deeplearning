@@ -52,3 +52,5 @@ labels,Indoor/pose/basket_S6T6_post.json,open-starlab/TrackID3x3 ground_truth at
 labels,Indoor/pose/basket_S6T7_post.json,open-starlab/TrackID3x3 ground_truth at 9822a3dde59f,1436286,d6b2eb9f0659d795a7e147218a6d016f043feeda4e8e4754a9202e4cbd5d109e
 labels,Outdoor/MOT/IMG_0104.txt,open-starlab/TrackID3x3 ground_truth at 9822a3dde59f,3247738,2f55e254b7e7779477954b25d4776fa4366df70194aa4c6ec95720b31c4a1c81
 labels,Outdoor/pose/IMG_0104_.json,open-starlab/TrackID3x3 ground_truth at 9822a3dde59f,25773232,7df4d6b85213849c905d2374f7425cc52db6548b2a85d27153df5dcd30079c97
+drone_video,1-1.mov,open-starlab/TrackID3x3 Drive videos/Drone,1781178178,d0c51c47195c622ad1db04bd9f1a26d749360f64a5561b2fc23cd3570f13c1b2
+drone_labels,Drone/pose (500 frame_*.json; sha256 of their sha256s in name order),open-starlab/TrackID3x3 ground_truth at 9822a3dde59f,3151697,d188d8e0b1eacceb413ecf4e3ba2af740f6a64fef2b64a0a14f3248397486c9a

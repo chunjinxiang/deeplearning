@@ -32,6 +32,14 @@
    "basket_S5T7_post": "1YFxLKSxl5D3ovYsMfzq-CAPOeHIYG_dU"
   }
  },
+ "drone": {
+  "how": "one video downloaded from the authors' Drive, an extra outside the decision rule. The 500 label files name no video; 1-1.mov was found to fit by the alignment check",
+  "video": "1-1.mov",
+  "drive_id": "1Xd5dcy3N5SyvdQ887lownjvL38fLl5JD",
+  "label_files": 500,
+  "frame_offset": 0,
+  "boxes": "none usable: Drone MOT files are per segment, so box height comes from the keypoints"
+ },
  "labels": {
   "how": "downloaded from the repository at the pinned commit, pose and MOT files of the videos used",
   "files": 28,
@@ -40,12 +48,22 @@
  "not_available": [
   "Outdoor keypoints exist for IMG_0104 only (frames 0-3599); the other 11 Outdoor videos have none",
   "the supplied folder had no labels, no Indoor and no Drone videos",
+  "Indoor has keypoints on 13 of 42 clips",
   "no official train/test split for pose",
   "keypoints have no visibility flag, so occluded joints are labelled too"
  ],
  "raw_data": "not committed: data/raw/ is git-ignored; data/pose/trackid3x3_manifest.csv lists every file",
  "alignment_check": {
   "method": "yolo11m-pose at 1280 px; nearest detection to each labelled person; frames decoded in order; error in MOT box heights",
+  "drone_1_1": {
+   "median_error_box_heights": {
+    "-1": 0.031,
+    "0": 0.0254,
+    "1": 0.0346
+   },
+   "frames": 40,
+   "imgsz": 1920
+  },
   "outdoor": {
    "median_error_box_heights": {
     "-1": 0.0386,
