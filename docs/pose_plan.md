@@ -104,7 +104,8 @@ Remaining pose tasks (after the final modelling decision):
     ablation, see "Task 10d result" below.
 10e. Combine models to beat B2 (middle layers, score fusion, view-augmented enrolment), time box 1.5 days.
     Done: no combination qualifies, all recorded as ablations, see "Task 10e result" below.
-12. Distil yolo11x-pose into a fine-tuned yolo11n-pose for the Lite live model.
+12. Distil yolo11x-pose into a fine-tuned yolo11n-pose for the Lite live model. Done: the student with
+    TrackID3x3 frames qualifies and is now Lite, see "Task 12 result" below.
 13. (Optional) temporal keypoint refiner.
 14. `pose_03` final evaluation.
 15. Rehab scalability.
@@ -194,6 +195,31 @@ out) or at least 0.03 above B2's fault AUC at 30 and 45 degrees, in both directi
 - **The open problem from task 11c stays open.** Every model is near chance on own footage (0.52-0.54), so a gain on
   SPL's virtual cameras does not reach it. The recording-session test remains the final check.
 
+## Task 12 result (`pose_02` section 7, `data/pose/distill_results.json`, `data/pose/live_replay_12.json`)
+
+**Decision:** `own+trackid` (960 px) is the app's Lite model, and stock yolo11n-pose stays behind `--model lite-stock`. `own` is an ablation. Weights are not committed: `distill-own-trackid-960.pt`, sha256 `2aff9b54a2db6395d6a26c51e9265cd0cb29f23d5b773e0ba7f07237044df856`. Without the file the app warns and uses stock.
+
+| Check, fixed before any result | Stock | `own` | `own+trackid` |
+|---|---|---|---|
+| PCK at 0.1 on TrackID3x3 test, mean of Indoor and Outdoor | 0.162 | 0.158 | 0.605 |
+| Paired CI of the difference, images (2 s blocks) | | -0.008 to +0.001 (-0.024 to +0.018): **fails** | +0.437 to +0.449 (+0.417 to +0.472) |
+| Click recall, 960 px on the 1080p clip, 3 runs | 9, 9, 9 | 14, 14, 14 | 13, 13, 13 |
+| FPS | 30.0 | 30.0 | 30.0 |
+
+**Data:** own training 8,916 frames, validation 2,199 (time blocks, including the replay clip); TrackID Indoor S6 training 1,477. Test: 6 Indoor clips (S4, S5), Outdoor `IMG_0104` (all of it), Drone as extra. All replay runs are at 1080p, at the owner's instruction; task 11b's were at 4K, so they are not like for like.
+
+**What to keep in mind:**
+- **Indoor is inflated.** Test clips are the same setting as the S6 training clips, and the nano student beats the teacher there (0.865 against 0.642) only by finding more players: 98% against 70%, with the same joint accuracy as Accurate once found. Outdoor is the fairer test: 0.344 against stock's 0.117, finding 51% against 14%.
+- **The gain is on small and middle players.** On Outdoor's largest third, stock is slightly better (0.347 against 0.304). Joints of people found are less exact than Accurate's (0.68 against 0.96).
+- **The replay gain is not proven:** 5 shots gained and 1 lost, exact sign test p = 0.22 on 21 shots.
+- **It generalises worse to a new view:** Drone 0.002, against 0.018 for stock and 0.154 for `own`.
+- **Keypoints got steadier:** jitter 0.0029 against stock's 0.0069 and Accurate's 0.0035, on only 16 still windows.
+- **B2 agreement with Accurate is mixed:** validation-block Spearman 1.00, 0.81, 0.99 against stock's 0.94, 0.92, 0.65, with 8-11 shots each.
+- **Hip and knee confidence fell,** as expected from visibility 0 on TrackID frames: 0.85 and 0.81 against stock's 0.99 and 0.98 on Outdoor. All 96 own shots stayed usable.
+- **The student trained at 640 px is not used (not in the rule).** On TrackID it beats the 960 weights run at 640 on Outdoor (0.224 against 0.077). In the replay it reaches 14/21 automatically, but only 2/21 with a click (one run), as it lost the player. The webcam stays on the 960 weights at 640 px (13/21 in both modes). sha256 of all three students are in `data/pose/distill_results.json`.
+- **Validation labels come from the teacher,** so mAP measures agreement with it. Neither student stopped early (both ran 100 epochs), and validation was easy from epoch 1.
+- **Indoor sessions may share players,** and the data doesn't say. `basket_S5T5_post` has noisier labels than the other clips.
+
 ## Recording-session test (pre-registered 5 Nov, before any session footage exists)
 
 The recording session is the locked final test. This section was written before any session footage existed, and it
@@ -253,7 +279,7 @@ labelling shortcut and is never a model input.
 | Source | What | Use |
 |---|---|---|
 | SPL Open Data, commit `a3f9cffbde917b1e1747cedd6ec25dfab18c6051` | 5 shooters, 583 free throws, 3D joints (feet), ball xyz until just after release, `result`, `entry_angle`, `landing_x/y`. P0001: 2024-08-28 (125, 30 fps) and 2025-12-18 (88, 60 fps). P0002-P0005: 2025-12-18 (93/90/89/98, 60 fps) | Main training and leave-one-player-out evaluation |
-| Own footage, about 1 hour | About 400-500 shots, 2 players: red (right-handed), navy (left-handed). 4K, 30 fps | Real 2D domain; adaptation; own-footage tests |
+| Own footage, about 35 min (`IMG_3110`, `IMG_3111`) | About 400-500 shots, 2 players: red (right-handed), navy (left-handed). 4K, 30 fps | Real 2D domain; adaptation; own-footage tests |
 | Unlabelled own shots | Shots found by the pose-only shot detector in the full recordings (`IMG_3110.MOV`, `IMG_3111.MOV`), excluding the time ranges of labelled clips (± 2 s). Player from torso hue; no outcome. Listed in `data/pose/unlabelled_index.csv` | Self-supervised pre-training and adaptation only; **never** for outcome or make/miss analysis |
 | Rehab-Pile (UI-PRMD first; one more dataset only if time allows) | Correct/incorrect repetitions, quality scores | Scalability evidence (Tier 2) |
 | Basketball-51 (NBA broadcast, many players, jump shots) | Pose-extracted 2- and 3-point clips | Planned Tier 2 experiment after the Tier 1 transformer works: self-supervised pre-training only, run as an ablation (pre-training with vs without it) |
@@ -289,7 +315,7 @@ Rules:
 
 ## Model
 
-1. **Pose estimator:** YOLO11-pose, pretrained, frozen. Not trained by us.
+1. **Pose estimator:** YOLO11-pose, pretrained and frozen for Accurate. Lite is yolo11n-pose fine-tuned by us in task 12; nothing else is trained on it.
 2. **Motion encoder (ours):** spatio-temporal transformer. Joint embedding + joint-id + frame
    embeddings, then 6 blocks of (spatial attention over joints → temporal attention over frames
    → feed-forward 128-256-128), pre-LayerNorm, residual connections, dropout 0.1. Attention
@@ -319,7 +345,7 @@ fault-detection AUC, identity accuracy, and the evaluation split they come from.
 After the task 10 decision the model column above is superseded: the score comes from B2 and the
 deviation map from B5-kNN (both with no deep learning); the transformer and comparator rows describe
 the original plan and are not deployed. Lite and Accurate now differ only in the pose estimator
-(yolo11n-pose, later the distilled model of task 12, vs yolo11m-pose); both use B2 + B5-kNN.
+(the distilled yolo11n-pose of task 12 vs yolo11m-pose); both use B2 + B5-kNN.
 
 ## Training
 
