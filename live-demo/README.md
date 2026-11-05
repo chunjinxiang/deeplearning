@@ -17,6 +17,10 @@ Use your iPhone as the camera and your MacBook Pro M4 for inference. The laptop 
 4. Take a few spaced-out warm-up shots. The white dashed box shows the selected hoop. After an attempt proposal the demo collects its ending before showing the result, usually a few seconds after release. The result shows how many of the GRU's 32 samples had tracked positions. **Insufficient track** means the attempt was detected but the observations were too sparse. If no proposal is detected, the shot count stays still.
 5. **Stop** releases the camera. Starting again resets the counters. Ctrl+C in Terminal stops the server. For tomorrow's formal evaluation, stop the live demo and record a separate uninterrupted clip in the iPhone Camera app. This demo does not save your raw live video.
 
+### If QuickTime shows the iPhone but CourtVision appears stuck
+
+Quit QuickTime and FaceTime, keep the CourtVision tab in the foreground, and select the iPhone by name. The small **Source preview** shows the camera before inference. The large view shows the most recently processed frame. A paused source can recover in place. If the source preview moves while the page says **Waiting for model inference**, check Terminal; try the CPU launcher if it reports an MPS error. If the preview moves but the page keeps waiting for **new video frames**, try the same localhost address in a second browser after stopping the first session.
+
 ## How it works
 
 - The browser sends one timestamped JPEG at a time. Old frames are skipped when inference is busy. Tracking and model sampling use a 30 Hz time grid based on video timestamps. The camera rate and processed rate can differ.

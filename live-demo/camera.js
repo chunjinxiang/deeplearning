@@ -12,6 +12,7 @@ function stop(message) {
   if (stream) stream.getTracks().forEach(track=>track.stop());
   stream = null;
   video.pause(); video.srcObject = null; video.removeAttribute("src"); video.load();
+  el("source").hidden = true;
   busy(false); el("status").textContent = message;
 }
 el("stop").onclick = () => stop("Stopped. Start again for a new session.");
@@ -33,16 +34,32 @@ async function post(path, options={}) {
   if(!response.ok) throw Error(data.error || response.statusText);
   return data;
 }
-function nextCameraTime() {
-  if (!video.requestVideoFrameCallback) {
-    return new Promise(resolve=>setTimeout(()=>resolve(video.currentTime),32));
-  }
-  return new Promise(resolve=>{
-    const timer=setTimeout(()=>{video.cancelVideoFrameCallback(handle);resolve(null);},500);
-    const handle=video.requestVideoFrameCallback((now, frame)=>{
-      clearTimeout(timer);resolve(frame.mediaTime);
-    });
-  });
+// Some camera/browser combinations deliver decoded frames without reliable compositor callbacks.
+// Use monotonic frame counts as a second signal. A ticking clock alone cannot prove a new camera frame.
+function frameReader(isSample) {
+  const started=performance.now();
+  let lastCount=0, lastPresented=-1, lastMediaTime=-1, lastPlayTime=-1;
+  return async function read() {
+    let frame=null;
+    if(video.requestVideoFrameCallback) {
+      frame=await new Promise(resolve=>{
+        const timer=setTimeout(()=>{video.cancelVideoFrameCallback(handle);resolve(null);},65);
+        const handle=video.requestVideoFrameCallback((now,metadata)=>{clearTimeout(timer);resolve(metadata);});
+      });
+    } else {
+      await new Promise(resolve=>setTimeout(resolve,32));
+    }
+    const quality=video.getVideoPlaybackQuality?.();
+    const count=Math.max(video.webkitDecodedFrameCount || 0,
+      quality ? (quality.totalVideoFrames || 0)-(quality.droppedVideoFrames || 0) : 0);
+    const callbackAdvanced=frame && (frame.presentedFrames>lastPresented || frame.mediaTime>lastMediaTime);
+    const fresh=count>lastCount || callbackAdvanced || (isSample && video.currentTime>lastPlayTime);
+    lastCount=count;
+    lastPlayTime=video.currentTime;
+    if(frame){lastPresented=frame.presentedFrames;lastMediaTime=frame.mediaTime;}
+    if(!fresh)return null;
+    return isSample ? (frame?.mediaTime ?? video.currentTime) : (performance.now()-started)/1000;
+  };
 }
 function draw(data) {
   ctx.drawImage(snapshot,0,0);
@@ -62,6 +79,8 @@ async function start(sample) {
   const id=++run; busy(true);
   try {
     el("status").textContent="Opening feed…";
+    el("source").hidden=false;
+    el("source-label").textContent=sample ? "Source preview · practice sample" : "Source preview · opening camera";
     if(sample) video.src="/sample.mp4";
     else {
       if(!el("camera").value) throw Error("Choose Find cameras, then select the iPhone.");
@@ -69,9 +88,17 @@ async function start(sample) {
         deviceId:{exact:el("camera").value},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}}});
       if(id!==run){acquired.getTracks().forEach(t=>t.stop());return;}
       stream=acquired;video.srcObject=stream;
+      const track=stream.getVideoTracks()[0];
+      el("source-label").textContent="Source preview · "+track.label;
+      track.onended=()=>{if(id===run)stop("macOS ended the camera session. Close other camera apps and select the iPhone again.");};
     }
     await video.play();
     if(id!==run)return;
+    while(!video.videoWidth || !video.videoHeight) {
+      el("status").textContent="Camera opened. Waiting for its first image…";
+      await new Promise(resolve=>setTimeout(resolve,100));
+      if(id!==run)return;
+    }
     const {token,device}=await post("/start");
     if(id!==run)return;
     el("result").textContent="Waiting for first attempt";
@@ -80,20 +107,34 @@ async function start(sample) {
     const scale=Math.min(1,1280/Math.max(video.videoWidth,video.videoHeight));
     screen.width=snapshot.width=Math.round(video.videoWidth*scale);
     screen.height=snapshot.height=Math.round(video.videoHeight*scale);
-    let last=-1, startTime=performance.now(), processed=0, lastNew=startTime;
+    let last=-1, startTime=performance.now(), processed=0, waitingSince=null;
+    const nextTime=frameReader(sample);
     while(id===run && !video.ended) {
-      const time=await nextCameraTime();
+      const time=await nextTime();
       if(id!==run)return;
-      if(video.videoWidth!==sourceWidth || video.videoHeight!==sourceHeight)throw Error("Camera format changed. Restart the feed.");
-      if(video.readyState<2 || time===null || Math.round(time*30)===last){
-        if(performance.now()-lastNew>7000)throw Error("Camera feed stalled. Check the iPhone connection and restart.");
+      if(video.readyState<2 || time===null || stream?.getVideoTracks()[0]?.muted || video.paused){
+        waitingSince ??= performance.now();
+        if(performance.now()-waitingSince>1500)el("status").textContent=
+          stream?.getVideoTracks()[0]?.muted ? "macOS has paused this camera. Resume Continuity Camera on the iPhone." :
+          "Waiting for new video frames. Keep this tab visible. The session will resume automatically.";
         await new Promise(resolve=>setTimeout(resolve,8));continue;
       }
-      last=Math.round(time*30);lastNew=performance.now();
+      waitingSince=null;
+      if(Math.round(time*30)===last)continue;
+      if(!sourceWidth || !sourceHeight || video.videoWidth!==sourceWidth || video.videoHeight!==sourceHeight)throw Error("Camera format changed. Restart the feed.");
+      last=Math.round(time*30);
       snap.drawImage(video,0,0,snapshot.width,snapshot.height);
       const blob=await new Promise(resolve=>snapshot.toBlob(resolve,"image/jpeg",.90));
       if(id!==run)return;
-      const data=await post("/frame",{headers:{"X-Session":token,"X-Time":String(time)},body:blob});
+      const slow=setTimeout(()=>{if(id===run)el("status").textContent="Camera frame received. Waiting for model inference on the laptop…";},1800);
+      let data;
+      try {
+        data=await post("/frame",{headers:{"X-Session":token,"X-Time":String(time)},body:blob,
+          signal:AbortSignal.timeout(30000)});
+      } catch(err) {
+        if(err.name==="TimeoutError")throw Error("Camera frame received, but the model timed out. Check Terminal, or relaunch with --device cpu.");
+        throw err;
+      } finally {clearTimeout(slow);}
       if(id!==run)return;
       draw(data);processed++;
       el("speed").textContent=`${device.toUpperCase()} · ${(processed*1000/(performance.now()-startTime)).toFixed(1)} processed fps · Orange dots show measured ball positions`;
