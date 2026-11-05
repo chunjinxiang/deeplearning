@@ -1,0 +1,151 @@
+{
+ "p2s5time": {
+  "note": "CPU ms per shot, as measured when section 5 was run; kept so that a re-run does not change them",
+  "cpu_ms": {
+   "B2": 0.6,
+   "B5 dense raw (kNN)": 1.5
+  }
+ },
+ "p2s6sub": [
+  {
+   "fold": 0,
+   "test": "P0001",
+   "configuration": "1 player",
+   "players (trials)": "P0003 (90)",
+   "trials": 90
+  },
+  {
+   "fold": 0,
+   "test": "P0001",
+   "configuration": "2 players",
+   "players (trials)": "P0003 (90), P0004 (89)",
+   "trials": 179
+  },
+  {
+   "fold": 0,
+   "test": "P0001",
+   "configuration": "3 players, half the trials",
+   "players (trials)": "P0003 (45), P0004 (44), P0005 (49)",
+   "trials": 138
+  },
+  {
+   "fold": 0,
+   "test": "P0001",
+   "configuration": "3 players (full)",
+   "players (trials)": "P0003 (90), P0004 (89), P0005 (98)",
+   "trials": 277
+  },
+  {
+   "fold": 1,
+   "test": "P0002",
+   "configuration": "1 player",
+   "players (trials)": "P0001 (213)",
+   "trials": 213
+  },
+  {
+   "fold": 1,
+   "test": "P0002",
+   "configuration": "2 players",
+   "players (trials)": "P0001 (213), P0004 (89)",
+   "trials": 302
+  },
+  {
+   "fold": 1,
+   "test": "P0002",
+   "configuration": "3 players, half the trials",
+   "players (trials)": "P0001 (106), P0004 (44), P0005 (49)",
+   "trials": 199
+  },
+  {
+   "fold": 1,
+   "test": "P0002",
+   "configuration": "3 players (full)",
+   "players (trials)": "P0001 (213), P0004 (89), P0005 (98)",
+   "trials": 400
+  },
+  {
+   "fold": 2,
+   "test": "P0003",
+   "configuration": "1 player",
+   "players (trials)": "P0001 (213)",
+   "trials": 213
+  },
+  {
+   "fold": 2,
+   "test": "P0003",
+   "configuration": "2 players",
+   "players (trials)": "P0001 (213), P0002 (93)",
+   "trials": 306
+  },
+  {
+   "fold": 2,
+   "test": "P0003",
+   "configuration": "3 players, half the trials",
+   "players (trials)": "P0001 (106), P0002 (46), P0005 (49)",
+   "trials": 201
+  },
+  {
+   "fold": 2,
+   "test": "P0003",
+   "configuration": "3 players (full)",
+   "players (trials)": "P0001 (213), P0002 (93), P0005 (98)",
+   "trials": 404
+  },
+  {
+   "fold": 3,
+   "test": "P0004",
+   "configuration": "1 player",
+   "players (trials)": "P0001 (213)",
+   "trials": 213
+  },
+  {
+   "fold": 3,
+   "test": "P0004",
+   "configuration": "2 players",
+   "players (trials)": "P0001 (213), P0002 (93)",
+   "trials": 306
+  },
+  {
+   "fold": 3,
+   "test": "P0004",
+   "configuration": "3 players, half the trials",
+   "players (trials)": "P0001 (106), P0002 (46), P0003 (45)",
+   "trials": 197
+  },
+  {
+   "fold": 3,
+   "test": "P0004",
+   "configuration": "3 players (full)",
+   "players (trials)": "P0001 (213), P0002 (93), P0003 (90)",
+   "trials": 396
+  },
+  {
+   "fold": 4,
+   "test": "P0005",
+   "configuration": "1 player",
+   "players (trials)": "P0002 (93)",
+   "trials": 93
+  },
+  {
+   "fold": 4,
+   "test": "P0005",
+   "configuration": "2 players",
+   "players (trials)": "P0002 (93), P0003 (90)",
+   "trials": 183
+  },
+  {
+   "fold": 4,
+   "test": "P0005",
+   "configuration": "3 players, half the trials",
+   "players (trials)": "P0002 (46), P0003 (45), P0004 (44)",
+   "trials": 135
+  },
+  {
+   "fold": 4,
+   "test": "P0005",
+   "configuration": "3 players (full)",
+   "players (trials)": "P0002 (93), P0003 (90), P0004 (89)",
+   "trials": 272
+  }
+ ]
+}
