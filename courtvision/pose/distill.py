@@ -19,23 +19,27 @@ Labels:
   not label (referees, coaches, bystanders) come from the teacher; otherwise YOLO would learn them as background.
 
 Usage: python -m courtvision.pose.distill scan | select | write | indoor | manifest
+       python -m courtvision.pose.distill train --recipe own|own+trackid [--imgsz 960] [--resume]
 """
 import argparse
 import json
+import shutil
 import time
 
 import cv2
 import numpy as np
 
 from courtvision.pose import extract, trackid
-from courtvision.pose.shot_index import ROOT
+from courtvision.pose.shot_index import ROOT, digest
 
 VIDEOS = ROOT / "videos"
 RECORDINGS = ("IMG_3110.MOV", "IMG_3111.MOV")
 VALIDATION_BLOCKS = {"IMG_3110.MOV": ((0.0, 180.0),), "IMG_3111.MOV": ((360.0, 540.0),)}
 SPLITS_OWN = ROOT / "data/pose/splits_own.json"
 OUT = ROOT / "outputs/pose/distill"
+RUNS = ROOT / "outputs/pose/runs"
 MANIFEST_JSON = ROOT / "data/pose/distill_manifest.json"
+RESULTS_JSON = ROOT / "data/pose/distill_results.json"
 
 GAP_S = 2.0                     # frames this close to a validation block are dropped
 SCAN_STRIDE = 5                 # the teacher sees every 5th frame ...
@@ -50,6 +54,9 @@ TEACHER_BATCH = 8
 PERSON_CONF, JOINT_CONF = 0.4, 0.5
 OVERLAP_IOU = 0.2               # a teacher person overlapping a TrackID player this much is that player
 STORED_WIDTH = 1920             # training frames are stored at this width; labels are relative
+STUDENT = "yolo11n-pose"
+SEED, EPOCHS, PATIENCE = 0, 100, 20
+RECIPES = {"own": ("images/own_train",), "own+trackid": ("images/own_train", "images/indoor_train")}
 
 
 def log(message):
@@ -397,9 +404,45 @@ def write_manifest():
     return manifest
 
 
+# ---------------------------------------------------------------- training
+
+def run_name(recipe, imgsz):
+    return f"distill-{recipe.replace('+', '-')}-{imgsz}"
+
+
+def write_data_yaml(recipe):
+    OUT.mkdir(parents=True, exist_ok=True)
+    path = OUT / f"{recipe.replace('+', '-')}.yaml"
+    train = ", ".join(RECIPES[recipe])
+    path.write_text(f"path: {OUT.as_posix()}\ntrain: [{train}]\nval: images/own_val\nkpt_shape: [17, 3]\n"
+                    f"flip_idx: {trackid.COCO_FLIP}\nnames:\n  0: person\n", encoding="utf-8")
+    return path
+
+
+def train(recipe, imgsz, resume=False, epochs=EPOCHS):
+    """Fine-tune the stock COCO weights. Ultralytics defaults, except early stopping that can actually stop."""
+    name = run_name(recipe, imgsz)
+    last = RUNS / name / "weights/last.pt"
+    if resume:
+        from ultralytics import YOLO
+        YOLO(str(last)).train(resume=True)
+    else:
+        model = extract.load_model(STUDENT)
+        model.train(data=str(write_data_yaml(recipe)), imgsz=imgsz, epochs=epochs, patience=PATIENCE, seed=SEED, device=0,
+                    project=str(RUNS), name=name, exist_ok=True)
+    best = RUNS / name / "weights/best.pt"
+    target = ROOT / ".cache/models" / f"{name}.pt"
+    shutil.copyfile(best, target)
+    log(f"{name}: sha256 {digest(target)}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["scan", "select", "write", "indoor", "manifest"])
+    parser.add_argument("command", choices=["scan", "select", "write", "indoor", "manifest", "train"])
+    parser.add_argument("--recipe", choices=list(RECIPES), default="own")
+    parser.add_argument("--imgsz", type=int, default=960)
+    parser.add_argument("--epochs", type=int, default=EPOCHS)
+    parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
     if args.command == "scan":
         scan()
@@ -414,8 +457,10 @@ def main():
             write_recording(video)
     elif args.command == "indoor":
         write_indoor()
-    else:
+    elif args.command == "manifest":
         write_manifest()
+    else:
+        train(args.recipe, args.imgsz, args.resume, args.epochs)
 
 
 if __name__ == "__main__":

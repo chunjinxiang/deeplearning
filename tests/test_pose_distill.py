@@ -101,6 +101,23 @@ class FlipTests(unittest.TestCase):
         self.assertEqual(len(distill.merge_flip(empty, empty, 640)[0]), 0)
 
 
+class RecipeTests(unittest.TestCase):
+    def test_the_two_students_differ_only_in_trackid_frames(self):
+        self.assertEqual(distill.RECIPES["own"], ("images/own_train",))
+        self.assertEqual(distill.RECIPES["own+trackid"], ("images/own_train", "images/indoor_train"))
+
+    def test_data_file_names_the_shared_validation_split(self):
+        for recipe in distill.RECIPES:
+            path = distill.write_data_yaml(recipe)
+            text = path.read_text(encoding="utf-8")
+            self.assertIn("val: images/own_val", text)
+            self.assertIn("kpt_shape: [17, 3]", text)
+            self.assertIn(f"flip_idx: {trackid.COCO_FLIP}", text)
+
+    def test_run_names(self):
+        self.assertEqual(distill.run_name("own+trackid", 960), "distill-own-trackid-960")
+
+
 class LabelTests(unittest.TestCase):
     def test_line_is_relative_with_zeros_where_invisible(self):
         keypoints = np.zeros((1, 17, 3))
