@@ -102,6 +102,8 @@ Remaining pose tasks (after the final modelling decision):
 11c. Make the score meaningful on real footage. Done, in part: see "Task 11c result" below.
 10d. Fine-tune a pretrained skeleton backbone (MotionBERT), time box about 2 days. Done: recorded as an
     ablation, see "Task 10d result" below.
+10e. Combine models to beat B2 (middle layers, score fusion, view-augmented enrolment), time box 1.5 days.
+    Done: no combination qualifies, all recorded as ablations, see "Task 10e result" below.
 12. Distil yolo11x-pose into a fine-tuned yolo11n-pose for the Lite live model.
 13. (Optional) temporal keypoint refiner.
 14. `pose_03` final evaluation.
@@ -157,6 +159,40 @@ footage. The app's default does not change either way.
   from 3 recordings, and both are close to chance. The open problem from task 11c stays open.
 - **Localisation does not replace B5-kNN.** On random cameras frozen dense has a joint hit of 0.47, against 0.69 for B5-kNN.
 - **Latency is not the obstacle.** One 48-frame window takes 6.3 ms on GPU and 38.3 ms on CPU, plus 0.1 ms for the adapter.
+
+## Task 10e result (`pose_02` section 6.3, `data/pose/combined_models.json`)
+
+**Rule, fixed before any result.** A combination counts as better than B2 only if the CI of its own-footage difference
+from live B2 is not entirely below 0, and either it is at least 0.01 above B2 on SPL random cameras (leave-one-fault-type-
+out) or at least 0.03 above B2's fault AUC at 30 and 45 degrees, in both directions of the turn.
+
+**Result: no combination qualifies, so all are ablations.** There is no new app flag, and B2 stays the default.
+
+| Model | LOFO random (needs 0.754) | +30 / +45 (needs 0.821 / 0.770) | -30 / -45 (needs 0.810 / 0.760) | Own AUC | CI of difference from B2 |
+|---|---|---|---|---|---|
+| B2 | 0.744 | 0.791 / 0.740 | 0.780 / 0.730 | 0.537 | |
+| Block 1 alone | **0.766** | 0.816 / 0.765 | **0.825 / 0.776** | 0.520 | -0.038 to -0.007 |
+| B2 + block 1, equal | **0.763** | 0.808 / 0.756 | 0.804 / 0.752 | 0.526 | -0.028 to -0.001 |
+| B2 + block 1, validation weight | **0.760** | 0.804 / 0.753 | 0.800 / 0.749 | 0.525 | -0.027 to -0.003 |
+| B2 + 3D output, equal | 0.734 | 0.787 / 0.739 | 0.780 / 0.734 | 0.531 | -0.022 to 0.008 |
+| B2 + 3D output, validation weight | 0.743 | 0.793 / 0.744 | 0.785 / 0.738 | 0.530 | -0.023 to 0.002 |
+| Views, best on SPL (`nearest`) | 0.722 | 0.797 / 0.748 | 0.785 / 0.732 | 0.541 | -0.013 to 0.022 |
+| Views, `min` | 0.744 | 0.795 / 0.747 | 0.784 / 0.731 | 0.537 | -0.002 to 0.000 |
+
+- **Known hand.** Offline own windows now use the player's hand. 11 of 100 shots get a new release (median -1 frame,
+  once -25), none is lost, and B2's own-footage AUC moves from 0.535 to 0.537. The task 10d own-footage numbers above
+  used the earlier windows. `data/pose/score_diagnosis.json` stays as the record of task 11c.
+- **Block 1, the first MotionBERT layer, is the one real gain, on SPL view shift only.** All 5 players gain at 30 and 45
+  degrees, both directions, with the CI above 0 even with players resampled. Its LOFO gain does not hold up the same
+  way: P0003 gains 0.102, and without them the mean gain is 0.002. On own footage it is below B2.
+- **A close call.** Against B2 fitted on the same 5 folds (own AUC 0.532), B2 + block 1 at equal weights has a CI of -0.013
+  to 0.001, which would pass. The rule was fixed on live B2 before the result, so this does not change the decision.
+- **MotionBERT flattens depth for a shooter seen from behind.** The shooting wrist is on average 0.72 torso lengths in
+  front of the hips, and MotionBERT puts it at 0.06. Views rendered from it are barely closer to the true view than no
+  rendering. Rendered from the true 3D, `min` reaches 0.808 / 0.770 and 0.805 / 0.763, so a better lifter would help,
+  but not by a large margin. Views do not absorb faults.
+- **The open problem from task 11c stays open.** Every model is near chance on own footage (0.52-0.54), so a gain on
+  SPL's virtual cameras does not reach it. The recording-session test remains the final check.
 
 ## Identity
 
