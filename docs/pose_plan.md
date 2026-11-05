@@ -194,6 +194,44 @@ out) or at least 0.03 above B2's fault AUC at 30 and 45 degrees, in both directi
 - **The open problem from task 11c stays open.** Every model is near chance on own footage (0.52-0.54), so a gain on
   SPL's virtual cameras does not reach it. The recording-session test remains the final check.
 
+## Recording-session test (pre-registered 5 Nov, before any session footage exists)
+
+The recording session is the locked final test. This section was written before any session footage existed, and it
+fixes the scorers, tests and rule in advance.
+
+**Scorers.** Three frozen scorers, with no further tuning: B2, MotionBERT block 1 (pooled) and B2 + block 1 (equal
+weights). Any further model may be added to this list only until 12 Nov, before any score is computed on session footage.
+
+**Enrolment.** Each shooter enrols on their first 10 block-1 shots from phone A.
+
+**Tests.**
+1. Acted faults vs normal shots at spot A, phone A.
+2. The same shots seen from phone B (a real angle change).
+3. Spot B shots on phone A.
+
+Tests 2 and 3 are also compared with each other, to separate the effect of camera angle from the effect of shooting
+position.
+
+**Rule.** Block 1 or the fusion becomes the app's selectable "Deep" scorer only if both of these hold:
+- its fault AUC on test 2 beats B2, with a bootstrap CI (resampling shooters and shots) above 0;
+- it is not worse than B2 on test 1 (CI not entirely below 0).
+
+Otherwise it is reported as an ablation. B2 stays the default either way.
+
+**Analysis details, fixed at the same time.**
+- Keypoints: `yolo11m-pose` at 1280 px, the shooter's known hand and `release.own_shot_release`. The Lite model of task 12
+  is not used here, so that task cannot change this test.
+- Frozen means fitted on all 5 SPL players, as live B2 is. B2 keeps 160 components. Fusion z-scores each model against the
+  shooter's enrolment leave-one-out distances.
+- Enrolment takes the first 10 usable block-1 shots, with no outlier review. Unusable shots are counted and reported.
+- Fault AUC is the mean over shooters of each shooter's AUC, acted faults against normal shots. CIs are 95%, paired against
+  B2, with shooters resampled and then shots within each shooter.
+
+**Known before the session.**
+- Block 1 and the fusion have no fit on all 5 SPL players yet: task 10e used 5 fold models. That small code change must
+  come before any scoring and must not use session footage.
+- With 2-3 shooters, resampling shooters gives very few distinct draws, so a CI above 0 will be hard to reach.
+
 ## Identity
 
 Identity works for any player through **enrolment**: 5-10 shots make a player profile; a new shot
