@@ -121,21 +121,30 @@ class PCAMahalanobis(evaluate.Scorer):
 
     def fit(self, train_sequences, metadata, validation=None):
         from sklearn.decomposition import PCA
-        self.train = self.features(train_sequences)
+        train = self.features(train_sequences)
+        if getattr(self, "train", None) is None or not np.array_equal(train, self.train):
+            self.fitted = {}                                    # a refit on the same data reuses its PCAs
+        self.train = train
         largest = min(self.train.shape) - 1                     # PCA cannot have more components
         self.choices = {}
         for n in ([] if self.fixed_components else [c for c in self.candidates if c <= largest]):
-            self.pca = PCA(n_components=n, whiten=True, random_state=0).fit(self.train)
+            self.pca = self.fitted_pca(n)
             if validation is not None:
                 self.choices[n] = validation.mean_auc(self.score(validation.queries, validation.references[:evaluate.MAX_K]))
         if self.fixed_components:
             best = min(self.fixed_components, largest)
         else:
             best = max(self.choices, key=self.choices.get) if self.choices else self.candidates[1]
-        self.pca = PCA(n_components=best, whiten=True, random_state=0).fit(self.train)
+        self.pca = self.fitted_pca(best)
         self.components = best
         self.fold_info = {"components": int(best), "validation_mean_auc": {int(n): v for n, v in self.choices.items()}}
         return self
+
+    def fitted_pca(self, n):
+        from sklearn.decomposition import PCA
+        if n not in self.fitted:
+            self.fitted[n] = PCA(n_components=n, whiten=True, random_state=0).fit(self.train)
+        return self.fitted[n]
 
     def features(self, sequences):
         """What the PCA sees: the flattened coordinates."""

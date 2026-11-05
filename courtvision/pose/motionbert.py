@@ -93,6 +93,21 @@ class Backbone(nn.Module):
         """Per-frame, per-joint features [B, F, 17, dim_rep]."""
         return self.net.get_representation(x)
 
+    def layer_tokens(self, x, block):
+        """Output of block ``block`` (1 to depth) [B, F, 17, dim_feat]: the steps of ``DSTformer.forward`` up to there."""
+        net, (batch, frames, joints, channels) = self.net, x.shape
+        out = net.joints_embed(x.reshape(-1, joints, channels)) + net.pos_embed
+        out = out.reshape(batch, frames, joints, -1) + net.temp_embed[:, :frames, :, :]
+        out = net.pos_drop(out.reshape(batch * frames, joints, -1))
+        for index in range(block):
+            spatial, temporal = net.blocks_st[index](out, frames), net.blocks_ts[index](out, frames)
+            if net.att_fuse:
+                alpha = net.ts_attn[index](torch.cat([spatial, temporal], dim=-1)).softmax(dim=-1)
+                out = spatial * alpha[:, :, 0:1] + temporal * alpha[:, :, 1:2]
+            else:
+                out = (spatial + temporal) * 0.5
+        return out.reshape(batch, frames, joints, -1)
+
     def masked_forward(self, x, mask):
         """(a pooled embedding, predicted x, y [B, F, 17, 2]) with masked joint-frames zeroed, as ``train.apply_mask``."""
         visible = x.masked_fill(mask[..., None], 0.0)
@@ -200,11 +215,13 @@ class Variant:
     objective: str = "frozen"         # "frozen", "masked", "lift-camera" or "lift-canonical"
     normalisation: str = "crop"
     freeze_blocks: int = 0
+    block: int | None = None          # use this block's output (1 to depth) instead of the last layer
 
 
 VARIANTS = {"mb-frozen": Variant(), "mb-frozen-fixed": Variant(normalisation="fixed"),
             "mb-masked": Variant("masked"), "mb-lift-camera": Variant("lift-camera"),
-            "mb-lift-canonical": Variant("lift-canonical")}
+            "mb-lift-canonical": Variant("lift-canonical"),
+            **{f"mb-frozen-block{block}": Variant(block=block) for block in range(1, LITE["depth"] + 1)}}
 # v2's budget, at batch 32: this objective runs two views per step, so 64 needs about 25 GB and spills out of a 16 GB GPU.
 MASKED_CONFIG = train.TrainConfig(objective="masked", lambda_nce=0.0, stop_on="recon", amp=True, batch_size=32)
 LIFT_CONFIG = lifting.LifterConfig()
@@ -340,7 +357,8 @@ class MotionBERTTokens:
         return np.concatenate(out)
 
     def tokens(self, sequences):
-        return self.run(sequences, self.model.tokens)
+        block = self.variant.block
+        return self.run(sequences, self.model.tokens if block is None else lambda batch: self.model.layer_tokens(batch, block))
 
     def output_3d(self, sequences):
         """The model's 3D output in a body-facing frame (or as trained, for the canonical objective)."""
@@ -403,16 +421,24 @@ class LiftedScorer(baselines.PCAMahalanobis):
         self.name = f"{name}-3d-b2-seed{seed}"
         self.training_seed = seed
         self.backbone = MotionBERTTokens(name, seed)
+        self.cache = {}
 
     def fit(self, train_sequences, metadata, validation=None):
         self.backbone.fit(train_sequences, metadata, validation)
+        if self.backbone.variant.objective != "frozen":
+            self.cache = {}
         super().fit(train_sequences, metadata, validation)
         self.fold_info.update(self.backbone.fold_info)
         return self
 
     def features(self, sequences):
-        points = self.backbone.output_3d(sequences)
-        return np.nan_to_num(points.reshape(len(points), -1))
+        key = dense.array_key(sequences)
+        if key not in self.cache:                      # the component search scores the same arrays again and again
+            if len(self.cache) >= 12:
+                self.cache.pop(next(iter(self.cache)))
+            points = self.backbone.output_3d(sequences)
+            self.cache[key] = np.nan_to_num(points.reshape(len(points), -1))
+        return self.cache[key]
 
 
 # ---------------------------------------------------------------- sanity plot
@@ -468,7 +494,8 @@ def scorers_for(name, seed):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=["sanity", "check-weights", "evaluate", "retention", "relocalise"])
-    parser.add_argument("--variants", nargs="+", default=list(VARIANTS), choices=list(VARIANTS))
+    parser.add_argument("--variants", nargs="+", choices=list(VARIANTS),
+                        default=[name for name, variant in VARIANTS.items() if variant.block is None])
     parser.add_argument("--kinds", nargs="+", default=["dense", "pooled", "3d"], choices=["dense", "pooled", "3d"])
     parser.add_argument("--seeds", type=int, nargs="+", default=[0])
     args = parser.parse_args()

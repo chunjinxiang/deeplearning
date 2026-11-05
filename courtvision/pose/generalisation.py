@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from courtvision.pose import baselines, datasets, dense, evaluate, faults, live, motionbert, score_diagnosis
+from courtvision.pose import baselines, datasets, dense, evaluate, faults, fusion, live, motionbert, score_diagnosis
 from courtvision.pose.shot_index import ROOT
 
 RESULTS_JSON = ROOT / "data/pose/motionbert_generalisation.json"
@@ -39,8 +39,16 @@ K = evaluate.MAX_K
 
 # ---------------------------------------------------------------- models
 
+shared = {}                     # fits and distances that fusion and view variants share within a run
+
+
 def builder(spec):
-    """(label, a function returning an unfitted scorer) from "B2", "v2" or "<variant>:<dense|pooled|3d>"."""
+    """(label, a function returning an unfitted scorer) from "B2", "v2", "<variant>:<dense|pooled|3d>",
+    or "fusion:<variant>:<pooled|3d>:<equal|weighted>"."""
+    if spec.startswith("fusion:"):
+        _, name, kind, mode = spec.split(":")
+        pair = shared.setdefault((name, kind), fusion.Pair(name, kind, live.FINAL_COMPONENTS))
+        return spec, lambda: fusion.FusionScorer(pair, mode)
     if spec == "B2":
         return spec, lambda: baselines.PCAMahalanobis(live.FINAL_COMPONENTS)
     if spec == "v2":
@@ -170,10 +178,10 @@ def own_footage(spec, n_bootstrap=1000, log=print):
     spl = evaluate.load_spl()
     groups = own_groups()
     baseline = own_distances([live.final_b2()], groups)
-    _, make = builder(spec)
     name, settings = "own-" + spec.replace(":", "_"), {"later": [len(later) for _, _, later in groups]}
     saved = evaluate.load_partial(name, settings)
     parts, done = (saved["parts"], saved["done"]) if saved else ([], [])
+    _, make = builder(spec)
     for fold, scorer in fold_scorers(make, spl, done):
         parts.append(own_distances([scorer], groups))
         done.append(fold["fold"])

@@ -72,7 +72,7 @@ def final_b2(path=None, rebuild=False):
     spl = evaluate.load_spl()
     views, metadata = evaluate.training_data(sorted(spl[1].participant.unique()), spl)
     model = baselines.PCAMahalanobis(FINAL_COMPONENTS).fit(views, metadata)
-    model.train = None                                       # not needed for scoring; keeps the cache small
+    model.train, model.fitted = None, {}                     # not needed for scoring; keeps the cache small
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "wb") as f:
         pickle.dump(model, f)

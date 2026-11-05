@@ -58,6 +58,12 @@ def top_mean(maps, fraction=TOP):
     return np.nanmean(ordered, axis=1)
 
 
+def array_key(values):
+    """A short key for an array's contents."""
+    values = np.ascontiguousarray(values)
+    return values.shape, hashlib.sha1(values.view(np.uint8)).hexdigest()
+
+
 class RawTokens:
     """B5 features: the raw normalised coordinates of each joint-frame (every channel but the last, the
     visibility: x, y for 2D views; x, y, z for the 3D oracle)."""
@@ -143,7 +149,7 @@ class DenseScorer(evaluate.Scorer):
     def project(self, sequences):
         """Reduced token features [N, 48, 17, D] (cached per input array)."""
         sequences = np.ascontiguousarray(sequences)
-        key = (sequences.shape, hashlib.sha1(sequences.view(np.uint8)).hexdigest())
+        key = array_key(sequences)
         if key in self.cache:                                           # least recently used goes first
             self.cache[key] = self.cache.pop(key)
             return self.cache[key]

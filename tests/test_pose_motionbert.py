@@ -161,6 +161,25 @@ class FakeFeatures:
         return out
 
 
+class LayerTests(unittest.TestCase):
+    def test_the_last_block_is_what_the_output_tokens_are_built_from(self):
+        torch.manual_seed(0)
+        model = motionbert.Backbone(dim_feat=16, dim_rep=32, depth=2, num_heads=2, mlp_ratio=2, maxlen=48).eval()
+        x = torch.rand(2, 48, 17, 3)
+        with torch.no_grad():
+            expected = model.tokens(x)
+            built = model.net.pre_logits(model.net.norm(model.layer_tokens(x, 2)))
+            first = model.layer_tokens(x, 1)
+        self.assertTrue(torch.allclose(built, expected, atol=1e-5))
+        self.assertEqual(tuple(first.shape), (2, 48, 17, 16))
+        self.assertFalse(torch.allclose(first, model.layer_tokens(x, 2)))
+
+    def test_block_variants_only_change_which_tokens_are_read(self):
+        self.assertEqual(motionbert.VARIANTS["mb-frozen-block3"].block, 3)
+        self.assertEqual(motionbert.VARIANTS["mb-frozen-block3"].objective, "frozen")
+        self.assertIsNone(motionbert.VARIANTS["mb-frozen"].block)
+
+
 class RetentionTests(unittest.TestCase):
     def shots(self):
         rng = np.random.default_rng(0)
