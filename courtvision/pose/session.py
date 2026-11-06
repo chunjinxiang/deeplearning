@@ -1,33 +1,76 @@
-"""Intake of the 6 Nov recording session: registers the videos and prepares them for labelling. It computes no form score,
-identity result or model comparison: this footage is locked test data, and this module imports no scorer (a test checks).
+"""Intake of the 6 Nov recording session: registers the videos and prepares them for labelling and later evaluation. It
+computes no form score, identity result or model comparison: this footage is locked test data, and this module imports no
+scorer (a test checks).
 
 Committed files use recording IDs and shooter IDs. Filenames holding people's names stay in a git-ignored local file,
 data/raw/session_20261106/local_ids.json. The videos are only read.
 
-Usage: python -m courtvision.pose.session register [--phone A]
+1. ``register``: the manifest of one phone's videos.
+2. ``candidates``: yolo11m-pose at 1280 px on every 2nd frame (``shot_detect.scan_video``), people tracked, and the ball-free
+   release rule on each track. Unlike ``shot_detect.find_shots``, candidates are merged per track, so two people releasing at
+   the same moment stay two rows; a person whose track broke is joined only when the boxes overlap. Also lists the stretches
+   where several people raise their arms, so that missed shots can be added by hand.
+3. ``sheet``: a strip per candidate (load, release, follow-through) in an HTML sheet in outputs/. Faces show, as the owner
+   has to see who is shooting, so the sheet stays local.
+4. ``poses``: every frame of every candidate window, for Accurate and for the distilled Lite. All people are saved, as the
+   shooter isn't labelled yet.
+5. ``phone-b``: everything for phone B in one command, once its files are in videos/session_20261106/B/.
+
+Shot IDs are <recording>-<release frame>-<n>, with n by box position. A re-run keeps existing rows and the owner's columns and
+only adds new rows, so the IDs are stable.
+
+Usage: python -m courtvision.pose.session register [--phone A] | candidates | sheet | poses [--models accurate lite] | phone-b
 """
 import argparse
+import html
 import json
 import re
 import subprocess
+import sys
+import time
 from pathlib import Path
 
 import cv2
 import imageio_ffmpeg
+import numpy as np
 import pandas as pd
+from scipy import signal
 
+from courtvision.pose import distill, extract, shot_detect
 from courtvision.pose.shot_index import ROOT, digest
 
 SESSION = "session_20261106"
 VIDEOS = ROOT / "videos" / SESSION
 LOCAL_IDS = ROOT / "data/raw" / SESSION / "local_ids.json"
 MANIFEST = ROOT / "data/pose" / f"{SESSION}_manifest.csv"
+REVIEW_CSV = ROOT / "data/pose" / f"{SESSION}_review.csv"
+RAISED_CSV = ROOT / "data/pose" / f"{SESSION}_raised_arms.csv"
+POSES_CSV = ROOT / "data/pose" / f"{SESSION}_poses.csv"
+SYNC_CSV = ROOT / "data/pose" / f"{SESSION}_sync.csv"
 OUT = ROOT / "outputs/pose" / SESSION
+SCAN = OUT / "scan"
+SHEET = OUT / "review"
+POSES = OUT / "poses"
+SYNC_FRAMES = OUT / "sync"
 MANIFEST_COLUMNS = ["file", "phone", "recording", "duration_s", "resolution", "fps", "frames", "sha256", "recorded_utc"]
+SHOT_COLUMNS = ["shot_id", "recording", "phone", "release_frame", "release_s", "window_start", "window_end", "track", "side", "peak_rise",
+                "x1", "y1", "x2", "y2"]
+OWNER_COLUMNS = ["real shot (Y/N)", "shooter", "made/missed", "spot (rough)", "notes"]
+JOIN_IOU = 0.3                 # boxes at least this close, within shot_detect.MERGE_S, are one person whose track broke
+STRIP_TIMES = {"load": -0.6, "release": 0.0, "follow-through": 0.3}       # seconds from release, inside the scoring window
+TILE_HEIGHT = 240
+# People rarely hold an arm up together for long (longest run on 4ppl_part1: 0.73 s at the shot rule's rise), so a stretch can be
+# brief, and its rise is below the shot rule's: the point is to catch what that rule missed.
+RAISED_PEOPLE, RAISED_RISE, RAISED_MIN_S, RAISED_BRIDGE_S = 2, 0.05, 0.3, 1.0
+POSE_MODELS = {"accurate": (extract.DEFAULT_MODEL, extract.IMGSZ), "lite": ("distill-own-trackid-960", 960)}
+AUDIO_RATE, ENVELOPE_RATE, FINE_RATE = 16000, 500, 4000    # samples per second
+HEAD_S, CHECK_EVERY_S, CHECK_S, CHECK_SEARCH_S = 60, 120, 20, 2.0
+MIN_STRENGTH = 1.5             # correlation peak over the next peak, outside +/- 0.2 s
+SYNC_FRAME_COUNT = 6
 
 
 def log(message):
-    print(message, flush=True)
+    print(f"{time.strftime('%H:%M:%S')} {message}", flush=True)
 
 
 # ---------------------------------------------------------------- recording IDs
@@ -59,7 +102,7 @@ def load_ids():
 
 def video_of(recording, phone="A"):
     """The real video file of a recording on one phone, or None if it isn't there."""
-    found = sorted((VIDEOS / phone).glob(f"{load_ids()['recordings'][recording]}.*"))
+    found = sorted((VIDEOS / phone).glob(f"{load_ids()['recordings'][recording]}.*")) if (VIDEOS / phone).is_dir() else []
     return found[0] if found else None
 
 
@@ -113,12 +156,410 @@ def register(phone="A"):
     return rows
 
 
+def phone_a():
+    """Phone A's rows of the manifest, in order of start time."""
+    table = pd.read_csv(MANIFEST)
+    return table[table.phone == "A"].sort_values("recorded_utc").reset_index(drop=True)
+
+
+# ---------------------------------------------------------------- candidate shots
+
+def join_tracks(shots, within=shot_detect.MERGE_S, iou=JOIN_IOU):
+    """Candidates of different tracks that are one person whose track broke: close in time, with overlapping boxes.
+    The highest rise stays. People at the same moment in different places stay separate."""
+    kept = []
+    for shot in sorted(shots, key=lambda c: -c["peak_rise"]):
+        twin = any(abs(shot["release_time"] - other["release_time"]) < within
+                   and extract.box_iou(np.array([shot["box"]]), np.array([other["box"]]))[0, 0] >= iou for other in kept)
+        if not twin:
+            kept.append(shot)
+    return sorted(kept, key=lambda c: c["release_time"])
+
+
+def track_shots(frames, detections, fps):
+    """Candidate shots with a track per person: the existing release rule on each track, merged within the track."""
+    shots = []
+    for track_id, track in enumerate(extract.track_people(frames, detections)):
+        if len(track["frames"]) < shot_detect.MIN_TRACK_FRAMES:
+            continue
+        track["times"] = track["frames"] / fps
+        shots += shot_detect.merge(shot_detect.track_candidates(track, track_id))
+    return join_tracks(shots)
+
+
+def shot_rows(shots, recording, fps, n_frames, phone="A"):
+    """Table rows with stable IDs: n counts boxes from the left among shots with the same release frame."""
+    rows, order = [], sorted(shots, key=lambda c: (c["release_frame"], c["box"][0]))
+    for shot in order:
+        n = sum(row["release_frame"] == shot["release_frame"] for row in rows)
+        x1, y1, x2, y2 = (round(float(value), 1) for value in shot["box"])
+        rows.append({"shot_id": f"{recording}-{shot['release_frame']:06d}-{n}", "recording": recording, "phone": phone,
+                     "release_frame": shot["release_frame"], "release_s": round(shot["release_time"], 3),
+                     "window_start": max(0, shot["release_frame"] - round(shot_detect.WINDOW_S[0] * fps)),
+                     "window_end": min(n_frames - 1, shot["release_frame"] + round(shot_detect.WINDOW_S[1] * fps)),
+                     "track": shot["track"], "side": shot["side"], "peak_rise": round(shot["peak_rise"], 3), "x1": x1, "y1": y1, "x2": x2, "y2": y2})
+    return rows
+
+
+def merge_review(old, new):
+    """Keep every existing row and all the owner's columns; only add rows with new IDs."""
+    new = new.assign(**{column: None for column in OWNER_COLUMNS})
+    if old is None:
+        return new
+    added = new[~new.shot_id.isin(old.shot_id)]
+    return pd.concat([old, added.reindex(columns=old.columns)], ignore_index=True) if len(added) else old
+
+
+def load_review():
+    return pd.read_csv(REVIEW_CSV, dtype={column: "string" for column in OWNER_COLUMNS})
+
+
+def raised_stretches(frames, detections, fps, people=RAISED_PEOPLE, min_rise=RAISED_RISE, min_s=RAISED_MIN_S, bridge_s=RAISED_BRIDGE_S):
+    """Moments when at least ``people`` have a wrist above the shoulder by ``min_rise`` box heights, joined across gaps up to
+    ``bridge_s`` and kept if at least ``min_s`` long: (start frame, end frame, most people at once)."""
+    counts = np.zeros(len(frames), int)
+    for index, (boxes, keypoints) in enumerate(detections):
+        if len(boxes):
+            rise = np.nan_to_num(extract.wrist_rise(keypoints, boxes), nan=-np.inf)
+            counts[index] = int((rise.max(axis=1) >= min_rise).sum())
+    runs, start, last = [], None, None
+    for index in np.flatnonzero(counts >= people):
+        if start is not None and (frames[index] - frames[last]) / fps > bridge_s:
+            runs.append((start, last))
+            start = None
+        start = index if start is None else start
+        last = index
+    if start is not None:
+        runs.append((start, last))
+    return [(int(frames[a]), int(frames[b]), int(counts[a:b + 1].max())) for a, b in runs if (frames[b] - frames[a]) / fps >= min_s]
+
+
+def candidates():
+    """Scan every phone A video, then write the review table and the raised-arm list. A scan is resumed from its cache."""
+    rows, raised = [], []
+    for video in phone_a().itertuples():
+        started = time.perf_counter()
+        frames, _, detections, fps = shot_detect.scan_video(video_of(video.recording), cache_root=SCAN, log=lambda m: log(m.split(": ", 1)[-1]))
+        found = shot_rows(track_shots(frames, detections, fps), video.recording, fps, video.frames)
+        stretches = raised_stretches(frames, detections, fps)
+        releases = np.array([row["release_frame"] for row in found], int)
+        raised += [{"recording": video.recording, "start_s": round(a / fps, 2), "end_s": round(b / fps, 2), "peak_people": peak,
+                    "candidates_inside": int(((releases >= a) & (releases <= b)).sum())} for a, b, peak in stretches]
+        rows += found
+        log(f"{video.recording}: {len(found)} candidates, {len(stretches)} raised-arm stretches, {time.perf_counter() - started:.0f} s")
+    review = merge_review(load_review() if REVIEW_CSV.is_file() else None, pd.DataFrame(rows, columns=SHOT_COLUMNS))
+    write_table(review, REVIEW_CSV)
+    write_table(pd.DataFrame(raised, columns=["recording", "start_s", "end_s", "peak_people", "candidates_inside"]), RAISED_CSV)
+    log(f"{len(review)} rows in {REVIEW_CSV.relative_to(ROOT)}")
+
+
+# ---------------------------------------------------------------- review sheet
+
+def crop_area(box, shape):
+    """The shooter with room for raised arms and a little context, in frame pixels."""
+    x1, y1, x2, y2 = box
+    height = y2 - y1
+    return max(0, int(x1 - height)), max(0, int(y1 - 0.7 * height)), min(shape[1], int(x2 + height)), min(shape[0], int(y2 + 0.25 * height))
+
+
+def tile(image, box, label, draw_box):
+    left, top, right, bottom = crop_area(box, image.shape)
+    crop = image[top:bottom, left:right].copy()
+    if draw_box:
+        cv2.rectangle(crop, (int(box[0] - left), int(box[1] - top)), (int(box[2] - left), int(box[3] - top)), (40, 220, 250), 2)
+    scale = TILE_HEIGHT / max(crop.shape[0], 1)
+    crop = cv2.resize(crop, (max(1, round(crop.shape[1] * scale)), TILE_HEIGHT), interpolation=cv2.INTER_AREA)
+    cv2.putText(crop, label, (6, 18), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 2, cv2.LINE_AA)
+    cv2.putText(crop, label, (6, 18), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (20, 20, 20), 1, cv2.LINE_AA)
+    return crop
+
+
+def strip_frames(table, fps, n_frames):
+    """{frame: [(shot_id, slot), ...]} for the strips of one recording."""
+    wanted = {}
+    for shot in table.itertuples():
+        for slot, seconds in STRIP_TIMES.items():
+            frame = int(np.clip(shot.release_frame + round(seconds * fps), 0, n_frames - 1))
+            wanted.setdefault(frame, []).append((shot.shot_id, slot))
+    return wanted
+
+
+def write_strips(table, video, fps, n_frames):
+    """Read the video once, in order, and save a strip per shot. Strips that exist are kept."""
+    folder = SHEET / "strips"
+    folder.mkdir(parents=True, exist_ok=True)
+    todo = table[[not (folder / f"{shot_id}.jpg").exists() for shot_id in table.shot_id]]
+    if not len(todo):
+        return
+    wanted, boxes, tiles = strip_frames(todo, fps, n_frames), {}, {}
+    for shot in todo.itertuples():
+        boxes[shot.shot_id] = (shot.x1, shot.y1, shot.x2, shot.y2)
+    capture, frame, last = cv2.VideoCapture(str(video)), 0, max(wanted)
+    while frame <= last and capture.grab():
+        if frame in wanted:
+            ok, image = capture.retrieve()
+            if ok:
+                for shot_id, slot in wanted[frame]:
+                    tiles.setdefault(shot_id, {})[slot] = tile(image, boxes[shot_id], slot, slot == "release")
+                    if len(tiles[shot_id]) == len(STRIP_TIMES):
+                        parts = tiles.pop(shot_id)
+                        cv2.imwrite(str(folder / f"{shot_id}.jpg"), np.hstack([parts[name] for name in STRIP_TIMES]), [cv2.IMWRITE_JPEG_QUALITY, 80])
+        frame += 1
+    capture.release()
+
+
+def page(title, body):
+    return (f"<!doctype html><html><head><meta charset='utf-8'><title>{html.escape(title)}</title><style>body{{font-family:sans-serif;margin:16px;"
+            "color:#222}table{border-collapse:collapse}td,th{border-bottom:1px solid #ddd;padding:6px 10px;text-align:left;vertical-align:middle}"
+            f"img{{display:block;height:{TILE_HEIGHT}px}}code{{font-size:13px}}</style></head><body><h1>{html.escape(title)}</h1>{body}</body></html>")
+
+
+def clock(seconds):
+    return f"{int(seconds // 60)}:{seconds % 60:04.1f}"
+
+
+def write_sheet():
+    """Strips, one HTML page per recording, and an index. Local only: the strips show faces."""
+    review = load_review()
+    raised = pd.read_csv(RAISED_CSV)
+    links = []
+    for video in phone_a().itertuples():
+        started = time.perf_counter()
+        table = review[review.recording == video.recording].sort_values("release_frame")
+        write_strips(table, video_of(video.recording), video.fps, video.frames)
+        rows = "".join(f"<tr><td><code>{html.escape(s.shot_id)}</code><br>{clock(s.release_s)}<br>{html.escape(s.side)} arm, rise {s.peak_rise}</td>"
+                       f"<td><img loading='lazy' src='strips/{html.escape(s.shot_id)}.jpg' alt='{html.escape(s.shot_id)}'></td></tr>" for s in table.itertuples())
+        stretches = raised[raised.recording == video.recording]
+        listed = "".join(f"<tr><td>{clock(r.start_s)} to {clock(r.end_s)}</td><td>{r.peak_people}</td><td>{r.candidates_inside}</td></tr>" for r in stretches.itertuples())
+        body = (f"<p>{len(table)} candidates. The box marks the person this row is about. Fill the columns in <code>data/pose/{SESSION}_review.csv</code>.</p>"
+                f"<table><tr><th>Shot</th><th>Load, release, follow-through</th></tr>{rows}</table>"
+                f"<h2>Stretches with several arms up ({len(stretches)})</h2><p>Check these for shots with no candidate.</p>"
+                f"<table><tr><th>Time</th><th>Most people at once</th><th>Candidates inside</th></tr>{listed}</table>")
+        (SHEET / f"{video.recording}.html").write_text(page(f"{video.recording}, phone A", body), encoding="utf-8")
+        links.append(f"<li><a href='{html.escape(video.recording)}.html'>{html.escape(video.recording)}</a>: {len(table)} candidates, {len(stretches)} stretches</li>")
+        log(f"{video.recording}: sheet done, {time.perf_counter() - started:.0f} s")
+    (SHEET / "index.html").write_text(page(f"{SESSION} review sheet", f"<ul>{''.join(links)}</ul>"), encoding="utf-8")
+
+
+# ---------------------------------------------------------------- poses
+
+def load_pose_model(name):
+    weights, _ = POSE_MODELS[name]
+    if weights in extract.MODELS:
+        return extract.load_model(weights)
+    path = ROOT / ".cache/models" / f"{weights}.pt"
+    recorded = json.loads(distill.RESULTS_JSON.read_text(encoding="utf-8"))["students"][weights]["sha256"]
+    if digest(path) != recorded:
+        raise ValueError(f"{path.name} does not match the sha256 recorded in task 12.")
+    return extract.load_weights(path)
+
+
+def save_window(path, frames, detections):
+    """Every detected person of every frame: frames [n], counts [n], boxes [m, 4], keypoints [m, 17, 3]."""
+    counts = np.array([len(boxes) for boxes, _ in detections], int)
+    boxes = np.concatenate([b for b, _ in detections]).astype(np.float32) if counts.sum() else np.zeros((0, 4), np.float32)
+    keypoints = np.concatenate([k for _, k in detections]).astype(np.float32) if counts.sum() else np.zeros((0, 17, 3), np.float32)
+    np.savez_compressed(path, frames=np.array(frames, int), counts=counts, boxes=boxes, keypoints=keypoints)
+
+
+def load_window(path):
+    """(frames [n], per frame (boxes, keypoints)), as saved by ``save_window``."""
+    data = np.load(path)
+    edges = np.concatenate([[0], np.cumsum(data["counts"])])
+    return data["frames"], [(data["boxes"][a:b], data["keypoints"][a:b]) for a, b in zip(edges, edges[1:])]
+
+
+def write_pose_index():
+    """One row per saved window: what the later evaluation can check without reading the files."""
+    rows = []
+    for path in sorted(POSES.glob("*/*/*.npz")):
+        data = np.load(path)
+        rows.append({"shot_id": path.stem, "phone": path.parent.name, "model": path.parent.parent.name, "frames": len(data["frames"]),
+                     "frames_with_people": int((data["counts"] > 0).sum()), "people_per_frame": round(float(data["counts"].mean()), 2),
+                     "sha256": digest(path)})
+    write_table(pd.DataFrame(rows, columns=["shot_id", "phone", "model", "frames", "frames_with_people", "people_per_frame", "sha256"]), POSES_CSV)
+    return rows
+
+
+def extract_poses(names=tuple(POSE_MODELS), phone="A"):
+    """Poses of every candidate window on one phone, one video read per model and recording. Saved windows are skipped."""
+    review = load_review()
+    start, end = ("window_start", "window_end") if phone == "A" else ("phone_b_window_start", "phone_b_window_end")
+    for name in names:
+        model, (_, imgsz), folder = None, POSE_MODELS[name], POSES / name / phone
+        folder.mkdir(parents=True, exist_ok=True)
+        for recording, table in review.groupby("recording", sort=False):
+            usable = table.dropna(subset=[start, end])
+            windows = {s.shot_id: (int(getattr(s, start)), int(getattr(s, end))) for s in usable.itertuples() if not (folder / f"{s.shot_id}.npz").exists()}
+            if not windows:
+                continue
+            model, started, timings = model or load_pose_model(name), time.perf_counter(), []
+            extract.run_windows(model, video_of(recording, phone), windows, "cuda:0",
+                                lambda key, frames, detections, thumbs, scale: save_window(folder / f"{key}.npz", frames, detections), timings, imgsz)
+            log(f"{name}, phone {phone}, {recording}: {len(windows)} windows, {sum(n for _, n in timings)} frames, {time.perf_counter() - started:.0f} s")
+    return write_pose_index()
+
+
+# ---------------------------------------------------------------- phone B
+
+def read_audio(path, start=0.0, seconds=None, rate=AUDIO_RATE):
+    """Mono audio of a video as floats, from ``start`` for ``seconds``."""
+    command = [imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-ss", str(max(0.0, start)), "-i", str(path)]
+    command += ["-t", str(seconds)] if seconds else []
+    raw = subprocess.run(command + ["-vn", "-ac", "1", "-ar", str(rate), "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
+
+
+def envelope(audio, rate=AUDIO_RATE, envelope_rate=ENVELOPE_RATE):
+    """Loudness of sudden sounds, such as claps, at ``envelope_rate``. Two phones hear a clap alike even if the rooms differ."""
+    step = rate // envelope_rate
+    rough = np.abs(np.diff(audio, prepend=audio[:1]))
+    usable = len(rough) // step * step
+    blocks = rough[:usable].reshape(-1, step).sum(axis=1)
+    return blocks - blocks.mean()
+
+
+def best_lag(a, b, rate=AUDIO_RATE, envelope_rate=ENVELOPE_RATE):
+    """(lag in seconds, strength): a sound at time t in ``a`` is at t + lag in ``b``. Strength is the correlation peak over the
+    next highest value outside +/- 0.2 s; a low value means the match can't be trusted."""
+    first, second = envelope(a, rate, envelope_rate), envelope(b, rate, envelope_rate)
+    correlation = signal.correlate(second, first, mode="full", method="fft")
+    lags = signal.correlation_lags(len(second), len(first), mode="full")
+    peak = int(np.argmax(correlation))
+    away = np.abs(lags - lags[peak]) > 0.2 * envelope_rate
+    rival = correlation[away].max() if away.any() else 0.0
+    return lags[peak] / envelope_rate, float(correlation[peak] / rival) if rival > 0 else float("inf")
+
+
+def refine_lag(a, b, lag, rate=AUDIO_RATE):
+    """A finer lag around the loudest moment of ``a``, searching +/- 0.25 s around ``lag``."""
+    centre = int(np.argmax(np.abs(np.diff(a))))
+    half, search = rate, rate // 4
+    first = a[max(0, centre - half):centre + half]
+    start = max(0, max(0, centre - half) + int(lag * rate) - search)
+    second = b[start:start + len(first) + 2 * search]
+    if not len(first) or len(second) < len(first):
+        return lag
+    found, _ = best_lag(first, second, rate, FINE_RATE)
+    return (start + found * rate - max(0, centre - half)) / rate
+
+
+def fit_drift(times, residuals, duration, frame_s):
+    """Seconds of drift per second of recording, or 0 if the fit moves less than a frame over the recording or has too few
+    points."""
+    if len(times) < 3:
+        return 0.0
+    slope = float(np.polyfit(times, residuals, 1)[0])
+    return slope if abs(slope) * duration >= frame_s else 0.0
+
+
+def to_phone_b(seconds, offset, drift):
+    """Time on phone B of a time on phone A."""
+    return seconds + offset + drift * seconds
+
+
+def sync_pair(path_a, path_b, duration, fps):
+    """Clap sync of one A/B pair: the offset from the first minute, then checks across the recording for drift."""
+    head_a, head_b = read_audio(path_a, seconds=HEAD_S), read_audio(path_b, seconds=HEAD_S)
+    coarse, strength = best_lag(head_a, head_b)
+    offset = refine_lag(head_a, head_b, coarse)
+    times, residuals = [], []
+    for start in range(CHECK_EVERY_S, max(0, int(duration) - CHECK_S), CHECK_EVERY_S):
+        lag, check = best_lag(read_audio(path_a, start, CHECK_S), read_audio(path_b, start + offset - CHECK_SEARCH_S, CHECK_S + 2 * CHECK_SEARCH_S))
+        if check >= MIN_STRENGTH:
+            times.append(start)
+            residuals.append(lag - CHECK_SEARCH_S)
+    frame_s = 1.0 / fps
+    drift = fit_drift(times, residuals, duration, frame_s)
+    spread = float(np.std(np.array(residuals) - drift * np.array(times))) if residuals else float("nan")
+    trusted = strength >= MIN_STRENGTH and (not residuals or spread <= 2 * frame_s)
+    return {"offset_s": round(offset, 4), "strength": round(strength, 2), "drift_ms_per_min": round(drift * 60000, 3), "checks": len(times),
+            "check_spread_ms": round(spread * 1000, 1) if residuals else None, "trusted": bool(trusted)}
+
+
+def side_by_side(path_a, path_b, offset, drift, duration, target):
+    """Frames at matched times, phone A on the left, to check the sync by eye."""
+    rows, first, second = [], cv2.VideoCapture(str(path_a)), cv2.VideoCapture(str(path_b))
+    for seconds in np.linspace(5, max(6, duration - 5), SYNC_FRAME_COUNT):
+        first.set(cv2.CAP_PROP_POS_MSEC, 1000 * seconds)
+        second.set(cv2.CAP_PROP_POS_MSEC, 1000 * to_phone_b(seconds, offset, drift))
+        (ok_a, image_a), (ok_b, image_b) = first.read(), second.read()
+        if ok_a and ok_b:
+            rows.append(np.hstack([cv2.resize(image, (960, 540), interpolation=cv2.INTER_AREA) for image in (image_a, image_b)]))
+    first.release()
+    second.release()
+    if rows:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        cv2.imwrite(str(target), np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 85])
+
+
+def add_phone_b_columns(review, sync, fps, frames):
+    """Phone B's release and window for each shot, as new columns only. ``sync``: {recording: row}; ``fps``, ``frames``:
+    {recording: value} on phone B. Shots outside the phone B video stay empty."""
+    review = review.copy()
+    columns = {"phone_b_release_frame": "release_s", "phone_b_window_start": "window_start", "phone_b_window_end": "window_end"}
+    for column in columns:
+        review[column] = pd.array([pd.NA] * len(review), dtype="Int64")
+    review["phone_b_release_s"] = np.nan
+    fps_a = {row.recording: row.fps for row in phone_a().itertuples()}
+    for index, shot in review.iterrows():
+        if shot.recording not in sync:
+            continue
+        row, rate, count = sync[shot.recording], fps[shot.recording], frames[shot.recording]
+        moved = lambda seconds: to_phone_b(seconds, row["offset_s"], row["drift_ms_per_min"] / 60000)
+        first = round(moved(shot.window_start / fps_a[shot.recording]) * rate)
+        last = round(moved(shot.window_end / fps_a[shot.recording]) * rate)
+        if first < 0 or last >= count:
+            continue
+        review.loc[index, ["phone_b_release_s"]] = round(moved(shot.release_s), 3)
+        review.loc[index, "phone_b_release_frame"] = round(moved(shot.release_s) * rate)
+        review.loc[index, "phone_b_window_start"], review.loc[index, "phone_b_window_end"] = first, last
+    return review
+
+
+def phone_b():
+    """Everything for phone B, in one command: register, sync, matched frames, shot times, poses. Returns 2 if no file is there."""
+    pairs = {video.recording: video for video in phone_a().itertuples() if video_of(video.recording, "B") is not None}
+    missing = [video.recording for video in phone_a().itertuples() if video.recording not in pairs]
+    if not pairs:
+        log(f"No phone B files yet. Put them in {(VIDEOS / 'B').relative_to(ROOT)} with the same names as phone A's.")
+        return 2
+    if missing:
+        log(f"No phone B file for {', '.join(missing)}: those recordings are skipped, and a later run adds them.")
+    rows = [manifest_row(video_of(recording, "B"), recording, "B") for recording in pairs]
+    upsert_manifest(rows)
+    rows = {row["recording"]: row for row in rows}
+    sync = {}
+    for recording, video in pairs.items():
+        sync[recording] = {"recording": recording, **sync_pair(video_of(recording), video_of(recording, "B"), video.duration_s, video.fps)}
+        side_by_side(video_of(recording), video_of(recording, "B"), sync[recording]["offset_s"], sync[recording]["drift_ms_per_min"] / 60000,
+                     video.duration_s, SYNC_FRAMES / f"{recording}.jpg")
+        log(f"{recording}: {sync[recording]}")
+    write_table(pd.DataFrame(sync.values()), SYNC_CSV)
+    review = add_phone_b_columns(load_review(), sync, {r: row["fps"] for r, row in rows.items()}, {r: row["frames"] for r, row in rows.items()})
+    write_table(review, REVIEW_CSV)
+    extract_poses(phone="B")
+    untrusted = [recording for recording, row in sync.items() if not row["trusted"]]
+    log(f"Phone B done. Check {SYNC_FRAMES.relative_to(ROOT)}." + (f" Sync is not trusted for: {', '.join(untrusted)}." if untrusted else ""))
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["register"])
+    parser.add_argument("command", choices=["register", "candidates", "sheet", "poses", "phone-b"])
     parser.add_argument("--phone", default="A")
+    parser.add_argument("--models", nargs="+", default=list(POSE_MODELS), choices=list(POSE_MODELS))
     args = parser.parse_args()
-    register(args.phone)
+    if args.command == "register":
+        register(args.phone)
+    elif args.command == "candidates":
+        candidates()
+    elif args.command == "sheet":
+        write_sheet()
+    elif args.command == "poses":
+        extract_poses(tuple(args.models), args.phone)
+    else:
+        sys.exit(phone_b())
 
 
 if __name__ == "__main__":
