@@ -199,7 +199,7 @@ out) or at least 0.03 above B2's fault AUC at 30 and 45 degrees, in both directi
 
 ## Task 10g result (`pose_02` section 6.4, `data/pose/upper_body.json`, `data/pose/score_calibration_upper.json`)
 
-**Decision:** variant A (B2 on nose, shoulders, elbows and wrists, centred on the shoulders in every frame, 240 components) qualifies under the rule fixed before any result, and it is the app's default score. `--scorer b2` keeps the earlier score. B2 still serves identity and enrolment outlier flags. As the rule says, the app keeps a separate legs bar and names the most different joint mainly among the upper-body joints, and A joins the session scorers.
+**Decision:** variant A (B2 on nose, shoulders, elbows and wrists, centred on the shoulders in every frame, 240 components) qualifies under the rule fixed before any result, and it is the app's default score, provisional until the session test. `--scorer b2` keeps the earlier score. B2 still serves identity and enrolment outlier flags. As the rule says, the app names the most different joint mainly among the upper-body joints, and A joins the session scorers. The rule also asked for a legs bar: it exists, but the owner hid it by default (`--show-legs`), as it reads 0 on normal multi-spot shots and has no evidence behind it.
 
 | Variant | Own AUC, arm faults | Gain on live B2 (CI) | SPL random, non-knee | SPL random, knee bend | Qualifies |
 |---|---|---|---|---|---|
@@ -260,6 +260,7 @@ The 6 Nov recording supports only:
 
 The angle test:
 - **Scorers:** B2, block 1, the fusion and upper-body variant A of task 10g, frozen as described below, plus any variant adopted by 12 Nov.
+  A stays the app's default, provisional until this test is reported.
 - **Shots:** labelled real shots, all normal. Recordings run in order of start time (`recorded_utc` in
   `data/pose/session_20261106_manifest.csv`), so enrolment comes from the individual recordings if a shooter has 10 labelled
   shots there.
@@ -276,6 +277,12 @@ The angle test:
 - **Rule, added 6 Nov before any scoring on this footage.** A deep scorer becomes the app's selectable "Deep" option if its fault
   AUC on phone B beats B2 with the CI of the difference above 0, and it is not worse than B2 on phone A (CI not entirely below 0).
   B2 stays the default either way. Task 10g has its own, separate rule for the default score.
+- **Knee check, added 6 Nov before any scoring on this footage. Report-only.** The same later shots on both phones, with a 2D lower-body
+  fault: reduced knee bend at fractions 0.45 and 0.6, the two largest sizes of the SPL fault. In the load phase of `faults.PHASES`, with
+  the same ramp, feet stay planted and, for each leg, the knee is blended by the fraction towards the straight line from hip to ankle,
+  and the hip is blended away from the ankle towards a straight leg of thigh + shank length, both in image space. Fault AUC per phone and
+  scorer, as above. Joints above the hips don't move, so upper-body variant A, which has no leg joints, is at exactly 0.5 by construction:
+  the number that measures A's trade-off is what B2, block 1 and the fusion reach on the same shots.
 - **Keypoints:** as below, `yolo11m-pose` at 1280 px. Lite poses are saved for this footage, but they aren't part of this test.
 - **Needed first:** each shooter's shooting hand, for `release.own_shot_release`.
 
