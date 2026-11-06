@@ -6,6 +6,7 @@ from unittest import mock
 
 import cv2
 import numpy as np
+import pandas as pd
 
 from courtvision.pose import online, session
 
@@ -169,6 +170,72 @@ class ManifestTests(unittest.TestCase):
 
     def test_columns_are_complete(self):
         self.assertEqual(list(self.row()), online.MANIFEST_COLUMNS)
+
+
+class FrameRateTests(unittest.TestCase):
+    def test_the_session_stays_at_5(self):
+        self.assertEqual({session.gap_frames(fps) for fps in (29.975, 29.976, 29.977, 29.999, 30.0)}, {5})
+
+    def test_the_gap_is_the_same_time_at_other_rates(self):
+        self.assertEqual((session.gap_frames(25.0), session.gap_frames(60.0)), (4, 10))
+
+    def test_stride_keeps_the_session_rate(self):
+        self.assertEqual([online.stride_for(fps) for fps in (25.0, 29.97, 30.0, 60.0)], [2, 2, 2, 4])
+
+
+class StretchFilterTests(unittest.TestCase):
+    @staticmethod
+    def row(release, start=None, end=None):
+        return {"release_frame": release, "window_start": release - 60 if start is None else start, "window_end": release + 30 if end is None else end}
+
+    def test_a_release_outside_is_left_out(self):
+        kept = online.inside_stretch([self.row(100), self.row(900), self.row(2000)], 10.0, 60.0, 30.0)
+        self.assertEqual([row["release_frame"] for row in kept], [900])
+
+    def test_a_window_is_clipped_to_the_stretch(self):
+        kept = online.inside_stretch([self.row(310), self.row(1790)], 10.0, 60.0, 30.0)
+        self.assertEqual((kept[0]["window_start"], kept[0]["window_end"]), (300, 340))
+        self.assertEqual((kept[1]["window_start"], kept[1]["window_end"]), (1730, 1800))
+
+    def test_only_a_cut_inside_the_window_counts(self):
+        kept = online.inside_stretch([self.row(900)], 0.0, 60.0, 30.0, [850, 2000])
+        self.assertEqual(kept[0]["crosses_cut"], "Y")
+        kept = online.inside_stretch([self.row(900)], 0.0, 60.0, 30.0, [2000])
+        self.assertEqual(kept[0]["crosses_cut"], "N")
+
+    def test_a_cut_on_the_first_frame_of_a_window_is_outside_it(self):
+        self.assertEqual(online.inside_stretch([self.row(900)], 0.0, 60.0, 30.0, [840])[0]["crosses_cut"], "N")
+
+
+class SpeedTests(unittest.TestCase):
+    @staticmethod
+    def track(speed):
+        """A wrist rising at ``speed`` box heights a second, in a 100-px box, at 30 fps."""
+        frames = np.arange(0.0, 60.0)
+        keypoints = np.zeros((60, 17, 3))
+        keypoints[:, :, 2] = 1.0
+        keypoints[:, 10, 1] = 500 - frames / 30 * speed * 100
+        return {"frames": frames, "boxes": np.tile([0.0, 300.0, 50.0, 400.0], (60, 1)), "keypoints": keypoints}
+
+    def test_the_rise_is_measured_in_box_heights_a_second(self):
+        self.assertAlmostEqual(online.rise_speed(self.track(5.0), 30, 30.0, "right"), 5.0, places=3)
+
+    def test_an_unseen_wrist_gives_zero(self):
+        track = self.track(5.0)
+        track["keypoints"][:, 10, 2] = 0.0
+        self.assertEqual(online.rise_speed(track, 30, 30.0, "right"), 0.0)
+
+    def test_a_far_slower_wrist_gets_a_hint(self):
+        self.assertEqual(online.slow_hints([5.0, 5.2, 4.8, 1.0, 0.0]), ["N", "N", "N", "Y", "N"])
+
+
+class SortTests(unittest.TestCase):
+    def test_each_video_keeps_its_own_order_and_the_numbers_run_on(self):
+        review = pd.DataFrame({"recording": ["a", "a", "b"], "shot_id": ["a-1", "a-2", "b-1"], "ball_attempt": ["N", "Y", "Y"], "ball_rises": ["N", "Y", "Y"],
+                               "merged_into": [None, None, None], "shot_likeness": [0.5, 0.5, 0.5]})
+        ordered = online.sort_videos(review)
+        self.assertEqual(ordered.shot_id.tolist(), ["a-2", "a-1", "b-1"])
+        self.assertEqual(ordered.review_order.tolist(), [1, 2, 3])
 
 
 class ProbeTests(unittest.TestCase):

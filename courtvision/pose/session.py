@@ -201,10 +201,15 @@ def join_tracks(shots, within=shot_detect.MERGE_S, iou=JOIN_IOU):
     return sorted(kept, key=lambda c: c["release_time"])
 
 
+def gap_frames(fps):
+    """The tracking gap in frames at this frame rate: ``extract.MAX_GAP`` holds at 30 fps. Session videos stay at 5."""
+    return round(extract.MAX_GAP * fps / 30)
+
+
 def track_shots(frames, detections, fps):
     """Candidate shots with a track per person: the existing release rule on each track, merged within the track."""
     shots = []
-    for track_id, track in enumerate(extract.track_people(frames, detections)):
+    for track_id, track in enumerate(extract.track_people(frames, detections, max_gap=gap_frames(fps))):
         if len(track["frames"]) < shot_detect.MIN_TRACK_FRAMES:
             continue
         track["times"] = track["frames"] / fps
@@ -309,9 +314,9 @@ def strip_frames(table, fps, n_frames):
     return wanted
 
 
-def write_strips(table, video, fps, n_frames):
+def write_strips(table, video, fps, n_frames, folder=None):
     """Read the video once, in order, and save a strip per shot. Strips that exist are kept."""
-    folder = SHEET / "strips"
+    folder = folder or SHEET / "strips"
     folder.mkdir(parents=True, exist_ok=True)
     todo = table[[not (folder / f"{shot_id}.jpg").exists() for shot_id in table.shot_id]]
     if not len(todo):
@@ -394,6 +399,11 @@ def load_window(path):
     return data["frames"], [(data["boxes"][a:b], data["keypoints"][a:b]) for a, b in zip(edges, edges[1:])]
 
 
+def pose_file(shot_id):
+    """The Accurate poses of a phone A candidate."""
+    return POSES / "accurate" / "A" / f"{shot_id}.npz"
+
+
 def write_pose_index():
     """One row per saved window: what the later evaluation can check without reading the files."""
     rows = []
@@ -438,12 +448,13 @@ def ball_frames(table, fps, n_frames):
     return sorted(frames)
 
 
-def detect_balls(recording, frames, model, log_every=5000):
+def detect_balls(recording, frames, model, log_every=5000, video=None, folder=None):
     """Ball boxes and scores of the given frames, read in order and cached per recording."""
-    path = BALLS / f"{recording}.npz"
+    folder = folder or BALLS
+    path = folder / f"{recording}.npz"
     if path.is_file():
         return path
-    wanted, capture, frame, batch, rows, started = set(frames), cv2.VideoCapture(str(video_of(recording))), 0, [], [], time.perf_counter()
+    wanted, capture, frame, batch, rows, started = set(frames), cv2.VideoCapture(str(video or video_of(recording))), 0, [], [], time.perf_counter()
 
     def flush():
         if batch:
@@ -464,7 +475,7 @@ def detect_balls(recording, frames, model, log_every=5000):
         frame += 1
     flush()
     capture.release()
-    BALLS.mkdir(parents=True, exist_ok=True)
+    folder.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(path, frames=np.array([row[0] for row in rows], int), counts=np.array([len(row[1]) for row in rows], int),
                         boxes=np.concatenate([row[1] for row in rows]) if rows else np.zeros((0, 4), np.float32),
                         scores=np.concatenate([row[2] for row in rows]) if rows else np.zeros(0, np.float32))
@@ -479,10 +490,10 @@ def load_balls(path):
     return {int(frame): (centres[a:b], data["scores"][a:b]) for frame, a, b in zip(data["frames"], edges, edges[1:]) if b > a}
 
 
-def person_track(frames, detections, box, release_frame):
+def person_track(frames, detections, box, release_frame, max_gap=extract.MAX_GAP):
     """The candidate's person in a pose window: the track overlapping the candidate's box most at release, or None."""
     best, best_overlap = None, 0.0
-    for track in extract.track_people(list(frames), detections):
+    for track in extract.track_people(list(frames), detections, max_gap=max_gap):
         at = np.flatnonzero(track["frames"] == release_frame)
         if len(at):
             overlap = float(extract.box_iou(np.array([box], float), track["boxes"][at])[0, 0])

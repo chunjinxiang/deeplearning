@@ -8,11 +8,17 @@ hold tables only.
 1. ``register``: the manifest, with the usable stretch of each video, jumps in the picture, camera movement and repeated frames, and
    a local page of the frames either side of each boundary. A sudden jump is not always an edit: these videos jump when the camera
    wobbles or a foot passes the lens, so each jump gets a kind, and only ``cut`` means the picture really changed to something else.
+2. ``candidates``: the session's scan and release rule, unchanged, with the tracking gap and stride set to the same time at any
+   frame rate. Only releases inside the usable stretch are kept, and windows are clipped to it. A re-run keeps the owner's columns.
+3. ``poses``: every candidate window, for Accurate and for the distilled Lite.
+4. ``ball``: the session's ball filter, as a labelling aid: it sorts the table and removes nothing.
+5. ``sheet``: strips and a labelling page. Local only: they show faces.
 
-Usage: python -m courtvision.pose.online register
+Usage: python -m courtvision.pose.online register | candidates | poses [--models accurate lite] | ball | sheet
 """
 import argparse
 import html
+import math
 import subprocess
 import time
 
@@ -21,14 +27,20 @@ import imageio_ffmpeg
 import numpy as np
 import pandas as pd
 
-from courtvision.pose import session
+from courtvision.pose import extract, session, shot_detect
+from courtvision.pose.session import gap_frames, load_window, person_track
 from courtvision.pose.shot_index import ROOT, digest
 
 VIDEOS = ROOT / "videos/online"
 MANIFEST = ROOT / "data/pose/online_manifest.csv"
 JUMPS_CSV = ROOT / "data/pose/online_jumps.csv"
+REVIEW_CSV = ROOT / "data/pose/online_review.csv"
+POSES_CSV = ROOT / "data/pose/online_poses.csv"
 OUT = ROOT / "outputs/pose/online"
 MOTION = OUT / "motion"
+SCAN = OUT / "scan"
+POSES = OUT / "poses"
+BALLS = OUT / "balls"
 SHEET = OUT / "review"
 BOUNDARIES = SHEET / "boundaries"
 NO_LICENCE = "not stated on the page"
@@ -71,6 +83,9 @@ PATH_POINTS = 24                            # frames compared directly with the 
 MIN_POINTS = 12
 RATE_TOLERANCE = 0.002                      # frames against fps x duration
 SHEET_FRAMES = 12
+SCAN_RATE = 15                              # the session's samples a second
+RISE_SPAN_S, SLOW_SHARE = 0.4, 0.4          # slow_hint: the wrist rises at under this share of the video's median speed, this close to release
+SPEED_COLUMNS = ["rise_speed", "slow_hint"]
 
 
 def log(message):
@@ -337,6 +352,12 @@ def write_boundary_page(rows, analysed):
     (SHEET / "boundaries.html").write_text(session.page("Online videos: boundaries", "".join(parts)).replace("height:240px", "width:480px"), encoding="utf-8")
 
 
+def videos():
+    """The manifest's rows for the videos in use, leaving out excluded ones."""
+    table = pd.read_csv(MANIFEST)
+    return table[table.file.notna()].reset_index(drop=True)
+
+
 def register():
     rows, analysed, table = [], {}, []
     for recording in SOURCES:
@@ -355,12 +376,188 @@ def register():
     log(f"{SHEET.relative_to(ROOT) / 'boundaries.html'}")
 
 
+# ---------------------------------------------------------------- candidates
+
+def stride_for(fps):
+    """Frames between samples, for the session's rate: 2 at 25 or 30 fps, 4 at 60 fps."""
+    return max(1, round(fps / SCAN_RATE))
+
+
+def inside_stretch(rows, start, end, fps, cuts=()):
+    """Candidates with a release inside the usable stretch, their windows clipped to it, marked if a cut falls in the window."""
+    first, last, cuts, kept = math.ceil(start * fps), math.floor(end * fps), np.asarray(cuts, int), []
+    for row in rows:
+        if first <= row["release_frame"] <= last:
+            low, high = max(row["window_start"], first), min(row["window_end"], last)
+            kept.append({**row, "window_start": low, "window_end": high, "crosses_cut": "Y" if ((cuts > low) & (cuts <= high)).any() else "N"})
+    return kept
+
+
+def load_review():
+    return pd.read_csv(REVIEW_CSV, dtype={column: "string" for column in session.OWNER_COLUMNS})
+
+
+def candidates():
+    """Scan each video, resuming from its cache, and write the review table. Rows and the owner's columns already there stay."""
+    jump_table, rows = pd.read_csv(JUMPS_CSV), []
+    for video in videos().itertuples():
+        started = time.perf_counter()
+        frames, _, detections, fps = shot_detect.scan_video(video_of(video.recording), stride=stride_for(video.fps), cache_root=SCAN, log=lambda m: log(m.split(": ", 1)[-1]))
+        cuts = jump_table[(jump_table.recording == video.recording) & (jump_table.kind == "cut")].frame
+        found = session.shot_rows(session.track_shots(frames, detections, fps), video.recording, fps, video.frames, phone="online")
+        kept = inside_stretch(found, video.usable_start_s, video.usable_end_s, fps, cuts)
+        rows += kept
+        log(f"{video.recording}: {len(kept)} candidates in the usable stretch, of {len(found)}, {time.perf_counter() - started:.0f} s")
+    new = pd.DataFrame(rows, columns=session.SHOT_COLUMNS + ["crosses_cut"])
+    review = session.merge_review(load_review() if REVIEW_CSV.is_file() else None, new)
+    session.write_table(review, REVIEW_CSV)
+    log(f"{len(review)} rows in {REVIEW_CSV.relative_to(ROOT)}")
+
+
+# ---------------------------------------------------------------- poses
+
+def pose_file(shot_id, model="accurate"):
+    return POSES / model / f"{shot_id}.npz"
+
+
+def write_pose_index():
+    """One row per saved window: what the later evaluation can check without reading the files."""
+    rows = []
+    for path in sorted(POSES.glob("*/*.npz")):
+        data = np.load(path)
+        rows.append({"shot_id": path.stem, "model": path.parent.name, "frames": len(data["frames"]), "frames_with_people": int((data["counts"] > 0).sum()),
+                     "people_per_frame": round(float(data["counts"].mean()), 2), "sha256": digest(path)})
+    session.write_table(pd.DataFrame(rows, columns=["shot_id", "model", "frames", "frames_with_people", "people_per_frame", "sha256"]), POSES_CSV)
+    return rows
+
+
+def extract_poses(names=tuple(session.POSE_MODELS)):
+    """Poses of every candidate window, one video read per model and recording. Saved windows are skipped."""
+    review = load_review()
+    for name in names:
+        model, (_, imgsz), folder = None, session.POSE_MODELS[name], POSES / name
+        folder.mkdir(parents=True, exist_ok=True)
+        for recording, table in review.groupby("recording", sort=False):
+            windows = {s.shot_id: (int(s.window_start), int(s.window_end)) for s in table.itertuples() if not (folder / f"{s.shot_id}.npz").exists()}
+            if not windows:
+                continue
+            model, started, timings = model or session.load_pose_model(name), time.perf_counter(), []
+            extract.run_windows(model, video_of(recording), windows, "cuda:0",
+                                lambda key, frames, detections, thumbs, scale: session.save_window(folder / f"{key}.npz", frames, detections), timings, imgsz)
+            log(f"{name}, {recording}: {len(windows)} windows, {sum(n for _, n in timings)} frames, {time.perf_counter() - started:.0f} s")
+    return write_pose_index()
+
+
+# ---------------------------------------------------------------- the ball, as a labelling aid
+
+def rise_speed(track, release_frame, fps, side):
+    """The fastest rise of the shooting wrist near release, in box heights a second."""
+    wrist = session.ARMS[side][2]
+    near = np.abs(track["frames"] - release_frame) / fps <= RISE_SPAN_S
+    seen = near & (track["keypoints"][:, wrist, 2] >= session.MIN_JOINT_CONF)
+    if seen.sum() < 2:
+        return 0.0
+    heights = track["boxes"][seen, 3] - track["boxes"][seen, 1]
+    return float(np.max(-np.diff(track["keypoints"][seen, wrist, 1] / np.median(heights)) / np.diff(track["frames"][seen] / fps)))
+
+
+def slow_hints(speeds):
+    """Y for a wrist far slower than the video's own median, which may mean a replay in slow motion. A hint for labelling only."""
+    speeds = np.asarray(speeds, float)
+    moving = speeds[speeds > 0]
+    limit = SLOW_SHARE * np.median(moving) if len(moving) else 0.0
+    return ["Y" if 0 < speed < limit else "N" for speed in speeds]
+
+
+def sort_videos(review):
+    """The session's order inside each video, with videos one after the other."""
+    parts, offset = [], 0
+    for _, table in review.groupby("recording", sort=False):
+        part = session.sort_review(table)
+        parts.append(part.assign(review_order=part.review_order + offset))
+        offset += len(part)
+    return pd.concat(parts, ignore_index=True)
+
+
+def order_review():
+    """Run the ball detector where needed, apply the session's rule, and sort the review table."""
+    review = load_review().drop(columns=session.BALL_COLUMNS + SPEED_COLUMNS, errors="ignore")
+    model, found = None, {}
+    for video in videos().itertuples():
+        table, started = review[review.recording == video.recording], time.perf_counter()
+        if not len(table):
+            continue
+        if not (BALLS / f"{video.recording}.npz").is_file():
+            model = model or extract.load_model(session.BALL_MODEL)
+        balls = session.load_balls(session.detect_balls(video.recording, session.ball_frames(table, video.fps, video.frames), model, video=video_of(video.recording), folder=BALLS))
+        tracks, speeds = {}, {}
+        for shot in table.itertuples():
+            frames, detections = load_window(pose_file(shot.shot_id))
+            tracks[shot.shot_id] = person_track(frames.astype(float), detections, [shot.x1, shot.y1, shot.x2, shot.y2], shot.release_frame, gap_frames(video.fps))
+            track = tracks[shot.shot_id]
+            speeds[shot.shot_id] = rise_speed(track, shot.release_frame, video.fps, shot.side) if track is not None else 0.0
+        merged, hints = session.merged_into(table.to_dict("records"), tracks), dict(zip(speeds, slow_hints(list(speeds.values()))))
+        for shot in table.itertuples():
+            track = tracks[shot.shot_id]
+            near, rises, score = session.ball_check(track, shot.release_frame, video.fps, balls) if track is not None else (False, False, 0.0)
+            likeness = session.shot_likeness(track, shot.release_frame, video.fps, shot.side) if track is not None else 0.0
+            found[shot.shot_id] = {"ball_near": "Y" if near else "N", "ball_rises": "Y" if rises else "N", "ball_conf": round(score, 3), "ball_attempt": "Y" if near and rises else "N",
+                                   "shot_likeness": round(likeness, 3), "merged_into": merged.get(shot.shot_id), "review_order": 0,
+                                   "rise_speed": round(speeds[shot.shot_id], 2), "slow_hint": hints[shot.shot_id]}
+        log(f"{video.recording}: {sum(row['ball_attempt'] == 'Y' for row in (found[s] for s in table.shot_id))} of {len(table)} Y, {len(merged)} merged, "
+            f"{list(hints.values()).count('Y')} slow hints, {len(balls)} frames with a ball, {time.perf_counter() - started:.0f} s")
+    added = pd.DataFrame([found[shot_id] for shot_id in review.shot_id])
+    session.write_table(sort_videos(pd.concat([review, added], axis=1)), REVIEW_CSV)
+
+
+# ---------------------------------------------------------------- the sheet
+
+def summary(review, table):
+    """A row per video for the owner."""
+    rows = []
+    for video in table.itertuples():
+        shots = review[review.recording == video.recording]
+        attempts, rises = shots.ball_attempt == "Y", (shots.ball_attempt != "Y") & (shots.ball_rises == "Y")
+        rows.append({"video": video.recording, "length": session.clock(video.duration_s), "fps": video.fps, "resolution": video.resolution,
+                     "usable": f"{session.clock(video.usable_start_s)} to {session.clock(video.usable_end_s)}", "candidates": len(shots),
+                     "ball Y": int(attempts.sum()), "rises only": int(rises.sum()), "merged": int(shots.merged_into.notna().sum()),
+                     "crosses a cut": int((shots.crosses_cut == "Y").sum()), "slow hints": int((shots.slow_hint == "Y").sum())})
+    return pd.DataFrame(rows)
+
+
+def write_sheet():
+    """Strips and one page in the review order, a section per video. A labelling aid: Y and N are not results."""
+    review, table, parts = load_review(), videos(), []
+    head = summary(review, table)
+    parts.append(head.to_html(index=False, border=0))
+    for video in table.itertuples():
+        shots = review[review.recording == video.recording]
+        session.write_strips(shots, video_of(video.recording), video.fps, video.frames, SHEET / "strips")
+        attempts, rises = shots.ball_attempt == "Y", (shots.ball_attempt != "Y") & (shots.ball_rises == "Y")
+        parts.append(f"<h2>{html.escape(video.recording)}</h2>")
+        for title, chosen in (("ball attempts", attempts), ("ball rises only", rises), ("no ball attempt found", ~attempts & ~rises)):
+            rows = "".join(session.strip_row(shot) for shot in shots[chosen].itertuples())
+            parts.append(f"<h3>{title} ({int(chosen.sum())})</h3><table><tr><th>Order</th><th>Shot</th><th>Load, release, follow-through</th></tr>{rows}</table>")
+        log(f"{video.recording}: sheet done")
+    (SHEET / "labelling.html").write_text(session.page("Online videos: labelling order", "<p>This order is only an aid. N doesn't mean no shot, and nothing was removed.</p>" + "".join(parts)), encoding="utf-8")
+    print(head.to_string(index=False), flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["register"])
+    parser.add_argument("command", choices=["register", "candidates", "poses", "ball", "sheet"])
+    parser.add_argument("--models", nargs="+", default=list(session.POSE_MODELS), choices=list(session.POSE_MODELS))
     args = parser.parse_args()
     if args.command == "register":
         register()
+    elif args.command == "candidates":
+        candidates()
+    elif args.command == "poses":
+        extract_poses(tuple(args.models))
+    elif args.command == "ball":
+        order_review()
+    else:
+        write_sheet()
 
 
 if __name__ == "__main__":

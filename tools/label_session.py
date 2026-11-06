@@ -1,4 +1,5 @@
-"""Keyboard labelling of the 6 Nov session's candidate shots, in data/pose/session_20261106_review.csv.
+"""Keyboard labelling of candidate shots: the 6 Nov session's by default, in data/pose/session_20261106_review.csv, or with
+--source online the online test videos', in data/pose/online_review.csv.
 
 Each candidate is a short looping 480p clip with the person's box drawn, flashing red at release. Clips are made once with
 --prepare and kept in outputs/ (git-ignored); labelling never reads the original videos.
@@ -14,16 +15,23 @@ Keys: Y / N  real shot. N clears the row's other labels and moves on
 The CSV is saved after every answer, and only the label columns change. It starts at the first unlabelled row. A row counts
 as labelled when it is N, or Y with a shooter and a result. Close the CSV in Excel first: Excel locks it against saving.
 
+With --source online the keys are the same, but each video has one shooter, so Y fills it in and 1-4 do nothing, and made/missed is
+optional: a Y counts as labelled without it. A replay is N.
+
 Usage (from the project root):
     .venv/Scripts/python.exe tools/label_session.py --prepare [--videos all]
     .venv/Scripts/python.exe tools/label_session.py [--videos individual_1 individual_2] [--order sheet] [--only-unlabelled]
+    .venv/Scripts/python.exe tools/label_session.py --source online --prepare
+    .venv/Scripts/python.exe tools/label_session.py --source online [--videos olsino]
 """
 import argparse
 import csv
+import importlib
 import json
 import os
 import sys
 from pathlib import Path
+from typing import NamedTuple
 
 import cv2
 import numpy as np
@@ -32,6 +40,22 @@ ROOT = Path(__file__).resolve().parents[1]
 REVIEW_CSV = ROOT / "data/pose/session_20261106_review.csv"
 LOCAL_IDS = ROOT / "data/raw/session_20261106/local_ids.json"
 CLIPS = ROOT / "outputs/pose/session_20261106/label_clips"
+
+
+class Source(NamedTuple):
+    review: Path
+    clips: Path
+    module: str                    # has video_of, pose_file, gap_frames, load_window and person_track
+    listing: str                   # its function that lists the videos
+    default_videos: tuple = None   # None means all
+    result_needed: bool = True     # a Y needs made/missed to count as labelled
+    fixed_shooter: bool = False    # one shooter per video: Y fills it in
+
+
+SESSION = Source(REVIEW_CSV, CLIPS, "courtvision.pose.session", "phone_a", ("individual_1", "individual_2"))
+ONLINE = Source(ROOT / "data/pose/online_review.csv", ROOT / "outputs/pose/online/label_clips", "courtvision.pose.online", "videos",
+                result_needed=False, fixed_shooter=True)
+SOURCES = {"session": SESSION, "online": ONLINE}
 REAL, SHOOTER, RESULT, SPOT = "real shot (Y/N)", "shooter", "made/missed", "spot (rough)"
 LABELS = (REAL, SHOOTER, RESULT, SPOT)
 RESULT_KEYS = {"m": "made", "x": "missed", "u": "unknown"}
@@ -76,13 +100,13 @@ class ReviewFile:
         os.replace(temporary, self.path)
 
 
-def labelled(row):
-    return row[REAL] == "N" or (row[REAL] == "Y" and bool(row[SHOOTER]) and bool(row[RESULT]))
+def labelled(row, source=SESSION):
+    return row[REAL] == "N" or (row[REAL] == "Y" and bool(row[SHOOTER]) and (bool(row[RESULT]) or not source.result_needed))
 
 
-def build_queue(rows, videos=None, order="sheet", only_unlabelled=False):
+def build_queue(rows, videos=None, order="sheet", only_unlabelled=False, source=SESSION):
     """Row positions to show. "sheet" is the order of labelling.html; "time" is by recording, then release."""
-    chosen = [i for i, row in enumerate(rows) if (videos is None or row["recording"] in videos) and not (only_unlabelled and labelled(row))]
+    chosen = [i for i, row in enumerate(rows) if (videos is None or row["recording"] in videos) and not (only_unlabelled and labelled(row, source))]
     if order == "sheet":
         return sorted(chosen, key=lambda i: int(rows[i]["review_order"]))
     return sorted(chosen, key=lambda i: (rows[i]["recording"], int(rows[i]["release_frame"])))
@@ -91,16 +115,16 @@ def build_queue(rows, videos=None, order="sheet", only_unlabelled=False):
 class Labeller:
     """What a key press does. Holds no window, so it can be tested without a display."""
 
-    def __init__(self, review, queue):
-        self.review, self.queue, self.history, self.message = review, queue, [], ""
-        self.position = next((place for place, index in enumerate(queue) if not labelled(review.rows[index])), max(len(queue) - 1, 0))
+    def __init__(self, review, queue, source=SESSION):
+        self.review, self.queue, self.source, self.history, self.message = review, queue, source, [], ""
+        self.position = next((place for place, index in enumerate(queue) if not labelled(review.rows[index], source)), max(len(queue) - 1, 0))
 
     @property
     def row(self):
         return self.review.rows[self.queue[self.position]]
 
     def done(self):
-        return sum(labelled(self.review.rows[index]) for index in self.queue)
+        return sum(labelled(self.review.rows[index], self.source) for index in self.queue)
 
     def set(self, changes):
         """Apply an answer, remember it for undo, and save."""
@@ -122,7 +146,7 @@ class Labeller:
 
     def press(self, key):
         if key == "y":
-            self.set({REAL: "Y"})
+            self.set({REAL: "Y", **({SHOOTER: self.row["recording"]} if self.source.fixed_shooter else {})})
         elif key == "n":
             self.set({REAL: "N", SHOOTER: "", RESULT: "", SPOT: ""})
             self.move(1)
@@ -130,7 +154,10 @@ class Labeller:
             if self.row[REAL] != "Y":
                 self.message = "Press Y first."
             elif key in SHOOTER_KEYS:
-                self.set({SHOOTER: SHOOTER_KEYS[key]})
+                if self.source.fixed_shooter:
+                    self.message = "Each video has one shooter: Y already set it."
+                else:
+                    self.set({SHOOTER: SHOOTER_KEYS[key]})
             elif key in RESULT_KEYS:
                 self.set({RESULT: RESULT_KEYS[key]})
             else:
@@ -147,10 +174,10 @@ class Labeller:
 
 # ---------------------------------------------------------------- the window
 
-def read_clip(shot_id):
-    """All frames of a clip, or one frame saying it is missing."""
-    capture = cv2.VideoCapture(str(CLIPS / f"{shot_id}.mp4"))
-    frames = []
+def read_clip(shot_id, clips=CLIPS):
+    """(all frames of a clip, its frame rate), or one frame saying it is missing."""
+    capture = cv2.VideoCapture(str(clips / f"{shot_id}.mp4"))
+    frames, fps = [], capture.get(cv2.CAP_PROP_FPS) or 30.0
     while True:
         ok, image = capture.read()
         if not ok:
@@ -158,10 +185,10 @@ def read_clip(shot_id):
         frames.append(image)
     capture.release()
     if frames:
-        return frames
+        return frames, fps
     empty = np.zeros((CLIP_SIZE[1], CLIP_SIZE[0], 3), np.uint8)
     cv2.putText(empty, "No clip: run with --prepare", (40, 240), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 255, 255), 2, cv2.LINE_AA)
-    return [empty]
+    return [empty], 30.0
 
 
 def panel(labeller, width, names):
@@ -177,14 +204,15 @@ def panel(labeller, width, names):
     return image
 
 
-def run(labeller, fps=30.0):
-    ids = json.loads(LOCAL_IDS.read_text(encoding="utf-8")) if LOCAL_IDS.is_file() else {"shooters": {}}
+def run(labeller):
+    ids = json.loads(LOCAL_IDS.read_text(encoding="utf-8")) if LOCAL_IDS.is_file() and not labeller.source.fixed_shooter else {"shooters": {}}
     names = {shooter: name for name, shooter in ids["shooters"].items()}
     cv2.namedWindow(WINDOW, cv2.WINDOW_AUTOSIZE)
-    shown, frames, frame = None, [], 0
+    shown, frames, frame, fps = None, [], 0, 30.0
     while True:
         if labeller.row["shot_id"] != shown:
-            shown, frames, frame = labeller.row["shot_id"], read_clip(labeller.row["shot_id"]), 0
+            shown, frame = labeller.row["shot_id"], 0
+            frames, fps = read_clip(shown, labeller.source.clips)
         cv2.imshow(WINDOW, np.vstack([frames[frame], panel(labeller, frames[frame].shape[1], names)]))
         frame = (frame + 1) % len(frames)
         code = cv2.waitKeyEx(round(1000 / fps))
@@ -203,12 +231,12 @@ def run(labeller, fps=30.0):
 
 # ---------------------------------------------------------------- making the clips
 
-def person_boxes(shot, session):
+def person_boxes(shot, module, fps):
     """{frame: box} of the candidate's person, from the saved poses; the candidate's box alone if they can't be linked."""
     box = [float(shot["x1"]), float(shot["y1"]), float(shot["x2"]), float(shot["y2"])]
     release = int(shot["release_frame"])
-    frames, detections = session.load_window(session.POSES / "accurate" / "A" / f"{shot['shot_id']}.npz")
-    track = session.person_track(frames.astype(float), detections, box, release)
+    frames, detections = module.load_window(module.pose_file(shot["shot_id"]))
+    track = module.person_track(frames.astype(float), detections, box, release, module.gap_frames(fps))
     return {release: box} if track is None else {int(frame): found.tolist() for frame, found in zip(track["frames"], track["boxes"])}
 
 
@@ -217,14 +245,14 @@ def box_at(boxes, frame):
     return boxes[min(boxes, key=lambda known: abs(known - frame))]
 
 
-def write_clips(recording, shots, fps, frames_total, session):
+def write_clips(recording, shots, fps, frames_total, module, clips=CLIPS):
     """Read the video once, in order, and write each shot's clip as its frames arrive."""
-    width_scale, height_scale = CLIP_SIZE[0] / 1920, CLIP_SIZE[1] / 1080
     spans = {}
     for shot in shots:
         release = int(shot["release_frame"])
-        spans[shot["shot_id"]] = (max(0, release + round(CLIP_S[0] * fps)), min(frames_total - 1, release + round(CLIP_S[1] * fps)), release, person_boxes(shot, session))
-    capture, writers, frame, last = cv2.VideoCapture(str(session.video_of(recording))), {}, 0, max(span[1] for span in spans.values())
+        spans[shot["shot_id"]] = (max(0, release + round(CLIP_S[0] * fps)), min(frames_total - 1, release + round(CLIP_S[1] * fps)), release, person_boxes(shot, module, fps))
+    capture, writers, frame, last = cv2.VideoCapture(str(module.video_of(recording))), {}, 0, max(span[1] for span in spans.values())
+    width_scale, height_scale = CLIP_SIZE[0] / capture.get(cv2.CAP_PROP_FRAME_WIDTH), CLIP_SIZE[1] / capture.get(cv2.CAP_PROP_FRAME_HEIGHT)
     fourcc = cv2.VideoWriter_fourcc(*"mp4v")
     while frame <= last and capture.grab():
         active = [(shot_id, span) for shot_id, span in spans.items() if span[0] <= frame <= span[1]]
@@ -235,7 +263,7 @@ def write_clips(recording, shots, fps, frames_total, session):
                 if small is None:
                     continue
                 if shot_id not in writers:
-                    writers[shot_id] = cv2.VideoWriter(str(CLIPS / f"{shot_id}.part.mp4"), fourcc, fps, CLIP_SIZE)
+                    writers[shot_id] = cv2.VideoWriter(str(clips / f"{shot_id}.part.mp4"), fourcc, fps, CLIP_SIZE)
                 view = small.copy()
                 x1, y1, x2, y2 = box_at(boxes, frame)
                 colour, thickness = ((40, 40, 255), 3) if abs(frame - release) <= RELEASE_FLASH else ((40, 220, 250), 2)
@@ -243,46 +271,49 @@ def write_clips(recording, shots, fps, frames_total, session):
                 writers[shot_id].write(view)
                 if frame == end:
                     writers.pop(shot_id).release()
-                    os.replace(CLIPS / f"{shot_id}.part.mp4", CLIPS / f"{shot_id}.mp4")
+                    os.replace(clips / f"{shot_id}.part.mp4", clips / f"{shot_id}.mp4")
         frame += 1
     capture.release()
     for shot_id, writer in writers.items():
         writer.release()
-        os.replace(CLIPS / f"{shot_id}.part.mp4", CLIPS / f"{shot_id}.mp4")
+        os.replace(clips / f"{shot_id}.part.mp4", clips / f"{shot_id}.mp4")
 
 
-def prepare(videos):
+def prepare(videos, source=SESSION):
     """Make the clips that are missing. This is the only step that reads the original videos."""
     sys.path.insert(0, str(ROOT))
-    from courtvision.pose import session
-    CLIPS.mkdir(parents=True, exist_ok=True)
-    rows = ReviewFile(REVIEW_CSV).rows
-    for video in session.phone_a().itertuples():
+    module = importlib.import_module(source.module)
+    source.clips.mkdir(parents=True, exist_ok=True)
+    rows = ReviewFile(source.review).rows
+    for video in getattr(module, source.listing)().itertuples():
         if videos is not None and video.recording not in videos:
             continue
-        shots = [row for row in rows if row["recording"] == video.recording and not (CLIPS / f"{row['shot_id']}.mp4").exists()]
+        shots = [row for row in rows if row["recording"] == video.recording and not (source.clips / f"{row['shot_id']}.mp4").exists()]
         if shots:
-            write_clips(video.recording, shots, video.fps, video.frames, session)
+            write_clips(video.recording, shots, video.fps, video.frames, module, source.clips)
         print(f"{video.recording}: {len(shots)} clips made", flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--videos", nargs="+", default=["individual_1", "individual_2"], help='recording IDs, or "all"')
+    parser.add_argument("--source", default="session", choices=list(SOURCES))
+    parser.add_argument("--videos", nargs="+", help='recording IDs, or "all"')
     parser.add_argument("--order", default="sheet", choices=["sheet", "time"])
     parser.add_argument("--only-unlabelled", action="store_true")
     parser.add_argument("--prepare", action="store_true", help="make the clips, reading the original videos, then stop")
     args = parser.parse_args()
-    videos = None if args.videos == ["all"] else set(args.videos)
+    source = SOURCES[args.source]
+    chosen = args.videos or source.default_videos
+    videos = None if chosen is None or list(chosen) == ["all"] else set(chosen)
     if args.prepare:
-        prepare(videos)
+        prepare(videos, source)
         return
-    review = ReviewFile(REVIEW_CSV)
-    queue = build_queue(review.rows, videos, args.order, args.only_unlabelled)
+    review = ReviewFile(source.review)
+    queue = build_queue(review.rows, videos, args.order, args.only_unlabelled, source)
     if not queue:
         print("Nothing to label for those options.")
         return
-    run(Labeller(review, queue))
+    run(Labeller(review, queue, source))
 
 
 if __name__ == "__main__":

@@ -1,9 +1,13 @@
-"""Tests for the keyboard labelling tool: the CSV round trip, resuming and the keys. No window, no video."""
+"""Tests for the keyboard labelling tool: the CSV round trip, resuming and the keys. No window, and only a small synthetic video."""
 import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
+
+import cv2
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("label_session", ROOT / "tools/label_session.py")
@@ -178,6 +182,75 @@ class KeyTests(Base):
         self.assertEqual(label_session.key_name(2555904), "next")
         self.assertEqual(label_session.key_name(8), "undo")
         self.assertIsNone(label_session.key_name(13))
+
+
+class OnlineSourceTests(unittest.TestCase):
+    ONLINE = label_session.ONLINE
+
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.addCleanup(self.folder.cleanup)
+        self.path = Path(self.folder.name) / "review.csv"
+        self.path.write_text(HEADER + "babic-000100-0,babic,100,1,0.5,,,,,,,1\nbabic-000200-0,babic,200,1,0.5,,,,,,,2\n", encoding="utf-8")
+
+    def labeller(self):
+        review = label_session.ReviewFile(self.path)
+        return label_session.Labeller(review, label_session.build_queue(review.rows, source=self.ONLINE), self.ONLINE)
+
+    def test_y_fills_in_the_video_as_the_shooter(self):
+        labeller = self.labeller()
+        labeller.press("y")
+        self.assertEqual(labeller.row[label_session.SHOOTER], "babic")
+
+    def test_a_y_without_a_result_counts_as_labelled(self):
+        labeller = self.labeller()
+        labeller.press("y")
+        self.assertEqual(labeller.done(), 1)
+
+    def test_a_result_can_still_be_given(self):
+        labeller = self.labeller()
+        labeller.press("y")
+        labeller.press("m")
+        self.assertEqual(labeller.row[label_session.RESULT], "made")
+
+    def test_the_number_keys_change_nothing(self):
+        labeller = self.labeller()
+        labeller.press("y")
+        labeller.press("2")
+        self.assertEqual(labeller.row[label_session.SHOOTER], "babic")
+        self.assertIn("one shooter", labeller.message)
+
+    def test_undo_clears_the_shooter_too(self):
+        labeller = self.labeller()
+        labeller.press("y")
+        labeller.press("undo")
+        self.assertEqual((labeller.row[label_session.REAL], labeller.row[label_session.SHOOTER]), ("", ""))
+
+    def test_the_session_still_needs_a_result(self):
+        row = {label_session.REAL: "Y", label_session.SHOOTER: "p1", label_session.RESULT: ""}
+        self.assertFalse(label_session.labelled(row))
+        self.assertTrue(label_session.labelled(row, self.ONLINE))
+
+
+class ClipTests(unittest.TestCase):
+    def test_boxes_land_in_the_right_place_on_a_720p_video(self):
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            path = folder / "video.mp4"
+            writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"mp4v"), 30.0, (1280, 720))
+            for _ in range(60):
+                writer.write(np.zeros((720, 1280, 3), np.uint8))
+            writer.release()
+            module = SimpleNamespace(video_of=lambda recording: path)
+            shot = {"shot_id": "v-000030-0", "release_frame": "30", "x1": "640", "y1": "360", "x2": "1000", "y2": "600"}
+            with mock.patch.object(label_session, "person_boxes", return_value={30: [640.0, 360.0, 1000.0, 600.0]}):
+                label_session.write_clips("v", [shot], 30.0, 60, module, folder)
+            frames, fps = label_session.read_clip("v-000030-0", folder)
+        self.assertAlmostEqual(fps, 30.0, places=1)
+        lit = np.argwhere(frames[30].max(axis=2) > 80)
+        scale = label_session.CLIP_SIZE[0] / 1280
+        self.assertAlmostEqual(lit[:, 1].min(), 640 * scale, delta=3)
+        self.assertAlmostEqual(lit[:, 1].max(), 1000 * scale, delta=3)
 
 
 if __name__ == "__main__":
