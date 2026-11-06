@@ -222,8 +222,8 @@ out) or at least 0.03 above B2's fault AUC at 30 and 45 degrees, in both directi
 
 ## Recording-session test (pre-registered 5 Nov, before any session footage exists)
 
-**Update, 6 Nov: written after filming and before any score exists.** The 6 Nov recording has normal shots from 2 phones and
-no acted faults, so the tests of 5 Nov can't run on it. When this was written, no form score, identity result or model
+**Update, 6 Nov: written after filming and before any score exists, and revised the same day.** The 6 Nov recording has normal
+shots from 2 phones and no acted faults, so the tests of 5 Nov can't run on it. When this was written, no form score, identity result or model
 comparison existed on this footage, and no shot had been extracted from it. Two frames had gone through a pose model, only to
 check orientation. Labelling will show the footage by eye, but no score.
 
@@ -232,7 +232,7 @@ The 6 Nov recording supports only:
 2. **Tracking checks** on the multi-player videos.
 
 The angle test:
-- **Scorers:** B2, block 1 and the fusion, frozen as described below.
+- **Scorers:** B2, block 1 and the fusion, frozen as described below, plus any variant adopted by 12 Nov.
 - **Shots:** labelled real shots, all normal. Recordings run in order of start time (`recorded_utc` in
   `data/pose/session_20261106_manifest.csv`), so enrolment comes from the individual recordings if a shooter has 10 labelled
   shots there.
@@ -248,10 +248,16 @@ The angle test:
 - **Keypoints:** as below, `yolo11m-pose` at 1280 px. Lite poses are saved for this footage, but they aren't part of this test.
 - **Needed first:** each shooter's shooting hand, for `release.own_shot_release`.
 
-**Moved to a separate faults-only recording after 12 Nov:** tests 1-3 below and the rule for the "Deep" scorer, which depends on
-fault AUC. That recording needs both phones, as test 2 is a real angle change, and both spots for test 3. The original text of
-5 Nov follows and still fixes the scorers and analysis details for both recordings; its enrolment, tests and rule now apply to
-the faults-only recording.
+**The real-fault test.** There will be no faults-only recording with both phones. The real-fault test uses, in this order:
+1. a short single-person recording with called-out faults (one spot, one phone, no hoop), if the owner records one;
+2. otherwise the UI-PRMD rehab dataset;
+3. if neither is available, it is reported as a limitation.
+
+It is reported and decides nothing.
+
+**The "Deep" scorer rule of 5 Nov is withdrawn.** It needs fault AUC from a second angle, and no recording provides that, so
+block 1 and the fusion can't become a "Deep" scorer through it. Tests 1-3 and the rule below are kept as the record of 5 Nov, and
+no longer apply. The scorers and analysis details below still apply.
 
 The recording session is the locked final test. This section was written before any session footage existed, and it
 fixes the scorers, tests and rule in advance.

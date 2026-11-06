@@ -277,7 +277,7 @@ In the task 11 and 11b rows and the notes below, "lite" means **stock** yolo11n-
 - **The stray throw at 32.4 s** is still detected, but enrolment review now keeps it out of the references.
 - **Calibrated scores are much lower than on SPL:** median about 30 rather than 80 in task 11b. Task 11c explains this: see "Why real shots scored lower".
 
-Re-acquisitions reviewed by the owner: 14/14 correct in `data/pose/live_replay_reacquisitions.csv`, the closest call (colour 0.36, limit 0.6) still right. The before/after crops are in `outputs/pose/replay/` (git-ignored; crops start at the shoulders).
+Re-acquisitions reviewed by the owner: 14/14 correct in `data/pose/live_replay_reacquisitions.csv`, the closest call (colour 0.36, the highest in this file, limit 0.6) still right. In the task 12 replay runs, one re-acquisition at colour 0.59 was also correct. The before/after crops are in `outputs/pose/replay/` (git-ignored; crops start at the shoulders).
 
 **B2 with 10 camera views per trial** was also tried: fixed 0.830 → 0.832, random 0.765 → 0.773. The gain is below the agreed +0.01, so the current B2 stays (`B2-PCA-Mahalanobis-views10` in `data/pose/results_summary.csv`).
 
