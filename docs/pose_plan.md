@@ -222,6 +222,37 @@ out) or at least 0.03 above B2's fault AUC at 30 and 45 degrees, in both directi
 
 ## Recording-session test (pre-registered 5 Nov, before any session footage exists)
 
+**Update, 6 Nov: written after filming and before any score exists.** The 6 Nov recording has normal shots from 2 phones and
+no acted faults, so the tests of 5 Nov can't run on it. When this was written, no form score, identity result or model
+comparison existed on this footage, and no shot had been extracted from it. Two frames had gone through a pose model, only to
+check orientation. Labelling will show the footage by eye, but no score.
+
+The 6 Nov recording supports only:
+1. **The angle test on normal shots**, below.
+2. **Tracking checks** on the multi-player videos.
+
+The angle test:
+- **Scorers:** B2, block 1 and the fusion, frozen as described below.
+- **Shots:** labelled real shots, all normal. Recordings run in order of start time (`recorded_utc` in
+  `data/pose/session_20261106_manifest.csv`), so enrolment comes from the individual recordings if a shooter has 10 labelled
+  shots there.
+- **Enrolment:** each shooter's first 10 usable labelled normal shots from phone A, with no outlier review.
+- **Scored:** their later shots seen on both phones, phone A and phone B.
+- **Measure:** the score drop, for each shot, is the increase in relative distance from phone A to phone B. Relative distance
+  r is the scorer's distance divided by the median leave-one-out distance of the enrolment shots, as in the view-shift test of
+  `pose_02` section 6.2. Only B2 has a 0-100 mapping, so r puts all three scorers on one scale. B2's drop on the 0-100 score
+  is reported as well.
+- **Summary:** the median per shooter, then the mean over shooters. CIs are 95%, paired against B2, with shooters resampled and
+  then shots within each shooter.
+- **It decides nothing.** The result is reported only. No scorer changes because of it.
+- **Keypoints:** as below, `yolo11m-pose` at 1280 px. Lite poses are saved for this footage, but they aren't part of this test.
+- **Needed first:** each shooter's shooting hand, for `release.own_shot_release`.
+
+**Moved to a separate faults-only recording after 12 Nov:** tests 1-3 below and the rule for the "Deep" scorer, which depends on
+fault AUC. That recording needs both phones, as test 2 is a real angle change, and both spots for test 3. The original text of
+5 Nov follows and still fixes the scorers and analysis details for both recordings; its enrolment, tests and rule now apply to
+the faults-only recording.
+
 The recording session is the locked final test. This section was written before any session footage existed, and it
 fixes the scorers, tests and rule in advance.
 
