@@ -1,0 +1,30 @@
+{
+  "camera_observations": 176,
+  "model_labels_match": 176,
+  "max_probability_difference": 1.1920928955078125e-07,
+  "gate_abstentions": 5,
+  "additional_resolved_predictions_abstained": 3,
+  "previously_correct_predictions_abstained": 3,
+  "protected_files_sha256": {
+    "outputs\\new_visit_evaluation_v1\\paired_primary_predictions.csv": "b4ba3c017ca001535b7b7b9571ea6f9b0e60696b24f43c8c2228107790aad95b",
+    "outputs\\new_visit_evaluation_v1\\predictions.csv": "44182f0e26b4467c3c35a4e4bf8414a3fe60e8e08e13de103785017fdb3bc9ff",
+    "outputs\\new_visit_evaluation_v1\\summary.csv": "3a977d3a2f231d076ae32bc8039fe30a2c6d81c7bdd58c9e029b2771fc9729cc",
+    "data\\new_visit_20261106\\shot_annotations_batch_v1.csv": "10e47cf74efed7e050b6d42f2e64652f3dfb59a7088f7a3237b569e6efb8accc",
+    "data\\new_visit_20261106\\shot_views_batch_v1.csv": "a5892bbc8ffbf98820a7f26c88100384a81cd4df027cd91f4827bb58d6c9994f",
+    "live-demo\\assets\\combined\\combined_seed_17.pt": "d1236b174549a565e925c4742ef1ab00862285c7bedb1e833dd20add602874ce",
+    "live-demo\\assets\\combined\\combined_seed_29.pt": "9a5cfb23748dcc6e7ba08cb7f2413d17d1d22481c51ac92a3000a5772bcfa883",
+    "live-demo\\assets\\combined\\combined_seed_43.pt": "d9eccf491e209be85bdcc98d800d18752dc12fa266d0afd8bbb5fb4a5202c67f",
+    "live-demo\\assets\\combined\\frozen_manifest.json": "07ae187bb6f56d605ddccdd7503400b31a1dd8a9f3990687c4a5e2fd1df767b7",
+    "live-demo\\assets\\combined\\sampling.py": "dd083b921326d19ea69b3ef6d803d569763a9b1daacd8353502f109018f28dc2",
+    "live-demo\\engine.py": "510c6160f0b6ab5486c6275a0c3aea060f7e1d4819f668bc5cd65f1d73e3e693",
+    "live-demo\\camera.js": "9c7611b5bcfbb4b6890f7e80b8f41c641104b660fb5a344a8493772b3fa1618e",
+    "live-demo\\run.py": "8315d11fd9076dcc75fc6c0d4ac900f01d7703749b74072165fd19773aa61cc5"
+  },
+  "checked_source_sha256": {
+    "live-demo\\engine.py": "510c6160f0b6ab5486c6275a0c3aea060f7e1d4819f668bc5cd65f1d73e3e693",
+    "live-demo\\camera.js": "9c7611b5bcfbb4b6890f7e80b8f41c641104b660fb5a344a8493772b3fa1618e",
+    "live-demo\\assets\\courtvision\\trajectory_classifier.py": "a2f10ff831bb42f2dec0b5a0e390e3e34910caf7848ff8cd6a060aa18c746f3f"
+  },
+  "scope": "Scoring compatibility on cached SAM tracks, not live accuracy; no camera, detector or SAM inference.",
+  "first_frozen_results_unchanged": true
+}
