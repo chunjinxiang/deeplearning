@@ -56,9 +56,10 @@ def draw_card(image, card):
     """Score card (bottom right): score, the four phase bars and the feedback sentence."""
     h, w = image.shape[:2]
     x1, y1, x2, y2 = w - 480, h - 250, w - 15, h - 40
+    bars = {**card["phases"], **({"legs": card["legs"]} if "legs" in card else {})}
     panel(image, x1, y1, x2, y2)
     put(image, f"{card['player']}: consistency {card['score']:.0f}/100", (x1 + 12, y1 + 30), 0.8, TEXT, 2)
-    for i, (phase, value) in enumerate(card["phases"].items()):
+    for i, (phase, value) in enumerate(bars.items()):
         y = y1 + 55 + 24 * i
         put(image, phase, (x1 + 12, y + 12), 0.5)
         cv2.rectangle(image, (x1 + 140, y), (x1 + 140 + 200, y + 14), (90, 90, 90), 1)
@@ -145,6 +146,8 @@ def main():
     parser.add_argument("--model", default="lite", choices=list(engine.DETECTORS))
     parser.add_argument("--imgsz", type=int, default=None,
                         help="detector input size (default: lite 960 for video files, 640 for webcam or stream; accurate 1280)")
+    parser.add_argument("--scorer", default="upper", choices=["upper", "b2"],
+                        help="upper: the upper-body score with a separate legs bar (task 10g); b2: the earlier whole-body score")
     parser.add_argument("--profiles-dir", default=str(engine.PROFILES_DIR))
     parser.add_argument("--enrol-shots", type=int, default=live.ENROLMENT_SHOTS, help="shots in a new profile")
     parser.add_argument("--score-norm", default="spread", choices=live.SCORE_NORMS,
@@ -153,7 +156,7 @@ def main():
 
     source = engine.FrameSource(args.source)
     detector = engine.PoseDetector(args.model, imgsz=args.imgsz, live=not source.is_file)
-    eng = engine.Engine(detector=detector, store=engine.ProfileStore(args.profiles_dir), score_norm=args.score_norm)
+    eng = engine.Engine(detector=detector, store=engine.ProfileStore(args.profiles_dir), score_norm=args.score_norm, scorer=args.scorer)
     eng.prepare_profiles()
     print(f"Source: {args.source} ({source.fps:.0f} fps)  model: {detector.name} at {detector.imgsz} px  "
           f"profiles: {sorted(eng.profiles) or 'none'}")

@@ -6,6 +6,7 @@
   and short follow-through at 4 sizes. No reserved clip and no 6 Nov footage: ``generalisation.own_groups`` reads adaptation shots.
 - noise: why the SPL gain of A isn't what it seems. Component counts chosen on noisy validation players (a-noise, b-noise, which
   can't qualify), and SPL random-camera AUC over the non-knee faults with keypoint noise added to the test player's shots.
+- calibrate: the 0-100 mapping of the chosen variant, with the procedure B2 used, in data/pose/score_calibration_upper.json.
 - decide: a variant becomes the default score if its own-footage AUC beats live B2 by at least 0.05 with the CI of the difference
   above 0, and its SPL random-camera AUC over the non-knee faults is at most 0.02 below B2. If several qualify, the highest
   own-footage AUC wins. Only A, B at 0.8/0.2, C and D are eligible.
@@ -13,7 +14,7 @@
 The own faults are synthetic changes to the arm in 2D, so removing the legs takes away noise and no signal: this test favours
 these variants by construction, and it says nothing about real faults.
 
-Usage: python -m courtvision.pose.upper_eval spl | views | noise | own | decide | all
+Usage: python -m courtvision.pose.upper_eval spl | views | noise | own | decide | calibrate | all
 """
 import argparse
 import json
@@ -262,7 +263,7 @@ def decide():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["spl", "views", "noise", "own", "decide", "all"])
+    parser.add_argument("command", choices=["spl", "views", "noise", "own", "decide", "calibrate", "all"])
     args = parser.parse_args()
     if args.command in ("spl", "all"):
         run_spl()
@@ -274,6 +275,8 @@ def main():
         run_own()
     if args.command in ("decide", "all"):
         decide()
+    if args.command == "calibrate":
+        live.fit_score_calibration(make=upper.maker("a", {}, upper.saved_components()), path=live.UPPER_CALIBRATION_JSON, log=log)
 
 
 if __name__ == "__main__":

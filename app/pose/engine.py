@@ -336,9 +336,10 @@ class Result:
 class Engine:
     """Frames -> overlay + events. ``detector`` may be None when detections are passed to ``update``."""
 
-    def __init__(self, detector=None, b2=None, store=None, identity_threshold=None, score_norm="spread"):
+    def __init__(self, detector=None, b2=None, store=None, identity_threshold=None, score_norm="spread", scorer=None):
         self.detector = detector
         self.b2 = b2
+        self.scorer_name = scorer or ("b2" if b2 is not None else "upper")     # "upper" (task 10g) or "b2"; a given B2 means b2
         self.score_norm = score_norm                   # ``live.FormScorer``: "spread", or "median" to compare
         self.tracker = StreamTracker()
         self.releases = ReleaseDetector()
@@ -373,10 +374,16 @@ class Engine:
             self.b2 = live.final_b2()
         return self.b2
 
+    def build_scorer(self, profile):
+        """The upper-body score keeps B2 for identity, and works out its normalisation from the references: a profile stores B2's."""
+        if self.scorer_name == "b2":
+            return live.FormScorer(profile.references, self.final_b2(), norm=self.score_norm, normalisation=profile.normalisation)
+        return live.FormScorer(profile.references, live.final_part("a"), norm=self.score_norm, legs=live.final_part("lower"), identity=self.final_b2(),
+                               calibration=live.load_score_calibration(live.UPPER_CALIBRATION_JSON))
+
     def profile_scorer(self, profile):
         if profile.name not in self.scorers or self.scorers[profile.name].references.shape != profile.references.shape:
-            self.scorers[profile.name] = live.FormScorer(profile.references, self.final_b2(), norm=self.score_norm,
-                                                         normalisation=profile.normalisation)
+            self.scorers[profile.name] = self.build_scorer(profile)
         return self.scorers[profile.name]
 
     def prepare_profiles(self):

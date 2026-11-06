@@ -28,6 +28,8 @@ python -m app.pose.live_demo --source 0 --model lite-stock       # stock yolo11n
 | `--model lite` (default) | yolo11n-pose fine-tuned on our court (task 12): 960 px input for video files, 640 px for a webcam or stream |
 | `--model lite-stock` | stock yolo11n-pose at the same input sizes |
 | `--model accurate` | yolo11m-pose at 1280 px input: better keypoints, wants a GPU |
+| `--scorer upper` (default) | the upper-body score of task 10g, with a separate legs bar |
+| `--scorer b2` | the earlier whole-body B2 score |
 | `--imgsz N` | overrides the detector input size |
 | `--enrol-shots N` | shots in a new profile (default 10) |
 | `--score-norm spread` (default) | score relative to the profile's enrolment median + spread |
@@ -312,7 +314,25 @@ All runs below are at **1080p**, the demo setting, so stock Lite was re-run ther
 
 On TrackID3x3 test (human labels), PCK at 0.1, Indoor / Outdoor: stock 0.206 / 0.117, fine-tuned 0.865 / 0.344, Accurate 0.586 / 0.792. **The Indoor figure is inflated:** the model trained on S6 clips of the same setting, and it finds 98% of players where Accurate finds 67%. Outdoor, a court it never saw, is the fairer figure: it finds 51% of players against stock's 14% and Accurate's 83%. On the largest Outdoor players, stock is slightly better (0.347 against 0.304), and on the Drone video the model is far worse than own labels only (0.002 against 0.154).
 
+### Task 10g: the upper-body score
+
+The default score now reads the upper body only: nose, shoulders, elbows and wrists, centred on the shoulders in every frame, with PCA + Mahalanobis fitted on all SPL players (240 components). It passed a rule fixed before any result: at least 0.05 above B2 on own footage for the two arm faults, with the CI above 0, and no more than 0.02 below B2 on SPL's non-knee faults. Evidence: `data/pose/upper_body.json`, `notebooks/pose_02_modelling.ipynb` section 6.4.
+
+| On own footage, later shots | B2 | Upper body |
+|---|---|---|
+| AUC, elbow flare and short follow-through | 0.537 | 0.612 (+0.075, CI +0.049 to +0.099) |
+| Median score: navy, red in recording 1, red in recording 2 | 6, 45, 78 | 74, 70, 78 |
+| Shots where the sentence names a leg joint | 25 of 66 | 8 of 66 |
+
+- **What changed in the app:** the score, a separate legs bar, and the named joint, where a leg joint must now deviate twice as much as an upper-body joint to be named. Its mapping is in `data/pose/score_calibration_upper.json`, fitted with B2's procedure.
+- **What stayed on B2:** identity suggestions and enrolment outlier flags, as their thresholds were calibrated on B2. Saved profiles work as they are.
+- **The score doesn't see the legs at all.** A knee-bend fault doesn't change it. Only the legs bar can show one.
+- **The legs bar often reads 0 on normal shots.** It places the lower-body distance among the profile's own leave-one-out distances, and on multi-spot shooting most shots fall beyond all of them (median 0, 0, 12 across the 3 groups). Read it as "different legs from enrolment", not as a fault.
+- **Don't read much into the higher scores yet.** The evidence is synthetic arm faults on 66 shots, and an AUC of 0.61 is still weak. See section 6.4 for why the SPL numbers overstate this score.
+
 ## Known limitations
+
+- **The upper-body score is untested on real faults,** and on SPL it drops below B2 once keypoint noise is added (section 6.4).
 
 - **Lite still misses 8 of 21 shots at 1080p,** against 3 for Accurate. Its joints are also less exact: on Outdoor players it found, 68% were within 0.1 of box height, against 96% for Accurate.
 - **The fine-tuned Lite is fitted to these courts.** It may do much worse on an unfamiliar view: it fell to almost nothing on the TrackID3x3 Drone video. Its hip and knee confidence is also lower than stock's (0.85 and 0.81 against 0.99 and 0.98 on Outdoor).

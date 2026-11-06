@@ -4,7 +4,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from courtvision.pose import baselines, fusion, upper, upper_eval
+from courtvision.pose import baselines, fusion, live, upper, upper_eval
 
 
 def windows(count=6, seed=0):
@@ -145,6 +145,47 @@ class NoiseTests(unittest.TestCase):
     def test_the_noise_variant_has_its_own_name(self):
         self.assertEqual(upper.maker("a-noise", {})().name, upper_eval.NAMES["a-noise"])
         self.assertEqual(upper.maker("b-noise", {})().name, upper_eval.NAMES["b-noise"])
+
+
+class LiveScorerTests(unittest.TestCase):
+    def setUp(self):
+        base = windows(1, 3)
+        self.references = base + np.random.default_rng(6).normal(0, 0.05, (10, 48, 17, 3)) * np.array([1.0, 1.0, 0.0])
+        self.base = base[0]
+        self.score_model = upper.upper_part(5).fit(windows(40, 1), None)
+        self.other = baselines.PCAMahalanobis(5).fit(windows(40, 2), None)
+        self.legs = upper.lower_part(5).fit(windows(40, 4), None)
+
+    def scorer(self, **options):
+        return live.FormScorer(self.references, self.score_model, calibration=None, **options)
+
+    def test_without_legs_the_card_has_no_legs_bar(self):
+        self.assertNotIn("legs", self.scorer().score(windows(1, 5)[0]))
+
+    def test_the_legs_bar_is_0_to_100(self):
+        self.assertTrue(0 <= self.scorer(legs=self.legs).score(windows(1, 5)[0])["legs"] <= 100)
+
+    def test_identity_stays_on_its_own_model(self):
+        query = windows(1, 5)[0]
+        scorer = self.scorer(identity=self.other)
+        expected = self.other.score(query[None], self.references)[0] / np.median(live.leave_one_out_distances(self.other, self.references))
+        self.assertAlmostEqual(scorer.relative_distance(query), expected)
+
+    def test_with_one_model_identity_is_that_model(self):
+        query = windows(1, 5)[0]
+        scorer = self.scorer()
+        self.assertAlmostEqual(scorer.relative_distance(query), scorer.score(query)["relative_distance"])
+
+    def test_a_larger_leg_deviation_gives_way_to_a_clear_arm_one(self):
+        z = np.zeros((4, 17))
+        z[2, 13], z[2, 8] = 3.0, 2.0
+        self.assertEqual(live.top_cell(z), (2, 13))
+        self.assertEqual(live.top_cell(z, upper_focus=True), (2, 8))
+
+    def test_a_leg_deviation_twice_as_large_is_still_named(self):
+        z = np.zeros((4, 17))
+        z[1, 15], z[2, 8] = 4.2, 2.0
+        self.assertEqual(live.top_cell(z, upper_focus=True), (1, 15))
 
 
 class RuleTests(unittest.TestCase):
