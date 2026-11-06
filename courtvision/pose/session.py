@@ -546,8 +546,10 @@ def merged_into(shots, tracks, within=shot_detect.MERGE_S):
 
 
 def sort_review(review):
-    """Solo videos first, then ball attempts, then not merged, then the most shot-like pose. Every row stays."""
-    order = review.assign(_group=~review.recording.str.startswith("individual"), _ball=review.ball_attempt != "Y", _merged=review.merged_into.notna())
+    """Solo videos first; within each, ball attempts, then rows where a ball rose but wasn't seen near the hands, then the rest;
+    then not merged, then the most shot-like pose. Every row stays."""
+    rank = np.where(review.ball_attempt == "Y", 0, np.where(review.ball_rises == "Y", 1, 2))
+    order = review.assign(_group=~review.recording.str.startswith("individual"), _ball=rank, _merged=review.merged_into.notna())
     order = order.sort_values(["_group", "_ball", "_merged", "shot_likeness", "shot_id"], ascending=[True, True, True, False, True], kind="stable")
     return order.drop(columns=["_group", "_ball", "_merged"]).assign(review_order=lambda table: range(1, len(table) + 1)).reset_index(drop=True)
 
@@ -588,8 +590,9 @@ def write_labelling_sheet():
     """The review table in its sorted order, one section per group. A labelling aid: Y and N are not results."""
     review, parts = load_review(), []
     solo = review.recording.str.startswith("individual")
-    for title, chosen in (("Solo videos, ball attempts", solo & (review.ball_attempt == "Y")), ("Solo videos, no ball attempt found", solo & (review.ball_attempt != "Y")),
-                          ("Group videos, ball attempts", ~solo & (review.ball_attempt == "Y")), ("Group videos, no ball attempt found", ~solo & (review.ball_attempt != "Y"))):
+    attempts, rises = review.ball_attempt == "Y", (review.ball_attempt != "Y") & (review.ball_rises == "Y")
+    for title, chosen in (("Solo videos, ball attempts", solo & attempts), ("Solo videos, ball rises only", solo & rises), ("Solo videos, no ball attempt found", solo & ~attempts & ~rises),
+                          ("Group videos, ball attempts", ~solo & attempts), ("Group videos, ball rises only", ~solo & rises), ("Group videos, no ball attempt found", ~solo & ~attempts & ~rises)):
         rows = "".join(strip_row(shot) for shot in review[chosen].itertuples())
         parts.append(f"<h2>{title} ({int(chosen.sum())})</h2><table><tr><th>Order</th><th>Shot</th><th>Load, release, follow-through</th></tr>{rows}</table>")
     (SHEET / "labelling.html").write_text(page(f"{SESSION}: labelling order", "<p>This order is only an aid. N doesn't mean no shot, and nothing was removed.</p>" + "".join(parts)), encoding="utf-8")

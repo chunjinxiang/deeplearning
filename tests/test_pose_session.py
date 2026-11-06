@@ -361,12 +361,18 @@ class BallTests(unittest.TestCase):
 
     def test_sorting_keeps_every_row_in_the_asked_order(self):
         review = pd.DataFrame({"shot_id": list("abcdef"), "recording": ["4ppl_part1", "individual_1", "individual_1", "individual_2", "individual_1", "3ppl"],
-                               "ball_attempt": ["Y", "N", "Y", "Y", "Y", "N"], "merged_into": [None, None, None, None, "c", None],
+                               "ball_attempt": ["Y", "N", "Y", "Y", "Y", "N"], "ball_rises": ["Y", "N", "Y", "Y", "Y", "N"], "merged_into": [None, None, None, None, "c", None],
                                "shot_likeness": [0.9, 0.9, 0.2, 0.8, 0.95, 0.1], "review_order": [0] * 6})
         ordered = session.sort_review(review)
         self.assertEqual(list(ordered.shot_id), ["d", "c", "e", "b", "a", "f"])
         self.assertEqual(list(ordered.review_order), [1, 2, 3, 4, 5, 6])
         self.assertEqual(len(ordered), len(review))
+
+    def test_rises_only_rows_follow_the_ys_of_their_group(self):
+        review = pd.DataFrame({"shot_id": list("abcde"), "recording": ["individual_1", "individual_1", "individual_1", "3ppl", "3ppl"],
+                               "ball_attempt": ["N", "N", "Y", "N", "Y"], "ball_rises": ["N", "Y", "Y", "Y", "Y"], "merged_into": [None] * 5,
+                               "shot_likeness": [0.9, 0.1, 0.5, 0.5, 0.5], "review_order": [0] * 5})
+        self.assertEqual(list(session.sort_review(review).shot_id), ["c", "b", "a", "e", "d"])
 
     def test_only_the_frames_around_release_are_read(self):
         frames = session.ball_frames(pd.DataFrame({"release_frame": [10, 500]}), 30.0, 510)
