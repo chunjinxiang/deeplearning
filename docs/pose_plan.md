@@ -261,7 +261,8 @@ Remaining pose tasks (after the final modelling decision):
     Done: no combination qualifies, all recorded as ablations, see "Task 10e result" below.
 10g. Upper-body-focused scoring, time box half a day. Done: variant A qualifies and is the app's default score, see "Task 10g
     result" below.
-10h. Last attempts at a deep scorer that beats A, time box 1.5 days, see "Task 10h: pre-registration" above.
+10h. Last attempts at a deep scorer that beats A, time box 1.5 days, see "Task 10h: pre-registration" above. Done before the freeze: no default
+    change, candidates recorded in "Task 10h result, before the freeze" below; the online and session tests come after the freeze.
 12. Distil yolo11x-pose into a fine-tuned yolo11n-pose for the Lite live model. Done: the student with
     TrackID3x3 frames qualifies and is now Lite, see "Task 12 result" below.
 12b. Online test videos: public free-throw videos of new adult shooters as a locked test set, see "Online test videos" above. Pre-registered 6 Nov;
@@ -379,6 +380,50 @@ At 45 degrees of view shift, in the two directions, AUC is B2 0.740 and 0.730, b
 - **The legs bar often reads 0 on normal multi-spot shots** (median 0, 0, 12), as lower-body variation goes beyond enrolment. This matches task 11c, but a bar at 0 looks like a fault.
 - **Knee bend is at exactly 0.5 for A.** Only the legs bar can show it.
 - **The rule's own-footage faults, not the score's use,** decided this: scores on later own shots rise from medians of 6, 45, 78 to 74, 70, 78, which isn't by itself evidence of a better score.
+
+## Task 10h result, before the freeze (`pose_02` section 6.5, `data/pose/deep_last.json`, `data/pose/deep_adapted.json`)
+
+**Decision:** no variant changes the default before the freeze, and A stays. V1's and V2's default rule needed an own-footage AUC of at least 0.642, and the best reached 0.601. V3-early and A-real can still change the default, but only on the online test after the freeze. No score was computed on the 6 Nov session or the online videos, and the online videos weren't read.
+
+**Candidates, recorded before the freeze:**
+- **Session and online tests:** V1 upper tokens (`v1-upper`) and V1 upper tokens + A (`fusion`).
+- **Online test, best V3 candidate:** V3-early, block 1, upper tokens (`v3-early-b1-upper`). It's the only V3 candidate.
+- **Online test, control:** A-real.
+- **Out:** V1 all tokens, V2, V3-late, V3b, and every scoring not chosen on the SPL validation players.
+
+V1, V2 and fusion. All are fitted on SPL only. "Noise 0.01" is SPL random, non-knee.
+
+| Variant | Own AUC, arm faults | Difference from A (CI) | SPL random, non-knee | Noise 0.01 | 45 degrees, each way | Result |
+|---|---|---|---|---|---|---|
+| A | 0.612 | | 0.938 | 0.762 | 0.841 / 0.829 | Default |
+| V1, all tokens | 0.572 | -0.040 (-0.063 to -0.011) | 0.864 | 0.791 | 0.780 / 0.758 | Out, more than 0.03 below A |
+| **V1, upper tokens** | 0.583 | -0.029 (-0.052 to +0.001) | 0.867 | 0.798 | 0.780 / 0.761 | **Candidate** |
+| V2: body frame | 0.545 | -0.067 (-0.095 to -0.043) | 0.789 | 0.776 | 0.730 / 0.725 | Out, more than 0.03 below A |
+| **V1 upper tokens + A** | 0.601 | -0.011 (-0.024 to +0.009) | 0.915 | 0.805 | 0.823 / 0.810 | **Candidate** |
+
+V3 and A-real, with the bar at 0.745 (block 1's 0.775 minus 0.03). They use all own footage, so they have no own-footage result.
+
+| Variant | SPL random, non-knee | SPL random, all faults | 45 degrees, each way | Result |
+|---|---|---|---|---|
+| Block 1, frozen | 0.775 | 0.768 | 0.765 / 0.776 | Reference |
+| Block 1 upper tokens, frozen (10g C) | 0.791 | 0.771 | 0.745 / 0.754 | Reference |
+| **V3-early, block 1, upper tokens** | 0.748 | 0.737 | 0.748 / 0.730 | **Candidate, clears the bar by 0.003** |
+| V3-late, all tokens | 0.683 | 0.689 | 0.692 / 0.679 | Out, below the bar |
+| V3b | 0.552 | 0.589 | 0.530 / 0.482 | Out, below the bar |
+| A-real | 0.831 | 0.765 | 0.758 / 0.753 | Control |
+
+Scorings not chosen, and not eligible: V3-early block 1 all tokens 0.712, block 2 all tokens 0.652, block 2 upper tokens 0.689; V3-late upper tokens 0.730.
+
+**Score mappings** (`data/pose/score_calibration_<key>.json`), from A's procedure on SPL, for the 5-point rule after the freeze: `v3-early-b1-upper`, `a-real` and `v1-upper`. Nested medians, clean / medium faults, fixed camera: A 79.5 / 38.2, V1 upper tokens 79.1 / 40.2, V3-early 79.6 / 45.7, A-real 78.9 / 41.1. Fusion has no mapping, because it adds z-scores and A's ratio to the references means nothing for it. The 5-point rule covers V3 candidates and A-real, so nothing depends on it.
+
+**Runs.** All 5 folds and a final model for each of the 3 trained models, plus one all-SPL v2 pre-training, so no variant dropped to 2 folds or was skipped. Training took 4.6 h (V3-early 2.6 h, V3-late 0.9 h, V3b 1.0 h), evaluation of V1, V2 and fusion 1.1 h, of V3 and A-real 4 h, and the mappings 0.5 h. The work finished about 11 h into the 36 h box. Data: 1,562 windows of 959 shots, with 603 A/B pairs (241 solo, 362 group).
+
+**What this does and doesn't show:**
+- Removing the legs helped: V1 upper tokens beats block 1 (0.520) and B2 (0.537, CI above 0). It wasn't enough. It ties A on elbow flare and loses on short follow-through (-0.059, CI below 0), and fusion shows no gain on A.
+- The V1 and V2 SPL bar compares their clean AUC with A under noise, as the rule says. They also hold up better than A at noise 0.01.
+- Fine-tuning lost ground on SPL, as in task 10d: V3-early is 0.043 below the same scoring frozen, and it isn't better across views. Passing the bar only shows it hasn't badly forgotten mocap. The online test is the first evidence on whether real footage helped.
+- Part of that drop may come from the PCA and not the weights: A-real changes only its PCA and normal-variation model, and it falls from 0.938 to 0.831 on clean SPL. V3 used the same mix, and the two effects weren't separated. A's 0.938 is inflated (task 10g), and A-real wasn't tested under noise, so 0.831 can't be read as worse than A.
+- One seed, 3 online shooters, synthetic faults, and unlabelled group pairs whose shooting hand is unconfirmed, as stated in the pre-registration.
 
 ## Task 12 result (`pose_02` section 7, `data/pose/distill_results.json`, `data/pose/live_replay_12.json`)
 
