@@ -220,7 +220,7 @@ class Variant:
 
 VARIANTS = {"mb-frozen": Variant(), "mb-frozen-fixed": Variant(normalisation="fixed"),
             "mb-masked": Variant("masked"), "mb-lift-camera": Variant("lift-camera"),
-            "mb-lift-canonical": Variant("lift-canonical"),
+            "mb-lift-canonical": Variant("lift-canonical"), "mb-frozen-block1-fixed": Variant(normalisation="fixed", block=1),
             **{f"mb-frozen-block{block}": Variant(block=block) for block in range(1, LITE["depth"] + 1)}}
 # v2's budget, at batch 32: this objective runs two views per step, so 64 needs about 25 GB and spills out of a 16 GB GPU.
 MASKED_CONFIG = train.TrainConfig(objective="masked", lambda_nce=0.0, stop_on="recon", amp=True, batch_size=32)

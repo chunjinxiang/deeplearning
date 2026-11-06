@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from courtvision.pose import baselines, datasets, dense, evaluate, faults, fusion, live, motionbert, score_diagnosis, upper, viewaug
+from courtvision.pose import baselines, datasets, deep_last, dense, evaluate, faults, fusion, live, motionbert, score_diagnosis, upper, viewaug
 from courtvision.pose.shot_index import ROOT
 
 RESULTS_JSON = ROOT / "data/pose/motionbert_generalisation.json"
@@ -48,6 +48,8 @@ def builder(spec):
     "upper:<a|a-release|b|b-0.6|c|d>"."""
     if spec.startswith("upper:"):
         return spec, upper.maker(spec.split(":")[1], shared, upper.saved_components())
+    if spec.startswith("deep:"):
+        return spec, deep_last.maker(spec.split(":")[1], shared)
     if spec.startswith("fusion:"):
         _, name, kind, mode = spec.split(":")
         pair = shared.setdefault((name, kind), fusion.Pair(name, kind, live.FINAL_COMPONENTS))
