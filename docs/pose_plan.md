@@ -117,7 +117,13 @@ frame from them goes into a committed image, and no committed file shows a face.
   don't move in the knee check, so A is at exactly 0.5 there by construction.
 - **CIs:** 95% bootstrap, paired against B2, with shooters resampled and then shots within each shooter.
 - **Hand:** the owner confirms each shooter's hand. The majority `side` of the labelled shots is only a suggestion.
-- **It decides nothing.** The result is reported only. No scorer, default or rule changes because of it.
+- **It decides nothing,** with one exception. The result is reported only, and no scorer, default or rule changes because of it, except by
+  the rule of task 10h below.
+
+**Amendment, 6 Nov, before any score exists on this set.** Task 10h uses this set as the deciding test for V3-early, V3-late, V3b and
+A-real, by the rule in "Task 10h: pre-registration". So for those scorers only, the set can choose a variant and change the default, once,
+after the 12 Nov freeze. This replaces "It decides nothing" and "choosing a variant" for them. The protocol, the faults and the rule that
+this set is never used for training or tuning all stay.
 
 **Dropping a video.** A video is left out only if it has fewer than 30 usable real shots (10 for enrolment and 20 later), or if the
 owner decides so. Either must happen before any score exists on this set, and the reason is recorded. No video is dropped because of
@@ -140,7 +146,91 @@ apply if an added video needs them):
 - With 3 shooters, resampling shooters gives very few distinct draws, so CIs over shooters are rough.
 - Shots the release rule misses aren't in the test, so the set is selected by the detector. Web videos are also compressed and vary in
   quality, and any editing the usable stretch doesn't catch stays in.
-- Task 10h isn't defined yet. Until it is, this list has no candidate from it.
+
+## Task 10h: pre-registration (6 Nov, before any scoring on the 6 Nov or online footage)
+
+**Question.** Can a deep scorer beat A? Deep variants lost on own footage so far, because MotionBERT's attention mixes leg information
+into every feature, camera angle and footwork both change between spots, and no deep model was ever trained on real video. Time box 1.5
+days (36 h, wall clock). Variants run in the priority order below, and the work stops at the time box.
+
+**State when this was written.** No form score, identity result or model comparison exists on the 6 Nov or online footage. Poses and a
+ball filter were run for labelling. Lite's detection counts on the online videos were read as a health check, and nothing further.
+
+**Who is tested where.**
+- V3-early, V3-late, V3b and A-real train or fit on all our own footage, including the whole 6 Nov session. So they are never evaluated on
+  that session or on the old own footage. Their deciding test is the 3 online videos (`olsino`, `babic`, `hamforfree`), already
+  pre-registered as a locked test.
+- The frozen-scorer session test stays exactly as pre-registered.
+- V1, V2 and their fusion with A don't train, so they can join the session and online tests.
+
+**Variants.** Each is scored with the same enrolment and calibration procedure as A.
+1. **V1, legs removed at the input:** hips, knees and ankles go to frozen MotionBERT with confidence 0, coordinates centred on the shoulder
+   midpoint; block 1 features, all tokens and upper tokens only.
+   **V2, lifted 3D in a body-facing frame:** frozen MotionBERT 3D output, rotated per shot so the shoulder line faces a fixed direction
+   (from the release frame), then A-style scoring on the upper-body joints in 3D, shoulder-centred.
+   **Fusion** of the better of V1 and V2 with A, equal weights.
+2. **V3-early:** fine-tune MotionBERT's input embedding and blocks 1-2, later blocks frozen with gradients passing through them; scored
+   with block 1 and block 2 features, all tokens and upper tokens only.
+3. **V3-late:** the same training, only the last block trainable; scored with last-layer pooled features, all tokens and upper tokens only.
+4. **V3b:** our v2 transformer from its SPL pre-training, same training data and losses, scored as in task 9.
+
+**Control.** A-real refits A's PCA and normal-variation model on the same real footage, with SPL mixed in the same way, and nothing else.
+It is evaluated wherever V3 is.
+
+**Training data and losses for V3-early, V3-late and V3b.** The old own footage, never the reserved clips, and the whole 6 Nov session
+(both phones, all shooters, including the unlabelled group videos), with masked motion modelling and a multi-view contrastive loss where
+the same 6 Nov shot seen from phone A and phone B is a positive pair, mixed 50/50 with SPL random-camera windows to avoid forgetting. No
+made/missed labels. Accurate poses. Never the online videos. One model per left-out SPL player (5 folds, or 2 if the estimate exceeds the
+time box, reported as such), plus one final model on all SPL players for the online test. Training curves are kept.
+
+**Evaluation before the freeze.** V1 and V2 exactly as in task 10g, against A and B2: SPL per fault with random cameras, the view-shift
+test, own-footage arm-fault AUC with CIs. V3-early, V3-late, V3b and A-real on SPL and the view-shift test only, as a check that they
+haven't forgotten mocap.
+
+**Decision rule.**
+- **V1, V2:** a variant becomes the app's default if its own-footage arm-fault AUC beats A by at least 0.03 with the CI of the difference
+  above 0, and its SPL random-camera AUC over non-knee faults is not more than 0.02 below A's noise-robust figure (A with keypoint noise
+  0.01). Any variant within 0.03 of A on own footage joins the session and online tests as a candidate.
+- **V3-early, V3-late, V3b:** each joins the online test as a candidate if its SPL random-camera AUC over non-knee faults is not more than
+  0.03 below block 1's. After the freeze, the best candidate becomes the default if, on the 3 online videos, its fault AUC beats A with
+  the CI of the difference above 0 (resampling shooters and shots) and its median clean score is not lower than A's by more than 5 points.
+- **A-real:** if it beats A on the online test by the same rule, it replaces A as the classical scorer, and the deep candidates are then
+  compared against A-real.
+- Otherwise A stays. All candidates are recorded here before the freeze.
+
+**Details fixed with this rule, before any result.**
+- **Best candidate:** the candidate with the highest SPL random-camera AUC over non-knee faults, named here before the freeze. The others
+  are reported on the online test and can't become the default. Choosing the best on the online videos and testing it on the same videos
+  would flatter it.
+- **Fault AUC on the online test:** arm faults only, as in the own-footage rule. A is at exactly 0.5 on the knee check by construction, which
+  would hand any leg-aware scorer a free gain. The knee check stays reported apart.
+- **One scoring per trained model:** V3-early's 4 feature sets and V3-late's 2 aren't separate candidates. Each model keeps the one with
+  the best mean AUC on the SPL validation players, as components are chosen. The others are reported and aren't eligible.
+- **The SPL bar for V1 and V2** compares their clean AUC with A at keypoint noise 0.01, as the rule says. Their AUC at noise 0.01 is
+  reported beside it.
+- **Fusion:** "the better of V1 and V2" is the highest own-footage AUC among V1 all tokens, V1 upper tokens and V2.
+- **The whole session, in training:** on solo videos, the shots the owner marked real; rows marked N aren't shots. On the unlabelled group
+  videos, rows with a ball Y or a ball rise, which on solo videos were 98% and 80% real; the other rows were 2% real and are left out.
+  `random.MOV` overlaps nothing and is left out. `3ppl` has no phone B file, so it is used on phone A only. The shooting hand is known on
+  solo shots, and on group rows it is the candidate's unconfirmed `side`. Old own footage comes from `score_diagnosis.own_shots(mined=True)`,
+  which refuses the reserved clips.
+- **Multi-view pairs:** group rows on phone B get poses and the same arm-rise match as the labelled shots, keeping confident or colour
+  matches. Those matches go to a separate file. All 6 Nov video is already 1080p, and nothing new is extracted from the 4K old footage.
+- **Settings, from task 10d, with nothing chosen on results.** Backbone learning rate 1e-5, heads 1e-4, batch 32 (half SPL, half real), mask ratio
+  0.4, noise 0.01, dropout 0.05, up to 150 epochs, 10 warm-up, patience 20, bf16, one seed. Contrastive weight 0.5, temperature 0.1, on a
+  new projection head. Early stopping on the masked loss of a held-out 10% of real shots, with both phones of a shot kept together, plus
+  the SPL validation player; final models have no validation player, so they use a held-out 10% of SPL trials instead. V3b starts from each
+  fold's `v2-stt-nce0`, and its final model from a new all-SPL pre-training with the same settings.
+- **V1 uses the `fixed` scale.** `crop` measures the box of the visible joints, so with no legs it would rescale to the arms. `crop` is a
+  sensitivity row and isn't eligible.
+- **PCA for V3** is fitted on the same real + SPL mix as A-real, so A-real is a fair control. A-real keeps A's 240 components.
+- If V1 or V2 qualifies as the default, the result is recorded here, and wiring it into the app is a separate decision.
+
+**Limits, stated now.**
+- V3 and A-real can only be judged on 3 shooters, so a CI over shooters is rough, and a pass or a fail says little about other people.
+- Task 10d's fine-tuning made things worse, and about 1,000 real shots may be too few to change that. One seed only.
+- A/B pairs are few, and in 4-player footage a wrong match is possible. The colour tie-break has not been tested on real shots.
+- Own-footage arm faults favour leg-free scorers by construction, as in task 10g, and all faults here are synthetic.
 
 ## Remaining tasks (in order)
 
@@ -171,6 +261,7 @@ Remaining pose tasks (after the final modelling decision):
     Done: no combination qualifies, all recorded as ablations, see "Task 10e result" below.
 10g. Upper-body-focused scoring, time box half a day. Done: variant A qualifies and is the app's default score, see "Task 10g
     result" below.
+10h. Last attempts at a deep scorer that beats A, time box 1.5 days, see "Task 10h: pre-registration" above.
 12. Distil yolo11x-pose into a fine-tuned yolo11n-pose for the Lite live model. Done: the student with
     TrackID3x3 frames qualifies and is now Lite, see "Task 12 result" below.
 12b. Online test videos: public free-throw videos of new adult shooters as a locked test set, see "Online test videos" above. Pre-registered 6 Nov;
