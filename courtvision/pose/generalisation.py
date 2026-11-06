@@ -50,6 +50,9 @@ def builder(spec):
         return spec, upper.maker(spec.split(":")[1], shared, upper.saved_components())
     if spec.startswith("deep:"):
         return spec, deep_last.maker(spec.split(":")[1], shared)
+    if spec.startswith("adapt:"):
+        from courtvision.pose import adapt_eval                        # adapt_eval imports this module
+        return spec, adapt_eval.maker(spec.split(":")[1])
     if spec.startswith("fusion:"):
         _, name, kind, mode = spec.split(":")
         pair = shared.setdefault((name, kind), fusion.Pair(name, kind, live.FINAL_COMPONENTS))
