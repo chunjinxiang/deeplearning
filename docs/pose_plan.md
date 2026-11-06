@@ -77,6 +77,60 @@ score and B5-kNN (2D, dense per-token kNN) gives the deviation map. No 3D liftin
 between a faulted and a clean shot was about 47% of the true 3D change for elbow flare and guide-hand
 push (61% short follow-through, 72% timing shift), so lifted scores lost to B2-2D for every player.
 
+## Online test videos (pre-registered 6 Nov, before any of these videos is processed)
+
+Public YouTube free-throw videos, one shooter each, all new people. When this was written, only the videos' container headers
+had been read (length, size, frame rate). No frame had been decoded or viewed, and no pose, score or result existed.
+
+| Short name | Video | Channel | URL |
+|---|---|---|---|
+| `olsino` | Uncut Free Throw 100 Shots - Shooting Challenge! | Peter Olsino Jr. | https://www.youtube.com/watch?v=hzY3IyfOcQE |
+| `babic` | 100 Free Throw Challenge | Joe Babic | https://www.youtube.com/watch?v=C8Z1lVMWJrk |
+| `hamforfree` | 91/100 FREE THROWS (No Rebounder) | Ham For Free | https://www.youtube.com/watch?v=Tcj-aJOss-8 |
+
+**Status of this set.** The videos are private copies in `videos/online/`, git-ignored, and are never committed or redistributed. No
+frame from them goes into a committed image, and no committed file shows a face. This is a locked test set: it is used only after the
+12 Nov freeze, and never for training, tuning, thresholds or choosing a variant. Labelling looks at the footage by eye and shows no score.
+
+**The test, per video:**
+- **Scorers:** B2, upper-body variant A, block 1, the fusion, and any candidate of task 10h added by 12 Nov, frozen as for the
+  recording-session test.
+- **Keypoints:** `yolo11m-pose` at 1280 px, the shooter's known hand and `release.own_shot_release`. Lite poses are saved for this
+  footage, but they aren't part of this test unless added by 12 Nov.
+- **Shots:** labelled real shots inside the video's usable stretch (`data/pose/online_manifest.csv`), in time order. Replays are
+  labelled N. A shot whose window crosses a hard cut is unusable.
+- **Enrolment:** the shooter's first 10 usable labelled real shots, with no outlier review. Unusable shots are counted and reported.
+- **Scored:** all later real shots, clean, and with the 2D synthetic faults injected into those same shots: elbow flare 15 and 20
+  degrees, short follow-through 0.6 and 0.8, and the knee check of the session test at fractions 0.45 and 0.6.
+- **Reported, per scorer:** the clean score distribution per shooter, as relative distance r (defined in the session test) for every
+  scorer, and on the 0-100 score as well for B2 and A, the two with a mapping. Fault AUC, clean later shots against the same shots with
+  a fault, as the mean over shooters of each shooter's AUC, with arm faults and the knee check reported apart. Joints above the hips
+  don't move in the knee check, so A is at exactly 0.5 there by construction.
+- **CIs:** 95% bootstrap, paired against B2, with shooters resampled and then shots within each shooter.
+- **Hand:** the owner confirms each shooter's hand. The majority `side` of the labelled shots is only a suggestion.
+- **It decides nothing.** The result is reported only. No scorer, default or rule changes because of it.
+
+**Dropping a video.** A video is left out only if it has fewer than 30 usable real shots (10 for enrolment and 20 later), or if the
+owner decides so. Either must happen before any score exists on this set, and the reason is recorded. No video is dropped because of
+its score.
+
+**No tuning.** The release rule, the ball filter and their constants are not changed on these videos. A shot the rule misses stays
+missed, and the shortfall is reported against the shot count in the video's title. These videos differ in frame rate (25, 30 and 60
+fps) and earlier footage was all about 30 fps, so limits that count frames are converted to the same time, from the frame rate alone:
+- the tracking gap (`extract.MAX_GAP`, 5 frames at 30 fps) becomes 10 frames at 60 fps and 4 at 25 fps;
+- the scan stride is 4 at 60 fps, the session's 15 samples a second, and stays 2 at 25 fps, 12.5 a second;
+- `own_shot_release` looks back 0.5 s instead of 15 frames.
+
+**Limits, stated now.**
+- Each video is one spot and one camera, so enrolment and scored shots share a view. This test says nothing about a change of view or
+  spot.
+- Free throws are the motion all the scorers were fitted on (SPL), so this is friendlier to them than the session test.
+- Channels that post these challenges probably show consistent, skilled shooters, so clean scores here don't speak for everyday players.
+- Faults are synthetic. Like the session test, this says nothing about real faults.
+- Shots the release rule misses aren't in the test, so the set is selected by the detector. Web videos are also compressed and vary in
+  quality, and any editing the usable stretch doesn't catch stays in.
+- Task 10h isn't defined yet. Until it is, this list has no candidate from it.
+
 ## Remaining tasks (in order)
 
 Decision after task 9: all deep models so far learned without seeing a fault, and better features
@@ -108,6 +162,8 @@ Remaining pose tasks (after the final modelling decision):
     result" below.
 12. Distil yolo11x-pose into a fine-tuned yolo11n-pose for the Lite live model. Done: the student with
     TrackID3x3 frames qualifies and is now Lite, see "Task 12 result" below.
+12b. Online test videos: public free-throw videos of new people as a locked test set, see "Online test videos" above. Pre-registered 6 Nov;
+    used only after the 12 Nov freeze.
 13. (Optional) temporal keypoint refiner.
 14. `pose_03` final evaluation.
 15. Rehab scalability.
