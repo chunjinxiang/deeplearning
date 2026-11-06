@@ -1,0 +1,3 @@
+pair_id,review_start_seconds,review_end_seconds,type,reason,provenance,boundaries
+pair_01,0.0,1.0,incomplete_boundary_attempt,Ball already at rim at clip start; release not present. Not counted among 17 complete attempts.,assisted_visual_review,approximate
+pair_01,39.2,90.0,non_shot_retrieval_context,Players dislodge wedged ball. Do not label retrieval throws as shots. Original wedged shot is ID 004.,user_confirmed_activity; assisted approximate boundaries,approximate; do not use as a hard exclusion of model predictions

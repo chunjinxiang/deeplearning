@@ -1,0 +1,655 @@
+{
+  "status": "labels_fixed_before_new_visit_model_inference",
+  "unique_complete_attempts": 88,
+  "camera_observations": 176,
+  "outcomes": {
+    "made": 21,
+    "missed": 67,
+    "unknown": 0
+  },
+  "pending_review_count": 0,
+  "selection": "Four preselected continuous 180-second common windows; remaining footage is still reserved and unannotated.",
+  "provenance": "Assisted paired visual annotations; user-confirmed pair01 shot17 miss and two non-shot activities. Not independently human-verified in full.",
+  "limitations": [
+    "Approximate time boundaries and camera synchronization, not raw MOV frame indices.",
+    "Both camera observations share a physical shot; do not treat them as independent attempts.",
+    "New visit at the same court, not unseen-court evidence.",
+    "Short close-range attempts retained; this is the continuous selected batch, not a balanced sample.",
+    "Review windows may overlap to preserve complete shot endings."
+  ],
+  "source_manifest_sha256": "aa230397d107571dc1580feba78e85c0ee1a6916c4b21d0cfd5858c0c7a58ba7",
+  "evaluation_plan_sha256": "65239fd32e5ff22622c2119da6e8f75348473f5852b926089bb91304588f7d4b",
+  "artifacts": {
+    "shot_annotations_batch_v1.csv": "10e47cf74efed7e050b6d42f2e64652f3dfb59a7088f7a3237b569e6efb8accc",
+    "shot_views_batch_v1.csv": "a5892bbc8ffbf98820a7f26c88100384a81cd4df027cd91f4827bb58d6c9994f",
+    "non_shot_context_batch_v1.csv": "b66096bb8f7e57a12f109b99e0fe03f0ee558bdc020800a2f6a878f08fdeb46e",
+    "review_candidate_mapping_v1.csv": "aec5833c423060306a1899a5036b700aed8381d7bae4f47fe1b72ec03dc17a7a",
+    "annotation_clarifications_batch_v1.json": "3e199e715d1633aba5d2925a1c047e3454b804ce7c9afcc50312a1ad33b845a3",
+    "shot_annotations_pair01_v2.csv": "e736b707bd8a09f003ab0dd8a66be5b96e0bf05803ceb0677ecf53b7170cfa88",
+    "shot_views_pair01_v2.csv": "1d833cd8253165ab46d9c5690c17326b5190e46fc0778709760dc345e717cf05",
+    "shot_annotations_pair02_v1.csv": "bee563fbd51a68afd45232086cb44c9dff3ba207e02e6362339e77520308ce20",
+    "shot_views_pair02_v1.csv": "913054596daa2e0b71ac2929188fc3c5af3ddaaf651e9b6ffeade4776b3dfd3e",
+    "shot_annotations_pair03_v1.csv": "9773e6f23cd6c0054dd2c80271a326046d9817de05c5d77c2c7b4a497b4e2514",
+    "shot_views_pair03_v1.csv": "f09b1b81a3a1b2f1d682359ebd1c1da42046f60cc64bec39030d2b1074014fb5",
+    "shot_annotations_pair04_v1.csv": "2a59a442b0ab54eaa858de490c578e9a9d951155beef09ec9aa8a0b664088e29",
+    "shot_views_pair04_v1.csv": "4905b02d8e21f8edc654ae2f39490963830033f40359898212e54a363ab60743"
+  },
+  "review_clips": [
+    {
+      "physical_shot_id": "visit20261106_pair01_001",
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_001_paired.mp4",
+      "decoded_frames": 108,
+      "duration_seconds": 3.6,
+      "sha256": "de3b84b2248c61830a431362a016076c55ca0dbd2421aedab21e1666066af103"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair01_002",
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_002_paired.mp4",
+      "decoded_frames": 90,
+      "duration_seconds": 3.0,
+      "sha256": "4aef6766d360606b0eef9b13ab93d80ad7d05c14a1717e63a1a54302c5ef7e88"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair01_003",
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_003_paired.mp4",
+      "decoded_frames": 102,
+      "duration_seconds": 3.4,
+      "sha256": "1d5e7527693bff8c4dfb214798dd87cf0164ce5ef58048a083e202d8e26a6a1f"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair01_004",
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_004_paired.mp4",
+      "decoded_frames": 87,
+      "duration_seconds": 2.9,
+      "sha256": "77d75c347faf23dfde38be7931b71dd2eb6dd046f0b1f2a723a2fc755016b2a5"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair01_005",
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_005_paired.mp4",
+      "decoded_frames": 111,
+      "duration_seconds": 3.7,
+      "sha256": "cb133d73d8b649ba2a6e525bc5672d4676ba563ae99faeb6063be9473199bd5a"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair01_006",
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_006_paired.mp4",
+      "decoded_frames": 111,
+      "duration_seconds": 3.7,
+      "sha256": "0ccbd8b183d3997fd7607e60cbf28e3adb1bdaaf0f2bcc02c1d1bda0c73aadeb"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair01_007",
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_007_paired.mp4",
+      "decoded_frames": 96,
+      "duration_seconds": 3.2,
+      "sha256": "25a26835a5cc86cc76b0f98f362b91ab9274f080d463454efe2a53d97527b0a3"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair01_008",
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_008_paired.mp4",
+      "decoded_frames": 129,
+      "duration_seconds": 4.3,
+      "sha256": "f9b08b700f881772b15d67a2aee7a067f067bde14f29390b68ecc04eeaa53990"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair01_009",
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_009_paired.mp4",
+      "decoded_frames": 118,
+      "duration_seconds": 3.95,
+      "sha256": "d12cd7ceb34002dbc1f1ebf8733c10ed67174511a0a0aadb9e0e189783d96efd"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair01_010",
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_010_paired.mp4",
+      "decoded_frames": 114,
+      "duration_seconds": 3.8,
+      "sha256": "a1e037f8cfc3ef02f1e4769c16a0b60562935a87f26557c4cc70ff77b3a67f12"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair01_011",
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_011_paired.mp4",
+      "decoded_frames": 111,
+      "duration_seconds": 3.7,
+      "sha256": "d5fdeafbe518cb9870d82d70d7d0f4a5b3a47d5b1addd468e790fa3a294b8420"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair01_012",
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_012_paired.mp4",
+      "decoded_frames": 129,
+      "duration_seconds": 4.3,
+      "sha256": "1cae0434d804c688ce7bf68f4f9ff90f389cefa7018993c2410d8fb7fa9d624c"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair01_013",
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_013_paired.mp4",
+      "decoded_frames": 105,
+      "duration_seconds": 3.5,
+      "sha256": "2c21eac64c11f1ed3402d6d74896e0b73ac6d6ab0f3dabe626305d35f0a636c6"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair01_014",
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_014_paired.mp4",
+      "decoded_frames": 112,
+      "duration_seconds": 3.75,
+      "sha256": "50687a9e03bfcb75ed4cab2e9d5bd10e1c05781ac0edf60977ce0e81bea74831"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair01_015",
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_015_paired.mp4",
+      "decoded_frames": 96,
+      "duration_seconds": 3.2,
+      "sha256": "6f5e226613f6122f8f9779289db129d5f96e1e1684576053f439e3473d8feedc"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair01_016",
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_016_paired.mp4",
+      "decoded_frames": 120,
+      "duration_seconds": 4.0,
+      "sha256": "943b5ae5f256abe52f53b94c5d0c5bdf891892f2229dd83724ab7c087dc6fb2a"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair01_017",
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_017_paired.mp4",
+      "decoded_frames": 84,
+      "duration_seconds": 2.8,
+      "sha256": "c651f991e20133326063c27e76367adc8a76cafd52207deaf92c6748b76beed9"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair02_001",
+      "path": "outputs/new_visit_20261106/pair02_annotation_review/shot_001_paired.mp4",
+      "decoded_frames": 95,
+      "duration_seconds": 3.2,
+      "sha256": "c638fff702701325ac0d805a7f1d77f781c6b6534c4a31096ae4ebc66374a0f7"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair02_002",
+      "path": "outputs/new_visit_20261106/pair02_annotation_review/shot_002_paired.mp4",
+      "decoded_frames": 110,
+      "duration_seconds": 3.65,
+      "sha256": "601ba039db2aaa2098917ab46283c080429d0eb33eb2260eeffad2d58ee283e7"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair02_003",
+      "path": "outputs/new_visit_20261106/pair02_annotation_review/shot_003_paired.mp4",
+      "decoded_frames": 107,
+      "duration_seconds": 3.55,
+      "sha256": "4246409cdd0ffc4fcbf3f3dc0770a151740d5fd63acd7dda0ca2dee95e3789d5"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair02_004",
+      "path": "outputs/new_visit_20261106/pair02_annotation_review/shot_004_paired.mp4",
+      "decoded_frames": 107,
+      "duration_seconds": 3.6,
+      "sha256": "bb1d466ae52042c5afa58719f96000eb44d84be6089484fd7f8b8b1112391118"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair02_005",
+      "path": "outputs/new_visit_20261106/pair02_annotation_review/shot_005_paired.mp4",
+      "decoded_frames": 107,
+      "duration_seconds": 3.55,
+      "sha256": "cc8579100403be54f9145511d4b7bd498453175eca683abd58779b87c9d6d52b"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair02_006",
+      "path": "outputs/new_visit_20261106/pair02_annotation_review/shot_006_paired.mp4",
+      "decoded_frames": 110,
+      "duration_seconds": 3.65,
+      "sha256": "7b0c95c849f5339b083055f9d68d1d4298d4cd469f66ec0cd929e95ccde59228"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair02_007",
+      "path": "outputs/new_visit_20261106/pair02_annotation_review/shot_007_paired.mp4",
+      "decoded_frames": 122,
+      "duration_seconds": 4.05,
+      "sha256": "c36b385fd1f8ccfa6c55b5561f01a42eae384fed6831952a64837fd3cb670cdc"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair02_008",
+      "path": "outputs/new_visit_20261106/pair02_annotation_review/shot_008_paired.mp4",
+      "decoded_frames": 98,
+      "duration_seconds": 3.3,
+      "sha256": "4d983cb56e0703f856fb27a7e6ec29d1d282d68c5352623cd9cd0bc6bdafe5db"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair02_009",
+      "path": "outputs/new_visit_20261106/pair02_annotation_review/shot_009_paired.mp4",
+      "decoded_frames": 119,
+      "duration_seconds": 3.95,
+      "sha256": "1d80739a63effbb225ca6e0680485cce5d37baf361df83741f3e435da872dfde"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair02_010",
+      "path": "outputs/new_visit_20261106/pair02_annotation_review/shot_010_paired.mp4",
+      "decoded_frames": 152,
+      "duration_seconds": 5.05,
+      "sha256": "11a383a09a2cc0cb0b38cf7914a7e1fefe1f6fbe21b4b07e4d42ee531c5c9b03"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair02_011",
+      "path": "outputs/new_visit_20261106/pair02_annotation_review/shot_011_paired.mp4",
+      "decoded_frames": 122,
+      "duration_seconds": 4.05,
+      "sha256": "f64544b2d01db0a68d1678eb087f3ed17a30704d519db3e8c61e938037cb9a52"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair02_012",
+      "path": "outputs/new_visit_20261106/pair02_annotation_review/shot_012_paired.mp4",
+      "decoded_frames": 116,
+      "duration_seconds": 3.85,
+      "sha256": "b1d2f9d413bd428dd784c1655aade1b680a7f70dfe97c0d7109ea5701c44ebec"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair02_013",
+      "path": "outputs/new_visit_20261106/pair02_annotation_review/shot_013_paired.mp4",
+      "decoded_frames": 120,
+      "duration_seconds": 4.0,
+      "sha256": "6d96ebc6ba07f1db9b1f35a201a1f4352089e4cbd4538d96a8eeab13798a5cfe"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair02_014",
+      "path": "outputs/new_visit_20261106/pair02_annotation_review/shot_014_paired.mp4",
+      "decoded_frames": 120,
+      "duration_seconds": 4.0,
+      "sha256": "8c950959cb910356d0bb9c75e92720edc1ea47000878b8ebcf1d33d52f1fef9f"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair02_015",
+      "path": "outputs/new_visit_20261106/pair02_annotation_review/shot_015_paired.mp4",
+      "decoded_frames": 125,
+      "duration_seconds": 4.15,
+      "sha256": "4a6f4386737f45d7e51b2224a919a699e2900861d8d7bc3813f69e0f14099cb3"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair02_016",
+      "path": "outputs/new_visit_20261106/pair02_annotation_review/shot_016_paired.mp4",
+      "decoded_frames": 101,
+      "duration_seconds": 3.4,
+      "sha256": "14bf7f6956923ed981d2d42a6fff03966af4f5ee547171cc979f06b9b5efec0a"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair02_017",
+      "path": "outputs/new_visit_20261106/pair02_annotation_review/shot_017_paired.mp4",
+      "decoded_frames": 116,
+      "duration_seconds": 3.85,
+      "sha256": "62a9d16207dadbd375348694e71ad1dbd83a0138c7f64ed39d114b8b07a324a1"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair02_018",
+      "path": "outputs/new_visit_20261106/pair02_annotation_review/shot_018_paired.mp4",
+      "decoded_frames": 99,
+      "duration_seconds": 3.3,
+      "sha256": "564fe72e60ebb2ea7d9106d76e56eb2eecef512bc6d7c91fba3d192e98783630"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair02_019",
+      "path": "outputs/new_visit_20261106/pair02_annotation_review/shot_019_paired.mp4",
+      "decoded_frames": 101,
+      "duration_seconds": 3.35,
+      "sha256": "990aa7d2a3a522cfab9d44f3e81ea776a966577653f92b1faa174ea1632129d7"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair02_020",
+      "path": "outputs/new_visit_20261106/pair02_annotation_review/shot_020_paired.mp4",
+      "decoded_frames": 100,
+      "duration_seconds": 3.35,
+      "sha256": "d3b26be9bc948b3a59815669754618ce6ce17fd6d94828f981919b069bac3980"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair02_021",
+      "path": "outputs/new_visit_20261106/pair02_annotation_review/shot_021_paired.mp4",
+      "decoded_frames": 120,
+      "duration_seconds": 4.0,
+      "sha256": "4f7a1d38b61177c8fd93c7727d6c519011fdb9da63e7da2de26c7b546030c6f1"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair02_022",
+      "path": "outputs/new_visit_20261106/pair02_annotation_review/shot_022_paired.mp4",
+      "decoded_frames": 108,
+      "duration_seconds": 3.6,
+      "sha256": "45377338b612a68ea1ed9a16f2a92de0c95bdea89901650164a18af856987188"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair02_023",
+      "path": "outputs/new_visit_20261106/pair02_annotation_review/shot_023_paired.mp4",
+      "decoded_frames": 108,
+      "duration_seconds": 3.6,
+      "sha256": "8eb572294238983c37675c6443952acbd32221dde834945eb4687fac3ca80033"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair03_001",
+      "path": "outputs/new_visit_20261106/pair03_annotation_review/shot_001_paired.mp4",
+      "decoded_frames": 110,
+      "duration_seconds": 3.65,
+      "sha256": "db3a37fd13cd1246f5245cbace9b01be01ff670adab7660c3bd528f65551f686"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair03_002",
+      "path": "outputs/new_visit_20261106/pair03_annotation_review/shot_002_paired.mp4",
+      "decoded_frames": 92,
+      "duration_seconds": 3.05,
+      "sha256": "e3656d869e6dd7aecbc32d3a38111ea1bde8d3cc466b8831d3d2fa13ccd17499"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair03_003",
+      "path": "outputs/new_visit_20261106/pair03_annotation_review/shot_003_paired.mp4",
+      "decoded_frames": 80,
+      "duration_seconds": 2.7,
+      "sha256": "c67ef5b8943019835e06c1faa29d1fe09db33cd09fa9dffdaa72a39988b183d4"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair03_004",
+      "path": "outputs/new_visit_20261106/pair03_annotation_review/shot_004_paired.mp4",
+      "decoded_frames": 104,
+      "duration_seconds": 3.45,
+      "sha256": "633a88e741073400b3c858f73c385d866d8e7d1e78c5df3e5cce70fb1a95464e"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair03_005",
+      "path": "outputs/new_visit_20261106/pair03_annotation_review/shot_005_paired.mp4",
+      "decoded_frames": 110,
+      "duration_seconds": 3.65,
+      "sha256": "b498409a42564fd922ce697a59d6feda6b50d0fccabf8f12cc763e42cb0738f1"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair03_006",
+      "path": "outputs/new_visit_20261106/pair03_annotation_review/shot_006_paired.mp4",
+      "decoded_frames": 98,
+      "duration_seconds": 3.3,
+      "sha256": "fbb8893363e8d76878d4c6d60c3d6e6644f82b8a2f3fb0209328ad8ca924a658"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair03_007",
+      "path": "outputs/new_visit_20261106/pair03_annotation_review/shot_007_paired.mp4",
+      "decoded_frames": 92,
+      "duration_seconds": 3.05,
+      "sha256": "37997a145525329016d622ea19c5e4819fa66441d51958fea731896b83b30156"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair03_008",
+      "path": "outputs/new_visit_20261106/pair03_annotation_review/shot_008_paired.mp4",
+      "decoded_frames": 111,
+      "duration_seconds": 3.7,
+      "sha256": "0610f1e16b47bffe131b9c2ce66044bc33b8aa1c376f67d8f435fa3109e2d371"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair03_009",
+      "path": "outputs/new_visit_20261106/pair03_annotation_review/shot_009_paired.mp4",
+      "decoded_frames": 101,
+      "duration_seconds": 3.35,
+      "sha256": "518b6e761a471997cf639b9813d1563425f16b1cc982c3e29f83f4f4aad16ed6"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair03_010",
+      "path": "outputs/new_visit_20261106/pair03_annotation_review/shot_010_paired.mp4",
+      "decoded_frames": 93,
+      "duration_seconds": 3.1,
+      "sha256": "efc55567c4b37824fbe6f331fe3a4f9252d56316b1a020a81e8335043a07dd8b"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair03_011",
+      "path": "outputs/new_visit_20261106/pair03_annotation_review/shot_011_paired.mp4",
+      "decoded_frames": 96,
+      "duration_seconds": 3.2,
+      "sha256": "643962fc82094173f711d560b56acacb93f55d1cc061fb2b40326cc43905bd80"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair03_012",
+      "path": "outputs/new_visit_20261106/pair03_annotation_review/shot_012_paired.mp4",
+      "decoded_frames": 99,
+      "duration_seconds": 3.3,
+      "sha256": "9a5feaa1a7093027af9df483b636d86aca61b996eb11b16286fd8700a29cd9b2"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair03_013",
+      "path": "outputs/new_visit_20261106/pair03_annotation_review/shot_013_paired.mp4",
+      "decoded_frames": 90,
+      "duration_seconds": 3.0,
+      "sha256": "d93d8faf1e4e6a69120e31fe44920550067f31484ba32418fbb9b20a9c1a683d"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair03_014",
+      "path": "outputs/new_visit_20261106/pair03_annotation_review/shot_014_paired.mp4",
+      "decoded_frames": 96,
+      "duration_seconds": 3.2,
+      "sha256": "013b9601004fafd6e597089e6170029e9e7b3f20616c31f4d52f45d437c32073"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair03_015",
+      "path": "outputs/new_visit_20261106/pair03_annotation_review/shot_015_paired.mp4",
+      "decoded_frames": 107,
+      "duration_seconds": 3.55,
+      "sha256": "e6658b2413ae5c7c784eb920dc93c0b4d808bf642cd57577d7b0365016863f55"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair03_016",
+      "path": "outputs/new_visit_20261106/pair03_annotation_review/shot_016_paired.mp4",
+      "decoded_frames": 100,
+      "duration_seconds": 3.35,
+      "sha256": "cffaa74d4c035a3a837b214f57bf5fa8fce0953d61c9ff4c4c943047a5735a20"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair03_017",
+      "path": "outputs/new_visit_20261106/pair03_annotation_review/shot_017_paired.mp4",
+      "decoded_frames": 117,
+      "duration_seconds": 3.9,
+      "sha256": "f9bc06a4535a5ca7abfc6dc52dca141aa332cda6cd04910242c0c379d48e3fce"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair03_018",
+      "path": "outputs/new_visit_20261106/pair03_annotation_review/shot_018_paired.mp4",
+      "decoded_frames": 95,
+      "duration_seconds": 3.15,
+      "sha256": "0eada0b163ee1c5f128419288b7831ca72fcd2d3317915c7e15d4a7c2b43d5ff"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair03_019",
+      "path": "outputs/new_visit_20261106/pair03_annotation_review/shot_019_paired.mp4",
+      "decoded_frames": 103,
+      "duration_seconds": 3.45,
+      "sha256": "f5ccf75d3ac9642ec285a44585c9fa77249165f969608d85d73958db76c4ebe8"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair03_020",
+      "path": "outputs/new_visit_20261106/pair03_annotation_review/shot_020_paired.mp4",
+      "decoded_frames": 98,
+      "duration_seconds": 3.25,
+      "sha256": "0d0e5e05a6cc4ef62c7563be8c48435cb49a1d7e14102d822dfb9eea7ce7b14c"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair03_021",
+      "path": "outputs/new_visit_20261106/pair03_annotation_review/shot_021_paired.mp4",
+      "decoded_frames": 101,
+      "duration_seconds": 3.35,
+      "sha256": "9bbd9495a3c886dc296f3c6a63a7af24203c7c10eb7746efd35ef1c18d61a1b3"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair03_022",
+      "path": "outputs/new_visit_20261106/pair03_annotation_review/shot_022_paired.mp4",
+      "decoded_frames": 119,
+      "duration_seconds": 3.95,
+      "sha256": "25c221823dd5d559bc00709ea9467a7d53aade664c1a49d58345dafd3b79ecdc"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair03_023",
+      "path": "outputs/new_visit_20261106/pair03_annotation_review/shot_023_paired.mp4",
+      "decoded_frames": 101,
+      "duration_seconds": 3.35,
+      "sha256": "dabcdb3d32941c746ea3f7b70fbc36fbde9ba678e72a3eb6a57d5d5acac92c97"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair03_024",
+      "path": "outputs/new_visit_20261106/pair03_annotation_review/shot_024_paired.mp4",
+      "decoded_frames": 89,
+      "duration_seconds": 2.95,
+      "sha256": "7b29caaf0428a8ef3756b5799ce9c5de8f137e613c11cb54d1a511880d391630"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair03_025",
+      "path": "outputs/new_visit_20261106/pair03_annotation_review/shot_025_paired.mp4",
+      "decoded_frames": 105,
+      "duration_seconds": 3.5,
+      "sha256": "b29c435a8a8f1678f8fb25b5768976a9b4df84bd32b2aef794640b3c313249e8"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair04_001",
+      "path": "outputs/new_visit_20261106/pair04_annotation_review/shot_001_paired.mp4",
+      "decoded_frames": 98,
+      "duration_seconds": 3.25,
+      "sha256": "c76e4e7dcb6c2cb86442c7a1a0c0d094acd8d7258e22faebbd994dd27c1c8c1d"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair04_002",
+      "path": "outputs/new_visit_20261106/pair04_annotation_review/shot_002_paired.mp4",
+      "decoded_frames": 128,
+      "duration_seconds": 4.25,
+      "sha256": "0430a67a7ebb6026e2f1b96b8c0809c091d1b09e34bbe8f26e863d3bac1cd2ea"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair04_003",
+      "path": "outputs/new_visit_20261106/pair04_annotation_review/shot_003_paired.mp4",
+      "decoded_frames": 107,
+      "duration_seconds": 3.6,
+      "sha256": "06030800c611a8c01976511607a2598ac7b7af5ec4f73640400506b5130c9152"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair04_004",
+      "path": "outputs/new_visit_20261106/pair04_annotation_review/shot_004_paired.mp4",
+      "decoded_frames": 95,
+      "duration_seconds": 3.15,
+      "sha256": "5410a7c4fa570583211ff4e1fd6686283805a414bc0e18855e2d0798af9a2b45"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair04_005",
+      "path": "outputs/new_visit_20261106/pair04_annotation_review/shot_005_paired.mp4",
+      "decoded_frames": 101,
+      "duration_seconds": 3.4,
+      "sha256": "66a1b72c8b9daa1c17e892ab4ad1721cba6b656e7c36cf759e139c2201da2c28"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair04_006",
+      "path": "outputs/new_visit_20261106/pair04_annotation_review/shot_006_paired.mp4",
+      "decoded_frames": 117,
+      "duration_seconds": 3.9,
+      "sha256": "99e981379e8047a47700820e5dbc7f518e12690ec054800f50f34f2c223938e7"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair04_007",
+      "path": "outputs/new_visit_20261106/pair04_annotation_review/shot_007_paired.mp4",
+      "decoded_frames": 115,
+      "duration_seconds": 3.85,
+      "sha256": "ce149b629ef000ea9bd9f8bfd742a820a9b08f75ae0bcd4a195568ddee7a6c50"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair04_008",
+      "path": "outputs/new_visit_20261106/pair04_annotation_review/shot_008_paired.mp4",
+      "decoded_frames": 110,
+      "duration_seconds": 3.7,
+      "sha256": "029ec51d26c706f623fda86334f6d59193a5fa9aaf0a4d91bb0c19e2388ee28e"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair04_009",
+      "path": "outputs/new_visit_20261106/pair04_annotation_review/shot_009_paired.mp4",
+      "decoded_frames": 120,
+      "duration_seconds": 4.0,
+      "sha256": "9d16c53039317337ad580caddde430f78223c974558533f99995afb3df07161a"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair04_010",
+      "path": "outputs/new_visit_20261106/pair04_annotation_review/shot_010_paired.mp4",
+      "decoded_frames": 135,
+      "duration_seconds": 4.5,
+      "sha256": "4c95c37bd767825d5a182a535c3a543c7aff9bcbaeefe0ad4736078639dcf905"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair04_011",
+      "path": "outputs/new_visit_20261106/pair04_annotation_review/shot_011_paired.mp4",
+      "decoded_frames": 108,
+      "duration_seconds": 3.6,
+      "sha256": "44d52f566f65779ad6cda4827c2d3f4ffdb8ebb4df178cac1ac5291f919de6b7"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair04_012",
+      "path": "outputs/new_visit_20261106/pair04_annotation_review/shot_012_paired.mp4",
+      "decoded_frames": 86,
+      "duration_seconds": 2.85,
+      "sha256": "3205506f04e3f2c61f322a8018989a5aa5902f31f2cf3f978239d3538c98ebb6"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair04_013",
+      "path": "outputs/new_visit_20261106/pair04_annotation_review/shot_013_paired.mp4",
+      "decoded_frames": 113,
+      "duration_seconds": 3.75,
+      "sha256": "aa45edf666f85d078130b220e389e52b7632518a70e460dade9c90b1723a0d70"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair04_014",
+      "path": "outputs/new_visit_20261106/pair04_annotation_review/shot_014_paired.mp4",
+      "decoded_frames": 107,
+      "duration_seconds": 3.55,
+      "sha256": "1f41fb72c12bd4a5ed996d20cc04850f3cf9651b172a465b8c3ac5d3a69388ad"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair04_015",
+      "path": "outputs/new_visit_20261106/pair04_annotation_review/shot_015_paired.mp4",
+      "decoded_frames": 104,
+      "duration_seconds": 3.45,
+      "sha256": "cd9a354a0c13f51e1cb3c308f8f27af7c87ae9eb9facc678e9f2727823716320"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair04_016",
+      "path": "outputs/new_visit_20261106/pair04_annotation_review/shot_016_paired.mp4",
+      "decoded_frames": 109,
+      "duration_seconds": 3.65,
+      "sha256": "b496fb6c97fcfac088985fb7f766191f448a1758535355866a88841235344e3d"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair04_017",
+      "path": "outputs/new_visit_20261106/pair04_annotation_review/shot_017_paired.mp4",
+      "decoded_frames": 113,
+      "duration_seconds": 3.75,
+      "sha256": "b798ea854cc0f06fe39d626ffc3c3e6ee6789cea1ac223982292c4205a6eb3f7"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair04_018",
+      "path": "outputs/new_visit_20261106/pair04_annotation_review/shot_018_paired.mp4",
+      "decoded_frames": 114,
+      "duration_seconds": 3.8,
+      "sha256": "f37072c0da099f70a32343c62130b86faa960bd558df0b393d0f6d36871f712b"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair04_019",
+      "path": "outputs/new_visit_20261106/pair04_annotation_review/shot_019_paired.mp4",
+      "decoded_frames": 108,
+      "duration_seconds": 3.6,
+      "sha256": "af8c7980d5497167372fc41a5b6bfb0979186631c81f9032e656951304f61117"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair04_020",
+      "path": "outputs/new_visit_20261106/pair04_annotation_review/shot_020_paired.mp4",
+      "decoded_frames": 104,
+      "duration_seconds": 3.45,
+      "sha256": "cd279c82525ebfaad60f82dbe3d34bb66e3b2b96091db0e1982d8f80e341154a"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair04_021",
+      "path": "outputs/new_visit_20261106/pair04_annotation_review/shot_021_paired.mp4",
+      "decoded_frames": 110,
+      "duration_seconds": 3.65,
+      "sha256": "144e32ddcd56549f9011863764711e2db1bd1b60d91795ea28201bcf9fa7e39b"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair04_022",
+      "path": "outputs/new_visit_20261106/pair04_annotation_review/shot_022_paired.mp4",
+      "decoded_frames": 119,
+      "duration_seconds": 3.95,
+      "sha256": "bcfb7d477de708798207e1d020a316cf0f8251d54870c9fa931299d2d4b32003"
+    },
+    {
+      "physical_shot_id": "visit20261106_pair04_023",
+      "path": "outputs/new_visit_20261106/pair04_annotation_review/shot_023_paired.mp4",
+      "decoded_frames": 104,
+      "duration_seconds": 3.45,
+      "sha256": "5306f2897f034485c059b95dba09d18b2005c8619894de68421d80d0492d380c"
+    }
+  ]
+}

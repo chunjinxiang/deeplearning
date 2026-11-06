@@ -1,0 +1,16 @@
+{
+  "clarifications": [
+    {
+      "pair_id": "pair_03",
+      "review_candidate_id": 6,
+      "review_seconds": [
+        30,
+        31
+      ],
+      "user_answer": "Just collecting the rebound",
+      "decision": "not_a_shot"
+    }
+  ],
+  "earlier_clarifications": "See annotation_clarifications.json and annotation_review_pair01_v2.json.",
+  "method": "Assistant visual annotation, with user confirmation for flagged cases; not wholly human-verified."
+}

@@ -1,0 +1,143 @@
+{
+  "status": "draft_labels_before_inference",
+  "pair_id": "pair_01",
+  "complete_attempts": 17,
+  "outcomes": {
+    "made": 2,
+    "missed": 14,
+    "unknown": 1
+  },
+  "unresolved_shot_ids": [
+    17
+  ],
+  "other_pairs_status": "pair_02, pair_03 and pair_04 remain unlabelled; no completeness claim for full batch",
+  "label_provenance": "Assistant inspected sampled original-resolution paired frames, not independent human-verified ground truth.",
+  "identity_policy": "Two camera rows share one physical_shot_id; never count as two independent shots.",
+  "source_manifest_sha256": "aa230397d107571dc1580feba78e85c0ee1a6916c4b21d0cfd5858c0c7a58ba7",
+  "artifacts": {
+    "shot_annotations_pair01_draft_v1.csv": "0c9e47d15f12a86fe099baebfae868ea14c6b48b5c26fa736eb8faaf7c946df6",
+    "shot_views_pair01_draft_v1.csv": "f03282984ca004cd9bf79f4a91d2f07c8d860e51f618cd48dd1adbb51321d576",
+    "non_shot_context_pair01_v1.csv": "b7bed41ecb43baa5548de20c343e35160d5a887a9828e20f4b7b96fcfa9f1535"
+  },
+  "review_clips": [
+    {
+      "shot_id": 1,
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_001_paired.mp4",
+      "decoded_frames": 108,
+      "duration_seconds": 3.5999999999999996,
+      "sha256": "de3b84b2248c61830a431362a016076c55ca0dbd2421aedab21e1666066af103"
+    },
+    {
+      "shot_id": 2,
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_002_paired.mp4",
+      "decoded_frames": 90,
+      "duration_seconds": 3.0,
+      "sha256": "4aef6766d360606b0eef9b13ab93d80ad7d05c14a1717e63a1a54302c5ef7e88"
+    },
+    {
+      "shot_id": 3,
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_003_paired.mp4",
+      "decoded_frames": 102,
+      "duration_seconds": 3.400000000000002,
+      "sha256": "1d5e7527693bff8c4dfb214798dd87cf0164ce5ef58048a083e202d8e26a6a1f"
+    },
+    {
+      "shot_id": 4,
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_004_paired.mp4",
+      "decoded_frames": 87,
+      "duration_seconds": 2.9000000000000057,
+      "sha256": "77d75c347faf23dfde38be7931b71dd2eb6dd046f0b1f2a723a2fc755016b2a5"
+    },
+    {
+      "shot_id": 5,
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_005_paired.mp4",
+      "decoded_frames": 111,
+      "duration_seconds": 3.700000000000003,
+      "sha256": "cb133d73d8b649ba2a6e525bc5672d4676ba563ae99faeb6063be9473199bd5a"
+    },
+    {
+      "shot_id": 6,
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_006_paired.mp4",
+      "decoded_frames": 111,
+      "duration_seconds": 3.700000000000003,
+      "sha256": "0ccbd8b183d3997fd7607e60cbf28e3adb1bdaaf0f2bcc02c1d1bda0c73aadeb"
+    },
+    {
+      "shot_id": 7,
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_007_paired.mp4",
+      "decoded_frames": 96,
+      "duration_seconds": 3.200000000000003,
+      "sha256": "25a26835a5cc86cc76b0f98f362b91ab9274f080d463454efe2a53d97527b0a3"
+    },
+    {
+      "shot_id": 8,
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_008_paired.mp4",
+      "decoded_frames": 129,
+      "duration_seconds": 4.299999999999997,
+      "sha256": "f9b08b700f881772b15d67a2aee7a067f067bde14f29390b68ecc04eeaa53990"
+    },
+    {
+      "shot_id": 9,
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_009_paired.mp4",
+      "decoded_frames": 118,
+      "duration_seconds": 3.950000000000003,
+      "sha256": "d12cd7ceb34002dbc1f1ebf8733c10ed67174511a0a0aadb9e0e189783d96efd"
+    },
+    {
+      "shot_id": 10,
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_010_paired.mp4",
+      "decoded_frames": 114,
+      "duration_seconds": 3.799999999999983,
+      "sha256": "a1e037f8cfc3ef02f1e4769c16a0b60562935a87f26557c4cc70ff77b3a67f12"
+    },
+    {
+      "shot_id": 11,
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_011_paired.mp4",
+      "decoded_frames": 111,
+      "duration_seconds": 3.6999999999999886,
+      "sha256": "d5fdeafbe518cb9870d82d70d7d0f4a5b3a47d5b1addd468e790fa3a294b8420"
+    },
+    {
+      "shot_id": 12,
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_012_paired.mp4",
+      "decoded_frames": 129,
+      "duration_seconds": 4.299999999999983,
+      "sha256": "1cae0434d804c688ce7bf68f4f9ff90f389cefa7018993c2410d8fb7fa9d624c"
+    },
+    {
+      "shot_id": 13,
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_013_paired.mp4",
+      "decoded_frames": 105,
+      "duration_seconds": 3.5,
+      "sha256": "2c21eac64c11f1ed3402d6d74896e0b73ac6d6ab0f3dabe626305d35f0a636c6"
+    },
+    {
+      "shot_id": 14,
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_014_paired.mp4",
+      "decoded_frames": 112,
+      "duration_seconds": 3.75,
+      "sha256": "50687a9e03bfcb75ed4cab2e9d5bd10e1c05781ac0edf60977ce0e81bea74831"
+    },
+    {
+      "shot_id": 15,
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_015_paired.mp4",
+      "decoded_frames": 96,
+      "duration_seconds": 3.1999999999999886,
+      "sha256": "6f5e226613f6122f8f9779289db129d5f96e1e1684576053f439e3473d8feedc"
+    },
+    {
+      "shot_id": 16,
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_016_paired.mp4",
+      "decoded_frames": 120,
+      "duration_seconds": 4.0,
+      "sha256": "943b5ae5f256abe52f53b94c5d0c5bdf891892f2229dd83724ab7c087dc6fb2a"
+    },
+    {
+      "shot_id": 17,
+      "path": "outputs/new_visit_20261106/pair01_annotation_review/shot_017_paired.mp4",
+      "decoded_frames": 84,
+      "duration_seconds": 2.8000000000000114,
+      "sha256": "c651f991e20133326063c27e76367adc8a76cafd52207deaf92c6748b76beed9"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+pair_id,review_start_seconds,review_end_seconds,type,reason,provenance,boundaries
+pair_01,0.0,1.0,incomplete_boundary_attempt,Ball already at rim at clip start; release not present. Not counted among 17 complete attempts.,assisted_visual_review,approximate
+pair_01,39.2,90.0,non_shot_retrieval_context,Players dislodge wedged ball. Do not label retrieval throws as shots. Original wedged shot is ID 004.,user_confirmed_activity; assisted approximate boundaries,approximate; do not use as a hard exclusion of model predictions
+pair_03,29.5,32.05,non_shot_user_confirmed_rebound_collection,User confirmed the white-shirt player was collecting the rebound before passing; not a shot.,user_confirmed_activity,"approximate; review context, not a hard exclusion of model predictions"
+pair_03,50,52.75,non_shot_pass,"Return pass, not a shooting attempt.",assisted_visual_review,"approximate; review context, not a hard exclusion of model predictions"
+pair_03,177.8,180,incomplete_boundary_attempt,Shot begins near 178.8 seconds but its outcome is not resolved before the selected 180-second interval ends.,assisted_visual_review,"approximate; review context, not a hard exclusion of model predictions"
+pair_04,35,37.25,non_shot_catch,"Catching the preceding rebound, not a separate shot.",assisted_visual_review,"approximate; review context, not a hard exclusion of model predictions"
+pair_04,69.5,72.25,non_shot_rebound,"Continuation of the previous shot rebound, not a separate release.",assisted_visual_review,"approximate; review context, not a hard exclusion of model predictions"
