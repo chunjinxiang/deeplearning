@@ -104,6 +104,8 @@ Remaining pose tasks (after the final modelling decision):
     ablation, see "Task 10d result" below.
 10e. Combine models to beat B2 (middle layers, score fusion, view-augmented enrolment), time box 1.5 days.
     Done: no combination qualifies, all recorded as ablations, see "Task 10e result" below.
+10g. Upper-body-focused scoring, time box half a day. Done: variant A qualifies and is the app's default score, see "Task 10g
+    result" below.
 12. Distil yolo11x-pose into a fine-tuned yolo11n-pose for the Lite live model. Done: the student with
     TrackID3x3 frames qualifies and is now Lite, see "Task 12 result" below.
 13. (Optional) temporal keypoint refiner.
@@ -195,6 +197,31 @@ out) or at least 0.03 above B2's fault AUC at 30 and 45 degrees, in both directi
 - **The open problem from task 11c stays open.** Every model is near chance on own footage (0.52-0.54), so a gain on
   SPL's virtual cameras does not reach it. The recording-session test remains the final check.
 
+## Task 10g result (`pose_02` section 6.4, `data/pose/upper_body.json`, `data/pose/score_calibration_upper.json`)
+
+**Decision:** variant A (B2 on nose, shoulders, elbows and wrists, centred on the shoulders in every frame, 240 components) qualifies under the rule fixed before any result, and it is the app's default score. `--scorer b2` keeps the earlier score. B2 still serves identity and enrolment outlier flags. As the rule says, the app keeps a separate legs bar and names the most different joint mainly among the upper-body joints, and A joins the session scorers.
+
+| Variant | Own AUC, arm faults | Gain on live B2 (CI) | SPL random, non-knee | SPL random, knee bend | Qualifies |
+|---|---|---|---|---|---|
+| B2 | 0.537 | | 0.779 | 0.710 | |
+| Block 1 | 0.521 | -0.017 (-0.038 to -0.007) | 0.775 | 0.738 | |
+| **A: upper body** | **0.612** | **+0.075 (+0.049 to +0.099)** | 0.938 | 0.500 | **Yes** |
+| B: 0.8 upper + 0.2 lower | 0.579 | +0.042 (+0.019 to +0.068) | 0.923 | 0.638 | No, gain below 0.05 |
+| C: block 1, upper tokens | 0.542 | +0.005 (-0.015 to +0.021) | 0.791 | 0.689 | No |
+| D: A + C | 0.575 | +0.038 (+0.022 to +0.060) | 0.907 | 0.619 | No, gain below 0.05 |
+
+At 45 degrees of view shift, in the two directions, AUC is B2 0.740 and 0.730, block 1 0.765 and 0.776, A 0.841 and 0.829, B 0.869 and 0.848, C 0.745 and 0.754, D 0.840 and 0.835.
+
+**What to keep in mind:**
+- **SPL overstates A.** It keeps 240 components, 99.9998% of the variance, and the last ones magnify details of noiseless mocap. With keypoint noise of 0.01, non-knee AUC falls to 0.762 (B2 0.771); at 0.03, to 0.554 (B2 0.711). The view-shift numbers are on the same clean data.
+- **Own footage points the other way.** Components chosen under noise (median 80, added before own footage was scored, not eligible) hold up on noisy SPL (0.815, 0.753) but reach only 0.565 on own footage. This isn't explained.
+- **The own test favours these variants by construction:** both faults are synthetic arm changes in 2D. It says nothing about real faults. AUC 0.61 is still weak, on 66 later shots, with 4 eligible variants.
+- **Lower r may not be a real gain:** 1.27, 1.32, 1.23 against B2's 3.14, 1.65, 1.25, but with 240 whitened components distances may be dominated by small details in every shot.
+- **Centring every frame wasn't what helped:** centring once at release reaches 0.617 on own footage.
+- **The legs bar often reads 0 on normal multi-spot shots** (median 0, 0, 12), as lower-body variation goes beyond enrolment. This matches task 11c, but a bar at 0 looks like a fault.
+- **Knee bend is at exactly 0.5 for A.** Only the legs bar can show it.
+- **The rule's own-footage faults, not the score's use,** decided this: scores on later own shots rise from medians of 6, 45, 78 to 74, 70, 78, which isn't by itself evidence of a better score.
+
 ## Task 12 result (`pose_02` section 7, `data/pose/distill_results.json`, `data/pose/live_replay_12.json`)
 
 **Decision:** `own+trackid` (960 px) is the app's Lite model, and stock yolo11n-pose stays behind `--model lite-stock`. `own` is an ablation. Weights are not committed: `distill-own-trackid-960.pt`, sha256 `2aff9b54a2db6395d6a26c51e9265cd0cb29f23d5b773e0ba7f07237044df856`. Without the file the app warns and uses stock.
@@ -232,7 +259,7 @@ The 6 Nov recording supports only:
 2. **Tracking checks** on the multi-player videos.
 
 The angle test:
-- **Scorers:** B2, block 1 and the fusion, frozen as described below, plus any variant adopted by 12 Nov.
+- **Scorers:** B2, block 1, the fusion and upper-body variant A of task 10g, frozen as described below, plus any variant adopted by 12 Nov.
 - **Shots:** labelled real shots, all normal. Recordings run in order of start time (`recorded_utc` in
   `data/pose/session_20261106_manifest.csv`), so enrolment comes from the individual recordings if a shooter has 10 labelled
   shots there.
@@ -409,7 +436,7 @@ fault-detection AUC, identity accuracy, and the evaluation split they come from.
 After the task 10 decision the model column above is superseded: the score comes from B2 and the
 deviation map from B5-kNN (both with no deep learning); the transformer and comparator rows describe
 the original plan and are not deployed. Lite and Accurate now differ only in the pose estimator
-(the distilled yolo11n-pose of task 12 vs yolo11m-pose); both use B2 + B5-kNN.
+(the distilled yolo11n-pose of task 12 vs yolo11m-pose). Both use the upper-body score of task 10g, with B2 for identity, and B5-kNN.
 
 ## Training
 
