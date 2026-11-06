@@ -252,6 +252,27 @@ The angle test:
 - **Keypoints:** as below, `yolo11m-pose` at 1280 px. Lite poses are saved for this footage, but they aren't part of this test.
 - **Needed first:** each shooter's shooting hand, for `release.own_shot_release`.
 
+**The cross-day test, pre-registered 6 Nov before any scoring on this footage.** The owner linked two session shooters to the earlier
+recordings: p1 is navy and p2 is red (`data/pose/session_20261106_players.csv`; both match the hands on record). The earlier footage
+is from 26 Oct, 11 days before the session, so this asks whether a profile enrolled on one day still works on another. p3 and p4
+have no earlier footage and aren't in this test.
+- **Scorers:** the same as the angle test. Keypoints as below: `yolo11m-pose` at 1280 px, known hand, `release.own_shot_release`.
+- **Enrolment on old footage:** the first 10 usable shots of each own group in `score_diagnosis.players`: 01 navy, 01 red and 02 red.
+  Adaptation shots only: the reserved own test clips are never read. No outlier review, as in the angle test.
+- **Comparison, same day:** the angle test's enrolment for that shooter, the first 10 usable labelled normal shots of 6 Nov on phone A.
+- **Scored:** both enrolments score the same shots: that shooter's later labelled normal shots of 6 Nov on phone A, after those first
+  10, clean and with the same 2D synthetic faults at the same sizes. Phone B is reported the same way once it is available.
+- **Measures, per scorer:** the cross-day gap, the median r with the old enrolment minus the median r with the same-day enrolment,
+  with r as defined for the angle test and each scored against its own enrolment; and the fault AUC with each enrolment. Red's two
+  old groups are averaged, so each shooter counts once.
+- **CIs:** 95% bootstrap over shots within a shooter, paired against the same-day enrolment. With 2 shooters, resampling shooters
+  would mean little, so results are shown per shooter and no population claim is made.
+- **It decides nothing.** The result is reported only. No scorer, default or rule changes because of it.
+- **Limits, stated now:** the two days differ in more than the date. Camera position, spots, resolution (old footage is 4K, the session
+  1080p) and clothes can't be separated from a change in how the player shoots, so a gap is an upper limit on drift. This is about
+  the score, not an identity result. Only labelled shots count, including group-video shots if labelled before scoring starts. The
+  old shots also informed task 10g, so any variant adopted there has seen them; none of the 6 Nov shots were used for that.
+
 **The real-fault test.** There will be no faults-only recording with both phones. The real-fault test uses, in this order:
 1. a short single-person recording with called-out faults (one spot, one phone, no hoop), if the owner records one;
 2. otherwise the UI-PRMD rehab dataset;
