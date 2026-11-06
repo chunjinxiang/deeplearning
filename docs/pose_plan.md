@@ -79,14 +79,22 @@ push (61% short follow-through, 72% timing shift), so lifted scores lost to B2-2
 
 ## Online test videos (pre-registered 6 Nov, before any of these videos is processed)
 
-Public YouTube free-throw videos, one shooter each, all new people. When this was written, only the videos' container headers
-had been read (length, size, frame rate). No frame had been decoded or viewed, and no pose, score or result existed.
+Public YouTube free-throw videos of adult shooters, one shooter each, all new people. When this was first written, only the videos'
+container headers had been read (length, size, frame rate). No frame had been decoded or viewed, and no pose, score or result existed.
 
 | Short name | Video | Channel | URL |
 |---|---|---|---|
 | `olsino` | Uncut Free Throw 100 Shots - Shooting Challenge! | Peter Olsino Jr. | https://www.youtube.com/watch?v=hzY3IyfOcQE |
 | `babic` | 100 Free Throw Challenge | Joe Babic | https://www.youtube.com/watch?v=C8Z1lVMWJrk |
 | `hamforfree` | 91/100 FREE THROWS (No Rebounder) | Ham For Free | https://www.youtube.com/watch?v=Tcj-aJOss-8 |
+
+**Update, 6 Nov: two videos excluded for consent reasons.** The first version of this section listed five videos. The owner excluded
+two: one is unlisted on YouTube, and one may show a minor. This was decided before any pose extraction, shot detection, label or score
+on them. Until then only the registration check had read them (hashes, a low-resolution pass and boundary frames). Everything derived
+from them was deleted, and the manifest keeps only an anonymous row with the reason. The protocol is otherwise unchanged.
+
+**Adding videos.** The owner may add 1 or 2 more public, listed videos of adult shooters, before any score exists on this set. They
+follow the same protocol and the same constants.
 
 **Status of this set.** The videos are private copies in `videos/online/`, git-ignored, and are never committed or redistributed. No
 frame from them goes into a committed image, and no committed file shows a face. This is a locked test set: it is used only after the
@@ -115,8 +123,9 @@ owner decides so. Either must happen before any score exists on this set, and th
 its score.
 
 **No tuning.** The release rule, the ball filter and their constants are not changed on these videos. A shot the rule misses stays
-missed, and the shortfall is reported against the shot count in the video's title. These videos differ in frame rate (25, 30 and 60
-fps) and earlier footage was all about 30 fps, so limits that count frames are converted to the same time, from the frame rate alone:
+missed, and the shortfall is reported against the shot count in the video's title. These videos run at 25 and 30 fps and earlier
+footage was all about 30 fps, so limits that count frames are converted to the same time, from the frame rate alone (the 60 fps values
+apply if an added video needs them):
 - the tracking gap (`extract.MAX_GAP`, 5 frames at 30 fps) becomes 10 frames at 60 fps and 4 at 25 fps;
 - the scan stride is 4 at 60 fps, the session's 15 samples a second, and stays 2 at 25 fps, 12.5 a second;
 - `own_shot_release` looks back 0.5 s instead of 15 frames.
@@ -127,6 +136,7 @@ fps) and earlier footage was all about 30 fps, so limits that count frames are c
 - Free throws are the motion all the scorers were fitted on (SPL), so this is friendlier to them than the session test.
 - Channels that post these challenges probably show consistent, skilled shooters, so clean scores here don't speak for everyday players.
 - Faults are synthetic. Like the session test, this says nothing about real faults.
+- With 3 shooters, resampling shooters gives very few distinct draws, so CIs over shooters are rough.
 - Shots the release rule misses aren't in the test, so the set is selected by the detector. Web videos are also compressed and vary in
   quality, and any editing the usable stretch doesn't catch stays in.
 - Task 10h isn't defined yet. Until it is, this list has no candidate from it.
@@ -162,7 +172,7 @@ Remaining pose tasks (after the final modelling decision):
     result" below.
 12. Distil yolo11x-pose into a fine-tuned yolo11n-pose for the Lite live model. Done: the student with
     TrackID3x3 frames qualifies and is now Lite, see "Task 12 result" below.
-12b. Online test videos: public free-throw videos of new people as a locked test set, see "Online test videos" above. Pre-registered 6 Nov;
+12b. Online test videos: public free-throw videos of new adult shooters as a locked test set, see "Online test videos" above. Pre-registered 6 Nov;
     used only after the 12 Nov freeze.
 13. (Optional) temporal keypoint refiner.
 14. `pose_03` final evaluation.

@@ -140,8 +140,9 @@ def probe(path):
     capture.release()
     text = subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-hide_banner", "-i", str(path)], capture_output=True, text=True, errors="replace").stderr
     hours, minutes, seconds = re.search(r"Duration: (\d+):(\d+):([\d.]+)", text).groups()
+    recorded = re.search(r"creation_time\s*:\s*(\S+)", text)
     return {"duration_s": round(int(hours) * 3600 + int(minutes) * 60 + float(seconds), 2), "resolution": f"{width}x{height}",
-            "fps": round(fps, 3), "frames": frames, "recorded_utc": re.search(r"creation_time\s*:\s*(\S+)", text).group(1)}
+            "fps": round(fps, 3), "frames": frames, "recorded_utc": recorded.group(1) if recorded else None}
 
 
 def write_table(table, path, columns=None):
