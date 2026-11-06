@@ -258,6 +258,89 @@ class SyncTests(unittest.TestCase):
         self.assertTrue(row["trusted"])
 
 
+class ClockTests(unittest.TestCase):
+    def test_phone_b_starting_first_gives_a_positive_offset(self):
+        self.assertEqual(session.clock_offset("2026-11-06T01:26:02Z", "2026-11-06T01:25:06Z"), 56.0)
+
+    def test_the_search_stays_near_the_clocks(self):
+        a, b = claps([3.1, 3.9, 5.2, 11.7]), claps([53.1, 53.9, 55.2, 61.7, 3.0], 70.0, seed=1)
+        self.assertAlmostEqual(session.best_lag(a, b, around=50.0)[0], 50.0, delta=0.003)
+
+    def test_a_phone_that_started_a_minute_early_still_syncs(self):
+        times = [3.1, 3.9, 5.2, 11.7, 19.3, 28.4]
+        full_a, full_b = claps(times, 100.0), claps([t + 56.0 for t in times], 160.0, seed=1)
+        rate = session.AUDIO_RATE
+
+        def read(path, start=0.0, seconds=None):
+            audio = full_a if path == "a" else full_b
+            first = int(start * rate)
+            return audio[first:first + int(seconds * rate)]
+
+        with mock.patch.object(session, "read_audio", side_effect=read):
+            row = session.sync_pair("a", "b", 100.0, 30.0, 56.0)
+        self.assertAlmostEqual(row["offset_s"], 56.0, delta=0.002)
+
+
+class ShooterMatchTests(unittest.TestCase):
+    @staticmethod
+    def person(rise_at_release, x=100.0, raised=True, side=9):
+        """A 300 px person whose wrist starts below the shoulder and rises at frame 60, in 90 frames."""
+        frames = np.arange(0, 90, 1.0)
+        keypoints = np.zeros((90, 17, 3))
+        keypoints[..., 2] = 1.0
+        keypoints[:, [5, 6], 1] = 150.0
+        keypoints[:, [9, 10], 1] = 200.0
+        if raised:
+            keypoints[50:70, side, 1] = 150.0 - rise_at_release * 300.0
+        return {"frames": frames, "boxes": np.tile([x, 100.0, x + 100.0, 400.0], (90, 1)), "keypoints": keypoints}
+
+    def test_the_shooting_arm_is_the_one_read(self):
+        left, right = self.person(0.3, side=9), self.person(0.3, side=10)
+        self.assertEqual(len(session.arm_candidates([left], 60, 30.0, "left")), 1)
+        self.assertEqual(len(session.arm_candidates([right], 60, 30.0, "left")), 0)
+
+    def test_someone_standing_still_is_not_a_candidate(self):
+        self.assertEqual(session.arm_candidates([self.person(0.3, raised=False)], 60, 30.0, "left"), [])
+
+    def test_a_small_lift_is_not_a_candidate(self):
+        self.assertEqual(session.arm_candidates([self.person(0.05)], 60, 30.0, "left"), [])
+
+    def test_highest_first(self):
+        found = session.arm_candidates([self.person(0.2, 100.0), self.person(0.4, 900.0)], 60, 30.0, "left")
+        self.assertEqual(found[0][1]["boxes"][0, 0], 900.0)
+
+    def test_nobody_rising_is_no_arm(self):
+        self.assertEqual(session.choose_shooter([], []), ("no_arm", None))
+
+    def test_one_person_rising_is_confident(self):
+        self.assertEqual(session.choose_shooter(["a"], [None]), ("confident", 0))
+
+    def test_colour_breaks_a_tie(self):
+        self.assertEqual(session.choose_shooter(["a", "b"], [0.5, 0.2]), ("colour", 1))
+
+    def test_close_colours_stay_ambiguous(self):
+        self.assertEqual(session.choose_shooter(["a", "b"], [0.25, 0.2]), ("ambiguous", None))
+
+    def test_no_colour_stays_ambiguous(self):
+        self.assertEqual(session.choose_shooter(["a", "b"], [None, None]), ("ambiguous", None))
+
+    def test_a_poor_colour_match_stays_ambiguous(self):
+        self.assertEqual(session.choose_shooter(["a", "b"], [0.7, 0.95]), ("ambiguous", None))
+
+    def test_a_red_shirt_is_closer_to_red_than_to_blue(self):
+        keypoints = np.zeros((17, 3))
+        keypoints[[5, 6, 11, 12], 2] = 1.0
+        keypoints[[5, 6, 11, 12], :2] = [[10, 10], [40, 10], [10, 50], [40, 50]]
+        red, blue = np.zeros((60, 60, 3), np.uint8), np.zeros((60, 60, 3), np.uint8)
+        red[..., 2], blue[..., 0] = 220, 220
+        same = session.colour_distance(session.torso_histogram(red, keypoints), session.torso_histogram(red, keypoints))
+        other = session.colour_distance(session.torso_histogram(red, keypoints), session.torso_histogram(blue, keypoints))
+        self.assertLess(same, other)
+
+    def test_unseen_hips_give_no_colour(self):
+        self.assertIsNone(session.torso_histogram(np.zeros((60, 60, 3), np.uint8), np.zeros((17, 3))))
+
+
 class PhoneBTests(unittest.TestCase):
     @staticmethod
     def review():

@@ -1,0 +1,5 @@
+recording,offset_s,clock_offset_s,strength,drift_ms_per_min,measured_drift_ms_per_min,checks,check_spread_ms,trusted
+individual_1,56.5093,56.0,2.35,0.0,1.179,7,8.3,True
+individual_2,0.2457,0.0,3.39,0.0,0.168,7,3.3,True
+4ppl_part1,16.3212,16.0,2.47,0.0,-0.365,12,8.1,True
+4ppl_part2,-2.349,-2.0,2.1,0.0,-0.764,11,9.9,True
