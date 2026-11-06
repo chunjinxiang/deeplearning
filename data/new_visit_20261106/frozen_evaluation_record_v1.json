@@ -1,0 +1,10 @@
+{
+  "protocol_sha256": "17aba303035305a975e9af4fc263bfeed2ffcf8fe40472b0b104a8c1963e6ae4",
+  "predictions_sha256": "44182f0e26b4467c3c35a4e4bf8414a3fe60e8e08e13de103785017fdb3bc9ff",
+  "summary_sha256": "3a977d3a2f231d076ae32bc8039fe30a2c6d81c7bdd58c9e029b2771fc9729cc",
+  "physical_attempts": 88,
+  "camera_observations": 176,
+  "training": false,
+  "scope": "Assisted known-attempt evaluation on a new visit at the same court; automated YOLO prompts and SAM tracking.",
+  "primary_candidate": "Combined (primary)"
+}

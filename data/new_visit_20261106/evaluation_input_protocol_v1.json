@@ -1,0 +1,19 @@
+{
+  "label_sha256": "10e47cf74efed7e050b6d42f2e64652f3dfb59a7088f7a3237b569e6efb8accc",
+  "evaluation_plan_sha256": "65239fd32e5ff22622c2119da6e8f75348473f5852b926089bb91304588f7d4b",
+  "detector_sha256": "fba790611f7059e0fe047efe73d37fe7e1f658c9e866c0d96aba47f1440e8e2f",
+  "detector_confidence": 0.1,
+  "detector_image_size": 1280,
+  "prompt_samples": 12,
+  "hoop": "Median of highest-confidence hoop per sampled frame within the reviewed interval.",
+  "ball_prompt": "Highest-confidence ball fully inside the six-hoop-width square crop; no label or model-score selection.",
+  "frame_rate": 30,
+  "resize": false,
+  "crop_width_in_hoop_widths": 6,
+  "boundaries": "Reviewed full-action intervals; known-attempt evaluation, not automatic shot detection.",
+  "tracking": "Existing frozen SAM2.1 tiny bidirectional tracker; missing observations stay missing.",
+  "implementation_sha256": {
+    "app/shooting/analyze_video.py": "681c37efa34915af5aa6715858cce28dca5f6ec3457e051452fdfb0714c10b13",
+    "courtvision/core.py": "ec9ada06386325dfe40ae71b20285fab9b16739d39f2044124f32de830b3503e"
+  }
+}
