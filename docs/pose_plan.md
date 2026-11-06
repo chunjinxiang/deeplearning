@@ -93,8 +93,9 @@ two: one is unlisted on YouTube, and one may show a minor. This was decided befo
 on them. Until then only the registration check had read them (hashes, a low-resolution pass and boundary frames). Everything derived
 from them was deleted, and the manifest keeps only an anonymous row with the reason. The protocol is otherwise unchanged.
 
-**Adding videos.** The owner may add 1 or 2 more public, listed videos of adult shooters, before any score exists on this set. They
-follow the same protocol and the same constants.
+**The set.** The online test is `olsino`, `babic` and `hamforfree`: on 6 Nov the owner decided to add no more videos for now. Any video
+added later must be public, listed and of an adult shooter, follow the same protocol and constants, and be added before any score
+exists on this set.
 
 **Status of this set.** The videos are private copies in `videos/online/`, git-ignored, and are never committed or redistributed. No
 frame from them goes into a committed image, and no committed file shows a face. This is a locked test set: it is used only after the

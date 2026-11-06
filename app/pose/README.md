@@ -25,7 +25,7 @@ python -m app.pose.live_demo --source 0 --model lite-stock       # stock yolo11n
 
 | Option | Meaning |
 |---|---|
-| `--model lite` (default) | yolo11n-pose fine-tuned on our court (task 12): 960 px input for video files, 640 px for a webcam or stream |
+| `--model lite` (default) | yolo11n-pose fine-tuned on our court (task 12): 960 px input for video files, 640 px for a webcam or stream. On unfamiliar scenes use one of the two below |
 | `--model lite-stock` | stock yolo11n-pose at the same input sizes |
 | `--model accurate` | yolo11m-pose at 1280 px input: better keypoints, wants a GPU |
 | `--scorer upper` (default) | the upper-body score of task 10g, provisional until the session test |
@@ -336,7 +336,7 @@ On TrackID3x3 test (human labels), PCK at 0.1, Indoor / Outdoor: stock 0.206 / 0
 - **The upper-body score is untested on real faults,** and on SPL it drops below B2 once keypoint noise is added (section 6.4).
 
 - **Lite still misses 8 of 21 shots at 1080p,** against 3 for Accurate. Its joints are also less exact: on Outdoor players it found, 68% were within 0.1 of box height, against 96% for Accurate.
-- **The fine-tuned Lite is fitted to these courts.** It may do much worse on an unfamiliar view: it fell to almost nothing on the TrackID3x3 Drone video. Its hip and knee confidence is also lower than stock's (0.85 and 0.81 against 0.99 and 0.98 on Outdoor).
+- **The fine-tuned Lite is fitted to these courts.** It may do much worse on an unfamiliar view: it fell to almost nothing on the TrackID3x3 Drone video. Its hip and knee confidence is also lower than stock's (0.85 and 0.81 against 0.99 and 0.98 on Outdoor). **On unfamiliar scenes, use `--model accurate` or `--model lite-stock`.** Accurate wants a GPU. Stock runs like Lite, but its joints were far less exact on the TrackID3x3 test (PCK 0.162 against 0.605). A new distillation on other data is planned.
 
 - **Scores on real footage depend on which shots were enrolled,** and are not comparable with SPL (see "Why real shots scored lower").
 - **The score does not reliably show the synthetic faults on our multi-spot footage** (see "Faults hardly change the score on real shots").
