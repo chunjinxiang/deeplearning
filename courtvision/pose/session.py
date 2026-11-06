@@ -834,6 +834,28 @@ def track_row(track, frame):
     return track["boxes"][index], track["keypoints"][index]
 
 
+def match_on_phone_b(shot, hand, rate, path):
+    """(match, box, rise, colour distance) for one candidate, from the phone B poses at ``path``. Reads phone A's poses and, only if
+    several people raise an arm, a frame from each phone."""
+    frames, detections = load_window(path)
+    release = int(shot.phone_b_release_frame)
+    candidates = arm_candidates(extract.track_people(list(frames.astype(float)), detections), release, rate, hand)
+    distances = [None] * len(candidates)
+    if len(candidates) > 1:
+        image_a, image_b = frame_at(video_of(shot.recording), int(shot.release_frame)), frame_at(video_of(shot.recording, "B"), release)
+        shots_a = load_window(POSES / "accurate" / "A" / f"{shot.shot_id}.npz")
+        person = person_track(shots_a[0].astype(float), shots_a[1], [float(shot.x1), float(shot.y1), float(shot.x2), float(shot.y2)], int(shot.release_frame))
+        reference = torso_histogram(image_a, track_row(person, int(shot.release_frame))[1]) if person is not None and image_a is not None and image_b is not None else None
+        if reference is not None:
+            for number, (_, track) in enumerate(candidates):
+                mine = torso_histogram(image_b, track_row(track, release)[1])
+                distances[number] = colour_distance(reference, mine) if mine is not None else None
+    match, chosen = choose_shooter(candidates, distances)
+    if chosen is None:
+        return match, None, None, None
+    return match, track_row(candidates[chosen][1], release)[0], candidates[chosen][0], distances[chosen]
+
+
 def match_shots():
     """For each labelled real shot, find the shooter on phone B from the saved poses. Adds columns only."""
     review, hands, fps = load_review(), load_ids()["shooting_hand"], pd.read_csv(MANIFEST).query("phone == 'B'").set_index("recording").fps
@@ -845,28 +867,13 @@ def match_shots():
         if pd.isna(shot.phone_b_release_frame) or not path.is_file():
             review.loc[index, "phone_b_match"] = "outside"
             continue
-        frames, detections = load_window(path)
-        release = int(shot.phone_b_release_frame)
-        rate = fps[shot.recording]
-        candidates = arm_candidates(extract.track_people(list(frames.astype(float)), detections), release, rate, hands[shot.shooter])
-        distances = [None] * len(candidates)
-        if len(candidates) > 1:
-            image_a, image_b = frame_at(video_of(shot.recording), int(shot.release_frame)), frame_at(video_of(shot.recording, "B"), release)
-            shots_a = load_window(POSES / "accurate" / "A" / f"{shot.shot_id}.npz")
-            person = person_track(shots_a[0].astype(float), shots_a[1], [float(shot.x1), float(shot.y1), float(shot.x2), float(shot.y2)], int(shot.release_frame))
-            reference = torso_histogram(image_a, track_row(person, int(shot.release_frame))[1]) if person is not None and image_a is not None and image_b is not None else None
-            if reference is not None:
-                for number, (_, track) in enumerate(candidates):
-                    mine = torso_histogram(image_b, track_row(track, release)[1])
-                    distances[number] = colour_distance(reference, mine) if mine is not None else None
-        match, chosen = choose_shooter(candidates, distances)
+        match, box, rise, colour = match_on_phone_b(shot, hands[shot.shooter], fps[shot.recording], path)
         review.loc[index, "phone_b_match"] = match
-        if chosen is not None:
-            box = track_row(candidates[chosen][1], release)[0]
+        if box is not None:
             review.loc[index, ["phone_b_x1", "phone_b_y1", "phone_b_x2", "phone_b_y2"]] = [round(float(value), 1) for value in box]
-            review.loc[index, "phone_b_rise"] = round(candidates[chosen][0], 3)
-            if distances[chosen] is not None:
-                review.loc[index, "phone_b_colour"] = round(distances[chosen], 3)
+            review.loc[index, "phone_b_rise"] = round(rise, 3)
+            if colour is not None:
+                review.loc[index, "phone_b_colour"] = round(colour, 3)
     write_table(review, REVIEW_CSV)
     return review
 
