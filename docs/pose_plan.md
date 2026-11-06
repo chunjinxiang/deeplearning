@@ -237,14 +237,18 @@ The angle test:
   `data/pose/session_20261106_manifest.csv`), so enrolment comes from the individual recordings if a shooter has 10 labelled
   shots there.
 - **Enrolment:** each shooter's first 10 usable labelled normal shots from phone A, with no outlier review.
-- **Scored:** their later shots seen on both phones, phone A and phone B.
-- **Measure:** the score drop, for each shot, is the increase in relative distance from phone A to phone B. Relative distance
-  r is the scorer's distance divided by the median leave-one-out distance of the enrolment shots, as in the view-shift test of
-  `pose_02` section 6.2. Only B2 has a 0-100 mapping, so r puts all three scorers on one scale. B2's drop on the 0-100 score
-  is reported as well.
-- **Summary:** the median per shooter, then the mean over shooters. CIs are 95%, paired against B2, with shooters resampled and
-  then shots within each shooter.
-- **It decides nothing.** The result is reported only. No scorer changes because of it.
+- **Scored:** their later normal shots from phone A and phone B, clean, and with the 2D synthetic faults injected into those
+  same later shots on both phones: elbow flare 15 and 20 degrees, short follow-through 0.6 and 0.8.
+- **Clean-score drop:** for each shot, the increase in relative distance from phone A to phone B. Relative distance r is the
+  scorer's distance divided by the median leave-one-out distance of the enrolment shots, as in the view-shift test of `pose_02`
+  section 6.2. Only B2 has a 0-100 mapping, so r puts all scorers on one scale. B2's drop on the 0-100 score is reported as well.
+- **Fault AUC:** on phone A and on phone B, clean later shots against the same shots with a fault, over the 2 faults at 2 sizes.
+  Mean over shooters of each shooter's AUC.
+- **Summary:** per scorer. The drop is the median per shooter, then the mean over shooters. CIs are 95% bootstrap, paired against
+  B2, with shooters resampled and then shots within each shooter.
+- **Rule, added 6 Nov before any scoring on this footage.** A deep scorer becomes the app's selectable "Deep" option if its fault
+  AUC on phone B beats B2 with the CI of the difference above 0, and it is not worse than B2 on phone A (CI not entirely below 0).
+  B2 stays the default either way. Task 10g has its own, separate rule for the default score.
 - **Keypoints:** as below, `yolo11m-pose` at 1280 px. Lite poses are saved for this footage, but they aren't part of this test.
 - **Needed first:** each shooter's shooting hand, for `release.own_shot_release`.
 
@@ -255,9 +259,11 @@ The angle test:
 
 It is reported and decides nothing.
 
-**The "Deep" scorer rule of 5 Nov is withdrawn.** It needs fault AUC from a second angle, and no recording provides that, so
-block 1 and the fusion can't become a "Deep" scorer through it. Tests 1-3 and the rule below are kept as the record of 5 Nov, and
-no longer apply. The scorers and analysis details below still apply.
+**The "Deep" scorer rule of 5 Nov is replaced by the rule above.** The old rule needed acted faults from a second angle, and no
+recording provides them, so the new rule uses synthetic faults injected into normal shots. These are arm faults added in 2D, not
+real faults, and a real-fault result can come only from the test above. When this rule was added, poses and a ball filter had been
+run on phone A for labelling, and no form score, identity result or model comparison existed. Tests 1-3 and the rule below are
+kept as the record of 5 Nov, and no longer apply. The scorers and analysis details below still apply.
 
 The recording session is the locked final test. This section was written before any session footage existed, and it
 fixes the scorers, tests and rule in advance.
