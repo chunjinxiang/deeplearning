@@ -1,0 +1,16 @@
+[
+  {
+    "id": "pair01_stuck_ball_retrieval",
+    "pair_id": "pair_01",
+    "source_video": "videos/jx-camera/individual_justin_jx.MOV",
+    "context_start_seconds_approx": 38,
+    "context_end_seconds_approx": 90,
+    "time_reference": "JX original video; same as pair_01 review timeline",
+    "user_confirmation": "Yes, we were dislodging a stuck ball",
+    "confirmed_activity": "retrieval throws to dislodge a wedged ball, not normal shot attempts",
+    "annotation_instruction": "Exclude retrieval throws from shot-outcome labels. Keep the original shooting attempt separate. Do not blanket-exclude the approximate context interval.",
+    "boundary_status": "Approximate context only; precise retrieval boundaries require event review.",
+    "automatic_detection_evaluation": "Retain this footage as non-shot activity; predictions on retrieval throws should be reviewed as false shot detections.",
+    "provenance": "User clarification before new-visit model inference"
+  }
+]
