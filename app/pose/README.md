@@ -28,7 +28,8 @@ python -m app.pose.live_demo --source 0 --model lite-stock       # stock yolo11n
 | `--model lite` (default) | yolo11n-pose fine-tuned on our court (task 12): 960 px input for video files, 640 px for a webcam or stream |
 | `--model lite-stock` | stock yolo11n-pose at the same input sizes |
 | `--model accurate` | yolo11m-pose at 1280 px input: better keypoints, wants a GPU |
-| `--scorer upper` (default) | the upper-body score of task 10g, with a separate legs bar |
+| `--scorer upper` (default) | the upper-body score of task 10g, provisional until the session test |
+| `--show-legs` | shows the legs bar with the upper-body score; off by default |
 | `--scorer b2` | the earlier whole-body B2 score |
 | `--imgsz N` | overrides the detector input size |
 | `--enrol-shots N` | shots in a new profile (default 10) |
@@ -316,7 +317,7 @@ On TrackID3x3 test (human labels), PCK at 0.1, Indoor / Outdoor: stock 0.206 / 0
 
 ### Task 10g: the upper-body score
 
-The default score now reads the upper body only: nose, shoulders, elbows and wrists, centred on the shoulders in every frame, with PCA + Mahalanobis fitted on all SPL players (240 components). It passed a rule fixed before any result: at least 0.05 above B2 on own footage for the two arm faults, with the CI above 0, and no more than 0.02 below B2 on SPL's non-knee faults. Evidence: `data/pose/upper_body.json`, `notebooks/pose_02_modelling.ipynb` section 6.4.
+**This default is provisional until the session test.** The score now reads the upper body only: nose, shoulders, elbows and wrists, centred on the shoulders in every frame, with PCA + Mahalanobis fitted on all SPL players (240 components). It passed a rule fixed before any result: at least 0.05 above B2 on own footage for the two arm faults, with the CI above 0, and no more than 0.02 below B2 on SPL's non-knee faults. Evidence: `data/pose/upper_body.json`, `notebooks/pose_02_modelling.ipynb` section 6.4.
 
 | On own footage, later shots | B2 | Upper body |
 |---|---|---|
@@ -324,10 +325,10 @@ The default score now reads the upper body only: nose, shoulders, elbows and wri
 | Median score: navy, red in recording 1, red in recording 2 | 6, 45, 78 | 74, 70, 78 |
 | Shots where the sentence names a leg joint | 25 of 66 | 8 of 66 |
 
-- **What changed in the app:** the score, a separate legs bar, and the named joint, where a leg joint must now deviate twice as much as an upper-body joint to be named. Its mapping is in `data/pose/score_calibration_upper.json`, fitted with B2's procedure.
+- **What changed in the app:** the score, and the named joint, where a leg joint must now deviate twice as much as an upper-body joint to be named. Its mapping is in `data/pose/score_calibration_upper.json`, fitted with B2's procedure.
 - **What stayed on B2:** identity suggestions and enrolment outlier flags, as their thresholds were calibrated on B2. Saved profiles work as they are.
-- **The score doesn't see the legs at all.** A knee-bend fault doesn't change it. Only the legs bar can show one.
-- **The legs bar often reads 0 on normal shots.** It places the lower-body distance among the profile's own leave-one-out distances, and on multi-spot shooting most shots fall beyond all of them (median 0, 0, 12 across the 3 groups). Read it as "different legs from enrolment", not as a fault.
+- **The score doesn't see the legs at all.** A knee-bend fault doesn't change it.
+- **The legs bar is hidden by default** (`--show-legs` shows it). It reads 0 on normal multi-spot shots, as most fall beyond all of the profile's leave-one-out distances (median 0, 0, 12 across the 3 groups), and it has no evidence behind it: it was never tested on knee faults. If you turn it on, read it as "different legs from enrolment", not as a fault.
 - **Don't read much into the higher scores yet.** The evidence is synthetic arm faults on 66 shots, and an AUC of 0.61 is still weak. See section 6.4 for why the SPL numbers overstate this score.
 
 ## Known limitations

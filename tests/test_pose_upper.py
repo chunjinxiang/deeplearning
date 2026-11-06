@@ -4,6 +4,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
+from app.pose import live_demo
 from courtvision.pose import baselines, fusion, live, upper, upper_eval
 
 
@@ -186,6 +187,19 @@ class LiveScorerTests(unittest.TestCase):
         z = np.zeros((4, 17))
         z[1, 15], z[2, 8] = 4.2, 2.0
         self.assertEqual(live.top_cell(z, upper_focus=True), (1, 15))
+
+
+class LegsBarTests(unittest.TestCase):
+    CARD = {"phases": {"load": 50.0}, "legs": 0.0}
+
+    def test_the_legs_bar_is_hidden_by_default(self):
+        self.assertEqual(list(live_demo.bars_of(self.CARD)), ["load"])
+
+    def test_the_flag_shows_it(self):
+        self.assertEqual(list(live_demo.bars_of(self.CARD, show_legs=True)), ["load", "legs"])
+
+    def test_the_flag_is_safe_with_b2(self):
+        self.assertEqual(list(live_demo.bars_of({"phases": {"load": 50.0}}, show_legs=True)), ["load"])
 
 
 class RuleTests(unittest.TestCase):
