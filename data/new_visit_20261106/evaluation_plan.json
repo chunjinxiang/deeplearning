@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "created_utc": "2026-11-06T11:09:42.010074+00:00",
+  "session_id": "practice_visit_20261106",
+  "purpose": "New-visit paired-camera evaluation of already-trained shooting classifiers.",
+  "source_inventory_sha256": "aa230397d107571dc1580feba78e85c0ee1a6916c4b21d0cfd5858c0c7a58ba7",
+  "user_confirmed": "Mostly the same shots recorded simultaneously.",
+  "first_batch_selection": "First continuous 180 seconds of common time in each of four paired recordings. Fixed before outcome annotation or model prediction; no outcome balancing or difficulty filtering.",
+  "partition": "Entire new visit reserved for evaluation; neither camera view enters training or tuning.",
+  "pairs": [
+    {
+      "pair_id": "pair_01",
+      "jx_path": "videos/jx-camera/individual_justin_jx.MOV",
+      "jy_path": "videos/jy-camera/justinjx(angle1).MOV",
+      "jy_minus_jx_seconds": 56.51,
+      "overlap_jx_start_seconds": 0.0,
+      "overlap_jx_end_seconds": 929.62,
+      "audio_checks": [
+        {
+          "jx_start_seconds": 136.16,
+          "jy_start_seconds": 192.68,
+          "jy_minus_jx_seconds": 56.52,
+          "correlation": 0.5432232157192997
+        },
+        {
+          "jx_start_seconds": 408.49,
+          "jy_start_seconds": 465.0,
+          "jy_minus_jx_seconds": 56.51,
+          "correlation": 0.426282894753048
+        },
+        {
+          "jx_start_seconds": 680.82,
+          "jy_start_seconds": 737.33,
+          "jy_minus_jx_seconds": 56.51,
+          "correlation": 0.5098157582736219
+        }
+      ],
+      "alignment_status": "audio_alignment_and_three_sampled_visual_checks",
+      "alignment_note": "Approximate synchronization, not a measured frame-exact calibration.",
+      "review_jx_start_seconds": 0.0,
+      "review_jy_start_seconds": 56.51,
+      "review_duration_seconds": 180,
+      "review_file": "pair_01_first_common_180s.mp4"
+    },
+    {
+      "pair_id": "pair_02",
+      "jx_path": "videos/jx-camera/individual_xc_jy.MOV",
+      "jy_path": "videos/jy-camera/random(angle2).MOV",
+      "jy_minus_jx_seconds": 0.23,
+      "overlap_jx_start_seconds": 0.0,
+      "overlap_jx_end_seconds": 1103.8766666666668,
+      "audio_checks": [
+        {
+          "jx_start_seconds": 156.58,
+          "jy_start_seconds": 156.81,
+          "jy_minus_jx_seconds": 0.23,
+          "correlation": 0.4432476179872543
+        },
+        {
+          "jx_start_seconds": 469.75,
+          "jy_start_seconds": 469.97,
+          "jy_minus_jx_seconds": 0.22,
+          "correlation": 0.44098225739401553
+        },
+        {
+          "jx_start_seconds": 782.91,
+          "jy_start_seconds": 783.14,
+          "jy_minus_jx_seconds": 0.23,
+          "correlation": 0.45255941850689335
+        }
+      ],
+      "alignment_status": "audio_alignment_and_three_sampled_visual_checks",
+      "alignment_note": "Approximate synchronization, not a measured frame-exact calibration.",
+      "review_jx_start_seconds": 0.0,
+      "review_jy_start_seconds": 0.23,
+      "review_duration_seconds": 180,
+      "review_file": "pair_02_first_common_180s.mp4"
+    },
+    {
+      "pair_id": "pair_03",
+      "jx_path": "videos/jx-camera/4ppl_part1.MOV",
+      "jy_path": "videos/jy-camera/all(angle2).MOV",
+      "jy_minus_jx_seconds": 16.3,
+      "overlap_jx_start_seconds": 0.0,
+      "overlap_jx_end_seconds": 1726.0966666666666,
+      "audio_checks": [
+        {
+          "jx_start_seconds": 250.26,
+          "jy_start_seconds": 266.57,
+          "jy_minus_jx_seconds": 16.31,
+          "correlation": 0.48575146883351444
+        },
+        {
+          "jx_start_seconds": 750.78,
+          "jy_start_seconds": 767.07,
+          "jy_minus_jx_seconds": 16.29,
+          "correlation": 0.4515895303078308
+        },
+        {
+          "jx_start_seconds": 1251.3,
+          "jy_start_seconds": 1267.6,
+          "jy_minus_jx_seconds": 16.3,
+          "correlation": 0.5607370477211885
+        }
+      ],
+      "alignment_status": "audio_alignment_and_three_sampled_visual_checks",
+      "alignment_note": "Approximate synchronization, not a measured frame-exact calibration.",
+      "review_jx_start_seconds": 0.0,
+      "review_jy_start_seconds": 16.3,
+      "review_duration_seconds": 180,
+      "review_file": "pair_03_first_common_180s.mp4"
+    },
+    {
+      "pair_id": "pair_04",
+      "jx_path": "videos/jx-camera/4ppl_part2.MOV",
+      "jy_path": "videos/jy-camera/all(angle2) (2).MOV",
+      "jy_minus_jx_seconds": -2.36,
+      "overlap_jx_start_seconds": 2.36,
+      "overlap_jx_end_seconds": 1394.5966666666666,
+      "audio_checks": [
+        {
+          "jx_start_seconds": 200.42,
+          "jy_start_seconds": 198.06,
+          "jy_minus_jx_seconds": -2.36,
+          "correlation": 0.4813696614465455
+        },
+        {
+          "jx_start_seconds": 601.26,
+          "jy_start_seconds": 598.9,
+          "jy_minus_jx_seconds": -2.36,
+          "correlation": 0.4898086750496628
+        },
+        {
+          "jx_start_seconds": 1002.11,
+          "jy_start_seconds": 999.75,
+          "jy_minus_jx_seconds": -2.36,
+          "correlation": 0.29831324008045657
+        }
+      ],
+      "alignment_status": "audio_alignment_and_three_sampled_visual_checks",
+      "alignment_note": "Approximate synchronization, not a measured frame-exact calibration.",
+      "review_jx_start_seconds": 2.36,
+      "review_jy_start_seconds": 0.0,
+      "review_duration_seconds": 180,
+      "review_file": "pair_04_first_common_180s.mp4"
+    }
+  ],
+  "unpaired_sources": [
+    "videos/jx-camera/3ppl.MOV",
+    "videos/jy-camera/random.MOV"
+  ],
+  "unpaired_status": "Retained; no matching source identified. Not in first paired batch.",
+  "ground_truth": "Review complete shooting actions and endings from both cameras without outcome predictions. Assign one physical_attempt_id shared by the two views. Keep ambiguous outcomes unresolved and record review provenance.",
+  "boundary_policy": "Include attempts that begin and finish within the selected interval. Log boundary/incomplete actions separately; do not silently remove tracking failures or difficult complete attempts.",
+  "metrics": [
+    "Per-camera correct-outcome rate over all labelled complete attempts",
+    "Balanced accuracy and made/missed recall",
+    "Unknown/failed-track coverage",
+    "Paired predictions on identical physical attempts"
+  ],
+  "counting": "Report unique physical attempts and camera observations separately. Do not treat two camera views as independent shots or sessions.",
+  "generalisation": "New visit at the same court; this is not unseen-court evidence.",
+  "primary_candidate": "Combined (primary)",
+  "models": [
+    {
+      "name": "Frozen baseline",
+      "checkpoints": [
+        {
+          "seed": 17,
+          "path": "outputs/trackid_trajectory_expansion_v1/mixed_seed_17.pt",
+          "sha256": "d967eb635a41a0036316ddb5bec068c31c82d328574f990d72b8019abacac359"
+        },
+        {
+          "seed": 29,
+          "path": "outputs/trackid_trajectory_expansion_v1/mixed_seed_29.pt",
+          "sha256": "7319589461986e46f2140a901125893352b45e22d836b7cdd3522344f1605f87"
+        },
+        {
+          "seed": 43,
+          "path": "outputs/trackid_trajectory_expansion_v1/mixed_seed_43.pt",
+          "sha256": "990e0d4b8f4559f37a34ed7aed17b5b0c5931fe14ad805a7581def699ebe91f9"
+        }
+      ],
+      "seconds_before": 0.75,
+      "seconds_after": 0.75,
+      "samples": 32,
+      "decision": "Equal mean of three seed softmax probabilities, argmax."
+    },
+    {
+      "name": "Longer ending",
+      "checkpoints": [
+        {
+          "seed": 17,
+          "path": "outputs/gru_late_window_126_v1/later_seed_17.pt",
+          "sha256": "c3f4651fe97d662b8cdac6b58c465e4870f9f5ed0e2a4bee03a63db115731ff3"
+        },
+        {
+          "seed": 29,
+          "path": "outputs/gru_late_window_126_v1/later_seed_29.pt",
+          "sha256": "0e17c25d4a6e6053122bfad00902f8e577ed8e32c8ea07e99e3e05bfde8b345a"
+        },
+        {
+          "seed": 43,
+          "path": "outputs/gru_late_window_126_v1/later_seed_43.pt",
+          "sha256": "69febd0a607543a09f56497de66b657b8c09e66a4ff8381894d2406d1a30837b"
+        }
+      ],
+      "seconds_before": 0.75,
+      "seconds_after": 1.25,
+      "samples": 32,
+      "decision": "Equal mean of three seed softmax probabilities, argmax."
+    },
+    {
+      "name": "Combined (primary)",
+      "checkpoints": [
+        {
+          "seed": 17,
+          "path": "outputs/gru_combined_reflected_long_v1/combined_seed_17.pt",
+          "sha256": "d1236b174549a565e925c4742ef1ab00862285c7bedb1e833dd20add602874ce"
+        },
+        {
+          "seed": 29,
+          "path": "outputs/gru_combined_reflected_long_v1/combined_seed_29.pt",
+          "sha256": "9a5cfb23748dcc6e7ba08cb7f2413d17d1d22481c51ac92a3000a5772bcfa883"
+        },
+        {
+          "seed": 43,
+          "path": "outputs/gru_combined_reflected_long_v1/combined_seed_43.pt",
+          "sha256": "d9eccf491e209be85bdcc98d800d18752dc12fa266d0afd8bbb5fb4a5202c67f"
+        }
+      ],
+      "seconds_before": 0.75,
+      "seconds_after": 1.25,
+      "samples": 32,
+      "decision": "Equal mean of three seed softmax probabilities, argmax."
+    },
+    {
+      "name": "Expanded training (525)",
+      "checkpoints": [
+        {
+          "seed": 17,
+          "path": "outputs/trackid_outdoor_training_v1/expanded_seed_17.pt",
+          "sha256": "03bbcf7ca3bc1b6e9b3d8441460fa97a7cef22445369fec64432eae42449be8a"
+        },
+        {
+          "seed": 29,
+          "path": "outputs/trackid_outdoor_training_v1/expanded_seed_29.pt",
+          "sha256": "7e1cf2c7d1dbfabb2c4c71a503d4733a0a8c40fa27ef590338637573fc1e6f42"
+        },
+        {
+          "seed": 43,
+          "path": "outputs/trackid_outdoor_training_v1/expanded_seed_43.pt",
+          "sha256": "ee3e73353f2806d0d46144788de0391e96d51cf8754c1695f7f3ad3d1c85d64e"
+        }
+      ],
+      "seconds_before": 0.75,
+      "seconds_after": 0.75,
+      "samples": 32,
+      "decision": "Equal mean of three seed softmax probabilities, argmax."
+    }
+  ],
+  "input_comparison": "Same reviewed boundaries and per-view ball tracks for all classifiers; use each frozen temporal window. Assisted known-attempt evaluation must be separated from automatic end-to-end detection.",
+  "no_test_tuning": "No new training, threshold selection, model selection or prompt edits based on prediction correctness.",
+  "source_code_hashes": {
+    "courtvision/trajectory_classifier.py": "a2f10ff831bb42f2dec0b5a0e390e3e34910caf7848ff8cd6a060aa18c746f3f",
+    "outputs/gru_combined_reflected_long_v1/sampling.py": "dd083b921326d19ea69b3ef6d803d569763a9b1daacd8353502f109018f28dc2"
+  },
+  "review_only": "Side-by-side proxies are for annotation only. Model inputs come from separate original camera views.",
+  "status": "Prepared; labels, track extraction and classifier evaluation not yet run."
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "pair_id": "pair_01",
+    "file": "pair_01_first_common_180s.mp4",
+    "decoded_frames": 5400,
+    "nominal_fps": 30,
+    "container_average_fps": 30.005556584552696,
+    "max_frame_time_error_seconds": 2.842170943040401e-14,
+    "width": 1280,
+    "height": 360,
+    "sha256": "67caf55a143931f489baedb6deb282748811f6ca06fe9bef4c2211e8aa86afa7",
+    "purpose": "review only"
+  },
+  {
+    "pair_id": "pair_02",
+    "file": "pair_02_first_common_180s.mp4",
+    "decoded_frames": 5400,
+    "nominal_fps": 30,
+    "container_average_fps": 30.005556584552696,
+    "max_frame_time_error_seconds": 2.842170943040401e-14,
+    "width": 1280,
+    "height": 360,
+    "sha256": "87ea777cb43826154ebb30268cece96121023b318d2b87073aad63f556c01595",
+    "purpose": "review only"
+  },
+  {
+    "pair_id": "pair_03",
+    "file": "pair_03_first_common_180s.mp4",
+    "decoded_frames": 5400,
+    "nominal_fps": 30,
+    "container_average_fps": 30.005556584552696,
+    "max_frame_time_error_seconds": 2.842170943040401e-14,
+    "width": 1280,
+    "height": 360,
+    "sha256": "edaa57fb573d97851be3fec039b7d4959c37fa2533ab0a9cf4c516e277a3ebd4",
+    "purpose": "review only"
+  },
+  {
+    "pair_id": "pair_04",
+    "file": "pair_04_first_common_180s.mp4",
+    "decoded_frames": 5400,
+    "nominal_fps": 30,
+    "container_average_fps": 30.005556584552696,
+    "max_frame_time_error_seconds": 2.842170943040401e-14,
+    "width": 1280,
+    "height": 360,
+    "sha256": "333fdca1f18197535848e650abd0617d1322bf4f80c3f77664e150f4b0861d48",
+    "purpose": "review only"
+  }
+]

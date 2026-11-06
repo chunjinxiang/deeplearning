@@ -1,0 +1,138 @@
+[
+  {
+    "pair_id": "pair_01",
+    "jx_path": "videos/jx-camera/individual_justin_jx.MOV",
+    "jy_path": "videos/jy-camera/justinjx(angle1).MOV",
+    "jy_minus_jx_seconds": 56.51,
+    "overlap_jx_start_seconds": 0.0,
+    "overlap_jx_end_seconds": 929.62,
+    "audio_checks": [
+      {
+        "jx_start_seconds": 136.16,
+        "jy_start_seconds": 192.68,
+        "jy_minus_jx_seconds": 56.52,
+        "correlation": 0.5432232157192997
+      },
+      {
+        "jx_start_seconds": 408.49,
+        "jy_start_seconds": 465.0,
+        "jy_minus_jx_seconds": 56.51,
+        "correlation": 0.426282894753048
+      },
+      {
+        "jx_start_seconds": 680.82,
+        "jy_start_seconds": 737.33,
+        "jy_minus_jx_seconds": 56.51,
+        "correlation": 0.5098157582736219
+      }
+    ],
+    "alignment_status": "audio_alignment_and_three_sampled_visual_checks",
+    "alignment_note": "Approximate synchronization, not a measured frame-exact calibration.",
+    "review_jx_start_seconds": 0.0,
+    "review_jy_start_seconds": 56.51,
+    "review_duration_seconds": 180,
+    "review_file": "pair_01_first_common_180s.mp4"
+  },
+  {
+    "pair_id": "pair_02",
+    "jx_path": "videos/jx-camera/individual_xc_jy.MOV",
+    "jy_path": "videos/jy-camera/random(angle2).MOV",
+    "jy_minus_jx_seconds": 0.23,
+    "overlap_jx_start_seconds": 0.0,
+    "overlap_jx_end_seconds": 1103.8766666666668,
+    "audio_checks": [
+      {
+        "jx_start_seconds": 156.58,
+        "jy_start_seconds": 156.81,
+        "jy_minus_jx_seconds": 0.23,
+        "correlation": 0.4432476179872543
+      },
+      {
+        "jx_start_seconds": 469.75,
+        "jy_start_seconds": 469.97,
+        "jy_minus_jx_seconds": 0.22,
+        "correlation": 0.44098225739401553
+      },
+      {
+        "jx_start_seconds": 782.91,
+        "jy_start_seconds": 783.14,
+        "jy_minus_jx_seconds": 0.23,
+        "correlation": 0.45255941850689335
+      }
+    ],
+    "alignment_status": "audio_alignment_and_three_sampled_visual_checks",
+    "alignment_note": "Approximate synchronization, not a measured frame-exact calibration.",
+    "review_jx_start_seconds": 0.0,
+    "review_jy_start_seconds": 0.23,
+    "review_duration_seconds": 180,
+    "review_file": "pair_02_first_common_180s.mp4"
+  },
+  {
+    "pair_id": "pair_03",
+    "jx_path": "videos/jx-camera/4ppl_part1.MOV",
+    "jy_path": "videos/jy-camera/all(angle2).MOV",
+    "jy_minus_jx_seconds": 16.3,
+    "overlap_jx_start_seconds": 0.0,
+    "overlap_jx_end_seconds": 1726.0966666666666,
+    "audio_checks": [
+      {
+        "jx_start_seconds": 250.26,
+        "jy_start_seconds": 266.57,
+        "jy_minus_jx_seconds": 16.31,
+        "correlation": 0.48575146883351444
+      },
+      {
+        "jx_start_seconds": 750.78,
+        "jy_start_seconds": 767.07,
+        "jy_minus_jx_seconds": 16.29,
+        "correlation": 0.4515895303078308
+      },
+      {
+        "jx_start_seconds": 1251.3,
+        "jy_start_seconds": 1267.6,
+        "jy_minus_jx_seconds": 16.3,
+        "correlation": 0.5607370477211885
+      }
+    ],
+    "alignment_status": "audio_alignment_and_three_sampled_visual_checks",
+    "alignment_note": "Approximate synchronization, not a measured frame-exact calibration.",
+    "review_jx_start_seconds": 0.0,
+    "review_jy_start_seconds": 16.3,
+    "review_duration_seconds": 180,
+    "review_file": "pair_03_first_common_180s.mp4"
+  },
+  {
+    "pair_id": "pair_04",
+    "jx_path": "videos/jx-camera/4ppl_part2.MOV",
+    "jy_path": "videos/jy-camera/all(angle2) (2).MOV",
+    "jy_minus_jx_seconds": -2.36,
+    "overlap_jx_start_seconds": 2.36,
+    "overlap_jx_end_seconds": 1394.5966666666666,
+    "audio_checks": [
+      {
+        "jx_start_seconds": 200.42,
+        "jy_start_seconds": 198.06,
+        "jy_minus_jx_seconds": -2.36,
+        "correlation": 0.4813696614465455
+      },
+      {
+        "jx_start_seconds": 601.26,
+        "jy_start_seconds": 598.9,
+        "jy_minus_jx_seconds": -2.36,
+        "correlation": 0.4898086750496628
+      },
+      {
+        "jx_start_seconds": 1002.11,
+        "jy_start_seconds": 999.75,
+        "jy_minus_jx_seconds": -2.36,
+        "correlation": 0.29831324008045657
+      }
+    ],
+    "alignment_status": "audio_alignment_and_three_sampled_visual_checks",
+    "alignment_note": "Approximate synchronization, not a measured frame-exact calibration.",
+    "review_jx_start_seconds": 2.36,
+    "review_jy_start_seconds": 0.0,
+    "review_duration_seconds": 180,
+    "review_file": "pair_04_first_common_180s.mp4"
+  }
+]
