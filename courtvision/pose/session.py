@@ -14,12 +14,15 @@ data/raw/session_20261106/local_ids.json. The videos are only read.
    has to see who is shooting, so the sheet stays local.
 4. ``poses``: every frame of every candidate window, for Accurate and for the distilled Lite. All people are saved, as the
    shooter isn't labelled yet.
-5. ``phone-b``: everything for phone B in one command, once its files are in videos/session_20261106/B/.
+5. ``ball``: a labelling aid, not a result. A stock COCO detector looks for the ball around each candidate's release, and the
+   review table is sorted so that likely attempts come first. Nothing is deleted: candidates of one person within 1.5 s stay as
+   rows, marked ``merged_into``.
+6. ``phone-b``: everything for phone B in one command, once its files are in videos/session_20261106/B/.
 
 Shot IDs are <recording>-<release frame>-<n>, with n by box position. A re-run keeps existing rows and the owner's columns and
 only adds new rows, so the IDs are stable.
 
-Usage: python -m courtvision.pose.session register [--phone A] | candidates | sheet | poses [--models accurate lite] | phone-b
+Usage: python -m courtvision.pose.session register [--phone A] | candidates | sheet | poses [--models accurate lite] | ball | phone-b
 """
 import argparse
 import html
@@ -52,6 +55,7 @@ SCAN = OUT / "scan"
 SHEET = OUT / "review"
 POSES = OUT / "poses"
 SYNC_FRAMES = OUT / "sync"
+BALLS = OUT / "balls"
 MANIFEST_COLUMNS = ["file", "phone", "recording", "duration_s", "resolution", "fps", "frames", "sha256", "recorded_utc"]
 SHOT_COLUMNS = ["shot_id", "recording", "phone", "release_frame", "release_s", "window_start", "window_end", "track", "side", "peak_rise",
                 "x1", "y1", "x2", "y2"]
@@ -63,6 +67,17 @@ TILE_HEIGHT = 240
 # brief, and its rise is below the shot rule's: the point is to catch what that rule missed.
 RAISED_PEOPLE, RAISED_RISE, RAISED_MIN_S, RAISED_BRIDGE_S = 2, 0.05, 0.3, 1.0
 POSE_MODELS = {"accurate": (extract.DEFAULT_MODEL, extract.IMGSZ), "lite": ("distill-own-trackid-960", 960)}
+BALL_MODEL, BALL_CLASS, BALL_CONF, BALL_IMGSZ = "yolo11x", 32, 0.10, 1280     # COCO "sports ball"
+BALL_SPAN_S = (-0.5, 1.0)      # frames looked at, from release
+NEAR_S = (-0.4, 0.2)           # the ball must be within reach of a hand in this span around release ...
+RISE_S = 1.0                   # ... and above the head, away from the hands, within this long after release
+REACH = 0.5                    # box heights from a wrist
+LIKENESS_S = 0.2               # shot-likeness uses the best frame this close to release
+FULL_WRIST_RISE = 0.3          # wrist this many box heights above the nose counts as fully raised
+MIN_JOINT_CONF = 0.3
+BALL_COLUMNS = ["ball_near", "ball_rises", "ball_conf", "ball_attempt", "shot_likeness", "merged_into", "review_order"]
+ARMS = {"left": (5, 7, 9), "right": (6, 8, 10)}      # COCO shoulder, elbow, wrist
+CHECK_SEED, CHECK_COUNT = 0, 10
 AUDIO_RATE, ENVELOPE_RATE, FINE_RATE = 16000, 500, 4000    # samples per second
 HEAD_S, CHECK_EVERY_S, CHECK_S, CHECK_SEARCH_S = 60, 120, 20, 2.0
 MIN_STRENGTH = 1.5             # correlation peak over the next peak, outside +/- 0.2 s
@@ -400,6 +415,204 @@ def extract_poses(names=tuple(POSE_MODELS), phone="A"):
     return write_pose_index()
 
 
+# ---------------------------------------------------------------- the ball, as a labelling aid
+
+def ball_frames(table, fps, n_frames):
+    """The frames to look at for a recording's candidates, sorted."""
+    first, last = (round(seconds * fps) for seconds in BALL_SPAN_S)
+    frames = set()
+    for release in table.release_frame:
+        frames.update(range(max(0, release + first), min(n_frames, release + last + 1)))
+    return sorted(frames)
+
+
+def detect_balls(recording, frames, model, log_every=5000):
+    """Ball boxes and scores of the given frames, read in order and cached per recording."""
+    path = BALLS / f"{recording}.npz"
+    if path.is_file():
+        return path
+    wanted, capture, frame, batch, rows, started = set(frames), cv2.VideoCapture(str(video_of(recording))), 0, [], [], time.perf_counter()
+
+    def flush():
+        if batch:
+            results = model.predict([image for _, image in batch], imgsz=BALL_IMGSZ, conf=BALL_CONF, classes=[BALL_CLASS], device="cuda:0", verbose=False)
+            for (number, _), result in zip(batch, results):
+                rows.append((number, result.boxes.xyxy.cpu().numpy().astype(np.float32), result.boxes.conf.cpu().numpy().astype(np.float32)))
+            batch.clear()
+
+    while frame <= frames[-1] and capture.grab():
+        if frame in wanted:
+            ok, image = capture.retrieve()
+            if ok:
+                batch.append((frame, image))
+            if len(batch) == extract.BATCH:
+                flush()
+                if len(rows) % log_every < extract.BATCH:
+                    log(f"{recording}: {len(rows)} of {len(wanted)} frames, {time.perf_counter() - started:.0f} s")
+        frame += 1
+    flush()
+    capture.release()
+    BALLS.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(path, frames=np.array([row[0] for row in rows], int), counts=np.array([len(row[1]) for row in rows], int),
+                        boxes=np.concatenate([row[1] for row in rows]) if rows else np.zeros((0, 4), np.float32),
+                        scores=np.concatenate([row[2] for row in rows]) if rows else np.zeros(0, np.float32))
+    return path
+
+
+def load_balls(path):
+    """{frame: (centres [n, 2], scores [n])}."""
+    data = np.load(path)
+    edges = np.concatenate([[0], np.cumsum(data["counts"])])
+    centres = (data["boxes"][:, :2] + data["boxes"][:, 2:]) / 2
+    return {int(frame): (centres[a:b], data["scores"][a:b]) for frame, a, b in zip(data["frames"], edges, edges[1:]) if b > a}
+
+
+def person_track(frames, detections, box, release_frame):
+    """The candidate's person in a pose window: the track overlapping the candidate's box most at release, or None."""
+    best, best_overlap = None, 0.0
+    for track in extract.track_people(list(frames), detections):
+        at = np.flatnonzero(track["frames"] == release_frame)
+        if len(at):
+            overlap = float(extract.box_iou(np.array([box], float), track["boxes"][at])[0, 0])
+            if overlap > best_overlap:
+                best, best_overlap = track, overlap
+    return best
+
+
+def wrists_at(track, index):
+    """Wrists of a track frame that were seen: [w, 2]."""
+    points = track["keypoints"][index, [9, 10]]
+    return points[points[:, 2] >= MIN_JOINT_CONF, :2]
+
+
+def ball_check(track, release_frame, fps, balls):
+    """(near, rises, best score): is a ball within reach of the hands around release, and does a ball then go above the head?"""
+    near, rises, score = False, False, 0.0
+    for index, frame in enumerate(track["frames"].astype(int)):
+        if frame not in balls:
+            continue
+        seconds = (frame - release_frame) / fps
+        centres, scores = balls[frame]
+        height = float(track["boxes"][index, 3] - track["boxes"][index, 1])
+        wrists = wrists_at(track, index)
+        distance = np.linalg.norm(centres[:, None] - wrists[None], axis=2).min(axis=1) if len(wrists) else np.full(len(centres), np.inf)
+        if NEAR_S[0] <= seconds <= NEAR_S[1] and (distance <= REACH * height).any():
+            near = True
+            score = max(score, float(scores[distance <= REACH * height].max()))
+        if 0 < seconds <= RISE_S:
+            above = (centres[:, 1] < track["boxes"][index, 1]) & (distance > REACH * height)
+            if above.any():
+                rises = True
+                score = max(score, float(scores[above].max()))
+    return near, rises, score
+
+
+def shot_likeness(track, release_frame, fps, side):
+    """0 to 1: the best frame near release, as the mean of wrist above the head and elbow straightness on the candidate's arm."""
+    shoulder_joint, elbow_joint, wrist_joint = ARMS[side]
+    best = 0.0
+    for index in np.flatnonzero(np.abs(track["frames"] - release_frame) / fps <= LIKENESS_S):
+        points = track["keypoints"][index]
+        if min(points[[0, shoulder_joint, elbow_joint, wrist_joint], 2]) < MIN_JOINT_CONF:
+            continue
+        height = float(track["boxes"][index, 3] - track["boxes"][index, 1])
+        raised = np.clip((points[0, 1] - points[wrist_joint, 1]) / height / FULL_WRIST_RISE, 0.0, 1.0)
+        upper, lower = points[shoulder_joint, :2] - points[elbow_joint, :2], points[wrist_joint, :2] - points[elbow_joint, :2]
+        cosine = float(upper @ lower / max(np.linalg.norm(upper) * np.linalg.norm(lower), 1e-9))
+        straight = np.clip((np.degrees(np.arccos(np.clip(cosine, -1.0, 1.0))) - 90.0) / 90.0, 0.0, 1.0)
+        best = max(best, float(raised + straight) / 2)
+    return best
+
+
+def same_person(track, frame, box):
+    """Is ``box`` at ``frame`` the person of this track?"""
+    at = np.flatnonzero(track["frames"] == frame)
+    return bool(len(at)) and float(extract.box_iou(np.array([box], float), track["boxes"][at])[0, 0]) >= JOIN_IOU
+
+
+def merged_into(shots, tracks, within=shot_detect.MERGE_S):
+    """{shot_id: the shot it merges into}: same person within ``within`` seconds, in one recording. The highest rise stays.
+    ``shots``: rows with shot_id, release_s, release_frame, peak_rise, x1...y2; ``tracks``: {shot_id: track or None}."""
+    kept, merged = [], {}
+    for shot in sorted(shots, key=lambda row: -row["peak_rise"]):
+        box = [shot["x1"], shot["y1"], shot["x2"], shot["y2"]]
+        twin = next((other for other in kept if abs(other["release_s"] - shot["release_s"]) < within and tracks[other["shot_id"]] is not None
+                     and same_person(tracks[other["shot_id"]], shot["release_frame"], box)), None)
+        if twin is None:
+            kept.append(shot)
+        else:
+            merged[shot["shot_id"]] = twin["shot_id"]
+    return merged
+
+
+def sort_review(review):
+    """Solo videos first, then ball attempts, then not merged, then the most shot-like pose. Every row stays."""
+    order = review.assign(_group=~review.recording.str.startswith("individual"), _ball=review.ball_attempt != "Y", _merged=review.merged_into.notna())
+    order = order.sort_values(["_group", "_ball", "_merged", "shot_likeness", "shot_id"], ascending=[True, True, True, False, True], kind="stable")
+    return order.drop(columns=["_group", "_ball", "_merged"]).assign(review_order=lambda table: range(1, len(table) + 1)).reset_index(drop=True)
+
+
+def order_review():
+    """Run the ball detector where needed, apply the rule, and sort the review table."""
+    review, model, found = load_review().drop(columns=BALL_COLUMNS, errors="ignore"), None, {}
+    videos = {video.recording: video for video in phone_a().itertuples()}
+    for recording, table in review.groupby("recording", sort=False):
+        video, started = videos[recording], time.perf_counter()
+        if not (BALLS / f"{recording}.npz").is_file():
+            model = model or extract.load_model(BALL_MODEL)
+        balls = load_balls(detect_balls(recording, ball_frames(table, video.fps, video.frames), model))
+        tracks = {}
+        for shot in table.itertuples():
+            frames, detections = load_window(POSES / "accurate" / "A" / f"{shot.shot_id}.npz")
+            tracks[shot.shot_id] = person_track(frames.astype(float), detections, [shot.x1, shot.y1, shot.x2, shot.y2], shot.release_frame)
+        merged = merged_into(table.to_dict("records"), tracks)
+        for shot in table.itertuples():
+            track = tracks[shot.shot_id]
+            near, rises, score = ball_check(track, shot.release_frame, video.fps, balls) if track is not None else (False, False, 0.0)
+            likeness = shot_likeness(track, shot.release_frame, video.fps, shot.side) if track is not None else 0.0
+            found[shot.shot_id] = {"ball_near": "Y" if near else "N", "ball_rises": "Y" if rises else "N", "ball_conf": round(score, 3),
+                                   "ball_attempt": "Y" if near and rises else "N", "shot_likeness": round(likeness, 3), "merged_into": merged.get(shot.shot_id)}
+        log(f"{recording}: {sum(row['ball_attempt'] == 'Y' for row in (found[s] for s in table.shot_id))} of {len(table)} Y, "
+            f"{len(merged)} merged, {len(balls)} frames with a ball, {time.perf_counter() - started:.0f} s")
+    added = pd.DataFrame([found[shot_id] for shot_id in review.shot_id])
+    write_table(sort_review(pd.concat([review, added], axis=1)), REVIEW_CSV)
+
+
+def strip_row(shot):
+    merged = f"<br>merged into {html.escape(shot.merged_into)}" if isinstance(shot.merged_into, str) else ""
+    return (f"<tr><td>{shot.review_order}</td><td><code>{html.escape(shot.shot_id)}</code><br>{clock(shot.release_s)}<br>ball near {shot.ball_near}, rises {shot.ball_rises}<br>"
+            f"shot-likeness {shot.shot_likeness}{merged}</td><td><img loading='lazy' src='strips/{html.escape(shot.shot_id)}.jpg' alt='{html.escape(shot.shot_id)}'></td></tr>")
+
+
+def write_labelling_sheet():
+    """The review table in its sorted order, one section per group. A labelling aid: Y and N are not results."""
+    review, parts = load_review(), []
+    solo = review.recording.str.startswith("individual")
+    for title, chosen in (("Solo videos, ball attempts", solo & (review.ball_attempt == "Y")), ("Solo videos, no ball attempt found", solo & (review.ball_attempt != "Y")),
+                          ("Group videos, ball attempts", ~solo & (review.ball_attempt == "Y")), ("Group videos, no ball attempt found", ~solo & (review.ball_attempt != "Y"))):
+        rows = "".join(strip_row(shot) for shot in review[chosen].itertuples())
+        parts.append(f"<h2>{title} ({int(chosen.sum())})</h2><table><tr><th>Order</th><th>Shot</th><th>Load, release, follow-through</th></tr>{rows}</table>")
+    (SHEET / "labelling.html").write_text(page(f"{SESSION}: labelling order", "<p>This order is only an aid. N doesn't mean no shot, and nothing was removed.</p>" + "".join(parts)), encoding="utf-8")
+
+
+def write_filter_check():
+    """10 random Y and 10 random N, for the owner to check the filter, as a local page and a picture of each group."""
+    review, parts = load_review(), []
+    for label in ("Y", "N"):
+        table = review[review.ball_attempt == label]
+        picked = table.sample(min(CHECK_COUNT, len(table)), random_state=CHECK_SEED).sort_values("shot_id")
+        parts.append(f"<h2>ball_attempt {label}</h2><table><tr><th>Order</th><th>Shot</th><th>Load, release, follow-through</th></tr>{''.join(strip_row(s) for s in picked.itertuples())}</table>")
+        tiles = [cv2.imread(str(SHEET / "strips" / f"{shot_id}.jpg")) for shot_id in picked.shot_id]
+        width = max(image.shape[1] for image in tiles)
+        rows = []
+        for shot_id, image in zip(picked.shot_id, tiles):
+            image = cv2.copyMakeBorder(image, 22, 2, 0, width - image.shape[1], cv2.BORDER_CONSTANT, value=(30, 30, 30))
+            cv2.putText(image, shot_id, (6, 16), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (240, 240, 240), 1, cv2.LINE_AA)
+            rows.append(image)
+        cv2.imwrite(str(SHEET / f"filter_check_{label}.jpg"), np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 85])
+    (SHEET / "filter_check.html").write_text(page(f"{SESSION}: filter check", "".join(parts)), encoding="utf-8")
+
+
 # ---------------------------------------------------------------- phone B
 
 def read_audio(path, start=0.0, seconds=None, rate=AUDIO_RATE):
@@ -546,7 +759,7 @@ def phone_b():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["register", "candidates", "sheet", "poses", "phone-b"])
+    parser.add_argument("command", choices=["register", "candidates", "sheet", "poses", "ball", "phone-b"])
     parser.add_argument("--phone", default="A")
     parser.add_argument("--models", nargs="+", default=list(POSE_MODELS), choices=list(POSE_MODELS))
     args = parser.parse_args()
@@ -558,6 +771,10 @@ def main():
         write_sheet()
     elif args.command == "poses":
         extract_poses(tuple(args.models), args.phone)
+    elif args.command == "ball":
+        order_review()
+        write_labelling_sheet()
+        write_filter_check()
     else:
         sys.exit(phone_b())
 

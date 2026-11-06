@@ -288,5 +288,92 @@ class PhoneBTests(unittest.TestCase):
         self.assertIn("No phone B files", said.call_args[0][0])
 
 
+class BallTests(unittest.TestCase):
+    FPS = 30.0
+
+    def track(self, frames=range(0, 61), wrist=(500.0, 300.0), nose=(500.0, 340.0), box=(450.0, 300.0, 550.0, 700.0)):
+        """A person with a raised wrist, 400 px tall, in every frame. Release is frame 30."""
+        count = len(frames)
+        keypoints = np.zeros((count, 17, 3))
+        keypoints[..., 2] = 1.0
+        keypoints[:, 0, :2] = nose
+        keypoints[:, [9, 10], :2] = wrist
+        keypoints[:, 6, :2] = (500.0, 400.0)
+        keypoints[:, 8, :2] = (500.0, 350.0)
+        return {"frames": np.array(list(frames), float), "boxes": np.tile(np.array(box, float), (count, 1)), "keypoints": keypoints}
+
+    @staticmethod
+    def balls(path):
+        """{frame: (centres, scores)} from {frame: (x, y)}."""
+        return {frame: (np.array([point], float), np.array([0.6])) for frame, point in path.items()}
+
+    def test_a_ball_leaving_the_hand_and_rising_is_an_attempt(self):
+        path = {30: (500, 300), 36: (520, 200), 42: (540, 100)}
+        near, rises, score = session.ball_check(self.track(), 30, self.FPS, self.balls(path))
+        self.assertTrue(near and rises)
+        self.assertAlmostEqual(score, 0.6)
+
+    def test_a_ball_held_overhead_does_not_rise(self):
+        near, rises, _ = session.ball_check(self.track(wrist=(500.0, 280.0)), 30, self.FPS, self.balls({30: (500, 270), 40: (500, 270)}))
+        self.assertTrue(near)
+        self.assertFalse(rises)
+
+    def test_a_ball_far_from_the_hands_at_release_is_not_near(self):
+        near, rises, _ = session.ball_check(self.track(), 30, self.FPS, self.balls({30: (1500, 300), 40: (1500, 100)}))
+        self.assertFalse(near)
+        self.assertTrue(rises)
+
+    def test_no_ball_is_no_attempt(self):
+        self.assertEqual(session.ball_check(self.track(), 30, self.FPS, {}), (False, False, 0.0))
+
+    def test_a_ball_above_the_head_too_late_does_not_count(self):
+        self.assertFalse(session.ball_check(self.track(frames=range(0, 90)), 30, self.FPS, self.balls({65: (900, 100)}))[1])
+
+    def test_a_raised_straight_arm_is_more_shot_like_than_a_low_bent_one(self):
+        high = session.shot_likeness(self.track(), 30, self.FPS, "right")
+        low = self.track(wrist=(450.0, 350.0))
+        self.assertGreater(high, session.shot_likeness(low, 30, self.FPS, "right"))
+        self.assertLessEqual(high, 1.0)
+
+    def test_unseen_joints_give_zero_shot_likeness(self):
+        track = self.track()
+        track["keypoints"][..., 2] = 0.0
+        self.assertEqual(session.shot_likeness(track, 30, self.FPS, "right"), 0.0)
+
+    def test_the_candidate_is_linked_to_the_track_on_its_box(self):
+        boxes = [np.array([[100.0, 100.0, 200.0, 400.0], [900.0, 100.0, 1000.0, 400.0]]) for _ in range(5)]
+        detections = [(box, np.zeros((2, 17, 3))) for box in boxes]
+        track = session.person_track(np.arange(5.0), detections, [905, 100, 1000, 400], 2)
+        self.assertEqual(track["boxes"][0, 0], 900.0)
+        self.assertIsNone(session.person_track(np.arange(5.0), detections, [1500, 100, 1600, 400], 2))
+
+    def row(self, shot_id, seconds, x, rise):
+        return {"shot_id": shot_id, "release_s": seconds, "release_frame": round(seconds * 30), "peak_rise": rise, "x1": x, "y1": 300.0, "x2": x + 100, "y2": 700.0}
+
+    def test_one_person_within_the_limit_is_merged_into_the_highest_rise(self):
+        tracks = {"a": self.track(), "b": self.track()}
+        merged = session.merged_into([self.row("a", 0.5, 450.0, 0.2), self.row("b", 1.0, 450.0, 0.4)], tracks)
+        self.assertEqual(merged, {"a": "b"})
+
+    def test_two_people_at_one_moment_are_not_merged(self):
+        tracks = {"a": self.track(), "b": self.track(box=(900.0, 300.0, 1000.0, 700.0))}
+        self.assertEqual(session.merged_into([self.row("a", 1.0, 450.0, 0.2), self.row("b", 1.0, 900.0, 0.4)], tracks), {})
+
+    def test_sorting_keeps_every_row_in_the_asked_order(self):
+        review = pd.DataFrame({"shot_id": list("abcdef"), "recording": ["4ppl_part1", "individual_1", "individual_1", "individual_2", "individual_1", "3ppl"],
+                               "ball_attempt": ["Y", "N", "Y", "Y", "Y", "N"], "merged_into": [None, None, None, None, "c", None],
+                               "shot_likeness": [0.9, 0.9, 0.2, 0.8, 0.95, 0.1], "review_order": [0] * 6})
+        ordered = session.sort_review(review)
+        self.assertEqual(list(ordered.shot_id), ["d", "c", "e", "b", "a", "f"])
+        self.assertEqual(list(ordered.review_order), [1, 2, 3, 4, 5, 6])
+        self.assertEqual(len(ordered), len(review))
+
+    def test_only_the_frames_around_release_are_read(self):
+        frames = session.ball_frames(pd.DataFrame({"release_frame": [10, 500]}), 30.0, 510)
+        self.assertEqual((frames[0], frames[-1]), (0, 509))
+        self.assertIn(40, frames)
+        self.assertNotIn(41, frames)
+
+
 if __name__ == "__main__":
     unittest.main()
