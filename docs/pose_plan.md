@@ -301,6 +301,29 @@ automatic recall, FPS); jitter.
 - `basket_S6T7_post` moves to validation, so L2 sees 6 Indoor clips where task 12's Lite saw 7.
 - One seed. The Drone clip is short, and one 21-shot clip is a small replay test.
 
+## Task 10i: pre-registration, V3-early with geometric augmentation (7 Nov, before any training)
+
+**Question.** V3-early's real windows got only keypoint noise and joint dropout, with phone A and B as real view pairs. It landed 0.043 below the same scoring frozen on SPL. With a few hundred real shots, fine-tuning may be overfitting. Does geometric augmentation on the real footage help? Time box 8 h. No score is computed on the 6 Nov session or the online videos.
+
+**V3-aug** is exactly V3-early: same data, losses, layers (input embedding and blocks 1-2 trainable), settings and Accurate poses, and the same scoring, block 1 upper tokens, so no new search over scorings. The only change is geometric augmentation on the real training windows, before noise and dropout:
+
+| Change | Setting, fixed now and not tuned |
+|---|---|
+| Rotation | uniform +-10 degrees, about mid-hip at release |
+| Scale | uniform +-10% |
+| Time jitter | whole frames, -2 to +2, with edge frames repeated |
+| Mirror | `preprocess.mirror` on the normalised window, probability 0.5 |
+
+All four are drawn once per shot, and both phones of a pair get the same draw, so a pair stays a real view change. SPL windows, the held-out validation windows and the PCA's real windows aren't augmented. Geometry has its own random stream, so batches, masks and noise match V3-early's.
+
+**Two things the settings can't do, stated before any result.**
+- **Mirroring:** windows are already normalised so the shooting hand is on one side. Mirroring the image and swapping the hand gives back the same window, so the mirror is applied after normalisation. Half the real windows then show the shooting arm on the other side, which scoring never sees.
+- **Scale has no effect here.** MotionBERT's `crop` input rescales each window to its own box: a scale of 1.1 changes the input by 0.0000002, against 0.28 for a 10-degree rotation. Scale stays in the code as specified.
+
+**Runs and evaluation.** Folds 0 and 1 (test players P0001 and P0002), chosen before any per-player number was looked at, plus a final model on all SPL players for the online test. One seed. SPL and the view-shift test only, reported as a 2-player check, next to V3-early and frozen block 1 on the same 2 players.
+
+**Rule.** V3-aug joins the online test if its SPL random-camera AUC over non-knee faults is not more than 0.03 below block 1's on the same 2 players. A 2-player mean against the 5-player bar of 0.745 would mostly show which players were picked, so that bar is reported and doesn't decide. If V3-aug joins, it is a fifth candidate under "One rule for all candidates", and the report states how many were compared, 4 or 5. Its 0-100 mapping then rests on 2 players, as only 2 fold models exist, and is reported as such.
+
 ## Remaining tasks (in order)
 
 Decision after task 9: all deep models so far learned without seeing a fault, and better features
@@ -333,6 +356,7 @@ Remaining pose tasks (after the final modelling decision):
 10h. Last attempts at a deep scorer that beats A, time box 1.5 days, see "Task 10h: pre-registration" above. Done before the freeze: no default
     change, candidates recorded in "Task 10h result, before the freeze" below; the online and session tests come after the freeze, by
     "One rule for all candidates".
+10i. V3-early with geometric augmentation, time box 8 h, see "Task 10i: pre-registration" above.
 12. Distil yolo11x-pose into a fine-tuned yolo11n-pose for the Lite live model. Done: the student with
     TrackID3x3 frames qualifies and is now Lite, see "Task 12 result" below.
 12b. Online test videos: public free-throw videos of new adult shooters as a locked test set, see "Online test videos" above. Pre-registered 6 Nov;
