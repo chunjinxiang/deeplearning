@@ -1,0 +1,33 @@
+{
+  "strategies": [
+    "original",
+    "nearest_measured",
+    "bounded_linear"
+  ],
+  "maximum_bracket_gap_ticks": 6,
+  "time_grid_hz": 30,
+  "dense_input_rule": "If median processed tick gap is 1, preserve the original features and gate exactly.",
+  "sparse_rule": "Fill only ticks not processed by the camera replay. Both immediate processed neighbours must have measured ball positions.",
+  "nearest": "Use the nearer measured endpoint and its actual timestamp; ties select the earlier endpoint.",
+  "linear": "Interpolate between both measured endpoints; estimated positions have observed=0.",
+  "gate": "Require six unique contributing measured frames and measured evidence before and after the unchanged anchor.",
+  "fixed_components": "Frozen GRU, normalization, anchor, proposal windows, detector/tracker and matching unchanged.",
+  "input_hashes": {
+    "live-demo\\assets\\combined\\sampling.py": "dd083b921326d19ea69b3ef6d803d569763a9b1daacd8353502f109018f28dc2",
+    "live-demo\\assets\\courtvision\\trajectory_classifier.py": "a2f10ff831bb42f2dec0b5a0e390e3e34910caf7848ff8cd6a060aa18c746f3f",
+    "live-demo\\assets\\practice_camera_a.json": "b0e50da4a28bbc8f39d7935752f35307cec60a4e5bb5f5f72c488589b9db6f25",
+    "live-demo\\engine.py": "510c6160f0b6ab5486c6275a0c3aea060f7e1d4819f668bc5cd65f1d73e3e693",
+    "live-demo\\assets\\combined\\combined_seed_17.pt": "d1236b174549a565e925c4742ef1ab00862285c7bedb1e833dd20add602874ce",
+    "live-demo\\assets\\combined\\combined_seed_29.pt": "9a5cfb23748dcc6e7ba08cb7f2413d17d1d22481c51ac92a3000a5772bcfa883",
+    "live-demo\\assets\\combined\\combined_seed_43.pt": "d9eccf491e209be85bdcc98d800d18752dc12fa266d0afd8bbb5fb4a5202c67f",
+    "outputs\\live_development_replay_v1\\all_frames_events.json": "2138e5e911c6bf75fe7d7f52b7b4c714dd523163bb5279bebb72ff6e2d6ff302",
+    "outputs\\live_development_replay_v1\\all_frames_timeline.json": "cc2cb1262cc13fb2d14a485bfaed7f5e97938ad35a8fbc8418cd508600321f04",
+    "outputs\\live_development_replay_v1\\every_3_ticks_events.json": "683f3b2a30979741ebb7790b5936d64a2b50aba2d70baa8ee1eb024f14bcd468",
+    "outputs\\live_development_replay_v1\\every_3_ticks_timeline.json": "4b87cf2edb92394ca5470bf1a53303475d3e7b8436fca42c71ae437c026cac89",
+    "outputs\\live_development_replay_v1\\every_6_ticks_events.json": "bfd9863540578cf0a24164879c2adfa15bd4d003d99cf49dc8b80f4c8d774814",
+    "outputs\\live_development_replay_v1\\every_6_ticks_timeline.json": "c79f3ddbc5e96b7424d92ec9c09b14feda40ef1e716435a19b2bdeabf06ec93f",
+    "outputs\\live_development_replay_v1\\matched_attempts.csv": "7e14225b7e922781ebc30f916bc2d1104ea2703686e0b9aba073ecaf8f89e5f7",
+    "outputs\\live_development_replay_v1\\summary.csv": "f0cd12a20e17b4872481fcdf7f9447d2046abaadf9ac9ab7e3b3fd580bb7cd13"
+  },
+  "scope": "Development experiments on cached automatic proposals, not independent or Mac live tests."
+}

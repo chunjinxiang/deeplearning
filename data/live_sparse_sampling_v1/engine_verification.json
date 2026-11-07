@@ -1,0 +1,31 @@
+{
+  "modes": [
+    {
+      "mode": "all_frames",
+      "proposals_verified": 44,
+      "same_windows_and_tracks": true,
+      "candidate_decisions_match": true
+    },
+    {
+      "mode": "every_3_ticks",
+      "proposals_verified": 44,
+      "same_windows_and_tracks": true,
+      "candidate_decisions_match": true
+    },
+    {
+      "mode": "every_6_ticks",
+      "proposals_verified": 31,
+      "same_windows_and_tracks": true,
+      "candidate_decisions_match": true
+    }
+  ],
+  "missing_ball_gap_preserved": true,
+  "long_gap_preserved": true,
+  "unique_evidence_gate_verified": true,
+  "no_production_source_changes": true,
+  "weights_sha256": {
+    "combined_seed_17.pt": "d1236b174549a565e925c4742ef1ab00862285c7bedb1e833dd20add602874ce",
+    "combined_seed_29.pt": "9a5cfb23748dcc6e7ba08cb7f2413d17d1d22481c51ac92a3000a5772bcfa883",
+    "combined_seed_43.pt": "d9eccf491e209be85bdcc98d800d18752dc12fa266d0afd8bbb5fb4a5202c67f"
+  }
+}
