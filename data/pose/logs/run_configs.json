@@ -5273,5 +5273,80 @@
   "seed": 0,
   "best_epoch": 114,
   "best_val_loss": 0.004179844632744789
+ },
+ "v3-aug/fold0/seed0": {
+  "config": {
+   "epochs": 150,
+   "warmup_epochs": 10,
+   "batch_size": 32,
+   "learning_rate": 0.001,
+   "weight_decay": 0.05,
+   "temperature": 0.1,
+   "lambda_id": 0.0,
+   "patience": 20,
+   "clip_norm": 1.0,
+   "noise": 0.01,
+   "dropout": 0.05,
+   "min_batch": 8,
+   "batching": "mixed",
+   "objective": "masked",
+   "mask_ratio": 0.4,
+   "lambda_nce": 0.5,
+   "stop_on": "recon",
+   "amp": true
+  },
+  "seed": 0,
+  "best_epoch": 113,
+  "best_val_loss": 0.020800269598020775
+ },
+ "v3-aug/fold1/seed0": {
+  "config": {
+   "epochs": 150,
+   "warmup_epochs": 10,
+   "batch_size": 32,
+   "learning_rate": 0.001,
+   "weight_decay": 0.05,
+   "temperature": 0.1,
+   "lambda_id": 0.0,
+   "patience": 20,
+   "clip_norm": 1.0,
+   "noise": 0.01,
+   "dropout": 0.05,
+   "min_batch": 8,
+   "batching": "mixed",
+   "objective": "masked",
+   "mask_ratio": 0.4,
+   "lambda_nce": 0.5,
+   "stop_on": "recon",
+   "amp": true
+  },
+  "seed": 0,
+  "best_epoch": 123,
+  "best_val_loss": 0.02203180571877091
+ },
+ "v3-aug/foldfinal/seed0": {
+  "config": {
+   "epochs": 150,
+   "warmup_epochs": 10,
+   "batch_size": 32,
+   "learning_rate": 0.001,
+   "weight_decay": 0.05,
+   "temperature": 0.1,
+   "lambda_id": 0.0,
+   "patience": 20,
+   "clip_norm": 1.0,
+   "noise": 0.01,
+   "dropout": 0.05,
+   "min_batch": 8,
+   "batching": "mixed",
+   "objective": "masked",
+   "mask_ratio": 0.4,
+   "lambda_nce": 0.5,
+   "stop_on": "recon",
+   "amp": true
+  },
+  "seed": 0,
+  "best_epoch": 125,
+  "best_val_loss": 0.022313094815514745
  }
 }

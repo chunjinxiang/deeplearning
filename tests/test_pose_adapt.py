@@ -1,6 +1,7 @@
 """Tests of task 10h's training on real footage: what enters it, what trains, and that frozen layers stay frozen. No footage is read; the
 backbone has random weights."""
 import ast
+import json
 import tempfile
 import unittest
 import unittest.mock
@@ -10,7 +11,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from courtvision.pose import adapt_data, adapt_eval, adapt_train, deep_last, models, motionbert, session, train
+from courtvision.pose import adapt_data, adapt_eval, adapt_train, deep_last, models, motionbert, preprocess, session, train
 
 LOCKED = {"online"}
 
@@ -240,6 +241,126 @@ class MixTests(unittest.TestCase):
         self.assertEqual(adapt_eval.scorer("v3-early-b2-upper").tokens.features.variant.block, 2)
         self.assertTrue(adapt_eval.scorer("v3-early-b2-upper").upper_only)
         self.assertIsNone(adapt_eval.scorer("v3-late-all").tokens.features.variant.block)
+
+
+class GeometryTests(unittest.TestCase):
+    NOTHING = {"degrees": 0.0, "scale": 1.0, "shift": 0, "mirror": False}
+
+    def setUp(self):
+        self.window = np.random.default_rng(0).normal(size=(48, 17, 3))
+
+    def test_no_change_leaves_the_window_alone(self):
+        np.testing.assert_allclose(adapt_train.geometry(self.window, self.NOTHING), self.window)
+
+    def test_a_quarter_turn(self):
+        out = adapt_train.geometry(self.window, {**self.NOTHING, "degrees": 90.0})
+        np.testing.assert_allclose(out[..., 0], -self.window[..., 1], atol=1e-9)
+        np.testing.assert_allclose(out[..., 1], self.window[..., 0], atol=1e-9)
+
+    def test_scale_leaves_confidence_alone(self):
+        out = adapt_train.geometry(self.window, {**self.NOTHING, "scale": 1.1})
+        np.testing.assert_allclose(out[..., :2], self.window[..., :2] * 1.1)
+        np.testing.assert_allclose(out[..., 2], self.window[..., 2])
+
+    def test_time_jitter_keeps_the_shape_and_repeats_edges(self):
+        out = adapt_train.geometry(self.window, {**self.NOTHING, "shift": 2})
+        self.assertEqual(out.shape, self.window.shape)
+        np.testing.assert_allclose(out[0], self.window[0])
+        np.testing.assert_allclose(out[1], self.window[0])
+        np.testing.assert_allclose(out[2:], self.window[:-2])
+
+    def test_mirror_is_the_pipeline_mirror(self):
+        np.testing.assert_allclose(adapt_train.geometry(self.window, {**self.NOTHING, "mirror": True}), preprocess.mirror(self.window))
+
+    def test_missing_joints_stay_missing(self):
+        window = self.window.copy()
+        window[3, 5, :2] = np.nan
+        out = adapt_train.geometry(window, {"degrees": 7.0, "scale": 1.05, "shift": 0, "mirror": False})
+        self.assertTrue(np.isnan(out[3, 5, :2]).all())
+
+    def test_draws_stay_inside_the_settings(self):
+        rng = np.random.default_rng(1)
+        draws = [adapt_train.geometry_draw(rng) for _ in range(2000)]
+        self.assertLessEqual(max(abs(draw["degrees"]) for draw in draws), 10.0)
+        self.assertLessEqual(max(abs(draw["scale"] - 1) for draw in draws), 0.1)
+        self.assertEqual({draw["shift"] for draw in draws}, {-2, -1, 0, 1, 2})
+        self.assertAlmostEqual(np.mean([draw["mirror"] for draw in draws]), 0.5, delta=0.05)
+
+    def test_scale_cannot_reach_motionbert(self):
+        window = self.window[None].astype(np.float32)
+        scaled = adapt_train.geometry(self.window, {**self.NOTHING, "scale": 1.1})[None]
+        np.testing.assert_allclose(adapt_train.motionbert_input(window), adapt_train.motionbert_input(scaled), atol=1e-5)
+
+
+class GeometricRealTests(unittest.TestCase):
+    def setUp(self):
+        self.sequences = np.random.default_rng(0).normal(size=(6, 48, 17, 3))
+        self.sequences[..., 2] = 1.0
+        self.table = pd.DataFrame({"unit": ["a", "a", "b", "b", "c", "d"]})
+
+    def views(self, geometric):
+        real = adapt_train.Real(self.sequences, self.table, geometric=geometric)
+        return real, real.pick(["a", "b", "c"], np.random.default_rng(5), 0.0, 0.0)
+
+    def test_off_is_exactly_v3_early(self):
+        _, first = self.views(False)
+        np.testing.assert_allclose(first[0], train.model_input(self.sequences[[0, 2, 4]]))
+
+    def test_both_phones_get_the_same_draw(self):
+        real, first = self.views(True)
+        draw = adapt_train.geometry_draw(np.random.default_rng([adapt_train.SEED, 2002]))
+        np.testing.assert_allclose(first[0][0], train.model_input(adapt_train.geometry(self.sequences[0], draw)[None])[0], atol=1e-5)
+        np.testing.assert_allclose(first[1][0], train.model_input(adapt_train.geometry(self.sequences[1], draw)[None])[0], atol=1e-5)
+
+    def test_shots_get_different_draws(self):
+        _, first = self.views(True)
+        self.assertGreater(np.abs(first[0][0] - train.model_input(self.sequences[[0]])[0]).max(), 1e-3)
+        self.assertGreater(np.abs(first[0][1] - train.model_input(self.sequences[[2]])[0]).max(), 1e-3)
+
+    def test_the_other_random_draws_match_v3_early(self):
+        plain, augmented = np.random.default_rng(5), np.random.default_rng(5)
+        adapt_train.Real(self.sequences, self.table).pick(["a", "b"], plain, 0.01, 0.05)
+        adapt_train.Real(self.sequences, self.table, geometric=True).pick(["a", "b"], augmented, 0.01, 0.05)
+        self.assertEqual(plain.random(), augmented.random())
+
+    def test_held_out_views_are_not_augmented(self):
+        plain, geometric = (adapt_train.Real(self.sequences, self.table, geometric=flag).held_views() for flag in (False, True))
+        np.testing.assert_allclose(plain, geometric)
+
+    def test_v3_aug_trains_what_v3_early_trains(self):
+        early, aug = (adapt_train.set_trainable(adapt_train.AdaptBackbone(), run) for run in ("v3-early", "v3-aug"))
+        self.assertEqual([name for name, p in early.named_parameters() if p.requires_grad], [name for name, p in aug.named_parameters() if p.requires_grad])
+
+    def test_v3_aug_runs_two_folds_and_the_final_model(self):
+        self.assertEqual(adapt_train.FOLDS["v3-aug"], ("0", "1", "final"))
+
+
+class TwoFoldTests(unittest.TestCase):
+    def test_the_bar_is_block_1_on_the_same_players(self):
+        self.assertTrue(adapt_eval.joins(0.72, 0.75))
+        self.assertFalse(adapt_eval.joins(0.719, 0.75))
+
+    def test_the_splits_are_put_back(self):
+        original = adapt_eval.datasets.SPLITS
+        with tempfile.TemporaryDirectory() as folder, unittest.mock.patch.object(adapt_eval, "TWO_FOLD_SPLITS", Path(folder) / "two.json"):
+            with adapt_eval.two_folds():
+                folds = json.loads(adapt_eval.datasets.SPLITS.read_text(encoding="utf-8"))["folds"]
+                self.assertEqual([fold["fold"] for fold in folds], [0, 1])
+        self.assertEqual(adapt_eval.datasets.SPLITS, original)
+
+    def test_the_splits_are_put_back_after_a_failure(self):
+        original = adapt_eval.datasets.SPLITS
+        with tempfile.TemporaryDirectory() as folder, unittest.mock.patch.object(adapt_eval, "TWO_FOLD_SPLITS", Path(folder) / "two.json"):
+            with self.assertRaises(RuntimeError), adapt_eval.two_folds():
+                raise RuntimeError
+        self.assertEqual(adapt_eval.datasets.SPLITS, original)
+
+    def test_v3_aug_is_scored_as_v3_early_was(self):
+        early, aug = adapt_eval.scorer("v3-early-2p"), adapt_eval.scorer("v3-aug-2p")
+        self.assertEqual(aug.upper_only, early.upper_only)
+        self.assertEqual(aug.tokens.features.variant, early.tokens.features.variant)
+        self.assertEqual(aug.tokens.features.run_name, "v3-aug")
+        self.assertEqual(early.tokens.features.run_name, "v3-early")
 
 
 class CalibrationList(unittest.TestCase):

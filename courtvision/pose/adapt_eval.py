@@ -10,19 +10,23 @@ The PCAs are fitted on the same mix of real windows and an equal number of SPL v
 - calibrate: a 0-100 mapping per candidate, V1's and V2's included, and A-real, with A's procedure.
 - noise: A-real at keypoint noise 0.01, reported only, with A through the same code as a check.
 - final-check: V3-early's final model through the whole scoring path on old own footage. Only counts are saved: it trained on that footage.
+- aug-spl, aug-views, aug-decide, aug-calibrate, aug-final: task 10i. V3-aug next to V3-early and frozen block 1, on the same 2 SPL players. A 2-fold
+  copy of the splits runs the evaluation code unchanged, and names ending -2p keep the saved 5-player results as they are.
 
 Results go in data/pose/deep_adapted.json after every step, and a re-run skips finished steps.
 
-Usage: python -m courtvision.pose.adapt_eval spl [--run v3-early] | choose | views | candidates | calibrate | noise | final-check | all
+Usage: python -m courtvision.pose.adapt_eval spl [--run v3-early] | choose | views | candidates | calibrate | noise | final-check | aug-spl | aug-views |
+       aug-decide | aug-calibrate | aug-final | all
 """
 import argparse
+import contextlib
 import json
 import os
 
 import numpy as np
 import torch
 
-from courtvision.pose import adapt_data, adapt_train, baselines, deep_eval, deep_last, dense, evaluate, generalisation, live, motionbert, score_diagnosis, upper, upper_eval
+from courtvision.pose import adapt_data, adapt_train, baselines, datasets, deep_eval, deep_last, dense, evaluate, generalisation, live, motionbert, score_diagnosis, upper, upper_eval
 from courtvision.pose.shot_index import ROOT
 
 RESULTS_JSON = ROOT / "data/pose/deep_adapted.json"
@@ -30,6 +34,11 @@ CALIBRATIONS = ROOT / "data/pose"
 SCORINGS = {"v3-early": [f"v3-early-b{block}-{tokens}" for block in (1, 2) for tokens in ("all", "upper")], "v3-late": ["v3-late-all", "v3-late-upper"], "v3b": ["v3b"], "a-real": ["a-real"]}
 MAX_LOSS = 0.03
 TRAINED = ("v3-early", "v3-late", "v3b")
+TWO_FOLDS = (0, 1)
+TWO_FOLD_SPLITS = ROOT / "outputs/pose/splits_two_folds.json"
+AUGMENTED = {"v3-aug-2p": "v3-aug", "v3-early-2p": "v3-early"}      # scored as V3-early's chosen scoring, block 1 upper tokens
+BLOCK_2P = "block1-2p"
+AUG_KEYS = ("v3-aug-2p", "v3-early-2p", BLOCK_2P)
 FUSION_NOTE = "The distance is softplus(fused z), log(1 + exp(z)). A z-score can be negative, so its ratio to the references means nothing; softplus is positive and keeps a player's shots in order."
 
 
@@ -120,6 +129,12 @@ def scorer(key, components=None):
     if key == "a-real":
         part = ARealPart("a-real", upper.UPPER_JOINTS, "frame", upper.saved_components()["a"])
         return part
+    if key in AUGMENTED:
+        return V3Pooled(AUGMENTED[key], 1, True, components, key)
+    if key == BLOCK_2P:
+        block = generalisation.builder("mb-frozen-block1:pooled")[1]()
+        block.name = key
+        return block
     if key == "v3b":
         return V3Dense(dense.EncoderTokens(adapt_train.V2_START, adapt_train.SEED, True, None, "v3b"), "mahalanobis", name="v3b")
     upper_only = key.endswith("upper")
@@ -236,15 +251,15 @@ def run_noise():
     log(f"noise: {results['noise']}")
 
 
-def final_check(key="v3-early-b1-upper"):
+def final_check(key="v3-early-b1-upper", run="v3-early", mapping=None, section=None):
     """Fit on all 5 SPL players with the final model, enrol on each old recording, and score the rest to 0-100, through ``live.FormScorer``.
     Saves counts only. The model trained on this footage, so a score from it means nothing, and none is kept or printed."""
     spl = evaluate.load_spl()
     scorer = maker(key)().fit(*evaluate.training_data(sorted(spl[1].participant.unique()), spl))
-    saved = torch.load(adapt_train.run_folder("v3-early", adapt_train.FINAL) / "model.pt", map_location="cpu", weights_only=False)
+    saved = torch.load(adapt_train.run_folder(run, adapt_train.FINAL) / "model.pt", map_location="cpu", weights_only=False)
     if scorer.fold_info["best_epoch"] != saved["best_epoch"]:
         raise ValueError(f"not the final model: epoch {scorer.fold_info['best_epoch']}, saved {saved['best_epoch']}")
-    calibration = json.loads((CALIBRATIONS / f"score_calibration_{key}.json").read_text(encoding="utf-8"))
+    calibration = json.loads((CALIBRATIONS / f"score_calibration_{mapping or key}.json").read_text(encoding="utf-8"))
     sequences, table = score_diagnosis.own_shots(mined=True)
     scored, recordings = 0, 0
     for _, group in table.groupby(["player", "recording"]):
@@ -261,21 +276,98 @@ def final_check(key="v3-early-b1-upper"):
     if not scored:
         raise ValueError("nothing was scored")
     results = load()
-    results["final_check"] = {"scorer": key, "best_epoch": saved["best_epoch"], "recordings": recordings, "shots_scored": scored, "passed": True}
+    check = {"scorer": key, "best_epoch": saved["best_epoch"], "recordings": recordings, "shots_scored": scored, "passed": True}
+    (results.setdefault(section, {}) if section else results)["final_check"] = check
     save(results)
-    log(f"final check: {results['final_check']}")
+    log(f"final check: {check}")
+
+
+@contextlib.contextmanager
+def two_folds():
+    """The evaluation code as it is, on the 2 folds that have V3-aug models."""
+    splits = json.loads(datasets.SPLITS.read_text(encoding="utf-8"))
+    TWO_FOLD_SPLITS.write_text(json.dumps({**splits, "folds": [fold for fold in splits["folds"] if fold["fold"] in TWO_FOLDS]}), encoding="utf-8")
+    original, datasets.SPLITS = datasets.SPLITS, TWO_FOLD_SPLITS
+    try:
+        yield
+    finally:
+        datasets.SPLITS = original
+
+
+def run_aug_spl():
+    """SPL at k = 10 on the same 2 players, for V3-aug and its two references."""
+    with two_folds():
+        for key in AUG_KEYS:
+            if not upper_eval.done(key):
+                evaluate.evaluate(scorer(key), ks=(10,), log=log)
+            results = load()
+            folds = evaluate.load_results(key)["folds"]
+            if "components" in folds[0]:
+                results.setdefault("components", {})[key] = int(np.median([fold["components"] for fold in folds]))
+            row = results.setdefault("v3_aug", {}).setdefault("spl", {})
+            row[key] = {"per_fault": spl_row(key), "non_knee_random": upper_eval.non_knee(spl_row(key)), "per_player": {fold["test"]: fold["mean_auc"] for fold in evaluate.load_results(key)["settings"]["random_k10"]["per_fold"]}}
+            save(results)
+            log(f"SPL {key}: non-knee {row[key]['non_knee_random']:.3f}")
+
+
+def run_aug_views():
+    spl = evaluate.load_spl()
+    with two_folds():
+        for key in AUG_KEYS:
+            for section, angles in (("view_shift", generalisation.ANGLES), ("view_shift_opposite", tuple(-angle for angle in generalisation.ANGLES))):
+                if key not in load().get("v3_aug", {}).get(section, {}):
+                    value = generalisation.view_shift(f"adapt:{key}", angles, spl, log)
+                    results = load()
+                    results.setdefault("v3_aug", {}).setdefault(section, {})[key] = value
+                    save(results)
+            log(f"views {key} done")
+
+
+def joins(non_knee, block_non_knee):
+    """The rule of task 10i: no more than 0.03 below block 1, on the same players."""
+    return bool(non_knee >= block_non_knee - MAX_LOSS)
+
+
+def aug_decide():
+    results = load()
+    spl = results["v3_aug"]["spl"]
+    mine, early, block = (spl[key]["non_knee_random"] for key in AUG_KEYS)
+    results["v3_aug"]["decision"] = {"rule": "docs/pose_plan.md, Task 10i: pre-registration", "players": 2, "v3_aug": mine, "v3_early": early, "block_1": block, "bar": block - MAX_LOSS, "becomes_candidate": joins(mine, block),
+                                     "five_player_bar_reported_only": upper_eval.load()["non_knee_random"]["block 1"] - MAX_LOSS}
+    save(results)
+    log(json.dumps(results["v3_aug"]["decision"]))
+
+
+def aug_calibrate():
+    """Only if V3-aug joins. The mapping rests on 2 players, as only 2 fold models exist."""
+    if not load()["v3_aug"]["decision"]["becomes_candidate"]:
+        log("V3-aug doesn't join, so it has no mapping")
+        return
+    path = CALIBRATIONS / "score_calibration_v3-aug.json"
+    if not path.is_file():
+        with two_folds():
+            live.fit_score_calibration(make=maker("v3-aug-2p"), path=path, log=log)
+
+
+def aug_final():
+    if load()["v3_aug"]["decision"]["becomes_candidate"]:
+        final_check("v3-aug-2p", "v3-aug", "v3-aug", "v3_aug")
 
 
 STEPS = {"spl": run_spl, "choose": choose, "views": run_views, "candidates": candidates, "calibrate": calibrate, "noise": run_noise, "final-check": final_check}
+AUG_STEPS = {"aug-spl": run_aug_spl, "aug-views": run_aug_views, "aug-decide": aug_decide, "aug-calibrate": aug_calibrate, "aug-final": aug_final}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=[*STEPS, "all"])
+    parser.add_argument("command", choices=[*STEPS, *AUG_STEPS, "all"])
     parser.add_argument("--run", nargs="+", help="spl only: these models")
     args = parser.parse_args()
     if args.command == "spl":
         run_spl(args.run)
+        return
+    if args.command in AUG_STEPS:
+        AUG_STEPS[args.command]()
         return
     for name, step in STEPS.items():
         if args.command in (name, "all"):
