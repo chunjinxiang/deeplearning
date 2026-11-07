@@ -254,6 +254,53 @@ and the detail that only the best V3 candidate can become the default. The fault
   order, so every AUC is unchanged. exp(z) was tried first and rejected before any of this was recorded: one SPL player set the fault anchor
   through its tail, and medium faults scored 57 where the procedure aims at 40.
 
+## Task 12b: pre-registration, fine-tuning for generality (7 Nov, before any training or result)
+
+**Question.** Task 12's Lite improved on our court and on TrackID Indoor but lost general person detection: it collapsed on TrackID Drone, and on
+unfamiliar scenes it often finds nobody. The cause is fine-tuning on narrow data without replay. Does replay with COCO fix that, and does
+fine-tuning Accurate help?
+
+**Data.** Never the 6 Nov session, the online test videos, the reserved own clips or the TrackID3x3 test videos. `generality.check_lists` refuses them.
+- **COCO person keypoints train2017 as replay,** about 40% of every epoch, with a fresh draw each epoch. Provenance and licence are in
+  `data/pose/generality_manifest.json`. The data is kept outside the repository and isn't redistributed.
+- **Teacher labels as in task 12** (yolo11x-pose at 1920 px with the flip): own footage, task 12's training frames; TrackID Indoor training clips, with the
+  human labels merged as before; TrackID Outdoor except `IMG_0104`, a frame every 0.5 s; Basketball-51, one frame per sampled clip, up to 3,000.
+- **Validation by video or game, never by frame:** Outdoor `IMG_0114` and `IMG_0115`; Indoor `basket_S6T7_post`; Basketball-51 games by a seeded shuffle of the
+  game IDs, 70/15/15, and the test games are never opened; 1,000 COCO train2017 images held out, to watch general detection during training.
+  Own footage keeps task 12's time blocks: it is two long recordings, and those blocks keep the replay clip and the two-player clip out of training.
+
+**Models.** L2: yolo11n-pose from its COCO weights at 960 px, first. M2: yolo11m-pose from its COCO weights at 960 px, second, only if time allows. Ultralytics
+defaults as in task 12, except at most 50 epochs with patience 15, as an epoch here is about 3.5 times task 12's, and batch 12 for M2.
+
+**Evaluation, no locked data.** COCO val2017 keypoint AP (stock vs task 12 Lite vs L2; stock Accurate vs M2); TrackID3x3 test PCK at 0.1 per subset (Indoor,
+Outdoor `IMG_0104`, Drone) with found rates; own validation agreement with the teacher, and the other validation scenes; the 1080p replay test (click and
+automatic recall, FPS); jitter.
+
+**Decision rule.**
+- **L2 replaces the task 12 Lite** if its COCO val AP is not more than 0.03 below stock yolo11n-pose, its TrackID3x3 Outdoor PCK is not lower than task 12
+  Lite's (CI not entirely below 0), its Drone PCK and found rate are clearly above task 12 Lite's, and its 1080p click recall is at least task 12 Lite's at
+  25 FPS or more.
+- **M2 is offered in the app as "Accurate (fine-tuned)"** if its TrackID3x3 Outdoor PCK beats stock Accurate with the CI above 0, and its COCO val AP is not more
+  than 0.03 below stock. The pre-registered scorer tests keep using stock Accurate poses either way.
+- Otherwise the current models stay. All results are reported.
+
+**Details fixed with this rule, before any result.**
+- **COCO AP:** mAP 0.5:0.95 for pose from Ultralytics' COCO-style validation, on the val2017 images with labelled people. `pycocotools` isn't installed, so it can
+  differ slightly from published figures; all models go through the same code. Each model runs at its app size: 960 px for Lite-sized models, 1280 px for
+  Accurate-sized ones. 640 px and 960 px rows are reported beside them.
+- **M2 runs at 1280 px in the comparisons,** as stock Accurate does in the app, though it trains at 960 px. Its 960 px row is reported, with stock Accurate at 960 px.
+- **"CI" for TrackID:** a 95% bootstrap of the paired difference over images, resampling 2-second blocks, as frames of one moment aren't independent.
+- **"Clearly above" on Drone:** the CI of the paired difference is above 0, for PCK and for found rate. Drone is a stated criterion here, unlike task 12.
+- **Click recall:** the median of 3 runs at 960 px on the 1080p clip, with task 12's Lite re-run beside L2 on the same day, and FPS the median of L2's runs.
+- **If time runs out,** M2 is reported as not trained, and the current Accurate stays.
+
+**Limits, stated now.**
+- Outdoor's other videos are the same setting as `IMG_0104`, so training on them flatters the Outdoor number, as S6 did for Indoor in task 12. Drone and COCO are the
+  fairer checks of generality.
+- Teacher labels carry the teacher's mistakes, and they come from 320x240 frames on Basketball-51, so that source is noisy.
+- `basket_S6T7_post` moves to validation, so L2 sees 6 Indoor clips where task 12's Lite saw 7.
+- One seed. The Drone clip is short, and one 21-shot clip is a small replay test.
+
 ## Remaining tasks (in order)
 
 Decision after task 9: all deep models so far learned without seeing a fault, and better features
@@ -290,6 +337,8 @@ Remaining pose tasks (after the final modelling decision):
     TrackID3x3 frames qualifies and is now Lite, see "Task 12 result" below.
 12b. Online test videos: public free-throw videos of new adult shooters as a locked test set, see "Online test videos" above. Pre-registered 6 Nov;
     used only after the 12 Nov freeze.
+12b. (Pose estimators.) Fine-tune Lite and Accurate for generality, with COCO replay, see "Task 12b: pre-registration" above. This shares its number with the
+    online test videos line.
 13. (Optional) temporal keypoint refiner.
 14. `pose_03` final evaluation.
 15. Rehab scalability.
