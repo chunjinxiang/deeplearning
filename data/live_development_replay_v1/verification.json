@@ -1,0 +1,22 @@
+{
+  "protected_sha256": {
+    "outputs\\new_visit_evaluation_v1\\paired_primary_predictions.csv": "b4ba3c017ca001535b7b7b9571ea6f9b0e60696b24f43c8c2228107790aad95b",
+    "outputs\\new_visit_evaluation_v1\\predictions.csv": "44182f0e26b4467c3c35a4e4bf8414a3fe60e8e08e13de103785017fdb3bc9ff",
+    "outputs\\new_visit_evaluation_v1\\summary.csv": "3a977d3a2f231d076ae32bc8039fe30a2c6d81c7bdd58c9e029b2771fc9729cc",
+    "live-demo\\engine.py": "510c6160f0b6ab5486c6275a0c3aea060f7e1d4819f668bc5cd65f1d73e3e693",
+    "live-demo\\camera.js": "9c7611b5bcfbb4b6890f7e80b8f41c641104b660fb5a344a8493772b3fa1618e",
+    "data\\independent_test\\shot_ground_truth_v2.csv": "c9bf647f71442137bccd0995c4795fff516e057985438a24ce17e209fc144875",
+    "live-demo\\assets\\combined\\combined_seed_17.pt": "d1236b174549a565e925c4742ef1ab00862285c7bedb1e833dd20add602874ce",
+    "live-demo\\assets\\combined\\combined_seed_29.pt": "9a5cfb23748dcc6e7ba08cb7f2413d17d1d22481c51ac92a3000a5772bcfa883",
+    "live-demo\\assets\\combined\\combined_seed_43.pt": "d9eccf491e209be85bdcc98d800d18752dc12fa266d0afd8bbb5fb4a5202c67f",
+    "live-demo\\assets\\combined\\frozen_manifest.json": "07ae187bb6f56d605ddccdd7503400b31a1dd8a9f3990687c4a5e2fd1df767b7",
+    "live-demo\\assets\\combined\\sampling.py": "dd083b921326d19ea69b3ef6d803d569763a9b1daacd8353502f109018f28dc2"
+  },
+  "complete_sha256": "3a6bec976fec2e8fe2873730897612f64a1120c16b656b7de25c67a97b62df84",
+  "predictions_and_labels_unchanged": true,
+  "existing_notebook_cells_preserved": true,
+  "source_cell_sha256": "d5b7be89d0cb8f787f5e388389ef47da5ef381f7e37299e349e8c449af926e1f",
+  "no_model_training": true,
+  "no_camera_access": true,
+  "limitation": "Development desktop replay with approximate browser JPEG. Not actual Mac/iPhone real-time performance."
+}

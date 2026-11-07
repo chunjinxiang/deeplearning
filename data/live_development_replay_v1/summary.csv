@@ -1,0 +1,4 @@
+mode,experiment,labelled,predictions,matched,correct,incorrect,unknown,not_detected,extra,attempt_recall_pct,correct_outcome_pct,resolved_accuracy_pct,made_recall_pct,missed_recall_pct,balanced_pct,pending_at_stop,median_observed_samples
+all_frames,All available frames (~30 fps),44,44,44,33,11,0,0,0,100.0,75.0,75.0,75.0,75.0,75.0,0,29.0
+every_3_ticks,Every 3rd tick (~10 fps),44,44,44,27,15,2,0,0,100.0,61.36363636363637,64.28571428571429,6.25,92.85714285714286,49.55357142857143,0,9.0
+every_6_ticks,Every 6th tick (~5 fps),44,31,31,0,1,30,13,0,70.45454545454545,0.0,0.0,0.0,0.0,0.0,0,5.0

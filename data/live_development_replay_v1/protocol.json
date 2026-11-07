@@ -1,0 +1,45 @@
+{
+  "video_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+  "source_fps": 30.00181774115366,
+  "reported_frames": 9903,
+  "source_size": [
+    3840,
+    2160
+  ],
+  "replay_size": [
+    1280,
+    720
+  ],
+  "detector_image_size": 960,
+  "confidence": 0.1,
+  "jpeg_quality": 90,
+  "timing": "Source frame index / source FPS mapped to demo 30 Hz ticks.",
+  "input_simulation": "OpenCV resize and JPEG approximates browser canvas JPEG; not byte-identical browser encoding.",
+  "modes": {
+    "all_frames": 1,
+    "every_3_ticks": 3,
+    "every_6_ticks": 6
+  },
+  "matching": "Existing one-to-one largest-positive-overlap matcher; label boundaries used only after predictions.",
+  "scope": "Development replay, not Mac/iPhone speed or fresh-test accuracy.",
+  "hashes": {
+    "live-demo\\engine.py": "510c6160f0b6ab5486c6275a0c3aea060f7e1d4819f668bc5cd65f1d73e3e693",
+    "live-demo\\camera.js": "9c7611b5bcfbb4b6890f7e80b8f41c641104b660fb5a344a8493772b3fa1618e",
+    "data\\independent_test\\shot_ground_truth_v2.csv": "c9bf647f71442137bccd0995c4795fff516e057985438a24ce17e209fc144875",
+    "live-demo\\assets\\best_custom_v2.pt": "fba790611f7059e0fe047efe73d37fe7e1f658c9e866c0d96aba47f1440e8e2f",
+    "live-demo\\assets\\practice_camera_a.json": "b0e50da4a28bbc8f39d7935752f35307cec60a4e5bb5f5f72c488589b9db6f25",
+    "live-demo\\assets\\combined\\combined_seed_17.pt": "d1236b174549a565e925c4742ef1ab00862285c7bedb1e833dd20add602874ce",
+    "live-demo\\assets\\combined\\combined_seed_29.pt": "9a5cfb23748dcc6e7ba08cb7f2413d17d1d22481c51ac92a3000a5772bcfa883",
+    "live-demo\\assets\\combined\\combined_seed_43.pt": "d9eccf491e209be85bdcc98d800d18752dc12fa266d0afd8bbb5fb4a5202c67f",
+    "live-demo\\assets\\combined\\frozen_manifest.json": "07ae187bb6f56d605ddccdd7503400b31a1dd8a9f3990687c4a5e2fd1df767b7",
+    "live-demo\\assets\\combined\\sampling.py": "dd083b921326d19ea69b3ef6d803d569763a9b1daacd8353502f109018f28dc2",
+    "live-demo\\assets\\courtvision\\__init__.py": "2de6e3292974625dc2913b44224ab820b065a86a659543c20954767cff459e8d",
+    "live-demo\\assets\\courtvision\\core.py": "ec9ada06386325dfe40ae71b20285fab9b16739d39f2044124f32de830b3503e",
+    "live-demo\\assets\\courtvision\\hoop_recovery.py": "baa943e6f640ccef6e5f41f2320831bafd5e37980afc893bb3f1660d58c68645",
+    "live-demo\\assets\\courtvision\\pipeline.py": "868f0f5c515162160847155780ad41fb782a1d701cbb08631189eac80213c6cf",
+    "live-demo\\assets\\courtvision\\practice_candidate.py": "573755eb8ce2b7bfb3c73e2f7e88d50978df392a16f34ec1f921ddba07640fef",
+    "live-demo\\assets\\courtvision\\retry.py": "4afa54df5a7cd5f027998cd728008c94b51949c0a392f0326c749f19ef629678",
+    "live-demo\\assets\\courtvision\\scoring.py": "0a8136f3d49cb2ead3371a7387d0e15eb592fe622b3b7fc5379fea315475e49c",
+    "live-demo\\assets\\courtvision\\trajectory_classifier.py": "a2f10ff831bb42f2dec0b5a0e390e3e34910caf7848ff8cd6a060aa18c746f3f"
+  }
+}
