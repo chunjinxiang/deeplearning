@@ -28,6 +28,11 @@ python -m app.pose.live_demo --source 0 --model lite-stock       # stock yolo11n
 | `--model lite` (default) | yolo11n-pose fine-tuned on our court (task 12): 960 px input for video files, 640 px for a webcam or stream. On unfamiliar scenes use one of the two below |
 | `--model lite-stock` | stock yolo11n-pose at the same input sizes |
 | `--model accurate` | yolo11m-pose at 1280 px input: better keypoints, wants a GPU |
+
+Task 12b trained a Lite with COCO replay. It finds people far better on unfamiliar scenes, but it lost the clicked player in the replay test, so `--model lite` is unchanged. See "Task 12b result, L2" in `docs/pose_plan.md`.
+
+| Option | Meaning |
+|---|---|
 | `--scorer upper` (default) | the upper-body score of task 10g, provisional until the session test |
 | `--show-legs` | shows the legs bar with the upper-body score; off by default |
 | `--scorer b2` | the earlier whole-body B2 score |

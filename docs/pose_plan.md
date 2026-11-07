@@ -362,7 +362,7 @@ Remaining pose tasks (after the final modelling decision):
 12b. Online test videos: public free-throw videos of new adult shooters as a locked test set, see "Online test videos" above. Pre-registered 6 Nov;
     used only after the 12 Nov freeze.
 12b. (Pose estimators.) Fine-tune Lite and Accurate for generality, with COCO replay, see "Task 12b: pre-registration" above. This shares its number with the
-    online test videos line.
+    online test videos line. L2 done: it doesn't qualify, and the task 12 Lite stays, see "Task 12b result, L2" below. M2 comes after task 10i.
 13. (Optional) temporal keypoint refiner.
 14. `pose_03` final evaluation.
 15. Rehab scalability.
@@ -524,6 +524,29 @@ Scorings not chosen, and not eligible: V3-early block 1 all tokens 0.712, block 
 - Fine-tuning lost ground on SPL, as in task 10d: V3-early is 0.043 below the same scoring frozen, and it isn't better across views. Passing the bar only shows it hasn't badly forgotten mocap. The online test is the first evidence on whether real footage helped.
 - Part of that drop may come from the PCA and not the weights: A-real changes only its PCA and normal-variation model, and it falls from 0.938 to 0.831 on clean SPL. V3 used the same mix, and the two effects weren't separated. A's 0.938 is inflated (task 10g), and under noise 0.01 the two are close: A-real 0.751, A 0.762.
 - One seed, 3 online shooters, synthetic faults, and unlabelled group pairs whose shooting hand is unconfirmed, as stated in the pre-registration.
+
+## Task 12b result, L2 (`pose_02` section 7.1, `data/pose/generality_results.json`, `data/pose/live_replay_12b.json`)
+
+**Decision:** L2 doesn't qualify, so the task 12 Lite stays. It passes Outdoor and Drone by a wide margin and fails COCO AP and click recall. M2 follows task 10i. L2's weights aren't committed: `generality-l2-960.pt`, sha256 `d7a76ae67da62018c2fbf4f3c994ea35cad9591f336d87404d908328d3be416e`.
+
+| Check, fixed before any training | Stock Lite | Task 12 Lite | L2 | Needed | Passes |
+|---|---|---|---|---|---|
+| COCO val AP, 960 px | 0.345 | 0.004 | 0.291 | at least 0.315 | **No** |
+| Outdoor PCK at 0.1 | 0.117 | 0.344 | 0.890 | CI of difference not entirely below 0: +0.526 to +0.566 | Yes |
+| Drone PCK at 0.1 | 0.018 | 0.002 | 0.717 | CI above 0: +0.653 to +0.776 | Yes |
+| Drone found rate | 0.023 | 0.012 | 0.934 | CI above 0: +0.888 to +0.952 | Yes |
+| Click recall, 1080p, median of 3 | | 13 of 21 | 2 of 21 | at least 13, at 25 FPS | **No** (30.0 FPS) |
+
+Other results. Indoor PCK: Lite 0.865, L2 0.837. Agreement with the teacher on own validation: stock 0.803, Lite 0.953, L2 0.897; on Outdoor validation 0.387, 0.188, 0.816; on Basketball-51's unseen games 0.238, 0.001, 0.466. Jitter: stock 0.0069, Lite 0.0029, L2 0.0035, Accurate 0.0035, on 16 still windows. Automatic recall: Lite 13, L2 10. At 640 px, L2 reaches 10 with a click and 14 automatically.
+
+**What to keep in mind:**
+- **Replay fixed what it was meant to fix.** The Lite is at 0.004 on COCO and 0.002 on Drone, and L2 is at 0.291 and 0.717, above stock Accurate's 0.608 on Drone. Outdoor is flattered by same-setting training videos, and Drone and COCO are the fairer checks.
+- **The rule's COCO number has a flaw, found after L2's result.** The labels keep people with no keypoints as boxes, which is right for training. Ultralytics' pose metric can't match them, so 2,997 of 9,349 labelled people count as missed, while COCO's own evaluation ignores them. That's why stock reads 0.345 and not its published 0.50. The rule stays on the number it fixed, and a sensitivity row, keypoints only, gives stock 0.508, reproducing the published figure. L2 is 0.429 there, a gap of 0.079, so the failure holds and is wider.
+- **The click failure is a tracking loss.** In all 3 runs L2 catches 2 shots, loses the clicked player at 32.3 s and doesn't get them back. It loses nobody in automatic mode. The 640 px student of task 12 failed the same way. The cause in the engine wasn't investigated.
+- **What fine-tuning cost on COCO is mostly joints:** box AP stays close to stock's.
+- **Validation was still rising at epoch 50,** and a longer run wasn't tested. One seed.
+
+**Data and runs.** 20,428 scene images and 13,619 COCO images each epoch, from 55,599. Own 8,916, Indoor 1,272, Outdoor 7,240, Basketball-51 3,000. Validation by video or game, and own footage by task 12's time blocks. 50 epochs took 3.5 h. COCO is kept outside the repository in `COURTVISION_COCO`, because the project folder is in a synced folder. One commit beyond the planned three records the rule before any training.
 
 ## Task 12 result (`pose_02` section 7, `data/pose/distill_results.json`, `data/pose/live_replay_12.json`)
 
