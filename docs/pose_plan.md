@@ -126,8 +126,8 @@ after the 12 Nov freeze. This replaces "It decides nothing" and "choosing a vari
 this set is never used for training or tuning all stay.
 
 **Amendment, 7 Nov, before any online or session score.** The candidates on this set are now V1 upper tokens, V1 upper tokens + A,
-V3-early (block 1, upper tokens) and A-real, under one rule: see "One rule for all candidates" in "Task 10h: pre-registration". The
-protocol, the faults and the rule on training and tuning still stay.
+V3-early (block 1, upper tokens) and A-real, under one rule: see "One rule for all candidates" in "Task 10h: pre-registration". V3-aug of
+task 10i passed its bar and joins them, so 5 are compared. The protocol, the faults and the rule on training and tuning still stay.
 
 **Hands, 7 Nov.** `hamforfree` is right-handed, confirmed by the owner. On its real shots the detected `side` says left 33 times and right
 68 times, which is why it needed confirming; `side` stays as the detector wrote it, and the new `hand` column of `data/pose/online_review.csv`
@@ -356,7 +356,8 @@ Remaining pose tasks (after the final modelling decision):
 10h. Last attempts at a deep scorer that beats A, time box 1.5 days, see "Task 10h: pre-registration" above. Done before the freeze: no default
     change, candidates recorded in "Task 10h result, before the freeze" below; the online and session tests come after the freeze, by
     "One rule for all candidates".
-10i. V3-early with geometric augmentation, time box 8 h, see "Task 10i: pre-registration" above.
+10i. V3-early with geometric augmentation, time box 8 h, see "Task 10i: pre-registration" above. Done: it joins the online test as a fifth candidate, with no gain over
+    V3-early, see "Task 10i result" below.
 12. Distil yolo11x-pose into a fine-tuned yolo11n-pose for the Lite live model. Done: the student with
     TrackID3x3 frames qualifies and is now Lite, see "Task 12 result" below.
 12b. Online test videos: public free-throw videos of new adult shooters as a locked test set, see "Online test videos" above. Pre-registered 6 Nov;
@@ -476,6 +477,31 @@ At 45 degrees of view shift, in the two directions, AUC is B2 0.740 and 0.730, b
 - **The legs bar often reads 0 on normal multi-spot shots** (median 0, 0, 12), as lower-body variation goes beyond enrolment. This matches task 11c, but a bar at 0 looks like a fault.
 - **Knee bend is at exactly 0.5 for A.** Only the legs bar can show it.
 - **The rule's own-footage faults, not the score's use,** decided this: scores on later own shots rise from medians of 6, 45, 78 to 74, 70, 78, which isn't by itself evidence of a better score.
+
+## Task 10i result (`pose_02` section 6.5, `data/pose/deep_adapted.json` under `v3_aug`)
+
+**Decision:** V3-aug passes the bar and joins the online test as a fifth candidate under "One rule for all candidates", so the report states that 5 were compared. It shows no gain over V3-early. No score was computed on the 6 Nov session or the online videos, and they weren't read.
+
+A 2-player check: test players P0001 and P0002, one seed, with V3-early and frozen block 1 scored on the same players.
+
+| Same 2 players | SPL random, non-knee | SPL random, all faults | 45 degrees, each way |
+|---|---|---|---|
+| Frozen block 1 | 0.805 | 0.782 | 0.780 / 0.833 |
+| V3-early, block 1, upper tokens | 0.775 | 0.749 | 0.760 / 0.762 |
+| **V3-aug, block 1, upper tokens** | **0.777** | 0.750 | 0.758 / 0.761 |
+
+The bar is block 1 minus 0.03, so 0.775, and V3-aug clears it by 0.002. The 5-player bar of 0.745 is reported only. Through the 2-fold path, V3-early and block 1 reproduce their saved per-player AUC exactly (0.7541 and 0.7435, 0.7583 and 0.8052).
+
+**What this does and doesn't show:**
+- **Augmentation changed almost nothing:** +0.001 on non-knee AUC, level per fault and across views. It doesn't support overfitting as the reason V3-early lost to frozen block 1. Part of that loss may come from the PCA mix, as A-real suggests, and the two weren't separated.
+- **V3-aug is nearly a duplicate of V3-early,** so the fifth comparison adds little new information.
+- **The margin depends on the players.** P0002 carries most of block 1's lead, and P0001 is level.
+- **Only rotation, time jitter and mirroring reached the model,** as stated before training, and mirroring shows an arm side that scoring never sees. One setting was tested, not augmentation in general.
+- **Held-out loss shows no clear change:** best validation 0.0208, 0.0220 and 0.0223 on folds 0, 1 and final, against V3-early's 0.0196, 0.0236 and 0.0209.
+
+**Its 0-100 mapping** (`data/pose/score_calibration_v3-aug.json`) rests on 2 players. Nested, each player's mapping comes from the other one alone: clean / medium faults 75.6 / 39.0 on a fixed camera and 69.9 / 33.8 on random cameras, where the procedure aims at 80 / 40. The mapping for the online test uses both players, but it's rougher than the other candidates', which matters for the 5-point rule.
+
+**Final model:** runs through the whole scoring path on 3 old own recordings, 172 shots, and only the counts are saved. **Runs:** 3 trainings, 1.3 h; evaluation and mapping 0.7 h.
 
 ## Task 10h result, before the freeze (`pose_02` section 6.5, `data/pose/deep_last.json`, `data/pose/deep_adapted.json`)
 
