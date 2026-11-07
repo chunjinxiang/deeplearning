@@ -8,10 +8,12 @@ The PCAs are fitted on the same mix of real windows and an equal number of SPL v
 - views: the view-shift test, both directions, for the chosen scorings and A-real.
 - candidates: the rule, and the best candidate, by SPL random-camera AUC over the non-knee faults.
 - calibrate: a 0-100 mapping per candidate, V1's and V2's included, and A-real, with A's procedure.
+- noise: A-real at keypoint noise 0.01, reported only, with A through the same code as a check.
+- final-check: V3-early's final model through the whole scoring path on old own footage. Only counts are saved: it trained on that footage.
 
 Results go in data/pose/deep_adapted.json after every step, and a re-run skips finished steps.
 
-Usage: python -m courtvision.pose.adapt_eval spl [--run v3-early] | choose | views | candidates | calibrate | all
+Usage: python -m courtvision.pose.adapt_eval spl [--run v3-early] | choose | views | candidates | calibrate | noise | final-check | all
 """
 import argparse
 import json
@@ -20,7 +22,7 @@ import os
 import numpy as np
 import torch
 
-from courtvision.pose import adapt_data, adapt_train, baselines, deep_last, dense, evaluate, generalisation, live, motionbert, upper, upper_eval
+from courtvision.pose import adapt_data, adapt_train, baselines, deep_eval, deep_last, dense, evaluate, generalisation, live, motionbert, score_diagnosis, upper, upper_eval
 from courtvision.pose.shot_index import ROOT
 
 RESULTS_JSON = ROOT / "data/pose/deep_adapted.json"
@@ -28,7 +30,7 @@ CALIBRATIONS = ROOT / "data/pose"
 SCORINGS = {"v3-early": [f"v3-early-b{block}-{tokens}" for block in (1, 2) for tokens in ("all", "upper")], "v3-late": ["v3-late-all", "v3-late-upper"], "v3b": ["v3b"], "a-real": ["a-real"]}
 MAX_LOSS = 0.03
 TRAINED = ("v3-early", "v3-late", "v3b")
-NO_RATIO = ("fusion",)
+FUSION_NOTE = "The distance is softplus(fused z), log(1 + exp(z)). A z-score can be negative, so its ratio to the references means nothing; softplus is positive and keeps a player's shots in order."
 
 
 def log(message):
@@ -200,16 +202,16 @@ def candidates():
 
 
 def to_calibrate(results, deep_candidates):
-    """{key: maker} of the candidates and A-real. Fusion adds z-scores, so A's ratio to the references means nothing for it."""
+    """{key: maker} of the candidates and A-real."""
     makers = {key: maker(key) for key in [*results.get("decision", {}).get("candidates", {}).values(), "a-real"]}
-    return {**makers, **{key: deep_last.maker(key) for key in deep_candidates if key not in NO_RATIO}}
+    return {**makers, **{key: deep_last.mapping_maker(key) for key in deep_candidates}}
 
 
 def calibrate():
     """A 0-100 mapping for each candidate and A-real, with A's procedure. A failure is recorded, and the next one runs."""
     results = load()
     deep_candidates = deep_last.saved().get("decision", {}).get("candidates", [])
-    results["calibration_skipped"] = {key: "adds z-scores, so a ratio to the references means nothing and A's mapping can't apply" for key in deep_candidates if key in NO_RATIO}
+    results.pop("calibration_skipped", None)
     save(results)
     for key, make in to_calibrate(results, deep_candidates).items():
         path = CALIBRATIONS / f"score_calibration_{key}.json"
@@ -217,13 +219,54 @@ def calibrate():
             continue
         try:
             live.fit_score_calibration(make=make, path=path, log=log)
+            if key == "fusion":
+                path.write_text(json.dumps({**json.loads(path.read_text(encoding="utf-8")), "fusion_distance": FUSION_NOTE}, indent=1) + "\n", encoding="utf-8", newline="\n")
         except Exception as error:                    # one scorer's failure mustn't stop the others while the owner is away
             results.setdefault("calibration_failed", {})[key] = repr(error)
             save(results)
             log(f"calibration {key} failed: {error!r}")
 
 
-STEPS = {"spl": run_spl, "choose": choose, "views": run_views, "candidates": candidates, "calibrate": calibrate}
+def run_noise():
+    """Report-only. A goes through the same code first, so a difference from section 6.4 would show."""
+    spl = evaluate.load_spl()
+    results = load()
+    results["noise"] = {"a-check": deep_eval.noise_row(lambda: upper.upper_part(upper.saved_components()["a"]), spl), "a-real": deep_eval.noise_row(maker("a-real"), spl)}
+    save(results)
+    log(f"noise: {results['noise']}")
+
+
+def final_check(key="v3-early-b1-upper"):
+    """Fit on all 5 SPL players with the final model, enrol on each old recording, and score the rest to 0-100, through ``live.FormScorer``.
+    Saves counts only. The model trained on this footage, so a score from it means nothing, and none is kept or printed."""
+    spl = evaluate.load_spl()
+    scorer = maker(key)().fit(*evaluate.training_data(sorted(spl[1].participant.unique()), spl))
+    saved = torch.load(adapt_train.run_folder("v3-early", adapt_train.FINAL) / "model.pt", map_location="cpu", weights_only=False)
+    if scorer.fold_info["best_epoch"] != saved["best_epoch"]:
+        raise ValueError(f"not the final model: epoch {scorer.fold_info['best_epoch']}, saved {saved['best_epoch']}")
+    calibration = json.loads((CALIBRATIONS / f"score_calibration_{key}.json").read_text(encoding="utf-8"))
+    sequences, table = score_diagnosis.own_shots(mined=True)
+    scored, recordings = 0, 0
+    for _, group in table.groupby(["player", "recording"]):
+        windows = sequences[group.row.to_numpy()]
+        if len(windows) <= live.ENROLMENT_SHOTS:
+            continue
+        profile = live.FormScorer(windows[:live.ENROLMENT_SHOTS], scorer, calibration=calibration)
+        for window in windows[live.ENROLMENT_SHOTS:]:
+            card = profile.score(window)
+            if card["score_method"] != "calibrated" or not 0 <= card["score"] <= 100 or not np.isfinite(card["distance"]):
+                raise ValueError(f"bad card: method {card['score_method']}, finite {np.isfinite(card['distance'])}")
+            scored += 1
+        recordings += 1
+    if not scored:
+        raise ValueError("nothing was scored")
+    results = load()
+    results["final_check"] = {"scorer": key, "best_epoch": saved["best_epoch"], "recordings": recordings, "shots_scored": scored, "passed": True}
+    save(results)
+    log(f"final check: {results['final_check']}")
+
+
+STEPS = {"spl": run_spl, "choose": choose, "views": run_views, "candidates": candidates, "calibrate": calibrate, "noise": run_noise, "final-check": final_check}
 
 
 def main():

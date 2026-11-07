@@ -1070,7 +1070,21 @@
   },
   "best_candidate": "v3-early-b1-upper"
  },
- "calibration_skipped": {
-  "fusion": "adds z-scores, so a ratio to the references means nothing and A's mapping can't apply"
+ "final_check": {
+  "scorer": "v3-early-b1-upper",
+  "best_epoch": 129,
+  "recordings": 3,
+  "shots_scored": 172,
+  "passed": true
+ },
+ "noise": {
+  "a-check": {
+   "0.0": 0.9383347761306476,
+   "0.01": 0.7622107777986894
+  },
+  "a-real": {
+   "0.0": 0.8312099578164999,
+   "0.01": 0.7509243090799453
+  }
  }
 }

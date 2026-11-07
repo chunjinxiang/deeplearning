@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from courtvision.pose import adapt_data, adapt_eval, adapt_train, models, motionbert, session, train
+from courtvision.pose import adapt_data, adapt_eval, adapt_train, deep_last, models, motionbert, session, train
 
 LOCKED = {"online"}
 
@@ -243,9 +243,45 @@ class MixTests(unittest.TestCase):
 
 
 class CalibrationList(unittest.TestCase):
-    def test_candidates_and_control_without_fusion(self):
+    def test_every_candidate_and_the_control(self):
         results = {"decision": {"candidates": {"v3-early": "v3-early-b1-upper"}}}
-        self.assertEqual(list(adapt_eval.to_calibrate(results, ["v1-upper", "fusion"])), ["v3-early-b1-upper", "a-real", "v1-upper"])
+        self.assertEqual(list(adapt_eval.to_calibrate(results, ["v1-upper", "fusion"])), ["v3-early-b1-upper", "a-real", "v1-upper", "fusion"])
+
+
+class FusionMapping(unittest.TestCase):
+    def setUp(self):
+        class Fused:
+            def fit(self, *_):
+                self.fitted = True
+                return self
+
+            def score(self, queries, references):
+                return np.asarray(queries, float)
+
+        self.inner = Fused()
+        self.distance = deep_last.FusionDistance(self.inner)
+
+    def test_positive_and_in_the_same_order(self):
+        z = np.array([-3.0, -0.5, 0.0, 2.0, 40.0])
+        out = self.distance.fit(None, None).score(z, None)
+        self.assertTrue(self.inner.fitted)
+        self.assertTrue((out > 0).all())
+        self.assertEqual(np.argsort(out).tolist(), np.argsort(z).tolist())
+
+    def test_grows_like_z(self):
+        out = self.distance.score(np.array([40.0, 400.0]), None)
+        self.assertAlmostEqual(float(out[1] / out[0]), 10.0, places=6)
+
+    def test_stays_finite(self):
+        self.assertTrue(np.isfinite(self.distance.score(np.array([-5000.0, 5000.0]), None)).all())
+
+    def test_the_calibration_can_read_its_components(self):
+        self.assertIsNone(self.distance.fixed_components)
+
+    def test_only_fusion_is_wrapped(self):
+        with unittest.mock.patch.object(deep_last, "maker", return_value=lambda: self.inner):
+            self.assertIsInstance(deep_last.mapping_maker("fusion")(), deep_last.FusionDistance)
+            self.assertIs(deep_last.mapping_maker("v1-upper")(), self.inner)
 
 
 if __name__ == "__main__":

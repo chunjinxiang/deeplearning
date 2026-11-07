@@ -100,6 +100,30 @@ def scorer(key, components=None):
     return LegsMasked("crop" if key.endswith("crop") else "fixed", "upper" in key, components)
 
 
+class FusionDistance:
+    """The fusion as a positive distance, for the 0-100 mapping: softplus, log(1 + exp(z)). A z-score can be negative, so its ratio to the
+    references means nothing. Softplus is positive and keeps a player's shots in order, so every AUC is the same, and above 0 it grows like z,
+    as A's distance does. exp was tried first: its tail let one SPL player set the fault anchor, and medium faults scored 57 instead of 40."""
+
+    fixed_components = None
+
+    def __init__(self, scorer):
+        self.scorer = scorer
+
+    def fit(self, train_sequences, metadata, validation=None):
+        self.scorer.fit(train_sequences, metadata, validation)
+        return self
+
+    def score(self, queries, references):
+        return np.logaddexp(0.0, self.scorer.score(queries, references))
+
+
+def mapping_maker(key):
+    """A function returning the unfitted scorer that the 0-100 mapping of ``key`` is fitted on."""
+    make = maker(key)
+    return (lambda: FusionDistance(make())) if key == "fusion" else make
+
+
 def maker(key, shared=None):
     """A function returning an unfitted scorer with the saved component count. ``fusion`` is the better variant + A, equal weights."""
     shared = {} if shared is None else shared

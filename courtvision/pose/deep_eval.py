@@ -117,24 +117,26 @@ def run_views():
         log(f"views {key} done")
 
 
+def noise_row(make, spl):
+    """{noise level: AUC over the non-knee faults}, random cameras, mean over the folds. No test player's score chooses anything."""
+    rows = {level: [] for level in NOISE}
+    for fold in json.loads(evaluate.datasets.SPLITS.read_text(encoding="utf-8"))["folds"]:
+        views, metadata = evaluate.training_data(fold["train"], spl, evaluate.SEED)
+        scorer = make().fit(views, metadata)
+        protocol = evaluate.cached_protocol(fold["test"][0], "random", spl)
+        kinds = [kind for kind in protocol.info.fault.unique() if kind not in ("clean", upper_eval.KNEE)]
+        for level in NOISE:
+            case = upper_eval.noisy(evaluate.restrict(protocol, kinds), level)
+            rows[level].append(case.mean_auc(scorer.score(case.queries, case.references[:evaluate.MAX_K])))
+    return {str(level): float(np.mean(values)) for level, values in rows.items()}
+
+
 def run_noise():
-    """Clean and noisy AUC per fold, on the test player. No test player's score chooses anything."""
     spl = evaluate.load_spl()
-    folds = json.loads(evaluate.datasets.SPLITS.read_text(encoding="utf-8"))["folds"]
     for key in (*deep_last.ELIGIBLE, "fusion"):
         if key in load().get("noise", {}):
             continue
-        rows = {level: [] for level in NOISE}
-        make = deep_last.maker(key)
-        for fold in folds:
-            views, metadata = evaluate.training_data(fold["train"], spl, evaluate.SEED)
-            scorer = make().fit(views, metadata)
-            protocol = evaluate.cached_protocol(fold["test"][0], "random", spl)
-            kinds = [kind for kind in protocol.info.fault.unique() if kind not in ("clean", upper_eval.KNEE)]
-            for level in NOISE:
-                case = upper_eval.noisy(evaluate.restrict(protocol, kinds), level)
-                rows[level].append(case.mean_auc(scorer.score(case.queries, case.references[:evaluate.MAX_K])))
-        update("noise", key, {str(level): float(np.mean(values)) for level, values in rows.items()})
+        update("noise", key, noise_row(deep_last.maker(key), spl))
         log(f"noise {key}: {load()['noise'][key]}")
 
 

@@ -125,6 +125,15 @@ A-real, by the rule in "Task 10h: pre-registration". So for those scorers only, 
 after the 12 Nov freeze. This replaces "It decides nothing" and "choosing a variant" for them. The protocol, the faults and the rule that
 this set is never used for training or tuning all stay.
 
+**Amendment, 7 Nov, before any online or session score.** The candidates on this set are now V1 upper tokens, V1 upper tokens + A,
+V3-early (block 1, upper tokens) and A-real, under one rule: see "One rule for all candidates" in "Task 10h: pre-registration". The
+protocol, the faults and the rule on training and tuning still stay.
+
+**Hands, 7 Nov.** `hamforfree` is right-handed, confirmed by the owner. On its real shots the detected `side` says left 33 times and right
+68 times, which is why it needed confirming; `side` stays as the detector wrote it, and the new `hand` column of `data/pose/online_review.csv`
+holds the confirmed hand. `olsino` and `babic` aren't confirmed yet, and `hand` is blank for them. Their majority `side` is left (88 of 98 and
+99 of 101 real shots), which is only a suggestion. The owner confirms both before the online test.
+
 **Dropping a video.** A video is left out only if it has fewer than 30 usable real shots (10 for enrolment and 20 later), or if the
 owner decides so. Either must happen before any score exists on this set, and the reason is recorded. No video is dropped because of
 its score.
@@ -187,7 +196,7 @@ time box, reported as such), plus one final model on all SPL players for the onl
 test, own-footage arm-fault AUC with CIs. V3-early, V3-late, V3b and A-real on SPL and the view-shift test only, as a check that they
 haven't forgotten mocap.
 
-**Decision rule.**
+**Decision rule.** The parts after the freeze are replaced by "One rule for all candidates", below. The rest stands as the record of 6 Nov.
 - **V1, V2:** a variant becomes the app's default if its own-footage arm-fault AUC beats A by at least 0.03 with the CI of the difference
   above 0, and its SPL random-camera AUC over non-knee faults is not more than 0.02 below A's noise-robust figure (A with keypoint noise
   0.01). Any variant within 0.03 of A on own footage joins the session and online tests as a candidate.
@@ -232,6 +241,19 @@ haven't forgotten mocap.
 - A/B pairs are few, and in 4-player footage a wrong match is possible. The colour tie-break has not been tested on real shots.
 - Own-footage arm faults favour leg-free scorers by construction, as in task 10g, and all faults here are synthetic.
 
+**One rule for all candidates, 7 Nov, before any online or session score.** This replaces, for the online test, the V3 and A-real rules above
+and the detail that only the best V3 candidate can become the default. The fault AUC stays arm faults only, as fixed above.
+- **Candidates:** V1 upper tokens, V1 upper tokens + A (the fusion), V3-early (block 1, upper tokens), and A-real as the classical control.
+- **To pass, each must** beat A on the 3 online videos with the CI of the difference in fault AUC above 0 (resampling shooters and shots), and
+  have a median clean score not lower than A's by more than 5 points.
+- **Among those that pass,** the one with the highest online fault AUC becomes the default. The report states that 4 candidates were compared.
+- **If A-real passes and beats the others,** it replaces A as the classical scorer. Otherwise A stays. The candidates are compared with A in
+  every case, so the earlier line comparing them with A-real no longer applies.
+- **The fusion's 0-100 mapping,** needed for this rule, is fitted on SPL with A's procedure, leave-one-player-out, before the freeze. A z-score
+  can be negative, so the fusion's distance for this mapping is softplus(z), log(1 + exp(z)), which is positive and keeps each player's shots in
+  order, so every AUC is unchanged. exp(z) was tried first and rejected before any of this was recorded: one SPL player set the fault anchor
+  through its tail, and medium faults scored 57 where the procedure aims at 40.
+
 ## Remaining tasks (in order)
 
 Decision after task 9: all deep models so far learned without seeing a fault, and better features
@@ -262,7 +284,8 @@ Remaining pose tasks (after the final modelling decision):
 10g. Upper-body-focused scoring, time box half a day. Done: variant A qualifies and is the app's default score, see "Task 10g
     result" below.
 10h. Last attempts at a deep scorer that beats A, time box 1.5 days, see "Task 10h: pre-registration" above. Done before the freeze: no default
-    change, candidates recorded in "Task 10h result, before the freeze" below; the online and session tests come after the freeze.
+    change, candidates recorded in "Task 10h result, before the freeze" below; the online and session tests come after the freeze, by
+    "One rule for all candidates".
 12. Distil yolo11x-pose into a fine-tuned yolo11n-pose for the Lite live model. Done: the student with
     TrackID3x3 frames qualifies and is now Lite, see "Task 12 result" below.
 12b. Online test videos: public free-throw videos of new adult shooters as a locked test set, see "Online test videos" above. Pre-registered 6 Nov;
@@ -383,12 +406,12 @@ At 45 degrees of view shift, in the two directions, AUC is B2 0.740 and 0.730, b
 
 ## Task 10h result, before the freeze (`pose_02` section 6.5, `data/pose/deep_last.json`, `data/pose/deep_adapted.json`)
 
-**Decision:** no variant changes the default before the freeze, and A stays. V1's and V2's default rule needed an own-footage AUC of at least 0.642, and the best reached 0.601. V3-early and A-real can still change the default, but only on the online test after the freeze. No score was computed on the 6 Nov session or the online videos, and the online videos weren't read.
+**Decision:** no variant changes the default before the freeze, and A stays. V1's and V2's default rule needed an own-footage AUC of at least 0.642, and the best reached 0.601. The 4 candidates can still change the default, but only on the online test after the freeze, by "One rule for all candidates" above. No score was computed on the 6 Nov session or the online videos, and the online videos weren't read.
 
 **Candidates, recorded before the freeze:**
 - **Session and online tests:** V1 upper tokens (`v1-upper`) and V1 upper tokens + A (`fusion`).
-- **Online test, best V3 candidate:** V3-early, block 1, upper tokens (`v3-early-b1-upper`). It's the only V3 candidate.
-- **Online test, control:** A-real.
+- **Online test:** V3-early, block 1, upper tokens (`v3-early-b1-upper`), the only V3 candidate.
+- **Online test, classical control:** A-real.
 - **Out:** V1 all tokens, V2, V3-late, V3b, and every scoring not chosen on the SPL validation players.
 
 V1, V2 and fusion. All are fitted on SPL only. "Noise 0.01" is SPL random, non-knee.
@@ -414,7 +437,11 @@ V3 and A-real, with the bar at 0.745 (block 1's 0.775 minus 0.03). They use all 
 
 Scorings not chosen, and not eligible: V3-early block 1 all tokens 0.712, block 2 all tokens 0.652, block 2 upper tokens 0.689; V3-late upper tokens 0.730.
 
-**Score mappings** (`data/pose/score_calibration_<key>.json`), from A's procedure on SPL, for the 5-point rule after the freeze: `v3-early-b1-upper`, `a-real` and `v1-upper`. Nested medians, clean / medium faults, fixed camera: A 79.5 / 38.2, V1 upper tokens 79.1 / 40.2, V3-early 79.6 / 45.7, A-real 78.9 / 41.1. Fusion has no mapping, because it adds z-scores and A's ratio to the references means nothing for it. The 5-point rule covers V3 candidates and A-real, so nothing depends on it.
+**Score mappings** (`data/pose/score_calibration_<key>.json`), from A's procedure on SPL, for the 5-point rule after the freeze: `v3-early-b1-upper`, `a-real`, `v1-upper` and `fusion`. Nested medians, clean / medium faults, fixed camera: A 79.5 / 38.2, V1 upper tokens 79.1 / 40.2, V1 upper tokens + A 80.1 / 42.9, V3-early 79.6 / 45.7, A-real 78.9 / 41.1. The fusion's distance is softplus(z), as "One rule for all candidates" explains.
+
+**A-real under noise, report only.** On SPL random cameras, non-knee faults, at keypoint noise 0.01: A-real 0.751, A 0.762. A through the same code gave 0.9383 clean and 0.7622 at noise 0.01, as saved in task 10g. So A-real's lower clean figure isn't only A's inflation: it is slightly below A under noise too.
+
+**V3-early's final model** runs through the whole scoring path: fitted on all 5 SPL players with the real + SPL mix, enrolled and scored to 0-100 through `live.FormScorer` with its mapping, on 3 old own recordings, 172 shots. Only the counts are saved. It trained on that footage, so no score from it means anything.
 
 **Runs.** All 5 folds and a final model for each of the 3 trained models, plus one all-SPL v2 pre-training, so no variant dropped to 2 folds or was skipped. Training took 4.6 h (V3-early 2.6 h, V3-late 0.9 h, V3b 1.0 h), evaluation of V1, V2 and fusion 1.1 h, of V3 and A-real 4 h, and the mappings 0.5 h. The work finished about 11 h into the 36 h box. Data: 1,562 windows of 959 shots, with 603 A/B pairs (241 solo, 362 group).
 
@@ -422,7 +449,7 @@ Scorings not chosen, and not eligible: V3-early block 1 all tokens 0.712, block 
 - Removing the legs helped: V1 upper tokens beats block 1 (0.520) and B2 (0.537, CI above 0). It wasn't enough. It ties A on elbow flare and loses on short follow-through (-0.059, CI below 0), and fusion shows no gain on A.
 - The V1 and V2 SPL bar compares their clean AUC with A under noise, as the rule says. They also hold up better than A at noise 0.01.
 - Fine-tuning lost ground on SPL, as in task 10d: V3-early is 0.043 below the same scoring frozen, and it isn't better across views. Passing the bar only shows it hasn't badly forgotten mocap. The online test is the first evidence on whether real footage helped.
-- Part of that drop may come from the PCA and not the weights: A-real changes only its PCA and normal-variation model, and it falls from 0.938 to 0.831 on clean SPL. V3 used the same mix, and the two effects weren't separated. A's 0.938 is inflated (task 10g), and A-real wasn't tested under noise, so 0.831 can't be read as worse than A.
+- Part of that drop may come from the PCA and not the weights: A-real changes only its PCA and normal-variation model, and it falls from 0.938 to 0.831 on clean SPL. V3 used the same mix, and the two effects weren't separated. A's 0.938 is inflated (task 10g), and under noise 0.01 the two are close: A-real 0.751, A 0.762.
 - One seed, 3 online shooters, synthetic faults, and unlabelled group pairs whose shooting hand is unconfirmed, as stated in the pre-registration.
 
 ## Task 12 result (`pose_02` section 7, `data/pose/distill_results.json`, `data/pose/live_replay_12.json`)
@@ -463,7 +490,8 @@ The 6 Nov recording supports only:
 
 The angle test:
 - **Scorers:** B2, block 1, the fusion and upper-body variant A of task 10g, frozen as described below, plus any variant adopted by 12 Nov.
-  A stays the app's default, provisional until this test is reported.
+  Task 10h adds its frozen candidates, V1 upper tokens and V1 upper tokens + A. A stays the app's default, provisional until this test is
+  reported.
 - **Shots:** labelled real shots, all normal. Recordings run in order of start time (`recorded_utc` in
   `data/pose/session_20261106_manifest.csv`), so enrolment comes from the individual recordings if a shooter has 10 labelled
   shots there.
@@ -477,9 +505,11 @@ The angle test:
   Mean over shooters of each shooter's AUC.
 - **Summary:** per scorer. The drop is the median per shooter, then the mean over shooters. CIs are 95% bootstrap, paired against
   B2, with shooters resampled and then shots within each shooter.
-- **Rule, added 6 Nov before any scoring on this footage.** A deep scorer becomes the app's selectable "Deep" option if its fault
-  AUC on phone B beats B2 with the CI of the difference above 0, and it is not worse than B2 on phone A (CI not entirely below 0).
-  B2 stays the default either way. Task 10g has its own, separate rule for the default score.
+- **Rule, replaced 7 Nov before any scoring on this footage, as A is now the default.** The eligible deep candidates are V1 upper tokens,
+  V1 upper tokens + A, and block 1. A candidate becomes a selectable "Deep" option in the app, not the default, if it is not worse than A on
+  phone A and on phone B: the CI of the difference from A isn't entirely below 0. For this rule, CIs are paired against A. A and B2 are the
+  references, and the B2 + block 1 fusion stays in the test as report-only. This replaces the "beats B2" wording of 6 Nov. Task 10g
+  has its own, separate rule for the default score.
 - **Knee check, added 6 Nov before any scoring on this footage. Report-only.** The same later shots on both phones, with a 2D lower-body
   fault: reduced knee bend at fractions 0.45 and 0.6, the two largest sizes of the SPL fault. In the load phase of `faults.PHASES`, with
   the same ramp, feet stay planted and, for each leg, the knee is blended by the fraction towards the straight line from hip to ankle,
