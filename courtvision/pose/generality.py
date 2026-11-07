@@ -15,7 +15,7 @@ Never read: the 6 Nov session, the online test videos, the reserved own clips an
 
 COCO is about 20 GB and 120,000 files, so it can live outside a synced folder: set COURTVISION_COCO to that folder.
 
-Usage: python -m courtvision.pose.generality coco | outdoor | basketball51 | lists | manifest | all
+Usage: python -m courtvision.pose.generality coco | keypoint-val | outdoor | basketball51 | lists | manifest | all
 """
 import argparse
 import json
@@ -100,6 +100,30 @@ def write_coco():
         for name, lines in table.items():
             (folder / f"{Path(name).stem}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
         log(f"{split}: {len(table)} images with labelled people")
+
+
+def has_keypoints(line):
+    """True for a label line with at least one visible joint."""
+    return any(int(float(value)) > 0 for value in line.split()[7::3])
+
+
+def write_keypoint_val():
+    """val2017 with only the people who have keypoints, for a sensitivity row. COCO's own evaluation ignores people with no keypoints, while
+    Ultralytics' pose metric counts them as missed, as an OKS with no joints can't match. Images are hard links, so nothing is copied."""
+    root = COCO_ROOT / "keypoints_only"
+    (root / "images/val2017").mkdir(parents=True, exist_ok=True)
+    (root / "labels/val2017").mkdir(parents=True, exist_ok=True)
+    people = kept = 0
+    for path in sorted((COCO_ROOT / "labels/val2017").glob("*.txt")):
+        lines = path.read_text(encoding="utf-8").splitlines()
+        mine = [line for line in lines if has_keypoints(line)]
+        people, kept = people + len(lines), kept + len(mine)
+        (root / "labels/val2017" / path.name).write_text("\n".join(mine) + "\n", encoding="utf-8")
+        target = root / "images/val2017" / f"{path.stem}.jpg"
+        if not target.is_file():
+            os.link(COCO_ROOT / "images/val2017" / f"{path.stem}.jpg", target)
+    write_yaml("val_coco_keypoints", OUT / "train.txt", write_list("val_coco_keypoints", image_files(root / "images/val2017")))
+    log(f"val2017: {kept} of {people} labelled people have keypoints")
 
 
 # ---------------------------------------------------------------- teacher labels on sampled frames
@@ -318,10 +342,12 @@ def write_manifest():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["coco", "outdoor", "basketball51", "lists", "manifest", "all"])
+    parser.add_argument("command", choices=["coco", "keypoint-val", "outdoor", "basketball51", "lists", "manifest", "all"])
     args = parser.parse_args()
     if args.command in ("coco", "all"):
         write_coco()
+    if args.command == "keypoint-val":
+        write_keypoint_val()
     if args.command in ("outdoor", "all"):
         write_outdoor()
     if args.command in ("basketball51", "all"):
