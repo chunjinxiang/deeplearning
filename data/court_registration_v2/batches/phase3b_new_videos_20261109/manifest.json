@@ -1,0 +1,471 @@
+{
+  "schema_version": 2,
+  "policy": "Eight independent unannotated development images only. No test3, no reviewed Court A work, no source labels copied. ML eligibility remains false.",
+  "images": [
+    {
+      "image_id": "phase3b_test1_f000000",
+      "path": "data/court_registration_v2/batches/phase3b_new_videos_20261109/images/test1_f000000.png",
+      "sha256": "2481e5e0a8bef0934550521f08e0a8569249608c03933deec42ae12a42cc104b",
+      "width": 3840,
+      "height": 2160,
+      "court_id": "provisional_pexels_5192155_court",
+      "court_identity_certainty": "provisional source group; exact physical venue unverified",
+      "recording_id": "test1.mp4",
+      "frame_index": 0,
+      "timestamp_seconds": 0.0,
+      "source": {
+        "kind": "video_frame",
+        "path": "data/videos/test1.mp4",
+        "video": "test1.mp4",
+        "video_sha256": "0376be665efb3ce630db46c6b411a80ae64d39988a95cc88dc74e108e3dbcbd9",
+        "frame_index": 0,
+        "timestamp_seconds": 0.0,
+        "timestamp_basis": "zero-based frame index / container FPS",
+        "fps": 29.97002997002997,
+        "total_frames": 190,
+        "original_resolution": [
+          3840,
+          2160
+        ],
+        "rotation_applied_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "source_url": "https://videos.pexels.com/video-files/5192155/5192155-uhd_3840_2160_30fps.mp4",
+        "source_asset_page_url": "https://www.pexels.com/video/a-man-playing-basketball-in-a-court-5192155/",
+        "license_status": "ML_training_and_evaluation_clearance_unverified",
+        "usage_clearance": "not cleared for ML",
+        "provenance_manifest": "data/court_registration_v2/batches/phase3b_new_videos_20261109/split_proposal.json",
+        "sampling_method": "12 temporal previews, manual visual diversity selection"
+      },
+      "camera_angle_id": "test1_moving_sequence_f000000",
+      "camera_angle_description": "Frame viewpoint within one moving-camera sequence, not an independent court",
+      "role": "training_candidate",
+      "training_eligible": false,
+      "rotation_requirement_degrees": 0,
+      "selection_reason": "Wide aerial court context, both visible lane boundaries and surrounding grass; small paint features at native 4K.",
+      "prior_model_use_in_CourtVision": false
+    },
+    {
+      "image_id": "phase3b_test1_f000052",
+      "path": "data/court_registration_v2/batches/phase3b_new_videos_20261109/images/test1_f000052.png",
+      "sha256": "d85e0a29c53351ed812c7165c29d87f1ae2ab475f336972804dc85ce6c6263a4",
+      "width": 3840,
+      "height": 2160,
+      "court_id": "provisional_pexels_5192155_court",
+      "court_identity_certainty": "provisional source group; exact physical venue unverified",
+      "recording_id": "test1.mp4",
+      "frame_index": 52,
+      "timestamp_seconds": 1.7350666666666668,
+      "source": {
+        "kind": "video_frame",
+        "path": "data/videos/test1.mp4",
+        "video": "test1.mp4",
+        "video_sha256": "0376be665efb3ce630db46c6b411a80ae64d39988a95cc88dc74e108e3dbcbd9",
+        "frame_index": 52,
+        "timestamp_seconds": 1.7350666666666668,
+        "timestamp_basis": "zero-based frame index / container FPS",
+        "fps": 29.97002997002997,
+        "total_frames": 190,
+        "original_resolution": [
+          3840,
+          2160
+        ],
+        "rotation_applied_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "source_url": "https://videos.pexels.com/video-files/5192155/5192155-uhd_3840_2160_30fps.mp4",
+        "source_asset_page_url": "https://www.pexels.com/video/a-man-playing-basketball-in-a-court-5192155/",
+        "license_status": "ML_training_and_evaluation_clearance_unverified",
+        "usage_clearance": "not cleared for ML",
+        "provenance_manifest": "data/court_registration_v2/batches/phase3b_new_videos_20261109/split_proposal.json",
+        "sampling_method": "12 temporal previews, manual visual diversity selection"
+      },
+      "camera_angle_id": "test1_moving_sequence_f000052",
+      "camera_angle_description": "Frame viewpoint within one moving-camera sequence, not an independent court",
+      "role": "training_candidate",
+      "training_eligible": false,
+      "rotation_requirement_degrees": 0,
+      "selection_reason": "Closer aerial view, moving player near the free-throw area; more marking detail and changed scale.",
+      "prior_model_use_in_CourtVision": false
+    },
+    {
+      "image_id": "phase3b_test1_f000086",
+      "path": "data/court_registration_v2/batches/phase3b_new_videos_20261109/images/test1_f000086.png",
+      "sha256": "35481f039c6cacc440e796992a107d6ee4de5f9b7b4dbafba239305a5dd31a04",
+      "width": 3840,
+      "height": 2160,
+      "court_id": "provisional_pexels_5192155_court",
+      "court_identity_certainty": "provisional source group; exact physical venue unverified",
+      "recording_id": "test1.mp4",
+      "frame_index": 86,
+      "timestamp_seconds": 2.8695333333333335,
+      "source": {
+        "kind": "video_frame",
+        "path": "data/videos/test1.mp4",
+        "video": "test1.mp4",
+        "video_sha256": "0376be665efb3ce630db46c6b411a80ae64d39988a95cc88dc74e108e3dbcbd9",
+        "frame_index": 86,
+        "timestamp_seconds": 2.8695333333333335,
+        "timestamp_basis": "zero-based frame index / container FPS",
+        "fps": 29.97002997002997,
+        "total_frames": 190,
+        "original_resolution": [
+          3840,
+          2160
+        ],
+        "rotation_applied_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "source_url": "https://videos.pexels.com/video-files/5192155/5192155-uhd_3840_2160_30fps.mp4",
+        "source_asset_page_url": "https://www.pexels.com/video/a-man-playing-basketball-in-a-court-5192155/",
+        "license_status": "ML_training_and_evaluation_clearance_unverified",
+        "usage_clearance": "not cleared for ML",
+        "provenance_manifest": "data/court_registration_v2/batches/phase3b_new_videos_20261109/split_proposal.json",
+        "sampling_method": "12 temporal previews, manual visual diversity selection"
+      },
+      "camera_angle_id": "test1_moving_sequence_f000086",
+      "camera_angle_description": "Frame viewpoint within one moving-camera sequence, not an independent court",
+      "role": "training_candidate",
+      "training_eligible": false,
+      "rotation_requirement_degrees": 0,
+      "selection_reason": "Basket approach and player jump; useful occlusion and larger markings, reduced foreground context.",
+      "prior_model_use_in_CourtVision": false
+    },
+    {
+      "image_id": "phase3b_test1_f000137",
+      "path": "data/court_registration_v2/batches/phase3b_new_videos_20261109/images/test1_f000137.png",
+      "sha256": "ef463512cad7fa23cf762b837a639f8b8f0c033c2d2f09309bfbade8ca48bd45",
+      "width": 3840,
+      "height": 2160,
+      "court_id": "provisional_pexels_5192155_court",
+      "court_identity_certainty": "provisional source group; exact physical venue unverified",
+      "recording_id": "test1.mp4",
+      "frame_index": 137,
+      "timestamp_seconds": 4.571233333333334,
+      "source": {
+        "kind": "video_frame",
+        "path": "data/videos/test1.mp4",
+        "video": "test1.mp4",
+        "video_sha256": "0376be665efb3ce630db46c6b411a80ae64d39988a95cc88dc74e108e3dbcbd9",
+        "frame_index": 137,
+        "timestamp_seconds": 4.571233333333334,
+        "timestamp_basis": "zero-based frame index / container FPS",
+        "fps": 29.97002997002997,
+        "total_frames": 190,
+        "original_resolution": [
+          3840,
+          2160
+        ],
+        "rotation_applied_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "source_url": "https://videos.pexels.com/video-files/5192155/5192155-uhd_3840_2160_30fps.mp4",
+        "source_asset_page_url": "https://www.pexels.com/video/a-man-playing-basketball-in-a-court-5192155/",
+        "license_status": "ML_training_and_evaluation_clearance_unverified",
+        "usage_clearance": "not cleared for ML",
+        "provenance_manifest": "data/court_registration_v2/batches/phase3b_new_videos_20261109/split_proposal.json",
+        "sampling_method": "12 temporal previews, manual visual diversity selection"
+      },
+      "camera_angle_id": "test1_moving_sequence_f000137",
+      "camera_angle_description": "Frame viewpoint within one moving-camera sequence, not an independent court",
+      "role": "training_candidate",
+      "training_eligible": false,
+      "rotation_requirement_degrees": 0,
+      "selection_reason": "Partial paint view: free-throw/arc portions leave the image; baseline corners and lane fragments remain candidates. Never extrapolate.",
+      "prior_model_use_in_CourtVision": false
+    },
+    {
+      "image_id": "phase3b_test2_f000000",
+      "path": "data/court_registration_v2/batches/phase3b_new_videos_20261109/images/test2_f000000.png",
+      "sha256": "4f1150724584f02764f55c8f2cc36821f629e6925e32da5c9adeb942e8d6b7fb",
+      "width": 1280,
+      "height": 720,
+      "court_id": "provisional_mixkit_44444_court",
+      "court_identity_certainty": "provisional source group; exact physical venue unverified",
+      "recording_id": "test2.mp4",
+      "frame_index": 0,
+      "timestamp_seconds": 0.0,
+      "source": {
+        "kind": "video_frame",
+        "path": "data/videos/test2.mp4",
+        "video": "test2.mp4",
+        "video_sha256": "8cbbecdefd26fa65a1b3bbad066c450fb36022d86fce225ba3a626c3e31f54f3",
+        "frame_index": 0,
+        "timestamp_seconds": 0.0,
+        "timestamp_basis": "zero-based frame index / container FPS",
+        "fps": 23.976023976023978,
+        "total_frames": 260,
+        "original_resolution": [
+          1280,
+          720
+        ],
+        "rotation_applied_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "source_url": "https://assets.mixkit.co/videos/44444/44444-720.mp4",
+        "source_asset_page_url": "https://mixkit.co/free-stock-video/talented-basketball-player-practicing-shots-44444/",
+        "license_status": "authorization_required_for_AI_development",
+        "usage_clearance": "not cleared for ML",
+        "provenance_manifest": "data/court_registration_v2/batches/phase3b_new_videos_20261109/split_proposal.json",
+        "sampling_method": "12 temporal previews, manual visual diversity selection"
+      },
+      "camera_angle_id": "test2_moving_sequence_f000000",
+      "camera_angle_description": "Frame viewpoint within one moving-camera sequence, not an independent court",
+      "role": "validation_candidate",
+      "training_eligible": false,
+      "rotation_requirement_degrees": 0,
+      "selection_reason": "Wide oblique indoor view with paint, baseline, arc and overlapping sport lines.",
+      "prior_model_use_in_CourtVision": false
+    },
+    {
+      "image_id": "phase3b_test2_f000071",
+      "path": "data/court_registration_v2/batches/phase3b_new_videos_20261109/images/test2_f000071.png",
+      "sha256": "c5e11e2050c0ba0ad852fe45297455a5815ab954ffd3f0a7c4d26b035912f4d5",
+      "width": 1280,
+      "height": 720,
+      "court_id": "provisional_mixkit_44444_court",
+      "court_identity_certainty": "provisional source group; exact physical venue unverified",
+      "recording_id": "test2.mp4",
+      "frame_index": 71,
+      "timestamp_seconds": 2.9612916666666664,
+      "source": {
+        "kind": "video_frame",
+        "path": "data/videos/test2.mp4",
+        "video": "test2.mp4",
+        "video_sha256": "8cbbecdefd26fa65a1b3bbad066c450fb36022d86fce225ba3a626c3e31f54f3",
+        "frame_index": 71,
+        "timestamp_seconds": 2.9612916666666664,
+        "timestamp_basis": "zero-based frame index / container FPS",
+        "fps": 23.976023976023978,
+        "total_frames": 260,
+        "original_resolution": [
+          1280,
+          720
+        ],
+        "rotation_applied_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "source_url": "https://assets.mixkit.co/videos/44444/44444-720.mp4",
+        "source_asset_page_url": "https://mixkit.co/free-stock-video/talented-basketball-player-practicing-shots-44444/",
+        "license_status": "authorization_required_for_AI_development",
+        "usage_clearance": "not cleared for ML",
+        "provenance_manifest": "data/court_registration_v2/batches/phase3b_new_videos_20261109/split_proposal.json",
+        "sampling_method": "12 temporal previews, manual visual diversity selection"
+      },
+      "camera_angle_id": "test2_moving_sequence_f000071",
+      "camera_angle_description": "Frame viewpoint within one moving-camera sequence, not an independent court",
+      "role": "validation_candidate",
+      "training_eligible": false,
+      "rotation_requirement_degrees": 0,
+      "selection_reason": "Camera has moved closer; player changes position, floor markings still broadly visible.",
+      "prior_model_use_in_CourtVision": false
+    },
+    {
+      "image_id": "phase3b_test2_f000141",
+      "path": "data/court_registration_v2/batches/phase3b_new_videos_20261109/images/test2_f000141.png",
+      "sha256": "da6f74e402d630b2d020c8136030566641a519bdeaaccf70ae70634eeae09d4a",
+      "width": 1280,
+      "height": 720,
+      "court_id": "provisional_mixkit_44444_court",
+      "court_identity_certainty": "provisional source group; exact physical venue unverified",
+      "recording_id": "test2.mp4",
+      "frame_index": 141,
+      "timestamp_seconds": 5.880875,
+      "source": {
+        "kind": "video_frame",
+        "path": "data/videos/test2.mp4",
+        "video": "test2.mp4",
+        "video_sha256": "8cbbecdefd26fa65a1b3bbad066c450fb36022d86fce225ba3a626c3e31f54f3",
+        "frame_index": 141,
+        "timestamp_seconds": 5.880875,
+        "timestamp_basis": "zero-based frame index / container FPS",
+        "fps": 23.976023976023978,
+        "total_frames": 260,
+        "original_resolution": [
+          1280,
+          720
+        ],
+        "rotation_applied_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "source_url": "https://assets.mixkit.co/videos/44444/44444-720.mp4",
+        "source_asset_page_url": "https://mixkit.co/free-stock-video/talented-basketball-player-practicing-shots-44444/",
+        "license_status": "authorization_required_for_AI_development",
+        "usage_clearance": "not cleared for ML",
+        "provenance_manifest": "data/court_registration_v2/batches/phase3b_new_videos_20261109/split_proposal.json",
+        "sampling_method": "12 temporal previews, manual visual diversity selection"
+      },
+      "camera_angle_id": "test2_moving_sequence_f000141",
+      "camera_angle_description": "Frame viewpoint within one moving-camera sequence, not an independent court",
+      "role": "validation_candidate",
+      "training_eligible": false,
+      "rotation_requirement_degrees": 0,
+      "selection_reason": "Closer oblique paint view, player near the basket; foreground and arc coverage reduced.",
+      "prior_model_use_in_CourtVision": false
+    },
+    {
+      "image_id": "phase3b_test2_f000212",
+      "path": "data/court_registration_v2/batches/phase3b_new_videos_20261109/images/test2_f000212.png",
+      "sha256": "260351ab9b05df21e490735d43c660fdc5ca16fd325469e647643366f172e941",
+      "width": 1280,
+      "height": 720,
+      "court_id": "provisional_mixkit_44444_court",
+      "court_identity_certainty": "provisional source group; exact physical venue unverified",
+      "recording_id": "test2.mp4",
+      "frame_index": 212,
+      "timestamp_seconds": 8.842166666666666,
+      "source": {
+        "kind": "video_frame",
+        "path": "data/videos/test2.mp4",
+        "video": "test2.mp4",
+        "video_sha256": "8cbbecdefd26fa65a1b3bbad066c450fb36022d86fce225ba3a626c3e31f54f3",
+        "frame_index": 212,
+        "timestamp_seconds": 8.842166666666666,
+        "timestamp_basis": "zero-based frame index / container FPS",
+        "fps": 23.976023976023978,
+        "total_frames": 260,
+        "original_resolution": [
+          1280,
+          720
+        ],
+        "rotation_applied_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "source_url": "https://assets.mixkit.co/videos/44444/44444-720.mp4",
+        "source_asset_page_url": "https://mixkit.co/free-stock-video/talented-basketball-player-practicing-shots-44444/",
+        "license_status": "authorization_required_for_AI_development",
+        "usage_clearance": "not cleared for ML",
+        "provenance_manifest": "data/court_registration_v2/batches/phase3b_new_videos_20261109/split_proposal.json",
+        "sampling_method": "12 temporal previews, manual visual diversity selection"
+      },
+      "camera_angle_id": "test2_moving_sequence_f000212",
+      "camera_angle_description": "Frame viewpoint within one moving-camera sequence, not an independent court",
+      "role": "validation_candidate",
+      "training_eligible": false,
+      "rotation_requirement_degrees": 0,
+      "selection_reason": "Hard partial view: much of the foreground/free-throw area is cropped; annotate only observable markings.",
+      "prior_model_use_in_CourtVision": false
+    }
+  ],
+  "split_proposal": "data/court_registration_v2/batches/phase3b_new_videos_20261109/split_proposal.json"
+}

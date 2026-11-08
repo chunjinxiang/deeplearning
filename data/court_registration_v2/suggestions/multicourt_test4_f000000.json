@@ -1,0 +1,233 @@
+{
+  "image_sha256": "2109a76f0162003e47b47cf27cacc315d7abeb6a0e022e8e81f37fb5654ae56d",
+  "suggestions": [
+    {
+      "kind": "segment",
+      "pixels": [
+        [
+          78.0,
+          956.0
+        ],
+        [
+          934.0,
+          804.0
+        ]
+      ],
+      "state": "uncertain",
+      "origin": "opencv_edge_hough",
+      "description": "Unassigned lower-image edge. May be a non-basketball marking; manually choose identity and stripe edge. Length score is NOT correctness probability.",
+      "confirmed": false,
+      "identity": null,
+      "geometry_score": 0.9056151991264773
+    },
+    {
+      "kind": "segment",
+      "pixels": [
+        [
+          448.0,
+          848.0
+        ],
+        [
+          1254.0,
+          722.0
+        ]
+      ],
+      "state": "uncertain",
+      "origin": "opencv_edge_hough",
+      "description": "Unassigned lower-image edge. May be a non-basketball marking; manually choose identity and stripe edge. Length score is NOT correctness probability.",
+      "confirmed": false,
+      "identity": null,
+      "geometry_score": 0.8497804046405819
+    },
+    {
+      "kind": "segment",
+      "pixels": [
+        [
+          716.0,
+          1018.0
+        ],
+        [
+          1328.0,
+          820.0
+        ]
+      ],
+      "state": "uncertain",
+      "origin": "opencv_edge_hough",
+      "description": "Unassigned lower-image edge. May be a non-basketball marking; manually choose identity and stripe edge. Length score is NOT correctness probability.",
+      "confirmed": false,
+      "identity": null,
+      "geometry_score": 0.6700338144452115
+    },
+    {
+      "kind": "segment",
+      "pixels": [
+        [
+          424.0,
+          900.0
+        ],
+        [
+          968.0,
+          804.0
+        ]
+      ],
+      "state": "uncertain",
+      "origin": "opencv_edge_hough",
+      "description": "Unassigned lower-image edge. May be a non-basketball marking; manually choose identity and stripe edge. Length score is NOT correctness probability.",
+      "confirmed": false,
+      "identity": null,
+      "geometry_score": 0.5754225500544022
+    },
+    {
+      "kind": "segment",
+      "pixels": [
+        [
+          8.0,
+          976.0
+        ],
+        [
+          452.0,
+          896.0
+        ]
+      ],
+      "state": "uncertain",
+      "origin": "opencv_edge_hough",
+      "description": "Unassigned lower-image edge. May be a non-basketball marking; manually choose identity and stripe edge. Length score is NOT correctness probability.",
+      "confirmed": false,
+      "identity": null,
+      "geometry_score": 0.46994754435409536
+    },
+    {
+      "kind": "segment",
+      "pixels": [
+        [
+          804.0,
+          1000.0
+        ],
+        [
+          1224.0,
+          862.0
+        ]
+      ],
+      "state": "uncertain",
+      "origin": "opencv_edge_hough",
+      "description": "Unassigned lower-image edge. May be a non-basketball marking; manually choose identity and stripe edge. Length score is NOT correctness probability.",
+      "confirmed": false,
+      "identity": null,
+      "geometry_score": 0.4605109254947161
+    },
+    {
+      "kind": "segment",
+      "pixels": [
+        [
+          1132.0,
+          720.0
+        ],
+        [
+          1548.0,
+          742.0
+        ]
+      ],
+      "state": "uncertain",
+      "origin": "opencv_edge_hough",
+      "description": "Unassigned lower-image edge. May be a non-basketball marking; manually choose identity and stripe edge. Length score is NOT correctness probability.",
+      "confirmed": false,
+      "identity": null,
+      "geometry_score": 0.43393887978480206
+    },
+    {
+      "kind": "segment",
+      "pixels": [
+        [
+          882.0,
+          790.0
+        ],
+        [
+          1290.0,
+          834.0
+        ]
+      ],
+      "state": "uncertain",
+      "origin": "opencv_edge_hough",
+      "description": "Unassigned lower-image edge. May be a non-basketball marking; manually choose identity and stripe edge. Length score is NOT correctness probability.",
+      "confirmed": false,
+      "identity": null,
+      "geometry_score": 0.4274642610142331
+    },
+    {
+      "kind": "segment",
+      "pixels": [
+        [
+          1082.0,
+          760.0
+        ],
+        [
+          1480.0,
+          788.0
+        ]
+      ],
+      "state": "uncertain",
+      "origin": "opencv_edge_hough",
+      "description": "Unassigned lower-image edge. May be a non-basketball marking; manually choose identity and stripe edge. Length score is NOT correctness probability.",
+      "confirmed": false,
+      "identity": null,
+      "geometry_score": 0.41560803014646175
+    },
+    {
+      "kind": "segment",
+      "pixels": [
+        [
+          722.0,
+          1026.0
+        ],
+        [
+          1120.0,
+          1006.0
+        ]
+      ],
+      "state": "uncertain",
+      "origin": "opencv_edge_hough",
+      "description": "Unassigned lower-image edge. May be a non-basketball marking; manually choose identity and stripe edge. Length score is NOT correctness probability.",
+      "confirmed": false,
+      "identity": null,
+      "geometry_score": 0.41510645388328465
+    },
+    {
+      "kind": "segment",
+      "pixels": [
+        [
+          476.0,
+          848.0
+        ],
+        [
+          852.0,
+          790.0
+        ]
+      ],
+      "state": "uncertain",
+      "origin": "opencv_edge_hough",
+      "description": "Unassigned lower-image edge. May be a non-basketball marking; manually choose identity and stripe edge. Length score is NOT correctness probability.",
+      "confirmed": false,
+      "identity": null,
+      "geometry_score": 0.3962990681150902
+    },
+    {
+      "kind": "segment",
+      "pixels": [
+        [
+          686.0,
+          1026.0
+        ],
+        [
+          1034.0,
+          914.0
+        ]
+      ],
+      "state": "uncertain",
+      "origin": "opencv_edge_hough",
+      "description": "Unassigned lower-image edge. May be a non-basketball marking; manually choose identity and stripe edge. Length score is NOT correctness probability.",
+      "confirmed": false,
+      "identity": null,
+      "geometry_score": 0.3808114508665819
+    }
+  ]
+}
