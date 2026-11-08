@@ -1,0 +1,66 @@
+{
+  "status": "NOT FROZEN; no training-eligible v2 labels yet",
+  "groups": {
+    "local_court_recordings_unverified": {
+      "proposed_role": "train_candidate",
+      "image_ids": [
+        "img_7e6dd54e9e1526bb877c",
+        "img_a3c4b2c58e9237d564c3",
+        "img_68cab7a8c73a2b6b9e0b"
+      ],
+      "identity_status": "same local physical court, grouped conservatively"
+    },
+    "green_residential_courts": {
+      "proposed_role": "train_candidate",
+      "image_ids": [
+        "img_75ba524dbca2596bda12"
+      ],
+      "identity_status": "visual court family; exact venue requires human confirmation"
+    },
+    "blue_yellow_court": {
+      "proposed_role": "validation_candidate",
+      "image_ids": [
+        "img_28e27d95fad250a8b02b"
+      ],
+      "identity_status": "visual court family; exact venue requires human confirmation"
+    },
+    "grey_asphalt_court": {
+      "proposed_role": "diagnostic_or_quarantine",
+      "image_ids": [
+        "img_0d63fe04619496b32107"
+      ],
+      "identity_status": "visual court family; exact venue requires human confirmation"
+    },
+    "grey_3x3_court": {
+      "proposed_role": "diagnostic_or_quarantine",
+      "image_ids": [
+        "img_186c6bb36920d6cfd1f2"
+      ],
+      "identity_status": "visual court family; exact venue requires human confirmation"
+    },
+    "external_indoor_venues_not_verified_train_only": {
+      "proposed_role": "diagnostic_or_quarantine",
+      "image_ids": [
+        "ext_1f4220881a9c6a5b1745"
+      ],
+      "identity_status": "visual court family; exact venue requires human confirmation"
+    }
+  },
+  "train_image_ids": [
+    "img_7e6dd54e9e1526bb877c",
+    "img_a3c4b2c58e9237d564c3",
+    "img_68cab7a8c73a2b6b9e0b",
+    "img_75ba524dbca2596bda12"
+  ],
+  "validation_image_ids": [
+    "img_28e27d95fad250a8b02b"
+  ],
+  "test_image_ids": [],
+  "test_status": "PENDING: a genuinely unseen, verified independent physical court is required. All worklist images were previously inspected.",
+  "policy": [
+    "All recordings, angles, crops and augmentations from one physical court stay together.",
+    "Resolve court aliases and unknown external venues before freezing any split.",
+    "Reserve the complete new court before annotation/model development; never tune on it.",
+    "Same-court repeat views are diagnostic, not cross-court testing."
+  ]
+}

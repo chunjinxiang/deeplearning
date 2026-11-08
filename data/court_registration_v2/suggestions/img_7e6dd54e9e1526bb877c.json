@@ -1,0 +1,66 @@
+{
+  "image_sha256": "4452a7c2c78cd4cf2842be9fb075820a2a7da95569db2de92276354bfd3fe56a",
+  "review_status": "unverified_suggestions",
+  "suggestions": [
+    {
+      "kind": "point",
+      "pixels": [
+        [
+          974.7264,
+          1332.7363
+        ]
+      ],
+      "state": "visible",
+      "origin": "legacy_reviewed_pixel_label",
+      "description": "Legacy A; v2 end/side identity UNCONFIRMED",
+      "confirmed": false,
+      "source_label": "data/court_landmark_training/expanded75_20261108/labels/img_7e6dd54e9e1526bb877c.json",
+      "source_label_sha256": "8f76eafba8a0336d15ae6abd46b96473c4c2ae0ae8df8e352bdcd9ff3d06d685"
+    },
+    {
+      "kind": "point",
+      "pixels": [
+        [
+          2491.1443,
+          1356.6169
+        ]
+      ],
+      "state": "visible",
+      "origin": "legacy_reviewed_pixel_label",
+      "description": "Legacy B; v2 end/side identity UNCONFIRMED",
+      "confirmed": false,
+      "source_label": "data/court_landmark_training/expanded75_20261108/labels/img_7e6dd54e9e1526bb877c.json",
+      "source_label_sha256": "8f76eafba8a0336d15ae6abd46b96473c4c2ae0ae8df8e352bdcd9ff3d06d685"
+    },
+    {
+      "kind": "point",
+      "pixels": [
+        [
+          2594.6269,
+          1551.6418
+        ]
+      ],
+      "state": "visible",
+      "origin": "legacy_reviewed_pixel_label",
+      "description": "Legacy C; v2 end/side identity UNCONFIRMED",
+      "confirmed": false,
+      "source_label": "data/court_landmark_training/expanded75_20261108/labels/img_7e6dd54e9e1526bb877c.json",
+      "source_label_sha256": "8f76eafba8a0336d15ae6abd46b96473c4c2ae0ae8df8e352bdcd9ff3d06d685"
+    },
+    {
+      "kind": "point",
+      "pixels": [
+        [
+          230.4478,
+          1503.8806
+        ]
+      ],
+      "state": "visible",
+      "origin": "legacy_reviewed_pixel_label",
+      "description": "Legacy D; v2 end/side identity UNCONFIRMED",
+      "confirmed": false,
+      "source_label": "data/court_landmark_training/expanded75_20261108/labels/img_7e6dd54e9e1526bb877c.json",
+      "source_label_sha256": "8f76eafba8a0336d15ae6abd46b96473c4c2ae0ae8df8e352bdcd9ff3d06d685"
+    }
+  ]
+}

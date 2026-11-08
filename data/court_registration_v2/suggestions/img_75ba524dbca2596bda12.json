@@ -1,0 +1,66 @@
+{
+  "image_sha256": "6facf62635cc3d0f0a28ee2a484755c2d1fa368a48bb38a2105a1016aeb36825",
+  "review_status": "unverified_suggestions",
+  "suggestions": [
+    {
+      "kind": "point",
+      "pixels": [
+        [
+          177.1429,
+          401.6951
+        ]
+      ],
+      "state": "visible",
+      "origin": "legacy_reviewed_pixel_label",
+      "description": "Legacy A; v2 end/side identity UNCONFIRMED",
+      "confirmed": false,
+      "source_label": "data/court_landmark_training/expanded75_20261108/labels/img_75ba524dbca2596bda12.json",
+      "source_label_sha256": "1d60aab091c11736497b557ad6f9a5018fbc4b922197a885fcba4ff9b4de7ff5"
+    },
+    {
+      "kind": "point",
+      "pixels": [
+        [
+          416.0,
+          394.0
+        ]
+      ],
+      "state": "visible",
+      "origin": "legacy_reviewed_pixel_label",
+      "description": "Legacy B; v2 end/side identity UNCONFIRMED",
+      "confirmed": false,
+      "source_label": "data/court_landmark_training/expanded75_20261108/labels/img_75ba524dbca2596bda12.json",
+      "source_label_sha256": "1d60aab091c11736497b557ad6f9a5018fbc4b922197a885fcba4ff9b4de7ff5"
+    },
+    {
+      "kind": "point",
+      "pixels": [
+        [
+          482.0,
+          427.0
+        ]
+      ],
+      "state": "visible",
+      "origin": "legacy_reviewed_pixel_label",
+      "description": "Legacy C; v2 end/side identity UNCONFIRMED",
+      "confirmed": false,
+      "source_label": "data/court_landmark_training/expanded75_20261108/labels/img_75ba524dbca2596bda12.json",
+      "source_label_sha256": "1d60aab091c11736497b557ad6f9a5018fbc4b922197a885fcba4ff9b4de7ff5"
+    },
+    {
+      "kind": "point",
+      "pixels": [
+        [
+          135.0,
+          443.0
+        ]
+      ],
+      "state": "visible",
+      "origin": "legacy_reviewed_pixel_label",
+      "description": "Legacy D; v2 end/side identity UNCONFIRMED",
+      "confirmed": false,
+      "source_label": "data/court_landmark_training/expanded75_20261108/labels/img_75ba524dbca2596bda12.json",
+      "source_label_sha256": "1d60aab091c11736497b557ad6f9a5018fbc4b922197a885fcba4ff9b4de7ff5"
+    }
+  ]
+}

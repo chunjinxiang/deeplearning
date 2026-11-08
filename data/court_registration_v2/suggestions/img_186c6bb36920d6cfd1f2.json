@@ -1,0 +1,66 @@
+{
+  "image_sha256": "dde95a4590b860f2bbf5c16fb46c557cab6ba5c7924a81986ed34f4a12062ca9",
+  "review_status": "unverified_suggestions",
+  "suggestions": [
+    {
+      "kind": "point",
+      "pixels": [
+        [
+          288.0,
+          432.0
+        ]
+      ],
+      "state": "visible",
+      "origin": "legacy_reviewed_pixel_label",
+      "description": "Legacy A; v2 end/side identity UNCONFIRMED",
+      "confirmed": false,
+      "source_label": "data/court_landmark_training/expanded75_20261108/labels/img_186c6bb36920d6cfd1f2.json",
+      "source_label_sha256": "a267c44c4747bb6db52503e48932f8ec8a35d8c889b9b81382f0cd1f1a60e81f"
+    },
+    {
+      "kind": "point",
+      "pixels": [
+        [
+          517.0,
+          488.0
+        ]
+      ],
+      "state": "visible",
+      "origin": "legacy_reviewed_pixel_label",
+      "description": "Legacy B; v2 end/side identity UNCONFIRMED",
+      "confirmed": false,
+      "source_label": "data/court_landmark_training/expanded75_20261108/labels/img_186c6bb36920d6cfd1f2.json",
+      "source_label_sha256": "a267c44c4747bb6db52503e48932f8ec8a35d8c889b9b81382f0cd1f1a60e81f"
+    },
+    {
+      "kind": "point",
+      "pixels": [
+        [
+          212.0,
+          580.0
+        ]
+      ],
+      "state": "visible",
+      "origin": "legacy_reviewed_pixel_label",
+      "description": "Legacy C; v2 end/side identity UNCONFIRMED",
+      "confirmed": false,
+      "source_label": "data/court_landmark_training/expanded75_20261108/labels/img_186c6bb36920d6cfd1f2.json",
+      "source_label_sha256": "a267c44c4747bb6db52503e48932f8ec8a35d8c889b9b81382f0cd1f1a60e81f"
+    },
+    {
+      "kind": "point",
+      "pixels": [
+        [
+          65.0,
+          458.0
+        ]
+      ],
+      "state": "visible",
+      "origin": "legacy_reviewed_pixel_label",
+      "description": "Legacy D; v2 end/side identity UNCONFIRMED",
+      "confirmed": false,
+      "source_label": "data/court_landmark_training/expanded75_20261108/labels/img_186c6bb36920d6cfd1f2.json",
+      "source_label_sha256": "a267c44c4747bb6db52503e48932f8ec8a35d8c889b9b81382f0cd1f1a60e81f"
+    }
+  ]
+}

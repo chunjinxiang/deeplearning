@@ -1,0 +1,377 @@
+{
+  "schema_version": 2,
+  "policy": "References only. No image copies or v2 ground truth manufactured.",
+  "images": [
+    {
+      "image_id": "img_7e6dd54e9e1526bb877c",
+      "path": "data/court_landmark_training/expanded75_20261108/images/img_7e6dd54e9e1526bb877c.png",
+      "sha256": "4452a7c2c78cd4cf2842be9fb075820a2a7da95569db2de92276354bfd3fe56a",
+      "width": 3840,
+      "height": 2160,
+      "court_id": "local_court_recordings_unverified",
+      "recording_id": "IMG_3110.MOV",
+      "frame_index": 0,
+      "timestamp_seconds": 0.0,
+      "source": {
+        "kind": "video_frame",
+        "video": "IMG_3110.MOV",
+        "path": "data/videos/IMG_3110.MOV",
+        "video_sha256": "9d5cefded6059f305db22fc9f94e9ac706e7778f3e2efd6a6db5fa1c9dde12c2",
+        "frame_index": 0,
+        "timestamp_seconds": 0.0,
+        "fps": 30.001842042099035,
+        "total_frames": 17916,
+        "original_resolution": [
+          3840,
+          2160
+        ],
+        "sampling_method": "uniform_candidates_then_coarse_Lab_diversity_v1",
+        "license": "unknown; confirm recording rights",
+        "source_url": null
+      },
+      "source_label": "data/court_landmark_training/expanded75_20261108/labels/img_7e6dd54e9e1526bb877c.json",
+      "source_label_sha256": "8f76eafba8a0336d15ae6abd46b96473c4c2ae0ae8df8e352bdcd9ff3d06d685",
+      "prior_split": "train",
+      "previously_inspected": true,
+      "court_identity_certainty": "same local physical court, grouped conservatively",
+      "role": "annotation_worklist_only; not a frozen training split"
+    },
+    {
+      "image_id": "img_a3c4b2c58e9237d564c3",
+      "path": "data/court_landmark_training/expanded75_20261108/images/01_all_angle2_2_f0037588.png",
+      "sha256": "fd85a6981e9c8ef26947729f2a00f8ee22ce8f934ed526cfef25f8e116f8e59e",
+      "width": 1920,
+      "height": 1080,
+      "court_id": "local_court_recordings_unverified",
+      "recording_id": "all(angle2) (2).MOV",
+      "frame_index": 37588,
+      "timestamp_seconds": 1252.9666666666667,
+      "source": {
+        "kind": "video_frame",
+        "video": "all(angle2) (2).MOV",
+        "path": "data/videos/all(angle2) (2).MOV",
+        "archive_member": null,
+        "video_sha256": "f45d65c83f9eff080e70d7a47bb00a8f7cd9a33837d19063b6ba7d8eecf3c359",
+        "video_hash_method": "full source file SHA256 at batch preparation",
+        "frame_index": 37588,
+        "timestamp_seconds": 1252.9666666666667,
+        "timestamp_source": "decoder_timestamp",
+        "fps": 29.99920990444632,
+        "total_frames": 41766,
+        "original_resolution": [
+          1920,
+          1080
+        ],
+        "source_rotation_degrees": 0,
+        "rotation_applied_degrees": 0,
+        "remaining_rotation_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "orientation_note": "Lossless pixel permutation into upright display orientation; no resize, crop or interpolation.",
+        "preview_path": "outputs/new_basketball_dataset_preview/frames/all_angle2_2_095bf658337e/frame_0037588.png",
+        "preview_sha256": "8dbe997c176d54e4a444e54b1ff4962214453dce84e72845fb2eaa46edfd249b",
+        "selection_category": "view_coverage",
+        "selection_note": "Oblique view with players spread around the court and useful paint-line context; retain one frame from this clip to limit repeated background.",
+        "potential_visibility_note": "At least two paint corners appear potentially inspectable in each selected image. This is candidate triage only, not a landmark or visibility annotation; manual review may disagree.",
+        "physical_court_note": "All new recordings share one physical court per user; camera angles may differ.",
+        "license": "User-provided recording; redistribution license unspecified",
+        "prior_experiment_use": false
+      },
+      "source_label": "data/court_landmark_training/expanded75_20261108/labels/img_a3c4b2c58e9237d564c3.json",
+      "source_label_sha256": "74e8cbfe489d41ee589abe281f6acd39b751359b107edc436c34e403a8ddafc0",
+      "prior_split": "train",
+      "previously_inspected": true,
+      "court_identity_certainty": "same local physical court, grouped conservatively",
+      "role": "annotation_worklist_only; not a frozen training split"
+    },
+    {
+      "image_id": "img_68cab7a8c73a2b6b9e0b",
+      "path": "data/court_landmark_training/expanded75_20261108/images/06_random_f0000666.png",
+      "sha256": "a564e3219597bb34d280b2f4b1a264810b296218e45224ec078e0f25a1778239",
+      "width": 1920,
+      "height": 1080,
+      "court_id": "local_court_recordings_unverified",
+      "recording_id": "random.MOV",
+      "frame_index": 666,
+      "timestamp_seconds": 22.218333333333334,
+      "source": {
+        "kind": "video_frame",
+        "video": "random.MOV",
+        "path": "data/videos/random.MOV",
+        "archive_member": null,
+        "video_sha256": "86d84d4845067475dcdb1f892eb9ba88ed5328abe38f6fdde742cafec1ebbe23",
+        "video_hash_method": "full source file SHA256 at batch preparation",
+        "frame_index": 666,
+        "timestamp_seconds": 22.218333333333334,
+        "timestamp_source": "decoder_timestamp",
+        "fps": 29.975715056664868,
+        "total_frames": 3703,
+        "original_resolution": [
+          1920,
+          1080
+        ],
+        "source_rotation_degrees": 0,
+        "rotation_applied_degrees": 0,
+        "remaining_rotation_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "orientation_note": "Lossless pixel permutation into upright display orientation; no resize, crop or interpolation.",
+        "preview_path": "outputs/new_basketball_dataset_preview/frames/random_636cacf18050/frame_0000666.png",
+        "preview_sha256": "98ff0e2003fad40d0113145ddfc524ed85bb44dd9de4da98f8c3ecea5f359f45",
+        "selection_category": "partial_visibility_candidate",
+        "selection_note": "Two players overlap the baseline/paint region in a front-facing view; review which corners are observable without inferring hidden positions.",
+        "potential_visibility_note": "At least two paint corners appear potentially inspectable in each selected image. This is candidate triage only, not a landmark or visibility annotation; manual review may disagree.",
+        "physical_court_note": "All new recordings share one physical court per user; camera angles may differ.",
+        "license": "User-provided recording; redistribution license unspecified",
+        "prior_experiment_use": false
+      },
+      "source_label": "data/court_landmark_training/expanded75_20261108/labels/img_68cab7a8c73a2b6b9e0b.json",
+      "source_label_sha256": "5a2bce1fcbcc6c68be7af3cc30e2e039924a2cb665070dce8fe481ae7465cc97",
+      "prior_split": "train",
+      "previously_inspected": true,
+      "court_identity_certainty": "same local physical court, grouped conservatively",
+      "role": "annotation_worklist_only; not a frozen training split"
+    },
+    {
+      "image_id": "img_75ba524dbca2596bda12",
+      "path": "data/court_landmark_training/expanded75_20261108/images/img_75ba524dbca2596bda12.png",
+      "sha256": "6facf62635cc3d0f0a28ee2a484755c2d1fa368a48bb38a2105a1016aeb36825",
+      "width": 640,
+      "height": 640,
+      "court_id": "green_residential_courts",
+      "recording_id": "IMG_20240102_104459_jpg",
+      "frame_index": null,
+      "timestamp_seconds": null,
+      "source": {
+        "kind": "curated_photo",
+        "path": "data/court_keypoints_outdoor/candidates/candidate_010.jpg",
+        "sha256": "6ed3445b442ef8e8ab0af12c4ba119408809d1e0cffe48182eb249a6cfe4c08e",
+        "upstream_group": "IMG_20240102_104459_jpg",
+        "upstream_filename": "IMG_20240102_104459_jpg.rf.db2a6959760961e6c7507f6fbda4c32e.jpg",
+        "candidate_id": 10,
+        "license": "CC BY 4.0 (upstream uploader declaration; verify attribution/rights)",
+        "source_url": "https://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation",
+        "prior_experiment_use": true,
+        "original_resolution": [
+          640,
+          640
+        ],
+        "archive": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+        "archive_member": "train/IMG_20240102_104459_jpg.rf.db2a6959760961e6c7507f6fbda4c32e.jpg",
+        "archive_origin_verified_by": "decoded native pixel equality",
+        "upstream_readme": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own\n\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n",
+        "label_candidate": {
+          "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_010.json",
+          "sha256": "ed330aa7add9c2f79b83ada8ad4a1bb3e37e024018f81b07ed7debd4def511e7",
+          "original_status": "visually_reviewed",
+          "original_note": "A,D = baseline; B,C = free-throw line",
+          "import_status": "draft_requires_recheck"
+        }
+      },
+      "source_label": "data/court_landmark_training/expanded75_20261108/labels/img_75ba524dbca2596bda12.json",
+      "source_label_sha256": "1d60aab091c11736497b557ad6f9a5018fbc4b922197a885fcba4ff9b4de7ff5",
+      "prior_split": "train",
+      "previously_inspected": true,
+      "court_identity_certainty": "visual court family; exact venue requires human confirmation",
+      "role": "annotation_worklist_only; not a frozen training split"
+    },
+    {
+      "image_id": "img_28e27d95fad250a8b02b",
+      "path": "data/court_landmark_training/expanded75_20261108/images/img_28e27d95fad250a8b02b.png",
+      "sha256": "73eb5bc8af622e6523c3583768ab30e502153a3a83463e6a78631d1059c9fd99",
+      "width": 640,
+      "height": 640,
+      "court_id": "blue_yellow_court",
+      "recording_id": "14aa103e5efadb1e7a34e5b51f0d21d2_jpg",
+      "frame_index": null,
+      "timestamp_seconds": null,
+      "source": {
+        "kind": "curated_photo",
+        "path": "data/court_keypoints_outdoor/candidates/candidate_000.jpg",
+        "sha256": "a24a6858bc5af28ddbb737cdfe69e74abce4f3380d55f7e90df17d30eafbd414",
+        "upstream_group": "14aa103e5efadb1e7a34e5b51f0d21d2_jpg",
+        "upstream_filename": "14aa103e5efadb1e7a34e5b51f0d21d2_jpg.rf.0784ab9ba1a96b6c3ce21f48c6872f9d.jpg",
+        "candidate_id": 0,
+        "license": "CC BY 4.0 (upstream uploader declaration; verify attribution/rights)",
+        "source_url": "https://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation",
+        "prior_experiment_use": true,
+        "original_resolution": [
+          640,
+          640
+        ],
+        "archive": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+        "archive_member": "train/14aa103e5efadb1e7a34e5b51f0d21d2_jpg.rf.0784ab9ba1a96b6c3ce21f48c6872f9d.jpg",
+        "archive_origin_verified_by": "decoded native pixel equality",
+        "upstream_readme": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own\n\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n",
+        "label_candidate": {
+          "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_000.json",
+          "sha256": "89c82a3434038aefada347ef0a56452d927cc77007ac88f1671217f65bbdd754",
+          "original_status": "visually_reviewed",
+          "original_note": null,
+          "import_status": "draft_requires_recheck"
+        }
+      },
+      "source_label": "data/court_landmark_training/expanded75_20261108/labels/img_28e27d95fad250a8b02b.json",
+      "source_label_sha256": "f195ef6098439c069434b8c60d1f16fd5a9643871bc21984c73581879bcbcd03",
+      "prior_split": "validation",
+      "previously_inspected": true,
+      "court_identity_certainty": "visual court family; exact venue requires human confirmation",
+      "role": "annotation_worklist_only; not a frozen training split"
+    },
+    {
+      "image_id": "img_0d63fe04619496b32107",
+      "path": "data/court_landmark_training/expanded75_20261108/images/img_0d63fe04619496b32107.png",
+      "sha256": "21b0551a1e5b4689a0fab7a104463bb03524fb4659b9f47f8cf98359fc700386",
+      "width": 640,
+      "height": 640,
+      "court_id": "grey_asphalt_court",
+      "recording_id": "Screenshot-2023-12-20-211021_png",
+      "frame_index": null,
+      "timestamp_seconds": null,
+      "source": {
+        "kind": "curated_photo",
+        "path": "data/court_keypoints_outdoor/candidates/candidate_030.jpg",
+        "sha256": "31f1b21e9fea0c0140eeface0283101f3f4f6c8093b50bfd7d7033ae2aa96763",
+        "upstream_group": "Screenshot-2023-12-20-211021_png",
+        "upstream_filename": "Screenshot-2023-12-20-211021_png.rf.f52121ce1364e9d76db698076c97056c.jpg",
+        "candidate_id": 30,
+        "license": "CC BY 4.0 (upstream uploader declaration; verify attribution/rights)",
+        "source_url": "https://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation",
+        "prior_experiment_use": true,
+        "original_resolution": [
+          640,
+          640
+        ],
+        "archive": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+        "archive_member": "train/Screenshot-2023-12-20-211021_png.rf.f52121ce1364e9d76db698076c97056c.jpg",
+        "archive_origin_verified_by": "decoded native pixel equality",
+        "upstream_readme": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own\n\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n",
+        "label_candidate": {
+          "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_030.json",
+          "sha256": "95824434deb8ca16227987df6cf8ed941262fb07d0d98fc24999471c87a8e8b5",
+          "original_status": "visually_reviewed",
+          "original_note": "A,D = baseline; B,C = free-throw line",
+          "import_status": "draft_requires_recheck"
+        }
+      },
+      "source_label": "data/court_landmark_training/expanded75_20261108/labels/img_0d63fe04619496b32107.json",
+      "source_label_sha256": "cc0178ba4918359ad52580edce0e75635ab028256442db1fe814c2ef49997710",
+      "prior_split": "validation",
+      "previously_inspected": true,
+      "court_identity_certainty": "visual court family; exact venue requires human confirmation",
+      "role": "annotation_worklist_only; not a frozen training split"
+    },
+    {
+      "image_id": "img_186c6bb36920d6cfd1f2",
+      "path": "data/court_landmark_training/expanded75_20261108/images/img_186c6bb36920d6cfd1f2.png",
+      "sha256": "dde95a4590b860f2bbf5c16fb46c557cab6ba5c7924a81986ed34f4a12062ca9",
+      "width": 640,
+      "height": 640,
+      "court_id": "grey_3x3_court",
+      "recording_id": "th-15-_jpg",
+      "frame_index": null,
+      "timestamp_seconds": null,
+      "source": {
+        "kind": "curated_photo",
+        "path": "data/court_keypoints_outdoor/candidates/candidate_142.jpg",
+        "sha256": "5c852f5577eed4362a3960d516bbaf15c6c3d8dde9956ab8e6286062c4e454c4",
+        "upstream_group": "th-15-_jpg",
+        "upstream_filename": "th-15-_jpg.rf.a18506fe5bfce1c8a02d987e7ef6448a.jpg",
+        "candidate_id": 142,
+        "license": "CC BY 4.0 (upstream uploader declaration; verify attribution/rights)",
+        "source_url": "https://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation",
+        "prior_experiment_use": true,
+        "original_resolution": [
+          640,
+          640
+        ],
+        "archive": "data/court_segmentation_external/Basketball_Court_Segmentation.v2i.coco-segmentation.zip",
+        "archive_member": "train/th-15-_jpg.rf.a18506fe5bfce1c8a02d987e7ef6448a.jpg",
+        "archive_origin_verified_by": "decoded native pixel equality",
+        "upstream_readme": "# Basketball_Court_Segmentation > 2024-01-08 10:08pm\nhttps://universe.roboflow.com/segmentation-datasets/basketball_court_segmentation\n\nProvided by a Roboflow user\nLicense: CC BY 4.0\n\nHere's a basketball segmentation dataset with court, 3pt line and free throw lines segmented. Couldn't find one on the internet so I decided to make my own\n\nBasketball_Court_Segmentation - v2 2024-01-08 10:08pm\n==============================\n\nThis dataset was exported via roboflow.com on January 11, 2024 at 4:45 PM GMT\n\nRoboflow is an end-to-end computer vision platform that helps you\n* collaborate with your team on computer vision projects\n* collect & organize images\n* understand and search unstructured image data\n* annotate, and create datasets\n* export, train, and deploy computer vision models\n* use active learning to improve your dataset over time\n\nFor state of the art Computer Vision training notebooks you can use with this dataset,\nvisit https://github.com/roboflow/notebooks\n\nTo find over 100k other datasets and pre-trained models, visit https://universe.roboflow.com\n\nThe dataset includes 631 images.\n3ptline-freethrowline are annotated in COCO Segmentation format.\n\nThe following pre-processing was applied to each image:\n* Auto-orientation of pixel data (with EXIF-orientation stripping)\n* Resize to 640x640 (Stretch)\n\nThe following augmentation was applied to create 3 versions of each source image:\n* 50% probability of horizontal flip\n* Randomly crop between 0 and 20 percent of the image\n* Random shear of between -15° to +15° horizontally and -15° to +15° vertically\n* Random brigthness adjustment of between -15 and +15 percent\n* Random Gaussian blur of between 0 and 0.75 pixels\n* Salt and pepper noise was applied to 0.5 percent of pixels\n\n\n",
+        "label_candidate": {
+          "path": "data/court_keypoints_outdoor/candidates/reviewed_keypoints/candidate_142.json",
+          "sha256": "8898d4e6ae915fa2ae5fe90191fcdd4249898a1c1d830e25b948ce6733980dee",
+          "original_status": "visually_reviewed",
+          "original_note": "A,D = baseline; B,C = free-throw line",
+          "import_status": "draft_requires_recheck"
+        }
+      },
+      "source_label": "data/court_landmark_training/expanded75_20261108/labels/img_186c6bb36920d6cfd1f2.json",
+      "source_label_sha256": "a267c44c4747bb6db52503e48932f8ec8a35d8c889b9b81382f0cd1f1a60e81f",
+      "prior_split": "validation",
+      "previously_inspected": true,
+      "court_identity_certainty": "visual court family; exact venue requires human confirmation",
+      "role": "annotation_worklist_only; not a frozen training split"
+    },
+    {
+      "image_id": "ext_1f4220881a9c6a5b1745",
+      "path": "data/court_landmark_training/expanded75_20261108/images/ext_1f4220881a9c6a5b1745.png",
+      "sha256": "b744699bdfe9209874b77abcf470a1d80039a5955e3e2d3166910c8a2ea79b41",
+      "width": 640,
+      "height": 640,
+      "court_id": "external_indoor_venues_not_verified_train_only",
+      "recording_id": "andorra-madrid",
+      "frame_index": null,
+      "timestamp_seconds": null,
+      "source": {
+        "kind": "external_coco",
+        "archive": "data/court_keypoints_external/court-detection.v11i.coco.zip",
+        "archive_sha256": "00f7088ffacbbd830827b52382f094b56d515a0c135b48bf8e973ef1c6e311f7",
+        "archive_member": "train/andorra-madrid-6_JPG.rf.90aba2a15a05b79b176a3593f233b898.jpg",
+        "member_sha256": "62c7624b38d7225332124816fd19ac75609190db6da020ad0044ef7908667c39",
+        "original_split": "train",
+        "source_url": "https://universe.roboflow.com/basketball-tlvxk/court-detection-pfu4c/dataset/11",
+        "license": "CC BY 4.0",
+        "attribution": "basketball, Roboflow Universe, court-detection v11",
+        "original_resolution": [
+          640,
+          640
+        ],
+        "camera_resolution": "unknown; upstream stretched to 640x640",
+        "recording_group": "andorra-madrid",
+        "upstream_group": "andorra-madrid-6",
+        "origin": "andorra-madrid-6",
+        "target_basket": "right",
+        "frame_index": null,
+        "frame_index_note": "Filename frame token retained in origin; actual camera frame/time not verified."
+      },
+      "source_label": "data/court_landmark_training/expanded75_20261108/labels/ext_1f4220881a9c6a5b1745.json",
+      "source_label_sha256": "4e53df12847f7d2fdc9b742280b398636d7f2695993ea64a5bc331dc29813a8f",
+      "prior_split": "train",
+      "previously_inspected": true,
+      "court_identity_certainty": "visual court family; exact venue requires human confirmation",
+      "role": "annotation_worklist_only; not a frozen training split"
+    }
+  ]
+}

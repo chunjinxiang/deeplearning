@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "policy": "ONE manual pilot. Original image reference only. No annotations or confirmations are created.",
+  "images": [
+    {
+      "image_id": "img_7e6dd54e9e1526bb877c",
+      "path": "data/court_landmark_training/expanded75_20261108/images/img_7e6dd54e9e1526bb877c.png",
+      "sha256": "4452a7c2c78cd4cf2842be9fb075820a2a7da95569db2de92276354bfd3fe56a",
+      "width": 3840,
+      "height": 2160,
+      "court_id": "local_court_recordings_unverified",
+      "recording_id": "IMG_3110.MOV",
+      "frame_index": 0,
+      "timestamp_seconds": 0.0,
+      "source": {
+        "kind": "video_frame",
+        "video": "IMG_3110.MOV",
+        "path": "data/videos/IMG_3110.MOV",
+        "video_sha256": "9d5cefded6059f305db22fc9f94e9ac706e7778f3e2efd6a6db5fa1c9dde12c2",
+        "frame_index": 0,
+        "timestamp_seconds": 0.0,
+        "fps": 30.001842042099035,
+        "total_frames": 17916,
+        "original_resolution": [
+          3840,
+          2160
+        ],
+        "sampling_method": "uniform_candidates_then_coarse_Lab_diversity_v1",
+        "license": "unknown; confirm recording rights",
+        "source_url": null
+      },
+      "source_label": "data/court_landmark_training/expanded75_20261108/labels/img_7e6dd54e9e1526bb877c.json",
+      "source_label_sha256": "8f76eafba8a0336d15ae6abd46b96473c4c2ae0ae8df8e352bdcd9ff3d06d685",
+      "prior_split": "train",
+      "previously_inspected": true,
+      "court_identity_certainty": "same local physical court, grouped conservatively",
+      "role": "annotation_worklist_only; not a frozen training split"
+    }
+  ]
+}
