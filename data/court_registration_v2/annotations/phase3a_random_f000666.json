@@ -1,0 +1,666 @@
+{
+  "schema_version": 2,
+  "image": {
+    "image_id": "phase3a_random_f000666",
+    "path": "data/court_landmark_training/expanded75_20261108/images/06_random_f0000666.png",
+    "sha256": "a564e3219597bb34d280b2f4b1a264810b296218e45224ec078e0f25a1778239",
+    "width": 1920,
+    "height": 1080,
+    "court_id": "local_court_recordings_unverified",
+    "recording_id": "random.MOV",
+    "frame_index": 666,
+    "timestamp_seconds": 22.218333333333334,
+    "source": {
+      "kind": "video_frame",
+      "video": "random.MOV",
+      "path": "data/videos/random.MOV",
+      "archive_member": null,
+      "video_sha256": "86d84d4845067475dcdb1f892eb9ba88ed5328abe38f6fdde742cafec1ebbe23",
+      "video_hash_method": "full source file SHA256 at batch preparation",
+      "frame_index": 666,
+      "timestamp_seconds": 22.218333333333334,
+      "timestamp_source": "decoder_timestamp",
+      "fps": 29.975715056664868,
+      "total_frames": 3703,
+      "original_resolution": [
+        1920,
+        1080
+      ],
+      "source_rotation_degrees": 0,
+      "rotation_applied_degrees": 0,
+      "remaining_rotation_degrees": 0,
+      "native_to_annotation_pixel_transform": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "orientation_note": "Lossless pixel permutation into upright display orientation; no resize, crop or interpolation.",
+      "preview_path": "outputs/new_basketball_dataset_preview/frames/random_636cacf18050/frame_0000666.png",
+      "preview_sha256": "98ff0e2003fad40d0113145ddfc524ed85bb44dd9de4da98f8c3ecea5f359f45",
+      "selection_category": "partial_visibility_candidate",
+      "selection_note": "Two players overlap the baseline/paint region in a front-facing view; review which corners are observable without inferring hidden positions.",
+      "potential_visibility_note": "At least two paint corners appear potentially inspectable in each selected image. This is candidate triage only, not a landmark or visibility annotation; manual review may disagree.",
+      "physical_court_note": "All new recordings share one physical court per user; camera angles may differ.",
+      "license": "User-provided recording; redistribution license unspecified",
+      "prior_experiment_use": false
+    },
+    "source_label": "data/court_landmark_training/expanded75_20261108/labels/img_68cab7a8c73a2b6b9e0b.json",
+    "source_label_sha256": "5a2bce1fcbcc6c68be7af3cc30e2e039924a2cb665070dce8fe481ae7465cc97",
+    "prior_split": "train",
+    "previously_inspected": true,
+    "court_identity_certainty": "same local physical court, grouped conservatively",
+    "role": "phase3a_independent_manual_annotation_only_not_training_split",
+    "source_reference_image_id": "img_68cab7a8c73a2b6b9e0b",
+    "camera_angle_id": "random_view",
+    "camera_angle_description": "Separate recording/viewpoint; independently confirm venue-relative end and sides.",
+    "rotation_requirement_degrees": 0,
+    "selection_reason": "Existing Phase 1 same-court angle reference; independent manual geometry, no copied pixels."
+  },
+  "review_status": "reviewed",
+  "reviewer": "xc",
+  "view": {
+    "mode": "single_basket",
+    "selected_end": "end_0"
+  },
+  "venue": {
+    "layout": "unknown",
+    "evidence": ""
+  },
+  "marking_convention": "rule_datum_edges_v1",
+  "court": {
+    "standard": "unknown",
+    "dimensions_status": "unverified",
+    "evidence": "",
+    "dimensions_m": null
+  },
+  "orientation": {
+    "visible_end": "end_0",
+    "end_0_anchor": "dark-blue padded basket",
+    "side_0_anchor": "The physical side that was camera-foreground in IMG_3110 frame 0.",
+    "confirmed": true
+  },
+  "features": {
+    "end_0.paint_baseline.side_0": {
+      "pixels": [
+        [
+          702.6180191389216,
+          674.9740462854818
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.paint_freethrow.side_0": {
+      "pixels": [
+        [
+          692.3813553505938,
+          785.0664681599507
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.boundary_corner.side_0": {
+      "pixels": [
+        [
+          138.43323939914472,
+          679.5636989656215
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.threepoint_junction.side_0": {
+      "pixels": [
+        [
+          104.66525994198777,
+          724.5399907833158
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.lane.side_0": {
+      "pixels": [
+        [
+          702.7464970725072,
+          675.240975212691
+        ],
+        [
+          692.0679753016533,
+          784.7426824070678
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.threepoint_straight.side_0": {
+      "pixels": [
+        [
+          247.5095049050164,
+          678.8496269679607
+        ],
+        [
+          106.60838490501649,
+          723.6393869679607
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.paint_baseline.side_1": {
+      "pixels": [
+        [
+          1175.8638633504488,
+          670.3205381954541
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.paint_freethrow.side_1": {
+      "pixels": [
+        [
+          1482.3419801520583,
+          767.644931138995
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.boundary_corner.side_1": {
+      "pixels": [
+        [
+          1608.9685076513906,
+          667.6114538944761
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.threepoint_junction.side_1": {
+      "pixels": [
+        [
+          1740.1585081980506,
+          702.9420136292063
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.lane.side_1": {
+      "pixels": [
+        [
+          1176.042691802116,
+          670.3095185583096
+        ],
+        [
+          1482.0920902187556,
+          767.5098125064693
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.threepoint_straight.side_1": {
+      "pixels": [
+        [
+          1540.382292362806,
+          668.2233974888951
+        ],
+        [
+          1740.0332236449806,
+          702.9842060101128
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.baseline": {
+      "pixels": [
+        [
+          138.69361083435277,
+          679.2268118018877
+        ],
+        [
+          1608.825263278268,
+          666.8166950840011
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.freethrow": {
+      "pixels": [
+        [
+          686.9933579416653,
+          785.6405056822737
+        ],
+        [
+          1484.5678748060081,
+          767.9505324889966
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.threepoint_arc": {
+      "pixels": [
+        [
+          104.65079499036901,
+          724.0256232640913
+        ],
+        [
+          92.77579499036901,
+          730.9006232640913
+        ],
+        [
+          84.46329499036901,
+          740.7756232640913
+        ],
+        [
+          82.233294990369,
+          753.8536232640913
+        ],
+        [
+          87.63329499036901,
+          767.3536232640913
+        ],
+        [
+          96.75295323036895,
+          776.9403599040915
+        ],
+        [
+          106.68895323036894,
+          783.3123599040915
+        ],
+        [
+          123.42895323036893,
+          791.7363599040915
+        ],
+        [
+          142.00495323036893,
+          799.7283599040915
+        ],
+        [
+          167.81695323036894,
+          808.0443599040915
+        ],
+        [
+          196.54495323036892,
+          816.3603599040915
+        ],
+        [
+          237.8009532303689,
+          826.7283599040915
+        ],
+        [
+          283.2689532303689,
+          835.8003599040915
+        ],
+        [
+          329.38495323036886,
+          843.0363599040915
+        ],
+        [
+          382.95295323036885,
+          851.4603599040914
+        ],
+        [
+          419.13295323036886,
+          855.3483599040915
+        ],
+        [
+          462.8729532303688,
+          860.6403599040915
+        ],
+        [
+          517.5209532303688,
+          865.9323599040915
+        ],
+        [
+          564.3929532303688,
+          870.6843599040915
+        ],
+        [
+          603.3809532303688,
+          874.1403599040915
+        ],
+        [
+          647.0129532303688,
+          876.6243599040914
+        ],
+        [
+          689.7809532303688,
+          879.5403599040915
+        ],
+        [
+          729.2009532303688,
+          881.5923599040915
+        ],
+        [
+          766.8929532303688,
+          883.3203599040914
+        ],
+        [
+          810.0929532303687,
+          885.0483599040915
+        ],
+        [
+          861.0689532303687,
+          886.4523599040916
+        ],
+        [
+          909.6689532303689,
+          888.2883599040915
+        ],
+        [
+          962.8049532303688,
+          889.6923599040915
+        ],
+        [
+          1017.3449532303688,
+          890.9883599040916
+        ],
+        [
+          1070.9129532303689,
+          891.4203599040916
+        ],
+        [
+          1132.1489532303688,
+          891.3123599040915
+        ],
+        [
+          1199.9729532303688,
+          889.8003599040916
+        ],
+        [
+          1261.4249532303688,
+          888.9363599040915
+        ],
+        [
+          1319.0969532303689,
+          886.6683599040915
+        ],
+        [
+          1373.2049532303688,
+          884.5083599040914
+        ],
+        [
+          1440.2729532303688,
+          881.2683599040914
+        ],
+        [
+          1503.4529532303686,
+          876.9483599040915
+        ],
+        [
+          1560.0449532303687,
+          871.5483599040915
+        ],
+        [
+          1616.2049532303686,
+          864.9603599040914
+        ],
+        [
+          1672.1489532303688,
+          856.9683599040915
+        ],
+        [
+          1718.8049532303687,
+          849.6243599040914
+        ],
+        [
+          1751.2049532303686,
+          842.0643599040915
+        ],
+        [
+          1790.5169532303687,
+          832.7763599040915
+        ],
+        [
+          1833.3929532303687,
+          818.9523599040915
+        ],
+        [
+          1862.1209532303685,
+          804.3723599040915
+        ],
+        [
+          1878.9689532303687,
+          792.3843599040915
+        ],
+        [
+          1883.7209532303687,
+          781.3683599040914
+        ],
+        [
+          1883.1809532303687,
+          767.4363599040915
+        ],
+        [
+          1870.4369532303685,
+          753.2883599040915
+        ],
+        [
+          1849.8089532303686,
+          740.0043599040915
+        ],
+        [
+          1823.4569532303685,
+          727.3683599040914
+        ],
+        [
+          1790.8409532303685,
+          717.1083599040915
+        ],
+        [
+          1762.1129532303687,
+          708.5763599040915
+        ],
+        [
+          1740.4049532303686,
+          702.7443599040915
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.hoop_center": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_0.backboard_outline": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.paint_baseline.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.paint_freethrow.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.boundary_corner.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.threepoint_junction.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.lane.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.threepoint_straight.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.paint_baseline.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.paint_freethrow.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.boundary_corner.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.threepoint_junction.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.lane.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.threepoint_straight.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.baseline": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.freethrow": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.threepoint_arc": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.hoop_center": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.backboard_outline": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "centerline.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "sideline.side_0": {
+      "pixels": [
+        [
+          138.85959918445093,
+          679.046621967473
+        ],
+        [
+          0.23529198445101845,
+          716.446071567473
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "centerline.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "sideline.side_1": {
+      "pixels": [
+        [
+          1609.0398615499055,
+          667.0310299419383
+        ],
+        [
+          1918.7380821187376,
+          716.0377851391224
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "centerline": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "center_circle": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    }
+  },
+  "notes": "Independent manual annotation. No optical flow across recordings; no legacy points copied. Confirm venue-relative orientation before labeling."
+}

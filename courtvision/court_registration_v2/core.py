@@ -16,7 +16,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT/'data/court_registration_v2'
-STATES = ('unannotated', 'visible', 'occluded', 'out_of_frame', 'not_visible', 'uncertain')
+STATES = ('unannotated', 'visible', 'occluded', 'out_of_frame', 'not_visible', 'uncertain', 'not_applicable')
 CONVENTION = 'rule_datum_edges_v1'
 FIBA_URL = 'https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2024-v10a.pdf'
 NBA_URL = 'https://cdn.nba.com/manage/2026/01/Official-2025-26-NBA-Playing-Rules.pdf'
@@ -140,11 +140,14 @@ def template(standard='unknown', *, dimensions=None, evidence=None):
 
 def empty_annotation(entry):
     return dict(schema_version=2,image=deepcopy(entry),review_status='draft',reviewer='',
+        view=dict(mode='single_basket',selected_end='end_0'),venue=dict(layout='unknown',evidence=''),
         marking_convention='unknown',court=dict(standard='unknown',dimensions_status='unverified',evidence='',dimensions_m=None),
         orientation=dict(visible_end='unknown',end_0_anchor='',side_0_anchor='',confirmed=False),
         features={k:dict(state='unannotated',pixels=[],confirmed=False,origin='manual') for k in FEATURES},notes='')
 
 def validate(doc, *, check_image=False):
+    from .half_court import validate_scope
+    validate_scope(doc)
     if doc.get('schema_version')!=2:raise ValueError('Unsupported annotation schema.')
     im=doc['image'];w,h=im['width'],im['height']
     if not isinstance(w,int) or not isinstance(h,int) or w<=0 or h<=0:raise ValueError('Invalid original resolution.')
@@ -161,8 +164,10 @@ def validate(doc, *, check_image=False):
             p=np.asarray(pixels,float)
             if p.ndim!=2 or p.shape[1]!=2 or not np.isfinite(p).all():raise ValueError('Invalid coordinate array: '+key)
             if not ((p[:,0]>=0)&(p[:,0]<w)&(p[:,1]>=0)&(p[:,1]<h)).all():raise ValueError('Coordinates outside original image: '+key)
-        if state in ('unannotated','occluded','out_of_frame','not_visible') and pixels:
+        if state in ('unannotated','occluded','out_of_frame','not_visible','not_applicable') and pixels:
             raise ValueError('Absent landmarks must not contain invented coordinates: '+key)
+        if state=='not_applicable' and not feature.get('reason','').strip():
+            raise ValueError('Not applicable needs a physical reason, not just absence from the frame: '+key)
         if state=='visible':
             if (kind=='point' and len(pixels)!=1) or (kind=='segment' and len(pixels)!=2) or (kind=='polyline' and len(pixels)<2):
                 raise ValueError('Incomplete visible geometry: '+key)
@@ -190,10 +195,11 @@ def validate(doc, *, check_image=False):
 class Editor:
     """Undo preserves native coordinates; editing always clears review approval."""
     def __init__(self,doc):self.document=deepcopy(doc);self.history=[]
-    def change(self,key,pixels,state='visible',origin='manual'):
+    def change(self,key,pixels,state='visible',origin='manual',reason=''):
         if key not in FEATURES:raise ValueError('Unknown feature ID.')
         candidate=deepcopy(self.document)
         candidate['features'][key]=dict(pixels=deepcopy(pixels),state=state,confirmed=False,origin=origin)
+        if reason:candidate['features'][key]['reason']=reason
         candidate['review_status']='draft'
         validate(candidate)
         self.history.append(deepcopy(self.document));self.document=candidate

@@ -1,4 +1,4 @@
-# CourtVision registration v2 — Phase 1 annotation contract
+# CourtVision registration v2 — half-court-first annotation contract
 
 This is a new, isolated workflow. It does not change the legacy A/B/C/D dataset,
 integration notebook, models or scoring. Phase 1 provides human annotations and
@@ -6,13 +6,40 @@ checked projective geometry, not automatic court inference.
 
 ## 1. Stable venue coordinates and orientation
 
-Use a full-court frame attached to the **physical venue**:
+Keep the general coordinate frame attached to the **physical venue** while
+annotating only one basket end by default:
 
-- `end_0`: one permanently identified basket end; `end_1`: the other end.
+- `end_0`: one permanently identified basket end; `end_1`: the opposite end
+  in the general schema. Its existence is not inferred from a camera view.
 - `side_0` and `side_1`: permanently identified sidelines.
 - Origin: inner boundary intersection of `end_0` and `side_0`.
 - `x`: across the width from side_0 to side_1. `y`: along the length from end_0 to end_1.
 - Court coordinates use metres only after venue dimensions are verified.
+
+Default GUI mode: **Single Basket / Half-Court**. Select `end_0` or `end_1`;
+the list contains 8 Points, 8 Lines (including sidelines), 1 Arc and 2 Optional
+Context features. All 40 underlying IDs remain in JSON. Filtering neither
+renames IDs nor changes visibility. Full schema (advanced) restores the full list.
+
+Optional backwards-compatible document fields:
+
+```json
+"view": {"mode": "single_basket", "selected_end": "end_0"},
+"venue": {"layout": "unknown", "evidence": ""}
+```
+
+`venue.layout` is `unknown`, `physical_half_court` (physically one basket), or
+`full_court` (the video shows only one part of a larger venue). Non-unknown layout
+needs an evidence note. It never automatically changes an opposite-end feature
+to not applicable. Existing v2 documents without these fields still load; their
+orientation is retained and the GUI defaults to a single-basket view.
+
+For IMG_3110 frame 0, the **unconfirmed proposal** is end_0 = dark-blue padded
+basket, side_0 = physical foreground side of this pilot, side_1 = background
+wall/greenery side. Record permanent anchors rather than treating camera-near
+as a lasting definition. Earlier Phase 2 guidance reversed these sides; use
+`outputs/court_registration_v2/half_court/PILOT_REVIEW.html` for the current
+review checklist. No stored annotation has been automatically corrected.
 
 These IDs do not change when the camera moves or teams switch ends. Record
 physical anchors such as “basket next to Block X” and “road-side sideline”. The
@@ -81,9 +108,12 @@ coordinate pair; a visible segment has two; a visible polyline has at least two.
 | `out_of_frame` | Empty | Excluded; never invent off-image positions |
 | `not_visible` | Empty | Reason unknown; not equivalent to confirmed occlusion |
 | `uncertain` | Optional approximate coordinates | Excluded, even if coordinates exist |
+| `not_applicable` | Empty; explicit `reason` required | Physical feature does not exist; excluded, not a visibility negative |
 
 Do not collapse these states into (0,0). Future training exporters must preserve
 unknown/missing-label masks separately from genuine visibility supervision.
+An out-of-frame basket on a full court is not physically nonexistent. The GUI
+explains each state and allows unnecessary features to remain unannotated.
 
 ```json
 {
@@ -147,6 +177,16 @@ pixels, assign the correct physical ID, confirm the feature, and explicitly
 choose a review status. A fit with four points is minimal: its near-zero
 reprojection error is not evidence of independent accuracy.
 
+For a reversed whole-venue side convention, use **Swap side IDs (preview +
+backup)** only after checking the physical anchors. It exchanges complete
+side-qualified records simultaneously, retaining both occupied slots and all
+original pixel coordinates. It backs up saved files and unsaved editor state
+under `history/side_correction_<unique_id>/` before editing the draft, clears
+affected feature confirmations and orientation approval, and leaves review as
+draft. It never silently merges two conflicting labels. Undo is available;
+Save rejects concurrent label/draft changes. A single misidentified feature
+should instead be manually reviewed and corrected, not repaired by a global swap.
+
 ## 5. Court templates and physical evidence
 
 Templates are version pinned, not claims about the latest rule edition or a
@@ -176,6 +216,18 @@ Phase 1 custom geometry supports the same rectangular marking topology; an
 irregular or incompletely measured court remains unknown instead of receiving
 invented geometry.
 
+`half_court_template(base, selected_end)` retains canonical physical coordinates
+and includes only selected-end geometry plus clipped sidelines. Its midpoint
+crop is a reference viewing extent, **not a measured physical boundary** of a
+single-basket venue. No opposite basket, centerline or center circle is drawn.
+`calibrate_half_court` uses the original strict review/dimension guards and
+fits selected-end named planar points only. It also rejects a projective
+horizon through this view or disagreements with separately confirmed lines
+(default maximum 12 native pixels). Four correct non-collinear points remain
+the minimum; RANSAC cannot establish semantic truth. Unknown dimensions block
+metric fitting. Partially measured custom venues still require additional
+evidence for the existing template parameters; nothing is filled automatically.
+
 ## 6. Launch and annotate from VS Code
 
 Use the project's Python environment in a terminal at the project root:
@@ -183,6 +235,12 @@ Use the project's Python environment in a terminal at the project root:
 ```powershell
 .venv\Scripts\python.exe -B tools\court_registration_v2\prepare_phase1.py
 .venv\Scripts\python.exe -B tools\annotate_court_geometry.py
+```
+
+For the pilot only, use:
+
+```powershell
+.venv\Scripts\python.exe -B tools\annotate_court_geometry.py --manifest data/court_registration_v2/manifests/phase2_pilot_img3110.json
 ```
 
 The preparation command is repeatable when generated content matches; it
@@ -212,11 +270,13 @@ Recoverable drafts, previous saved versions and session position stay inside
 the v2 folder. Save checks for concurrent changes. No original image is drawn on.
 
 Open `notebooks/court_registration_v2/01_ground_truth_calibration.ipynb` with
-the project Python kernel. Run cells in order. The default real-image example
-uses existing reviewed pixel labels in a **dimensionless diagnostic**; it does
-not promote those labels to v2 ground truth or claim metric court registration.
-The metric path becomes available after real v2 label/orientation/dimension
-review. The notebook prints the reason when that path needs setup.
+the project Python kernel. Run cells in order. It displays the selected-end
+annotation pixels if metric setup is unavailable, without computing a fallback
+homography from legacy labels. Saved, reviewed v2 labels and verified physical
+orientation/dimensions are required for metric projection. Recoverable drafts
+may be displayed but cannot enter calibration. The notebook prints the setup
+reason and stops for manual review. The previous standalone nonmetric example
+module remains available for historical diagnostics; it is not the default path.
 
 ## 7. Dataset and split policy
 

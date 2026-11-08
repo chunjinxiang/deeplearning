@@ -1,0 +1,741 @@
+{
+  "schema_version": 2,
+  "image": {
+    "image_id": "phase3a_img3110_f000150",
+    "path": "data/court_registration_v2/batches/phase3a_20261108/images/IMG_3110_f000150.png",
+    "sha256": "6999b6607456b2586d4ff5ac2ed8dddd280a8710e68dfecc96552f49ebfe2ab0",
+    "width": 3840,
+    "height": 2160,
+    "court_id": "local_court_recordings_unverified",
+    "recording_id": "IMG_3110.MOV",
+    "frame_index": 150,
+    "timestamp_seconds": 4.999693011832998,
+    "source": {
+      "kind": "video_frame",
+      "video": "IMG_3110.MOV",
+      "path": "data/videos/IMG_3110.MOV",
+      "video_sha256": "9d5cefded6059f305db22fc9f94e9ac706e7778f3e2efd6a6db5fa1c9dde12c2",
+      "frame_index": 150,
+      "timestamp_seconds": 4.999693011832998,
+      "fps": 30.001842042099035,
+      "total_frames": 17916,
+      "original_resolution": [
+        3840,
+        2160
+      ],
+      "sampling_method": "phase3a_short_interval_manual_visual_selection",
+      "license": "unknown; confirm recording rights",
+      "source_url": null,
+      "rotation_applied_degrees": 0
+    },
+    "camera_angle_id": "img3110_pilot_view",
+    "camera_angle_description": "Same pilot viewpoint with small observed camera movement; not assumed fixed.",
+    "court_identity_certainty": "Same local physical court, grouped conservatively; dimensions unverified.",
+    "role": "phase3a_annotation_pilot_only_not_training_split",
+    "rotation_requirement_degrees": 0,
+    "selection_reason": "Court markings visible; short same-recording interval; changed player position. Intentionally similar court view for propagation evaluation, not independent data diversity."
+  },
+  "review_status": "reviewed",
+  "reviewer": "xc",
+  "view": {
+    "mode": "single_basket",
+    "selected_end": "end_0"
+  },
+  "venue": {
+    "layout": "unknown",
+    "evidence": ""
+  },
+  "marking_convention": "rule_datum_edges_v1",
+  "court": {
+    "standard": "unknown",
+    "dimensions_status": "unverified",
+    "evidence": "",
+    "dimensions_m": null
+  },
+  "orientation": {
+    "visible_end": "end_0",
+    "end_0_anchor": "dark-blue padded basket",
+    "side_0_anchor": "physical foreground side in IMG_3110 frame 0 (opposite the wall/greenery side); pending final visual confirmation",
+    "confirmed": true
+  },
+  "features": {
+    "end_0.paint_baseline.side_0": {
+      "pixels": [
+        [
+          209.30280284758504,
+          1520.7935386505792
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.paint_freethrow.side_0": {
+      "pixels": [
+        [
+          2605.997314453125,
+          1584.2039794921875
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.boundary_corner.side_0": {
+      "pixels": [],
+      "state": "not_visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.threepoint_junction.side_0": {
+      "pixels": [
+        [
+          407.2861022949219,
+          2060.49951171875
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.lane.side_0": {
+      "pixels": [
+        [
+          207.99982275921136,
+          1521.913728593654
+        ],
+        [
+          2599.2452539676515,
+          1584.0388131911527
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.threepoint_straight.side_0": {
+      "pixels": [
+        [
+          1.40876868551503,
+          2043.0434542044686
+        ],
+        [
+          405.0406359780638,
+          2059.8948840516723
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.paint_baseline.side_1": {
+      "pixels": [
+        [
+          986.8724365234375,
+          1357.121337890625
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.paint_freethrow.side_1": {
+      "pixels": [
+        [
+          2499.61865234375,
+          1388.5865478515625
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.boundary_corner.side_1": {
+      "pixels": [
+        [
+          1360.615478515625,
+          1278.8231201171875
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.threepoint_junction.side_1": {
+      "pixels": [
+        [
+          1908.0814208984375,
+          1300.0177001953125
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.lane.side_1": {
+      "pixels": [
+        [
+          986.6103556828506,
+          1356.9662715745978
+        ],
+        [
+          2496.7246655141275,
+          1387.6841461692627
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.threepoint_straight.side_1": {
+      "pixels": [
+        [
+          1311.570299742654,
+          1289.9745570820276
+        ],
+        [
+          1907.8291232382408,
+          1299.793636352643
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.baseline": {
+      "pixels": [
+        [
+          1.374048573660064,
+          1565.2006516083297
+        ],
+        [
+          1359.085449724691,
+          1278.3716405848493
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.freethrow": {
+      "pixels": [
+        [
+          2606.84521484375,
+          1584.090576171875
+        ],
+        [
+          2500.004150390625,
+          1388.3822021484375
+        ]
+      ],
+      "state": "uncertain",
+      "confirmed": true,
+      "origin": "phase3a_lk_forward_backward",
+      "tracking_quality": 0.9767233103071103
+    },
+    "end_0.threepoint_arc": {
+      "pixels": [
+        [
+          407.5929392903596,
+          2065.55918805966
+        ],
+        [
+          648.6836762375594,
+          2057.81951753166
+        ],
+        [
+          896.3531331335593,
+          2048.91889642446
+        ],
+        [
+          1161.436848717559,
+          2036.5354235796601
+        ],
+        [
+          1468.3147851527588,
+          2017.1862472596601
+        ],
+        [
+          1757.7784628999586,
+          1995.12818625486
+        ],
+        [
+          2137.7962858247583,
+          1961.84760298446
+        ],
+        [
+          2447.3831069447583,
+          1927.4060691348602
+        ],
+        [
+          2609.916188032758,
+          1902.63912344526
+        ],
+        [
+          2838.236468608758,
+          1868.1975895956602
+        ],
+        [
+          3063.460880973558,
+          1823.6944840596602
+        ],
+        [
+          3282.4935569159575,
+          1770.2907574164603
+        ],
+        [
+          3400.1365489415575,
+          1731.5924047764604
+        ],
+        [
+          3476.3723036423576,
+          1696.7638874004604
+        ],
+        [
+          3529.3890467591573,
+          1666.9661558676603
+        ],
+        [
+          3573.1181852423574,
+          1629.0417702804605
+        ],
+        [
+          3583.5667404551573,
+          1606.5967257492605
+        ],
+        [
+          3580.857855770357,
+          1569.8332907412605
+        ],
+        [
+          3556.8648771335575,
+          1542.7444438932605
+        ],
+        [
+          3516.2316068615573,
+          1514.8816299924606
+        ],
+        [
+          3455.4751932167574,
+          1486.6318325652605
+        ],
+        [
+          3362.2121633543575,
+          1457.9950516116605
+        ],
+        [
+          3255.9022054151583,
+          1432.770154126861
+        ],
+        [
+          3180.0862054151585,
+          1416.786154126861
+        ],
+        [
+          3083.7502054151582,
+          1399.5061541268608
+        ],
+        [
+          3021.3262054151583,
+          1390.326154126861
+        ],
+        [
+          2966.138205415158,
+          1383.1981541268608
+        ],
+        [
+          2904.6862054151584,
+          1374.6661541268609
+        ],
+        [
+          2847.3382054151584,
+          1367.2141541268609
+        ],
+        [
+          2790.4222054151583,
+          1361.058154126861
+        ],
+        [
+          2741.4982054151583,
+          1355.874154126861
+        ],
+        [
+          2693.5462054151585,
+          1350.258154126861
+        ],
+        [
+          2645.1622054151585,
+          1345.506154126861
+        ],
+        [
+          2580.1462054151584,
+          1339.3501541268608
+        ],
+        [
+          2518.8022054151584,
+          1334.922154126861
+        ],
+        [
+          2472.6862054151584,
+          1332.114154126861
+        ],
+        [
+          2442.4462054151586,
+          1330.0621541268608
+        ],
+        [
+          2383.9102054151585,
+          1326.174154126861
+        ],
+        [
+          2337.1462054151584,
+          1322.1781541268608
+        ],
+        [
+          2286.8182054151584,
+          1318.938154126861
+        ],
+        [
+          2242.9702054151585,
+          1315.698154126861
+        ],
+        [
+          2195.2342054151586,
+          1312.3501541268608
+        ],
+        [
+          2147.1742054151587,
+          1309.650154126861
+        ],
+        [
+          2105.2702054151587,
+          1307.1661541268609
+        ],
+        [
+          2067.3622054151588,
+          1305.654154126861
+        ],
+        [
+          2009.0422054151588,
+          1303.0621541268608
+        ],
+        [
+          1941.1102054151588,
+          1299.7141541268609
+        ],
+        [
+          1908.0622054151588,
+          1298.4181541268608
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.hoop_center": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_0.backboard_outline": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.paint_baseline.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.paint_freethrow.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.boundary_corner.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.threepoint_junction.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.lane.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.threepoint_straight.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.paint_baseline.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.paint_freethrow.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.boundary_corner.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.threepoint_junction.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.lane.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.threepoint_straight.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.baseline": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.freethrow": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.threepoint_arc": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.hoop_center": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.backboard_outline": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "centerline.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "sideline.side_0": {
+      "pixels": [],
+      "state": "not_visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "centerline.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "sideline.side_1": {
+      "pixels": [
+        [
+          1359.5257048865835,
+          1278.2874577319003
+        ],
+        [
+          3838.471881319226,
+          1326.8473129429988
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "centerline": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "center_circle": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    }
+  },
+  "notes": "Optical-flow proposals only. Confirm orientation and every feature manually. Withheld features remain unannotated; no absence or review claims copied.",
+  "propagation": {
+    "source_annotation": "data/court_registration_v2/annotations/img_7e6dd54e9e1526bb877c.json",
+    "source_annotation_sha256": "0dc77ff99c38aa27ea23d0f8d60d315ae7d1cbde11d0c0d6a68788adb047cb9c",
+    "source_image_sha256": "4452a7c2c78cd4cf2842be9fb075820a2a7da95569db2de92276354bfd3fe56a",
+    "source_frame": 0,
+    "target_frame": 150,
+    "diagnostic_path": "outputs/court_registration_v2/phase3a/phase3a_img3110_f000150_tracking.json",
+    "feature_summary": [
+      {
+        "feature_id": "end_0.paint_baseline.side_0",
+        "kind": "point",
+        "vertices": 1,
+        "accepted_vertices": 1,
+        "proposed_in_draft": true,
+        "withheld_reason": "",
+        "min_accepted_quality": 0.8884712005965412
+      },
+      {
+        "feature_id": "end_0.paint_freethrow.side_0",
+        "kind": "point",
+        "vertices": 1,
+        "accepted_vertices": 1,
+        "proposed_in_draft": true,
+        "withheld_reason": "",
+        "min_accepted_quality": 0.9957275482102641
+      },
+      {
+        "feature_id": "end_0.threepoint_junction.side_0",
+        "kind": "point",
+        "vertices": 1,
+        "accepted_vertices": 1,
+        "proposed_in_draft": true,
+        "withheld_reason": "",
+        "min_accepted_quality": 0.4723754245787859
+      },
+      {
+        "feature_id": "end_0.lane.side_0",
+        "kind": "segment",
+        "vertices": 2,
+        "accepted_vertices": 2,
+        "proposed_in_draft": true,
+        "withheld_reason": "",
+        "min_accepted_quality": 0.9420493120373653
+      },
+      {
+        "feature_id": "end_0.threepoint_straight.side_0",
+        "kind": "segment",
+        "vertices": 2,
+        "accepted_vertices": 1,
+        "proposed_in_draft": false,
+        "withheld_reason": "At least one vertex rejected; no gap bridging or partial segment.",
+        "min_accepted_quality": 0.6843630690127611
+      },
+      {
+        "feature_id": "end_0.paint_baseline.side_1",
+        "kind": "point",
+        "vertices": 1,
+        "accepted_vertices": 1,
+        "proposed_in_draft": true,
+        "withheld_reason": "",
+        "min_accepted_quality": 0.9732787703783747
+      },
+      {
+        "feature_id": "end_0.paint_freethrow.side_1",
+        "kind": "point",
+        "vertices": 1,
+        "accepted_vertices": 1,
+        "proposed_in_draft": true,
+        "withheld_reason": "",
+        "min_accepted_quality": 0.9791710576219907
+      },
+      {
+        "feature_id": "end_0.boundary_corner.side_1",
+        "kind": "point",
+        "vertices": 1,
+        "accepted_vertices": 1,
+        "proposed_in_draft": true,
+        "withheld_reason": "",
+        "min_accepted_quality": 0.9942373343534625
+      },
+      {
+        "feature_id": "end_0.threepoint_junction.side_1",
+        "kind": "point",
+        "vertices": 1,
+        "accepted_vertices": 1,
+        "proposed_in_draft": true,
+        "withheld_reason": "",
+        "min_accepted_quality": 0.9360210799564506
+      },
+      {
+        "feature_id": "end_0.lane.side_1",
+        "kind": "segment",
+        "vertices": 2,
+        "accepted_vertices": 2,
+        "proposed_in_draft": true,
+        "withheld_reason": "",
+        "min_accepted_quality": 0.9771078238816259
+      },
+      {
+        "feature_id": "end_0.threepoint_straight.side_1",
+        "kind": "segment",
+        "vertices": 2,
+        "accepted_vertices": 2,
+        "proposed_in_draft": true,
+        "withheld_reason": "",
+        "min_accepted_quality": 0.8872426114976406
+      },
+      {
+        "feature_id": "end_0.baseline",
+        "kind": "segment",
+        "vertices": 2,
+        "accepted_vertices": 1,
+        "proposed_in_draft": false,
+        "withheld_reason": "At least one vertex rejected; no gap bridging or partial segment.",
+        "min_accepted_quality": 0.9927697803655039
+      },
+      {
+        "feature_id": "end_0.freethrow",
+        "kind": "segment",
+        "vertices": 2,
+        "accepted_vertices": 2,
+        "proposed_in_draft": true,
+        "withheld_reason": "",
+        "min_accepted_quality": 0.9767233103071103
+      },
+      {
+        "feature_id": "end_0.threepoint_arc",
+        "kind": "polyline",
+        "vertices": 73,
+        "accepted_vertices": 50,
+        "proposed_in_draft": false,
+        "withheld_reason": "At least one vertex rejected; no gap bridging or partial segment.",
+        "min_accepted_quality": 0.3325256984680891
+      },
+      {
+        "feature_id": "sideline.side_1",
+        "kind": "segment",
+        "vertices": 2,
+        "accepted_vertices": 1,
+        "proposed_in_draft": false,
+        "withheld_reason": "At least one vertex rejected; no gap bridging or partial segment.",
+        "min_accepted_quality": 0.9935201913898096
+      }
+    ]
+  }
+}

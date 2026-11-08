@@ -1,0 +1,216 @@
+{
+  "schema_version": 2,
+  "policy": "Exactly four unreviewed Phase 3A images. Pilot excluded and immutable. All share one physical court; recording and camera angle kept separately. Not training or split membership.",
+  "immutable_reference": {
+    "annotation_path": "data/court_registration_v2/annotations/img_7e6dd54e9e1526bb877c.json",
+    "sha256": "0dc77ff99c38aa27ea23d0f8d60d315ae7d1cbde11d0c0d6a68788adb047cb9c"
+  },
+  "images": [
+    {
+      "image_id": "phase3a_img3110_f000060",
+      "path": "data/court_registration_v2/batches/phase3a_20261108/images/IMG_3110_f000060.png",
+      "sha256": "d614e62ce0357b276c3054720c19560f02625246273de2fdd827ed591dc5688a",
+      "width": 3840,
+      "height": 2160,
+      "court_id": "local_court_recordings_unverified",
+      "recording_id": "IMG_3110.MOV",
+      "frame_index": 60,
+      "timestamp_seconds": 1.9998772047331994,
+      "source": {
+        "kind": "video_frame",
+        "video": "IMG_3110.MOV",
+        "path": "data/videos/IMG_3110.MOV",
+        "video_sha256": "9d5cefded6059f305db22fc9f94e9ac706e7778f3e2efd6a6db5fa1c9dde12c2",
+        "frame_index": 60,
+        "timestamp_seconds": 1.9998772047331994,
+        "fps": 30.001842042099035,
+        "total_frames": 17916,
+        "original_resolution": [
+          3840,
+          2160
+        ],
+        "sampling_method": "phase3a_short_interval_manual_visual_selection",
+        "license": "unknown; confirm recording rights",
+        "source_url": null,
+        "rotation_applied_degrees": 0
+      },
+      "camera_angle_id": "img3110_pilot_view",
+      "camera_angle_description": "Same pilot viewpoint with small observed camera movement; not assumed fixed.",
+      "court_identity_certainty": "Same local physical court, grouped conservatively; dimensions unverified.",
+      "role": "phase3a_annotation_pilot_only_not_training_split",
+      "rotation_requirement_degrees": 0,
+      "selection_reason": "Court markings visible; short same-recording interval; changed player position. Intentionally similar court view for propagation evaluation, not independent data diversity."
+    },
+    {
+      "image_id": "phase3a_img3110_f000150",
+      "path": "data/court_registration_v2/batches/phase3a_20261108/images/IMG_3110_f000150.png",
+      "sha256": "6999b6607456b2586d4ff5ac2ed8dddd280a8710e68dfecc96552f49ebfe2ab0",
+      "width": 3840,
+      "height": 2160,
+      "court_id": "local_court_recordings_unverified",
+      "recording_id": "IMG_3110.MOV",
+      "frame_index": 150,
+      "timestamp_seconds": 4.999693011832998,
+      "source": {
+        "kind": "video_frame",
+        "video": "IMG_3110.MOV",
+        "path": "data/videos/IMG_3110.MOV",
+        "video_sha256": "9d5cefded6059f305db22fc9f94e9ac706e7778f3e2efd6a6db5fa1c9dde12c2",
+        "frame_index": 150,
+        "timestamp_seconds": 4.999693011832998,
+        "fps": 30.001842042099035,
+        "total_frames": 17916,
+        "original_resolution": [
+          3840,
+          2160
+        ],
+        "sampling_method": "phase3a_short_interval_manual_visual_selection",
+        "license": "unknown; confirm recording rights",
+        "source_url": null,
+        "rotation_applied_degrees": 0
+      },
+      "camera_angle_id": "img3110_pilot_view",
+      "camera_angle_description": "Same pilot viewpoint with small observed camera movement; not assumed fixed.",
+      "court_identity_certainty": "Same local physical court, grouped conservatively; dimensions unverified.",
+      "role": "phase3a_annotation_pilot_only_not_training_split",
+      "rotation_requirement_degrees": 0,
+      "selection_reason": "Court markings visible; short same-recording interval; changed player position. Intentionally similar court view for propagation evaluation, not independent data diversity."
+    },
+    {
+      "image_id": "phase3a_all_angle2_2_f037588",
+      "path": "data/court_landmark_training/expanded75_20261108/images/01_all_angle2_2_f0037588.png",
+      "sha256": "fd85a6981e9c8ef26947729f2a00f8ee22ce8f934ed526cfef25f8e116f8e59e",
+      "width": 1920,
+      "height": 1080,
+      "court_id": "local_court_recordings_unverified",
+      "recording_id": "all(angle2) (2).MOV",
+      "frame_index": 37588,
+      "timestamp_seconds": 1252.9666666666667,
+      "source": {
+        "kind": "video_frame",
+        "video": "all(angle2) (2).MOV",
+        "path": "data/videos/all(angle2) (2).MOV",
+        "archive_member": null,
+        "video_sha256": "f45d65c83f9eff080e70d7a47bb00a8f7cd9a33837d19063b6ba7d8eecf3c359",
+        "video_hash_method": "full source file SHA256 at batch preparation",
+        "frame_index": 37588,
+        "timestamp_seconds": 1252.9666666666667,
+        "timestamp_source": "decoder_timestamp",
+        "fps": 29.99920990444632,
+        "total_frames": 41766,
+        "original_resolution": [
+          1920,
+          1080
+        ],
+        "source_rotation_degrees": 0,
+        "rotation_applied_degrees": 0,
+        "remaining_rotation_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "orientation_note": "Lossless pixel permutation into upright display orientation; no resize, crop or interpolation.",
+        "preview_path": "outputs/new_basketball_dataset_preview/frames/all_angle2_2_095bf658337e/frame_0037588.png",
+        "preview_sha256": "8dbe997c176d54e4a444e54b1ff4962214453dce84e72845fb2eaa46edfd249b",
+        "selection_category": "view_coverage",
+        "selection_note": "Oblique view with players spread around the court and useful paint-line context; retain one frame from this clip to limit repeated background.",
+        "potential_visibility_note": "At least two paint corners appear potentially inspectable in each selected image. This is candidate triage only, not a landmark or visibility annotation; manual review may disagree.",
+        "physical_court_note": "All new recordings share one physical court per user; camera angles may differ.",
+        "license": "User-provided recording; redistribution license unspecified",
+        "prior_experiment_use": false
+      },
+      "source_label": "data/court_landmark_training/expanded75_20261108/labels/img_a3c4b2c58e9237d564c3.json",
+      "source_label_sha256": "74e8cbfe489d41ee589abe281f6acd39b751359b107edc436c34e403a8ddafc0",
+      "prior_split": "train",
+      "previously_inspected": true,
+      "court_identity_certainty": "same local physical court, grouped conservatively",
+      "role": "phase3a_independent_manual_annotation_only_not_training_split",
+      "source_reference_image_id": "img_a3c4b2c58e9237d564c3",
+      "camera_angle_id": "all_angle2_2_view",
+      "camera_angle_description": "Separate recording/viewpoint; independently confirm venue-relative end and sides.",
+      "rotation_requirement_degrees": 0,
+      "selection_reason": "Existing Phase 1 same-court angle reference; independent manual geometry, no copied pixels."
+    },
+    {
+      "image_id": "phase3a_random_f000666",
+      "path": "data/court_landmark_training/expanded75_20261108/images/06_random_f0000666.png",
+      "sha256": "a564e3219597bb34d280b2f4b1a264810b296218e45224ec078e0f25a1778239",
+      "width": 1920,
+      "height": 1080,
+      "court_id": "local_court_recordings_unverified",
+      "recording_id": "random.MOV",
+      "frame_index": 666,
+      "timestamp_seconds": 22.218333333333334,
+      "source": {
+        "kind": "video_frame",
+        "video": "random.MOV",
+        "path": "data/videos/random.MOV",
+        "archive_member": null,
+        "video_sha256": "86d84d4845067475dcdb1f892eb9ba88ed5328abe38f6fdde742cafec1ebbe23",
+        "video_hash_method": "full source file SHA256 at batch preparation",
+        "frame_index": 666,
+        "timestamp_seconds": 22.218333333333334,
+        "timestamp_source": "decoder_timestamp",
+        "fps": 29.975715056664868,
+        "total_frames": 3703,
+        "original_resolution": [
+          1920,
+          1080
+        ],
+        "source_rotation_degrees": 0,
+        "rotation_applied_degrees": 0,
+        "remaining_rotation_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "orientation_note": "Lossless pixel permutation into upright display orientation; no resize, crop or interpolation.",
+        "preview_path": "outputs/new_basketball_dataset_preview/frames/random_636cacf18050/frame_0000666.png",
+        "preview_sha256": "98ff0e2003fad40d0113145ddfc524ed85bb44dd9de4da98f8c3ecea5f359f45",
+        "selection_category": "partial_visibility_candidate",
+        "selection_note": "Two players overlap the baseline/paint region in a front-facing view; review which corners are observable without inferring hidden positions.",
+        "potential_visibility_note": "At least two paint corners appear potentially inspectable in each selected image. This is candidate triage only, not a landmark or visibility annotation; manual review may disagree.",
+        "physical_court_note": "All new recordings share one physical court per user; camera angles may differ.",
+        "license": "User-provided recording; redistribution license unspecified",
+        "prior_experiment_use": false
+      },
+      "source_label": "data/court_landmark_training/expanded75_20261108/labels/img_68cab7a8c73a2b6b9e0b.json",
+      "source_label_sha256": "5a2bce1fcbcc6c68be7af3cc30e2e039924a2cb665070dce8fe481ae7465cc97",
+      "prior_split": "train",
+      "previously_inspected": true,
+      "court_identity_certainty": "same local physical court, grouped conservatively",
+      "role": "phase3a_independent_manual_annotation_only_not_training_split",
+      "source_reference_image_id": "img_68cab7a8c73a2b6b9e0b",
+      "camera_angle_id": "random_view",
+      "camera_angle_description": "Separate recording/viewpoint; independently confirm venue-relative end and sides.",
+      "rotation_requirement_degrees": 0,
+      "selection_reason": "Existing Phase 1 same-court angle reference; independent manual geometry, no copied pixels."
+    }
+  ]
+}
