@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "image_id": "img_c446352a3893d48939de",
+  "image": {
+    "image_id": "img_c446352a3893d48939de",
+    "file": "images/11_4ppl_part2_f0014229.png",
+    "sha256": "fdac8f5cf7ed335874f7362b19270498bd6ded2af872c6467418b061371a60ca",
+    "pixel_sha256": "24b6faa04b216303c5970889a3c59482435f3620cf45efd5dbd40146464c683d",
+    "width": 1920,
+    "height": 1080,
+    "source": {
+      "kind": "video_frame",
+      "video": "4ppl_part2.MOV",
+      "path": "data/videos/season2.zip",
+      "archive_member": "4ppl_part2.MOV",
+      "video_sha256": "d72ae9ac264135add333977844ba2e2aa843f9bcee5dee38b40342bcf71e6dda",
+      "video_hash_method": "prior full ZIP-member SHA256; current archive stats/member CRC checked",
+      "frame_index": 14229,
+      "timestamp_seconds": 474.6916666666667,
+      "timestamp_source": "decoder_timestamp",
+      "fps": 29.975253404895124,
+      "total_frames": 41850,
+      "original_resolution": [
+        1920,
+        1080
+      ],
+      "source_rotation_degrees": 180,
+      "rotation_applied_degrees": 180,
+      "remaining_rotation_degrees": 0,
+      "native_to_annotation_pixel_transform": [
+        [
+          -1,
+          0,
+          1919
+        ],
+        [
+          0,
+          -1,
+          1079
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "orientation_note": "Lossless pixel permutation into upright display orientation; no resize, crop or interpolation.",
+      "preview_path": "outputs/new_basketball_dataset_preview/frames/4ppl_part2_1c73f2b9e67c/frame_0014229.png",
+      "preview_sha256": "256738499416ef6eed20b44f44db1788e890c20b247bc585095a01afe27cf808",
+      "selection_category": "partial_visibility_candidate",
+      "selection_note": "Players overlap the baseline-side region and a foreground shooter crosses court lines; harder occlusion case with remaining line context.",
+      "potential_visibility_note": "At least two paint corners appear potentially inspectable in each selected image. This is candidate triage only, not a landmark or visibility annotation; manual review may disagree.",
+      "physical_court_note": "All new recordings share one physical court per user; camera angles may differ.",
+      "license": "User-provided recording; redistribution license unspecified",
+      "prior_experiment_use": false
+    },
+    "court_group": "new_collection_same_physical_court",
+    "court_standard": "unverified physical dimensions and court standard"
+  },
+  "landmark_schema": {
+    "schema_version": 1,
+    "schema_id": "courtvision_paint_abcd_v1",
+    "coordinate_units": "metres",
+    "image_coordinates": "native pixels; origin top-left; x right, y down; no EXIF rotation",
+    "court_coordinates": "CourtVision half court: x across width; baseline y=0",
+    "geometry_source": "courtvision.camera_alignment.canonical_paint / court_utils.get_court_settings",
+    "court_template": {
+      "width": 15.0,
+      "length": 14.0,
+      "hoop_y": 1.575,
+      "paint_width": 4.9,
+      "free_throw_y": 5.8,
+      "free_throw_radius": 1.8,
+      "three_point_radius": 6.75,
+      "corner_offset": 0.9,
+      "backboard_y": 1.2,
+      "backboard_width": 1.8,
+      "no_charge_radius": 1.3
+    },
+    "landmarks": [
+      {
+        "id": "A",
+        "name": "left baseline paint corner",
+        "court_xy": [
+          5.05,
+          0.0
+        ]
+      },
+      {
+        "id": "B",
+        "name": "left free-throw paint corner",
+        "court_xy": [
+          5.05,
+          5.8
+        ]
+      },
+      {
+        "id": "C",
+        "name": "right free-throw paint corner",
+        "court_xy": [
+          9.95,
+          5.8
+        ]
+      },
+      {
+        "id": "D",
+        "name": "right baseline paint corner",
+        "court_xy": [
+          9.95,
+          0.0
+        ]
+      }
+    ]
+  },
+  "review_status": "reviewed",
+  "updated_at": "2026-11-08T04:00:11.424242+00:00",
+  "geometry_review": "unverified",
+  "geometry_note": "",
+  "notes": "",
+  "landmarks": [
+    {
+      "id": "A",
+      "state": "visible",
+      "xy": [
+        812.7038,
+        695.3024
+      ]
+    },
+    {
+      "id": "B",
+      "state": "not_visible",
+      "xy": null
+    },
+    {
+      "id": "C",
+      "state": "visible",
+      "xy": [
+        1206.5015,
+        810.6016
+      ]
+    },
+    {
+      "id": "D",
+      "state": "visible",
+      "xy": [
+        451.3233,
+        755.2823
+      ]
+    }
+  ]
+}

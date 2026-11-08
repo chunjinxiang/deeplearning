@@ -1,0 +1,31 @@
+{
+  "seeds": [20261108, 20261109, 20261110],
+  "input_size": 192,
+  "base_channels": 12,
+  "decoder_channels": 16,
+  "sigma": 1.75,
+  "batch_size": 6,
+  "epochs": 60,
+  "patience": 12,
+  "min_delta": 0.0001,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "visibility_loss_weight": 0.25,
+  "visibility_threshold": 0.5,
+  "max_negative_weight": 10.0,
+  "cpu_threads": 4,
+  "augmentation": "none for both models; isolate architecture/pretraining comparison",
+  "normalization": "ImageNet RGB mean/std for both models",
+  "selection_metric": "minimum validation diagonal NME; PCK reported separately",
+  "test_policy": "No test prediction or metric computation in this experiment",
+  "fine_tuning": {
+    "trigger": "Frozen ResNet mean validation NME beats U-Net by >=0.005 and wins >=2 of 3 paired seeds",
+    "minimum_mean_nme_improvement": 0.005,
+    "minimum_paired_wins": 2,
+    "epochs": 12,
+    "patience": 5,
+    "decoder_learning_rate": 0.0001,
+    "layer4_learning_rate": 0.00001,
+    "batchnorm_running_statistics": "frozen, including layer4"
+  }
+}

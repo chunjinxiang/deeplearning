@@ -1,0 +1,344 @@
+{
+  "candidate_pool": "50 verified native-resolution previews: five frames per new video, originally chosen across five temporal bins.",
+  "sample_coverage_limit": "No exhaustive full-video scene search in this batch; short-lived views between preview candidates may be absent.",
+  "same_clip_pairs": [
+    {
+      "source_video": "justinjx(angle1).MOV",
+      "image_a": "images/03_justinjx_angle1_f0012415.png",
+      "image_b": "images/04_justinjx_angle1_f0028968.png",
+      "separation_seconds": 552.2116666666668,
+      "coarse_lab_rms": 0.08186998218297958,
+      "near_duplicate_heuristic": false,
+      "reason_for_retaining": "Visually checked complementary framing or foreground obstruction; see per-image notes."
+    },
+    {
+      "source_video": "random.MOV",
+      "image_a": "images/06_random_f0000666.png",
+      "image_b": "images/07_random_f0003628.png",
+      "separation_seconds": 98.81333333333335,
+      "coarse_lab_rms": 0.025497395545244217,
+      "near_duplicate_heuristic": false,
+      "reason_for_retaining": "Visually checked complementary framing or foreground obstruction; see per-image notes."
+    },
+    {
+      "source_video": "3ppl.MOV",
+      "image_a": "images/08_3ppl_f0000676.png",
+      "image_b": "images/09_3ppl_f0000960.png",
+      "separation_seconds": 9.475000000000001,
+      "coarse_lab_rms": 0.05591868981719017,
+      "near_duplicate_heuristic": false,
+      "reason_for_retaining": "Visually checked complementary framing or foreground obstruction; see per-image notes."
+    },
+    {
+      "source_video": "individual_justin_jx.MOV",
+      "image_a": "images/12_individual_justin_jx_f0013344.png",
+      "image_b": "images/13_individual_justin_jx_f0026107.png",
+      "separation_seconds": 425.785,
+      "coarse_lab_rms": 0.09778894484043121,
+      "near_duplicate_heuristic": false,
+      "reason_for_retaining": "Visually checked complementary framing or foreground obstruction; see per-image notes."
+    }
+  ],
+  "candidates": [
+    {
+      "video": "all(angle2) (2).MOV",
+      "frame_index": 7518,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "all(angle2) (2).MOV",
+      "frame_index": 14200,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "all(angle2) (2).MOV",
+      "frame_index": 20882,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "all(angle2) (2).MOV",
+      "frame_index": 25894,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "all(angle2) (2).MOV",
+      "frame_index": 37588,
+      "selected": true,
+      "reason": "See annotation_manifest for the selection rationale."
+    },
+    {
+      "video": "all(angle2).MOV",
+      "frame_index": 9402,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "all(angle2).MOV",
+      "frame_index": 13580,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "all(angle2).MOV",
+      "frame_index": 24026,
+      "selected": true,
+      "reason": "See annotation_manifest for the selection rationale."
+    },
+    {
+      "video": "all(angle2).MOV",
+      "frame_index": 34472,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "all(angle2).MOV",
+      "frame_index": 51186,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "justinjx(angle1).MOV",
+      "frame_index": 4138,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "justinjx(angle1).MOV",
+      "frame_index": 7685,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "justinjx(angle1).MOV",
+      "frame_index": 12415,
+      "selected": true,
+      "reason": "See annotation_manifest for the selection rationale."
+    },
+    {
+      "video": "justinjx(angle1).MOV",
+      "frame_index": 19509,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "justinjx(angle1).MOV",
+      "frame_index": 28968,
+      "selected": true,
+      "reason": "See annotation_manifest for the selection rationale."
+    },
+    {
+      "video": "random(angle2).MOV",
+      "frame_index": 1989,
+      "selected": true,
+      "reason": "See annotation_manifest for the selection rationale."
+    },
+    {
+      "video": "random(angle2).MOV",
+      "frame_index": 12594,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "random(angle2).MOV",
+      "frame_index": 19222,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "random(angle2).MOV",
+      "frame_index": 23199,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "random(angle2).MOV",
+      "frame_index": 31153,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "random.MOV",
+      "frame_index": 666,
+      "selected": true,
+      "reason": "See annotation_manifest for the selection rationale."
+    },
+    {
+      "video": "random.MOV",
+      "frame_index": 963,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "random.MOV",
+      "frame_index": 1703,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "random.MOV",
+      "frame_index": 2739,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "random.MOV",
+      "frame_index": 3628,
+      "selected": true,
+      "reason": "See annotation_manifest for the selection rationale."
+    },
+    {
+      "video": "3ppl.MOV",
+      "frame_index": 320,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "3ppl.MOV",
+      "frame_index": 676,
+      "selected": true,
+      "reason": "See annotation_manifest for the selection rationale."
+    },
+    {
+      "video": "3ppl.MOV",
+      "frame_index": 960,
+      "selected": true,
+      "reason": "See annotation_manifest for the selection rationale."
+    },
+    {
+      "video": "3ppl.MOV",
+      "frame_index": 1102,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "3ppl.MOV",
+      "frame_index": 1742,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "4ppl_part1.MOV",
+      "frame_index": 9325,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "4ppl_part1.MOV",
+      "frame_index": 19687,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "4ppl_part1.MOV",
+      "frame_index": 25904,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "4ppl_part1.MOV",
+      "frame_index": 36266,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "4ppl_part1.MOV",
+      "frame_index": 50772,
+      "selected": true,
+      "reason": "See annotation_manifest for the selection rationale."
+    },
+    {
+      "video": "4ppl_part2.MOV",
+      "frame_index": 4185,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "4ppl_part2.MOV",
+      "frame_index": 14229,
+      "selected": true,
+      "reason": "See annotation_manifest for the selection rationale."
+    },
+    {
+      "video": "4ppl_part2.MOV",
+      "frame_index": 20924,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "4ppl_part2.MOV",
+      "frame_index": 30968,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "4ppl_part2.MOV",
+      "frame_index": 39338,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "individual_justin_jx.MOV",
+      "frame_index": 2901,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "individual_justin_jx.MOV",
+      "frame_index": 6382,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "individual_justin_jx.MOV",
+      "frame_index": 13344,
+      "selected": true,
+      "reason": "See annotation_manifest for the selection rationale."
+    },
+    {
+      "video": "individual_justin_jx.MOV",
+      "frame_index": 19145,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "individual_justin_jx.MOV",
+      "frame_index": 26107,
+      "selected": true,
+      "reason": "See annotation_manifest for the selection rationale."
+    },
+    {
+      "video": "individual_xc_jy.MOV",
+      "frame_index": 4632,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "individual_xc_jy.MOV",
+      "frame_index": 7279,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "individual_xc_jy.MOV",
+      "frame_index": 19191,
+      "selected": true,
+      "reason": "See annotation_manifest for the selection rationale."
+    },
+    {
+      "video": "individual_xc_jy.MOV",
+      "frame_index": 25809,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    },
+    {
+      "video": "individual_xc_jy.MOV",
+      "frame_index": 31103,
+      "selected": false,
+      "reason": "Omitted to keep the batch small and limit repeated clip views; not a label-quality rejection."
+    }
+  ]
+}

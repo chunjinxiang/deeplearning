@@ -1,0 +1,22 @@
+{
+  "prepared_images": 14,
+  "source_videos": 10,
+  "physical_court_groups": 1,
+  "partial_visibility_candidates": 4,
+  "native_resolution": [
+    1920,
+    1080
+  ],
+  "upright_rotation_applied_images": 7,
+  "saved_annotation_files": 0,
+  "unlabeled_landmarks": 56,
+  "nonzero_training_masks": 0,
+  "gui_dataset_reload_passed": true,
+  "lossless_inverse_rotation_check_passed": true,
+  "exact_duplicate_images": 0,
+  "same_clip_near_duplicate_flags": 0,
+  "protected_existing_files_unchanged": 319,
+  "source_sizes_mtimes_unchanged": true,
+  "zip_members_extracted_this_run": 0,
+  "training_or_splits_created": false
+}

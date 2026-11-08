@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "image_id": "img_d5e37990accc607081c7",
+  "image": {
+    "image_id": "img_d5e37990accc607081c7",
+    "file": "images/12_individual_justin_jx_f0013344.png",
+    "sha256": "29daebea19c64e1227841e7ea63885a0bd92db377d34ee868ea835cc4073d582",
+    "pixel_sha256": "fb442b5c4eae2fa253fe06f8ea7d988bb5159f57a5857854a9f34f1c4483e43b",
+    "width": 1920,
+    "height": 1080,
+    "source": {
+      "kind": "video_frame",
+      "video": "individual_justin_jx.MOV",
+      "path": "data/videos/season2.zip",
+      "archive_member": "individual_justin_jx.MOV",
+      "video_sha256": "f40b77aa4a09024b51dc1f4817544deb4d13559cde660c6f873222d3c187e118",
+      "video_hash_method": "prior full ZIP-member SHA256; current archive stats/member CRC checked",
+      "frame_index": 13344,
+      "timestamp_seconds": 445.1666666666667,
+      "timestamp_source": "decoder_timestamp",
+      "fps": 29.975252256487888,
+      "total_frames": 29009,
+      "original_resolution": [
+        1920,
+        1080
+      ],
+      "source_rotation_degrees": 180,
+      "rotation_applied_degrees": 180,
+      "remaining_rotation_degrees": 0,
+      "native_to_annotation_pixel_transform": [
+        [
+          -1,
+          0,
+          1919
+        ],
+        [
+          0,
+          -1,
+          1079
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "orientation_note": "Lossless pixel permutation into upright display orientation; no resize, crop or interpolation.",
+      "preview_path": "outputs/new_basketball_dataset_preview/frames/individual_justin_jx_878ca7538194/frame_0013344.png",
+      "preview_sha256": "3daca49e019c622705d05c9819901e098d6926d86e875266831187d9d45b0f8e",
+      "selection_category": "partial_visibility_candidate",
+      "selection_note": "Close foreground player covers the left image edge; central/right paint remains inspectable. Review actual corner visibility rather than assuming all four.",
+      "potential_visibility_note": "At least two paint corners appear potentially inspectable in each selected image. This is candidate triage only, not a landmark or visibility annotation; manual review may disagree.",
+      "physical_court_note": "All new recordings share one physical court per user; camera angles may differ.",
+      "license": "User-provided recording; redistribution license unspecified",
+      "prior_experiment_use": false
+    },
+    "court_group": "new_collection_same_physical_court",
+    "court_standard": "unverified physical dimensions and court standard"
+  },
+  "landmark_schema": {
+    "schema_version": 1,
+    "schema_id": "courtvision_paint_abcd_v1",
+    "coordinate_units": "metres",
+    "image_coordinates": "native pixels; origin top-left; x right, y down; no EXIF rotation",
+    "court_coordinates": "CourtVision half court: x across width; baseline y=0",
+    "geometry_source": "courtvision.camera_alignment.canonical_paint / court_utils.get_court_settings",
+    "court_template": {
+      "width": 15.0,
+      "length": 14.0,
+      "hoop_y": 1.575,
+      "paint_width": 4.9,
+      "free_throw_y": 5.8,
+      "free_throw_radius": 1.8,
+      "three_point_radius": 6.75,
+      "corner_offset": 0.9,
+      "backboard_y": 1.2,
+      "backboard_width": 1.8,
+      "no_charge_radius": 1.3
+    },
+    "landmarks": [
+      {
+        "id": "A",
+        "name": "left baseline paint corner",
+        "court_xy": [
+          5.05,
+          0.0
+        ]
+      },
+      {
+        "id": "B",
+        "name": "left free-throw paint corner",
+        "court_xy": [
+          5.05,
+          5.8
+        ]
+      },
+      {
+        "id": "C",
+        "name": "right free-throw paint corner",
+        "court_xy": [
+          9.95,
+          5.8
+        ]
+      },
+      {
+        "id": "D",
+        "name": "right baseline paint corner",
+        "court_xy": [
+          9.95,
+          0.0
+        ]
+      }
+    ]
+  },
+  "review_status": "reviewed",
+  "updated_at": "2026-11-08T04:00:37.142876+00:00",
+  "geometry_review": "unverified",
+  "geometry_note": "",
+  "notes": "",
+  "landmarks": [
+    {
+      "id": "A",
+      "state": "visible",
+      "xy": [
+        929.943,
+        687.838
+      ]
+    },
+    {
+      "id": "B",
+      "state": "visible",
+      "xy": [
+        1512.991,
+        717.7329
+      ]
+    },
+    {
+      "id": "C",
+      "state": "visible",
+      "xy": [
+        1325.848,
+        805.0663
+      ]
+    },
+    {
+      "id": "D",
+      "state": "visible",
+      "xy": [
+        581.1148,
+        743.645
+      ]
+    }
+  ]
+}

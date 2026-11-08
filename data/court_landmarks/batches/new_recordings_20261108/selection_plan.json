@@ -1,0 +1,23 @@
+{
+  "batch_id": "new_recordings_20261108",
+  "court_group": "new_collection_same_physical_court",
+  "excluded_videos": ["IMG_3110.MOV", "IMG_3111.MOV", "video_test_5.mp4"],
+  "selection_method": "Visual review of verified native-resolution preview samples and enlarged review sheets; keep one or two complementary frames per clip.",
+  "visibility_assessment": "At least two paint corners appear potentially inspectable in each selected image. This is candidate triage only, not a landmark or visibility annotation; manual review may disagree.",
+  "selections": [
+    {"video": "all(angle2) (2).MOV", "frame_index": 37588, "category": "view_coverage", "note": "Oblique view with players spread around the court and useful paint-line context; retain one frame from this clip to limit repeated background."},
+    {"video": "all(angle2).MOV", "frame_index": 24026, "category": "view_coverage", "note": "Relatively open central paint area in an oblique view; clear line context despite overlapping markings from other sports."},
+    {"video": "justinjx(angle1).MOV", "frame_index": 12415, "category": "view_coverage", "note": "Front-facing hoop and broad paint view with little foreground obstruction; complements the later camera angle in this clip."},
+    {"video": "justinjx(angle1).MOV", "frame_index": 28968, "category": "changed_view", "note": "Late oblique framing differs visibly from the front-facing sample in the same clip; useful perspective variation rather than another adjacent frame."},
+    {"video": "random(angle2).MOV", "frame_index": 1989, "category": "view_coverage", "note": "Wide oblique view with a largely open court and one player; useful paint-line intersections and background context."},
+    {"video": "random.MOV", "frame_index": 666, "category": "partial_visibility_candidate", "note": "Two players overlap the baseline/paint region in a front-facing view; review which corners are observable without inferring hidden positions."},
+    {"video": "random.MOV", "frame_index": 3628, "category": "view_coverage", "note": "Later, more open paint area and changed framing; complements the player-obstructed sample rather than adding consecutive frames."},
+    {"video": "3ppl.MOV", "frame_index": 676, "category": "view_coverage", "note": "Opposite oblique view with hoop on image left and broad paint coverage; provides context for the foreground-occluded sample from this clip."},
+    {"video": "3ppl.MOV", "frame_index": 960, "category": "partial_visibility_candidate", "note": "Large foreground player obscures the left/central court while other paint regions remain inspectable; useful hard visibility review case."},
+    {"video": "4ppl_part1.MOV", "frame_index": 50772, "category": "view_coverage", "note": "Four-player scene with a largely open central paint region; preserves this clip's view without repeated samples from its static-looking background."},
+    {"video": "4ppl_part2.MOV", "frame_index": 14229, "category": "partial_visibility_candidate", "note": "Players overlap the baseline-side region and a foreground shooter crosses court lines; harder occlusion case with remaining line context."},
+    {"video": "individual_justin_jx.MOV", "frame_index": 13344, "category": "partial_visibility_candidate", "note": "Close foreground player covers the left image edge; central/right paint remains inspectable. Review actual corner visibility rather than assuming all four."},
+    {"video": "individual_justin_jx.MOV", "frame_index": 26107, "category": "view_coverage", "note": "Later frame without the large foreground obstruction; complementary view of paint-line context in the same clip."},
+    {"video": "individual_xc_jy.MOV", "frame_index": 19191, "category": "view_coverage", "note": "Single-player oblique scene with a mostly open paint region; one representative retained for this clip to avoid repetitive background."}
+  ]
+}

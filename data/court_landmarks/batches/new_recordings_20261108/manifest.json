@@ -1,0 +1,790 @@
+{
+  "schema_version": 1,
+  "schema_id": "courtvision_paint_abcd_v1",
+  "images": [
+    {
+      "image_id": "img_a3c4b2c58e9237d564c3",
+      "file": "images/01_all_angle2_2_f0037588.png",
+      "sha256": "fd85a6981e9c8ef26947729f2a00f8ee22ce8f934ed526cfef25f8e116f8e59e",
+      "pixel_sha256": "21b6b2513eb725eabf3ef7484ec318cd07fe06f7a9f6112e28aa9093d8e28c0d",
+      "width": 1920,
+      "height": 1080,
+      "source": {
+        "kind": "video_frame",
+        "video": "all(angle2) (2).MOV",
+        "path": "data/videos/all(angle2) (2).MOV",
+        "archive_member": null,
+        "video_sha256": "f45d65c83f9eff080e70d7a47bb00a8f7cd9a33837d19063b6ba7d8eecf3c359",
+        "video_hash_method": "full source file SHA256 at batch preparation",
+        "frame_index": 37588,
+        "timestamp_seconds": 1252.9666666666667,
+        "timestamp_source": "decoder_timestamp",
+        "fps": 29.99920990444632,
+        "total_frames": 41766,
+        "original_resolution": [
+          1920,
+          1080
+        ],
+        "source_rotation_degrees": 0,
+        "rotation_applied_degrees": 0,
+        "remaining_rotation_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "orientation_note": "Lossless pixel permutation into upright display orientation; no resize, crop or interpolation.",
+        "preview_path": "outputs/new_basketball_dataset_preview/frames/all_angle2_2_095bf658337e/frame_0037588.png",
+        "preview_sha256": "8dbe997c176d54e4a444e54b1ff4962214453dce84e72845fb2eaa46edfd249b",
+        "selection_category": "view_coverage",
+        "selection_note": "Oblique view with players spread around the court and useful paint-line context; retain one frame from this clip to limit repeated background.",
+        "potential_visibility_note": "At least two paint corners appear potentially inspectable in each selected image. This is candidate triage only, not a landmark or visibility annotation; manual review may disagree.",
+        "physical_court_note": "All new recordings share one physical court per user; camera angles may differ.",
+        "license": "User-provided recording; redistribution license unspecified",
+        "prior_experiment_use": false
+      },
+      "court_group": "new_collection_same_physical_court",
+      "court_standard": "unverified physical dimensions and court standard"
+    },
+    {
+      "image_id": "img_c97d2855c2c91f20f4aa",
+      "file": "images/02_all_angle2_f0024026.png",
+      "sha256": "bf5f9fbec16008578606f5106d9d5fb511f98647f906afe79fd1167403996cc9",
+      "pixel_sha256": "4c6429fd1be635360917e9e614b73a42559ce9e7255519b99452045f64bd57d3",
+      "width": 1920,
+      "height": 1080,
+      "source": {
+        "kind": "video_frame",
+        "video": "all(angle2).MOV",
+        "path": "data/videos/all(angle2).MOV",
+        "archive_member": null,
+        "video_sha256": "bc35454bf339fc36939d4ef25423789dddfab49cf49d8b6bdea7f70c46af23a3",
+        "video_hash_method": "full source file SHA256 at batch preparation",
+        "frame_index": 24026,
+        "timestamp_seconds": 801.47,
+        "timestamp_source": "decoder_timestamp",
+        "fps": 29.977100507155853,
+        "total_frames": 52232,
+        "original_resolution": [
+          1920,
+          1080
+        ],
+        "source_rotation_degrees": 0,
+        "rotation_applied_degrees": 0,
+        "remaining_rotation_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "orientation_note": "Lossless pixel permutation into upright display orientation; no resize, crop or interpolation.",
+        "preview_path": "outputs/new_basketball_dataset_preview/frames/all_angle2_3e9f926afa87/frame_0024026.png",
+        "preview_sha256": "eb8de6665021e39152ae3d256d10a179ae3ef2f30508188c9df8429d4eb197f6",
+        "selection_category": "view_coverage",
+        "selection_note": "Relatively open central paint area in an oblique view; clear line context despite overlapping markings from other sports.",
+        "potential_visibility_note": "At least two paint corners appear potentially inspectable in each selected image. This is candidate triage only, not a landmark or visibility annotation; manual review may disagree.",
+        "physical_court_note": "All new recordings share one physical court per user; camera angles may differ.",
+        "license": "User-provided recording; redistribution license unspecified",
+        "prior_experiment_use": false
+      },
+      "court_group": "new_collection_same_physical_court",
+      "court_standard": "unverified physical dimensions and court standard"
+    },
+    {
+      "image_id": "img_5baeb70d4f91b994447c",
+      "file": "images/03_justinjx_angle1_f0012415.png",
+      "sha256": "20fdaeb6c17b3631e96ecf0313bef1b4923c983881388eb9dcac2760020b0766",
+      "pixel_sha256": "6be4062426e97b3b14614f0b9d0948a8bce637af64fe3f2a2b4fbd9f3d89b2e6",
+      "width": 1920,
+      "height": 1080,
+      "source": {
+        "kind": "video_frame",
+        "video": "justinjx(angle1).MOV",
+        "path": "data/videos/justinjx(angle1).MOV",
+        "archive_member": null,
+        "video_sha256": "1d76c1511c7360d0a3299826f4b53192bc12c4c83517a8a305caa4fdbce22153",
+        "video_hash_method": "full source file SHA256 at batch preparation",
+        "frame_index": 12415,
+        "timestamp_seconds": 414.16833333333335,
+        "timestamp_source": "decoder_timestamp",
+        "fps": 29.97576384452354,
+        "total_frames": 29560,
+        "original_resolution": [
+          1920,
+          1080
+        ],
+        "source_rotation_degrees": 0,
+        "rotation_applied_degrees": 0,
+        "remaining_rotation_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "orientation_note": "Lossless pixel permutation into upright display orientation; no resize, crop or interpolation.",
+        "preview_path": "outputs/new_basketball_dataset_preview/frames/justinjx_angle1_5755b21e8dea/frame_0012415.png",
+        "preview_sha256": "720f97878208d048c3bcfdef7a1ff220001c0189fea3e7c9a1047f50da024bc9",
+        "selection_category": "view_coverage",
+        "selection_note": "Front-facing hoop and broad paint view with little foreground obstruction; complements the later camera angle in this clip.",
+        "potential_visibility_note": "At least two paint corners appear potentially inspectable in each selected image. This is candidate triage only, not a landmark or visibility annotation; manual review may disagree.",
+        "physical_court_note": "All new recordings share one physical court per user; camera angles may differ.",
+        "license": "User-provided recording; redistribution license unspecified",
+        "prior_experiment_use": false
+      },
+      "court_group": "new_collection_same_physical_court",
+      "court_standard": "unverified physical dimensions and court standard"
+    },
+    {
+      "image_id": "img_29d9c7b19e16c8b9b882",
+      "file": "images/04_justinjx_angle1_f0028968.png",
+      "sha256": "6541d369b4493e52890652df4e68225f6b57e575daad8ca600e2d34342b76c13",
+      "pixel_sha256": "dc7006b031ad917f16d377e32ee990cef52cf152d10c19ffc619c15d75161b62",
+      "width": 1920,
+      "height": 1080,
+      "source": {
+        "kind": "video_frame",
+        "video": "justinjx(angle1).MOV",
+        "path": "data/videos/justinjx(angle1).MOV",
+        "archive_member": null,
+        "video_sha256": "1d76c1511c7360d0a3299826f4b53192bc12c4c83517a8a305caa4fdbce22153",
+        "video_hash_method": "full source file SHA256 at batch preparation",
+        "frame_index": 28968,
+        "timestamp_seconds": 966.3800000000001,
+        "timestamp_source": "decoder_timestamp",
+        "fps": 29.97576384452354,
+        "total_frames": 29560,
+        "original_resolution": [
+          1920,
+          1080
+        ],
+        "source_rotation_degrees": 0,
+        "rotation_applied_degrees": 0,
+        "remaining_rotation_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "orientation_note": "Lossless pixel permutation into upright display orientation; no resize, crop or interpolation.",
+        "preview_path": "outputs/new_basketball_dataset_preview/frames/justinjx_angle1_5755b21e8dea/frame_0028968.png",
+        "preview_sha256": "804cccd0235a09be34df785c12a7cf7bd627caffb7dfa75e0ee6e83ae0ad379e",
+        "selection_category": "changed_view",
+        "selection_note": "Late oblique framing differs visibly from the front-facing sample in the same clip; useful perspective variation rather than another adjacent frame.",
+        "potential_visibility_note": "At least two paint corners appear potentially inspectable in each selected image. This is candidate triage only, not a landmark or visibility annotation; manual review may disagree.",
+        "physical_court_note": "All new recordings share one physical court per user; camera angles may differ.",
+        "license": "User-provided recording; redistribution license unspecified",
+        "prior_experiment_use": false
+      },
+      "court_group": "new_collection_same_physical_court",
+      "court_standard": "unverified physical dimensions and court standard"
+    },
+    {
+      "image_id": "img_c975a77b66665b5e90e7",
+      "file": "images/05_random_angle2_f0001989.png",
+      "sha256": "b11120c8a6477b61b947f9055d1b1c5af67e2b72270637ad7b5ab4c1d561f2e3",
+      "pixel_sha256": "259853c723658d44787cc8bed9234f98ae43f82a89b6ae2659854f049c0fb669",
+      "width": 1920,
+      "height": 1080,
+      "source": {
+        "kind": "video_frame",
+        "video": "random(angle2).MOV",
+        "path": "data/videos/random(angle2).MOV",
+        "archive_member": null,
+        "video_sha256": "20765fca5d3837a5c361f160a04347c21baa73483f6323d05041f376cd870d5e",
+        "video_hash_method": "full source file SHA256 at batch preparation",
+        "frame_index": 1989,
+        "timestamp_seconds": 66.35333333333334,
+        "timestamp_source": "decoder_timestamp",
+        "fps": 29.975806269266425,
+        "total_frames": 33143,
+        "original_resolution": [
+          1920,
+          1080
+        ],
+        "source_rotation_degrees": 0,
+        "rotation_applied_degrees": 0,
+        "remaining_rotation_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "orientation_note": "Lossless pixel permutation into upright display orientation; no resize, crop or interpolation.",
+        "preview_path": "outputs/new_basketball_dataset_preview/frames/random_angle2_70290eba05cc/frame_0001989.png",
+        "preview_sha256": "b2acfcccd3952da83101ced8b7dacd2ffbcb5da86973f090453f9d14f025e8ad",
+        "selection_category": "view_coverage",
+        "selection_note": "Wide oblique view with a largely open court and one player; useful paint-line intersections and background context.",
+        "potential_visibility_note": "At least two paint corners appear potentially inspectable in each selected image. This is candidate triage only, not a landmark or visibility annotation; manual review may disagree.",
+        "physical_court_note": "All new recordings share one physical court per user; camera angles may differ.",
+        "license": "User-provided recording; redistribution license unspecified",
+        "prior_experiment_use": false
+      },
+      "court_group": "new_collection_same_physical_court",
+      "court_standard": "unverified physical dimensions and court standard"
+    },
+    {
+      "image_id": "img_68cab7a8c73a2b6b9e0b",
+      "file": "images/06_random_f0000666.png",
+      "sha256": "a564e3219597bb34d280b2f4b1a264810b296218e45224ec078e0f25a1778239",
+      "pixel_sha256": "a694d348db0b6a399aa3d27ee7fcd5419481f4e2ae73bb9889878cd430ae7730",
+      "width": 1920,
+      "height": 1080,
+      "source": {
+        "kind": "video_frame",
+        "video": "random.MOV",
+        "path": "data/videos/random.MOV",
+        "archive_member": null,
+        "video_sha256": "86d84d4845067475dcdb1f892eb9ba88ed5328abe38f6fdde742cafec1ebbe23",
+        "video_hash_method": "full source file SHA256 at batch preparation",
+        "frame_index": 666,
+        "timestamp_seconds": 22.218333333333334,
+        "timestamp_source": "decoder_timestamp",
+        "fps": 29.975715056664868,
+        "total_frames": 3703,
+        "original_resolution": [
+          1920,
+          1080
+        ],
+        "source_rotation_degrees": 0,
+        "rotation_applied_degrees": 0,
+        "remaining_rotation_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "orientation_note": "Lossless pixel permutation into upright display orientation; no resize, crop or interpolation.",
+        "preview_path": "outputs/new_basketball_dataset_preview/frames/random_636cacf18050/frame_0000666.png",
+        "preview_sha256": "98ff0e2003fad40d0113145ddfc524ed85bb44dd9de4da98f8c3ecea5f359f45",
+        "selection_category": "partial_visibility_candidate",
+        "selection_note": "Two players overlap the baseline/paint region in a front-facing view; review which corners are observable without inferring hidden positions.",
+        "potential_visibility_note": "At least two paint corners appear potentially inspectable in each selected image. This is candidate triage only, not a landmark or visibility annotation; manual review may disagree.",
+        "physical_court_note": "All new recordings share one physical court per user; camera angles may differ.",
+        "license": "User-provided recording; redistribution license unspecified",
+        "prior_experiment_use": false
+      },
+      "court_group": "new_collection_same_physical_court",
+      "court_standard": "unverified physical dimensions and court standard"
+    },
+    {
+      "image_id": "img_75f8a17b9443665ff28b",
+      "file": "images/07_random_f0003628.png",
+      "sha256": "1cfc47aa503dda085a40e0458c61181dacac748c2e9a056fc04a8a45c94af623",
+      "pixel_sha256": "0653d85a550c2374c9892ad2015a6d08d279bcf1dd1159e0960d0820622be263",
+      "width": 1920,
+      "height": 1080,
+      "source": {
+        "kind": "video_frame",
+        "video": "random.MOV",
+        "path": "data/videos/random.MOV",
+        "archive_member": null,
+        "video_sha256": "86d84d4845067475dcdb1f892eb9ba88ed5328abe38f6fdde742cafec1ebbe23",
+        "video_hash_method": "full source file SHA256 at batch preparation",
+        "frame_index": 3628,
+        "timestamp_seconds": 121.03166666666668,
+        "timestamp_source": "decoder_timestamp",
+        "fps": 29.975715056664868,
+        "total_frames": 3703,
+        "original_resolution": [
+          1920,
+          1080
+        ],
+        "source_rotation_degrees": 0,
+        "rotation_applied_degrees": 0,
+        "remaining_rotation_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "orientation_note": "Lossless pixel permutation into upright display orientation; no resize, crop or interpolation.",
+        "preview_path": "outputs/new_basketball_dataset_preview/frames/random_636cacf18050/frame_0003628.png",
+        "preview_sha256": "f22c8ecd1f49dcb406601e6f93834b71f2cceabf884a4a0d071f59067ef0286f",
+        "selection_category": "view_coverage",
+        "selection_note": "Later, more open paint area and changed framing; complements the player-obstructed sample rather than adding consecutive frames.",
+        "potential_visibility_note": "At least two paint corners appear potentially inspectable in each selected image. This is candidate triage only, not a landmark or visibility annotation; manual review may disagree.",
+        "physical_court_note": "All new recordings share one physical court per user; camera angles may differ.",
+        "license": "User-provided recording; redistribution license unspecified",
+        "prior_experiment_use": false
+      },
+      "court_group": "new_collection_same_physical_court",
+      "court_standard": "unverified physical dimensions and court standard"
+    },
+    {
+      "image_id": "img_92b46ebbaa802835f758",
+      "file": "images/08_3ppl_f0000676.png",
+      "sha256": "c141b5699030ba9fa6171d6f517fd9bf68b83509a0b69a35cfb85ce5e09a2cfa",
+      "pixel_sha256": "e267c105b93f84a8d11bd455c71af431732d9a3f6a5df0ec1b9d8bb2b649ea4f",
+      "width": 1920,
+      "height": 1080,
+      "source": {
+        "kind": "video_frame",
+        "video": "3ppl.MOV",
+        "path": "data/videos/season2.zip",
+        "archive_member": "3ppl.MOV",
+        "video_sha256": "50c22ee18416e3faede72ee1563de4a3e6f1fa694bdd4189f5227df763100f77",
+        "video_hash_method": "prior full ZIP-member SHA256; current archive stats/member CRC checked",
+        "frame_index": 676,
+        "timestamp_seconds": 22.55166666666667,
+        "timestamp_source": "decoder_timestamp",
+        "fps": 29.975567974388497,
+        "total_frames": 1779,
+        "original_resolution": [
+          1920,
+          1080
+        ],
+        "source_rotation_degrees": 180,
+        "rotation_applied_degrees": 180,
+        "remaining_rotation_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            -1,
+            0,
+            1919
+          ],
+          [
+            0,
+            -1,
+            1079
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "orientation_note": "Lossless pixel permutation into upright display orientation; no resize, crop or interpolation.",
+        "preview_path": "outputs/new_basketball_dataset_preview/frames/3ppl_840ac67aa4c9/frame_0000676.png",
+        "preview_sha256": "e0fb893f1f4b56c5b6314a797c3df13cf687f30293897d747e16a55f86ccf7ad",
+        "selection_category": "view_coverage",
+        "selection_note": "Opposite oblique view with hoop on image left and broad paint coverage; provides context for the foreground-occluded sample from this clip.",
+        "potential_visibility_note": "At least two paint corners appear potentially inspectable in each selected image. This is candidate triage only, not a landmark or visibility annotation; manual review may disagree.",
+        "physical_court_note": "All new recordings share one physical court per user; camera angles may differ.",
+        "license": "User-provided recording; redistribution license unspecified",
+        "prior_experiment_use": false
+      },
+      "court_group": "new_collection_same_physical_court",
+      "court_standard": "unverified physical dimensions and court standard"
+    },
+    {
+      "image_id": "img_4d60bd4a03d3b5437436",
+      "file": "images/09_3ppl_f0000960.png",
+      "sha256": "d2da07ba065139c1d1db98cda51162e5cd2bb65e419acda50d05bafa0b50d4a5",
+      "pixel_sha256": "46a2784c20dbf410aa3d43b1eba44ce2d71660a48b998a863a34fbb418a64833",
+      "width": 1920,
+      "height": 1080,
+      "source": {
+        "kind": "video_frame",
+        "video": "3ppl.MOV",
+        "path": "data/videos/season2.zip",
+        "archive_member": "3ppl.MOV",
+        "video_sha256": "50c22ee18416e3faede72ee1563de4a3e6f1fa694bdd4189f5227df763100f77",
+        "video_hash_method": "prior full ZIP-member SHA256; current archive stats/member CRC checked",
+        "frame_index": 960,
+        "timestamp_seconds": 32.02666666666667,
+        "timestamp_source": "decoder_timestamp",
+        "fps": 29.975567974388497,
+        "total_frames": 1779,
+        "original_resolution": [
+          1920,
+          1080
+        ],
+        "source_rotation_degrees": 180,
+        "rotation_applied_degrees": 180,
+        "remaining_rotation_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            -1,
+            0,
+            1919
+          ],
+          [
+            0,
+            -1,
+            1079
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "orientation_note": "Lossless pixel permutation into upright display orientation; no resize, crop or interpolation.",
+        "preview_path": "outputs/new_basketball_dataset_preview/frames/3ppl_840ac67aa4c9/frame_0000960.png",
+        "preview_sha256": "c7e925e84dd5c4a090ae12aec3a10d9841a82ff9f0f389edf0857f8e1279d45f",
+        "selection_category": "partial_visibility_candidate",
+        "selection_note": "Large foreground player obscures the left/central court while other paint regions remain inspectable; useful hard visibility review case.",
+        "potential_visibility_note": "At least two paint corners appear potentially inspectable in each selected image. This is candidate triage only, not a landmark or visibility annotation; manual review may disagree.",
+        "physical_court_note": "All new recordings share one physical court per user; camera angles may differ.",
+        "license": "User-provided recording; redistribution license unspecified",
+        "prior_experiment_use": false
+      },
+      "court_group": "new_collection_same_physical_court",
+      "court_standard": "unverified physical dimensions and court standard"
+    },
+    {
+      "image_id": "img_8ad186fc0d03a8b7b18c",
+      "file": "images/10_4ppl_part1_f0050772.png",
+      "sha256": "b6c7db87a8ec510f24b3f7f4f56c6d55032773238b5ce0a847bdd4210e26010d",
+      "pixel_sha256": "da9a3ad809a236d71892432d8e1a7b21b9af5d50ef3262f134de9fbe71a36adf",
+      "width": 1920,
+      "height": 1080,
+      "source": {
+        "kind": "video_frame",
+        "video": "4ppl_part1.MOV",
+        "path": "data/videos/season2.zip",
+        "archive_member": "4ppl_part1.MOV",
+        "video_sha256": "92dbfe1d9ac4411e62f244a44817344d448e754de098f03a23de0006368c6c5b",
+        "video_hash_method": "prior full ZIP-member SHA256; current archive stats/member CRC checked",
+        "frame_index": 50772,
+        "timestamp_seconds": 1693.7966666666669,
+        "timestamp_source": "decoder_timestamp",
+        "fps": 29.975266022843975,
+        "total_frames": 51809,
+        "original_resolution": [
+          1920,
+          1080
+        ],
+        "source_rotation_degrees": 180,
+        "rotation_applied_degrees": 180,
+        "remaining_rotation_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            -1,
+            0,
+            1919
+          ],
+          [
+            0,
+            -1,
+            1079
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "orientation_note": "Lossless pixel permutation into upright display orientation; no resize, crop or interpolation.",
+        "preview_path": "outputs/new_basketball_dataset_preview/frames/4ppl_part1_ae744a48a0e9/frame_0050772.png",
+        "preview_sha256": "27768e0540dd4d9ded53d8d1b9bdae50823121645a86c43ade3cd7631c3124f2",
+        "selection_category": "view_coverage",
+        "selection_note": "Four-player scene with a largely open central paint region; preserves this clip's view without repeated samples from its static-looking background.",
+        "potential_visibility_note": "At least two paint corners appear potentially inspectable in each selected image. This is candidate triage only, not a landmark or visibility annotation; manual review may disagree.",
+        "physical_court_note": "All new recordings share one physical court per user; camera angles may differ.",
+        "license": "User-provided recording; redistribution license unspecified",
+        "prior_experiment_use": false
+      },
+      "court_group": "new_collection_same_physical_court",
+      "court_standard": "unverified physical dimensions and court standard"
+    },
+    {
+      "image_id": "img_c446352a3893d48939de",
+      "file": "images/11_4ppl_part2_f0014229.png",
+      "sha256": "fdac8f5cf7ed335874f7362b19270498bd6ded2af872c6467418b061371a60ca",
+      "pixel_sha256": "24b6faa04b216303c5970889a3c59482435f3620cf45efd5dbd40146464c683d",
+      "width": 1920,
+      "height": 1080,
+      "source": {
+        "kind": "video_frame",
+        "video": "4ppl_part2.MOV",
+        "path": "data/videos/season2.zip",
+        "archive_member": "4ppl_part2.MOV",
+        "video_sha256": "d72ae9ac264135add333977844ba2e2aa843f9bcee5dee38b40342bcf71e6dda",
+        "video_hash_method": "prior full ZIP-member SHA256; current archive stats/member CRC checked",
+        "frame_index": 14229,
+        "timestamp_seconds": 474.6916666666667,
+        "timestamp_source": "decoder_timestamp",
+        "fps": 29.975253404895124,
+        "total_frames": 41850,
+        "original_resolution": [
+          1920,
+          1080
+        ],
+        "source_rotation_degrees": 180,
+        "rotation_applied_degrees": 180,
+        "remaining_rotation_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            -1,
+            0,
+            1919
+          ],
+          [
+            0,
+            -1,
+            1079
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "orientation_note": "Lossless pixel permutation into upright display orientation; no resize, crop or interpolation.",
+        "preview_path": "outputs/new_basketball_dataset_preview/frames/4ppl_part2_1c73f2b9e67c/frame_0014229.png",
+        "preview_sha256": "256738499416ef6eed20b44f44db1788e890c20b247bc585095a01afe27cf808",
+        "selection_category": "partial_visibility_candidate",
+        "selection_note": "Players overlap the baseline-side region and a foreground shooter crosses court lines; harder occlusion case with remaining line context.",
+        "potential_visibility_note": "At least two paint corners appear potentially inspectable in each selected image. This is candidate triage only, not a landmark or visibility annotation; manual review may disagree.",
+        "physical_court_note": "All new recordings share one physical court per user; camera angles may differ.",
+        "license": "User-provided recording; redistribution license unspecified",
+        "prior_experiment_use": false
+      },
+      "court_group": "new_collection_same_physical_court",
+      "court_standard": "unverified physical dimensions and court standard"
+    },
+    {
+      "image_id": "img_d5e37990accc607081c7",
+      "file": "images/12_individual_justin_jx_f0013344.png",
+      "sha256": "29daebea19c64e1227841e7ea63885a0bd92db377d34ee868ea835cc4073d582",
+      "pixel_sha256": "fb442b5c4eae2fa253fe06f8ea7d988bb5159f57a5857854a9f34f1c4483e43b",
+      "width": 1920,
+      "height": 1080,
+      "source": {
+        "kind": "video_frame",
+        "video": "individual_justin_jx.MOV",
+        "path": "data/videos/season2.zip",
+        "archive_member": "individual_justin_jx.MOV",
+        "video_sha256": "f40b77aa4a09024b51dc1f4817544deb4d13559cde660c6f873222d3c187e118",
+        "video_hash_method": "prior full ZIP-member SHA256; current archive stats/member CRC checked",
+        "frame_index": 13344,
+        "timestamp_seconds": 445.1666666666667,
+        "timestamp_source": "decoder_timestamp",
+        "fps": 29.975252256487888,
+        "total_frames": 29009,
+        "original_resolution": [
+          1920,
+          1080
+        ],
+        "source_rotation_degrees": 180,
+        "rotation_applied_degrees": 180,
+        "remaining_rotation_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            -1,
+            0,
+            1919
+          ],
+          [
+            0,
+            -1,
+            1079
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "orientation_note": "Lossless pixel permutation into upright display orientation; no resize, crop or interpolation.",
+        "preview_path": "outputs/new_basketball_dataset_preview/frames/individual_justin_jx_878ca7538194/frame_0013344.png",
+        "preview_sha256": "3daca49e019c622705d05c9819901e098d6926d86e875266831187d9d45b0f8e",
+        "selection_category": "partial_visibility_candidate",
+        "selection_note": "Close foreground player covers the left image edge; central/right paint remains inspectable. Review actual corner visibility rather than assuming all four.",
+        "potential_visibility_note": "At least two paint corners appear potentially inspectable in each selected image. This is candidate triage only, not a landmark or visibility annotation; manual review may disagree.",
+        "physical_court_note": "All new recordings share one physical court per user; camera angles may differ.",
+        "license": "User-provided recording; redistribution license unspecified",
+        "prior_experiment_use": false
+      },
+      "court_group": "new_collection_same_physical_court",
+      "court_standard": "unverified physical dimensions and court standard"
+    },
+    {
+      "image_id": "img_1c4730bec2065057d0bb",
+      "file": "images/13_individual_justin_jx_f0026107.png",
+      "sha256": "14c5617c2772ff25fca4f78e6c45ed761fc1c4835dd831dbccca045680af1cff",
+      "pixel_sha256": "9f6f00ead7d01109b39f125cdc0c7a5e35459acf0f85ade4f17d86faea730b9c",
+      "width": 1920,
+      "height": 1080,
+      "source": {
+        "kind": "video_frame",
+        "video": "individual_justin_jx.MOV",
+        "path": "data/videos/season2.zip",
+        "archive_member": "individual_justin_jx.MOV",
+        "video_sha256": "f40b77aa4a09024b51dc1f4817544deb4d13559cde660c6f873222d3c187e118",
+        "video_hash_method": "prior full ZIP-member SHA256; current archive stats/member CRC checked",
+        "frame_index": 26107,
+        "timestamp_seconds": 870.9516666666667,
+        "timestamp_source": "decoder_timestamp",
+        "fps": 29.975252256487888,
+        "total_frames": 29009,
+        "original_resolution": [
+          1920,
+          1080
+        ],
+        "source_rotation_degrees": 180,
+        "rotation_applied_degrees": 180,
+        "remaining_rotation_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            -1,
+            0,
+            1919
+          ],
+          [
+            0,
+            -1,
+            1079
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "orientation_note": "Lossless pixel permutation into upright display orientation; no resize, crop or interpolation.",
+        "preview_path": "outputs/new_basketball_dataset_preview/frames/individual_justin_jx_878ca7538194/frame_0026107.png",
+        "preview_sha256": "549589f7c0c7020704179710470276f86d28b560dddf610d39f8e12fd5ff6b17",
+        "selection_category": "view_coverage",
+        "selection_note": "Later frame without the large foreground obstruction; complementary view of paint-line context in the same clip.",
+        "potential_visibility_note": "At least two paint corners appear potentially inspectable in each selected image. This is candidate triage only, not a landmark or visibility annotation; manual review may disagree.",
+        "physical_court_note": "All new recordings share one physical court per user; camera angles may differ.",
+        "license": "User-provided recording; redistribution license unspecified",
+        "prior_experiment_use": false
+      },
+      "court_group": "new_collection_same_physical_court",
+      "court_standard": "unverified physical dimensions and court standard"
+    },
+    {
+      "image_id": "img_aa7e65fddf3f63a0f9e5",
+      "file": "images/14_individual_xc_jy_f0019191.png",
+      "sha256": "e6c50273697ef24ea89dd1dcca49e765d45bd0b873b08fd6c0f75d3bf56c6fc1",
+      "pixel_sha256": "a4437c2b66dd9b5ca6fc164525aa21727fc6f34d050b6cd3884e7ae49e69b9a9",
+      "width": 1920,
+      "height": 1080,
+      "source": {
+        "kind": "video_frame",
+        "video": "individual_xc_jy.MOV",
+        "path": "data/videos/season2.zip",
+        "archive_member": "individual_xc_jy.MOV",
+        "video_sha256": "e0fc4457ced49a1b9bcd3b81b64e9bf82c5daa73b4821408ede0655c26453e52",
+        "video_hash_method": "prior full ZIP-member SHA256; current archive stats/member CRC checked",
+        "frame_index": 19191,
+        "timestamp_seconds": 640.2283333333334,
+        "timestamp_source": "decoder_timestamp",
+        "fps": 29.97526897630472,
+        "total_frames": 33089,
+        "original_resolution": [
+          1920,
+          1080
+        ],
+        "source_rotation_degrees": 180,
+        "rotation_applied_degrees": 180,
+        "remaining_rotation_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            -1,
+            0,
+            1919
+          ],
+          [
+            0,
+            -1,
+            1079
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "orientation_note": "Lossless pixel permutation into upright display orientation; no resize, crop or interpolation.",
+        "preview_path": "outputs/new_basketball_dataset_preview/frames/individual_xc_jy_3ad696471afa/frame_0019191.png",
+        "preview_sha256": "31458554d736fdf47c67d23f3199060c4739b2866ef94b617ddabcdab8440daa",
+        "selection_category": "view_coverage",
+        "selection_note": "Single-player oblique scene with a mostly open paint region; one representative retained for this clip to avoid repetitive background.",
+        "potential_visibility_note": "At least two paint corners appear potentially inspectable in each selected image. This is candidate triage only, not a landmark or visibility annotation; manual review may disagree.",
+        "physical_court_note": "All new recordings share one physical court per user; camera angles may differ.",
+        "license": "User-provided recording; redistribution license unspecified",
+        "prior_experiment_use": false
+      },
+      "court_group": "new_collection_same_physical_court",
+      "court_standard": "unverified physical dimensions and court standard"
+    }
+  ]
+}

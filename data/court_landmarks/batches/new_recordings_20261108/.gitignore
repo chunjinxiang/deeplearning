@@ -1,0 +1,8 @@
+# Native media and generated previews remain local; provenance is reviewable.
+images/*.png
+previews/*.png
+contact_sheet*.png
+labels/.drafts/
+labels/.history/
+session.json
+__pycache__/

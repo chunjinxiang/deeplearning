@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "image_id": "img_92b46ebbaa802835f758",
+  "image": {
+    "image_id": "img_92b46ebbaa802835f758",
+    "file": "images/08_3ppl_f0000676.png",
+    "sha256": "c141b5699030ba9fa6171d6f517fd9bf68b83509a0b69a35cfb85ce5e09a2cfa",
+    "pixel_sha256": "e267c105b93f84a8d11bd455c71af431732d9a3f6a5df0ec1b9d8bb2b649ea4f",
+    "width": 1920,
+    "height": 1080,
+    "source": {
+      "kind": "video_frame",
+      "video": "3ppl.MOV",
+      "path": "data/videos/season2.zip",
+      "archive_member": "3ppl.MOV",
+      "video_sha256": "50c22ee18416e3faede72ee1563de4a3e6f1fa694bdd4189f5227df763100f77",
+      "video_hash_method": "prior full ZIP-member SHA256; current archive stats/member CRC checked",
+      "frame_index": 676,
+      "timestamp_seconds": 22.55166666666667,
+      "timestamp_source": "decoder_timestamp",
+      "fps": 29.975567974388497,
+      "total_frames": 1779,
+      "original_resolution": [
+        1920,
+        1080
+      ],
+      "source_rotation_degrees": 180,
+      "rotation_applied_degrees": 180,
+      "remaining_rotation_degrees": 0,
+      "native_to_annotation_pixel_transform": [
+        [
+          -1,
+          0,
+          1919
+        ],
+        [
+          0,
+          -1,
+          1079
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "orientation_note": "Lossless pixel permutation into upright display orientation; no resize, crop or interpolation.",
+      "preview_path": "outputs/new_basketball_dataset_preview/frames/3ppl_840ac67aa4c9/frame_0000676.png",
+      "preview_sha256": "e0fb893f1f4b56c5b6314a797c3df13cf687f30293897d747e16a55f86ccf7ad",
+      "selection_category": "view_coverage",
+      "selection_note": "Opposite oblique view with hoop on image left and broad paint coverage; provides context for the foreground-occluded sample from this clip.",
+      "potential_visibility_note": "At least two paint corners appear potentially inspectable in each selected image. This is candidate triage only, not a landmark or visibility annotation; manual review may disagree.",
+      "physical_court_note": "All new recordings share one physical court per user; camera angles may differ.",
+      "license": "User-provided recording; redistribution license unspecified",
+      "prior_experiment_use": false
+    },
+    "court_group": "new_collection_same_physical_court",
+    "court_standard": "unverified physical dimensions and court standard"
+  },
+  "landmark_schema": {
+    "schema_version": 1,
+    "schema_id": "courtvision_paint_abcd_v1",
+    "coordinate_units": "metres",
+    "image_coordinates": "native pixels; origin top-left; x right, y down; no EXIF rotation",
+    "court_coordinates": "CourtVision half court: x across width; baseline y=0",
+    "geometry_source": "courtvision.camera_alignment.canonical_paint / court_utils.get_court_settings",
+    "court_template": {
+      "width": 15.0,
+      "length": 14.0,
+      "hoop_y": 1.575,
+      "paint_width": 4.9,
+      "free_throw_y": 5.8,
+      "free_throw_radius": 1.8,
+      "three_point_radius": 6.75,
+      "corner_offset": 0.9,
+      "backboard_y": 1.2,
+      "backboard_width": 1.8,
+      "no_charge_radius": 1.3
+    },
+    "landmarks": [
+      {
+        "id": "A",
+        "name": "left baseline paint corner",
+        "court_xy": [
+          5.05,
+          0.0
+        ]
+      },
+      {
+        "id": "B",
+        "name": "left free-throw paint corner",
+        "court_xy": [
+          5.05,
+          5.8
+        ]
+      },
+      {
+        "id": "C",
+        "name": "right free-throw paint corner",
+        "court_xy": [
+          9.95,
+          5.8
+        ]
+      },
+      {
+        "id": "D",
+        "name": "right baseline paint corner",
+        "court_xy": [
+          9.95,
+          0.0
+        ]
+      }
+    ]
+  },
+  "review_status": "reviewed",
+  "updated_at": "2026-11-08T03:58:15.746557+00:00",
+  "geometry_review": "unverified",
+  "geometry_note": "",
+  "notes": "",
+  "landmarks": [
+    {
+      "id": "A",
+      "state": "visible",
+      "xy": [
+        926.8473,
+        689.4551
+      ]
+    },
+    {
+      "id": "B",
+      "state": "visible",
+      "xy": [
+        1510.2285,
+        717.1793
+      ]
+    },
+    {
+      "id": "C",
+      "state": "visible",
+      "xy": [
+        1324.685,
+        806.752
+      ]
+    },
+    {
+      "id": "D",
+      "state": "visible",
+      "xy": [
+        577.1527,
+        747.7703
+      ]
+    }
+  ]
+}
