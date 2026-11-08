@@ -280,7 +280,7 @@ def protected_inputs(dataset, root):
     return {p.relative_to(root).as_posix():digest_file(p) for p in paths}
 
 
-def run(config, dataset, output):
+def run(config, dataset, output, *, evaluate_test=True, export_unlabeled=True):
     root = project_path('.')
     if output.exists() or not output.is_relative_to(root/'outputs'):
         raise ValueError('Choose a new output directory under outputs/; existing runs are never overwritten.')
@@ -304,6 +304,8 @@ def run(config, dataset, output):
     (output/'source').mkdir()
     for filename in ('courtvision/landmark_cnn.py','tools/train_court_landmarks.py'):
         shutil.copyfile(root/filename,output/'source'/Path(filename).name)
+    if config.get('augmentation'):
+        shutil.copyfile(root/'courtvision/landmark_augmentation.py',output/'source/landmark_augmentation.py')
     write_json(output/'input_hashes.json',before)
     write_json(output/'config.json',config)
     environment = dict(python=sys.version,platform=platform.platform(),torch=str(torch.__version__),
@@ -319,7 +321,12 @@ def run(config, dataset, output):
         except (OSError,subprocess.TimeoutExpired):
             environment['hardware_gpu'] = None
     write_json(output/'environment.json',environment)
-    train = LandmarkDataset(partitions['train'],config['input_size'],True,config['sigma'])
+    if config.get('augmentation'):
+        from courtvision.landmark_augmentation import AugmentedLandmarkDataset
+        train = AugmentedLandmarkDataset(partitions['train'],config['input_size'],True,config['sigma'],
+            geometry=config['augmentation'],seed=config['seed'])
+    else:
+        train = LandmarkDataset(partitions['train'],config['input_size'],True,config['sigma'])
     validation = LandmarkDataset(partitions['validation'],config['input_size'],False,config['sigma'])
     positives = sum(float((s['visibility_target']*s['visibility_mask']).sum()) for s in train.samples)
     negatives = sum(float(((1-s['visibility_target'])*s['visibility_mask']).sum()) for s in train.samples)
@@ -395,21 +402,30 @@ def run(config, dataset, output):
         selected_at_utc=datetime.now(timezone.utc).isoformat(),checkpoint_sha256=digest_file(output/'best.pt'),
         training_seconds=time.perf_counter()-started,test_used_for_selection=False,manifest_sha256=fingerprints)
     write_json(output/'selection.json',selection)
-    # Checkpoint is now frozen. The held-out test dataset is constructed for the first time here.
+    # Multi-seed callers defer test until selection across all validation runs.
+    if hasattr(train,'augmentation_stats'):
+        write_json(output/'augmentation_stats.json',train.augmentation_stats)
     predictor = LandmarkPredictor(output/'best.pt',str(device))
     train.augment = False
-    test = LandmarkDataset(partitions['test'],config['input_size'],False,config['sigma'])
-    for name,data in (('train',train),('validation',validation),('test',test)):
+    evaluations = [('train',train),('validation',validation)]
+    if evaluate_test:
+        evaluations.append(('test',LandmarkDataset(partitions['test'],config['input_size'],False,config['sigma'])))
+    for name,data in evaluations:
         metrics,predictions,rows = evaluate(predictor.model,data,device,config,negative_weight)
         save_evaluation(output,name,data,metrics,predictions,rows,prior)
         print(f"Selected checkpoint {name}: mean error={metrics['coordinates']['mean_error_px']:.2f}px, "
             f"NME={metrics['coordinates']['nme_diagonal']:.4f}, PCK@.05={metrics['coordinates']['pck_005']:.3f}",flush=True)
-    write_json(output/'test_evaluation_protocol.json',dict(selection_sha256=digest_file(output/'selection.json'),
-        checkpoint_sha256=digest_file(output/'best.pt'),evaluated_at_utc=datetime.now(timezone.utc).isoformat(),
-        test_manifest_sha256=fingerprints['splits/test.json'],test_evaluations_for_model_selection=0,
-        note='Test predictions produced once after validation selection. No tuning/retraining based on test.'))
+    if evaluate_test:
+        write_json(output/'test_evaluation_protocol.json',dict(selection_sha256=digest_file(output/'selection.json'),
+            checkpoint_sha256=digest_file(output/'best.pt'),evaluated_at_utc=datetime.now(timezone.utc).isoformat(),
+            test_manifest_sha256=fingerprints['splits/test.json'],test_evaluations_for_model_selection=0,
+            note='Test predictions produced once after validation selection. No tuning/retraining based on test.'))
+    else:
+        write_json(output/'deferred_test.json',dict(test_inference_performed=False,
+            reason='Validation-only candidate; caller must freeze cross-run selection before test inference.'))
     plot_history(output,history,best_epoch)
-    unlabeled_demos(output,predictor,all_records)
+    if export_unlabeled:
+        unlabeled_demos(output,predictor,all_records)
     changed = [name for name,sha in before.items() if not (root/name).is_file() or digest_file(root/name)!=sha]
     write_json(output/'preservation.json',dict(checked=len(before),changed=changed))
     if changed:
