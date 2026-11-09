@@ -1,0 +1,3 @@
+# Optional HTTP adapter; core uses the existing CourtVision environment.
+fastapi>=0.115,<1
+uvicorn>=0.30,<1

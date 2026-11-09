@@ -1,0 +1,240 @@
+# CourtVision frontend/backend handoff — API 1.0
+
+The frontend selects a video, obtains a frame, supplies four **named native-pixel** paint corners, reviews the projected overlay, and explicitly confirms it. The backend owns calibration, frame decoding, guarded court tracking, detection, and player projection. No computer-vision implementation is needed in React/Vue.
+
+## Run locally
+
+From the project root, using the existing CourtVision Python environment:
+
+```powershell
+.venv\Scripts\python.exe -m pip install -r requirements-backend.txt
+$env:COURTVISION_PLAYER_WEIGHTS = (Resolve-Path 'notebooks/analytics/yolo11n.pt').Path
+.venv\Scripts\python.exe -m uvicorn courtvision.backend.http_api:create_app --factory --host 127.0.0.1 --port 8000 --workers 1
+```
+
+Only configure weights that already exist and contain a person/player class. Omit `COURTVISION_PLAYER_WEIGHTS` to run registration without a detector or to supply external detections. Weights are **never downloaded**. The tested checkpoint is the local COCO-person YOLO11n, not a basketball-role or player-identity model. An existing `courtvision.core.YOLODetector` can instead be wrapped by `ExistingDetectorAdapter` in Python.
+
+The implementation was tested without changing `.venv`: HTTP dependencies are installed in `outputs/backend_mvp_20261110/runtime`. In this checkout, the already-prepared server command is:
+
+```powershell
+$env:COURTVISION_PLAYER_WEIGHTS = (Resolve-Path 'notebooks/analytics/yolo11n.pt').Path
+outputs\backend_mvp_20261110\runtime\Scripts\python.exe -B -m uvicorn courtvision.backend.http_api:create_app --factory --host 127.0.0.1 --port 8000 --workers 1
+```
+
+This isolated runtime shares the existing numerical libraries through a `.pth` file; recreate/install requirements when moving to another machine. Swagger UI: `http://127.0.0.1:8000/docs`; OpenAPI: `/openapi.json`. CORS permits localhost/127.0.0.1 ports 3000 and 5173. This is a **local single-worker prototype** with in-memory sessions, not an authenticated public service. Use one worker; multiple workers do not share sessions. A public deployment needs authentication, durable job/session storage, quotas, and upload lifecycle management.
+
+## Architecture and reuse
+
+```text
+Frontend / Python caller
+  -> CourtVisionService (sessions, source hashes, confirmation, JSONL results)
+  -> FrameProcessor (consecutive timestamped frames)
+     -> shared RegistrationTracker (same rules as successful baseline)
+     -> local / existing / external detector adapter
+     -> bottom-center footpoint -> valid homography -> unitless coordinates
+```
+
+`courtvision/court_registration_v2/video_tracking.py` contains the extracted original tracker. The research runner imports it too; there are no competing tracker implementations. Its LK forward/backward checks, patch correlation, floor support, RANSAC and reserved-point checks, camera-cut checks, geometric rejection thresholds, and failure latch are unchanged. Detector boxes exclude moving person regions where available. Missing detections are explicitly reported; no static-camera fallback is substituted.
+
+Existing `video_paths`, `shot_chart.inspect_video/read_frame`, `court_registration_v2.core.fit_homography`, and `core.Detection.floor_contact` are reused. Legacy integration notebooks, metric mapping modules, teammate scoring, training gates, and reviewed annotations are not changed. Batch player-identity tracking is not run in this streaming service: its lookahead/backfill behavior is not a frame-by-frame identity contract.
+
+## Public Python interface
+
+```python
+from courtvision.backend import CourtVisionService, BackendError
+
+service = CourtVisionService(player_weights="notebooks/analytics/yolo11n.pt")
+session = service.create_session("IMG_3110.MOV")
+sid = session["session_id"]
+image = service.get_frame(sid, 0, max_width=1280)
+preview = service.preview_calibration(sid, frame_index, four_points, orientation)
+service.confirm_calibration(sid, preview_id=preview["preview_id"],
+                            reviewer="operator", orientation_confirmed=True)
+saved = service.save_calibration(sid)
+run = service.process_video(sid, end_frame=150)  # synchronous; background=True also available
+result = service.get_frame_results(sid, 150)
+service.close()  # waits for the current job
+```
+
+All operations return JSON-compatible dictionaries. `get_session(sid)` supplies progress. `BackendError.response()` provides the same error body as HTTP. `load_calibration(sid, calibration_id)` returns a **new preview** and requires confirmation again. The saved record may be loaded into a new session after restarting the server.
+
+## HTTP endpoints
+
+| Method / route | Action |
+|---|---|
+| `GET /health` | Service readiness, not registration validity |
+| `POST /videos?filename=game.MOV` | Raw binary upload; returns `video_source` token |
+| `POST /sessions` | Select a local filename or upload token; inspect metadata/hash |
+| `GET /sessions/{sid}` | Video metadata, calibration state, job progress |
+| `GET /sessions/{sid}/frames/{frame}` | JPEG/base64 frame plus native/display dimensions |
+| `POST /sessions/{sid}/calibration/preview` | Validate corners and return paint overlay |
+| `POST /sessions/{sid}/calibration/confirm` | Activate exactly the current preview |
+| `POST /sessions/{sid}/process` | Queue processing; HTTP 202 |
+| `GET /sessions/{sid}/results/{frame}` | Current run's per-frame registration/player result |
+| `POST /sessions/{sid}/calibrations` | Save immutable confirmed calibration |
+| `POST /sessions/{sid}/calibrations/{id}/load` | Validate source identity; return new preview |
+| `GET /schemas/frame-result` | Versioned JSON Schema for results |
+
+### Video input and frame display
+
+Select one project video:
+
+```json
+{"video_source": "IMG_3110.MOV"}
+```
+
+Bare filenames resolve in `data/videos`, independently of the shell working directory. HTTP paths are confined to the configured video root and backend upload directory. The Python service also accepts explicit absolute paths for authorized local inputs. Existing project scope exclusions are respected.
+
+Alternatively `POST /videos?filename=game.mp4` with the file itself as the request body and `Content-Type: application/octet-stream`. The response includes `video_source: "uploads/<unique>_game.mp4"`; submit that token to `/sessions`. Uploads stream to disk with an 8 GiB default limit (configurable in `create_app`). Upload receipt does not prove video validity; session creation checks decoding. Failed/interrupted uploads remain `.part` files and are not usable as videos. No existing video is overwritten or deleted.
+
+Session metadata includes `video_sha256`, `width`, `height`, `fps`, `total_frames` and `filename`. Frame responses include `timestamp_seconds`, `source_sha256` and `image`:
+
+```json
+{
+  "mime_type": "image/jpeg", "base64": "...",
+  "width": 1280, "height": 720,
+  "original_width": 3840, "original_height": 2160,
+  "display_to_original": {"scale_x": 3.0, "scale_y": 3.0, "offset_x": 0, "offset_y": 0}
+}
+```
+
+Display `data:image/jpeg;base64,<base64>`. The backend does not add padding. If CSS uses `object-fit: contain`, first remove the CSS letterbox offsets and convert the click to the encoded image grid. Coordinates refer to **pixel centers**:
+
+```javascript
+// e.offsetX/Y here must be relative to the whole canvas, not a nested element.
+// contentLeft/Top and contentWidth/Height describe the rendered IMAGE rectangle.
+const encodedX = (e.offsetX - contentLeft) * image.width / contentWidth - 0.5;
+const encodedY = (e.offsetY - contentTop) * image.height / contentHeight - 0.5;
+const nativeX = (encodedX + 0.5) * image.original_width / image.width - 0.5;
+const nativeY = (encodedY + 0.5) * image.original_height / image.height - 0.5;
+```
+
+Reject clicks in CSS padding or outside `[0,width-1] × [0,height-1]`. Keep floating-point coordinates. Do not scale twice or submit screen/window coordinates. To draw a returned native point on the CSS image rectangle, use `contentLeft + (nativeX + 0.5) * contentWidth / original_width` (and similarly for y).
+
+### Four named corners, preview, confirmation
+
+Example **synthetic 320×240 fixture**; these are not coordinates to reuse on another video:
+
+```json
+{
+  "frame_index": 0,
+  "four_points": {
+    "paint_baseline.side_0": {"x": 80, "y": 65, "visibility": "visible"},
+    "paint_baseline.side_1": {"x": 240, "y": 65, "visibility": "visible"},
+    "paint_freethrow.side_0": {"x": 80, "y": 170, "visibility": "visible"},
+    "paint_freethrow.side_1": {"x": 240, "y": 170, "visibility": "visible"}
+  },
+  "orientation": {
+    "visible_end": "end_0",
+    "end_anchor": "blue padded basket",
+    "side_0_anchor": "wall side",
+    "side_1_anchor": "entrance side"
+  }
+}
+```
+
+Dictionary order is irrelevant. `side_0/side_1` are physical venue sides, not screen left/right. Baseline is the end line behind the basket; free throw is the opposite end of the paint. Use the established v2 marking-edge convention when selecting corners. All four must be visible and independently selectable; choose another frame if a corner is hidden. Backend checks bounds, uniqueness, convex/nondegenerate semantic ordering, spatial support and homography validity. These checks **cannot establish physical identity from pixels**: the operator must check the overlay and anchors.
+
+The preview response contains `preview_id`, `overlay_image`, native `overlay_polylines`, `geometry`, `orientation`, `coordinate_system`, and `confirmation_required: true`. Its outline is only the locally calibrated paint, not an invented FIBA/NBA full court. Four fitted residuals are not independent accuracy evidence.
+
+Confirm with:
+
+```json
+{"preview_id":"p_<returned identifier>","reviewer":"operator","orientation_confirmed":true}
+```
+
+Changing a preview invalidates the previous preview token. Loading or creating a new preview disables processing until confirmed. Physical orientation must stay identical within a session; a genuinely different basket end needs a new session.
+
+### Processing and progress
+
+```json
+{"end_frame":150}
+```
+
+`end_frame` is inclusive. Omit it to process through the video's last frame. Processing starts at the **confirmed reference frame**, which can be any suitable frame. An earlier prefix is explicitly reported as unprocessed; backward tracking is not implemented. No silent frame cap. The demo CLI's 150-frame cap is only a deliberate short integration fixture.
+
+Poll `GET /sessions/{sid}` for `processing.status`, `requested_range`, `processed_frames`, `last_processed_frame`, accepted/rejected counts, `error`, and `run_id`. HTTP processing runs in a single background queue. Results are streamed to JSONL, with a per-frame offset index; video images are not accumulated in memory. Uploaded external detection dictionaries are held in memory, so prefer the detector adapter for long recordings. Source hashing can take time before the job is accepted. Changing calibration while processing returns `session_busy`.
+
+Run states: `not_started`, `queued`, `processing`, `completed`, `reinitialization_required`, `failed`. `completed` means the requested inclusive range was processed, not that every detection mapped successfully. A shorter previous run is never reused to satisfy a longer request. A new run starts from the confirmed anchor and produces new artifacts.
+
+On registration rejection, the failing frame is saved with **null homographies and null player coordinates**; processing stops. Pick a suitable new frame, preview fresh named points, confirm, and start a new run. Do not retain previous player dots as current positions. Previously saved run artifacts remain on disk; the session's result endpoint always refers to its current run.
+
+### External detections and per-frame results
+
+The optional processing body accepts native-pixel boxes keyed by absolute frame index:
+
+```json
+{"end_frame":0,"external_detections":{"0":[
+  {"xyxy":[140,85,180,117.5],"confidence":0.9,"player_id":"track_7"}
+]},"detection_source":"external"}
+```
+
+Use `detection_source: "fixture"` for artificial demonstration boxes. `player_id` can be omitted/null. IDs are passed through, never generated from detection order. An explicit empty list means the detector observed no people; a missing frame key means detections are unavailable for that frame. Supplying external detections disables local inference for that run. Native `xyxy` boxes must be finite, in bounds and nondegenerate; confidence is in `[0,1]`.
+
+Example result excerpt for that synthetic calibration:
+
+```json
+{
+  "schema_version":"1.0", "frame_index":0, "timestamp_seconds":0.0,
+  "registration":{"status":"initialized","valid":true,"reinitialization_required":false},
+  "detection":{"status":"available","source":"external"},
+  "players":[{
+    "player_id":"track_7", "identity_status":"externally_supplied", "confidence":0.9,
+    "xyxy":[140,85,180,117.5], "footpoint":[160,117.5], "court_xy":[0.5,0.5],
+    "mapping_status":"mapped", "reasons":[], "source":"external",
+    "uncertainty":{"method":"bounding_box_bottom_center","calibrated_probability":false}
+  }]
+}
+```
+
+This is an excerpt; complete results also include source/run/calibration IDs, coordinate metadata, both homographies, ordered paint corners, tracker quality evidence and uncertainty details. Full examples are in `outputs/backend_mvp_20261110/demo/frame_000000.json`; the authoritative schema is `/schemas/frame-result`.
+
+Registration states are `initialized`, `accepted`, `rejected`, `reinitialization_required`. Quality residuals and FB errors are in the **tracking grid** (up to 1280 pixels wide), while boxes, footpoints and projected corners are native pixels. Matrices in frame results map native pixels ↔ local coordinates. Quality evidence is not a calibrated confidence probability.
+
+Detection states: `available`, `detector_unavailable`, `detector_error`. Unavailable/failed detectors return no fabricated players and warn that person exclusion was unavailable. Generic person detection can include spectators; mapping checks are not a semantic player classifier.
+
+Mapping states: `mapped` (inside paint), `mapped_extrapolated` (outside paint but within restricted floor support), `rejected` (`court_xy: null`). Rejections include `invalid_detection`, `low_detection_confidence`, `footpoint_clipped`, `registration_unavailable`, `invalid_homography`, `unstable_projection`, `outside_local_support`. The bbox bottom-center estimates floor contact; jumping, occlusion or poor boxes can shift it. A ±2 native-pixel perturbation sensitivity is reported; excessive sensitivity is rejected. This is not a statistical uncertainty estimate.
+
+## Coordinate system and persistence
+
+`local_paint_unit_v1` has no metric units:
+
+| Physical landmark | `(u,v)` |
+|---|---|
+| `paint_baseline.side_0` | `(0,0)` |
+| `paint_baseline.side_1` | `(1,0)` |
+| `paint_freethrow.side_0` | `(0,1)` |
+| `paint_freethrow.side_1` | `(1,1)` |
+
+`u` increases from physical side_0 to side_1; `v` increases from baseline toward free throw. This is a local projective reference, **not measured court proportions, metres, distance, speed, or a calibrated full-court location**. Plot a labeled unit rectangle. Mapping support is `u∈[-0.45,1.45], v∈[0,1.8]`; outside-paint results are explicitly extrapolated. Do not clamp them into the paint or hide their warning. No NBA/FIBA dimension assumption is made.
+
+Storage defaults to `outputs/backend_sessions`; override with `COURTVISION_BACKEND_STORAGE`. Each confirmed calibration records named native points, source SHA-256, FPS, native grid, total frames, reference index and decoded-frame hash, physical anchors, reviewer, timestamps and coordinate metadata. Saving creates an immutable calibration-ID JSON. Loading requires exact source identity/grid and matching recomputed geometry, then a fresh preview/confirmation. Similar filenames and old frame counts cannot satisfy these checks. Historical outputs remain inspectable on disk, but sessions/jobs are not restored after process restart.
+
+Errors use `{"schema_version":"1.0","error":{"code":"...","message":"...","details":{}}}`. HTTP 400: invalid video/calibration/orientation/frame/request; 403: disallowed source path; 404: unknown session/calibration; 409: source mismatch/change, stale preview, confirmation needed, session busy, or frame not processed; 413: upload size limit; 422: request schema failure. Processing-time errors appear in the job's `error` field. UI should display the reason and request correction/reinitialization, not invent coordinates.
+
+## Handoff sequence and verification
+
+1. Add a video selector or upload control and call `/sessions`.
+2. Fetch a frame, provide four named tools and physical end/side fields; use native coordinate conversion above.
+3. Call preview; show returned overlay and explicit confirm/reviewer control.
+4. Confirm, start processing, poll progress, fetch results for video playback.
+5. Render only non-null `court_xy`; distinguish extrapolation and unavailable IDs. On failure, stop current mapping and offer a new calibration frame.
+6. Offer save/load calibration; loading always shows a new confirmation preview.
+
+Backend-only demo (choose a new output folder on each run):
+
+```powershell
+.venv\Scripts\python.exe -B tools\run_backend_demo.py --video IMG_3110.MOV --end-frame 150 --weights notebooks\analytics\yolo11n.pt --output outputs\backend_demo_new
+```
+
+The existing reviewed Court A anchor is an explicitly labeled fixture, not automatic calibration. No later annotation is used during tracking. Outputs: `court_players_demo.mp4`, `contact_sheet.jpg`, frame overlays, calibration preview, native frame results JSONL, request examples, saved calibration, schema and summary. The original baseline's independent frame-60/150 accuracy remains separate from these integration results.
+
+Tests (optional API dependencies plus existing `jsonschema`/`httpx` required for HTTP coverage):
+
+```powershell
+outputs\backend_mvp_20261110\runtime\Scripts\python.exe -B -m unittest tests.test_backend_mvp tests.court_registration_v2.test_research_registration -v
+```
+
+Without HTTP dependencies, the two HTTP tests are explicitly skipped; the core service remains usable. New test videos are generated synthetic fixtures. Tests exercise named-order independence, native scaling, visibility/geometry validation, confirmation, hash-safe persistence, tracking failure/reinitialization, detection adapters, invalid projections and HTTP round trips.
+
+For a future camera source, `FrameProcessor(confirmed_calibration, detector).process_frame(frame_index, timestamp_seconds, native_bgr_frame)` exposes the same core logic. A source adapter must establish source identity/calibration, then deliver consecutive indices, strictly increasing timestamps and fixed native dimensions. A dropped index, changed resolution, or registration failure latches reinitialization. **Live acquisition, latency and recovery have not been validated.**

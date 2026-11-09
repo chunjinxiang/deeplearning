@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-11-09",
+  "reviewer": "Codex evidence review; no claim of a rights-holder authorization",
+  "scope": "Locked eight-training / three-validation Phase 4B selection; no held-out material inspected",
+  "conclusions": {
+    "test1_asset_provenance_and_standard_license": "PASS",
+    "test1_intended_ML_usage_clearance": "UNVERIFIED",
+    "test5_asset_specific_license": "UNVERIFIED",
+    "test5_intended_ML_usage_clearance": "UNVERIFIED",
+    "physical_court_separation_A_test1_test5": "PASS",
+    "official_multi_court_training": "FAIL"
+  },
+  "official_sources": [
+    {
+      "url": "https://www.pexels.com/terms-of-service/",
+      "page_updated": "2026-10-20",
+      "sections": ["5", "7A", "8"],
+      "finding": "Section 5 grants broad download/use/copy/modify rights, subject to restrictions. Section 8 prohibits unauthorized mining, extraction, scraping, automated collection and bulk copying, including for ML. Section 7A covers Pexels and specifically authorized partners; it is not an authorization for this project."
+    },
+    {
+      "url": "https://help.pexels.com/hc/en-us/articles/900005880463-What-are-the-Terms-and-Conditions",
+      "page_updated": "2026-10-28",
+      "finding": "API guidance expressly addresses collecting content at scale for ML training, evaluation or dataset development without permission. It does not explicitly settle this project's small, individually downloaded local-asset use."
+    },
+    {
+      "url": "https://help.pexels.com/hc/en-us/articles/27292485713945-AI-and-ML-FAQ",
+      "page_updated": "2026-11-04",
+      "finding": "Contributor/Canva AI-program guidance and opt-out; not evidence of end-user permission for this experiment."
+    }
+  ],
+  "interpretation": "A scraping or bulk-collection restriction is not automatically a blanket prohibition on every ML use of an individually downloaded file. No categorical prohibition on all local manual-download ML uses was established. However, the scope of extraction/mining relative to the general license remains unresolved for the requested use. UNVERIFIED means inconclusive, not proven prohibited. Private educational purpose alone is not authorization.",
+  "test1": {
+    "recording_id": "test1.mp4",
+    "court_group_id": "provisional_pexels_5192155_court",
+    "asset_id": "5192155",
+    "source_url": "https://videos.pexels.com/video-files/5192155/5192155-uhd_3840_2160_30fps.mp4",
+    "asset_page": "https://www.pexels.com/video/a-man-playing-basketball-in-a-court-5192155/",
+    "asset_page_access": "PASS",
+    "creator": "Pavel Danilyuk",
+    "page_date": "2020-08-25; publication/page date, not verified capture date",
+    "standard_license_evidence": "Official asset page links to the free Pexels License; 3840x2160, 29.97 fps, six-second outdoor drone clip.",
+    "usage_status": "unverified",
+    "permission_evidence": null
+  },
+  "test5": {
+    "recording_id": "test5.mp4",
+    "court_group_id": "provisional_pexels_18884168_court",
+    "asset_id": "18884168",
+    "source_url": "https://videos.pexels.com/video-files/18884168/18884168-hd_1920_1080_60fps.mp4",
+    "source_evidence": "Existing local download-origin metadata and video hash records, not a newly verified item license",
+    "attempted_official_page": "https://www.pexels.com/video/18884168/",
+    "asset_page_access": "UNVERIFIED: page could not be retrieved; search did not locate a verified matching page",
+    "asset_page": null,
+    "creator": null,
+    "usage_status": "unverified",
+    "permission_evidence": null,
+    "limitation": "An inaccessible page does not prove removal or infringement. A Pexels CDN URL alone does not settle asset-specific rights or uploader authority."
+  },
+  "physical_court_review": {
+    "decision": "PASS",
+    "basis": "Source-recording hashes and existing native-frame/preview evidence; distinct physical playing courts rather than exact addresses",
+    "evidence_image": "outputs/court_registration_v2/phase4b_selection_lock_20261109/physical_court_evidence.jpg",
+    "source_hash_checks": "outputs/court_registration_v2/phase4b_selection_lock_20261109/source_identity_checks.json",
+    "court_A": "Covered recreational multi-sport surface, permanent concrete roof beams/columns, open residential surroundings; user-attested same physical court across its recordings.",
+    "test1": "Open red outdoor playing surface, blue perimeter fence, grass and simple pole baskets; official source metadata corroborates outdoor drone capture.",
+    "test5": "Enclosed spectator arena, hardwood and red paint, tiered seating and professional basket support; distinct structure and court setting from Court A and test1.",
+    "conclusion_scope": "These fixed structural differences and separate source records are sufficient to group the three selected playing courts separately for this experiment. Existing group IDs retained. No precise address, capture date, venue name, NBA/FIBA dimensions, or statistical independence guarantee is inferred.",
+    "supersedes": "Earlier unresolved physical-independence notes in Phase 4B reports; those historical artifacts remain unchanged. Exact addresses are not a readiness requirement."
+  },
+  "minimum_unresolved_evidence": [
+    "A source-specific license/official clarification or authorization establishing that the intended local keypoint-training use of asset 5192155 is covered, resolving the extraction/mining scope.",
+    "Verified asset-specific provenance/license for asset 18884168, plus coverage for local model evaluation; alternatively equivalent authorization from the relevant rights holder."
+  ],
+  "permitted_fallback": "Court A-only augmented diagnostic under existing recorded user attestation; no test1/test5 training or model evaluation",
+  "court_standard": "unknown",
+  "dimensions_m": null,
+  "official_gate_code_changed": false,
+  "private_frames_uploaded": false,
+  "held_out_data_accessed": false
+}

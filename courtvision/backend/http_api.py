@@ -1,0 +1,182 @@
+"""Optional localhost HTTP adapter. Computer vision remains in CourtVisionService.
+
+Run with uvicorn courtvision.backend.http_api:create_app --factory --host 127.0.0.1.
+This single-process development server is not an authenticated production service.
+"""
+from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import Literal
+import os
+import re
+import uuid
+
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt
+
+from courtvision.video_paths import get_project_root, VIDEO_SUFFIXES
+from .contracts import BackendError, FRAME_RESULT_SCHEMA, VERSION
+from .service import CourtVisionService
+
+
+class InputModel(BaseModel):
+    model_config = ConfigDict(extra='forbid', allow_inf_nan=False)
+
+
+class SessionRequest(InputModel):
+    video_source: str
+
+
+class Point(InputModel):
+    x: float = Field(strict=True)
+    y: float = Field(strict=True)
+    visibility: Literal['visible']
+
+
+class Orientation(InputModel):
+    visible_end: Literal['end_0', 'end_1']
+    end_anchor: str
+    side_0_anchor: str
+    side_1_anchor: str
+
+
+class PreviewRequest(InputModel):
+    frame_index: StrictInt = Field(ge=0)
+    four_points: dict[str, Point]
+    orientation: Orientation
+    max_width: StrictInt = Field(default=1280, ge=32, le=8192)
+
+
+class ConfirmationRequest(InputModel):
+    preview_id: str
+    reviewer: str
+    orientation_confirmed: StrictBool
+
+
+class ProcessRequest(InputModel):
+    end_frame: StrictInt | None = Field(default=None, ge=0)
+    external_detections: dict[str, list[dict]] | None = None
+    detection_source: Literal['external', 'fixture'] = 'external'
+
+
+def create_app(service=None, *, allowed_video_roots=None, upload_limit_bytes=8 * 1024**3):
+    """Factory; tests/embedding can inject a service and permitted filesystem roots."""
+    own_service = service is None
+    service = service or CourtVisionService(
+        os.environ.get('COURTVISION_BACKEND_STORAGE'),
+        player_weights=os.environ.get('COURTVISION_PLAYER_WEIGHTS'))
+    uploads = service.storage / 'uploads'
+    uploads.mkdir(exist_ok=True)
+    roots = [Path(p).resolve() for p in
+             (allowed_video_roots or [get_project_root() / 'data/videos'])]
+    roots.append(uploads.resolve())
+
+    @asynccontextmanager
+    async def lifespan(app):
+        yield
+        if own_service:
+            service.close()
+
+    app = FastAPI(title='CourtVision Registration Backend', version=VERSION, lifespan=lifespan)
+    app.state.service = service
+    app.add_middleware(CORSMiddleware, allow_origins=['http://localhost:3000',
+        'http://localhost:5173', 'http://127.0.0.1:3000', 'http://127.0.0.1:5173'],
+        allow_methods=['GET', 'POST'], allow_headers=['Content-Type'])
+
+    @app.exception_handler(BackendError)
+    async def backend_error(request, exc):
+        return JSONResponse(status_code=exc.status, content=exc.response())
+
+    @app.exception_handler(RequestValidationError)
+    async def input_error(request, exc):
+        # Do not echo entire uploaded payloads or non-JSON exception contexts.
+        details = [{'location': list(e['loc']), 'message': e['msg']} for e in exc.errors()]
+        return JSONResponse(status_code=422, content=BackendError(
+            'invalid_request', 'Request does not match the API schema.', details={'fields': details}).response())
+
+    def resolve_http_source(value):
+        if not isinstance(value, str) or not value.strip():
+            raise BackendError('invalid_video', 'Select a filename or upload token.')
+        if value.startswith('uploads/'):
+            candidate = service.storage / value
+        elif Path(value).is_absolute():
+            candidate = Path(value)
+        elif len(Path(value).parts) == 1:
+            candidate = roots[0] / value
+        else:
+            candidate = get_project_root() / value
+        candidate = candidate.resolve()
+        if not any(candidate.is_relative_to(root) for root in roots):
+            raise BackendError('source_not_allowed', 'HTTP video inputs must be inside a configured video root or uploads.', status=403)
+        return candidate
+
+    @app.get('/health')
+    def health():
+        return {'schema_version': VERSION, 'status': 'ok', 'mode': 'local_single_worker'}
+
+    @app.get('/schemas/frame-result')
+    def frame_schema():
+        return FRAME_RESULT_SCHEMA
+
+    @app.post('/videos', status_code=201)
+    async def upload_video(request: Request, filename: str):
+        # Raw binary body avoids buffering entire videos and multipart dependencies.
+        if Path(filename).name != filename or not re.fullmatch(r'[A-Za-z0-9 _().-]+', filename):
+            raise BackendError('invalid_video', 'Provide a simple video filename without directories.')
+        if Path(filename).suffix.casefold() not in VIDEO_SUFFIXES:
+            raise BackendError('invalid_video', 'Unsupported video extension.')
+        final = uploads / (uuid.uuid4().hex + '_' + filename)
+        partial = final.with_name(final.name + '.part')
+        count = 0
+        with partial.open('xb') as stream:
+            async for chunk in request.stream():
+                count += len(chunk)
+                if count > upload_limit_bytes:
+                    raise BackendError('upload_too_large', 'Upload exceeds the configured byte limit.', status=413)
+                stream.write(chunk)
+        if not count:
+            raise BackendError('invalid_video', 'The uploaded body is empty.')
+        # Unique names and exclusive creation preserve every existing file.
+        partial.rename(final)
+        return {'schema_version': VERSION, 'video_source': 'uploads/' + final.name,
+                'bytes': count, 'status': 'uploaded_not_yet_validated'}
+
+    @app.post('/sessions', status_code=201)
+    def create_session(body: SessionRequest):
+        return service.create_session(resolve_http_source(body.video_source))
+
+    @app.get('/sessions/{session_id}')
+    def session_status(session_id: str):
+        return service.get_session(session_id)
+
+    @app.get('/sessions/{session_id}/frames/{frame_index}')
+    def get_frame(session_id: str, frame_index: int, max_width: int = 1280):
+        return service.get_frame(session_id, frame_index, max_width=max_width)
+
+    @app.post('/sessions/{session_id}/calibration/preview')
+    def preview(session_id: str, body: PreviewRequest):
+        return service.preview_calibration(session_id, **body.model_dump())
+
+    @app.post('/sessions/{session_id}/calibration/confirm')
+    def confirm(session_id: str, body: ConfirmationRequest):
+        return service.confirm_calibration(session_id, **body.model_dump())
+
+    @app.post('/sessions/{session_id}/process', status_code=202)
+    def process(session_id: str, body: ProcessRequest):
+        return service.process_video(session_id, **body.model_dump(), background=True)
+
+    @app.get('/sessions/{session_id}/results/{frame_index}')
+    def results(session_id: str, frame_index: int):
+        return service.get_frame_results(session_id, frame_index)
+
+    @app.post('/sessions/{session_id}/calibrations')
+    def save(session_id: str):
+        return service.save_calibration(session_id)
+
+    @app.post('/sessions/{session_id}/calibrations/{calibration_id}/load')
+    def load(session_id: str, calibration_id: str):
+        return service.load_calibration(session_id, calibration_id)
+
+    return app

@@ -19,10 +19,10 @@
       "recording_id": "test1.mp4",
       "source_sha256": "0376be665efb3ce630db46c6b411a80ae64d39988a95cc88dc74e108e3dbcbd9",
       "split": "train",
-      "identity_confirmed": false,
+      "identity_confirmed": true,
       "physical_aliases": [],
       "usage_status": "unverified",
-      "usage_evidence": null,
+      "usage_evidence": "data/court_registration_v2/provenance/phase4b_source_review_20261109.json",
       "source_path": "data/videos/test1.mp4",
       "source_url": "https://videos.pexels.com/video-files/5192155/5192155-uhd_3840_2160_30fps.mp4",
       "provenance": {
@@ -52,12 +52,16 @@
           "https://help.pexels.com/hc/en-us/articles/27292485713945-AI-and-ML-FAQ"
         ],
         "user_source_urls_or_permission_received": true,
-        "user_statement": "User downloaded from respective platforms; exact physical venues unknown; no explicit AI training/evaluation permission obtained."
+        "user_statement": "User downloaded from respective platforms; exact physical venues unknown; no explicit AI training/evaluation permission obtained.",
+        "usage_review_evidence": "data/court_registration_v2/provenance/phase4b_source_review_20261109.json",
+        "usage_review_conclusion": "UNVERIFIED; no categorical ban on individually downloaded local ML use established, but intended usage clearance not resolved"
       },
       "court_standard": "unknown",
       "dimensions_m": null,
       "appearance": "outdoor red surface, aerial moving view",
-      "identity_note": "Appearance suggests distinct scene but does not prove independent physical venue; group/aliases require review"
+      "identity_note": "Reviewed distinct playing court based on source records and fixed structural features. Venue name/address and physical dimensions remain unknown.",
+      "identity_evidence": "data/court_registration_v2/provenance/phase4b_source_review_20261109.json",
+      "identity_review_date": "2026-11-09"
     },
     {
       "court_group_id": "provisional_mixkit_44444_court",
@@ -188,24 +192,29 @@
       "recording_id": "test5.mp4",
       "source_sha256": "aafcaf3bc22417566d00e646bf05f9e7f0847faab004fbba960a1702463149d3",
       "split": "validation",
-      "identity_confirmed": false,
+      "identity_confirmed": true,
       "physical_aliases": [],
       "usage_status": "unverified",
-      "usage_evidence": null,
+      "usage_evidence": "data/court_registration_v2/provenance/phase4b_source_review_20261109.json",
       "source_path": "data/videos/test5.mp4",
       "source_url": "https://videos.pexels.com/video-files/18884168/18884168-hd_1920_1080_60fps.mp4",
       "provenance": {
         "provider": "Pexels",
         "source_asset_page_url": null,
         "venue_name": null,
-        "authorization": "unverified"
+        "authorization": "unverified",
+        "usage_review_evidence": "data/court_registration_v2/provenance/phase4b_source_review_20261109.json",
+        "usage_review_conclusion": "UNVERIFIED; no categorical ban on individually downloaded local ML use established, but intended usage clearance not resolved",
+        "asset_id": "18884168"
       },
       "court_standard": "unknown",
       "dimensions_m": null,
       "appearance": "professional-game crowd, red paint, NBA-consistent features",
-      "identity_note": "Appearance suggests distinct scene but does not prove independent physical venue; group/aliases require review",
+      "identity_note": "Reviewed distinct playing court based on source records and fixed structural features. Venue name/address and physical dimensions remain unknown.",
       "previous_split": "train",
-      "reason": "Provisional color validation court; physical independence remains unverified. No same-court images in training."
+      "reason": "Validation court physically separate from Court A/test1 on reviewed evidence; usage clearance remains unverified.",
+      "identity_evidence": "data/court_registration_v2/provenance/phase4b_source_review_20261109.json",
+      "identity_review_date": "2026-11-09"
     }
   ],
   "images": [
