@@ -8,9 +8,11 @@
       "physical_aliases": [
         "new_collection_same_physical_court"
       ],
-      "usage_status": "unverified",
-      "usage_evidence": null,
-      "reason": "Court A: five reviewed same-venue images; no invented permission declaration"
+      "usage_status": "cleared",
+      "usage_evidence": "data/court_registration_v2/provenance/court_a_user_attestation_20261109.json",
+      "reason": "Court A: five reviewed same-venue images. User-attested provenance/experiment authorization reviewed on 2026-11-09; no broader license inferred.",
+      "usage_scope": "User-authorized private university CourtVision v2 model-development experiments using Court A footage",
+      "usage_review_basis": "User-attested self-recorded footage and explicit instruction to run Court A model diagnostics; source/video/frame identities checked."
     },
     {
       "court_group_id": "provisional_pexels_5192155_court",

@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-11-09",
+  "court_group_id": "local_court_recordings_unverified",
+  "review_status": "reviewed",
+  "review_method": "User attestation plus automated local provenance verification",
+  "user_statement": "Court A consists of our original self-recorded basketball court footage.",
+  "user_authorization": "Run a separate diagnostic experiment using eligible reviewed Court A images only.",
+  "evidence_source": "Current user request in the CourtVision project session",
+  "usage_status": "cleared",
+  "usage_scope": "User-authorized private university CourtVision v2 model-development experiments using Court A footage",
+  "ownership_evidence": "User explicitly identifies Court A footage as original self-recorded footage; no independent legal certification is asserted.",
+  "source_checks": [
+    {
+      "recording_id": "IMG_3110.MOV",
+      "path": "data/videos/IMG_3110.MOV",
+      "bytes": 1907796842,
+      "sha256": "9d5cefded6059f305db22fc9f94e9ac706e7778f3e2efd6a6db5fa1c9dde12c2",
+      "expected_sha256": "9d5cefded6059f305db22fc9f94e9ac706e7778f3e2efd6a6db5fa1c9dde12c2",
+      "match": true
+    },
+    {
+      "recording_id": "all(angle2) (2).MOV",
+      "path": "data/videos/all(angle2) (2).MOV",
+      "bytes": 1629875723,
+      "sha256": "f45d65c83f9eff080e70d7a47bb00a8f7cd9a33837d19063b6ba7d8eecf3c359",
+      "expected_sha256": "f45d65c83f9eff080e70d7a47bb00a8f7cd9a33837d19063b6ba7d8eecf3c359",
+      "match": true
+    },
+    {
+      "recording_id": "random.MOV",
+      "path": "data/videos/random.MOV",
+      "bytes": 144603276,
+      "sha256": "86d84d4845067475dcdb1f892eb9ba88ed5328abe38f6fdde742cafec1ebbe23",
+      "expected_sha256": "86d84d4845067475dcdb1f892eb9ba88ed5328abe38f6fdde742cafec1ebbe23",
+      "match": true
+    }
+  ],
+  "frame_checks": [
+    {
+      "image_id": "img_7e6dd54e9e1526bb877c",
+      "frame_index": 0,
+      "shape_matches": true,
+      "decoded_shape": [
+        2160,
+        3840,
+        3
+      ],
+      "saved_shape": [
+        2160,
+        3840,
+        3
+      ],
+      "mean_absolute_pixel_difference": 0.0,
+      "max_absolute_pixel_difference": 0.0,
+      "exact_pixel_match": true
+    },
+    {
+      "image_id": "phase3a_img3110_f000060",
+      "frame_index": 60,
+      "shape_matches": true,
+      "decoded_shape": [
+        2160,
+        3840,
+        3
+      ],
+      "saved_shape": [
+        2160,
+        3840,
+        3
+      ],
+      "mean_absolute_pixel_difference": 0.0,
+      "max_absolute_pixel_difference": 0.0,
+      "exact_pixel_match": true
+    },
+    {
+      "image_id": "phase3a_img3110_f000150",
+      "frame_index": 150,
+      "shape_matches": true,
+      "decoded_shape": [
+        2160,
+        3840,
+        3
+      ],
+      "saved_shape": [
+        2160,
+        3840,
+        3
+      ],
+      "mean_absolute_pixel_difference": 0.0,
+      "max_absolute_pixel_difference": 0.0,
+      "exact_pixel_match": true
+    },
+    {
+      "image_id": "phase3a_all_angle2_2_f037588",
+      "frame_index": 37588,
+      "shape_matches": true,
+      "decoded_shape": [
+        1080,
+        1920,
+        3
+      ],
+      "saved_shape": [
+        1080,
+        1920,
+        3
+      ],
+      "mean_absolute_pixel_difference": 0.0,
+      "max_absolute_pixel_difference": 0.0,
+      "exact_pixel_match": true
+    },
+    {
+      "image_id": "phase3a_random_f000666",
+      "frame_index": 666,
+      "shape_matches": true,
+      "decoded_shape": [
+        1080,
+        1920,
+        3
+      ],
+      "saved_shape": [
+        1080,
+        1920,
+        3
+      ],
+      "mean_absolute_pixel_difference": 0.0,
+      "max_absolute_pixel_difference": 0.0,
+      "exact_pixel_match": true
+    }
+  ],
+  "reviewed_images": [
+    {
+      "image_id": "img_7e6dd54e9e1526bb877c",
+      "recording_id": "IMG_3110.MOV",
+      "frame_index": 0,
+      "image_path": "data/court_landmark_training/expanded75_20261108/images/img_7e6dd54e9e1526bb877c.png",
+      "image_sha256": "4452a7c2c78cd4cf2842be9fb075820a2a7da95569db2de92276354bfd3fe56a",
+      "annotation_path": "data\\court_registration_v2\\annotations\\img_7e6dd54e9e1526bb877c.json",
+      "annotation_sha256": "0dc77ff99c38aa27ea23d0f8d60d315ae7d1cbde11d0c0d6a68788adb047cb9c",
+      "reviewer": "xc",
+      "orientation_confirmed": true
+    },
+    {
+      "image_id": "phase3a_all_angle2_2_f037588",
+      "recording_id": "all(angle2) (2).MOV",
+      "frame_index": 37588,
+      "image_path": "data/court_landmark_training/expanded75_20261108/images/01_all_angle2_2_f0037588.png",
+      "image_sha256": "fd85a6981e9c8ef26947729f2a00f8ee22ce8f934ed526cfef25f8e116f8e59e",
+      "annotation_path": "data\\court_registration_v2\\annotations\\phase3a_all_angle2_2_f037588.json",
+      "annotation_sha256": "d03f781373568c0ff4481d16819cfaf0fe28565bf7a89d78c042c81624e48343",
+      "reviewer": "xc",
+      "orientation_confirmed": true
+    },
+    {
+      "image_id": "phase3a_img3110_f000060",
+      "recording_id": "IMG_3110.MOV",
+      "frame_index": 60,
+      "image_path": "data/court_registration_v2/batches/phase3a_20261108/images/IMG_3110_f000060.png",
+      "image_sha256": "d614e62ce0357b276c3054720c19560f02625246273de2fdd827ed591dc5688a",
+      "annotation_path": "data\\court_registration_v2\\annotations\\phase3a_img3110_f000060.json",
+      "annotation_sha256": "e7827faee856c3ad42ccd7c6803f6df7732e40950968a56a442b6ee3ec8e1605",
+      "reviewer": "xc",
+      "orientation_confirmed": true
+    },
+    {
+      "image_id": "phase3a_img3110_f000150",
+      "recording_id": "IMG_3110.MOV",
+      "frame_index": 150,
+      "image_path": "data/court_registration_v2/batches/phase3a_20261108/images/IMG_3110_f000150.png",
+      "image_sha256": "6999b6607456b2586d4ff5ac2ed8dddd280a8710e68dfecc96552f49ebfe2ab0",
+      "annotation_path": "data\\court_registration_v2\\annotations\\phase3a_img3110_f000150.json",
+      "annotation_sha256": "00d542754eebc16153281d0866b2e6c606720bd39fc11243111ce215e90c9c30",
+      "reviewer": "xc",
+      "orientation_confirmed": true
+    },
+    {
+      "image_id": "phase3a_random_f000666",
+      "recording_id": "random.MOV",
+      "frame_index": 666,
+      "image_path": "data/court_landmark_training/expanded75_20261108/images/06_random_f0000666.png",
+      "image_sha256": "a564e3219597bb34d280b2f4b1a264810b296218e45224ec078e0f25a1778239",
+      "annotation_path": "data\\court_registration_v2\\annotations\\phase3a_random_f000666.json",
+      "annotation_sha256": "285b250c44c213b8f188d3e916e00fd87ecf34df5c7d7c051790d5769a816b50",
+      "reviewer": "xc",
+      "orientation_confirmed": true
+    }
+  ],
+  "not_established": [
+    "Redistribution or commercial licensing",
+    "Third-party releases",
+    "Exact physical venue location",
+    "Physical court dimensions"
+  ],
+  "limits": "Applies only to the listed Court A source recordings for the requested private university project experiments. No stock footage clearance or distribution license inferred."
+}

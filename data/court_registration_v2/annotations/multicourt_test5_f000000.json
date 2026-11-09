@@ -1,0 +1,494 @@
+{
+  "schema_version": 2,
+  "image": {
+    "image_id": "multicourt_test5_f000000",
+    "path": "data/court_registration_v2/batches/phase3b_five_videos_20261109/images/test5_f000000.png",
+    "sha256": "fd2290b368af5aec24ff54a1b35bf8f88656dcfadb21a7e1f2a816201d90af92",
+    "width": 1920,
+    "height": 1080,
+    "court_id": "provisional_pexels_18884168_court",
+    "recording_id": "test5.mp4",
+    "frame_index": 0,
+    "timestamp_seconds": 0.0,
+    "source": {
+      "kind": "video_frame",
+      "video": "test5.mp4",
+      "path": "data/videos/test5.mp4",
+      "video_sha256": "aafcaf3bc22417566d00e646bf05f9e7f0847faab004fbba960a1702463149d3",
+      "frame_index": 0,
+      "fps": 59.94005994005994,
+      "total_frames": 259,
+      "original_resolution": [
+        1920,
+        1080
+      ],
+      "source_url": "https://videos.pexels.com/video-files/18884168/18884168-hd_1920_1080_60fps.mp4",
+      "authorization_status": "unverified",
+      "rotation_applied_degrees": 0,
+      "native_to_annotation_pixel_transform": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "camera_angle_id": "test5_one_recording",
+    "role": "train_candidate",
+    "selection_reason": "Moving professional game view; changing players and visible red-paint boundary; partial markings may remain hidden"
+  },
+  "review_status": "reviewed",
+  "reviewer": "xc",
+  "view": {
+    "mode": "single_basket",
+    "selected_end": "end_0"
+  },
+  "venue": {
+    "layout": "unknown",
+    "evidence": ""
+  },
+  "marking_convention": "rule_datum_edges_v1",
+  "court": {
+    "standard": "unknown",
+    "dimensions_status": "unverified",
+    "evidence": "",
+    "dimensions_m": null
+  },
+  "orientation": {
+    "visible_end": "end_0",
+    "end_0_anchor": "Right-side basket in front of spectator stands",
+    "side_0_anchor": "Far sideline near spectator stands",
+    "confirmed": true
+  },
+  "features": {
+    "end_0.paint_baseline.side_0": {
+      "pixels": [],
+      "state": "out_of_frame",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.paint_freethrow.side_0": {
+      "pixels": [
+        [
+          930.610457739537,
+          776.9407531157875
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.boundary_corner.side_0": {
+      "pixels": [],
+      "state": "out_of_frame",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.threepoint_junction.side_0": {
+      "pixels": [
+        [
+          1361.4874291704912,
+          694.0716316218065
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.lane.side_0": {
+      "pixels": [
+        [
+          1919.1525716075623,
+          839.2133382087364
+        ],
+        [
+          929.8595537119897,
+          776.7318813938601
+        ]
+      ],
+      "state": "uncertain",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.threepoint_straight.side_0": {
+      "pixels": [
+        [
+          1919.1006760249036,
+          724.6103522138247
+        ],
+        [
+          1362.3079545849034,
+          693.7371416538249
+        ]
+      ],
+      "state": "uncertain",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.paint_baseline.side_1": {
+      "pixels": [
+        [
+          1804.8199760869202,
+          1021.259939692357
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.paint_freethrow.side_1": {
+      "pixels": [
+        [
+          588.1671711082762,
+          925.589102172119
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.boundary_corner.side_1": {
+      "pixels": [],
+      "state": "out_of_frame",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.threepoint_junction.side_1": {
+      "pixels": [],
+      "state": "out_of_frame",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.lane.side_1": {
+      "pixels": [
+        [
+          1804.9279830921562,
+          1021.3665707599714
+        ],
+        [
+          587.3030574897308,
+          925.5168252456801
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.threepoint_straight.side_1": {
+      "pixels": [],
+      "state": "uncertain",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.baseline": {
+      "pixels": [
+        [
+          1918.9065956421532,
+          879.3975451467089
+        ],
+        [
+          1760.9354747282462,
+          1078.3761901075793
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.freethrow": {
+      "pixels": [],
+      "state": "uncertain",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.threepoint_arc": {
+      "pixels": [
+        [
+          1361.957677022476,
+          693.5524252306174
+        ],
+        [
+          1338.582677022476,
+          693.3649252306174
+        ],
+        [
+          1312.957677022476,
+          693.4274252306174
+        ],
+        [
+          1285.332677022476,
+          693.8024252306174
+        ],
+        [
+          1247.015277022476,
+          693.8639252306173
+        ],
+        [
+          1206.702777022476,
+          694.7389252306173
+        ],
+        [
+          1170.390277022476,
+          695.6139252306173
+        ],
+        [
+          1113.202777022476,
+          697.6764252306173
+        ],
+        [
+          1051.452777022476,
+          700.1764252306173
+        ],
+        [
+          988.0152770224761,
+          703.5514252306173
+        ],
+        [
+          946.0777770224761,
+          705.4889252306173
+        ],
+        [
+          913.4527770224761,
+          707.5514252306173
+        ],
+        [
+          903.3277770224761,
+          708.3639252306173
+        ],
+        [
+          861.691873315596,
+          711.6129214866173
+        ],
+        [
+          653.91257585358,
+          731.4999690368252
+        ],
+        [
+          642.47507585358,
+          732.6249690368252
+        ],
+        [
+          555.8831182535802,
+          744.6655562368254
+        ],
+        [
+          501.58311825358015,
+          753.7405562368255
+        ],
+        [
+          438.88311825358016,
+          765.9655562368254
+        ],
+        [
+          257.6202051132375,
+          812.3120381886922
+        ],
+        [
+          206.76516511323754,
+          830.9744381886921
+        ],
+        [
+          152.48868511323758,
+          856.7907581886922
+        ],
+        [
+          107.6350755132376,
+          888.0576509886922
+        ],
+        [
+          99.8050755132376,
+          897.5076509886921
+        ],
+        [
+          76.9386243132376,
+          937.055148588692
+        ],
+        [
+          85.6726275132376,
+          982.740703788692
+        ],
+        [
+          144.79511071323756,
+          1037.6081597886919
+        ],
+        [
+          208.39656991323753,
+          1071.4244285886919
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.hoop_center": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_0.backboard_outline": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.paint_baseline.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.paint_freethrow.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.boundary_corner.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.threepoint_junction.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.lane.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.threepoint_straight.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.paint_baseline.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.paint_freethrow.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.boundary_corner.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.threepoint_junction.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.lane.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.threepoint_straight.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.baseline": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.freethrow": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.threepoint_arc": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.hoop_center": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.backboard_outline": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "centerline.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "sideline.side_0": {
+      "pixels": [
+        [
+          1918.9233581998803,
+          703.3022399804023
+        ],
+        [
+          0.16649332043000697,
+          604.2067753016183
+        ]
+      ],
+      "state": "uncertain",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "centerline.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "sideline.side_1": {
+      "pixels": [],
+      "state": "out_of_frame",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "centerline": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "center_circle": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    }
+  },
+  "notes": ""
+}

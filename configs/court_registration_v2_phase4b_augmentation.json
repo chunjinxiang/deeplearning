@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "translation_fraction": 0.03,
+  "scale_min": 0.95,
+  "scale_max": 1.05,
+  "brightness_fraction": 0.08,
+  "contrast_fraction": 0.08
+}

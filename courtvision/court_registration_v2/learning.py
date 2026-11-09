@@ -7,6 +7,7 @@ still requires reviewed venue orientation; visibility scores are experimental.
 from collections import defaultdict
 from pathlib import Path
 import random
+import os
 import cv2
 import numpy as np
 import torch
@@ -149,6 +150,8 @@ def image_metrics(prediction,row):
 
 @torch.inference_mode()
 def evaluate(model,dataset,device):
+    if getattr(dataset,'augment',False):
+        raise ValueError('Evaluation requires deterministic, unaugmented images and targets')
     for row in dataset.records:require_active(row, 'Model evaluation')
     model.eval();rows=[]
     for i,r in enumerate(dataset.records):
@@ -171,25 +174,32 @@ def evaluate(model,dataset,device):
         visibility_note='Uncalibrated; no claim of reliable visibility from this small dataset')
 
 
-def train(registry,output,*,epochs=40,patience=8,seed=42,size=384):
+def train(registry,output,*,epochs=40,patience=8,seed=42,size=384,augmentation=None):
     records,issues=collect(registry);ready=readiness(registry,records)
     if not ready['can_train']:raise ValueError('Training blocked: '+'; '.join(ready['blockers']))
+    from .augmentation import AugmentedV2Dataset, configuration
+    augmentation=configuration(augmentation)
     # Held-out test cannot be loaded through this command, even after selection.
     output=Path(output)
     if output.exists():raise FileExistsError('Never overwrite a previous experiment')
+    os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
     official_weights_path();random.seed(seed);np.random.seed(seed);torch.manual_seed(seed);torch.set_num_threads(4)
+    torch.use_deterministic_algorithms(True)
     device=torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     model=ResNet18Heatmaps(decoder_channels=16,initialize_pretrained=True).to(device)
-    trainset=V2Dataset([r for r in records if r['split']=='train'],size);valset=V2Dataset([r for r in records if r['split']=='validation'],size)
+    trainset=AugmentedV2Dataset([r for r in records if r['split']=='train'],size,augmentation=augmentation,seed=seed)
+    valset=V2Dataset([r for r in records if r['split']=='validation'],size)
     loader=DataLoader(trainset,batch_size=2,shuffle=True,num_workers=0,generator=torch.Generator().manual_seed(seed))
     opt=torch.optim.AdamW([p for p in model.parameters() if p.requires_grad],lr=1e-3,weight_decay=1e-4)
     output.mkdir(parents=True);write_json(output/'frozen_development_index.json',records)
     cfg=dict(seed=seed,epochs=epochs,patience=patience,input_size=size,decoder_channels=16,
         architecture='ImageNet ResNet18 + existing multiscale skip decoder at half resolution',
         model_ids=list(ROLES),pretrained_sha256=digest(official_weights_path()),device=str(device),
-        scope='frozen backbone; no augmentation or test access; no metric homography')
+        augmentation=augmentation,augmentation_rng='seed + zero-based epoch + stable image ID',
+        scope='frozen backbone; training-only optional augmentation; no test access or metric homography')
     write_json(output/'config.json',cfg);history=[];best=(-1.,-float('inf'));stale=0
     for epoch in range(epochs):
+        trainset.set_epoch(epoch)
         model.train();losses=[]
         for batch in loader:
             batch={k:v.to(device) for k,v in batch.items()};opt.zero_grad()

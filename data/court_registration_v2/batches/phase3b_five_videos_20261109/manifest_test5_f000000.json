@@ -1,0 +1,64 @@
+{
+  "schema_version": 2,
+  "split": "validation",
+  "split_status": "provisional_physical_independence_unverified",
+  "split_assignments": {
+    "local_court_recordings_unverified": "train",
+    "provisional_pexels_5192155_court": "train",
+    "provisional_mixkit_44444_court": "quarantine",
+    "provisional_pexels_18397369_court": "test",
+    "provisional_pexels_10721054_court": "excluded_by_user",
+    "provisional_pexels_18884168_court": "validation"
+  },
+  "split_assignment_note": "Current split_assignments / registry groups override historical role strings embedded in immutable source image entries.",
+  "images": [
+    {
+      "image_id": "multicourt_test5_f000000",
+      "path": "data/court_registration_v2/batches/phase3b_five_videos_20261109/images/test5_f000000.png",
+      "sha256": "fd2290b368af5aec24ff54a1b35bf8f88656dcfadb21a7e1f2a816201d90af92",
+      "width": 1920,
+      "height": 1080,
+      "court_id": "provisional_pexels_18884168_court",
+      "recording_id": "test5.mp4",
+      "frame_index": 0,
+      "timestamp_seconds": 0.0,
+      "source": {
+        "kind": "video_frame",
+        "video": "test5.mp4",
+        "path": "data/videos/test5.mp4",
+        "video_sha256": "aafcaf3bc22417566d00e646bf05f9e7f0847faab004fbba960a1702463149d3",
+        "frame_index": 0,
+        "fps": 59.94005994005994,
+        "total_frames": 259,
+        "original_resolution": [
+          1920,
+          1080
+        ],
+        "source_url": "https://videos.pexels.com/video-files/18884168/18884168-hd_1920_1080_60fps.mp4",
+        "authorization_status": "unverified",
+        "rotation_applied_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "camera_angle_id": "test5_one_recording",
+      "role": "train_candidate",
+      "selection_reason": "Moving professional game view; changing players and visible red-paint boundary; partial markings may remain hidden"
+    }
+  ],
+  "policy": "One independent manual seed: test5 frame 0. No cross-court orientation or coordinates. Court independence and validation assignment remain provisional. Original image/draft unchanged."
+}
