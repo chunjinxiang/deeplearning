@@ -1,6 +1,7 @@
 {
   "schema_version": 2,
-  "images": [
+  "images": [],
+  "excluded_images": [
     {
       "image_id": "multicourt_test4_f000000",
       "path": "data/court_registration_v2/batches/phase3b_five_videos_20261109/images/test4_f000000.png",
@@ -45,8 +46,11 @@
         ]
       },
       "camera_angle_id": "test4_one_recording",
-      "role": "validation_candidate",
-      "selection_reason": "Near-stationary camera; different player occlusions, not independent court views"
+      "role": "excluded_by_user",
+      "selection_reason": "Near-stationary camera; different player occlusions, not independent court views",
+      "status": "excluded_by_user",
+      "exclusion_reason": "Grayscale source; excluded by project scope decision",
+      "previous_role": "validation_candidate"
     },
     {
       "image_id": "multicourt_test4_f000113",
@@ -92,8 +96,11 @@
         ]
       },
       "camera_angle_id": "test4_one_recording",
-      "role": "validation_candidate",
-      "selection_reason": "Near-stationary camera; different player occlusions, not independent court views"
+      "role": "excluded_by_user",
+      "selection_reason": "Near-stationary camera; different player occlusions, not independent court views",
+      "status": "excluded_by_user",
+      "exclusion_reason": "Grayscale source; excluded by project scope decision",
+      "previous_role": "validation_candidate"
     },
     {
       "image_id": "multicourt_test4_f000188",
@@ -139,8 +146,13 @@
         ]
       },
       "camera_angle_id": "test4_one_recording",
-      "role": "validation_candidate",
-      "selection_reason": "Near-stationary camera; different player occlusions, not independent court views"
+      "role": "excluded_by_user",
+      "selection_reason": "Near-stationary camera; different player occlusions, not independent court views",
+      "status": "excluded_by_user",
+      "exclusion_reason": "Grayscale source; excluded by project scope decision",
+      "previous_role": "validation_candidate"
     }
-  ]
+  ],
+  "status": "excluded_by_user",
+  "exclusion_reason": "Grayscale source; excluded by project scope decision"
 }

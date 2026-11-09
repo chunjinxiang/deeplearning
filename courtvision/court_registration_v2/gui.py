@@ -10,6 +10,7 @@ import numpy as np
 from .core import (ROOT,DATA,FEATURES,STATES,CONVENTION,Editor,empty_annotation,
                    read_json,write_json,read_image,save_png,validate,digest,template)
 from .suggestions import edge_segments
+from .workflow_policy import annotation_entries
 from .half_court import (MODES,LAYOUTS,STATE_HELP,ORIENTATION_HELP,view_settings,
     feature_groups,feature_help,side_swap_candidate,backup_before_correction)
 
@@ -26,7 +27,7 @@ class Viewport:
 
 class GeometryApp:
     def __init__(self,root,manifest):
-        self.root=root;self.manifest=read_json(manifest);self.entries=self.manifest['images']
+        self.root=root;self.manifest=read_json(manifest);self.entries=annotation_entries(self.manifest)
         if not self.entries:raise ValueError('Empty worklist; run the v2 preparation script first.')
         for entry in self.entries:
             if not re.fullmatch(r'[A-Za-z0-9_-]+',entry['image_id']):raise ValueError('Unsafe image ID.')

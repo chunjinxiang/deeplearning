@@ -11,10 +11,11 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from courtvision.court_registration_v2.core import ROOT,DATA,read_json,write_json,digest,validate,read_image,save_png,empty_annotation
 from courtvision.court_registration_v2.registration_assistance import register,propose,unassigned_edges
 from courtvision.court_registration_v2.learning import collect,readiness,targets,image_metrics
+from courtvision.court_registration_v2.workflow_policy import exclusion_reason,require_active
 
 OUT=ROOT/'outputs/court_registration_v2/multicourt_pipeline_20261109'
 BATCH=DATA/'batches/phase3b_five_videos_20261109'
-NEW={'test4.mp4':[0,113,188],'test5.mp4':[0,70,141,235]}
+NEW={'test5.mp4':[0,70,141,235]}
 PLAN={'test1.mp4':[0,52,86,137],'test2.mp4':[0,71,141,212],**NEW}
 def rel(p):return str(Path(p).relative_to(ROOT)).replace('\\','/')
 def create(p,d):
@@ -35,6 +36,7 @@ def sheet(entries,destination):
 
 def audit_video(m,indices):
     # Test3 is not passed here. Decode all development frames, retain selected only.
+    require_active(m, 'Video preparation')
     if m['recording_id']=='test3.mp4':raise ValueError('Held-out frame decoding prohibited')
     cap=cv2.VideoCapture(str(ROOT/m['path']));cap.set(cv2.CAP_PROP_ORIENTATION_AUTO,0)
     selected={};decoded=0;nonblank=0;last=None;cuts=[];sharp=[]
@@ -71,7 +73,7 @@ def main():
         name=m['recording_id']
         source_group=next((r for r in old_roles if r['recording_id']==name),None)
         gid=source_group['court_group_id'] if source_group else 'provisional_pexels_'+('10721054' if name=='test4.mp4' else '18884168')+'_court'
-        group=dict(court_group_id=gid,recording_id=name,source_sha256=m['sha256'],split='test' if name=='test3.mp4' else 'quarantine' if name=='test2.mp4' else 'validation' if name=='test4.mp4' else 'train',
+        group=dict(court_group_id=gid,recording_id=name,source_sha256=m['sha256'],split='test' if name=='test3.mp4' else 'quarantine' if name=='test2.mp4' else 'validation' if name=='test5.mp4' else 'train',
             requested_candidate_split='validation' if name=='test2.mp4' else None,
             identity_confirmed=False,physical_aliases=[],usage_status='explicit_restriction_pending_authorization' if name=='test2.mp4' else 'unverified',usage_evidence=None,
             source_path=m['path'],source_url=m['download_metadata']['hosturl'],
@@ -80,6 +82,10 @@ def main():
             appearance={'test1.mp4':'outdoor red surface, aerial moving view','test2.mp4':'indoor wood, blue key, moving view','test3.mp4':'older outdoor overhead view (user description only)',
                         'test4.mp4':'grayscale brick gym, multi-sport lines','test5.mp4':'professional-game crowd, red paint, NBA-consistent features'}[name],
             identity_note='Appearance suggests distinct scene but does not prove independent physical venue; group/aliases require review')
+        reason=exclusion_reason(group)
+        if reason:
+            group.update(split='excluded_by_user',status='excluded_by_user',exclusion_reason=reason)
+            groups.append(group);continue
         if name=='test3.mp4':
             group.update(held_out=True,prior_selection_preview=True,decoding_this_phase=False,
                 camera_motion='not inspected',usable_frames='not assessed under held-out embargo',
@@ -106,11 +112,13 @@ def main():
                 d=empty_annotation(e);d['notes']='Independent draft; no physical court standard/dimensions or end/side identity assumed. Manual stripe-edge and occlusion review required.'
                 validate(d,check_image=True);create(DATA/'drafts'/(image_id+'.json'),dict(base_sha256=None,document=d));entries.append(e)
         groups.append(group)
-    create(BATCH/'manifest.json',dict(schema_version=2,policy='15 development images only. References previous test1/test2 entries unchanged; excludes Court A verified labels and held-out test3.',images=entries))
+    active_entries=[e for e in entries if e['recording_id']!='test2.mp4']
+    create(BATCH/'manifest.json',dict(schema_version=2,policy='Color development only; test4 excluded_by_user, test2 quarantined, test3 held out.',images=active_entries,
+        quarantined_images=[e for e in entries if e['recording_id']=='test2.mp4']))
     for name in PLAN:create(BATCH/f'manifest_{Path(name).stem}.json',dict(schema_version=2,images=[e for e in entries if e['recording_id']==name]))
     # Anonymous edge candidates only for ONE seed per unrestricted new court.
     assist=[]
-    for name in ('test1.mp4','test4.mp4','test5.mp4'):
+    for name in ('test1.mp4','test5.mp4'):
         e=next(e for e in entries if e['recording_id']==name);suggest=unassigned_edges(read_image(e['path']))
         dst=DATA/'suggestions'/(e['image_id']+'.json')
         create(dst,dict(image_sha256=e['sha256'],suggestions=suggest['suggestions']))
@@ -126,7 +134,7 @@ def main():
         if d['review_status'] in ('reviewed','verified') and d['image']['court_id']=='local_court_recordings_unverified':validate(d,check_image=True);reviewed.append(d)
     assert len(reviewed)==5
     registry=dict(schema_version=2,groups=groups,images=[d['image'] for d in reviewed]+entries,
-        frozen=False,test_images_excluded=True,policy='Court A/test1/test5 train candidates; test4 validation candidate; test2 quarantined with earlier validation candidacy retained; test3 reserved. No automatic usage/venue approval.')
+        frozen=False,test_images_excluded=True,policy='Court A/test1 train; test5 provisional validation; test4 excluded_by_user; test2 quarantined; test3 reserved. No automatic usage/venue approval.')
     create(BATCH/'learning_registry.json',registry)
     records,issues=collect(registry);ready=readiness(registry,records)
     create(OUT/'training_readiness.json',dict(**ready,annotation_issues=issues,reviewed_target_inventory=records))
@@ -149,13 +157,13 @@ def main():
         save_png(OUT/f"court_A_registration_f{target['image']['frame_index']}.png",im)
         create(OUT/f"court_A_proposed_f{target['image']['frame_index']}.json",doc)
     create(OUT/'court_A_propagation_evaluation.json',results)
-    sheet(entries,OUT/'development_contact_sheet.png')
+    sheet(active_entries,OUT/'development_contact_sheet.png')
     for name in PLAN:sheet([e for e in entries if e['recording_id']==name],OUT/(Path(name).stem+'_selected.png'))
     # No existing v2 file, previous draft, reviewed image or legacy code changed.
     assert all(digest(p)==h for p,h in protected.items())
-    create(OUT/'preparation_checks.json',dict(status='PASS',development_entries=len(entries),new_native_images=7,previous_images_reused=8,
+    create(OUT/'preparation_checks.json',dict(status='PASS',development_entries=len(active_entries),new_native_images=sum(map(len,NEW.values())),previous_images_reused=8,
         protected_files_unchanged=len(protected),confirmed_new_features=0,test3_decoded_frames=0,
-        known_usable_reviewed_images=5,new_images_needing_manual_review=15,can_train=ready['can_train']))
+        known_usable_reviewed_images=5,new_images_needing_manual_review=len(active_entries),can_train=ready['can_train']))
     print(json.dumps(read_json(OUT/'preparation_checks.json'),indent=2))
 
 

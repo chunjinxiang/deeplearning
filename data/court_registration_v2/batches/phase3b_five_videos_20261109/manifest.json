@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "policy": "15 development images only. References previous test1/test2 entries unchanged; excludes Court A verified labels and held-out test3.",
+  "policy": "Court A/test1 training; test5 provisional validation; test3 held out; test2 quarantined; test4 excluded_by_user. No physical independence or usage clearance inferred.",
   "images": [
     {
       "image_id": "phase3b_test1_f000000",
@@ -235,6 +235,357 @@
       "prior_model_use_in_CourtVision": false
     },
     {
+      "image_id": "multicourt_test5_f000000",
+      "path": "data/court_registration_v2/batches/phase3b_five_videos_20261109/images/test5_f000000.png",
+      "sha256": "fd2290b368af5aec24ff54a1b35bf8f88656dcfadb21a7e1f2a816201d90af92",
+      "width": 1920,
+      "height": 1080,
+      "court_id": "provisional_pexels_18884168_court",
+      "recording_id": "test5.mp4",
+      "frame_index": 0,
+      "timestamp_seconds": 0.0,
+      "source": {
+        "kind": "video_frame",
+        "video": "test5.mp4",
+        "path": "data/videos/test5.mp4",
+        "video_sha256": "aafcaf3bc22417566d00e646bf05f9e7f0847faab004fbba960a1702463149d3",
+        "frame_index": 0,
+        "fps": 59.94005994005994,
+        "total_frames": 259,
+        "original_resolution": [
+          1920,
+          1080
+        ],
+        "source_url": "https://videos.pexels.com/video-files/18884168/18884168-hd_1920_1080_60fps.mp4",
+        "authorization_status": "unverified",
+        "rotation_applied_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "camera_angle_id": "test5_one_recording",
+      "role": "train_candidate",
+      "selection_reason": "Moving professional game view; changing players and visible red-paint boundary; partial markings may remain hidden"
+    },
+    {
+      "image_id": "multicourt_test5_f000070",
+      "path": "data/court_registration_v2/batches/phase3b_five_videos_20261109/images/test5_f000070.png",
+      "sha256": "565a0bc0540cd85b3d5a8f8cd06cc38d45bd075e86ad6e525073b7619482c873",
+      "width": 1920,
+      "height": 1080,
+      "court_id": "provisional_pexels_18884168_court",
+      "recording_id": "test5.mp4",
+      "frame_index": 70,
+      "timestamp_seconds": 1.1678333333333333,
+      "source": {
+        "kind": "video_frame",
+        "video": "test5.mp4",
+        "path": "data/videos/test5.mp4",
+        "video_sha256": "aafcaf3bc22417566d00e646bf05f9e7f0847faab004fbba960a1702463149d3",
+        "frame_index": 70,
+        "fps": 59.94005994005994,
+        "total_frames": 259,
+        "original_resolution": [
+          1920,
+          1080
+        ],
+        "source_url": "https://videos.pexels.com/video-files/18884168/18884168-hd_1920_1080_60fps.mp4",
+        "authorization_status": "unverified",
+        "rotation_applied_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "camera_angle_id": "test5_one_recording",
+      "role": "train_candidate",
+      "selection_reason": "Moving professional game view; changing players and visible red-paint boundary; partial markings may remain hidden"
+    },
+    {
+      "image_id": "multicourt_test5_f000141",
+      "path": "data/court_registration_v2/batches/phase3b_five_videos_20261109/images/test5_f000141.png",
+      "sha256": "2321d584865a22939f2e43d271cfe2bf472f68c09114e5d6268c0f2b3948ce1f",
+      "width": 1920,
+      "height": 1080,
+      "court_id": "provisional_pexels_18884168_court",
+      "recording_id": "test5.mp4",
+      "frame_index": 141,
+      "timestamp_seconds": 2.35235,
+      "source": {
+        "kind": "video_frame",
+        "video": "test5.mp4",
+        "path": "data/videos/test5.mp4",
+        "video_sha256": "aafcaf3bc22417566d00e646bf05f9e7f0847faab004fbba960a1702463149d3",
+        "frame_index": 141,
+        "fps": 59.94005994005994,
+        "total_frames": 259,
+        "original_resolution": [
+          1920,
+          1080
+        ],
+        "source_url": "https://videos.pexels.com/video-files/18884168/18884168-hd_1920_1080_60fps.mp4",
+        "authorization_status": "unverified",
+        "rotation_applied_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "camera_angle_id": "test5_one_recording",
+      "role": "train_candidate",
+      "selection_reason": "Moving professional game view; changing players and visible red-paint boundary; partial markings may remain hidden"
+    },
+    {
+      "image_id": "multicourt_test5_f000235",
+      "path": "data/court_registration_v2/batches/phase3b_five_videos_20261109/images/test5_f000235.png",
+      "sha256": "0902b854ebaf35ed999e6d60b4890af1b323368da66cd8b9afcf071fd716b8d2",
+      "width": 1920,
+      "height": 1080,
+      "court_id": "provisional_pexels_18884168_court",
+      "recording_id": "test5.mp4",
+      "frame_index": 235,
+      "timestamp_seconds": 3.9205833333333335,
+      "source": {
+        "kind": "video_frame",
+        "video": "test5.mp4",
+        "path": "data/videos/test5.mp4",
+        "video_sha256": "aafcaf3bc22417566d00e646bf05f9e7f0847faab004fbba960a1702463149d3",
+        "frame_index": 235,
+        "fps": 59.94005994005994,
+        "total_frames": 259,
+        "original_resolution": [
+          1920,
+          1080
+        ],
+        "source_url": "https://videos.pexels.com/video-files/18884168/18884168-hd_1920_1080_60fps.mp4",
+        "authorization_status": "unverified",
+        "rotation_applied_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "camera_angle_id": "test5_one_recording",
+      "role": "train_candidate",
+      "selection_reason": "Moving professional game view; changing players and visible red-paint boundary; partial markings may remain hidden"
+    }
+  ],
+  "split_assignments": {
+    "local_court_recordings_unverified": "train",
+    "provisional_pexels_5192155_court": "train",
+    "provisional_mixkit_44444_court": "quarantine",
+    "provisional_pexels_18397369_court": "test",
+    "provisional_pexels_10721054_court": "excluded_by_user",
+    "provisional_pexels_18884168_court": "validation"
+  },
+  "split_assignment_note": "Current split_assignments / registry groups override historical role strings embedded in immutable source image entries.",
+  "excluded_images": [
+    {
+      "image_id": "multicourt_test4_f000000",
+      "path": "data/court_registration_v2/batches/phase3b_five_videos_20261109/images/test4_f000000.png",
+      "sha256": "2109a76f0162003e47b47cf27cacc315d7abeb6a0e022e8e81f37fb5654ae56d",
+      "width": 1920,
+      "height": 1056,
+      "court_id": "provisional_pexels_10721054_court",
+      "recording_id": "test4.mp4",
+      "frame_index": 0,
+      "timestamp_seconds": 0.0,
+      "source": {
+        "kind": "video_frame",
+        "video": "test4.mp4",
+        "path": "data/videos/test4.mp4",
+        "video_sha256": "ce8e1c139fadade7389ae9c305b3e83aae5eb3628ab36956de69e4d2e2a868e1",
+        "frame_index": 0,
+        "fps": 30.0,
+        "total_frames": 208,
+        "original_resolution": [
+          1920,
+          1056
+        ],
+        "source_url": "https://videos.pexels.com/video-files/10721054/10721054-hd_1920_1056_30fps.mp4",
+        "authorization_status": "unverified",
+        "rotation_applied_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "camera_angle_id": "test4_one_recording",
+      "role": "excluded_by_user",
+      "selection_reason": "Near-stationary camera; different player occlusions, not independent court views",
+      "status": "excluded_by_user",
+      "exclusion_reason": "Grayscale source; excluded by project scope decision",
+      "previous_role": "validation_candidate"
+    },
+    {
+      "image_id": "multicourt_test4_f000113",
+      "path": "data/court_registration_v2/batches/phase3b_five_videos_20261109/images/test4_f000113.png",
+      "sha256": "79d328637f920e8f1b252da926392e9a4fe68e359b8a656c0ff97b355c3d43e5",
+      "width": 1920,
+      "height": 1056,
+      "court_id": "provisional_pexels_10721054_court",
+      "recording_id": "test4.mp4",
+      "frame_index": 113,
+      "timestamp_seconds": 3.7666666666666666,
+      "source": {
+        "kind": "video_frame",
+        "video": "test4.mp4",
+        "path": "data/videos/test4.mp4",
+        "video_sha256": "ce8e1c139fadade7389ae9c305b3e83aae5eb3628ab36956de69e4d2e2a868e1",
+        "frame_index": 113,
+        "fps": 30.0,
+        "total_frames": 208,
+        "original_resolution": [
+          1920,
+          1056
+        ],
+        "source_url": "https://videos.pexels.com/video-files/10721054/10721054-hd_1920_1056_30fps.mp4",
+        "authorization_status": "unverified",
+        "rotation_applied_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "camera_angle_id": "test4_one_recording",
+      "role": "excluded_by_user",
+      "selection_reason": "Near-stationary camera; different player occlusions, not independent court views",
+      "status": "excluded_by_user",
+      "exclusion_reason": "Grayscale source; excluded by project scope decision",
+      "previous_role": "validation_candidate"
+    },
+    {
+      "image_id": "multicourt_test4_f000188",
+      "path": "data/court_registration_v2/batches/phase3b_five_videos_20261109/images/test4_f000188.png",
+      "sha256": "341b3084a6e2b8699ac3a4c08c99f0f29134a7d7399af4314c14fe64ca158c0b",
+      "width": 1920,
+      "height": 1056,
+      "court_id": "provisional_pexels_10721054_court",
+      "recording_id": "test4.mp4",
+      "frame_index": 188,
+      "timestamp_seconds": 6.266666666666667,
+      "source": {
+        "kind": "video_frame",
+        "video": "test4.mp4",
+        "path": "data/videos/test4.mp4",
+        "video_sha256": "ce8e1c139fadade7389ae9c305b3e83aae5eb3628ab36956de69e4d2e2a868e1",
+        "frame_index": 188,
+        "fps": 30.0,
+        "total_frames": 208,
+        "original_resolution": [
+          1920,
+          1056
+        ],
+        "source_url": "https://videos.pexels.com/video-files/10721054/10721054-hd_1920_1056_30fps.mp4",
+        "authorization_status": "unverified",
+        "rotation_applied_degrees": 0,
+        "native_to_annotation_pixel_transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "camera_angle_id": "test4_one_recording",
+      "role": "excluded_by_user",
+      "selection_reason": "Near-stationary camera; different player occlusions, not independent court views",
+      "status": "excluded_by_user",
+      "exclusion_reason": "Grayscale source; excluded by project scope decision",
+      "previous_role": "validation_candidate"
+    }
+  ],
+  "quarantined_images": [
+    {
       "image_id": "phase3b_test2_f000000",
       "path": "data/court_registration_v2/batches/phase3b_new_videos_20261109/images/test2_f000000.png",
       "sha256": "4f1150724584f02764f55c8f2cc36821f629e6925e32da5c9adeb942e8d6b7fb",
@@ -465,335 +816,6 @@
       "rotation_requirement_degrees": 0,
       "selection_reason": "Hard partial view: much of the foreground/free-throw area is cropped; annotate only observable markings.",
       "prior_model_use_in_CourtVision": false
-    },
-    {
-      "image_id": "multicourt_test4_f000000",
-      "path": "data/court_registration_v2/batches/phase3b_five_videos_20261109/images/test4_f000000.png",
-      "sha256": "2109a76f0162003e47b47cf27cacc315d7abeb6a0e022e8e81f37fb5654ae56d",
-      "width": 1920,
-      "height": 1056,
-      "court_id": "provisional_pexels_10721054_court",
-      "recording_id": "test4.mp4",
-      "frame_index": 0,
-      "timestamp_seconds": 0.0,
-      "source": {
-        "kind": "video_frame",
-        "video": "test4.mp4",
-        "path": "data/videos/test4.mp4",
-        "video_sha256": "ce8e1c139fadade7389ae9c305b3e83aae5eb3628ab36956de69e4d2e2a868e1",
-        "frame_index": 0,
-        "fps": 30.0,
-        "total_frames": 208,
-        "original_resolution": [
-          1920,
-          1056
-        ],
-        "source_url": "https://videos.pexels.com/video-files/10721054/10721054-hd_1920_1056_30fps.mp4",
-        "authorization_status": "unverified",
-        "rotation_applied_degrees": 0,
-        "native_to_annotation_pixel_transform": [
-          [
-            1,
-            0,
-            0
-          ],
-          [
-            0,
-            1,
-            0
-          ],
-          [
-            0,
-            0,
-            1
-          ]
-        ]
-      },
-      "camera_angle_id": "test4_one_recording",
-      "role": "validation_candidate",
-      "selection_reason": "Near-stationary camera; different player occlusions, not independent court views"
-    },
-    {
-      "image_id": "multicourt_test4_f000113",
-      "path": "data/court_registration_v2/batches/phase3b_five_videos_20261109/images/test4_f000113.png",
-      "sha256": "79d328637f920e8f1b252da926392e9a4fe68e359b8a656c0ff97b355c3d43e5",
-      "width": 1920,
-      "height": 1056,
-      "court_id": "provisional_pexels_10721054_court",
-      "recording_id": "test4.mp4",
-      "frame_index": 113,
-      "timestamp_seconds": 3.7666666666666666,
-      "source": {
-        "kind": "video_frame",
-        "video": "test4.mp4",
-        "path": "data/videos/test4.mp4",
-        "video_sha256": "ce8e1c139fadade7389ae9c305b3e83aae5eb3628ab36956de69e4d2e2a868e1",
-        "frame_index": 113,
-        "fps": 30.0,
-        "total_frames": 208,
-        "original_resolution": [
-          1920,
-          1056
-        ],
-        "source_url": "https://videos.pexels.com/video-files/10721054/10721054-hd_1920_1056_30fps.mp4",
-        "authorization_status": "unverified",
-        "rotation_applied_degrees": 0,
-        "native_to_annotation_pixel_transform": [
-          [
-            1,
-            0,
-            0
-          ],
-          [
-            0,
-            1,
-            0
-          ],
-          [
-            0,
-            0,
-            1
-          ]
-        ]
-      },
-      "camera_angle_id": "test4_one_recording",
-      "role": "validation_candidate",
-      "selection_reason": "Near-stationary camera; different player occlusions, not independent court views"
-    },
-    {
-      "image_id": "multicourt_test4_f000188",
-      "path": "data/court_registration_v2/batches/phase3b_five_videos_20261109/images/test4_f000188.png",
-      "sha256": "341b3084a6e2b8699ac3a4c08c99f0f29134a7d7399af4314c14fe64ca158c0b",
-      "width": 1920,
-      "height": 1056,
-      "court_id": "provisional_pexels_10721054_court",
-      "recording_id": "test4.mp4",
-      "frame_index": 188,
-      "timestamp_seconds": 6.266666666666667,
-      "source": {
-        "kind": "video_frame",
-        "video": "test4.mp4",
-        "path": "data/videos/test4.mp4",
-        "video_sha256": "ce8e1c139fadade7389ae9c305b3e83aae5eb3628ab36956de69e4d2e2a868e1",
-        "frame_index": 188,
-        "fps": 30.0,
-        "total_frames": 208,
-        "original_resolution": [
-          1920,
-          1056
-        ],
-        "source_url": "https://videos.pexels.com/video-files/10721054/10721054-hd_1920_1056_30fps.mp4",
-        "authorization_status": "unverified",
-        "rotation_applied_degrees": 0,
-        "native_to_annotation_pixel_transform": [
-          [
-            1,
-            0,
-            0
-          ],
-          [
-            0,
-            1,
-            0
-          ],
-          [
-            0,
-            0,
-            1
-          ]
-        ]
-      },
-      "camera_angle_id": "test4_one_recording",
-      "role": "validation_candidate",
-      "selection_reason": "Near-stationary camera; different player occlusions, not independent court views"
-    },
-    {
-      "image_id": "multicourt_test5_f000000",
-      "path": "data/court_registration_v2/batches/phase3b_five_videos_20261109/images/test5_f000000.png",
-      "sha256": "fd2290b368af5aec24ff54a1b35bf8f88656dcfadb21a7e1f2a816201d90af92",
-      "width": 1920,
-      "height": 1080,
-      "court_id": "provisional_pexels_18884168_court",
-      "recording_id": "test5.mp4",
-      "frame_index": 0,
-      "timestamp_seconds": 0.0,
-      "source": {
-        "kind": "video_frame",
-        "video": "test5.mp4",
-        "path": "data/videos/test5.mp4",
-        "video_sha256": "aafcaf3bc22417566d00e646bf05f9e7f0847faab004fbba960a1702463149d3",
-        "frame_index": 0,
-        "fps": 59.94005994005994,
-        "total_frames": 259,
-        "original_resolution": [
-          1920,
-          1080
-        ],
-        "source_url": "https://videos.pexels.com/video-files/18884168/18884168-hd_1920_1080_60fps.mp4",
-        "authorization_status": "unverified",
-        "rotation_applied_degrees": 0,
-        "native_to_annotation_pixel_transform": [
-          [
-            1,
-            0,
-            0
-          ],
-          [
-            0,
-            1,
-            0
-          ],
-          [
-            0,
-            0,
-            1
-          ]
-        ]
-      },
-      "camera_angle_id": "test5_one_recording",
-      "role": "train_candidate",
-      "selection_reason": "Moving professional game view; changing players and visible red-paint boundary; partial markings may remain hidden"
-    },
-    {
-      "image_id": "multicourt_test5_f000070",
-      "path": "data/court_registration_v2/batches/phase3b_five_videos_20261109/images/test5_f000070.png",
-      "sha256": "565a0bc0540cd85b3d5a8f8cd06cc38d45bd075e86ad6e525073b7619482c873",
-      "width": 1920,
-      "height": 1080,
-      "court_id": "provisional_pexels_18884168_court",
-      "recording_id": "test5.mp4",
-      "frame_index": 70,
-      "timestamp_seconds": 1.1678333333333333,
-      "source": {
-        "kind": "video_frame",
-        "video": "test5.mp4",
-        "path": "data/videos/test5.mp4",
-        "video_sha256": "aafcaf3bc22417566d00e646bf05f9e7f0847faab004fbba960a1702463149d3",
-        "frame_index": 70,
-        "fps": 59.94005994005994,
-        "total_frames": 259,
-        "original_resolution": [
-          1920,
-          1080
-        ],
-        "source_url": "https://videos.pexels.com/video-files/18884168/18884168-hd_1920_1080_60fps.mp4",
-        "authorization_status": "unverified",
-        "rotation_applied_degrees": 0,
-        "native_to_annotation_pixel_transform": [
-          [
-            1,
-            0,
-            0
-          ],
-          [
-            0,
-            1,
-            0
-          ],
-          [
-            0,
-            0,
-            1
-          ]
-        ]
-      },
-      "camera_angle_id": "test5_one_recording",
-      "role": "train_candidate",
-      "selection_reason": "Moving professional game view; changing players and visible red-paint boundary; partial markings may remain hidden"
-    },
-    {
-      "image_id": "multicourt_test5_f000141",
-      "path": "data/court_registration_v2/batches/phase3b_five_videos_20261109/images/test5_f000141.png",
-      "sha256": "2321d584865a22939f2e43d271cfe2bf472f68c09114e5d6268c0f2b3948ce1f",
-      "width": 1920,
-      "height": 1080,
-      "court_id": "provisional_pexels_18884168_court",
-      "recording_id": "test5.mp4",
-      "frame_index": 141,
-      "timestamp_seconds": 2.35235,
-      "source": {
-        "kind": "video_frame",
-        "video": "test5.mp4",
-        "path": "data/videos/test5.mp4",
-        "video_sha256": "aafcaf3bc22417566d00e646bf05f9e7f0847faab004fbba960a1702463149d3",
-        "frame_index": 141,
-        "fps": 59.94005994005994,
-        "total_frames": 259,
-        "original_resolution": [
-          1920,
-          1080
-        ],
-        "source_url": "https://videos.pexels.com/video-files/18884168/18884168-hd_1920_1080_60fps.mp4",
-        "authorization_status": "unverified",
-        "rotation_applied_degrees": 0,
-        "native_to_annotation_pixel_transform": [
-          [
-            1,
-            0,
-            0
-          ],
-          [
-            0,
-            1,
-            0
-          ],
-          [
-            0,
-            0,
-            1
-          ]
-        ]
-      },
-      "camera_angle_id": "test5_one_recording",
-      "role": "train_candidate",
-      "selection_reason": "Moving professional game view; changing players and visible red-paint boundary; partial markings may remain hidden"
-    },
-    {
-      "image_id": "multicourt_test5_f000235",
-      "path": "data/court_registration_v2/batches/phase3b_five_videos_20261109/images/test5_f000235.png",
-      "sha256": "0902b854ebaf35ed999e6d60b4890af1b323368da66cd8b9afcf071fd716b8d2",
-      "width": 1920,
-      "height": 1080,
-      "court_id": "provisional_pexels_18884168_court",
-      "recording_id": "test5.mp4",
-      "frame_index": 235,
-      "timestamp_seconds": 3.9205833333333335,
-      "source": {
-        "kind": "video_frame",
-        "video": "test5.mp4",
-        "path": "data/videos/test5.mp4",
-        "video_sha256": "aafcaf3bc22417566d00e646bf05f9e7f0847faab004fbba960a1702463149d3",
-        "frame_index": 235,
-        "fps": 59.94005994005994,
-        "total_frames": 259,
-        "original_resolution": [
-          1920,
-          1080
-        ],
-        "source_url": "https://videos.pexels.com/video-files/18884168/18884168-hd_1920_1080_60fps.mp4",
-        "authorization_status": "unverified",
-        "rotation_applied_degrees": 0,
-        "native_to_annotation_pixel_transform": [
-          [
-            1,
-            0,
-            0
-          ],
-          [
-            0,
-            1,
-            0
-          ],
-          [
-            0,
-            0,
-            1
-          ]
-        ]
-      },
-      "camera_angle_id": "test5_one_recording",
-      "role": "train_candidate",
-      "selection_reason": "Moving professional game view; changing players and visible red-paint boundary; partial markings may remain hidden"
     }
   ]
 }

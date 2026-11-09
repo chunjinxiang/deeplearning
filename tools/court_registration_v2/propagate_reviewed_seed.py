@@ -11,6 +11,7 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from courtvision.court_registration_v2.core import ROOT,DATA,read_json,write_json,read_image,digest,validate
 from courtvision.court_registration_v2.registration_assistance import propose
+from courtvision.court_registration_v2.workflow_policy import require_active, exclusion_reason
 
 
 def main():
@@ -18,11 +19,15 @@ def main():
     p.add_argument('--manifest',default='data/court_registration_v2/batches/phase3b_five_videos_20261109/manifest.json')
     p.add_argument('--batch-name',required=True);args=p.parse_args()
     if not args.batch_name.replace('_','').isalnum():p.error('Use letters/digits/underscores for batch name.')
-    source=read_json(args.source);validate(source,check_image=True)
+    source=read_json(args.source)
+    try:require_active(source, 'Source propagation')
+    except ValueError as exc:p.error(str(exc))
+    validate(source,check_image=True)
     if source['image']['recording_id']=='test3.mp4':p.error('Held-out test3 is excluded.')
     if source['review_status'] not in ('reviewed','verified') or not source['orientation']['confirmed']:p.error('Review the source and its orientation first.')
     if source['image']['recording_id']=='test2.mp4':p.error('test2 has an explicit recorded AI-development restriction; this automation does not bypass that restriction.')
-    targets=[e for e in read_json(args.manifest)['images'] if e['recording_id']==source['image']['recording_id'] and e['sha256']!=source['image']['sha256']]
+    targets=[e for e in read_json(args.manifest)['images'] if not exclusion_reason(e)
+             and e['recording_id']==source['image']['recording_id'] and e['sha256']!=source['image']['sha256']]
     if not targets:p.error('No other same-recording target images.')
     folder=DATA/'batches'/args.batch_name
     if folder.exists():raise FileExistsError('Never overwrite a previous proposal batch')

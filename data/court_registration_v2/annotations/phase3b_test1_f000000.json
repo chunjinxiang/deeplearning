@@ -1,0 +1,600 @@
+{
+  "schema_version": 2,
+  "image": {
+    "image_id": "phase3b_test1_f000000",
+    "path": "data/court_registration_v2/batches/phase3b_new_videos_20261109/images/test1_f000000.png",
+    "sha256": "2481e5e0a8bef0934550521f08e0a8569249608c03933deec42ae12a42cc104b",
+    "width": 3840,
+    "height": 2160,
+    "court_id": "provisional_pexels_5192155_court",
+    "court_identity_certainty": "provisional source group; exact physical venue unverified",
+    "recording_id": "test1.mp4",
+    "frame_index": 0,
+    "timestamp_seconds": 0.0,
+    "source": {
+      "kind": "video_frame",
+      "path": "data/videos/test1.mp4",
+      "video": "test1.mp4",
+      "video_sha256": "0376be665efb3ce630db46c6b411a80ae64d39988a95cc88dc74e108e3dbcbd9",
+      "frame_index": 0,
+      "timestamp_seconds": 0.0,
+      "timestamp_basis": "zero-based frame index / container FPS",
+      "fps": 29.97002997002997,
+      "total_frames": 190,
+      "original_resolution": [
+        3840,
+        2160
+      ],
+      "rotation_applied_degrees": 0,
+      "native_to_annotation_pixel_transform": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "source_url": "https://videos.pexels.com/video-files/5192155/5192155-uhd_3840_2160_30fps.mp4",
+      "source_asset_page_url": "https://www.pexels.com/video/a-man-playing-basketball-in-a-court-5192155/",
+      "license_status": "ML_training_and_evaluation_clearance_unverified",
+      "usage_clearance": "not cleared for ML",
+      "provenance_manifest": "data/court_registration_v2/batches/phase3b_new_videos_20261109/split_proposal.json",
+      "sampling_method": "12 temporal previews, manual visual diversity selection"
+    },
+    "camera_angle_id": "test1_moving_sequence_f000000",
+    "camera_angle_description": "Frame viewpoint within one moving-camera sequence, not an independent court",
+    "role": "training_candidate",
+    "training_eligible": false,
+    "rotation_requirement_degrees": 0,
+    "selection_reason": "Wide aerial court context, both visible lane boundaries and surrounding grass; small paint features at native 4K.",
+    "prior_model_use_in_CourtVision": false
+  },
+  "review_status": "reviewed",
+  "reviewer": "xc",
+  "view": {
+    "mode": "single_basket",
+    "selected_end": "end_0"
+  },
+  "venue": {
+    "layout": "unknown",
+    "evidence": ""
+  },
+  "marking_convention": "rule_datum_edges_v1",
+  "court": {
+    "standard": "unknown",
+    "dimensions_status": "unverified",
+    "evidence": "",
+    "dimensions_m": null
+  },
+  "orientation": {
+    "visible_end": "end_0",
+    "end_0_anchor": "Basket at the far end, backed by grass and trees",
+    "side_0_anchor": "Left side of the court in test1 frame 0, beside the long blue fence",
+    "confirmed": true
+  },
+  "features": {
+    "end_0.paint_baseline.side_0": {
+      "pixels": [
+        [
+          1493.6859757022273,
+          741.2906471631584
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.paint_freethrow.side_0": {
+      "pixels": [
+        [
+          1572.1130243024954,
+          1033.6380706312407
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.boundary_corner.side_0": {
+      "pixels": [
+        [
+          978.5626114532181,
+          741.8705260828749
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.threepoint_junction.side_0": {
+      "pixels": [
+        [
+          1012.5663423003523,
+          831.498655882881
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.lane.side_0": {
+      "pixels": [
+        [
+          1490.8276619038563,
+          741.808576700618
+        ],
+        [
+          1571.1449273149758,
+          1033.8940581219154
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.threepoint_straight.side_0": {
+      "pixels": [
+        [
+          1080.9395306223907,
+          739.9481155872702
+        ],
+        [
+          1012.1800531007927,
+          829.9534990846429
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.paint_baseline.side_1": {
+      "pixels": [
+        [
+          2228.815490567622,
+          733.1998103992072
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.paint_freethrow.side_1": {
+      "pixels": [
+        [
+          2134.0069201385,
+          1027.015700316455
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.boundary_corner.side_1": {
+      "pixels": [
+        [
+          2737.844364049415,
+          719.9624147668818
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.threepoint_junction.side_1": {
+      "pixels": [
+        [
+          2697.509260242712,
+          807.74760559958
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.lane.side_1": {
+      "pixels": [
+        [
+          2230.9499372458067,
+          732.8719677823258
+        ],
+        [
+          2135.1973096543697,
+          1027.208838588688
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.threepoint_straight.side_1": {
+      "pixels": [
+        [
+          2637.469567853836,
+          722.1099510940501
+        ],
+        [
+          2696.567167853836,
+          805.1576310940501
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.baseline": {
+      "pixels": [
+        [
+          977.8598998681736,
+          740.1218925468503
+        ],
+        [
+          2738.7779742907496,
+          718.6806765603694
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.freethrow": {
+      "pixels": [
+        [
+          1570.9139517680844,
+          1034.6100191553803
+        ],
+        [
+          2134.5699903669956,
+          1028.1035873809165
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.threepoint_arc": {
+      "pixels": [
+        [
+          1011.6604175701756,
+          832.0192123753878
+        ],
+        [
+          1001.4995785045755,
+          851.3601523561881
+        ],
+        [
+          995.5379785045754,
+          871.059352356188
+        ],
+        [
+          995.2606137685756,
+          901.442859300188
+        ],
+        [
+          1006.4580537685755,
+          941.8780593001879
+        ],
+        [
+          1023.1932748117757,
+          968.8246737769878
+        ],
+        [
+          1041.2292748117757,
+          987.6166737769878
+        ],
+        [
+          1067.0412748117758,
+          1009.7566737769878
+        ],
+        [
+          1109.7558361813758,
+          1038.6799310569882
+        ],
+        [
+          1176.2808361813757,
+          1070.854931056988
+        ],
+        [
+          1267.7808361813754,
+          1105.354931056988
+        ],
+        [
+          1310.1558361813754,
+          1117.729931056988
+        ],
+        [
+          1389.2058361813754,
+          1136.629931056988
+        ],
+        [
+          1451.6058361813755,
+          1146.979931056988
+        ],
+        [
+          1517.9058361813754,
+          1157.329931056988
+        ],
+        [
+          1580.6808361813753,
+          1164.154931056988
+        ],
+        [
+          1634.6058361813753,
+          1169.404931056988
+        ],
+        [
+          1716.2058361813754,
+          1174.279931056988
+        ],
+        [
+          1773.4308361813753,
+          1175.779931056988
+        ],
+        [
+          1858.0308361813752,
+          1176.304931056988
+        ],
+        [
+          1916.0058361813751,
+          1174.954931056988
+        ],
+        [
+          1977.2058361813752,
+          1171.654931056988
+        ],
+        [
+          2040.1308361813751,
+          1165.729931056988
+        ],
+        [
+          2103.7308361813753,
+          1159.354931056988
+        ],
+        [
+          2169.280836181375,
+          1150.054931056988
+        ],
+        [
+          2230.1058361813753,
+          1139.779931056988
+        ],
+        [
+          2290.030836181375,
+          1127.404931056988
+        ],
+        [
+          2345.380836181375,
+          1113.979931056988
+        ],
+        [
+          2405.230836181375,
+          1096.954931056988
+        ],
+        [
+          2460.805836181375,
+          1078.129931056988
+        ],
+        [
+          2516.005836181375,
+          1055.1799310569882
+        ],
+        [
+          2562.456554581375,
+          1033.2385646569883
+        ],
+        [
+          2611.949239381375,
+          1004.1252206569883
+        ],
+        [
+          2653.6037161813747,
+          972.9963374569883
+        ],
+        [
+          2678.4620329813747,
+          945.8985326569883
+        ],
+        [
+          2699.9611177813745,
+          912.5301614569883
+        ],
+        [
+          2711.3825065813744,
+          872.6672750569883
+        ],
+        [
+          2711.158557781375,
+          843.3299822569883
+        ],
+        [
+          2706.2316841813745,
+          823.8464366569883
+        ],
+        [
+          2697.2737321813747,
+          807.0502766569883
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "end_0.hoop_center": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_0.backboard_outline": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.paint_baseline.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.paint_freethrow.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.boundary_corner.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.threepoint_junction.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.lane.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.threepoint_straight.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.paint_baseline.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.paint_freethrow.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.boundary_corner.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.threepoint_junction.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.lane.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.threepoint_straight.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.baseline": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.freethrow": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.threepoint_arc": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.hoop_center": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "end_1.backboard_outline": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "centerline.side_0": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "sideline.side_0": {
+      "pixels": [
+        [
+          977.9890889371701,
+          740.1710148389443
+        ],
+        [
+          0.07280956444232846,
+          1887.74345575229
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "centerline.side_1": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "sideline.side_1": {
+      "pixels": [
+        [
+          2738.8866898062715,
+          718.5902236191054
+        ],
+        [
+          3562.046757813816,
+          1721.1837356098333
+        ]
+      ],
+      "state": "visible",
+      "confirmed": true,
+      "origin": "manual"
+    },
+    "centerline": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    },
+    "center_circle": {
+      "state": "unannotated",
+      "pixels": [],
+      "confirmed": false,
+      "origin": "manual"
+    }
+  },
+  "notes": "Independent manual review draft. Zero copied/proposed points. Confirm venue-relative basket and side anchors before labeling. Unknown court standard/dimensions; selected_end=end_0 is only a UI filter. Licensing and physical identity must be cleared before ML use. Wide aerial court context, both visible lane boundaries and surrounding grass; small paint features at native 4K."
+}

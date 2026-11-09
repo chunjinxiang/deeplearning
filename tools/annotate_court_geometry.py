@@ -12,6 +12,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from courtvision.court_registration_v2.core import DATA,FEATURES,path,read_json,write_json
 from courtvision.court_registration_v2 import gui as base_gui
 from courtvision.court_registration_v2.half_court import feature_groups
+from courtvision.court_registration_v2.workflow_policy import annotation_entries
 
 
 class GeometryApp(base_gui.GeometryApp):
@@ -187,6 +188,8 @@ def main():
     parser.add_argument('--manifest',default=str(DATA/'manifests/phase1_worklist.json'))
     args=parser.parse_args()
     if not path(args.manifest).exists():parser.error('Run tools/court_registration_v2/prepare_phase1.py first.')
+    try:annotation_entries(read_json(args.manifest))
+    except ValueError as exc:parser.error(str(exc))
     root=tk.Tk();GeometryApp(root,path(args.manifest));root.mainloop()
 
 if __name__=='__main__':main()

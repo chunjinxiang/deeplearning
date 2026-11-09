@@ -4,6 +4,7 @@ import cv2
 import numpy as np
 from .core import FEATURES, empty_annotation, validate
 from .propagation import source_vertices, _polyline_crosses
+from .workflow_policy import require_active
 
 
 def register(source, target, source_mask=None):
@@ -56,6 +57,8 @@ def register(source, target, source_mask=None):
 
 def propose(source_doc, entry, source, target):
     """Reviewed same-recording seed only. H initializes LK, never fills failed vertices."""
+    require_active(source_doc, 'Source propagation')
+    require_active(entry, 'Target propagation')
     validate(source_doc)
     if source_doc['review_status'] not in ('reviewed','verified') or not source_doc['orientation']['confirmed']:
         raise ValueError('Reviewed orientation-confirmed source required.')

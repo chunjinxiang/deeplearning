@@ -12,6 +12,7 @@ import numpy as np
 import torch
 from torch.utils.data import Dataset, DataLoader
 from .core import ROOT, DATA, CONVENTION, read_json, write_json, read_image, digest, validate
+from .workflow_policy import exclusion_reason, require_active
 from courtvision.landmark_cnn import letterbox, to_canvas, from_canvas, gaussian_targets, image_tensor, masked_losses
 from courtvision.landmark_transfer import ResNet18Heatmaps, imagenet_normalize, official_weights_path
 
@@ -19,6 +20,7 @@ ROLES=('paint_baseline.side_0','paint_baseline.side_1','paint_freethrow.side_0',
 
 
 def targets(doc):
+    require_active(doc, 'Coordinate/visibility target export')
     validate(doc)
     end=doc['orientation']['visible_end']
     if end=='both':end=doc.get('view',{}).get('selected_end','unknown')
@@ -49,9 +51,13 @@ def collect(registry):
     candidates=[]
     for p in (DATA/'annotations').glob('*.json'):
         d=read_json(p)
+        if exclusion_reason(d):continue
         if d['review_status'] in ('reviewed','verified'):candidates.append((p,d))
     for entry in registry['images']:
         group=groups[entry['court_id']]
+        excluded=exclusion_reason(group) or exclusion_reason(entry)
+        if excluded:
+            issues.append(dict(image_id=entry['image_id'],reason='excluded_by_user',detail=excluded));continue
         if group['split']=='test':raise ValueError('Held-out images must not enter a development registry.')
         if group['split']=='quarantine':
             issues.append(dict(image_id=entry['image_id'],reason='quarantined_source_not_for_model_use'));continue
@@ -75,6 +81,7 @@ def collect(registry):
 def readiness(registry,records):
     groups={g['court_group_id']:g for g in registry['groups']};blockers=[];splits=defaultdict(set)
     for g in registry['groups']:
+        if exclusion_reason(g):continue
         for alias in [g['court_group_id']]+g.get('physical_aliases',[]):splits[alias].add(g['split'])
         if g['split'] in ('train','validation'):
             if not g.get('identity_confirmed'):blockers.append('Physical identity unverified: '+g['court_group_id'])
@@ -82,6 +89,7 @@ def readiness(registry,records):
     if any(len(v)>1 for v in splits.values()):blockers.append('Same physical alias crosses splits')
     seen={}
     for r in records:
+        if exclusion_reason(r):blockers.append('Excluded-by-user image in development index: '+r['image_id'])
         if r['split'] not in ('train','validation'):blockers.append('Held-out/unknown split in development index')
         old=seen.setdefault(r['image_sha256'],r['split'])
         if old!=r['split']:blockers.append('Duplicate image crosses splits')
@@ -99,6 +107,7 @@ class V2Dataset(Dataset):
         if size%32:raise ValueError('Input size must be divisible by 32.')
         self.records=records;self.size=size;self.samples=[]
         for r in records:
+            require_active(r, 'Training/evaluation dataset loading')
             if digest(r['image_path'])!=r['image_sha256'] or digest(r['annotation_path'])!=r['annotation_sha256']:raise ValueError('Frozen input changed')
             doc=read_json(r['annotation_path']);validate(doc,check_image=True)
             if targets(doc)!=r['targets']:raise ValueError('Targets no longer match saved annotation')
@@ -140,6 +149,7 @@ def image_metrics(prediction,row):
 
 @torch.inference_mode()
 def evaluate(model,dataset,device):
+    for row in dataset.records:require_active(row, 'Model evaluation')
     model.eval();rows=[]
     for i,r in enumerate(dataset.records):
         logits,vis=model(dataset[i]['image'][None].to(device));pred,peak=decode(logits[0],dataset.samples[i]['transform'])
@@ -209,7 +219,9 @@ class Predictor:
 
     @torch.inference_mode()
     def __call__(self,image):
-        if isinstance(image,(str,Path)):image=read_image(image)
+        if isinstance(image,(str,Path)):
+            require_active(dict(path=str(image),sha256=digest(image)), 'Model inference')
+            image=read_image(image)
         canvas,tr=letterbox(image,self.config['input_size'])
         heat,vis=self.model(imagenet_normalize(image_tensor(canvas))[None].to(self.device))
         points,scores=decode(heat[0],tr);visible=vis[0].sigmoid().cpu().numpy()

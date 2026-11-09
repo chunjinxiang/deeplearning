@@ -189,5 +189,16 @@
       "role": "train_candidate",
       "selection_reason": "Moving professional game view; changing players and visible red-paint boundary; partial markings may remain hidden"
     }
-  ]
+  ],
+  "split": "validation",
+  "split_status": "provisional_physical_independence_unverified",
+  "split_assignments": {
+    "local_court_recordings_unverified": "train",
+    "provisional_pexels_5192155_court": "train",
+    "provisional_mixkit_44444_court": "quarantine",
+    "provisional_pexels_18397369_court": "test",
+    "provisional_pexels_10721054_court": "excluded_by_user",
+    "provisional_pexels_18884168_court": "validation"
+  },
+  "split_assignment_note": "Current split_assignments / registry groups override historical role strings embedded in immutable source image entries."
 }

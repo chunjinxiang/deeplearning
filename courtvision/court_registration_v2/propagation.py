@@ -11,6 +11,7 @@ import cv2
 import numpy as np
 
 from .core import FEATURES, empty_annotation, validate
+from .workflow_policy import require_active
 
 
 @dataclass(frozen=True)
@@ -49,6 +50,8 @@ def track_vertices(previous, current, vertices, *, source_recording,
     quality_score is a heuristic tracking score, not visibility probability
     or keypoint accuracy. Even accepted tracks require human review.
     """
+    require_active(dict(recording_id=source_recording), 'Source optical flow')
+    require_active(dict(recording_id=target_recording), 'Target optical flow')
     if not source_recording or source_recording != target_recording:
         raise ValueError('Optical flow requires the same recording, not just the same court.')
     if previous.shape != current.shape or previous.ndim != 3:
@@ -175,6 +178,8 @@ def _polyline_crosses(points):
 
 def propagated_draft(source, entry, tracking):
     """Only complete accepted features enter the GUI; never bridge missing vertices."""
+    require_active(source, 'Source propagation')
+    require_active(entry, 'Target propagation')
     validate(source)
     if source['review_status'] not in ('reviewed', 'verified') or not source['orientation']['confirmed']:
         raise ValueError('Propagation needs reviewed source geometry and orientation.')
