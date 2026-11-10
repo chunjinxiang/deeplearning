@@ -307,8 +307,9 @@ def clip_detections(detector, weights, imgsz, video, cache):
     """Boxes and keypoints of every frame of a clip, cached: (frames, per frame (boxes, keypoints))."""
     if cache.is_file():
         data = np.load(cache)
+        boxes, keypoints = data["boxes"], data["keypoints"]          # once: each data[...] reads the whole array again
         edges = np.concatenate([[0], np.cumsum(data["counts"])])
-        return data["frames"], [(data["boxes"][a:b], data["keypoints"][a:b]) for a, b in zip(edges, edges[1:])]
+        return data["frames"], [(boxes[a:b].copy(), keypoints[a:b].copy()) for a, b in zip(edges, edges[1:])]
     capture = cv2.VideoCapture(str(video))
     frames, found, batch = [], [], []
 
