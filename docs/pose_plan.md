@@ -349,7 +349,7 @@ The app changed in a separate commit: `--scorer a-real` is the default, `--score
 | V3-aug | +0.029 (-0.019 to +0.068) | 75.6 | No |
 | V3-early | +0.014 (-0.034 to +0.060) | 72.8 | No |
 
-**Session angle test** (p1-p4, 208 later shots on phone A, 198 on phone B). Arm-fault AUC on phone A / phone B: A 0.610 / 0.595, V1 upper + A 0.628 / 0.599, V1 upper 0.625 / 0.594, B2 0.557 / 0.533, block 1 0.550 / 0.535, B2 + block 1 0.554 / 0.534. Deep rule against A: V1 upper and V1 upper + A pass on both phones; block 1 fails on both (-0.093 to -0.029 and -0.089 to -0.032). Clean drop in r from phone A to B: A 0.11, B2 0.28 (CI of the difference -0.309 to -0.021). B2's 0-100 score falls by 18 points on average.
+**Session angle test** (p1-p4, 213 later shots on phone A, 205 on phone B). Arm-fault AUC on phone A / phone B: A 0.610 / 0.595, V1 upper + A 0.628 / 0.599, V1 upper 0.625 / 0.594, B2 0.557 / 0.533, block 1 0.550 / 0.535, B2 + block 1 0.554 / 0.534. Deep rule against A: V1 upper and V1 upper + A pass on both phones; block 1 fails on both (-0.093 to -0.029 and -0.089 to -0.032). Clean drop in r from phone A to B: A 0.11, B2 0.28 (CI of the difference -0.309 to -0.021). B2's 0-100 score falls by 18 points on average.
 
 **Cross-day test, report only.** On phone A, the gap in r from a 26 Oct enrolment: p1 A 0.24, B2 1.39, block 1 1.19; p2 A 0.51, B2 0.35. Fault AUC moves by 0.03 or less for most scorers, and A's CIs include 0 for both shooters.
 
