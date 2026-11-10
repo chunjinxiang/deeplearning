@@ -1,10 +1,10 @@
 """OpenCV live demo of the pose engine: webcam or video, click a player to follow, feedback after each shot.
 
 Run from the project root (pose environment):
-    python -m app.pose.live_demo --source 0                        # laptop webcam
-    python -m app.pose.live_demo --source videos/clip.mp4          # a recording, played at real speed
-    python -m app.pose.live_demo --source 0 --model accurate       # yolo11m-pose instead of the fine-tuned yolo11n-pose
-    python -m app.pose.live_demo --source 0 --model lite-stock     # stock yolo11n-pose
+    python -m app.pose.live_demo --source 0                        # laptop webcam, with lite-general (stock yolo11n-pose)
+    python -m app.pose.live_demo --source videos/clip.mp4          # a recording at real speed, with lite-court (task 12)
+    python -m app.pose.live_demo --source 0 --model accurate       # stock yolo11m-pose
+    python -m app.pose.live_demo --source clip.mp4 --model lite-general     # stock Lite on a video file
 
 Mouse: left click = follow that player; right click = back to automatic choice.
 Keys: E = enrol a new player (name and shooting hand are typed in the terminal), Y / N = answer the
@@ -149,9 +149,10 @@ def describe(event):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--source", default="0", help="webcam index, video file or stream URL")
-    parser.add_argument("--model", default="lite", choices=list(engine.DETECTORS))
+    parser.add_argument("--model", default=None, choices=[*engine.DETECTORS, *engine.ALIASES],
+                        help="default: lite-court for a video file, lite-general for a webcam or stream")
     parser.add_argument("--imgsz", type=int, default=None,
-                        help="detector input size (default: lite 960 for video files, 640 for webcam or stream; accurate 1280)")
+                        help="detector input size (default: Lite 960 for video files, 640 for webcam or stream; accurate 1280)")
     parser.add_argument("--scorer", default="upper", choices=["upper", "b2"],
                         help="upper: the upper-body score of task 10g, provisional until the session test; b2: the earlier whole-body score")
     parser.add_argument("--show-legs", action="store_true", help="show the legs bar with the upper-body score; off by default, as it has no evidence behind it")
@@ -165,7 +166,7 @@ def main():
     detector = engine.PoseDetector(args.model, imgsz=args.imgsz, live=not source.is_file)
     eng = engine.Engine(detector=detector, store=engine.ProfileStore(args.profiles_dir), score_norm=args.score_norm, scorer=args.scorer)
     eng.prepare_profiles()
-    print(f"Source: {args.source} ({source.fps:.0f} fps)  model: {detector.name} at {detector.imgsz} px  "
+    print(f"Source: {args.source} ({source.fps:.0f} fps)  model: {detector.choice} ({detector.name}) at {detector.imgsz} px  "
           f"profiles: {sorted(eng.profiles) or 'none'}")
     print(HELP)
     view = {"scale": 1.0}

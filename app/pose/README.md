@@ -16,20 +16,22 @@ Both compare the shot with the player's own enrolled reference shots.
 From the project root, in the pose environment (`requirements-pose.txt`):
 
 ```
-python -m app.pose.live_demo --source 0                          # laptop webcam
-python -m app.pose.live_demo --source videos/some_clip.mp4       # a recording, played at its real frame rate
-python -m app.pose.live_demo --source rtsp://...                 # a stream URL
-python -m app.pose.live_demo --source 0 --model accurate         # yolo11m-pose instead of the fine-tuned yolo11n-pose
-python -m app.pose.live_demo --source 0 --model lite-stock       # stock yolo11n-pose
+python -m app.pose.live_demo --source 0                          # laptop webcam, with lite-general
+python -m app.pose.live_demo --source videos/some_clip.mp4       # a recording at its real frame rate, with lite-court
+python -m app.pose.live_demo --source rtsp://...                 # a stream URL, with lite-general
+python -m app.pose.live_demo --source 0 --model accurate         # stock yolo11m-pose
+python -m app.pose.live_demo --source videos/some_clip.mp4 --model lite-general   # stock Lite on a video file
 ```
 
 | Option | Meaning |
 |---|---|
-| `--model lite` (default) | yolo11n-pose fine-tuned on our court (task 12): 960 px input for video files, 640 px for a webcam or stream. On unfamiliar scenes use one of the two below |
-| `--model lite-stock` | stock yolo11n-pose at the same input sizes |
-| `--model accurate` | yolo11m-pose at 1280 px input: better keypoints, wants a GPU |
+| `--model lite-court` (default for video files) | yolo11n-pose fine-tuned on our court (task 12), 960 px for video files, 640 px for a webcam or stream |
+| `--model lite-general` (default for a webcam or stream) | stock yolo11n-pose at the same input sizes |
+| `--model accurate` | stock yolo11m-pose at 1280 px: better keypoints, wants a GPU |
 
-Task 12b trained a Lite and an Accurate with COCO replay. Both find people far better on unfamiliar scenes, but neither passed its rule: the Lite lost the clicked player in the replay test, and both fell more than 0.03 below stock on COCO keypoints. So `--model lite` and `--model accurate` are unchanged. See "Task 12b result, M2" and "Task 12b result, L2" in `docs/pose_plan.md`.
+**Why the source picks the Lite model.** The court Lite of task 12 finds players on our court that stock misses, but it scores about 0 on COCO (keypoint AP 0.004 against stock's 0.345) and often finds nobody on an unfamiliar scene. A video file is usually our court, and a webcam usually isn't. `lite` and `lite-stock` still work as the earlier names of `lite-court` and `lite-general`.
+
+Task 12b trained a Lite and an Accurate with COCO replay (L2 and M2). Both find people far better on unfamiliar scenes, but neither passed its rule: L2 lost the clicked player in the replay test, and both fell more than 0.03 below stock on COCO keypoints. They stay ablations in `pose_02` section 7.1 and aren't app options. See "Task 12b result, M2" and "Task 12b result, L2" in `docs/pose_plan.md`.
 
 | Option | Meaning |
 |---|---|

@@ -491,6 +491,29 @@ class ResolutionTests(unittest.TestCase):
             self.assertEqual(engine.PoseDetector("accurate", device="cpu", live=True).imgsz, 1280)
 
 
+class ModelChoiceTests(unittest.TestCase):
+    def test_the_source_decides_without_a_model(self):
+        self.assertEqual(engine.default_model(live=True), "lite-general")
+        self.assertEqual(engine.default_model(live=False), "lite-court")
+        with mock.patch.object(engine.extract, "load_model", return_value=None):
+            self.assertEqual(engine.PoseDetector(device="cpu", live=True).choice, "lite-general")
+            self.assertEqual(engine.PoseDetector(device="cpu", live=True).name, engine.LITE_STOCK)
+
+    def test_the_three_options(self):
+        self.assertEqual(set(engine.DETECTORS), {"lite-court", "lite-general", "accurate"})
+        self.assertEqual(engine.DETECTORS["lite-court"][0], engine.LITE_STUDENT)
+        self.assertEqual(engine.DETECTORS["lite-general"][0], "yolo11n-pose")
+        self.assertEqual(engine.DETECTORS["accurate"][0], "yolo11m-pose")
+
+    def test_earlier_names_still_work(self):
+        with mock.patch.object(engine.extract, "load_model", return_value=None):
+            self.assertEqual(engine.PoseDetector("lite-stock", device="cpu").choice, "lite-general")
+
+    def test_an_explicit_model_wins_over_the_source(self):
+        with mock.patch.object(engine.extract, "load_model", return_value=None):
+            self.assertEqual(engine.PoseDetector("accurate", device="cpu", live=True).choice, "accurate")
+
+
 class LiteModelTests(unittest.TestCase):
     def detector(self, model="lite", present=True, digest=engine.LITE_STUDENT_SHA256, **options):
         path = Path("student.pt")

@@ -29,8 +29,15 @@ LITE_STOCK = "yolo11n-pose"
 LITE_STUDENT = "distill-own-trackid-960"       # task 12; the weights are not committed
 LITE_STUDENT_SHA256 = "2aff9b54a2db6395d6a26c51e9265cd0cb29f23d5b773e0ba7f07237044df856"
 LITE_STUDENT_PATH = extract.ROOT / ".cache/models" / f"{LITE_STUDENT}.pt"
-DETECTORS = {"lite": (LITE_STUDENT, LITE_SIZES), "lite-stock": (LITE_STOCK, LITE_SIZES),
+DETECTORS = {"lite-court": (LITE_STUDENT, LITE_SIZES), "lite-general": (LITE_STOCK, LITE_SIZES),
              "accurate": ("yolo11m-pose", {"file": 1280, "live": 1280})}
+ALIASES = {"lite": "lite-court", "lite-stock": "lite-general"}      # the names before task 12b, kept for saved runs and scripts
+
+
+def default_model(live):
+    """``lite-general`` for a webcam or stream, ``lite-court`` for a video file. The court Lite (task 12) finds players on our court that
+    stock misses, but it scores about 0 on COCO and often finds nobody on an unfamiliar scene, which is what a webcam usually shows."""
+    return "lite-general" if live else "lite-court"
 BUFFER_S = 3.0                 # keypoints kept per track
 TRACK_TIMEOUT_S = 0.5          # a track unseen this long is dropped
 REACQUIRE_S = 10.0             # a lost selected player is searched for by torso colour this long
@@ -112,14 +119,16 @@ def lite_student_weights():
 
 
 class PoseDetector:
-    """YOLO11-pose: "lite" = yolo11n-pose fine-tuned on our court (task 12), "lite-stock" = stock yolo11n-pose,
-    "accurate" = yolo11m-pose. Returns boxes [N, 4] and keypoints [N, 17, 3] (x, y, confidence) in frame pixels.
+    """YOLO11-pose: "lite-court" = yolo11n-pose fine-tuned on our court (task 12), "lite-general" = stock yolo11n-pose,
+    "accurate" = stock yolo11m-pose; "lite" and "lite-stock" are the earlier names. With no model, the source decides (``default_model``).
+    Returns boxes [N, 4] and keypoints [N, 17, 3] (x, y, confidence) in frame pixels.
     The input size defaults by source: video files can afford more than a laptop webcam (``live=True``); ``imgsz``
     overrides it, and ``weights`` runs another weights file at that model's input sizes."""
 
-    def __init__(self, model="lite", device=None, imgsz=None, live=False, weights=None):
+    def __init__(self, model=None, device=None, imgsz=None, live=False, weights=None):
         import torch
-        name, sizes = DETECTORS[model]
+        self.choice = ALIASES.get(model, model) or default_model(live)
+        name, sizes = DETECTORS[self.choice]
         if name == LITE_STUDENT and weights is None:
             weights = lite_student_weights()
             name = LITE_STOCK if weights is None else name
