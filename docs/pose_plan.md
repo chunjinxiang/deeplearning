@@ -324,6 +324,45 @@ All four are drawn once per shot, and both phones of a pair get the same draw, s
 
 **Rule.** V3-aug joins the online test if its SPL random-camera AUC over non-knee faults is not more than 0.03 below block 1's on the same 2 players. A 2-player mean against the 5-player bar of 0.745 would mostly show which players were picked, so that bar is reported and doesn't decide. If V3-aug joins, it is a fifth candidate under "One rule for all candidates", and the report states how many were compared, 4 or 5. Its 0-100 mapping then rests on 2 players, as only 2 fold models exist, and is reported as such.
 
+## Freeze, 10 Nov 2026, before the final tests
+
+**From this commit on, no model, setting or candidate changes.** The owner set the freeze for today, two days before the 12 Nov date written
+earlier. No score exists yet on the online videos or the 6 Nov session. Full hashes are in `data/pose/frozen_models.json`.
+
+**Poses for every test:** stock `yolo11m-pose` at 1280 px, sha256 `29b17eaf3a3117cb`. The app's Lite
+models aren't used in the tests. **Checkpoints:** MotionBERT-Lite `6a6ad0055c7ad50d`; V3-early final `902f079df0a449ef`; V3-aug final `01ea9eacca36de21`.
+
+**Scorers and candidates.** Each is fitted on all 5 SPL players, saved, and loaded only through `frozen.load`, which checks the file's hash and
+a fingerprint, the distances of 30 fixed SPL shots. The tests read the 0-100 mappings by the hash below.
+
+| Scorer | Role | Tests | Settings | Saved fit, sha256 | Mapping, sha256 |
+|---|---|---|---|---|---|
+| B2 | reference | online, session | PCA + Mahalanobis on all 17 joints, 160 components | `d517d4067dc0560d` | `20f4a426f9881880` |
+| A | default | online, session | B2 on nose, shoulders, elbows and wrists, centred on the shoulders in every frame, 240 components | `33b62b2be96016c5` | `f0876adf71b57127` |
+| block 1 | Deep candidate (session) | online, session | frozen MotionBERT block 1, pooled, 240 components | `832409ecc38fd516` | none |
+| B2 + block 1 | report only | online, session | z-scores of B2 (160) and block 1 (240) against the enrolment, equal weights | `26e99c82df0f37c5` | none |
+| V1 upper | candidate (online and session) | online, session | frozen MotionBERT block 1 with the legs masked, fixed scale, upper tokens, 240 components | `f494fd832bc6cad0` | `31189dcf7393fdfd` |
+| V1 upper + A | candidate (online and session) | online, session | z-scores of V1 upper and A against the enrolment, equal weights; mapping on softplus(z) | `d92db7553a065f79` | `9ef0aee87601f43c` |
+| V3-early | candidate (online) | online | MotionBERT with blocks 1-2 fine-tuned on real footage, final model, block 1 upper tokens, 160 components, PCA on real + SPL | `60b5bf17b63138f3` | `0531e4cfac3c36e4` |
+| V3-aug | candidate (online) | online | V3-early with geometric augmentation, final model, block 1 upper tokens, 200 components, PCA on real + SPL | `9e1419ccfadfc7a5` | `1e35a888af514a82` |
+| A-real | classical control (online) | online | A with its PCA and normal-variation model on real + SPL, 240 components | `e8dd6490e647c397` | `bc93d68f4477f587` |
+
+**Choices fixed with the freeze, before any score.**
+- **Block 1 uses 240 components,** the median of its 5 validation-chosen counts (160, 240, 200, 240, 240), as A and V1 got theirs. Before this,
+  block 1 had no fit on all 5 players. The B2 + block 1 fusion uses B2's 160 and block 1's 240, with equal weights on z-scores.
+- **Hands:** the owner gave `hamforfree` right and p1-p4 in the session. The owner's message for `olsino` and `babic` had placeholders, so their hand
+  is left, a choice made here: both are filmed side-on facing left, the arm holding the ball is the one nearer the camera, and the detector's
+  `side` agrees on 88 of 98 and 99 of 101 real shots. A wrong hand would make their windows invalid.
+- **`olsino-021802-0` has no label in the file,** so it isn't a labelled real shot and isn't used. Its ball filter shows no attempt and no rise.
+- **Release search:** 0.5 s either side of the candidate's release on every video, which is 15 frames at the session's 30 fps, as before.
+- **"Median clean score"** in the one rule is the app's 0-100 score (`spread` norm), the median per shooter, then the mean over shooters, as the drop
+  is summarised. **Fault AUC** in both rules is arm faults only.
+- **CIs:** 2,000 bootstrap draws, shooters and then shots within each shooter. The cross-day test has 2 shooters and resamples shots only, as
+  pre-registered, with 500 draws for the AUC difference and 2,000 for the gap.
+- **r isn't defined for the two z-score fusions** (B2 + block 1, V1 upper + A), as for the view-shift test. Their AUC and, for V1 upper + A, the 0-100 score
+  are reported.
+- **The Deep option:** if several deep candidates pass, the one with the higher mean arm-fault AUC over the two phones is offered.
+
 ## Remaining tasks (in order)
 
 Decision after task 9: all deep models so far learned without seeing a fault, and better features
@@ -366,7 +405,7 @@ Remaining pose tasks (after the final modelling decision):
     online test videos line. Done: neither qualifies, so the task 12 Lite and stock Accurate stay, see "Task 12b result, M2" and "Task 12b result, L2"
     below.
 13. (Optional) temporal keypoint refiner.
-14. `pose_03` final evaluation.
+14. `pose_03` final evaluation. Models frozen 10 Nov, see "Freeze, 10 Nov 2026" above.
 15. Rehab scalability.
 16. ONNX export and dashboard integration.
 
