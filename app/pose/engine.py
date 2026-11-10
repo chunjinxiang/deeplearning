@@ -34,6 +34,21 @@ DETECTORS = {"lite-court": (LITE_STUDENT, LITE_SIZES), "lite-general": (LITE_STO
 ALIASES = {"lite": "lite-court", "lite-stock": "lite-general"}      # the names before task 12b, kept for saved runs and scripts
 
 
+SCORERS = ("a-real", "upper", "deep", "b2")
+# The final tests (pose_03): A-real passed the one rule for all candidates and became the default; V1 upper + A earned the "Deep" option.
+FROZEN_SCORERS = {"a-real": ("A-real", "score_calibration_a-real.json"), "deep": ("V1 upper + A", "score_calibration_fusion.json")}
+
+
+def frozen_scorer(choice):
+    """(model behind the score, mapping) of a frozen scorer, or (None, None) if its fit isn't on this machine."""
+    from courtvision.pose import deep_last, frozen
+    name, mapping = FROZEN_SCORERS[choice]
+    model = frozen.saved_fit(name)
+    if model is None:
+        return None, None
+    return (deep_last.FusionDistance(model) if choice == "deep" else model), live.load_score_calibration(extract.ROOT / "data/pose" / mapping)
+
+
 def default_model(live):
     """``lite-general`` for a webcam or stream, ``lite-court`` for a video file. The court Lite (task 12) finds players on our court that
     stock misses, but it scores about 0 on COCO and often finds nobody on an unfamiliar scene, which is what a webcam usually shows."""
@@ -348,7 +363,7 @@ class Engine:
     def __init__(self, detector=None, b2=None, store=None, identity_threshold=None, score_norm="spread", scorer=None):
         self.detector = detector
         self.b2 = b2
-        self.scorer_name = scorer or ("b2" if b2 is not None else "upper")     # "upper" (task 10g) or "b2"; a given B2 means b2
+        self.scorer_name = scorer or ("b2" if b2 is not None else "a-real")    # one of SCORERS; a given B2 means b2
         self.score_norm = score_norm                   # ``live.FormScorer``: "spread", or "median" to compare
         self.tracker = StreamTracker()
         self.releases = ReleaseDetector()
@@ -384,11 +399,14 @@ class Engine:
         return self.b2
 
     def build_scorer(self, profile):
-        """The upper-body score keeps B2 for identity, and works out its normalisation from the references: a profile stores B2's."""
+        """The upper-body scores keep B2 for identity, and work out their normalisation from the references: a profile stores B2's.
+        "a-real" and "deep" use their frozen fit and mapping (pose_03); without the fit on this machine they fall back to "upper"."""
         if self.scorer_name == "b2":
             return live.FormScorer(profile.references, self.final_b2(), norm=self.score_norm, normalisation=profile.normalisation)
-        return live.FormScorer(profile.references, live.final_part("a"), norm=self.score_norm, legs=live.final_part("lower"), identity=self.final_b2(),
-                               calibration=live.load_score_calibration(live.UPPER_CALIBRATION_JSON))
+        model, calibration = frozen_scorer(self.scorer_name) if self.scorer_name in FROZEN_SCORERS else (None, None)
+        if model is None:
+            model, calibration = live.final_part("a"), live.load_score_calibration(live.UPPER_CALIBRATION_JSON)
+        return live.FormScorer(profile.references, model, norm=self.score_norm, legs=live.final_part("lower"), identity=self.final_b2(), calibration=calibration)
 
     def profile_scorer(self, profile):
         if profile.name not in self.scorers or self.scorers[profile.name].references.shape != profile.references.shape:
