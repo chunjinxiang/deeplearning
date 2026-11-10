@@ -324,6 +324,42 @@ All four are drawn once per shot, and both phones of a pair get the same draw, s
 
 **Rule.** V3-aug joins the online test if its SPL random-camera AUC over non-knee faults is not more than 0.03 below block 1's on the same 2 players. A 2-player mean against the 5-player bar of 0.745 would mostly show which players were picked, so that bar is reported and doesn't decide. If V3-aug joins, it is a fifth candidate under "One rule for all candidates", and the report states how many were compared, 4 or 5. Its 0-100 mapping then rests on 2 players, as only 2 fold models exist, and is reported as such.
 
+## Final test results, 10 Nov 2026 (`pose_03` sections 1-4, `data/pose/final_tests.json`)
+
+Each test ran once on the frozen models, as pre-registered. Every result is in `pose_03`.
+
+**Decisions.**
+
+| Question | Answer | From |
+|---|---|---|
+| Default score | **A-real**, replacing A | Online test, one rule for all candidates (5 compared) |
+| Classical scorer | **A-real** | Online test |
+| Deep option | **V1 upper + A** (`--scorer deep`), not the default | Session angle test |
+| Pose models | Unchanged | Task 12b |
+
+The app changed in a separate commit: `--scorer a-real` is the default, `--scorer deep` is new, and `upper` and `b2` stay.
+
+**Online test** (olsino, babic, hamforfree; 299 of 300 labelled real shots usable; 87, 91 and 91 scored). Arm-fault AUC: B2 0.830, B2 + block 1 0.816, A-real 0.815, V1 upper 0.796, V1 upper + A 0.796, V3-aug 0.791, block 1 0.790, V3-early 0.775, A 0.762.
+
+| Candidate | Difference from A (CI) | Median clean score (A 78.7) | Passes |
+|---|---|---|---|
+| A-real | +0.053 (+0.022 to +0.085) | 80.2 | **Yes, highest AUC** |
+| V1 upper + A | +0.035 (+0.014 to +0.052) | 79.5 | Yes |
+| V1 upper | +0.035 (-0.0001 to +0.064) | 76.8 | No |
+| V3-aug | +0.029 (-0.019 to +0.068) | 75.6 | No |
+| V3-early | +0.014 (-0.034 to +0.060) | 72.8 | No |
+
+**Session angle test** (p1-p4, 208 later shots on phone A, 198 on phone B). Arm-fault AUC on phone A / phone B: A 0.610 / 0.595, V1 upper + A 0.628 / 0.599, V1 upper 0.625 / 0.594, B2 0.557 / 0.533, block 1 0.550 / 0.535, B2 + block 1 0.554 / 0.534. Deep rule against A: V1 upper and V1 upper + A pass on both phones; block 1 fails on both (-0.093 to -0.029 and -0.089 to -0.032). Clean drop in r from phone A to B: A 0.11, B2 0.28 (CI of the difference -0.309 to -0.021). B2's 0-100 score falls by 18 points on average.
+
+**Cross-day test, report only.** On phone A, the gap in r from a 26 Oct enrolment: p1 A 0.24, B2 1.39, block 1 1.19; p2 A 0.51, B2 0.35. Fault AUC moves by 0.03 or less for most scorers, and A's CIs include 0 for both shooters.
+
+**What to keep in mind:**
+- **B2 had the best online arm-fault AUC,** above A-real (CI of the difference -0.072 to +0.058). The rule compared candidates with A, the default at the time, so B2 didn't enter it. On one camera and one spot per shooter, the legs didn't hurt B2 as on our multi-spot footage. In the session it was the other way: the upper-body scorers beat B2 on both phones.
+- **A-real trained on our footage, including the session,** so the online test is its only test on new people: 3 shooters, one view each.
+- **The hands of `olsino` and `babic` were set at the freeze from the video and the detector,** not confirmed by the owner.
+- **The knee check is near chance in the session** for the scorers that see the legs (0.51 to 0.56). Online, B2 reaches 0.773, and A and the leg-free scorers are at 0.5 by construction.
+- **All faults are synthetic 2D changes.** There is still no real-fault test.
+
 ## Freeze, 10 Nov 2026, before the final tests
 
 **From this commit on, no model, setting or candidate changes.** The owner set the freeze for today, two days before the 12 Nov date written
@@ -405,7 +441,8 @@ Remaining pose tasks (after the final modelling decision):
     online test videos line. Done: neither qualifies, so the task 12 Lite and stock Accurate stay, see "Task 12b result, M2" and "Task 12b result, L2"
     below.
 13. (Optional) temporal keypoint refiner.
-14. `pose_03` final evaluation. Models frozen 10 Nov, see "Freeze, 10 Nov 2026" above.
+14. `pose_03` final evaluation. Models frozen 10 Nov; the final tests are done, see "Final test results, 10 Nov 2026" above. A-real is the default
+    and V1 upper + A the Deep option.
 15. Rehab scalability.
 16. ONNX export and dashboard integration.
 
