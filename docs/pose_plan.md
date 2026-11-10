@@ -363,7 +363,8 @@ Remaining pose tasks (after the final modelling decision):
 12b. Online test videos: public free-throw videos of new adult shooters as a locked test set, see "Online test videos" above. Pre-registered 6 Nov;
     used only after the 12 Nov freeze.
 12b. (Pose estimators.) Fine-tune Lite and Accurate for generality, with COCO replay, see "Task 12b: pre-registration" above. This shares its number with the
-    online test videos line. L2 done: it doesn't qualify, and the task 12 Lite stays, see "Task 12b result, L2" below. M2 comes after task 10i.
+    online test videos line. Done: neither qualifies, so the task 12 Lite and stock Accurate stay, see "Task 12b result, M2" and "Task 12b result, L2"
+    below.
 13. (Optional) temporal keypoint refiner.
 14. `pose_03` final evaluation.
 15. Rehab scalability.
@@ -551,9 +552,26 @@ Scorings not chosen, and not eligible: V3-early block 1 all tokens 0.712, block 
 - Part of that drop may come from the PCA and not the weights: A-real changes only its PCA and normal-variation model, and it falls from 0.938 to 0.831 on clean SPL. V3 used the same mix, and the two effects weren't separated. A's 0.938 is inflated (task 10g), and under noise 0.01 the two are close: A-real 0.751, A 0.762.
 - One seed, 3 online shooters, synthetic faults, and unlabelled group pairs whose shooting hand is unconfirmed, as stated in the pre-registration.
 
+## Task 12b result, M2 (`pose_02` section 7.1, `data/pose/generality_results.json`)
+
+**Decision:** M2 doesn't qualify, so stock Accurate stays, and isn't joined by an "Accurate (fine-tuned)" option. It passes Outdoor and fails COCO AP. The pre-registered scorer tests keep stock Accurate poses either way. M2's weights aren't committed: `generality-m2-960.pt`, sha256 `af21a117bd1243b67c8b1e81b624d51a62d19e1f024d0778536ab35545e04595`.
+
+| Check, fixed before any training | Stock Accurate, 1280 px | M2, 1280 px | Needed | Passes |
+|---|---|---|---|---|
+| COCO val AP | 0.384 | 0.348 | at least 0.354 | **No** |
+| Outdoor PCK at 0.1 | 0.792 | 0.936 | CI of difference above 0: +0.115 to +0.173 | Yes |
+
+Other results, stock Accurate against M2 at 1280 px. TrackID PCK: Indoor 0.586 and 0.910, Drone 0.608 and 0.914, with the CI of every paired difference above 0. COCO keypoints only: 0.565 and 0.511. COCO box AP: 0.484 and 0.602. Agreement with the teacher: own validation 0.981 and 0.982, Outdoor 0.890 and 0.957, Basketball-51's unseen games 0.346 and 0.564. Jitter: 0.0035 and 0.0029, the steadiest of all models. Replay: 16 of 21 with a click and automatically, with no lost player; section 7's stock Accurate reached 18 on another day, so it isn't like for like, and replay isn't in M2's rule.
+
+**What to keep in mind:**
+- **On court scenes M2 is the best model so far,** and the cost is again on COCO's joints, not on finding people.
+- **Input size matters on COCO,** where images are about 640 px: both Accurate models score better at 960 px (stock 0.435, M2 0.376) than at 1280 px. The rule compared them at 1280 px, the app's size.
+- **It didn't stop early:** validation was still rising slowly at epoch 50. 50 epochs took 10.3 h. One seed.
+- **A memory bug was fixed in `pose_eval.clip_detections`:** a cached clip's arrays were read from the file again for every frame, and each frame's slice kept that full copy alive. Larger detectors ran out of memory in the jitter step. Results of the models measured before are unchanged.
+
 ## Task 12b result, L2 (`pose_02` section 7.1, `data/pose/generality_results.json`, `data/pose/live_replay_12b.json`)
 
-**Decision:** L2 doesn't qualify, so the task 12 Lite stays. It passes Outdoor and Drone by a wide margin and fails COCO AP and click recall. M2 follows task 10i. L2's weights aren't committed: `generality-l2-960.pt`, sha256 `d7a76ae67da62018c2fbf4f3c994ea35cad9591f336d87404d908328d3be416e`.
+**Decision:** L2 doesn't qualify, so the task 12 Lite stays. It passes Outdoor and Drone by a wide margin and fails COCO AP and click recall. M2 is in "Task 12b result, M2" above. L2's weights aren't committed: `generality-l2-960.pt`, sha256 `d7a76ae67da62018c2fbf4f3c994ea35cad9591f336d87404d908328d3be416e`.
 
 | Check, fixed before any training | Stock Lite | Task 12 Lite | L2 | Needed | Passes |
 |---|---|---|---|---|---|

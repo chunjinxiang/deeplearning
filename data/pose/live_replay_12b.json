@@ -660,5 +660,153 @@
   "label": "l2-640",
   "clip_size": "1080p",
   "repeat": 0
+ },
+ "m2-1280-click-0": {
+  "run": "m2-1280-click-0",
+  "model": "accurate",
+  "detector": "generality-m2-960",
+  "imgsz": 1280,
+  "mode": "click",
+  "clip": "practice_session_02_camera_a_first_180s_cfr30.mp4",
+  "player": "red",
+  "labelled_shots": 21,
+  "releases": 16,
+  "matched": 16,
+  "recall": 0.7619047619047619,
+  "false_events": 0,
+  "events_on_other_player": 0,
+  "false_event_times_s": [],
+  "missed_shots": [
+   "trajectory_training_batch_v2_005",
+   "trajectory_training_batch_v2_006",
+   "trajectory_training_batch_v2_014",
+   "trajectory_training_batch_v2_019",
+   "trajectory_training_batch_v2_020"
+  ],
+  "reacquisitions": 5,
+  "player_lost_events": 0,
+  "player_lost_times_s": [],
+  "swaps_detected": [],
+  "enrolment": {
+   "candidates_accepted": 10,
+   "candidates_rejected": 0,
+   "outliers_dropped": 0,
+   "profile_saved": true,
+   "references": 10
+  },
+  "scored_shots": 5,
+  "processed_frames": 5368,
+  "dropped_frames": 32,
+  "processed_fps": 29.824868135398482,
+  "video_fps": 30.0,
+  "engine_ms_per_frame": 17.47237375193693,
+  "feedback_after_release_s": {
+   "mean": 0.46666666666666856,
+   "max": 0.46666666666666856
+  },
+  "latency_wall_s": {
+   "mean": 0.48012580000213345,
+   "max": 0.48038150000502355
+  },
+  "scoring_compute_ms": 12.554100001580082,
+  "scores": [
+   81.4,
+   82.7,
+   72.0,
+   68.1,
+   70.9
+  ],
+  "median_norm_scores": [
+   82.3,
+   84.2,
+   67.0,
+   60.3,
+   65.1
+  ],
+  "score_method": "calibrated",
+  "relative_distances": [
+   0.93,
+   0.9,
+   1.18,
+   1.28,
+   1.2
+  ],
+  "label": "m2-1280",
+  "clip_size": "1080p",
+  "repeat": 0
+ },
+ "m2-1280-auto-0": {
+  "run": "m2-1280-auto-0",
+  "model": "accurate",
+  "detector": "generality-m2-960",
+  "imgsz": 1280,
+  "mode": "auto",
+  "clip": "practice_session_02_camera_a_first_180s_cfr30.mp4",
+  "player": "red",
+  "labelled_shots": 21,
+  "releases": 16,
+  "matched": 16,
+  "recall": 0.7619047619047619,
+  "false_events": 0,
+  "events_on_other_player": 0,
+  "false_event_times_s": [],
+  "missed_shots": [
+   "trajectory_training_batch_v2_005",
+   "trajectory_training_batch_v2_006",
+   "trajectory_training_batch_v2_014",
+   "trajectory_training_batch_v2_019",
+   "trajectory_training_batch_v2_020"
+  ],
+  "reacquisitions": 0,
+  "player_lost_events": 0,
+  "player_lost_times_s": [],
+  "swaps_detected": [],
+  "enrolment": {
+   "candidates_accepted": 10,
+   "candidates_rejected": 0,
+   "outliers_dropped": 0,
+   "profile_saved": true,
+   "references": 10
+  },
+  "scored_shots": 5,
+  "processed_frames": 5395,
+  "dropped_frames": 5,
+  "processed_fps": 29.97491926554056,
+  "video_fps": 30.0,
+  "engine_ms_per_frame": 17.43993864678642,
+  "feedback_after_release_s": {
+   "mean": 0.46666666666666856,
+   "max": 0.46666666666666856
+  },
+  "latency_wall_s": {
+   "mean": 0.48043760000145996,
+   "max": 0.4812015000061365
+  },
+  "scoring_compute_ms": 12.645360000897199,
+  "scores": [
+   81.4,
+   82.7,
+   72.0,
+   68.1,
+   70.9
+  ],
+  "median_norm_scores": [
+   82.3,
+   84.2,
+   67.0,
+   60.3,
+   65.1
+  ],
+  "score_method": "calibrated",
+  "relative_distances": [
+   0.93,
+   0.9,
+   1.18,
+   1.28,
+   1.2
+  ],
+  "label": "m2-1280",
+  "clip_size": "1080p",
+  "repeat": 0
  }
 }

@@ -29,7 +29,7 @@ python -m app.pose.live_demo --source 0 --model lite-stock       # stock yolo11n
 | `--model lite-stock` | stock yolo11n-pose at the same input sizes |
 | `--model accurate` | yolo11m-pose at 1280 px input: better keypoints, wants a GPU |
 
-Task 12b trained a Lite with COCO replay. It finds people far better on unfamiliar scenes, but it lost the clicked player in the replay test, so `--model lite` is unchanged. See "Task 12b result, L2" in `docs/pose_plan.md`.
+Task 12b trained a Lite and an Accurate with COCO replay. Both find people far better on unfamiliar scenes, but neither passed its rule: the Lite lost the clicked player in the replay test, and both fell more than 0.03 below stock on COCO keypoints. So `--model lite` and `--model accurate` are unchanged. See "Task 12b result, M2" and "Task 12b result, L2" in `docs/pose_plan.md`.
 
 | Option | Meaning |
 |---|---|
