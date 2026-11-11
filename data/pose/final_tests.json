@@ -1,438 +1,4 @@
 {
- "online": {
-  "shots": {
-   "olsino": {
-    "labelled_real": 98,
-    "usable": 97,
-    "reasons": {
-     "incomplete": 1
-    }
-   },
-   "babic": {
-    "labelled_real": 101,
-    "usable": 101,
-    "reasons": {}
-   },
-   "hamforfree": {
-    "labelled_real": 101,
-    "usable": 101,
-    "reasons": {}
-   }
-  },
-  "later_shots": {
-   "olsino": 87,
-   "babic": 91,
-   "hamforfree": 91
-  },
-  "scorers": {
-   "B2": {
-    "arm_auc": 0.8300326712342758,
-    "knee_auc": 0.7727724906972533,
-    "per_shooter": {
-     "olsino": {
-      "shots": 87,
-      "arm_auc": 0.6987382745408904,
-      "median_r": 1.2711440082175371,
-      "median_score": 57.33847904522707
-     },
-     "babic": {
-      "shots": 91,
-      "arm_auc": 0.9133558748943365,
-      "median_r": 1.0479017080565143,
-      "median_score": 73.01118417881568
-     },
-     "hamforfree": {
-      "shots": 91,
-      "arm_auc": 0.8780038642676006,
-      "median_r": 1.0443305077719482,
-      "median_score": 75.39833168419021
-     }
-    },
-    "median_r": 1.1211254080153334,
-    "median_score": 68.58266496941098,
-    "arm_ci_vs_b2": null,
-    "knee_ci_vs_b2": null,
-    "arm_ci_vs_a": null
-   },
-   "A": {
-    "arm_auc": 0.7615149735662992,
-    "knee_auc": 0.5,
-    "per_shooter": {
-     "olsino": {
-      "shots": 87,
-      "arm_auc": 0.7062029330162505,
-      "median_r": 1.0313183803791468,
-      "median_score": 78.83061239296046
-     },
-     "babic": {
-      "shots": 91,
-      "arm_auc": 0.8434367829972226,
-      "median_r": 0.9514529944045368,
-      "median_score": 77.13338690054869
-     },
-     "hamforfree": {
-      "shots": 91,
-      "arm_auc": 0.7349052046854245,
-      "median_r": 0.9835417188013322,
-      "median_score": 80.10742830648603
-     }
-    },
-    "median_r": 0.9887710311950052,
-    "median_score": 78.69047586666505,
-    "arm_ci_vs_b2": [
-     -0.13852166606287494,
-     0.004702569692165422
-    ],
-    "knee_ci_vs_b2": [
-     -0.45298675683291056,
-     -0.1516235343476919
-    ],
-    "arm_ci_vs_a": null
-   },
-   "block 1": {
-    "arm_auc": 0.7898083409444819,
-    "knee_auc": 0.7438681228060696,
-    "per_shooter": {
-     "olsino": {
-      "shots": 87,
-      "arm_auc": 0.6646188400052847,
-      "median_r": 1.2116534723268093,
-      "median_score": null
-     },
-     "babic": {
-      "shots": 91,
-      "arm_auc": 0.8827436299963773,
-      "median_r": 1.0266624499802315,
-      "median_score": null
-     },
-     "hamforfree": {
-      "shots": 91,
-      "arm_auc": 0.8220625528317836,
-      "median_r": 0.9732227574293131,
-      "median_score": null
-     }
-    },
-    "median_r": 1.070512893245451,
-    "median_score": null,
-    "arm_ci_vs_b2": [
-     -0.057632934830737004,
-     -0.023624760576616766
-    ],
-    "knee_ci_vs_b2": [
-     -0.046875216829385724,
-     -0.00840932456274597
-    ],
-    "arm_ci_vs_a": null
-   },
-   "B2 + block 1": {
-    "arm_auc": 0.8158815987734988,
-    "knee_auc": 0.7674758375716157,
-    "per_shooter": {
-     "olsino": {
-      "shots": 87,
-      "arm_auc": 0.6888294358567842,
-      "median_r": null,
-      "median_score": null
-     },
-     "babic": {
-      "shots": 91,
-      "arm_auc": 0.9088274362999638,
-      "median_r": null,
-      "median_score": null
-     },
-     "hamforfree": {
-      "shots": 91,
-      "arm_auc": 0.8499879241637484,
-      "median_r": null,
-      "median_score": null
-     }
-    },
-    "median_r": null,
-    "median_score": null,
-    "arm_ci_vs_b2": [
-     -0.027603852191764127,
-     -0.0030985663756207906
-    ],
-    "knee_ci_vs_b2": [
-     -0.013323437337889103,
-     0.005112104013202945
-    ],
-    "arm_ci_vs_a": null
-   },
-   "V1 upper": {
-    "arm_auc": 0.7964934519925307,
-    "knee_auc": 0.5,
-    "per_shooter": {
-     "olsino": {
-      "shots": 87,
-      "arm_auc": 0.7068635222618576,
-      "median_r": 1.0862290469616118,
-      "median_score": 69.54144012906956
-     },
-     "babic": {
-      "shots": 91,
-      "arm_auc": 0.898472406714165,
-      "median_r": 0.9398403835919743,
-      "median_score": 85.87928556054553
-     },
-     "hamforfree": {
-      "shots": 91,
-      "arm_auc": 0.7841444270015698,
-      "median_r": 1.0298861073184393,
-      "median_score": 74.87251987216702
-     }
-    },
-    "median_r": 1.018651845957342,
-    "median_score": 76.7644151872607,
-    "arm_ci_vs_b2": [
-     -0.08765522481181814,
-     0.013428305913867263
-    ],
-    "knee_ci_vs_b2": [
-     -0.45298675683291056,
-     -0.1516235343476919
-    ],
-    "arm_ci_vs_a": [
-     -9.055577575197412e-05,
-     0.06413401159280292
-    ]
-   },
-   "V1 upper + A": {
-    "arm_auc": 0.7961373432555044,
-    "knee_auc": 0.5,
-    "per_shooter": {
-     "olsino": {
-      "shots": 87,
-      "arm_auc": 0.721825868674858,
-      "median_r": null,
-      "median_score": 80.67233138048576
-     },
-     "babic": {
-      "shots": 91,
-      "arm_auc": 0.8897476150223403,
-      "median_r": null,
-      "median_score": 81.16280998076341
-     },
-     "hamforfree": {
-      "shots": 91,
-      "arm_auc": 0.7768385460693152,
-      "median_r": null,
-      "median_score": 76.73944769190715
-     }
-    },
-    "median_r": null,
-    "median_score": 79.52486301771877,
-    "arm_ci_vs_b2": [
-     -0.09699085255403937,
-     0.024563639129223706
-    ],
-    "knee_ci_vs_b2": [
-     -0.45298675683291056,
-     -0.1516235343476919
-    ],
-    "arm_ci_vs_a": [
-     0.014400295063196367,
-     0.05172483194461209
-    ]
-   },
-   "V3-early": {
-    "arm_auc": 0.7753295770765817,
-    "knee_auc": 0.5920551761322168,
-    "per_shooter": {
-     "olsino": {
-      "shots": 87,
-      "arm_auc": 0.7163099484740388,
-      "median_r": 1.2280631239772966,
-      "median_score": 65.79162890870647
-     },
-     "babic": {
-      "shots": 91,
-      "arm_auc": 0.9022461055428088,
-      "median_r": 0.9587072960011206,
-      "median_score": 80.81898242785333
-     },
-     "hamforfree": {
-      "shots": 91,
-      "arm_auc": 0.707432677212897,
-      "median_r": 1.026951748852185,
-      "median_score": 71.83303988612295
-     }
-    },
-    "median_r": 1.0712407229435341,
-    "median_score": 72.81455040756092,
-    "arm_ci_vs_b2": [
-     -0.16292869218693404,
-     0.020087142731316374
-    ],
-    "knee_ci_vs_b2": [
-     -0.24723362717868208,
-     -0.09490025102391332
-    ],
-    "arm_ci_vs_a": [
-     -0.03362455269827783,
-     0.059676099635397085
-    ]
-   },
-   "V3-aug": {
-    "arm_auc": 0.7907412108618156,
-    "knee_auc": 0.583319792091401,
-    "per_shooter": {
-     "olsino": {
-      "shots": 87,
-      "arm_auc": 0.7536992997753997,
-      "median_r": 1.1183426097125155,
-      "median_score": 70.62241942156992
-     },
-     "babic": {
-      "shots": 91,
-      "arm_auc": 0.9007668156019804,
-      "median_r": 0.9979430706381499,
-      "median_score": 77.64634602043431
-     },
-     "hamforfree": {
-      "shots": 91,
-      "arm_auc": 0.7177575172080667,
-      "median_r": 0.9814288133918616,
-      "median_score": 78.56823809485456
-     }
-    },
-    "median_r": 1.0325714979141758,
-    "median_score": 75.61233451228627,
-    "arm_ci_vs_b2": [
-     -0.15274674958740897,
-     0.04967768749724756
-    ],
-    "knee_ci_vs_b2": [
-     -0.2560499939620817,
-     -0.10744869423525781
-    ],
-    "arm_ci_vs_a": [
-     -0.0191316467415369,
-     0.06786481041088661
-    ]
-   },
-   "A-real": {
-    "arm_auc": 0.814637244394467,
-    "knee_auc": 0.5,
-    "per_shooter": {
-     "olsino": {
-      "shots": 87,
-      "arm_auc": 0.7637402563086273,
-      "median_r": 1.0215155734452963,
-      "median_score": 75.83085329127226
-     },
-     "babic": {
-      "shots": 91,
-      "arm_auc": 0.8662601135128607,
-      "median_r": 0.9208751232795716,
-      "median_score": 82.35319876795633
-     },
-     "hamforfree": {
-      "shots": 91,
-      "arm_auc": 0.8139113633619128,
-      "median_r": 0.9212704011775772,
-      "median_score": 82.29705903686825
-     }
-    },
-    "median_r": 0.9545536993008149,
-    "median_score": 80.16037036536561,
-    "arm_ci_vs_b2": [
-     -0.07166480497524436,
-     0.05791358391685366
-    ],
-    "knee_ci_vs_b2": [
-     -0.45298675683291056,
-     -0.1516235343476919
-    ],
-    "arm_ci_vs_a": [
-     0.021765166950124724,
-     0.08522632067951937
-    ]
-   }
-  },
-  "rule": {
-   "compared": 5,
-   "checks": {
-    "V1 upper": {
-     "arm_auc": 0.7964934519925307,
-     "a_arm_auc": 0.7615149735662992,
-     "difference": 0.034978478426231585,
-     "ci": [
-      -9.055577575197412e-05,
-      0.06413401159280292
-     ],
-     "auc_passes": false,
-     "median_score": 76.7644151872607,
-     "a_median_score": 78.69047586666505,
-     "score_passes": true,
-     "passes": false
-    },
-    "V1 upper + A": {
-     "arm_auc": 0.7961373432555044,
-     "a_arm_auc": 0.7615149735662992,
-     "difference": 0.03462236968920529,
-     "ci": [
-      0.014400295063196367,
-      0.05172483194461209
-     ],
-     "auc_passes": true,
-     "median_score": 79.52486301771877,
-     "a_median_score": 78.69047586666505,
-     "score_passes": true,
-     "passes": true
-    },
-    "V3-early": {
-     "arm_auc": 0.7753295770765817,
-     "a_arm_auc": 0.7615149735662992,
-     "difference": 0.01381460351028252,
-     "ci": [
-      -0.03362455269827783,
-      0.059676099635397085
-     ],
-     "auc_passes": false,
-     "median_score": 72.81455040756092,
-     "a_median_score": 78.69047586666505,
-     "score_passes": false,
-     "passes": false
-    },
-    "V3-aug": {
-     "arm_auc": 0.7907412108618156,
-     "a_arm_auc": 0.7615149735662992,
-     "difference": 0.029226237295516433,
-     "ci": [
-      -0.0191316467415369,
-      0.06786481041088661
-     ],
-     "auc_passes": false,
-     "median_score": 75.61233451228627,
-     "a_median_score": 78.69047586666505,
-     "score_passes": true,
-     "passes": false
-    },
-    "A-real": {
-     "arm_auc": 0.814637244394467,
-     "a_arm_auc": 0.7615149735662992,
-     "difference": 0.053122270828167895,
-     "ci": [
-      0.021765166950124724,
-      0.08522632067951937
-     ],
-     "auc_passes": true,
-     "median_score": 80.16037036536561,
-     "a_median_score": 78.69047586666505,
-     "score_passes": true,
-     "passes": true
-    }
-   },
-   "passing": [
-    "V1 upper + A",
-    "A-real"
-   ],
-   "default": "A-real",
-   "classical": "A-real",
-   "changes_default": true
-  }
- },
  "angle": {
   "counts": {
    "p1": {
@@ -1487,6 +1053,882 @@
      ]
     }
    }
+  }
+ },
+ "online_invalid_run_1": {
+  "status": "invalid",
+  "reason": "Labelling error: olsino and babic were set to left-handed at the freeze, from the video and the detector, while both shoot with the right hand (owner, 11 Nov). Their windows were normalised and their releases found with the wrong hand. Not a model change: the models, settings and rules are the frozen ones.",
+  "hands_used": {
+   "olsino": "left",
+   "babic": "left",
+   "hamforfree": "right"
+  },
+  "shots": {
+   "olsino": {
+    "labelled_real": 98,
+    "usable": 97,
+    "reasons": {
+     "incomplete": 1
+    }
+   },
+   "babic": {
+    "labelled_real": 101,
+    "usable": 101,
+    "reasons": {}
+   },
+   "hamforfree": {
+    "labelled_real": 101,
+    "usable": 101,
+    "reasons": {}
+   }
+  },
+  "later_shots": {
+   "olsino": 87,
+   "babic": 91,
+   "hamforfree": 91
+  },
+  "scorers": {
+   "B2": {
+    "arm_auc": 0.8300326712342758,
+    "knee_auc": 0.7727724906972533,
+    "per_shooter": {
+     "olsino": {
+      "shots": 87,
+      "arm_auc": 0.6987382745408904,
+      "median_r": 1.2711440082175371,
+      "median_score": 57.33847904522707
+     },
+     "babic": {
+      "shots": 91,
+      "arm_auc": 0.9133558748943365,
+      "median_r": 1.0479017080565143,
+      "median_score": 73.01118417881568
+     },
+     "hamforfree": {
+      "shots": 91,
+      "arm_auc": 0.8780038642676006,
+      "median_r": 1.0443305077719482,
+      "median_score": 75.39833168419021
+     }
+    },
+    "median_r": 1.1211254080153334,
+    "median_score": 68.58266496941098,
+    "arm_ci_vs_b2": null,
+    "knee_ci_vs_b2": null,
+    "arm_ci_vs_a": null
+   },
+   "A": {
+    "arm_auc": 0.7615149735662992,
+    "knee_auc": 0.5,
+    "per_shooter": {
+     "olsino": {
+      "shots": 87,
+      "arm_auc": 0.7062029330162505,
+      "median_r": 1.0313183803791468,
+      "median_score": 78.83061239296046
+     },
+     "babic": {
+      "shots": 91,
+      "arm_auc": 0.8434367829972226,
+      "median_r": 0.9514529944045368,
+      "median_score": 77.13338690054869
+     },
+     "hamforfree": {
+      "shots": 91,
+      "arm_auc": 0.7349052046854245,
+      "median_r": 0.9835417188013322,
+      "median_score": 80.10742830648603
+     }
+    },
+    "median_r": 0.9887710311950052,
+    "median_score": 78.69047586666505,
+    "arm_ci_vs_b2": [
+     -0.13852166606287494,
+     0.004702569692165422
+    ],
+    "knee_ci_vs_b2": [
+     -0.45298675683291056,
+     -0.1516235343476919
+    ],
+    "arm_ci_vs_a": null
+   },
+   "block 1": {
+    "arm_auc": 0.7898083409444819,
+    "knee_auc": 0.7438681228060696,
+    "per_shooter": {
+     "olsino": {
+      "shots": 87,
+      "arm_auc": 0.6646188400052847,
+      "median_r": 1.2116534723268093,
+      "median_score": null
+     },
+     "babic": {
+      "shots": 91,
+      "arm_auc": 0.8827436299963773,
+      "median_r": 1.0266624499802315,
+      "median_score": null
+     },
+     "hamforfree": {
+      "shots": 91,
+      "arm_auc": 0.8220625528317836,
+      "median_r": 0.9732227574293131,
+      "median_score": null
+     }
+    },
+    "median_r": 1.070512893245451,
+    "median_score": null,
+    "arm_ci_vs_b2": [
+     -0.057632934830737004,
+     -0.023624760576616766
+    ],
+    "knee_ci_vs_b2": [
+     -0.046875216829385724,
+     -0.00840932456274597
+    ],
+    "arm_ci_vs_a": null
+   },
+   "B2 + block 1": {
+    "arm_auc": 0.8158815987734988,
+    "knee_auc": 0.7674758375716157,
+    "per_shooter": {
+     "olsino": {
+      "shots": 87,
+      "arm_auc": 0.6888294358567842,
+      "median_r": null,
+      "median_score": null
+     },
+     "babic": {
+      "shots": 91,
+      "arm_auc": 0.9088274362999638,
+      "median_r": null,
+      "median_score": null
+     },
+     "hamforfree": {
+      "shots": 91,
+      "arm_auc": 0.8499879241637484,
+      "median_r": null,
+      "median_score": null
+     }
+    },
+    "median_r": null,
+    "median_score": null,
+    "arm_ci_vs_b2": [
+     -0.027603852191764127,
+     -0.0030985663756207906
+    ],
+    "knee_ci_vs_b2": [
+     -0.013323437337889103,
+     0.005112104013202945
+    ],
+    "arm_ci_vs_a": null
+   },
+   "V1 upper": {
+    "arm_auc": 0.7964934519925307,
+    "knee_auc": 0.5,
+    "per_shooter": {
+     "olsino": {
+      "shots": 87,
+      "arm_auc": 0.7068635222618576,
+      "median_r": 1.0862290469616118,
+      "median_score": 69.54144012906956
+     },
+     "babic": {
+      "shots": 91,
+      "arm_auc": 0.898472406714165,
+      "median_r": 0.9398403835919743,
+      "median_score": 85.87928556054553
+     },
+     "hamforfree": {
+      "shots": 91,
+      "arm_auc": 0.7841444270015698,
+      "median_r": 1.0298861073184393,
+      "median_score": 74.87251987216702
+     }
+    },
+    "median_r": 1.018651845957342,
+    "median_score": 76.7644151872607,
+    "arm_ci_vs_b2": [
+     -0.08765522481181814,
+     0.013428305913867263
+    ],
+    "knee_ci_vs_b2": [
+     -0.45298675683291056,
+     -0.1516235343476919
+    ],
+    "arm_ci_vs_a": [
+     -9.055577575197412e-05,
+     0.06413401159280292
+    ]
+   },
+   "V1 upper + A": {
+    "arm_auc": 0.7961373432555044,
+    "knee_auc": 0.5,
+    "per_shooter": {
+     "olsino": {
+      "shots": 87,
+      "arm_auc": 0.721825868674858,
+      "median_r": null,
+      "median_score": 80.67233138048576
+     },
+     "babic": {
+      "shots": 91,
+      "arm_auc": 0.8897476150223403,
+      "median_r": null,
+      "median_score": 81.16280998076341
+     },
+     "hamforfree": {
+      "shots": 91,
+      "arm_auc": 0.7768385460693152,
+      "median_r": null,
+      "median_score": 76.73944769190715
+     }
+    },
+    "median_r": null,
+    "median_score": 79.52486301771877,
+    "arm_ci_vs_b2": [
+     -0.09699085255403937,
+     0.024563639129223706
+    ],
+    "knee_ci_vs_b2": [
+     -0.45298675683291056,
+     -0.1516235343476919
+    ],
+    "arm_ci_vs_a": [
+     0.014400295063196367,
+     0.05172483194461209
+    ]
+   },
+   "V3-early": {
+    "arm_auc": 0.7753295770765817,
+    "knee_auc": 0.5920551761322168,
+    "per_shooter": {
+     "olsino": {
+      "shots": 87,
+      "arm_auc": 0.7163099484740388,
+      "median_r": 1.2280631239772966,
+      "median_score": 65.79162890870647
+     },
+     "babic": {
+      "shots": 91,
+      "arm_auc": 0.9022461055428088,
+      "median_r": 0.9587072960011206,
+      "median_score": 80.81898242785333
+     },
+     "hamforfree": {
+      "shots": 91,
+      "arm_auc": 0.707432677212897,
+      "median_r": 1.026951748852185,
+      "median_score": 71.83303988612295
+     }
+    },
+    "median_r": 1.0712407229435341,
+    "median_score": 72.81455040756092,
+    "arm_ci_vs_b2": [
+     -0.16292869218693404,
+     0.020087142731316374
+    ],
+    "knee_ci_vs_b2": [
+     -0.24723362717868208,
+     -0.09490025102391332
+    ],
+    "arm_ci_vs_a": [
+     -0.03362455269827783,
+     0.059676099635397085
+    ]
+   },
+   "V3-aug": {
+    "arm_auc": 0.7907412108618156,
+    "knee_auc": 0.583319792091401,
+    "per_shooter": {
+     "olsino": {
+      "shots": 87,
+      "arm_auc": 0.7536992997753997,
+      "median_r": 1.1183426097125155,
+      "median_score": 70.62241942156992
+     },
+     "babic": {
+      "shots": 91,
+      "arm_auc": 0.9007668156019804,
+      "median_r": 0.9979430706381499,
+      "median_score": 77.64634602043431
+     },
+     "hamforfree": {
+      "shots": 91,
+      "arm_auc": 0.7177575172080667,
+      "median_r": 0.9814288133918616,
+      "median_score": 78.56823809485456
+     }
+    },
+    "median_r": 1.0325714979141758,
+    "median_score": 75.61233451228627,
+    "arm_ci_vs_b2": [
+     -0.15274674958740897,
+     0.04967768749724756
+    ],
+    "knee_ci_vs_b2": [
+     -0.2560499939620817,
+     -0.10744869423525781
+    ],
+    "arm_ci_vs_a": [
+     -0.0191316467415369,
+     0.06786481041088661
+    ]
+   },
+   "A-real": {
+    "arm_auc": 0.814637244394467,
+    "knee_auc": 0.5,
+    "per_shooter": {
+     "olsino": {
+      "shots": 87,
+      "arm_auc": 0.7637402563086273,
+      "median_r": 1.0215155734452963,
+      "median_score": 75.83085329127226
+     },
+     "babic": {
+      "shots": 91,
+      "arm_auc": 0.8662601135128607,
+      "median_r": 0.9208751232795716,
+      "median_score": 82.35319876795633
+     },
+     "hamforfree": {
+      "shots": 91,
+      "arm_auc": 0.8139113633619128,
+      "median_r": 0.9212704011775772,
+      "median_score": 82.29705903686825
+     }
+    },
+    "median_r": 0.9545536993008149,
+    "median_score": 80.16037036536561,
+    "arm_ci_vs_b2": [
+     -0.07166480497524436,
+     0.05791358391685366
+    ],
+    "knee_ci_vs_b2": [
+     -0.45298675683291056,
+     -0.1516235343476919
+    ],
+    "arm_ci_vs_a": [
+     0.021765166950124724,
+     0.08522632067951937
+    ]
+   }
+  },
+  "rule": {
+   "compared": 5,
+   "checks": {
+    "V1 upper": {
+     "arm_auc": 0.7964934519925307,
+     "a_arm_auc": 0.7615149735662992,
+     "difference": 0.034978478426231585,
+     "ci": [
+      -9.055577575197412e-05,
+      0.06413401159280292
+     ],
+     "auc_passes": false,
+     "median_score": 76.7644151872607,
+     "a_median_score": 78.69047586666505,
+     "score_passes": true,
+     "passes": false
+    },
+    "V1 upper + A": {
+     "arm_auc": 0.7961373432555044,
+     "a_arm_auc": 0.7615149735662992,
+     "difference": 0.03462236968920529,
+     "ci": [
+      0.014400295063196367,
+      0.05172483194461209
+     ],
+     "auc_passes": true,
+     "median_score": 79.52486301771877,
+     "a_median_score": 78.69047586666505,
+     "score_passes": true,
+     "passes": true
+    },
+    "V3-early": {
+     "arm_auc": 0.7753295770765817,
+     "a_arm_auc": 0.7615149735662992,
+     "difference": 0.01381460351028252,
+     "ci": [
+      -0.03362455269827783,
+      0.059676099635397085
+     ],
+     "auc_passes": false,
+     "median_score": 72.81455040756092,
+     "a_median_score": 78.69047586666505,
+     "score_passes": false,
+     "passes": false
+    },
+    "V3-aug": {
+     "arm_auc": 0.7907412108618156,
+     "a_arm_auc": 0.7615149735662992,
+     "difference": 0.029226237295516433,
+     "ci": [
+      -0.0191316467415369,
+      0.06786481041088661
+     ],
+     "auc_passes": false,
+     "median_score": 75.61233451228627,
+     "a_median_score": 78.69047586666505,
+     "score_passes": true,
+     "passes": false
+    },
+    "A-real": {
+     "arm_auc": 0.814637244394467,
+     "a_arm_auc": 0.7615149735662992,
+     "difference": 0.053122270828167895,
+     "ci": [
+      0.021765166950124724,
+      0.08522632067951937
+     ],
+     "auc_passes": true,
+     "median_score": 80.16037036536561,
+     "a_median_score": 78.69047586666505,
+     "score_passes": true,
+     "passes": true
+    }
+   },
+   "passing": [
+    "V1 upper + A",
+    "A-real"
+   ],
+   "default": "A-real",
+   "classical": "A-real",
+   "changes_default": true
+  }
+ },
+ "online": {
+  "shots": {
+   "olsino": {
+    "labelled_real": 98,
+    "usable": 97,
+    "reasons": {
+     "incomplete": 1
+    }
+   },
+   "babic": {
+    "labelled_real": 101,
+    "usable": 101,
+    "reasons": {}
+   },
+   "hamforfree": {
+    "labelled_real": 101,
+    "usable": 101,
+    "reasons": {}
+   }
+  },
+  "later_shots": {
+   "olsino": 87,
+   "babic": 91,
+   "hamforfree": 91
+  },
+  "scorers": {
+   "B2": {
+    "arm_auc": 0.8202857743697405,
+    "knee_auc": 0.756889575159296,
+    "per_shooter": {
+     "olsino": {
+      "shots": 87,
+      "arm_auc": 0.7013476020610385,
+      "median_r": 1.0270537096677377,
+      "median_score": 83.6555367262818
+     },
+     "babic": {
+      "shots": 91,
+      "arm_auc": 0.8815058567805821,
+      "median_r": 1.0478532306020643,
+      "median_score": 71.19148382847972
+     },
+     "hamforfree": {
+      "shots": 91,
+      "arm_auc": 0.8780038642676006,
+      "median_r": 1.0443305077719482,
+      "median_score": 75.39833168419021
+     }
+    },
+    "median_r": 1.0397458160139168,
+    "median_score": 76.74845074631725,
+    "arm_ci_vs_b2": null,
+    "knee_ci_vs_b2": null,
+    "arm_ci_vs_a": null
+   },
+   "A": {
+    "arm_auc": 0.7440085236141737,
+    "knee_auc": 0.5,
+    "per_shooter": {
+     "olsino": {
+      "shots": 87,
+      "arm_auc": 0.6775333597569031,
+      "median_r": 1.1063949431435078,
+      "median_score": 74.78573895250821
+     },
+     "babic": {
+      "shots": 91,
+      "arm_auc": 0.8195870064001933,
+      "median_r": 0.912577659451076,
+      "median_score": 83.22350226710013
+     },
+     "hamforfree": {
+      "shots": 91,
+      "arm_auc": 0.7349052046854245,
+      "median_r": 0.9835417188013322,
+      "median_score": 80.10742830648603
+     }
+    },
+    "median_r": 1.0008381071319719,
+    "median_score": 79.3722231753648,
+    "arm_ci_vs_b2": [
+     -0.1384610353016946,
+     -0.02227640763144334
+    ],
+    "knee_ci_vs_b2": [
+     -0.44659914261562605,
+     -0.11397146254458979
+    ],
+    "arm_ci_vs_a": null
+   },
+   "block 1": {
+    "arm_auc": 0.7742757879238522,
+    "knee_auc": 0.7404485291158664,
+    "per_shooter": {
+     "olsino": {
+      "shots": 87,
+      "arm_auc": 0.661282864314969,
+      "median_r": 0.9948902050770269,
+      "median_score": null
+     },
+     "babic": {
+      "shots": 91,
+      "arm_auc": 0.8394819466248038,
+      "median_r": 1.017104638241928,
+      "median_score": null
+     },
+     "hamforfree": {
+      "shots": 91,
+      "arm_auc": 0.8220625528317836,
+      "median_r": 0.9732227574293131,
+      "median_score": null
+     }
+    },
+    "median_r": 0.9950725335827558,
+    "median_score": null,
+    "arm_ci_vs_b2": [
+     -0.061018330569803214,
+     -0.031646604263093014
+    ],
+    "knee_ci_vs_b2": [
+     -0.04398271142776638,
+     0.012611656015472759
+    ],
+    "arm_ci_vs_a": null
+   },
+   "B2 + block 1": {
+    "arm_auc": 0.8006875528696752,
+    "knee_auc": 0.755635189492058,
+    "per_shooter": {
+     "olsino": {
+      "shots": 87,
+      "arm_auc": 0.6836107808164883,
+      "median_r": null,
+      "median_score": null
+     },
+     "babic": {
+      "shots": 91,
+      "arm_auc": 0.8684639536287888,
+      "median_r": null,
+      "median_score": null
+     },
+     "hamforfree": {
+      "shots": 91,
+      "arm_auc": 0.8499879241637484,
+      "median_r": null,
+      "median_score": null
+     }
+    },
+    "median_r": null,
+    "median_score": null,
+    "arm_ci_vs_b2": [
+     -0.030634489495604572,
+     -0.010426346460927311
+    ],
+    "knee_ci_vs_b2": [
+     -0.014816949172471785,
+     0.01417845043222341
+    ],
+    "arm_ci_vs_a": null
+   },
+   "V1 upper": {
+    "arm_auc": 0.8007358320172736,
+    "knee_auc": 0.5,
+    "per_shooter": {
+     "olsino": {
+      "shots": 87,
+      "arm_auc": 0.7242700488836041,
+      "median_r": 1.0869456462788145,
+      "median_score": 76.86359875866438
+     },
+     "babic": {
+      "shots": 91,
+      "arm_auc": 0.8937930201666465,
+      "median_r": 1.000356713689696,
+      "median_score": 76.79382147696673
+     },
+     "hamforfree": {
+      "shots": 91,
+      "arm_auc": 0.7841444270015698,
+      "median_r": 1.0298861073184393,
+      "median_score": 74.87251987216702
+     }
+    },
+    "median_r": 1.0390628224289833,
+    "median_score": 76.17664670259937,
+    "arm_ci_vs_b2": [
+     -0.08759031719196565,
+     0.03232017501937535
+    ],
+    "knee_ci_vs_b2": [
+     -0.44659914261562605,
+     -0.11397146254458979
+    ],
+    "arm_ci_vs_a": [
+     0.03365687977095448,
+     0.07778046129694481
+    ]
+   },
+   "V1 upper + A": {
+    "arm_auc": 0.7904019432550354,
+    "knee_auc": 0.5,
+    "per_shooter": {
+     "olsino": {
+      "shots": 87,
+      "arm_auc": 0.7120161183775928,
+      "median_r": null,
+      "median_score": 78.78192718028488
+     },
+     "babic": {
+      "shots": 91,
+      "arm_auc": 0.8823511653181983,
+      "median_r": null,
+      "median_score": 78.51060867643235
+     },
+     "hamforfree": {
+      "shots": 91,
+      "arm_auc": 0.7768385460693152,
+      "median_r": null,
+      "median_score": 76.73944769190715
+     }
+    },
+    "median_r": null,
+    "median_score": 78.01066118287478,
+    "arm_ci_vs_b2": [
+     -0.09535180936279826,
+     0.02096004073503368
+    ],
+    "knee_ci_vs_b2": [
+     -0.44659914261562605,
+     -0.11397146254458979
+    ],
+    "arm_ci_vs_a": [
+     0.03083403342285365,
+     0.06276768103691195
+    ]
+   },
+   "V3-early": {
+    "arm_auc": 0.742085156721056,
+    "knee_auc": 0.5951255427219416,
+    "per_shooter": {
+     "olsino": {
+      "shots": 87,
+      "arm_auc": 0.677137006209539,
+      "median_r": 1.072904681536845,
+      "median_score": 84.01398605962332
+     },
+     "babic": {
+      "shots": 91,
+      "arm_auc": 0.8416857867407318,
+      "median_r": 0.9461744679477521,
+      "median_score": 83.63076749340097
+     },
+     "hamforfree": {
+      "shots": 91,
+      "arm_auc": 0.707432677212897,
+      "median_r": 1.026951748852185,
+      "median_score": 71.83303988612295
+     }
+    },
+    "median_r": 1.0153436327789274,
+    "median_score": 79.82593114638242,
+    "arm_ci_vs_b2": [
+     -0.16292869218693404,
+     -0.017509315051569215
+    ],
+    "knee_ci_vs_b2": [
+     -0.23306363965704613,
+     -0.05682939181750119
+    ],
+    "arm_ci_vs_a": [
+     -0.03421216452161433,
+     0.0275892079069878
+    ]
+   },
+   "V3-aug": {
+    "arm_auc": 0.7625659720399107,
+    "knee_auc": 0.5890777488626726,
+    "per_shooter": {
+     "olsino": {
+      "shots": 87,
+      "arm_auc": 0.7031972519487382,
+      "median_r": 1.0418282427497616,
+      "median_score": 75.1404141472337
+     },
+     "babic": {
+      "shots": 91,
+      "arm_auc": 0.8667431469629272,
+      "median_r": 0.9706614399224521,
+      "median_score": 79.16235162673927
+     },
+     "hamforfree": {
+      "shots": 91,
+      "arm_auc": 0.7177575172080667,
+      "median_r": 0.9814288133918616,
+      "median_score": 78.56823809485456
+     }
+    },
+    "median_r": 0.9979728320213584,
+    "median_score": 77.62366795627584,
+    "arm_ci_vs_b2": [
+     -0.15274674958740897,
+     0.007445120796573405
+    ],
+    "knee_ci_vs_b2": [
+     -0.2412832588656765,
+     -0.061862531377989194
+    ],
+    "arm_ci_vs_a": [
+     -0.021284335530686822,
+     0.051729439888976415
+    ]
+   },
+   "A-real": {
+    "arm_auc": 0.7921001000831396,
+    "knee_auc": 0.5,
+    "per_shooter": {
+     "olsino": {
+      "shots": 87,
+      "arm_auc": 0.7379112168053904,
+      "median_r": 0.9635738559924207,
+      "median_score": 79.77162458761303
+     },
+     "babic": {
+      "shots": 91,
+      "arm_auc": 0.8244777200821156,
+      "median_r": 0.9318114507875437,
+      "median_score": 80.06265405758037
+     },
+     "hamforfree": {
+      "shots": 91,
+      "arm_auc": 0.8139113633619128,
+      "median_r": 0.9212704011775772,
+      "median_score": 82.29705903686825
+     }
+    },
+    "median_r": 0.9388852359858472,
+    "median_score": 80.71044589402055,
+    "arm_ci_vs_b2": [
+     -0.07666143380429094,
+     0.031944873017771595
+    ],
+    "knee_ci_vs_b2": [
+     -0.44659914261562605,
+     -0.11397146254458979
+    ],
+    "arm_ci_vs_a": [
+     0.0067815415091356974,
+     0.08441562068450202
+    ]
+   }
+  },
+  "rule": {
+   "compared": 5,
+   "checks": {
+    "V1 upper": {
+     "arm_auc": 0.8007358320172736,
+     "a_arm_auc": 0.7440085236141737,
+     "difference": 0.05672730840309992,
+     "ci": [
+      0.03365687977095448,
+      0.07778046129694481
+     ],
+     "auc_passes": true,
+     "median_score": 76.17664670259937,
+     "a_median_score": 79.3722231753648,
+     "score_passes": true,
+     "passes": true
+    },
+    "V1 upper + A": {
+     "arm_auc": 0.7904019432550354,
+     "a_arm_auc": 0.7440085236141737,
+     "difference": 0.046393419640861744,
+     "ci": [
+      0.03083403342285365,
+      0.06276768103691195
+     ],
+     "auc_passes": true,
+     "median_score": 78.01066118287478,
+     "a_median_score": 79.3722231753648,
+     "score_passes": true,
+     "passes": true
+    },
+    "V3-early": {
+     "arm_auc": 0.742085156721056,
+     "a_arm_auc": 0.7440085236141737,
+     "difference": -0.0019233668931176728,
+     "ci": [
+      -0.03421216452161433,
+      0.0275892079069878
+     ],
+     "auc_passes": false,
+     "median_score": 79.82593114638242,
+     "a_median_score": 79.3722231753648,
+     "score_passes": true,
+     "passes": false
+    },
+    "V3-aug": {
+     "arm_auc": 0.7625659720399107,
+     "a_arm_auc": 0.7440085236141737,
+     "difference": 0.018557448425737033,
+     "ci": [
+      -0.021284335530686822,
+      0.051729439888976415
+     ],
+     "auc_passes": false,
+     "median_score": 77.62366795627584,
+     "a_median_score": 79.3722231753648,
+     "score_passes": true,
+     "passes": false
+    },
+    "A-real": {
+     "arm_auc": 0.7921001000831396,
+     "a_arm_auc": 0.7440085236141737,
+     "difference": 0.04809157646896589,
+     "ci": [
+      0.0067815415091356974,
+      0.08441562068450202
+     ],
+     "auc_passes": true,
+     "median_score": 80.71044589402055,
+     "a_median_score": 79.3722231753648,
+     "score_passes": true,
+     "passes": true
+    }
+   },
+   "passing": [
+    "V1 upper",
+    "V1 upper + A",
+    "A-real"
+   ],
+   "default": "V1 upper",
+   "classical": "A",
+   "changes_default": true
   }
  }
 }
