@@ -47,7 +47,7 @@ service = CourtVisionService(player_weights="notebooks/analytics/yolo11n.pt")
 session = service.create_session("IMG_3110.MOV")
 sid = session["session_id"]
 image = service.get_frame(sid, 0, max_width=1280)
-preview = service.preview_calibration(sid, frame_index, four_points, orientation)
+preview = service.preview_calibration(sid, frame_index, four_points)  # guided session-local convention
 service.confirm_calibration(sid, preview_id=preview["preview_id"],
                             reviewer="operator", orientation_confirmed=True)
 saved = service.save_calibration(sid)
@@ -96,7 +96,7 @@ In Python, use `service.create_session(absolute_path, rights_confirmed=True, dec
 
 Alternatively `POST /videos?filename=game.mp4` with the file itself as the request body and `Content-Type: application/octet-stream`. The response includes `video_source: "uploads/<unique>_game.mp4"`; submit that token and the rights declaration to `/sessions`. Uploads stream to disk with an 8 GiB default limit (bounded by both `create_app` and the service limit). Upload receipt does not prove video validity; session creation checks actual first-frame decoding, native resolution, positive FPS/frame count, size and stable source identity. Native dimensions are limited to 8192 per side and 8192 x 4320 total pixels. Later decode/tracking failures stop processing. Failed/interrupted/restricted uploads have their partial files removed. No pre-existing video is overwritten or deleted.
 
-Initialize the frontend with **no corner coordinates** for each new video. Users must select a suitable reference, click four visible named corners, describe physical orientation anchors, inspect the preview and explicitly confirm. Readability alone does not establish suitable geometry or successful mapping.
+Initialize the frontend with **no corner coordinates** for each new video. Users select a suitable reference, click four guided corners A-B-C-D around the paint perimeter, inspect the preview and explicitly confirm. No basket-end dropdown or physical-anchor text fields are required for user inference. Readability alone does not establish suitable geometry or successful mapping.
 
 Session metadata includes `video_sha256`, `width`, `height`, `fps`, `total_frames` and `filename`. Frame responses include `timestamp_seconds`, `source_sha256` and `image`:
 
@@ -134,17 +134,24 @@ Example **synthetic 320×240 fixture**; these are not coordinates to reuse on an
     "paint_baseline.side_1": {"x": 240, "y": 65, "visibility": "visible"},
     "paint_freethrow.side_0": {"x": 80, "y": 170, "visibility": "visible"},
     "paint_freethrow.side_1": {"x": 240, "y": 170, "visibility": "visible"}
-  },
-  "orientation": {
-    "visible_end": "end_0",
-    "end_anchor": "blue padded basket",
-    "side_0_anchor": "wall side",
-    "side_1_anchor": "entrance side"
   }
 }
 ```
 
-Dictionary order is irrelevant. `side_0/side_1` are physical venue sides, not screen left/right. Baseline is the end line behind the basket; free throw is the opposite end of the paint. Use the established v2 marking-edge convention when selecting corners. All four must be visible and independently selectable; choose another frame if a corner is hidden. Backend checks bounds, uniqueness, convex/nondegenerate semantic ordering, spatial support and homography validity. These checks **cannot establish physical identity from pixels**: the operator must check the overlay and anchors.
+Omitting `orientation` selects `{"kind":"session_local","convention":"paint_perimeter_v1"}`; that record can also be supplied explicitly. It describes the clicking convention, not invented venue provenance. The existing four semantic names and unitless coordinate contract are unchanged:
+
+| Guided click | Physical instruction | Internal name | Local coordinate |
+|---|---|---|---|
+| A | Either paint corner on the basket baseline | `paint_baseline.side_0` | (0, 0) |
+| B | Follow that same long side to the free-throw line | `paint_freethrow.side_0` | (0, 1) |
+| C | Cross the free-throw line to the opposite corner | `paint_freethrow.side_1` | (1, 1) |
+| D | Follow the other long side back to the basket baseline | `paint_baseline.side_1` | (1, 0) |
+
+Dictionary order is irrelevant. The internal ordered matrix rows remain A,D,B,C. The user's first A defines the physical starting corner within the session; it can appear on either screen side. A-B defines `side_0`. Later frames retain those physical identities even when the camera turns. The diagram's screen arrangement is not a rule for the source image.
+
+Existing legacy orientation records containing `visible_end`, `end_anchor`, `side_0_anchor` and `side_1_anchor` are still accepted and validated. Mode A supplies its reviewed record unchanged. Research annotation formats and their validation are not relaxed.
+
+All four corners must be visible and independently selectable. Use consistent boundary edges; select a clearer frame if a corner is hidden. The backend checks bounds, uniqueness, convex/nondegenerate perimeter ordering, spatial support and homography validity. These checks **cannot prove the selected lines are the actual court landmarks**, or establish physical corner identity automatically.
 
 The preview response contains `preview_id`, `overlay_image`, native `overlay_polylines`, `geometry`, `orientation`, `coordinate_system`, and `confirmation_required: true`. Its outline is only the locally calibrated paint, not an invented FIBA/NBA full court. Four fitted residuals are not independent accuracy evidence.
 
@@ -155,6 +162,12 @@ Confirm with:
 ```
 
 Changing a preview invalidates the previous preview token. Loading or creating a new preview disables processing until confirmed. Physical orientation must stay identical within a session; a genuinely different basket end needs a new session.
+
+The first confirmed frame and its labeled points are retained as `orientation_reference` in session/preview responses and saved to the session's `orientation_reference.json`. Show that saved labeled frame beside the new reference (fetch its `frame_index` with the existing frame endpoint). Do not prefill its coordinates on the new frame. For subsequent session-local confirmations, the operator must compare the guide and additionally send `same_corners_confirmed: true`; otherwise confirmation returns `corner_identity_confirmation_required`. The reference remains unchanged across resets and later confirmations. A user must start a new session if the same physical corners cannot be identified.
+
+```json
+{"preview_id":"p_<new preview>","reviewer":"operator","orientation_confirmed":true,"same_corners_confirmed":true}
+```
 
 Even a rejected new calibration draft clears the previous calibration and current result access. On reference/point edits, call `POST /sessions/{sid}/calibration/reset` (Python: `reset_calibration(sid)`) and clear rendered player dots. Saved exports remain available separately.
 

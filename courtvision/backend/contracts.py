@@ -8,6 +8,10 @@ from courtvision.court_registration_v2.video_tracking import NAMES, LOCAL, polyg
 from courtvision.court_registration_v2.core import fit_homography
 
 VERSION = '1.0'
+# Inference-only convention: A -> B -> C -> D follows the paint perimeter.
+# A defines the chosen physical baseline corner, not a screen-left assumption.
+# Names/LOCAL remain [A, D, B, C]; research annotation orientation stays unchanged.
+SESSION_LOCAL_ORIENTATION = dict(kind='session_local', convention='paint_perimeter_v1')
 COORDINATES = dict(id='local_paint_unit_v1', units='unitless', physical_dimensions_verified=False,
     origin='paint_baseline.side_0', u_axis='side_0_to_side_1', v_axis='baseline_to_freethrow_at_visible_end',
     paint_corners={k:p.tolist() for k,p in zip(NAMES,LOCAL)},
@@ -41,13 +45,17 @@ def named_calibration(four_points, orientation, width, height):
         if any(isinstance(point[k],bool) or not isinstance(point[k],(int,float)) or not math.isfinite(point[k]) for k in ['x','y']):
             raise BackendError('invalid_calibration','Coordinates must be finite native pixel numbers.')
         xy.append([float(point['x']),float(point['y'])])
-    required={'visible_end','end_anchor','side_0_anchor','side_1_anchor'}
-    if not isinstance(orientation,dict) or set(orientation)!=required or orientation['visible_end'] not in {'end_0','end_1'}:
-        raise BackendError('invalid_orientation','Supply visible_end, end_anchor, side_0_anchor and side_1_anchor.')
-    if any(not isinstance(orientation[k],str) or not orientation[k].strip() for k in required):
-        raise BackendError('invalid_orientation','Describe stable physical venue anchors, not only screen left/right.')
-    if orientation['side_0_anchor'].strip().casefold()==orientation['side_1_anchor'].strip().casefold():
-        raise BackendError('invalid_orientation','The two physical side anchors must differ.')
+    if orientation is None:
+        orientation=deepcopy(SESSION_LOCAL_ORIENTATION)
+    if orientation!=SESSION_LOCAL_ORIENTATION:
+        # Backward-compatible reviewed/research orientation; never fabricate anchors.
+        required={'visible_end','end_anchor','side_0_anchor','side_1_anchor'}
+        if not isinstance(orientation,dict) or set(orientation)!=required or orientation['visible_end'] not in {'end_0','end_1'}:
+            raise BackendError('invalid_orientation','Use guided session-local corners, or supply the complete legacy orientation record.')
+        if any(not isinstance(orientation[k],str) or not orientation[k].strip() for k in required):
+            raise BackendError('invalid_orientation','Legacy orientation descriptions must be nonempty; use guided calibration for a new video.')
+        if orientation['side_0_anchor'].strip().casefold()==orientation['side_1_anchor'].strip().casefold():
+            raise BackendError('invalid_orientation','The two physical side anchors must differ.')
     pts=np.asarray(xy,np.float64);quad=pts[[0,2,3,1]].astype(np.float32)
     if not cv2.isContourConvex(quad) or cv2.contourArea(quad)<.001*width*height:
         raise BackendError('invalid_calibration','Named corners form a crossed, concave or insufficiently supported quadrilateral.')

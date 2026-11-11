@@ -34,6 +34,7 @@ class Session:
     pending:dict|None=None
     calibration:dict|None=None
     orientation:dict|None=None
+    orientation_reference:dict|None=None
     run:dict|None=None
     busy:bool=False
     lock:object=field(default_factory=threading.RLock)
@@ -88,6 +89,7 @@ class CourtVisionService:
         with s.lock:
             return dict(schema_version=VERSION,session_id=s.id,video=self._source(s),coordinate_system=deepcopy(COORDINATES),
                 admission=deepcopy(s.admission),
+                orientation_reference=deepcopy(s.orientation_reference),
                 calibration_status='preview_pending' if s.pending else ('confirmed' if s.calibration else 'required'),
                 calibration_id=s.calibration['calibration_id'] if s.calibration else None,
                 processing=self._run_status(s.run),detector_configured=not isinstance(self.detector,UnavailableDetector))
@@ -112,16 +114,17 @@ class CourtVisionService:
             s.pending=None;s.calibration=None;s.run=None
         return self.get_session(session_id)
 
-    def preview_calibration(self,session_id,frame_index,four_points,orientation,*,max_width=1280):
+    def preview_calibration(self,session_id,frame_index,four_points,orientation=None,*,max_width=1280):
         s=self._session(session_id)
         with s.lock:
             self._idle(s)
             # Even a rejected new draft revokes the old calibration/results.
             s.pending=None;s.calibration=None;s.run=None
             integer(frame_index,'frame_index',0,s.video.frames-1);self._guard(s,strong=True)
+            cal=named_calibration(four_points,orientation if orientation is not None else s.orientation,s.video.width,s.video.height)
+            orientation=cal['orientation']
             if s.orientation is not None and orientation!=s.orientation:
-                raise BackendError('orientation_conflict','Keep the same physical end/side anchors within this session; use a new session for a different end.',status=409)
-            cal=named_calibration(four_points,orientation,s.video.width,s.video.height)
+                raise BackendError('orientation_conflict','Keep the same physical corners in this session; open a new session for a different basket.',status=409)
             im=read_frame(s.video,frame_index)
             cal.update(preview_id=identifier('p'),confirmed=False,source=self._source(s),reference_frame=frame_index,
                 reference_frame_sha256=frame_digest(im),created_at=now())
@@ -136,9 +139,10 @@ class CourtVisionService:
             return dict(schema_version=VERSION,session_id=s.id,status='preview_pending',preview_id=cal['preview_id'],
                 reference_frame=frame_index,geometry=cal['fit'],orientation=orientation,coordinate_system=deepcopy(COORDINATES),
                 overlay_polylines=polylines,overlay_image=encoded_image(im,max_width),
-                confirmation_required=True,warnings=['Verify actual marking identities and physical side anchors visually. Geometry checks cannot prove semantics.','Four-point fit residual is not independent accuracy.'])
+                confirmation_required=True,orientation_reference=deepcopy(s.orientation_reference),
+                warnings=['Check the actual basket/free-throw edges and corner identities visually. Geometry checks cannot prove semantics.','Four-point fit residual is not independent accuracy.'])
 
-    def confirm_calibration(self,session_id,*,preview_id,reviewer,orientation_confirmed):
+    def confirm_calibration(self,session_id,*,preview_id,reviewer,orientation_confirmed,same_corners_confirmed=False):
         s=self._session(session_id)
         with s.lock:
             self._idle(s);self._guard(s,strong=True)
@@ -146,7 +150,18 @@ class CourtVisionService:
                 raise BackendError('stale_preview','Preview is absent or was superseded; preview again.',status=409)
             if orientation_confirmed is not True or not isinstance(reviewer,str) or not reviewer.strip():
                 raise BackendError('confirmation_required','Explicit orientation confirmation and reviewer are required.',status=409)
+            local=s.pending['orientation'].get('kind')=='session_local'
+            if local and s.orientation_reference is not None and same_corners_confirmed is not True:
+                raise BackendError('corner_identity_confirmation_required',
+                    'Compare with the saved A/B/C/D guide and confirm these are the same physical corners. A different basket needs a new session.',status=409)
             cal=deepcopy(s.pending);cal.update(confirmed=True,calibration_id=identifier('c'),reviewer=reviewer.strip(),confirmed_at=now())
+            if local:
+                cal['same_corners_confirmed']=same_corners_confirmed is True
+            if s.orientation_reference is None:
+                s.orientation_reference=dict(frame_index=cal['reference_frame'],points=deepcopy(cal['points']),
+                    source=deepcopy(cal['source']),reference_frame_sha256=cal['reference_frame_sha256'],
+                    calibration_id=cal['calibration_id'])
+                write_json(s.folder/'orientation_reference.json',s.orientation_reference)
             s.calibration=cal;s.orientation=deepcopy(cal['orientation']);s.pending=None;s.run=None
             return dict(schema_version=VERSION,session_id=s.id,status='confirmed',calibration_id=cal['calibration_id'],reference_frame=cal['reference_frame'],coordinate_system=deepcopy(COORDINATES))
 

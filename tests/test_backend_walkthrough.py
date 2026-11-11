@@ -38,7 +38,9 @@ class PickerTests(unittest.TestCase):
         np.testing.assert_allclose(state.xy[0], [31, 61])
         self.assertFalse(state.click(90, 90))
         self.assertEqual(list(state.named()), NAMES)
-        self.assertEqual(state.named()[NAMES[3]]["x"], 211)
+        # Perimeter A,B,C,D maps to the unchanged contract order A,D,B,C.
+        self.assertEqual(state.named()[NAMES[1]]["x"], 211)
+        self.assertEqual(state.named()[NAMES[3]]["x"], 151)
         state.undo()
         with self.assertRaises(ValueError):
             state.named()

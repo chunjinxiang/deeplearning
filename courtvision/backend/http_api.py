@@ -46,10 +46,15 @@ class Orientation(InputModel):
     side_1_anchor: str
 
 
+class SessionLocalOrientation(InputModel):
+    kind: Literal['session_local'] = 'session_local'
+    convention: Literal['paint_perimeter_v1'] = 'paint_perimeter_v1'
+
+
 class PreviewRequest(InputModel):
     frame_index: StrictInt = Field(ge=0)
     four_points: dict[str, Point]
-    orientation: Orientation
+    orientation: Orientation | SessionLocalOrientation | None = None
     max_width: StrictInt = Field(default=1280, ge=32, le=8192)
 
 
@@ -57,6 +62,7 @@ class ConfirmationRequest(InputModel):
     preview_id: str
     reviewer: str
     orientation_confirmed: StrictBool
+    same_corners_confirmed: StrictBool = False
 
 
 class ProcessRequest(InputModel):

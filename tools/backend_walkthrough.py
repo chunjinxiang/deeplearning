@@ -17,12 +17,14 @@ import numpy as np
 import pandas as pd
 
 from courtvision.backend.service import CourtVisionService
-from courtvision.backend.contracts import FRAME_RESULT_SCHEMA, encoded_image, integer
+from courtvision.backend.contracts import FRAME_RESULT_SCHEMA, encoded_image, integer, SESSION_LOCAL_ORIENTATION
 from courtvision.backend.video_inputs import BASELINE, RIGHTS_STATEMENT, require_inference_source
 from courtvision.court_registration_v2.core import digest, read_json
 from courtvision.court_registration_v2.video_tracking import NAMES
 from courtvision.video_paths import get_project_root
 from tools.run_backend_demo import ANCHOR, PERMISSION, render
+from tools.calibration_picker import (PickerState, pick_corners, calibration_preview,
+    GUIDE_NAMES, LABELS, display_size)
 
 
 ROOT = get_project_root()
@@ -84,97 +86,23 @@ def decode_image(payload):
     return image
 
 
-class PickerState:
-    """Only display-to-native click conversion; no homography or projection."""
-
-    def __init__(self, width, height, display_width, display_height, points=None):
-        self.width, self.height = width, height
-        self.dw, self.dh = display_width, display_height
-        self.xy = [list(points[n][k] for k in ("x", "y")) for n in NAMES] if points else []
-
-    def click(self, x, y):
-        if len(self.xy) >= 4 or not (0 <= x < self.dw and 0 <= y < self.dh):
-            return False
-        # Same pixel-centre convention as backend.contracts.encoded_image.
-        point = [(x + .5) * self.width / self.dw - .5,
-                 (y + .5) * self.height / self.dh - .5]
-        if not (0 <= point[0] < self.width and 0 <= point[1] < self.height):
-            return False
-        self.xy.append(point)
-        return True
-
-    def undo(self):
-        if self.xy:
-            self.xy.pop()
-
-    def reset(self):
-        self.xy.clear()
-
-    def named(self):
-        if len(self.xy) != 4:
-            raise ValueError("Exactly four visible corners are required; do not infer hidden corners.")
-        return {n: dict(x=float(p[0]), y=float(p[1]), visibility="visible")
-                for n, p in zip(NAMES, self.xy)}
-
-    def view(self, displayed_image):
-        canvas = cv2.copyMakeBorder(displayed_image, 0, 125, 0, 0,
-                                    cv2.BORDER_CONSTANT, value=(20, 20, 20))
-        for i, (x, y) in enumerate(self.xy):
-            q = (round((x + .5) * self.dw / self.width - .5),
-                 round((y + .5) * self.dh / self.height - .5))
-            cv2.circle(canvas, q, 7, (20, 255, 255), 2)
-            cv2.putText(canvas, str(i + 1), (q[0] + 9, q[1] - 8),
-                        cv2.FONT_HERSHEY_SIMPLEX, .75, (20, 255, 255), 2)
-        next_label = NAMES[len(self.xy)] if len(self.xy) < 4 else "All four placed: Enter accepts draft"
-        for i, text in enumerate([
-            "Next: " + next_label,
-            "1 baseline.side_0   2 baseline.side_1   3 freethrow.side_0   4 freethrow.side_1",
-            "Left click | U / Backspace: undo | R: reset | Enter: accept draft | Esc: cancel",
-            "Physical venue sides, not screen left/right. Acceptance is NOT calibration confirmation.",
-        ]):
-            cv2.putText(canvas, text, (10, self.dh + 24 + i * 27),
-                        cv2.FONT_HERSHEY_SIMPLEX, .45, (240, 240, 240), 1)
-        return canvas
-
-
-def pick_corners(native_bgr, initial=None):
-    """Blocking local desktop window. Window size is fixed for reliable clicks."""
-    height, width = native_bgr.shape[:2]
-    display_width = max(32, min(1280, width, round(width * 650 / height)))
-    payload = encoded_image(native_bgr, display_width)
-    displayed = decode_image(payload)
-    state = PickerState(width, height, payload["width"], payload["height"], initial)
-    title = "CourtVision four corners - press R to replace all; Esc cancels"
-
-    def on_mouse(event, x, y, flags, param):
-        if event == cv2.EVENT_LBUTTONDOWN:
-            state.click(x, y)
-
-    try:
-        # AUTOSIZE: do not resize the client area after registering pixel coordinates.
-        cv2.namedWindow(title, cv2.WINDOW_AUTOSIZE)
-        cv2.setMouseCallback(title, on_mouse)
-        while True:
-            cv2.imshow(title, state.view(displayed))
-            key = cv2.waitKeyEx(30)
-            if key == 27:
-                return None
-            if key in (8, ord("u"), ord("U")):
-                state.undo()
-            elif key in (ord("r"), ord("R")):
-                state.reset()
-            elif key in (10, 13) and len(state.xy) == 4:
-                return state.named()
-            if cv2.getWindowProperty(title, cv2.WND_PROP_VISIBLE) < 1:
-                return None
-    except cv2.error as exc:
-        raise RuntimeError("OpenCV picker needs a local Windows desktop. Use the project "
-                           ".venv kernel, not a remote/headless kernel. No points were confirmed.") from exc
-    finally:
-        try:
-            cv2.destroyWindow(title)
-        except cv2.error:
-            pass
+def user_error(exc):
+    """Short recovery instructions; raw contracts remain available in diagnostics."""
+    messages = {
+        'invalid_calibration': 'The four corners do not make a usable paint outline. Open "Choose or correct corners", select A, B, C or D, and click its correct position. Trace around the paint; do not cross the edges. If a corner is hidden or the paint is too small, choose a clearer frame.',
+        'invalid_orientation': 'Use the guided A/B/C/D corner picker for this video, then preview again.',
+        'corner_identity_confirmation_required': 'Compare with the saved corner guide, then tick the box confirming that A/B/C/D are the same physical corners. For another basket, open a new session.',
+        'orientation_conflict': 'Keep the same basket and A/B/C/D corner identities. Open a new session for a different basket.',
+        'stale_preview': 'Your preview changed. Click Preview calibration again, check it, and confirm.',
+        'confirmation_required': 'Check the preview, enter your name, tick the confirmation box, then click Confirm calibration.',
+        'calibration_not_confirmed': 'Preview the four corners and explicitly confirm before running.',
+        'source_restricted': 'This is a protected or excluded project recording. Choose another authorized video; a rights declaration cannot override the restriction.',
+        'source_changed': 'The video file changed. Open it as a new session and select its corners again.',
+        'session_busy': 'Processing is still running. Refresh its progress and wait before changing corners.',
+        'frame_not_processed': 'There is no current result for this frame. Run and collect the confirmed segment first.',
+        'frame_decode_failed': 'This frame could not be read. Choose another readable reference or a valid recording.',
+    }
+    return messages.get(getattr(exc, 'code', None), str(exc))
 
 
 def render_with_warnings(frame, result):
@@ -303,11 +231,14 @@ class WalkthroughRun:
                                     side_1_anchor="background wall/greenery side; opposite confirmed side_0 venue anchor")
         return image
 
-    def set_draft(self, points, orientation):
+    def set_draft(self, points, orientation=None):
         self._idle()
         self.invalidate_confirmation()
         if self.reference_index is None:
             raise ValueError("Load a reference frame first.")
+        if orientation is None:
+            orientation = deepcopy(self.locked_orientation or
+                (SESSION_LOCAL_ORIENTATION if self.mode == 'B' else self.orientation))
         if self.locked_orientation is not None and orientation != self.locked_orientation:
             raise ValueError("Preserve physical anchors during reinitialization; a different end needs a new session.")
         self.points, self.orientation = deepcopy(points), deepcopy(orientation)
@@ -325,12 +256,21 @@ class WalkthroughRun:
         self.preview_result, self.preview_signature = result, self.signature()
         return result
 
-    def confirm(self, reviewer, orientation_confirmed):
+    def identity_guide(self):
+        reference = self.service.get_session(self.sid).get('orientation_reference')
+        if reference is None:
+            return None
+        frame = decode_image(self.service.get_frame(self.sid, reference['frame_index'], max_width=None)['image'])
+        dw, dh = display_size(frame)
+        return PickerState(frame.shape[1], frame.shape[0], dw, dh, reference['points']).annotated(frame)
+
+    def confirm(self, reviewer, orientation_confirmed, *, same_corners_confirmed=False):
         self._idle()
         if self.preview_result is None or self.signature() != self.preview_signature:
             raise ValueError("Preview is missing/stale. Preview the current draft before confirming.")
         result = self.service.confirm_calibration(self.sid, preview_id=self.preview_result["preview_id"],
-                         reviewer=reviewer, orientation_confirmed=orientation_confirmed)
+                         reviewer=reviewer, orientation_confirmed=orientation_confirmed,
+                         same_corners_confirmed=same_corners_confirmed)
         self.service.save_calibration(self.sid)
         self.confirmed_signature = self.signature()
         self.locked_orientation = deepcopy(self.orientation)

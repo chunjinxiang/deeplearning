@@ -1,6 +1,12 @@
 # CourtVision Backend MVP notebook walkthrough
 
-Updated and validated 2026-11-11. The notebook uses the existing CourtVisionService, LocalYoloDetector, RegistrationTracker and player mapping functions.
+Updated and validated 2026-11-11 (guided calibration usability update). The notebook uses the existing CourtVisionService, LocalYoloDetector, RegistrationTracker and player mapping functions.
+
+## What changed in this usability update
+
+Before: four clicked points could still fail preview because empty basket/side description fields were mandatory. The picker showed only numbers, with no zoom or individual-point correction.
+
+After: guided A-B-C-D clicks establish a session-local convention with no technical orientation form. A highlighted paint diagram, labeled edges, precise zoom, undo/reset and point correction support preview and explicit confirmation. Reinitialization uses the first confirmed labeled frame and requires acknowledgment of the same physical corners. The 12 notebook sections now give actions, success states and recovery instructions, with developer JSON in collapsed optional panels.
 
 ## Why Mode B was restricted
 
@@ -23,28 +29,53 @@ Mode A is fixed to `data/videos/IMG_3110.MOV` with SHA256 `9d5cefded6059f305db22
 
 ## Mode B: User-Provided Video
 
-1. Choose **B - User-Provided Video** and click **Choose your video**. The native desktop file picker accepts MP4/MOV files from any accessible local folder. Leave the recording where it is; no copy into `data/videos` or dataset registration is needed. Cancelling retains the current selection.
-2. Check the displayed path. Tick **I affirm that I have the right to process this video with CourtVision for inference**, optionally enter your name, then click **Open my video**. Selecting a different file clears the declaration and session.
-3. Choose and load a clear reference frame. New sessions start with **no corner coordinates and no physical anchor descriptions**.
-4. Describe the basket end and the two physical venue sides. These are persistent physical identities, not screen left/right.
-5. Open the desktop corner picker and click all four visible named corners in the following order.
+1. Choose **B - User-Provided Video**, click **Choose your video**, select an authorized MP4/MOV, tick the rights declaration and click **Open my video**. Files can remain outside `data/videos`; no dataset registration is needed.
+2. Select a frame with all four paint corners visible and click **Load reference frame**. There are no prefilled coordinates, basket-end dropdowns or mandatory orientation descriptions.
+3. Click **Choose or correct corners**. Follow the highlighted diagram around the paint perimeter:
 
-| Marker | Named corner | Unitless paint target |
+| Step | Click | Instruction |
 |---|---|---|
-| 1 / B0 | `paint_baseline.side_0` | (0, 0) |
-| 2 / B1 | `paint_baseline.side_1` | (1, 0) |
-| 3 / F0 | `paint_freethrow.side_0` | (0, 1) |
-| 4 / F1 | `paint_freethrow.side_1` | (1, 1) |
+| 1 | A - Basket start | Either paint corner where a long side meets the basket baseline |
+| 2 | B - Free throw, same side | Follow that SAME long boundary away from the basket to the free-throw line |
+| 3 | C - Free throw, other side | Cross the free-throw line to the opposite paint corner |
+| 4 | D - Basket, other side | Follow the OTHER long boundary back to the basket baseline |
 
-The baseline is the basket-end boundary. Free-throw corners use the far stripe edge, away from that basket, with consistent paint boundary edges. If a required corner is hidden, select a clearer reference; do not guess.
+The basket baseline is the boundary at the basket end of the paint. The free-throw line is at its other end. The diagram shows both, including a basket symbol and arrows. Perspective can make these lines look slanted or compressed. Click actual paint intersections, not arcs or the hoop; use consistent stripe edges, including the free-throw edge away from the basket. Choose another reference if a corner is hidden.
 
-The fixed-size popup preserves aspect ratio and converts display pixel centres to original video pixels. **U / Backspace** undoes, **R** resets, **Enter** accepts the four-point draft, and **Esc** cancels. Accepting a draft is not calibration confirmation.
+4. Use **Use draft / Enter** after four points. This only accepts a draft. Click **Preview calibration** in the notebook and compare the actual labeled frame with the matching top-down diagram. All four point labels and the complete basket, free-throw and side boundaries are shown. A geometrically valid shape is not proof of correct court-line identity.
+5. Enter **Your name**, tick the corner/edge confirmation box and click **Confirm calibration**. Then choose the last frame and **Run selected range**. The existing local YOLO detector and court tracker run on the actual selected video.
+6. Inspect the map, video and frame controls. Save CSV tables if needed. Close the notebook service when finished.
 
-6. Press **Preview calibration**. Check all four corner identities and physical orientation against the overlay. Enter a reviewer name, tick the confirmation box and press **Confirm calibration**.
-7. Choose a short inclusive end frame and **Run selected range**. More than 600 frames requires a separate acknowledgment. The notebook uses real local YOLO; it supplies no external detection boxes.
-8. Inspect the source/court panels, per-frame results and optional CSV tables. Close the notebook service when finished.
+### Correct a point or zoom precisely
 
-The session declaration includes the selected SHA256, UTC timestamp, exact statement, optional name, `scope="inference_only"` and `grants_dataset_eligibility=false`. It is stored in `service/sessions/<sid>/admission.json`, exposed in session metadata and copied into the walkthrough inputs record. It is a user declaration, not independently verified ownership or fabricated historical provenance.
+Click the A-D row in the picker (or press A-D / 1-4), then click that point's replacement. The other three points stay unchanged. You can reopen the picker from the preview without restarting the notebook. A selected correction must be placed before accepting the draft.
+
+- **Undo / U / Backspace:** restore the last point change, including a reset.
+- **Reset / R:** clear the draft's points, preserving session identity rules.
+- **Wheel at the cursor:** zoom while keeping that native point under the cursor; limits are 1x-16x.
+- **Zoom +/-:** zoom about the viewport centre.
+- **Middle-drag / arrow keys:** pan while zoomed. **Fit / F:** return to the full frame.
+- **Cancel / Esc:** discard picker edits and retain the previous notebook draft; confirmation is still invalidated.
+- **Saved guide / G:** view the session's original labeled corners while reinitializing. This view is read-only and cannot supply new points. G returns to the current frame.
+
+All points use original-video pixel centres. Zoom/pan affect only display transforms; switching to Fit does not move stored points. The picker window uses a fixed client size to keep mouse conversion consistent.
+
+### Session-local orientation, without invented descriptions
+
+Previously, blank research-oriented text fields caused `invalid_orientation` even after four valid clicks. The backend now accepts an omitted orientation for guided inference and records `{"kind":"session_local","convention":"paint_perimeter_v1"}`. It does not fabricate a basket, wall or venue description.
+
+The initial A is the user's chosen physical baseline corner. A-B defines the first long side; D-C is the opposite side. A can start on either screen side. The diagram is a local convention, not a screen-left/right assignment. The unchanged internal name/coordinate mapping is:
+
+| UI point | Internal name | Local (u, v) |
+|---|---|---|
+| A | `paint_baseline.side_0` | (0, 0) |
+| B | `paint_freethrow.side_0` | (0, 1) |
+| C | `paint_freethrow.side_1` | (1, 1) |
+| D | `paint_baseline.side_1` | (1, 0) |
+
+The internal matrix order remains A,D,B,C. No homography, tracker or projection algorithm was rewritten. Mode A retains its reviewed legacy orientation, and reviewed research annotation formats remain unchanged.
+
+The inference-rights declaration still records the source SHA256, timestamp and `scope="inference_only"`. It grants no dataset eligibility. See the API handoff for the upload/session contract.
 
 ## Input validation and restrictions
 
@@ -71,47 +102,54 @@ See [the API handoff](COURTVISION_FRONTEND_API.md) for all endpoints and named-p
 }
 ```
 
-3. Fetch the chosen reference frame; collect four native-pixel named points and physical anchors; call calibration preview, explicit confirmation, then process.
-4. Call `POST /sessions/{sid}/calibration/reset` when starting a new reference/draft and clear displayed player positions. A rejected preview also revokes earlier calibration and current results.
+3. Fetch the chosen frame and collect A-B-C-D with the unchanged named point keys. Omit `orientation` for the session-local guided convention. Preview, explicitly confirm, then process.
+4. On reinitialization, show the saved `orientation_reference` frame/points. Collect fresh coordinates for those SAME physical corners. Confirmation additionally requires `same_corners_confirmed: true` after the user compares the guide.
+5. Call `POST /sessions/{sid}/calibration/reset` when starting a new reference/draft and clear displayed player positions. A rejected preview also revokes earlier calibration and results.
 
 The Python equivalent is `service.create_session(absolute_path, rights_confirmed=True, declared_by="operator")`. HTTP filesystem paths remain confined to configured roots or uploads. Upload receipt is unvalidated storage; session creation performs media validation. Rejected/oversized/interrupted uploads remove their partial files. The API remains a local single-worker prototype; deployment/authentication is outside this change.
 
 ## Failure and reinitialization
 
-A tracking failure stops the segment with null homographies and null player coordinates. Rejected player projections also retain null coordinates; CSV cells are blank. Extrapolated points retain their warnings and may lie outside [0,1]; they are never clipped to look valid.
+A tracking failure stops the segment with null homographies and null player coordinates. Rejected projections retain null coordinates (blank CSV cells). Extrapolated points retain their warnings and may lie outside [0,1]; they are never clipped.
 
-Collect/export the stopped segment first. Select a later suitable reference, load it, click four fresh points, preview and explicitly confirm. Physical anchors remain fixed within a session. Another basket end needs a new session. Reference/draft changes clear active calibration, current result access and displayed result panels. Earlier exports remain separate on disk; no continuity across the gap is claimed.
+Collect/export the stopped segment first. Load a clear later frame and select four fresh points. The session retains the **first confirmed labeled frame** and its A/B/C/D identities as a read-only guide, shown in section 4 and available through G in the picker. Compare with this guide; preview and explicitly confirm both the corner/edge checklist and **A/B/C/D are the same physical corners**. The backend rejects subsequent session-local confirmation without that acknowledgment. The original guide is never replaced by later calibrations, and original points are never copied onto a new reference.
 
-Interrupting notebook polling does not cancel the background worker. Use **Refresh / collect run**; cleanup waits for active work. Kernel restart loses in-memory sessions. Every walkthrough run creates a new folder under `outputs/backend_walkthrough/`.
+If you cannot identify those same physical corners, or switch baskets, open a new session. Identity is user-verified; geometry cannot recognize a court corner across a cut. No continuity across a tracking gap is claimed. Draft changes clear calibration/current results; earlier exports stay separate.
+
+Interrupting notebook polling does not cancel the worker. Use **Refresh / collect run** and wait before editing. Restart Kernel and Run All recreates all controls; no processing or confirmation runs automatically. Raw JSON, pixel coordinates and developer metadata are available in collapsed optional panels. Each of the 12 sections explains its action, success state and recovery path.
 
 ## Real validation results (2026-11-11)
 
-- **47 backend tests passed**, including HTTP upload/session flow, strict rights declaration, unknown synthetic MP4 admission, safe picker callback/cancellation, empty corner state, named manual clicks, preview/confirmation, corrupt/unsupported/missing inputs, byte/resolution limits, source mutation, protected names/hashes, renamed/reuploaded synthetic protected files, tracking cut/nulls, stale calibration, reinitialization, changed-source export and readable outputs.
-- **6 existing research policy/gate tests passed**: exclusions still apply to annotation/propagation/training/evaluation paths, and unverified research usage still blocks training readiness. No optimizer or training run was started.
-- A fresh project ipykernel ran the notebook's actual button callbacks from `notebooks/backend` with real local YOLO and the existing tracker.
-- **Mode A:** frames 0-150, 151 valid registrations, 171 person observations: 151 `mapped_extrapolated`, 20 rejected with null coordinates. All **151 frames** matched the historical baseline's mapping statuses and coordinates; maximum coordinate difference **0.0**. All 151 exported MP4 frames decoded.
-- **Mode B:** a newly encoded authorized eight-frame derivative of Court A, stored outside the research dataset, had a new SHA256 and no registry entry. Selection started empty, simulated manual clicks passed preview/explicit confirmation, and real YOLO produced eight extrapolated observations across eight valid tracked frames. Every result carried that selected video's SHA256 and its actual 1920 x 1080 native grid. All eight exported frames decoded.
-- **Zero notebook UI errors and zero training calls** in the integration run. **523 historical JSON metadata, baseline checkpoint and core-code files** were SHA256-identical before/after execution. Protected media was neither opened nor decoded. Renaming/reupload tests used generated files and existing hash metadata.
+- **58 backend tests passed, zero skips**, including existing admission/policy protections and new no-text calibration, either-side initialization, exact semantic mapping, cursor-anchored zoom, native/display round trips, single-point correction, undo/reset/cancel, read-only saved guide, geometry rejection, confirmation, saved calibration loading and reinitialization identity acknowledgment.
+- **6 existing research policy/gate tests passed**. Exclusions remain active for annotation/propagation/training/evaluation, and unverified research usage still blocks training readiness. No training was run.
+- A fresh project ipykernel executed the actual 12-section notebook from `notebooks/backend`, including its button callbacks. No orientation text widgets exist in the normal interface.
+- **Mode A:** frames 0-150, 151 valid registrations, 171 person observations: 151 extrapolated and 20 rejected/null. All 151 frames matched historical registration records, detector records and player observations exactly; maximum coordinate difference **0.0**. All exported video frames decoded.
+- **Mode B:** a permitted, newly encoded eight-frame derivative of the reviewed Court A recording, outside the dataset, started empty and calibrated with no orientation descriptions. Real YOLO/tracking produced eight extrapolated observations across eight valid frames. Every result carried the selected source hash and 1920 x 1080 native grid. Reinitialization from frame 4 processed four additional frames after explicit same-corner acknowledgment while retaining the original frame-0 guide.
+- **Native desktop check:** the real OpenCV/Win32 window received targeted Windows mouse messages for four clicks, correction, undo/reset, zoom, Fit, draft acceptance and partial-draft cancellation. The corrected zoomed B point matched the expected original-pixel coordinate `(150.6666667, 110.6666667)`; A/C/D were unchanged. Captured native-window screenshots were visually inspected.
+- **Zero unexpected notebook UI errors and zero training calls.** Historical metadata, model weights and detector/tracker/mapping/policy code were unchanged. Protected media was not opened. Generated fixtures were used for geometry, camera-cut and restriction tests.
 
-The native file dialog and corner mouse events were driven with mocks; this does **not** establish human OS interaction or VS Code webview playback. The new-video real-YOLO fixture is a derivative of the authorized baseline, not evidence of accuracy on a new physical venue. Independent synthetic inputs also exercised admission and mapping with a declared synthetic detector.
+Desktop testing levels are distinct: unit/notebook integration tests simulate callbacks and the file dialog; the native test uses a real window with OS-injected messages; **no human physical mouse interaction is claimed**. The user previously verified video selection and the original picker manually. The real-YOLO fixture is a derivative of the authorized baseline, not evidence of accuracy on a new venue.
 
-Evidence under [outputs/backend_inference_validation_20261111](../outputs/backend_inference_validation_20261111):
+Evidence: [validation folder](../outputs/backend_calibration_ux_20261111/).
 
-- [Backend test log](../outputs/backend_inference_validation_20261111/unit_tests.txt)
-- [Research gate test log](../outputs/backend_inference_validation_20261111/research_gate_tests.txt)
-- [Integration results and exact output folders](../outputs/backend_inference_validation_20261111/integration_results.json)
-- [Executed notebook](../outputs/backend_inference_validation_20261111/Walkthrough.executed.ipynb)
-- [Preservation hashes](../outputs/backend_inference_validation_20261111/preservation.json)
-- [Reproducible notebook validation harness](../outputs/backend_inference_validation_20261111/validate_notebook.py)
+- [Combined validation summary](../outputs/backend_calibration_ux_20261111/validation_summary.json)
+- [Backend test log](../outputs/backend_calibration_ux_20261111/unit_tests.txt)
+- [Research gate tests](../outputs/backend_calibration_ux_20261111/research_gate_tests.txt)
+- [Integration results and exact artifact folders](../outputs/backend_calibration_ux_20261111/integration_results.json)
+- [Executed notebook](../outputs/backend_calibration_ux_20261111/Walkthrough.executed.ipynb)
+- [Native picker result](../outputs/backend_calibration_ux_20261111/native_picker_results.json)
+- [Native step 1](../outputs/backend_calibration_ux_20261111/native_step1.png), [zoom/correction](../outputs/backend_calibration_ux_20261111/native_zoom_correction.png), [reset](../outputs/backend_calibration_ux_20261111/native_reset_empty.png)
+- [Preservation hashes](../outputs/backend_calibration_ux_20261111/preservation_final.json)
+- Reproducible harnesses: `outputs/backend_calibration_ux_20261111/validate_notebook.py` and `native_picker_check.py`.
 
-Optional HTTP test dependencies were installed only in ignored `outputs/backend_inference_validation_deps` (FastAPI 0.162.4, Starlette 0.52.1, Pydantic 2.14.3). The project .venv and dependency files were unchanged. To repeat backend tests with these isolated dependencies:
+HTTP tests reuse the existing isolated dependencies in `outputs/backend_inference_validation_deps`; no environment packages were installed for this update. Repeat backend tests with:
 
 ```powershell
 $env:PYTHONPATH = (Resolve-Path outputs/backend_inference_validation_deps).Path
 .venv/Scripts/python.exe -X utf8 -B -m unittest discover -s tests -p "test_backend*.py" -v
 ```
 
-The interactive notebook contains no validation harness or automatic confirmation; those appear only in the executed output copy.
+The interactive source notebook contains no automatic confirmation, executed outputs or validation harness.
 
 ## Remaining limits
 
@@ -119,17 +157,17 @@ Successful admission does not guarantee mapping. Four corners must be visible, t
 
 Coordinates are unitless local paint coordinates, not measured full-court positions, distances or speeds. Bounding-box footpoints approximate floor contact; spectators, jumping and occlusion can mislead detections. Persistent player IDs and independently verified player-position accuracy are unavailable. MP4 playback depends on local codecs; JPG panels remain available. The native pickers require a local desktop kernel, and source hashing adds startup time for large files.
 
-## Exact changed files
+## Exact changed files in this usability update
 
 - `notebooks/backend/CourtVision_Backend_MVP_Walkthrough.ipynb`
 - `tools/backend_walkthrough.py`
-- `courtvision/backend/video_inputs.py` (new shared inference admission layer)
+- `tools/calibration_picker.py` (new UI-only module)
+- `courtvision/backend/contracts.py`
 - `courtvision/backend/service.py`
 - `courtvision/backend/http_api.py`
-- `tests/test_backend_video_inputs.py` (new)
+- `tests/test_backend_calibration_ux.py` (new)
 - `tests/test_backend_walkthrough.py`
-- `tests/test_backend_mvp.py`
 - `docs/COURTVISION_BACKEND_NOTEBOOK_WALKTHROUGH.md`
 - `docs/COURTVISION_FRONTEND_API.md`
 
-`workflow_policy.py` was inspected and reused unchanged. The detector, tracker and mapping modules are unchanged. Generated fixtures, dependencies, logs and results are confined to ignored outputs. No commits or pushes.
+`video_inputs.py`, `workflow_policy.py`, all historical research annotations/data/checkpoints, and detector/tracker/mapping algorithms are unchanged. No teammate frontend files changed. Generated tests/results stay in ignored outputs; previous validation results were preserved. No commits or pushes.
