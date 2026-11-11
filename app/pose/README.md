@@ -35,9 +35,9 @@ Task 12b trained a Lite and an Accurate with COCO replay (L2 and M2). Both find 
 
 | Option | Meaning |
 |---|---|
-| `--scorer a-real` (default) | upper-body A refitted on our real footage + SPL: it passed the final online test (`pose_03`) and replaced A |
+| `--scorer v1-upper` (default) | MotionBERT block 1 with the legs masked, upper-body tokens: it passed the final online test (`pose_03`) with the highest fault AUC; wants a GPU |
 | `--scorer deep` | V1 upper + A, MotionBERT with the legs masked fused with A: the "Deep" option it earned in the session test; wants a GPU |
-| `--scorer upper` | the upper-body score of task 10g (A), the default before the final tests |
+| `--scorer upper` | the upper-body score of task 10g (A): the classical scorer, and the default before the final tests |
 | `--show-legs` | shows the legs bar with the upper-body score; off by default |
 | `--scorer b2` | the earlier whole-body B2 score |
 | `--imgsz N` | overrides the detector input size |

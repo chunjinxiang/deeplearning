@@ -153,7 +153,7 @@ def main():
                         help="default: lite-court for a video file, lite-general for a webcam or stream")
     parser.add_argument("--imgsz", type=int, default=None,
                         help="detector input size (default: Lite 960 for video files, 640 for webcam or stream; accurate 1280)")
-    parser.add_argument("--scorer", default="a-real", choices=list(engine.SCORERS),
+    parser.add_argument("--scorer", default="v1-upper", choices=list(engine.SCORERS),
                         help="upper: the upper-body score of task 10g, provisional until the session test; b2: the earlier whole-body score")
     parser.add_argument("--show-legs", action="store_true", help="show the legs bar with the upper-body score; off by default, as it has no evidence behind it")
     parser.add_argument("--profiles-dir", default=str(engine.PROFILES_DIR))

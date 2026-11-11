@@ -34,9 +34,10 @@ DETECTORS = {"lite-court": (LITE_STUDENT, LITE_SIZES), "lite-general": (LITE_STO
 ALIASES = {"lite": "lite-court", "lite-stock": "lite-general"}      # the names before task 12b, kept for saved runs and scripts
 
 
-SCORERS = ("a-real", "upper", "deep", "b2")
-# The final tests (pose_03): A-real passed the one rule for all candidates and became the default; V1 upper + A earned the "Deep" option.
-FROZEN_SCORERS = {"a-real": ("A-real", "score_calibration_a-real.json"), "deep": ("V1 upper + A", "score_calibration_fusion.json")}
+SCORERS = ("v1-upper", "upper", "deep", "b2")
+# The final tests (pose_03), after the online re-run with corrected hands: V1 upper passed the one rule for all candidates with the highest AUC and
+# is the default; A stays the classical scorer; V1 upper + A earned the "Deep" option in the session test.
+FROZEN_SCORERS = {"v1-upper": ("V1 upper", "score_calibration_v1-upper.json"), "deep": ("V1 upper + A", "score_calibration_fusion.json")}
 
 
 def frozen_scorer(choice):
@@ -363,7 +364,7 @@ class Engine:
     def __init__(self, detector=None, b2=None, store=None, identity_threshold=None, score_norm="spread", scorer=None):
         self.detector = detector
         self.b2 = b2
-        self.scorer_name = scorer or ("b2" if b2 is not None else "a-real")    # one of SCORERS; a given B2 means b2
+        self.scorer_name = scorer or ("b2" if b2 is not None else "v1-upper")  # one of SCORERS; a given B2 means b2
         self.score_norm = score_norm                   # ``live.FormScorer``: "spread", or "median" to compare
         self.tracker = StreamTracker()
         self.releases = ReleaseDetector()
@@ -400,7 +401,7 @@ class Engine:
 
     def build_scorer(self, profile):
         """The upper-body scores keep B2 for identity, and work out their normalisation from the references: a profile stores B2's.
-        "a-real" and "deep" use their frozen fit and mapping (pose_03); without the fit on this machine they fall back to "upper"."""
+        "v1-upper" and "deep" use their frozen fit and mapping (pose_03); without the fit on this machine they fall back to "upper"."""
         if self.scorer_name == "b2":
             return live.FormScorer(profile.references, self.final_b2(), norm=self.score_norm, normalisation=profile.normalisation)
         model, calibration = frozen_scorer(self.scorer_name) if self.scorer_name in FROZEN_SCORERS else (None, None)
