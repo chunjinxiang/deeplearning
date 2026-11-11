@@ -23,12 +23,15 @@ class DeviceTests(unittest.TestCase):
     def test_an_explicit_choice_is_kept(self):
         self.assertEqual(self.choose("cpu", True, True), "cpu")
         self.assertEqual(self.choose("cuda", True, False), "cuda:0")
+        self.assertEqual(self.choose("cuda:0", True, False), "cuda:0")      # a resolved device can be passed on
 
     def test_a_missing_device_is_an_error(self):
         with self.assertRaises(ValueError):
             self.choose("cuda", False, True)
         with self.assertRaises(ValueError):
             self.choose("mps", True, False)
+        with self.assertRaises(ValueError):
+            self.choose("cuda:0", False, False)
 
 
 class BackendTests(unittest.TestCase):
@@ -65,6 +68,14 @@ class FrozenFitTests(unittest.TestCase):
         inner = type("Scorer", (), {"tokens": type("Dense", (), {"features": tokens})()})()
         fusion = type("Fused", (), {"pair": type("Pair", (), {"b2": object(), "other": inner})()})()
         self.assertEqual(deploy.motionbert_parts(fusion), [tokens])
+
+    def test_only_scorers_that_passed_the_check_use_onnx(self):
+        self.assertEqual(deploy.ONNX_SCORERS, ("V1 upper + A",))
+        tokens = motionbert.MotionBERTTokens("mb-frozen-block1", 0, device="cpu")
+        tokens.model = torch.nn.Linear(1, 1)
+        with mock.patch.object(deploy.MOTIONBERT_ONNX.__class__, "is_file", return_value=True):
+            deploy.place(tokens, "cpu", "onnx", onnx_allowed=False)
+        self.assertIsInstance(tokens.model, torch.nn.Linear)
 
     def test_onnx_is_used_only_when_its_file_exists(self):
         tokens = motionbert.MotionBERTTokens("mb-frozen-block1", 0, device="cpu")

@@ -14,3 +14,10 @@ torchinfo>=1.8,<2
 scikit-learn>=1.4,<2
 scipy>=1.11,<2
 ipykernel>=6,<8
+# Exports for the live app (courtvision/pose/export.py, tools/setup_demo_machine.md): ONNX, ONNX Runtime (CPU), OpenVINO and its INT8 tool.
+onnx>=1.17,<2
+onnxslim>=0.1.50
+onnxruntime>=1.20,<2
+openvino>=2025.0,<2027
+nncf>=2.14,<3
+# TensorRT, NVIDIA machines only, matching the CUDA build of torch: pip install tensorrt-cu12 (torch cu12x) or tensorrt-cu13 (torch cu13x).

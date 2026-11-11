@@ -133,7 +133,7 @@ def saved_fit(name, device=None, backend="torch"):
         if digest(path) != row["fit_sha256"]:
             raise ValueError(f"{path.name} isn't the frozen fit")
         with open(path, "rb") as f, deploy.tensors_on(device):
-            _FITS[key] = deploy.place(pickle.load(f), device, backend)
+            _FITS[key] = deploy.place(pickle.load(f), device, backend, onnx_allowed=name in deploy.ONNX_SCORERS)
     return _FITS[key]
 
 

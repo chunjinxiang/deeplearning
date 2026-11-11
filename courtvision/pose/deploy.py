@@ -15,6 +15,9 @@ EXPORTS = ROOT / ".cache/models/exports"
 DEVICES = ("auto", "cuda", "mps", "cpu")
 BACKENDS = ("torch", "onnx", "openvino", "tensorrt")
 MOTIONBERT_ONNX = EXPORTS / "motionbert-block1.onnx"
+# Scorers whose MotionBERT may run on ONNX Runtime: those that passed the score check fixed before the result (at most 0.5 points from
+# PyTorch on 50 old own shots, data/pose/deploy_results.json). v1-upper differed by up to 1.17 points, so it stays on PyTorch.
+ONNX_SCORERS = ("V1 upper + A",)
 
 
 def resolve_device(choice="auto"):
@@ -23,6 +26,10 @@ def resolve_device(choice="auto"):
     cuda, mps = torch.cuda.is_available(), bool(getattr(torch.backends, "mps", None) and torch.backends.mps.is_available())
     if choice in (None, "auto"):
         return "cuda:0" if cuda else "mps" if mps else "cpu"
+    if str(choice).startswith("cuda:") and str(choice)[5:].isdigit():          # already resolved, e.g. "cuda:0"
+        if not cuda:
+            raise ValueError(f"--device {choice} was asked for, but CUDA isn't available here")
+        return str(choice)
     if choice == "cuda" and not cuda or choice == "mps" and not mps:
         raise ValueError(f"--device {choice} was asked for, but it isn't available here")
     if choice not in DEVICES:
@@ -92,11 +99,11 @@ def motionbert_parts(scorer):
     return found
 
 
-def place(scorer, device, backend="torch"):
-    """Move a fitted scorer's MotionBERT to ``device``, or, with an ONNX or OpenVINO backend and the export on this machine, run it through
-    ONNX Runtime on the CPU."""
+def place(scorer, device, backend="torch", onnx_allowed=True):
+    """Move a fitted scorer's MotionBERT to ``device``, or, with an ONNX or OpenVINO backend, the export on this machine and a scorer that
+    passed the score check (``onnx_allowed``), run it through ONNX Runtime on the CPU."""
     for tokens in motionbert_parts(scorer):
-        if backend in ("onnx", "openvino") and MOTIONBERT_ONNX.is_file() and tokens.variant.block == 1:
+        if onnx_allowed and backend in ("onnx", "openvino") and MOTIONBERT_ONNX.is_file() and tokens.variant.block == 1:
             tokens.model, tokens.device = OnnxBlock(MOTIONBERT_ONNX), "cpu"
         elif tokens.model is not None and not isinstance(tokens.model, OnnxBlock):
             tokens.model, tokens.device = tokens.model.to(device), device
