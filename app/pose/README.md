@@ -41,6 +41,9 @@ Task 12b trained a Lite and an Accurate with COCO replay (L2 and M2). Both find 
 | `--show-legs` | shows the legs bar with the upper-body score; off by default |
 | `--scorer b2` | the earlier whole-body B2 score |
 | `--imgsz N` | overrides the detector input size |
+| `--device auto` (default) | CUDA, then Apple MPS, then CPU; or `cuda`, `mps`, `cpu` |
+| `--backend torch` (default) | the pose model on PyTorch; `tensorrt` (NVIDIA, FP16, built per machine), `openvino` or `onnx` (CPU) run its export, and the last two also run the scorer's MotionBERT through ONNX Runtime. See `tools/setup_demo_machine.md` |
+| `--int8` | with `--backend openvino` and a Lite model: its INT8 version |
 | `--enrol-shots N` | shots in a new profile (default 10) |
 | `--score-norm spread` (default) | score relative to the profile's enrolment median + spread |
 | `--score-norm median` | the earlier score, relative to the enrolment median only, for comparison |

@@ -21,7 +21,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from courtvision.pose import extract, kinematics, live, release, shot_detect
+from courtvision.pose import deploy, extract, kinematics, live, release, shot_detect
 from courtvision.pose.preprocess import GRID48
 
 LITE_SIZES = {"file": 960, "live": 640}
@@ -40,11 +40,11 @@ SCORERS = ("v1-upper", "upper", "deep", "b2")
 FROZEN_SCORERS = {"v1-upper": ("V1 upper", "score_calibration_v1-upper.json"), "deep": ("V1 upper + A", "score_calibration_fusion.json")}
 
 
-def frozen_scorer(choice):
+def frozen_scorer(choice, device=None, backend="torch"):
     """(model behind the score, mapping) of a frozen scorer, or (None, None) if its fit isn't on this machine."""
     from courtvision.pose import deep_last, frozen
     name, mapping = FROZEN_SCORERS[choice]
-    model = frozen.saved_fit(name)
+    model = frozen.saved_fit(name, device, backend)
     if model is None:
         return None, None
     return (deep_last.FusionDistance(model) if choice == "deep" else model), live.load_score_calibration(extract.ROOT / "data/pose" / mapping)
@@ -141,16 +141,20 @@ class PoseDetector:
     The input size defaults by source: video files can afford more than a laptop webcam (``live=True``); ``imgsz``
     overrides it, and ``weights`` runs another weights file at that model's input sizes."""
 
-    def __init__(self, model=None, device=None, imgsz=None, live=False, weights=None):
-        import torch
+    def __init__(self, model=None, device=None, imgsz=None, live=False, weights=None, backend="torch", int8=False):
         self.choice = ALIASES.get(model, model) or default_model(live)
         name, sizes = DETECTORS[self.choice]
         if name == LITE_STUDENT and weights is None:
             weights = lite_student_weights()
             name = LITE_STOCK if weights is None else name
         self.name, self.imgsz = name, imgsz or sizes["live" if live else "file"]
-        self.device = device or ("cuda:0" if torch.cuda.is_available() else "cpu")
-        self.model = extract.load_model(name) if weights is None else extract.load_weights(weights)
+        self.device = deploy.resolve_device(device)
+        exported, self.backend = (None, "torch") if weights is not None and Path(weights).stem != LITE_STUDENT else \
+            deploy.pose_weights(Path(weights).stem if weights is not None else name, self.imgsz, backend, int8 and backend == "openvino")
+        if exported is not None:
+            self.model, self.device = extract.load_weights(exported), deploy.predict_device(self.backend, self.device)
+        else:
+            self.model = extract.load_model(name) if weights is None else extract.load_weights(weights)
         if weights is not None:
             self.name = Path(weights).stem
 
@@ -361,8 +365,10 @@ class Result:
 class Engine:
     """Frames -> overlay + events. ``detector`` may be None when detections are passed to ``update``."""
 
-    def __init__(self, detector=None, b2=None, store=None, identity_threshold=None, score_norm="spread", scorer=None):
+    def __init__(self, detector=None, b2=None, store=None, identity_threshold=None, score_norm="spread", scorer=None, device=None, backend=None):
         self.detector = detector
+        self.device = device or getattr(detector, "device", None) or "auto"         # the scorers' device follows the pose model's
+        self.backend = backend or getattr(detector, "backend", "torch")
         self.b2 = b2
         self.scorer_name = scorer or ("b2" if b2 is not None else "v1-upper")  # one of SCORERS; a given B2 means b2
         self.score_norm = score_norm                   # ``live.FormScorer``: "spread", or "median" to compare
@@ -404,7 +410,7 @@ class Engine:
         "v1-upper" and "deep" use their frozen fit and mapping (pose_03); without the fit on this machine they fall back to "upper"."""
         if self.scorer_name == "b2":
             return live.FormScorer(profile.references, self.final_b2(), norm=self.score_norm, normalisation=profile.normalisation)
-        model, calibration = frozen_scorer(self.scorer_name) if self.scorer_name in FROZEN_SCORERS else (None, None)
+        model, calibration = frozen_scorer(self.scorer_name, self.device, self.backend) if self.scorer_name in FROZEN_SCORERS else (None, None)
         if model is None:
             model, calibration = live.final_part("a"), live.load_score_calibration(live.UPPER_CALIBRATION_JSON)
         return live.FormScorer(profile.references, model, norm=self.score_norm, legs=live.final_part("lower"), identity=self.final_b2(), calibration=calibration)

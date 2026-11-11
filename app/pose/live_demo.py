@@ -19,7 +19,7 @@ import cv2
 import numpy as np
 
 from app.pose import engine
-from courtvision.pose import live
+from courtvision.pose import deploy, live
 from courtvision.pose.extract import EDGES
 from courtvision.pose.preprocess import GRID48
 
@@ -158,15 +158,19 @@ def main():
     parser.add_argument("--show-legs", action="store_true", help="show the legs bar with the upper-body score; off by default, as it has no evidence behind it")
     parser.add_argument("--profiles-dir", default=str(engine.PROFILES_DIR))
     parser.add_argument("--enrol-shots", type=int, default=live.ENROLMENT_SHOTS, help="shots in a new profile")
+    parser.add_argument("--device", default="auto", choices=list(deploy.DEVICES), help="auto: CUDA, then Apple MPS, then CPU")
+    parser.add_argument("--backend", default="torch", choices=list(deploy.BACKENDS),
+                        help="how the pose model runs: torch, or an export (onnx and openvino on the CPU, tensorrt on an NVIDIA GPU); see tools/setup_demo_machine.md")
+    parser.add_argument("--int8", action="store_true", help="with --backend openvino: the INT8 Lite")
     parser.add_argument("--score-norm", default="spread", choices=live.SCORE_NORMS,
                         help="spread: enrolment median + spread; median: the earlier score, for comparison")
     args = parser.parse_args()
 
     source = engine.FrameSource(args.source)
-    detector = engine.PoseDetector(args.model, imgsz=args.imgsz, live=not source.is_file)
+    detector = engine.PoseDetector(args.model, device=args.device, imgsz=args.imgsz, live=not source.is_file, backend=args.backend, int8=args.int8)
     eng = engine.Engine(detector=detector, store=engine.ProfileStore(args.profiles_dir), score_norm=args.score_norm, scorer=args.scorer)
     eng.prepare_profiles()
-    print(f"Source: {args.source} ({source.fps:.0f} fps)  model: {detector.choice} ({detector.name}) at {detector.imgsz} px  "
+    print(f"Source: {args.source} ({source.fps:.0f} fps)  model: {detector.choice} ({detector.name}) at {detector.imgsz} px, {detector.backend} on {detector.device}  "
           f"profiles: {sorted(eng.profiles) or 'none'}")
     print(HELP)
     view = {"scale": 1.0}
