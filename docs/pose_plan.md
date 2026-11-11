@@ -324,6 +324,27 @@ All four are drawn once per shot, and both phones of a pair get the same draw, s
 
 **Rule.** V3-aug joins the online test if its SPL random-camera AUC over non-knee faults is not more than 0.03 below block 1's on the same 2 players. A 2-player mean against the 5-player bar of 0.745 would mostly show which players were picked, so that bar is reported and doesn't decide. If V3-aug joins, it is a fifth candidate under "One rule for all candidates", and the report states how many were compared, 4 or 5. Its 0-100 mapping then rests on 2 players, as only 2 fold models exist, and is reported as such.
 
+## Deployment, 12 Nov 2026 (`pose_03` section 8, `data/pose/deploy_results.json`, `tools/setup_demo_machine.md`)
+
+No model, setting or test result changed. The app has `--device auto|cuda|mps|cpu` and `--backend torch|onnx|openvino|tensorrt`
+(`--int8` for OpenVINO INT8 of the Lite models), and its default stays `--backend torch`. Exports (not committed, `.cache/models/exports/`,
+sizes and hashes in `data/pose/deploy_exports.json`): ONNX and OpenVINO of lite-general and lite-court at 960 and 640 and of accurate at 1280,
+OpenVINO INT8 of both Lites (calibrated on 300 old own training frames), TensorRT FP16 engines built on this PC (`tools/build_tensorrt.py`), and
+MotionBERT block 1 to ONNX (largest token difference 3e-5 over 64 windows).
+
+- **Keypoints**, against PyTorch on 200 old own frames: 0.0004-0.006 box heights in FP32 and FP16, 0.008-0.011 with INT8; 98-100% of PyTorch's
+  people matched.
+- **TrackID3x3 PCK at 0.1**: no export is more than 0.003 below PyTorch on any subset, and some are higher, by up to 0.09. The exports take
+  a fixed square input, while PyTorch pads only to a multiple of 32. The largest change is lite-general at 960 (indoor 0.206 to 0.268,
+  outdoor 0.118 to 0.210). INT8 lite-general loses about 0.04 indoors against its FP32 export.
+- **Score**, the rule fixed before the result (at most 0.5 points from PyTorch on 50 old own shots): deep passed (max 0.29), so its
+  MotionBERT may run on ONNX Runtime. v1-upper failed (max 1.17) and always runs on PyTorch. The difference is the GPU's bf16:
+  ONNX and PyTorch on the CPU agree exactly. So a CPU-only machine scores v1-upper up to about 1 point away from the GPU, where the final
+  tests ran.
+- **Speed**, project PC, 1080p frames: TensorRT 270-370 FPS for the Lites and 108-116 for accurate (PyTorch on CUDA: 92-102 and 58). CPU only:
+  OpenVINO INT8 35-93 FPS for the Lites (PyTorch 27-49), OpenVINO FP32 about as fast as PyTorch, and ONNX Runtime 3-4 times slower (7-15 FPS). Accurate runs at 2-3
+  FPS on a CPU. Scoring: 11-37 ms per shot on any setup except deep with ONNX on the CPU (66-97 ms); every setup is under the 0.5 s target.
+
 ## Final test results, 10 Nov 2026 (`pose_03` sections 1-4, `data/pose/final_tests.json`)
 
 Each test ran once on the frozen models, as pre-registered. Every result is in `pose_03`.
@@ -451,7 +472,7 @@ Remaining pose tasks (after the final modelling decision):
 14. `pose_03` final evaluation. Models frozen 10 Nov; the final tests are done, see "Final test results, 10 Nov 2026" above. After the online
     re-run (11 Nov, corrected hands), V1 upper is the default, A the classical scorer and V1 upper + A the Deep option.
 15. Rehab scalability.
-16. ONNX export and dashboard integration.
+16. ONNX export and dashboard integration. Export done 12 Nov, see "Deployment, 12 Nov 2026" above; the dashboard part is open.
 
 Postponed: pre-training + own-footage adaptation, Basketball-51 pre-training ablation.
 Tier 3 if ahead: phone camera.

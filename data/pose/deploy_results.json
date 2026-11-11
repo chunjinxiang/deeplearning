@@ -1486,5 +1486,14 @@
     "motionbert-block1-onnx": 13.0
    }
   }
+ },
+ "scorer_sources": {
+  "scorer": "v1-upper",
+  "shots": 50,
+  "max_difference": {
+   "onnx_cpu_fp32 vs torch_cpu_fp32": 0.0,
+   "torch_cpu_fp32 vs torch_gpu_bf16": 1.1736310612481802,
+   "onnx_cpu_fp32 vs torch_gpu_bf16": 1.1736310612481802
+  }
  }
 }
