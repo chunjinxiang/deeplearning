@@ -115,6 +115,25 @@ def freeze(log=print):
     return record
 
 
+_FITS = {}
+
+
+def saved_fit(name):
+    """One frozen fit for the app, checked by its hash only (the fingerprint needs SPL data), or None with a warning if it isn't on this
+    machine. Fits aren't committed."""
+    if name not in _FITS:
+        import warnings
+        row, path = json.loads(FROZEN_JSON.read_text(encoding="utf-8"))["scorers"][name], FOLDER / f"{slug(name)}.pkl"
+        if not path.is_file():
+            warnings.warn(f"{path.name} isn't in {FOLDER.relative_to(ROOT).as_posix()}, so the app falls back to upper-body A.", stacklevel=3)
+            return None
+        if digest(path) != row["fit_sha256"]:
+            raise ValueError(f"{path.name} isn't the frozen fit")
+        with open(path, "rb") as f:
+            _FITS[name] = pickle.load(f)
+    return _FITS[name]
+
+
 def load(names=None):
     """{name: fitted scorer} from the saved fits, refusing any that isn't the frozen one."""
     record = json.loads(FROZEN_JSON.read_text(encoding="utf-8"))

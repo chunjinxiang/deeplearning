@@ -491,6 +491,29 @@ class ResolutionTests(unittest.TestCase):
             self.assertEqual(engine.PoseDetector("accurate", device="cpu", live=True).imgsz, 1280)
 
 
+class ScorerChoiceTests(unittest.TestCase):
+    def test_v1_upper_is_the_default(self):
+        self.assertEqual(engine.Engine.__init__.__defaults__[-1], None)
+        self.assertEqual(engine.SCORERS[0], "v1-upper")
+        self.assertNotIn("a-real", engine.SCORERS)
+
+    def test_the_frozen_scorers_use_their_own_mapping(self):
+        with mock.patch("courtvision.pose.frozen.saved_fit", return_value="fit"):
+            model, calibration = engine.frozen_scorer("v1-upper")
+        self.assertEqual(model, "fit")
+        self.assertIn("norms", calibration)
+
+    def test_deep_wraps_the_fusion_for_its_mapping(self):
+        from courtvision.pose import deep_last
+        with mock.patch("courtvision.pose.frozen.saved_fit", return_value="fit"):
+            model, _ = engine.frozen_scorer("deep")
+        self.assertIsInstance(model, deep_last.FusionDistance)
+
+    def test_a_missing_fit_falls_back(self):
+        with mock.patch("courtvision.pose.frozen.saved_fit", return_value=None):
+            self.assertEqual(engine.frozen_scorer("v1-upper"), (None, None))
+
+
 class ModelChoiceTests(unittest.TestCase):
     def test_the_source_decides_without_a_model(self):
         self.assertEqual(engine.default_model(live=True), "lite-general")
