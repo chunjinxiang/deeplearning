@@ -10,14 +10,14 @@ import threading
 import uuid
 import cv2
 import numpy as np
-from courtvision.shot_chart import inspect_video,read_frame
+from courtvision.shot_chart import read_frame
 from courtvision.video_paths import get_project_root
 from courtvision.court_registration_v2.core import digest,read_json,write_json
-from courtvision.court_registration_v2.workflow_policy import require_active
 from courtvision.court_registration_v2.video_tracking import LOCAL,NAMES,project
 from .contracts import BackendError,VERSION,COORDINATES,integer,named_calibration,encoded_image
 from .detection import optional_local_detector,UnavailableDetector
 from .processor import FrameProcessor,frame_digest
+from .video_inputs import admit_video,MAX_VIDEO_BYTES
 
 
 def identifier(prefix):return prefix+'_'+uuid.uuid4().hex
@@ -30,6 +30,7 @@ class Session:
     video:object
     stamp:tuple
     folder:Path
+    admission:dict
     pending:dict|None=None
     calibration:dict|None=None
     orientation:dict|None=None
@@ -45,9 +46,10 @@ class CourtVisionService:
     Video processing is forward-only from the confirmed reference frame; no
     implicit mapping is produced for its uncalibrated prefix.
     """
-    def __init__(self,storage_directory=None,*,detector=None,player_weights=None):
+    def __init__(self,storage_directory=None,*,detector=None,player_weights=None,max_video_bytes=MAX_VIDEO_BYTES):
         self.storage=Path(storage_directory or get_project_root()/'outputs/backend_sessions').resolve()
         self.storage.mkdir(parents=True,exist_ok=True)
+        self.max_video_bytes=max_video_bytes
         self.detector=detector if detector is not None else optional_local_detector(player_weights,self.storage/'detector_settings')
         self.sessions={};self.lock=threading.RLock();self.executor=ThreadPoolExecutor(max_workers=1,thread_name_prefix='courtvision')
 
@@ -71,22 +73,21 @@ class CourtVisionService:
         return dict(video_sha256=s.video.sha256,width=s.video.width,height=s.video.height,
             fps=s.video.fps,total_frames=s.video.frames,filename=s.video.path.name)
 
-    def create_session(self,video_source):
-        try:
-            require_active({'recording_id':str(video_source)},'backend inference')
-            video=inspect_video(video_source)
-            require_active({'recording_id':video.path.name,'source_sha256':video.sha256},'backend inference')
-        except (OSError,ValueError,TypeError,cv2.error) as exc:raise BackendError('invalid_video',str(exc)) from exc
+    def create_session(self,video_source,*,rights_confirmed=False,declared_by=None):
+        video,stamp,admission=admit_video(video_source,rights_confirmed=rights_confirmed,
+            declared_by=declared_by,max_bytes=self.max_video_bytes)
         sid=identifier('s');folder=self.storage/'sessions'/sid;folder.mkdir(parents=True)
-        st=video.path.stat();s=Session(sid,video,(st.st_size,st.st_mtime_ns),folder)
+        s=Session(sid,video,stamp,folder,admission)
         with self.lock:self.sessions[sid]=s
         write_json(folder/'source.json',self._source(s))
+        write_json(folder/'admission.json',dict(session_id=sid,**admission))
         return self.get_session(sid)
 
     def get_session(self,session_id):
         s=self._session(session_id)
         with s.lock:
             return dict(schema_version=VERSION,session_id=s.id,video=self._source(s),coordinate_system=deepcopy(COORDINATES),
+                admission=deepcopy(s.admission),
                 calibration_status='preview_pending' if s.pending else ('confirmed' if s.calibration else 'required'),
                 calibration_id=s.calibration['calibration_id'] if s.calibration else None,
                 processing=self._run_status(s.run),detector_configured=not isinstance(self.detector,UnavailableDetector))
@@ -103,10 +104,21 @@ class CourtVisionService:
         return dict(schema_version=VERSION,session_id=s.id,frame_index=frame_index,timestamp_seconds=frame_index/s.video.fps,
             image=encoded_image(im,max_width),source_sha256=s.video.sha256)
 
+    def reset_calibration(self,session_id):
+        """Explicit reinitialization retains physical anchors, never old positions."""
+        s=self._session(session_id)
+        with s.lock:
+            self._idle(s)
+            s.pending=None;s.calibration=None;s.run=None
+        return self.get_session(session_id)
+
     def preview_calibration(self,session_id,frame_index,four_points,orientation,*,max_width=1280):
         s=self._session(session_id)
         with s.lock:
-            self._idle(s);integer(frame_index,'frame_index',0,s.video.frames-1);self._guard(s,strong=True)
+            self._idle(s)
+            # Even a rejected new draft revokes the old calibration/results.
+            s.pending=None;s.calibration=None;s.run=None
+            integer(frame_index,'frame_index',0,s.video.frames-1);self._guard(s,strong=True)
             if s.orientation is not None and orientation!=s.orientation:
                 raise BackendError('orientation_conflict','Keep the same physical end/side anchors within this session; use a new session for a different end.',status=409)
             cal=named_calibration(four_points,orientation,s.video.width,s.video.height)
@@ -155,7 +167,9 @@ class CourtVisionService:
         if not isinstance(calibration_id,str) or not re.fullmatch(r'c_[0-9a-f]{32}',calibration_id):raise BackendError('invalid_request','Invalid calibration identifier.')
         s=self._session(session_id)
         with s.lock:
-            self._idle(s);self._guard(s,strong=True);path=self.storage/'calibrations'/(calibration_id+'.json')
+            self._idle(s)
+            s.pending=None;s.calibration=None;s.run=None
+            self._guard(s,strong=True);path=self.storage/'calibrations'/(calibration_id+'.json')
             if not path.is_file():raise BackendError('calibration_not_found','Calibration does not exist in this service storage.',status=404)
             try:
                 cal=read_json(path)

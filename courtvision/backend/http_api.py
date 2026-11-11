@@ -7,6 +7,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 import os
+import hashlib
 import re
 import uuid
 
@@ -19,6 +20,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt
 from courtvision.video_paths import get_project_root, VIDEO_SUFFIXES
 from .contracts import BackendError, FRAME_RESULT_SCHEMA, VERSION
 from .service import CourtVisionService
+from .video_inputs import require_inference_source
 
 
 class InputModel(BaseModel):
@@ -27,6 +29,8 @@ class InputModel(BaseModel):
 
 class SessionRequest(InputModel):
     video_source: str
+    rights_confirmed: StrictBool = False
+    declared_by: str | None = Field(default=None, min_length=1, max_length=200)
 
 
 class Point(InputModel):
@@ -127,25 +131,33 @@ def create_app(service=None, *, allowed_video_roots=None, upload_limit_bytes=8 *
             raise BackendError('invalid_video', 'Provide a simple video filename without directories.')
         if Path(filename).suffix.casefold() not in VIDEO_SUFFIXES:
             raise BackendError('invalid_video', 'Unsupported video extension.')
+        require_inference_source(filename)
         final = uploads / (uuid.uuid4().hex + '_' + filename)
         partial = final.with_name(final.name + '.part')
         count = 0
-        with partial.open('xb') as stream:
-            async for chunk in request.stream():
-                count += len(chunk)
-                if count > upload_limit_bytes:
-                    raise BackendError('upload_too_large', 'Upload exceeds the configured byte limit.', status=413)
-                stream.write(chunk)
-        if not count:
-            raise BackendError('invalid_video', 'The uploaded body is empty.')
-        # Unique names and exclusive creation preserve every existing file.
-        partial.rename(final)
+        sha256 = hashlib.sha256()
+        try:
+            with partial.open('xb') as stream:
+                async for chunk in request.stream():
+                    count += len(chunk)
+                    if count > min(upload_limit_bytes, service.max_video_bytes):
+                        raise BackendError('upload_too_large', 'Upload exceeds the configured byte limit.', status=413)
+                    sha256.update(chunk)
+                    stream.write(chunk)
+            if not count:
+                raise BackendError('invalid_video', 'The uploaded body is empty.')
+            require_inference_source(filename, sha256.hexdigest())
+            # Unique names and exclusive creation preserve every existing file.
+            partial.rename(final)
+        finally:
+            partial.unlink(missing_ok=True)
         return {'schema_version': VERSION, 'video_source': 'uploads/' + final.name,
                 'bytes': count, 'status': 'uploaded_not_yet_validated'}
 
     @app.post('/sessions', status_code=201)
     def create_session(body: SessionRequest):
-        return service.create_session(resolve_http_source(body.video_source))
+        return service.create_session(resolve_http_source(body.video_source),
+            rights_confirmed=body.rights_confirmed, declared_by=body.declared_by)
 
     @app.get('/sessions/{session_id}')
     def session_status(session_id: str):
@@ -158,6 +170,10 @@ def create_app(service=None, *, allowed_video_roots=None, upload_limit_bytes=8 *
     @app.post('/sessions/{session_id}/calibration/preview')
     def preview(session_id: str, body: PreviewRequest):
         return service.preview_calibration(session_id, **body.model_dump())
+
+    @app.post('/sessions/{session_id}/calibration/reset')
+    def reset(session_id: str):
+        return service.reset_calibration(session_id)
 
     @app.post('/sessions/{session_id}/calibration/confirm')
     def confirm(session_id: str, body: ConfirmationRequest):

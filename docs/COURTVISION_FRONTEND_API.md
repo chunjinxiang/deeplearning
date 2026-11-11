@@ -68,6 +68,7 @@ All operations return JSON-compatible dictionaries. `get_session(sid)` supplies 
 | `GET /sessions/{sid}` | Video metadata, calibration state, job progress |
 | `GET /sessions/{sid}/frames/{frame}` | JPEG/base64 frame plus native/display dimensions |
 | `POST /sessions/{sid}/calibration/preview` | Validate corners and return paint overlay |
+| `POST /sessions/{sid}/calibration/reset` | Clear calibration/current results; retain physical anchors |
 | `POST /sessions/{sid}/calibration/confirm` | Activate exactly the current preview |
 | `POST /sessions/{sid}/process` | Queue processing; HTTP 202 |
 | `GET /sessions/{sid}/results/{frame}` | Current run's per-frame registration/player result |
@@ -85,7 +86,17 @@ Select one project video:
 
 Bare filenames resolve in `data/videos`, independently of the shell working directory. HTTP paths are confined to the configured video root and backend upload directory. The Python service also accepts explicit absolute paths for authorized local inputs. Existing project scope exclusions are respected.
 
-Alternatively `POST /videos?filename=game.mp4` with the file itself as the request body and `Content-Type: application/octet-stream`. The response includes `video_source: "uploads/<unique>_game.mp4"`; submit that token to `/sessions`. Uploads stream to disk with an 8 GiB default limit (configurable in `create_app`). Upload receipt does not prove video validity; session creation checks decoding. Failed/interrupted uploads remain `.part` files and are not usable as videos. No existing video is overwritten or deleted.
+The fixed IMG_3110 baseline above uses its existing reviewed evidence. **Every user-provided source requires a session rights declaration**, with an optional declarant name:
+
+```json
+{"video_source": "uploads/<unique>_game.mp4", "rights_confirmed": true, "declared_by": "operator"}
+```
+
+In Python, use `service.create_session(absolute_path, rights_confirmed=True, declared_by="operator")`. The caller must obtain the user's affirmation before setting this flag. The returned `admission` record stores the statement, timestamp, source SHA256 and `scope="inference_only"`; it is persisted as the session's `admission.json`. It does not grant dataset eligibility or alter research provenance. Ordinary new videos need no research registry entry or reviewed annotation. Existing quarantine, explicit exclusion and protected held-out identities remain blocked by name and SHA256 before decoding, including renamed/reuploaded copies. An unverified training license alone is not an inference whitelist rule.
+
+Alternatively `POST /videos?filename=game.mp4` with the file itself as the request body and `Content-Type: application/octet-stream`. The response includes `video_source: "uploads/<unique>_game.mp4"`; submit that token and the rights declaration to `/sessions`. Uploads stream to disk with an 8 GiB default limit (bounded by both `create_app` and the service limit). Upload receipt does not prove video validity; session creation checks actual first-frame decoding, native resolution, positive FPS/frame count, size and stable source identity. Native dimensions are limited to 8192 per side and 8192 x 4320 total pixels. Later decode/tracking failures stop processing. Failed/interrupted/restricted uploads have their partial files removed. No pre-existing video is overwritten or deleted.
+
+Initialize the frontend with **no corner coordinates** for each new video. Users must select a suitable reference, click four visible named corners, describe physical orientation anchors, inspect the preview and explicitly confirm. Readability alone does not establish suitable geometry or successful mapping.
 
 Session metadata includes `video_sha256`, `width`, `height`, `fps`, `total_frames` and `filename`. Frame responses include `timestamp_seconds`, `source_sha256` and `image`:
 
@@ -144,6 +155,8 @@ Confirm with:
 ```
 
 Changing a preview invalidates the previous preview token. Loading or creating a new preview disables processing until confirmed. Physical orientation must stay identical within a session; a genuinely different basket end needs a new session.
+
+Even a rejected new calibration draft clears the previous calibration and current result access. On reference/point edits, call `POST /sessions/{sid}/calibration/reset` (Python: `reset_calibration(sid)`) and clear rendered player dots. Saved exports remain available separately.
 
 ### Processing and progress
 

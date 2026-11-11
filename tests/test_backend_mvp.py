@@ -47,7 +47,7 @@ class BackendTests(unittest.TestCase):
         self.path = self.folder / 'fixture.avi'
         video_file(self.path, [self.image] * 4)
         self.service = CourtVisionService(self.folder / 'service')
-        self.sid = self.service.create_session(self.path)['session_id']
+        self.sid = self.service.create_session(self.path, rights_confirmed=True)['session_id']
 
     def tearDown(self):
         self.service.close()
@@ -128,7 +128,7 @@ class BackendTests(unittest.TestCase):
     def test_persistence_requires_matching_source_and_reconfirmation(self):
         self.confirm()
         saved = self.service.save_calibration(self.sid)
-        sid = self.service.create_session(self.path)['session_id']
+        sid = self.service.create_session(self.path, rights_confirmed=True)['session_id']
         preview = self.service.load_calibration(sid, saved['calibration_id'])
         self.assertTrue(preview['confirmation_required'])
         self.assertCode('calibration_not_confirmed', self.service.process_video, sid)
@@ -136,7 +136,7 @@ class BackendTests(unittest.TestCase):
         self.assertEqual(self.service.process_video(sid, end_frame=0)['status'], 'completed')
         other = self.folder / 'other.avi'
         video_file(other, [255-self.image] * 4)
-        other_id = self.service.create_session(other)['session_id']
+        other_id = self.service.create_session(other, rights_confirmed=True)['session_id']
         self.assertCode('calibration_source_mismatch', self.service.load_calibration, other_id, saved['calibration_id'])
 
     def test_tampered_calibration_and_changed_video_rejected(self):
@@ -232,7 +232,7 @@ class BackendTests(unittest.TestCase):
     def test_cut_stops_processing_and_explicit_reinitialization_works(self):
         path = self.folder/'cut.avi'
         video_file(path, [self.image, np.zeros_like(self.image), self.image, self.image])
-        sid = self.service.create_session(path)['session_id']; self.confirm(sid=sid)
+        sid = self.service.create_session(path, rights_confirmed=True)['session_id']; self.confirm(sid=sid)
         run = self.service.process_video(sid, external_detections={0: [BOX], 1: [BOX]})
         self.assertEqual(run['status'], 'reinitialization_required')
         self.assertEqual(run['processed_frames'], 2)
@@ -283,7 +283,7 @@ class BackendTests(unittest.TestCase):
             self.assertIn('/sessions/{session_id}/process', client.get('/openapi.json').json()['paths'])
             uploaded = client.post('/videos?filename=fixture.avi', content=self.path.read_bytes(), headers={'Content-Type': 'application/octet-stream'})
             self.assertEqual(uploaded.status_code, 201)
-            created = client.post('/sessions', json={'video_source': uploaded.json()['video_source']})
+            created = client.post('/sessions', json={'video_source': uploaded.json()['video_source'], 'rights_confirmed': True})
             self.assertEqual(created.status_code, 201)
             sid = created.json()['session_id']; prefix = '/sessions/'+sid
             self.assertEqual(client.get(prefix+'/frames/0?max_width=160').json()['image']['width'], 160)
