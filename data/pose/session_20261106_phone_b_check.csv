@@ -1,0 +1,21 @@
+number,shot_id,recording,shooter,phone_b_match,correct (owner)
+1,individual_1-003058-0,individual_1,p1,confident,Y
+2,individual_1-011030-0,individual_1,p1,confident,Y
+3,individual_1-011342-0,individual_1,p1,confident,Y
+4,individual_1-012394-0,individual_1,p1,confident,Y
+5,individual_1-022512-0,individual_1,p2,confident,Y
+6,individual_1-024560-0,individual_1,p2,confident,Y
+7,individual_1-025830-0,individual_1,p2,confident,Y
+8,individual_2-000196-0,individual_2,p1,confident,Y
+9,individual_2-002604-0,individual_2,p1,confident,Y
+10,individual_2-002828-0,individual_2,p1,confident,Y
+11,individual_2-003730-0,individual_2,p1,confident,Y
+12,individual_2-007336-0,individual_2,p1,confident,Y
+13,individual_2-009136-0,individual_2,p1,confident,Y
+14,individual_2-012670-0,individual_2,p3,confident,Y
+15,individual_2-016246-0,individual_2,p3,confident,Y
+16,individual_2-017382-0,individual_2,p3,confident,Y
+17,individual_2-018738-0,individual_2,p3,confident,Y
+18,individual_2-020786-0,individual_2,p3,confident,Y
+19,individual_2-025754-0,individual_2,p4,confident,Y
+20,individual_2-030216-0,individual_2,p4,confident,Y

@@ -1,0 +1,184 @@
+{
+ "coco": {
+  "source": "cocodataset.org, person keypoints 2017",
+  "urls": {
+   "annotations_trainval2017.zip": "http://images.cocodataset.org/annotations/annotations_trainval2017.zip",
+   "val2017.zip": "http://images.cocodataset.org/zips/val2017.zip",
+   "train2017.zip": "http://images.cocodataset.org/zips/train2017.zip"
+  },
+  "sha256": {
+   "annotations_trainval2017.zip": "113a836d90195ee1f884e704da6304dfaaecff1f023f49b6ca93c4aaae470268",
+   "val2017.zip": "4f7e2ccb2866ec5041993c9cf2a952bbed69647b115d0f74da7ce8f4bef82f05",
+   "train2017.zip": "69a8bb58ea5f8f99d24875f21416de2e9ded3178e903f1f7603e283b9e06d929"
+  },
+  "licence": "Annotations: CC BY 4.0. Images: Flickr terms of use, per cocodataset.org/#termsofuse. Not redistributed here.",
+  "fetched": "2026-11-07",
+  "replay_share_of_each_epoch": 0.4,
+  "held_out_of_train2017": 1000,
+  "use": "train2017: replay, drawn afresh each epoch. val2017: test only."
+ },
+ "teacher": {
+  "model": "yolo11x-pose",
+  "sha256": "013c43543b0751b8918486ba96e01ee44a59040683a07f96cc22bcc2cb7785f8",
+  "imgsz": 1920,
+  "conf": 0.25,
+  "person_conf": 0.4,
+  "joint_conf": 0.5,
+  "test_time_augmentation": "horizontal flip, as in task 12"
+ },
+ "splits": {
+  "own": "task 12's time blocks, in data/pose/distill_manifest.json",
+  "indoor_validation_clip": "basket_S6T7_post",
+  "outdoor": {
+   "IMG_0105": "train",
+   "IMG_0106": "train",
+   "IMG_0107": "train",
+   "IMG_0108": "train",
+   "IMG_0109": "train",
+   "IMG_0110": "train",
+   "IMG_0111": "train",
+   "IMG_0112": "train",
+   "IMG_0113": "train",
+   "IMG_0114": "val",
+   "IMG_0115": "val"
+  },
+  "outdoor_stride_frames": {
+   "train": 15,
+   "val": 60
+  },
+  "basketball51": {
+   "seed": 0,
+   "shares": [
+    0.7,
+    0.15,
+    0.15
+   ],
+   "games": {
+    "v163": "train",
+    "v121": "train",
+    "v130": "train",
+    "v120": "train",
+    "v147": "train",
+    "v153": "train",
+    "v114": "train",
+    "v161": "train",
+    "v164": "train",
+    "v152": "train",
+    "v160": "train",
+    "v149": "train",
+    "v145": "train",
+    "v112": "train",
+    "v133": "train",
+    "v113": "train",
+    "v111": "train",
+    "v182": "train",
+    "v154": "train",
+    "v116": "train",
+    "v146": "train",
+    "v168": "train",
+    "v131": "train",
+    "v171": "train",
+    "v128": "train",
+    "v129": "train",
+    "v162": "train",
+    "v156": "train",
+    "v108": "train",
+    "v118": "train",
+    "v175": "train",
+    "v166": "train",
+    "v183": "train",
+    "v158": "train",
+    "v150": "train",
+    "v174": "train",
+    "v119": "val",
+    "v181": "val",
+    "v169": "val",
+    "v123": "val",
+    "v122": "val",
+    "v117": "val",
+    "v165": "val",
+    "v184": "val",
+    "v115": "test",
+    "v124": "test",
+    "v155": "test",
+    "v167": "test",
+    "v159": "test",
+    "v127": "test",
+    "v157": "test"
+   },
+   "frames_per_clip": 1,
+   "frames_wanted": {
+    "train": 3000,
+    "val": 400
+   }
+  },
+  "own_validation_stride_while_training": 3
+ },
+ "never_read": [
+  "6 Nov session",
+  "online test videos",
+  "reserved own clips",
+  "TrackID3x3 test videos: Indoor S4 and S5, Outdoor IMG_0104, Drone"
+ ],
+ "counts": {
+  "own_train": {
+   "frames": 8916,
+   "people": 16084,
+   "frames_with_nobody": 50,
+   "visible_joint_share": 0.8503
+  },
+  "own_val": {
+   "frames": 2199,
+   "people": 3201,
+   "frames_with_nobody": 39,
+   "visible_joint_share": 0.8619
+  },
+  "indoor_train": {
+   "frames": 1477,
+   "people": 10339,
+   "frames_with_nobody": 0,
+   "visible_joint_share": 0.4896
+  },
+  "outdoor_train": {
+   "frames": 7240,
+   "people": 62631,
+   "frames_with_nobody": 0,
+   "visible_joint_share": 0.8421
+  },
+  "outdoor_val": {
+   "frames": 391,
+   "people": 3347,
+   "frames_with_nobody": 0,
+   "visible_joint_share": 0.8388
+  },
+  "basketball51_train": {
+   "frames": 3000,
+   "people": 27526,
+   "frames_with_nobody": 38,
+   "visible_joint_share": 0.7116
+  },
+  "basketball51_val": {
+   "frames": 400,
+   "people": 3682,
+   "frames_with_nobody": 3,
+   "visible_joint_share": 0.7081
+  },
+  "coco_train2017": {
+   "frames": 56599,
+   "people": 224840,
+   "frames_with_nobody": 0,
+   "visible_joint_share": 0.4297
+  },
+  "coco_val2017": {
+   "frames": 2346,
+   "people": 9349,
+   "frames_with_nobody": 0,
+   "visible_joint_share": 0.4292
+  }
+ },
+ "epoch": {
+  "scene_images": 20428,
+  "coco_images_available": 55599,
+  "coco_images_each_epoch": 13619
+ }
+}

@@ -1,10 +1,10 @@
 """OpenCV live demo of the pose engine: webcam or video, click a player to follow, feedback after each shot.
 
 Run from the project root (pose environment):
-    python -m app.pose.live_demo --source 0                        # laptop webcam
-    python -m app.pose.live_demo --source videos/clip.mp4          # a recording, played at real speed
-    python -m app.pose.live_demo --source 0 --model accurate       # yolo11m-pose instead of the fine-tuned yolo11n-pose
-    python -m app.pose.live_demo --source 0 --model lite-stock     # stock yolo11n-pose
+    python -m app.pose.live_demo --source 0                        # laptop webcam, with lite-general (stock yolo11n-pose)
+    python -m app.pose.live_demo --source videos/clip.mp4          # a recording at real speed, with lite-court (task 12)
+    python -m app.pose.live_demo --source 0 --model accurate       # stock yolo11m-pose
+    python -m app.pose.live_demo --source clip.mp4 --model lite-general     # stock Lite on a video file
 
 Mouse: left click = follow that player; right click = back to automatic choice.
 Keys: E = enrol a new player (name and shooting hand are typed in the terminal), Y / N = answer the
@@ -19,7 +19,7 @@ import cv2
 import numpy as np
 
 from app.pose import engine
-from courtvision.pose import live
+from courtvision.pose import deploy, live
 from courtvision.pose.extract import EDGES
 from courtvision.pose.preprocess import GRID48
 
@@ -52,13 +52,20 @@ def draw_person(image, keypoints, scale, role):
         cv2.circle(image, tuple(points[i].astype(int)), 3 if role != "other" else 2, colour, -1, cv2.LINE_AA)
 
 
-def draw_card(image, card):
+def bars_of(card, show_legs=False):
+    """The bars on the score card. The legs bar is off by default: it has no evidence behind it, and it reads 0 on normal
+    multi-spot shots."""
+    return {**card["phases"], **({"legs": card["legs"]} if show_legs and "legs" in card else {})}
+
+
+def draw_card(image, card, show_legs=False):
     """Score card (bottom right): score, the four phase bars and the feedback sentence."""
     h, w = image.shape[:2]
     x1, y1, x2, y2 = w - 480, h - 250, w - 15, h - 40
+    bars = bars_of(card, show_legs)
     panel(image, x1, y1, x2, y2)
     put(image, f"{card['player']}: consistency {card['score']:.0f}/100", (x1 + 12, y1 + 30), 0.8, TEXT, 2)
-    for i, (phase, value) in enumerate(card["phases"].items()):
+    for i, (phase, value) in enumerate(bars.items()):
         y = y1 + 55 + 24 * i
         put(image, phase, (x1 + 12, y + 12), 0.5)
         cv2.rectangle(image, (x1 + 140, y), (x1 + 140 + 200, y + 14), (90, 90, 90), 1)
@@ -95,7 +102,7 @@ def draw_review(image, review):
         put(image, phase, (x1 + 22 + 130 * i, y2 - 12), 0.45)
 
 
-def draw(frame, overlay, model_name, display_width=DISPLAY_WIDTH):
+def draw(frame, overlay, model_name, display_width=DISPLAY_WIDTH, show_legs=False):
     """The frame with skeletons, status panel, messages and the latest score card."""
     scale = min(1.0, display_width / frame.shape[1])
     image = cv2.resize(frame, (int(frame.shape[1] * scale), int(frame.shape[0] * scale)))
@@ -121,7 +128,7 @@ def draw(frame, overlay, model_name, display_width=DISPLAY_WIDTH):
         panel(image, 10, 125, 480, 158)
         put(image, overlay["suggestion"]["text"], (20, 148), 0.55, COLOURS["selected"])
     if overlay.get("card"):
-        draw_card(image, overlay["card"])
+        draw_card(image, overlay["card"], show_legs)
     if overlay.get("review"):
         draw_review(image, overlay["review"])
     panel(image, 0, image.shape[0] - 28, image.shape[1], image.shape[0], 0.5)
@@ -142,20 +149,28 @@ def describe(event):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--source", default="0", help="webcam index, video file or stream URL")
-    parser.add_argument("--model", default="lite", choices=list(engine.DETECTORS))
+    parser.add_argument("--model", default=None, choices=[*engine.DETECTORS, *engine.ALIASES],
+                        help="default: lite-court for a video file, lite-general for a webcam or stream")
     parser.add_argument("--imgsz", type=int, default=None,
-                        help="detector input size (default: lite 960 for video files, 640 for webcam or stream; accurate 1280)")
+                        help="detector input size (default: Lite 960 for video files, 640 for webcam or stream; accurate 1280)")
+    parser.add_argument("--scorer", default="v1-upper", choices=list(engine.SCORERS),
+                        help="upper: the upper-body score of task 10g, provisional until the session test; b2: the earlier whole-body score")
+    parser.add_argument("--show-legs", action="store_true", help="show the legs bar with the upper-body score; off by default, as it has no evidence behind it")
     parser.add_argument("--profiles-dir", default=str(engine.PROFILES_DIR))
     parser.add_argument("--enrol-shots", type=int, default=live.ENROLMENT_SHOTS, help="shots in a new profile")
+    parser.add_argument("--device", default="auto", choices=list(deploy.DEVICES), help="auto: CUDA, then Apple MPS, then CPU")
+    parser.add_argument("--backend", default="torch", choices=list(deploy.BACKENDS),
+                        help="how the pose model runs: torch, or an export (onnx and openvino on the CPU, tensorrt on an NVIDIA GPU); see tools/setup_demo_machine.md")
+    parser.add_argument("--int8", action="store_true", help="with --backend openvino: the INT8 Lite")
     parser.add_argument("--score-norm", default="spread", choices=live.SCORE_NORMS,
                         help="spread: enrolment median + spread; median: the earlier score, for comparison")
     args = parser.parse_args()
 
     source = engine.FrameSource(args.source)
-    detector = engine.PoseDetector(args.model, imgsz=args.imgsz, live=not source.is_file)
-    eng = engine.Engine(detector=detector, store=engine.ProfileStore(args.profiles_dir), score_norm=args.score_norm)
+    detector = engine.PoseDetector(args.model, device=args.device, imgsz=args.imgsz, live=not source.is_file, backend=args.backend, int8=args.int8)
+    eng = engine.Engine(detector=detector, store=engine.ProfileStore(args.profiles_dir), score_norm=args.score_norm, scorer=args.scorer)
     eng.prepare_profiles()
-    print(f"Source: {args.source} ({source.fps:.0f} fps)  model: {detector.name} at {detector.imgsz} px  "
+    print(f"Source: {args.source} ({source.fps:.0f} fps)  model: {detector.choice} ({detector.name}) at {detector.imgsz} px, {detector.backend} on {detector.device}  "
           f"profiles: {sorted(eng.profiles) or 'none'}")
     print(HELP)
     view = {"scale": 1.0}
@@ -176,7 +191,7 @@ def main():
             result = eng.process(frame, timestamp)
             for event in result.events:
                 print(describe(event))
-            image, view["scale"] = draw(frame, result.overlay, detector.name)
+            image, view["scale"] = draw(frame, result.overlay, detector.name, show_legs=args.show_legs)
             cv2.imshow(WINDOW, image)
             key = cv2.waitKey(1) & 0xFF
             if key in (ord("q"), ord("Q"), 27):

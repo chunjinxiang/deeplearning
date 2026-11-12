@@ -1,0 +1,132 @@
+{
+ "frozen": null,
+ "pose_model": {
+  "name": "yolo11m-pose",
+  "imgsz": 1280,
+  "sha256": "29b17eaf3a3117cbea906090dbedf9159f7c6a49db58ec8b99ed2dfde1cf6eb2"
+ },
+ "checkpoints": {
+  "MotionBERT-Lite": "6a6ad0055c7ad50da083af0549a24c52ec1c21f89e440912645054d74be0a461",
+  "V3-early final": "902f079df0a449ef6b9ec31b8863add0b60606ef347d80c94e5a4f042ab40ea4",
+  "V3-aug final": "01ea9eacca36de213fae101c7e26fccac73d9c6486412f1a1463143acb55acf4"
+ },
+ "scorers": {
+  "B2": {
+   "role": "reference",
+   "settings": "PCA + Mahalanobis on all 17 joints, 160 components",
+   "tests": [
+    "online",
+    "session"
+   ],
+   "fit_sha256": "d517d4067dc0560d36a9748ca838f28cf2a258947b6e67de186c44e28bd72a0f",
+   "fingerprint": "63b4e1c64ef72b1fbc302477c244380ab4c5198195ee9b8e0bd412f4dafbc5b4",
+   "mapping": {
+    "file": "data/pose/score_calibration.json",
+    "sha256": "20f4a426f98818805101d0f7fb2f70b59c52e165bc73e270b717b4630ff1f61d"
+   }
+  },
+  "A": {
+   "role": "default",
+   "settings": "B2 on nose, shoulders, elbows and wrists, centred on the shoulders in every frame, 240 components",
+   "tests": [
+    "online",
+    "session"
+   ],
+   "fit_sha256": "33b62b2be96016c546e772bb02a86a544f47b9f988fe8613e3b3bec56589f623",
+   "fingerprint": "e887a6f4b8c2587d803d5856dd28f1aa22c9b96dd82c98a9b2185ad94c99e80b",
+   "mapping": {
+    "file": "data/pose/score_calibration_upper.json",
+    "sha256": "f0876adf71b571272db2e20c4e38554f8b0283aa28e001e8f7d3dabc5d7da681"
+   }
+  },
+  "block 1": {
+   "role": "Deep candidate (session)",
+   "settings": "frozen MotionBERT block 1, pooled, 240 components",
+   "tests": [
+    "online",
+    "session"
+   ],
+   "fit_sha256": "832409ecc38fd516a45ff187b9b914280dbaefb1aca8a2b6a6491ca35c90c73d",
+   "fingerprint": "630430a2a2bc15c27a71bb0f6e26a4f2dbeb3642409f649c3b891e443d851d3f",
+   "mapping": null
+  },
+  "B2 + block 1": {
+   "role": "report only",
+   "settings": "z-scores of B2 (160) and block 1 (240) against the enrolment, equal weights",
+   "tests": [
+    "online",
+    "session"
+   ],
+   "fit_sha256": "26e99c82df0f37c5d231cce0cba6cd714bc61312d2b6c9cfc57f221eeb33c904",
+   "fingerprint": "4e90cdafff9161b42736ce7dc630d10efdd89162576abc4aa339dc8a3aa7911b",
+   "mapping": null
+  },
+  "V1 upper": {
+   "role": "candidate (online and session)",
+   "settings": "frozen MotionBERT block 1 with the legs masked, fixed scale, upper tokens, 240 components",
+   "tests": [
+    "online",
+    "session"
+   ],
+   "fit_sha256": "f494fd832bc6cad00f01a03257b0fe441125747cc9a9062b10f524b32a75d98d",
+   "fingerprint": "1a6bc0c1e27887c87c1d8639a6749fb1a1428b8b1d72c1f9ab2ef1e12860e726",
+   "mapping": {
+    "file": "data/pose/score_calibration_v1-upper.json",
+    "sha256": "31189dcf7393fdfd952a97a7ff2bc077454446b013629d167f557935f9cdc5f2"
+   }
+  },
+  "V1 upper + A": {
+   "role": "candidate (online and session)",
+   "settings": "z-scores of V1 upper and A against the enrolment, equal weights; mapping on softplus(z)",
+   "tests": [
+    "online",
+    "session"
+   ],
+   "fit_sha256": "d92db7553a065f79ab8c4449fc5828112e2c81b0eadce21b22794fcf39706957",
+   "fingerprint": "cd8e00400f4f3bceb6bf46b5d8b93e9798b0ca4dec06280c3aecf713f662e167",
+   "mapping": {
+    "file": "data/pose/score_calibration_fusion.json",
+    "sha256": "9ef0aee87601f43c8c657d4a2b8f204053bb998501770c75a321a4542d5a0bde"
+   }
+  },
+  "V3-early": {
+   "role": "candidate (online)",
+   "settings": "MotionBERT with blocks 1-2 fine-tuned on real footage, final model, block 1 upper tokens, 160 components, PCA on real + SPL",
+   "tests": [
+    "online"
+   ],
+   "fit_sha256": "60b5bf17b63138f36d8c0461849e0f0ed61c5ab6f10928fe1e3dcbf3d186ad44",
+   "fingerprint": "9fb8efeaa4cc6e1530f0991765847ece77b8e6a752eaa34e45ad3a5cf62ea796",
+   "mapping": {
+    "file": "data/pose/score_calibration_v3-early-b1-upper.json",
+    "sha256": "0531e4cfac3c36e47d4533d6bd712e543d18af45cca9207c0e82ed026021080f"
+   }
+  },
+  "V3-aug": {
+   "role": "candidate (online)",
+   "settings": "V3-early with geometric augmentation, final model, block 1 upper tokens, 200 components, PCA on real + SPL",
+   "tests": [
+    "online"
+   ],
+   "fit_sha256": "9e1419ccfadfc7a5ee87bf8aa966dc4a8ac98a57651f643fba7efdc9ce06df59",
+   "fingerprint": "4765b8c359cdd43ebdf189e90f602c01fb89929af51faec8e41ae2f5dce61445",
+   "mapping": {
+    "file": "data/pose/score_calibration_v3-aug.json",
+    "sha256": "1e35a888af514a82c36419f3732d2a46899f682815e1b1527f2fa4fc492c5a96"
+   }
+  },
+  "A-real": {
+   "role": "classical control (online)",
+   "settings": "A with its PCA and normal-variation model on real + SPL, 240 components",
+   "tests": [
+    "online"
+   ],
+   "fit_sha256": "e8dd6490e647c397d2285b8db1b082520bbaaa397599d354135fea497863f843",
+   "fingerprint": "4b6c319cf702dac2f0b5c5c22800f94fc2e9a9d2fb9f34c3f4bb491002312e5b",
+   "mapping": {
+    "file": "data/pose/score_calibration_a-real.json",
+    "sha256": "bc93d68f4477f587fd3382b3d5340de3c23db1d8192ff9b5845107c6759acbea"
+   }
+  }
+ }
+}

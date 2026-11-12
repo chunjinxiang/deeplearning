@@ -1,0 +1,1499 @@
+{
+ "scorer": {
+  "v1-upper": {
+   "shots": 50,
+   "max_difference": 1.1735640065593742,
+   "mean_difference": 0.37905017938251134,
+   "accepted": false
+  },
+  "deep": {
+   "shots": 50,
+   "max_difference": 0.2878489780316187,
+   "mean_difference": 0.09150990134289544,
+   "accepted": true
+  },
+  "rule": "ONNX Runtime is used for the scorer only if the score differs by at most 0.5 points"
+ },
+ "keypoints": {
+  "lite-general-960-onnx": {
+   "mean_difference_box_heights": 0.0060573257349467655,
+   "matched_share": 1.0,
+   "people_torch": 282,
+   "extra_people": 6
+  },
+  "lite-general-960-openvino": {
+   "mean_difference_box_heights": 0.006057329390214946,
+   "matched_share": 1.0,
+   "people_torch": 282,
+   "extra_people": 6
+  },
+  "lite-general-960-openvino-int8": {
+   "mean_difference_box_heights": 0.010921258039450921,
+   "matched_share": 1.0,
+   "people_torch": 282,
+   "extra_people": 4
+  },
+  "lite-general-960-tensorrt": {
+   "mean_difference_box_heights": 0.006228703666238636,
+   "matched_share": 1.0,
+   "people_torch": 282,
+   "extra_people": 6
+  },
+  "lite-general-640-onnx": {
+   "mean_difference_box_heights": 0.0009006445596037488,
+   "matched_share": 0.9963768115942029,
+   "people_torch": 276,
+   "extra_people": 0
+  },
+  "lite-general-640-openvino": {
+   "mean_difference_box_heights": 0.0009006460624184408,
+   "matched_share": 0.9963768115942029,
+   "people_torch": 276,
+   "extra_people": 0
+  },
+  "lite-general-640-openvino-int8": {
+   "mean_difference_box_heights": 0.008426147561154921,
+   "matched_share": 0.9782608695652174,
+   "people_torch": 276,
+   "extra_people": -4
+  },
+  "lite-general-640-tensorrt": {
+   "mean_difference_box_heights": 0.0015979938499487483,
+   "matched_share": 0.9963768115942029,
+   "people_torch": 276,
+   "extra_people": 0
+  },
+  "lite-court-960-onnx": {
+   "mean_difference_box_heights": 0.002489236649566982,
+   "matched_share": 0.9965753424657534,
+   "people_torch": 292,
+   "extra_people": -1
+  },
+  "lite-court-960-openvino": {
+   "mean_difference_box_heights": 0.0024892348662089348,
+   "matched_share": 0.9965753424657534,
+   "people_torch": 292,
+   "extra_people": -1
+  },
+  "lite-court-960-openvino-int8": {
+   "mean_difference_box_heights": 0.010565265763134414,
+   "matched_share": 0.9931506849315068,
+   "people_torch": 292,
+   "extra_people": -2
+  },
+  "lite-court-960-tensorrt": {
+   "mean_difference_box_heights": 0.0029970152587007813,
+   "matched_share": 1.0,
+   "people_torch": 292,
+   "extra_people": 0
+  },
+  "lite-court-640-onnx": {
+   "mean_difference_box_heights": 0.0004070794797511921,
+   "matched_share": 1.0,
+   "people_torch": 291,
+   "extra_people": 0
+  },
+  "lite-court-640-openvino": {
+   "mean_difference_box_heights": 0.00040707668294633737,
+   "matched_share": 1.0,
+   "people_torch": 291,
+   "extra_people": 0
+  },
+  "lite-court-640-openvino-int8": {
+   "mean_difference_box_heights": 0.008225395817063984,
+   "matched_share": 1.0,
+   "people_torch": 291,
+   "extra_people": 0
+  },
+  "lite-court-640-tensorrt": {
+   "mean_difference_box_heights": 0.001236354660061381,
+   "matched_share": 1.0,
+   "people_torch": 291,
+   "extra_people": 0
+  },
+  "accurate-1280-onnx": {
+   "mean_difference_box_heights": 0.0017780034399599016,
+   "matched_share": 1.0,
+   "people_torch": 292,
+   "extra_people": 1
+  },
+  "accurate-1280-openvino": {
+   "mean_difference_box_heights": 0.001778008710479463,
+   "matched_share": 1.0,
+   "people_torch": 292,
+   "extra_people": 1
+  },
+  "accurate-1280-tensorrt": {
+   "mean_difference_box_heights": 0.002381761857989191,
+   "matched_share": 1.0,
+   "people_torch": 292,
+   "extra_people": 1
+  }
+ },
+ "trackid": {
+  "lite-general-960-onnx": {
+   "indoor": {
+    "pck_0.1": 0.2680160142348754,
+    "found": 0.3188018979833926
+   },
+   "outdoor": {
+    "pck_0.1": 0.20983912037037036,
+    "found": 0.2491574074074074
+   },
+   "drone": {
+    "pck_0.1": 0.033666666666666664,
+    "found": 0.04299999999999999
+   }
+  },
+  "lite-general-960-openvino": {
+   "indoor": {
+    "pck_0.1": 0.2680160142348754,
+    "found": 0.3188018979833926
+   },
+   "outdoor": {
+    "pck_0.1": 0.20981018518518516,
+    "found": 0.2491111111111111
+   },
+   "drone": {
+    "pck_0.1": 0.033666666666666664,
+    "found": 0.04299999999999999
+   }
+  },
+  "lite-general-960-openvino-int8": {
+   "indoor": {
+    "pck_0.1": 0.22803603202846975,
+    "found": 0.26631079478054565
+   },
+   "outdoor": {
+    "pck_0.1": 0.18759837962962966,
+    "found": 0.22187962962962962
+   },
+   "drone": {
+    "pck_0.1": 0.0275,
+    "found": 0.035
+   }
+  },
+  "lite-general-960-tensorrt": {
+   "indoor": {
+    "pck_0.1": 0.2679418742586002,
+    "found": 0.3188018979833927
+   },
+   "outdoor": {
+    "pck_0.1": 0.20964814814814814,
+    "found": 0.2490648148148148
+   },
+   "drone": {
+    "pck_0.1": 0.033833333333333326,
+    "found": 0.04299999999999999
+   }
+  },
+  "lite-court-960-onnx": {
+   "indoor": {
+    "pck_0.1": 0.8666221826809015,
+    "found": 0.983540925266904
+   },
+   "outdoor": {
+    "pck_0.1": 0.3776041666666667,
+    "found": 0.5541296296296296
+   },
+   "drone": {
+    "pck_0.1": 0.0008333333333333332,
+    "found": 0.003666666666666666
+   }
+  },
+  "lite-court-960-openvino": {
+   "indoor": {
+    "pck_0.1": 0.8666221826809015,
+    "found": 0.983540925266904
+   },
+   "outdoor": {
+    "pck_0.1": 0.3776041666666667,
+    "found": 0.5541296296296296
+   },
+   "drone": {
+    "pck_0.1": 0.0008333333333333332,
+    "found": 0.003666666666666666
+   }
+  },
+  "lite-court-960-openvino-int8": {
+   "indoor": {
+    "pck_0.1": 0.862563018979834,
+    "found": 0.983540925266904
+   },
+   "outdoor": {
+    "pck_0.1": 0.4042210648148148,
+    "found": 0.5983240740740741
+   },
+   "drone": {
+    "pck_0.1": 0.001708333333333333,
+    "found": 0.011
+   }
+  },
+  "lite-court-960-tensorrt": {
+   "indoor": {
+    "pck_0.1": 0.8663812277580071,
+    "found": 0.983540925266904
+   },
+   "outdoor": {
+    "pck_0.1": 0.3773587962962963,
+    "found": 0.5541296296296295
+   },
+   "drone": {
+    "pck_0.1": 0.0007916666666666665,
+    "found": 0.004
+   }
+  },
+  "accurate-1280-onnx": {
+   "indoor": {
+    "pck_0.1": 0.597401393831554,
+    "found": 0.680011862396204
+   },
+   "outdoor": {
+    "pck_0.1": 0.7900891203703704,
+    "found": 0.8246111111111111
+   },
+   "drone": {
+    "pck_0.1": 0.6310833333333332,
+    "found": 0.6676666666666667
+   }
+  },
+  "accurate-1280-openvino": {
+   "indoor": {
+    "pck_0.1": 0.597401393831554,
+    "found": 0.680011862396204
+   },
+   "outdoor": {
+    "pck_0.1": 0.7900891203703704,
+    "found": 0.8246111111111111
+   },
+   "drone": {
+    "pck_0.1": 0.6310833333333332,
+    "found": 0.6676666666666667
+   }
+  },
+  "accurate-1280-tensorrt": {
+   "indoor": {
+    "pck_0.1": 0.598624703440095,
+    "found": 0.6809015421115066
+   },
+   "outdoor": {
+    "pck_0.1": 0.7904421296296297,
+    "found": 0.8250277777777778
+   },
+   "drone": {
+    "pck_0.1": 0.6325,
+    "found": 0.6693333333333332
+   }
+  },
+  "lite-general-960-torch": {
+   "indoor": {
+    "pck_0.1": 0.20575696915776986,
+    "found": 0.23546856465005928
+   },
+   "outdoor": {
+    "pck_0.1": 0.11754976851851852,
+    "found": 0.13807407407407407
+   },
+   "drone": {
+    "pck_0.1": 0.017791666666666664,
+    "found": 0.023
+   }
+  },
+  "lite-court-960-torch": {
+   "indoor": {
+    "pck_0.1": 0.8653988730723605,
+    "found": 0.9825029655990509
+   },
+   "outdoor": {
+    "pck_0.1": 0.3441712962962963,
+    "found": 0.5091203703703704
+   },
+   "drone": {
+    "pck_0.1": 0.002208333333333333,
+    "found": 0.011666666666666665
+   }
+  },
+  "accurate-1280-torch": {
+   "indoor": {
+    "pck_0.1": 0.586447212336892,
+    "found": 0.6665183867141163
+   },
+   "outdoor": {
+    "pck_0.1": 0.7924050925925926,
+    "found": 0.827574074074074
+   },
+   "drone": {
+    "pck_0.1": 0.6074583333333332,
+    "found": 0.642
+   }
+  }
+ },
+ "trackid_task12": {
+  "note": "task 12's PyTorch runs: batched, rectangular padding; not the same path as the exports",
+  "lite-general-960-torch": {
+   "indoor": {
+    "pck_0.1": 0.20573843416370108,
+    "found": 0.23546856465005928
+   },
+   "outdoor": {
+    "pck_0.1": 0.11745138888888887,
+    "found": 0.13798148148148148
+   },
+   "drone": {
+    "pck_0.1": 0.017791666666666664,
+    "found": 0.023
+   }
+  },
+  "lite-court-960-torch": {
+   "indoor": {
+    "pck_0.1": 0.8653988730723605,
+    "found": 0.9825029655990509
+   },
+   "outdoor": {
+    "pck_0.1": 0.34431712962962957,
+    "found": 0.5093518518518518
+   },
+   "drone": {
+    "pck_0.1": 0.002208333333333333,
+    "found": 0.011666666666666665
+   }
+  },
+  "accurate-1280-torch": {
+   "indoor": {
+    "pck_0.1": 0.5864472123368921,
+    "found": 0.6665183867141163
+   },
+   "outdoor": {
+    "pck_0.1": 0.7924918981481481,
+    "found": 0.8276666666666668
+   },
+   "drone": {
+    "pck_0.1": 0.608,
+    "found": 0.6426666666666666
+   }
+  }
+ },
+ "speed": {
+  "cuda": {
+   "machine": {
+    "system": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "python": "3.13.7",
+    "torch": "2.14.1+cu130",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "device": "cuda:0"
+   },
+   "pose": [
+    {
+     "model": "lite-general",
+     "imgsz": 960,
+     "backend": "torch",
+     "device": "cuda:0",
+     "clip": "random.MOV",
+     "ms_per_frame": 10.847558000011,
+     "ms_p95": 11.547775001599803,
+     "fps": 92.18664698533863,
+     "frames": 300
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 960,
+     "backend": "torch",
+     "device": "cuda:0",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 10.537898000038695,
+     "ms_p95": 11.27436000169837,
+     "fps": 94.89558543803784,
+     "frames": 300
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 960,
+     "backend": "onnx",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 152.93744166658144,
+     "ms_p95": 245.6377349968534,
+     "fps": 6.538621210756864,
+     "frames": 300
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 960,
+     "backend": "onnx",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 129.37107433326068,
+     "ms_p95": 239.6826449987202,
+     "fps": 7.729703143872747,
+     "frames": 300
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 960,
+     "backend": "openvino",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 40.70239966667335,
+     "ms_p95": 45.99010000147248,
+     "fps": 24.568576009998456,
+     "frames": 300
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 960,
+     "backend": "openvino",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 40.32568333346717,
+     "ms_p95": 49.703855000552736,
+     "fps": 24.798091869408648,
+     "frames": 300
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 960,
+     "backend": "openvino-int8",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 20.52658466665889,
+     "ms_p95": 23.77494999873307,
+     "fps": 48.717310562837525,
+     "frames": 300
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 960,
+     "backend": "openvino-int8",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 20.42880666678684,
+     "ms_p95": 28.3902949977346,
+     "fps": 48.95048527850627,
+     "frames": 300
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 960,
+     "backend": "tensorrt",
+     "device": "cuda:0",
+     "clip": "random.MOV",
+     "ms_per_frame": 3.709333333402659,
+     "ms_p95": 4.2053400009535835,
+     "fps": 269.5902228562124,
+     "frames": 300
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 960,
+     "backend": "tensorrt",
+     "device": "cuda:0",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 3.6310629999570665,
+     "ms_p95": 4.031430002578418,
+     "fps": 275.4014458057665,
+     "frames": 300
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 640,
+     "backend": "torch",
+     "device": "cuda:0",
+     "clip": "random.MOV",
+     "ms_per_frame": 9.78112899997844,
+     "ms_p95": 10.401719999572379,
+     "fps": 102.23768646770779,
+     "frames": 300
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 640,
+     "backend": "torch",
+     "device": "cuda:0",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 9.785723000095459,
+     "ms_p95": 10.412719998748798,
+     "fps": 102.18969001986314,
+     "frames": 300
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 640,
+     "backend": "onnx",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 74.87294866667071,
+     "ms_p95": 132.57753500001854,
+     "fps": 13.355958564580275,
+     "frames": 300
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 640,
+     "backend": "onnx",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 70.33874699986579,
+     "ms_p95": 136.74316499909764,
+     "fps": 14.216915180503685,
+     "frames": 300
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 640,
+     "backend": "openvino",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 19.873801000103413,
+     "ms_p95": 22.997910000412958,
+     "fps": 50.317500914636135,
+     "frames": 300
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 640,
+     "backend": "openvino",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 19.741224666771206,
+     "ms_p95": 21.980595000059115,
+     "fps": 50.65541864194568,
+     "frames": 300
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 640,
+     "backend": "openvino-int8",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 11.160181666697705,
+     "ms_p95": 14.104909999696247,
+     "fps": 89.60427615475365,
+     "frames": 300
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 640,
+     "backend": "openvino-int8",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 11.002342999781831,
+     "ms_p95": 13.22382500056847,
+     "fps": 90.88973139810578,
+     "frames": 300
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 640,
+     "backend": "tensorrt",
+     "device": "cuda:0",
+     "clip": "random.MOV",
+     "ms_per_frame": 2.9914246666642916,
+     "ms_p95": 3.4522450006988947,
+     "fps": 334.28887952411327,
+     "frames": 300
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 640,
+     "backend": "tensorrt",
+     "device": "cuda:0",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 2.7903450000909893,
+     "ms_p95": 3.235924998807605,
+     "fps": 358.3786234201833,
+     "frames": 300
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 960,
+     "backend": "torch",
+     "device": "cuda:0",
+     "clip": "random.MOV",
+     "ms_per_frame": 10.581187666466576,
+     "ms_p95": 11.667960000886524,
+     "fps": 94.50734941306779,
+     "frames": 300
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 960,
+     "backend": "torch",
+     "device": "cuda:0",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 10.873718333386932,
+     "ms_p95": 11.856095000075584,
+     "fps": 91.96486145218378,
+     "frames": 300
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 960,
+     "backend": "onnx",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 136.28201200009548,
+     "ms_p95": 237.89672999973845,
+     "fps": 7.337725539297875,
+     "frames": 300
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 960,
+     "backend": "onnx",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 130.9098176666157,
+     "ms_p95": 234.68877500217786,
+     "fps": 7.638846480916133,
+     "frames": 300
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 960,
+     "backend": "openvino",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 39.34463199990811,
+     "ms_p95": 43.69269000017084,
+     "fps": 25.416427837025786,
+     "frames": 300
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 960,
+     "backend": "openvino",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 38.99795733332818,
+     "ms_p95": 43.724559999282064,
+     "fps": 25.64236868748473,
+     "frames": 300
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 960,
+     "backend": "openvino-int8",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 20.517292333327834,
+     "ms_p95": 27.260015000865682,
+     "fps": 48.73937475539217,
+     "frames": 300
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 960,
+     "backend": "openvino-int8",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 20.329942333337385,
+     "ms_p95": 27.31262000179413,
+     "fps": 49.18853106435934,
+     "frames": 300
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 960,
+     "backend": "tensorrt",
+     "device": "cuda:0",
+     "clip": "random.MOV",
+     "ms_per_frame": 3.6121869999624323,
+     "ms_p95": 3.9684849984041652,
+     "fps": 276.8405954648528,
+     "frames": 300
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 960,
+     "backend": "tensorrt",
+     "device": "cuda:0",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 3.5355470000043474,
+     "ms_p95": 4.196124997361039,
+     "fps": 282.8416649527698,
+     "frames": 300
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 640,
+     "backend": "torch",
+     "device": "cuda:0",
+     "clip": "random.MOV",
+     "ms_per_frame": 10.090976000052857,
+     "ms_p95": 11.227045000123326,
+     "fps": 99.09844201341495,
+     "frames": 300
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 640,
+     "backend": "torch",
+     "device": "cuda:0",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 9.870119999965633,
+     "ms_p95": 10.637925001356052,
+     "fps": 101.31589078992778,
+     "frames": 300
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 640,
+     "backend": "onnx",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 67.00922599994858,
+     "ms_p95": 134.1637499997887,
+     "fps": 14.923318171154033,
+     "frames": 300
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 640,
+     "backend": "onnx",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 70.20856433328542,
+     "ms_p95": 133.83678499885718,
+     "fps": 14.24327657880773,
+     "frames": 300
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 640,
+     "backend": "openvino",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 19.934817333414685,
+     "ms_p95": 23.71430499879354,
+     "fps": 50.16348950054349,
+     "frames": 300
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 640,
+     "backend": "openvino",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 19.52862333345062,
+     "ms_p95": 23.30344500060166,
+     "fps": 51.206886574902484,
+     "frames": 300
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 640,
+     "backend": "openvino-int8",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 10.830617666712593,
+     "ms_p95": 12.87536499894486,
+     "fps": 92.3308375175549,
+     "frames": 300
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 640,
+     "backend": "openvino-int8",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 10.699644333423445,
+     "ms_p95": 12.205025002003822,
+     "fps": 93.46105055812087,
+     "frames": 300
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 640,
+     "backend": "tensorrt",
+     "device": "cuda:0",
+     "clip": "random.MOV",
+     "ms_per_frame": 2.8984403331560316,
+     "ms_p95": 3.2019399981436436,
+     "fps": 345.0131398465352,
+     "frames": 300
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 640,
+     "backend": "tensorrt",
+     "device": "cuda:0",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 2.7029646666778717,
+     "ms_p95": 3.0432899999141227,
+     "fps": 369.9641406075309,
+     "frames": 300
+    },
+    {
+     "model": "accurate",
+     "imgsz": 1280,
+     "backend": "torch",
+     "device": "cuda:0",
+     "clip": "random.MOV",
+     "ms_per_frame": 17.219542333332356,
+     "ms_p95": 17.69386000050872,
+     "fps": 58.073552748511304,
+     "frames": 300
+    },
+    {
+     "model": "accurate",
+     "imgsz": 1280,
+     "backend": "torch",
+     "device": "cuda:0",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 17.059408333322306,
+     "ms_p95": 17.68216499913251,
+     "fps": 58.61868011252714,
+     "frames": 300
+    },
+    {
+     "model": "accurate",
+     "imgsz": 1280,
+     "backend": "onnx",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 877.8673640000003,
+     "ms_p95": 1004.8317849981687,
+     "fps": 1.1391242470200769,
+     "frames": 300
+    },
+    {
+     "model": "accurate",
+     "imgsz": 1280,
+     "backend": "onnx",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 772.1952206665568,
+     "ms_p95": 1053.8478050002595,
+     "fps": 1.2950093101286002,
+     "frames": 300
+    },
+    {
+     "model": "accurate",
+     "imgsz": 1280,
+     "backend": "openvino",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 552.968463000058,
+     "ms_p95": 743.9594250019583,
+     "fps": 1.808421396357092,
+     "frames": 300
+    },
+    {
+     "model": "accurate",
+     "imgsz": 1280,
+     "backend": "openvino",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 502.9266736665886,
+     "ms_p95": 598.0600550004965,
+     "fps": 1.9883614299267458,
+     "frames": 300
+    },
+    {
+     "model": "accurate",
+     "imgsz": 1280,
+     "backend": "tensorrt",
+     "device": "cuda:0",
+     "clip": "random.MOV",
+     "ms_per_frame": 9.240017666682737,
+     "ms_p95": 10.405684999386722,
+     "fps": 108.2249013014074,
+     "frames": 300
+    },
+    {
+     "model": "accurate",
+     "imgsz": 1280,
+     "backend": "tensorrt",
+     "device": "cuda:0",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 8.597241000024951,
+     "ms_p95": 9.501799999816285,
+     "fps": 116.31638568665201,
+     "frames": 300
+    }
+   ],
+   "scoring": [
+    {
+     "scorer": "v1-upper",
+     "backend": "torch",
+     "device": "cuda:0",
+     "ms_per_shot": 17.25579999765614,
+     "profile_ready_s": 1.3730685000009544
+    },
+    {
+     "scorer": "upper",
+     "backend": "torch",
+     "device": "cuda:0",
+     "ms_per_shot": 10.867200002394384,
+     "profile_ready_s": 0.1374511000030907
+    },
+    {
+     "scorer": "deep",
+     "backend": "torch",
+     "device": "cuda:0",
+     "ms_per_shot": 26.014900002337527,
+     "profile_ready_s": 4.590640200000053
+    },
+    {
+     "scorer": "v1-upper",
+     "backend": "torch",
+     "device": "cpu",
+     "ms_per_shot": 29.492099998606136,
+     "profile_ready_s": 1.8209968000010122
+    },
+    {
+     "scorer": "upper",
+     "backend": "torch",
+     "device": "cpu",
+     "ms_per_shot": 11.132799998449627,
+     "profile_ready_s": 0.14499489999798243
+    },
+    {
+     "scorer": "deep",
+     "backend": "onnx",
+     "device": "cpu",
+     "ms_per_shot": 97.05039999971632,
+     "profile_ready_s": 38.37165460000324
+    }
+   ],
+   "sizes_mb": {
+    "lite-general-960-torch": 6.3,
+    "lite-general-960-onnx": 12.2,
+    "lite-general-960-openvino": 12.3,
+    "lite-general-960-openvino-int8": 4.1,
+    "lite-general-960-tensorrt": 9.7,
+    "lite-general-640-torch": 6.3,
+    "lite-general-640-onnx": 11.9,
+    "lite-general-640-openvino": 12.0,
+    "lite-general-640-openvino-int8": 3.9,
+    "lite-general-640-tensorrt": 8.3,
+    "lite-court-960-torch": 6.1,
+    "lite-court-960-onnx": 12.2,
+    "lite-court-960-openvino": 12.3,
+    "lite-court-960-openvino-int8": 4.1,
+    "lite-court-960-tensorrt": 9.6,
+    "lite-court-640-torch": 6.1,
+    "lite-court-640-onnx": 11.9,
+    "lite-court-640-openvino": 12.0,
+    "lite-court-640-openvino-int8": 3.9,
+    "lite-court-640-tensorrt": 8.3,
+    "accurate-1280-torch": 42.5,
+    "accurate-1280-onnx": 84.8,
+    "accurate-1280-openvino": 84.8,
+    "accurate-1280-tensorrt": 43.9,
+    "motionbert-block1-onnx": 13.0
+   }
+  },
+  "cpu": {
+   "machine": {
+    "system": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "python": "3.13.7",
+    "torch": "2.14.1+cu130",
+    "gpu": null,
+    "device": "cpu"
+   },
+   "pose": [
+    {
+     "model": "lite-general",
+     "imgsz": 960,
+     "backend": "torch",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 36.04232800011232,
+     "ms_p95": 44.0303799983667,
+     "fps": 27.745155640248424,
+     "frames": 100
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 960,
+     "backend": "torch",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 35.66273500022362,
+     "ms_p95": 42.19383000054222,
+     "fps": 28.040474181066863,
+     "frames": 100
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 960,
+     "backend": "onnx",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 130.26148000008106,
+     "ms_p95": 231.66537000070093,
+     "fps": 7.676866561007734,
+     "frames": 100
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 960,
+     "backend": "onnx",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 128.43722199988406,
+     "ms_p95": 242.88265999930445,
+     "fps": 7.785904930277164,
+     "frames": 100
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 960,
+     "backend": "openvino",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 36.48683699986577,
+     "ms_p95": 44.6893899994393,
+     "fps": 27.407144116210425,
+     "frames": 100
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 960,
+     "backend": "openvino",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 51.03963200006547,
+     "ms_p95": 66.09495499833429,
+     "fps": 19.592617752391266,
+     "frames": 100
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 960,
+     "backend": "openvino-int8",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 24.10965600003692,
+     "ms_p95": 30.411365001782542,
+     "fps": 41.477157533830784,
+     "frames": 100
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 960,
+     "backend": "openvino-int8",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 28.78412300011405,
+     "ms_p95": 34.97809499986033,
+     "fps": 34.74137461113676,
+     "frames": 100
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 640,
+     "backend": "torch",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 25.202442999834602,
+     "ms_p95": 33.01412499858998,
+     "fps": 39.678693053945715,
+     "frames": 100
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 640,
+     "backend": "torch",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 27.24660699997912,
+     "ms_p95": 34.66093500246643,
+     "fps": 36.70181758781071,
+     "frames": 100
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 640,
+     "backend": "onnx",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 108.55105300030118,
+     "ms_p95": 146.8646899975283,
+     "fps": 9.212255177268759,
+     "frames": 100
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 640,
+     "backend": "onnx",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 98.14177499996731,
+     "ms_p95": 144.92208999945433,
+     "fps": 10.189340879562582,
+     "frames": 100
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 640,
+     "backend": "openvino",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 21.22624600015115,
+     "ms_p95": 31.963599997834535,
+     "fps": 47.11148641134561,
+     "frames": 100
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 640,
+     "backend": "openvino",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 22.067492000060156,
+     "ms_p95": 30.193625001811597,
+     "fps": 45.315525660880446,
+     "frames": 100
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 640,
+     "backend": "openvino-int8",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 11.32252499992319,
+     "ms_p95": 13.67990499948064,
+     "fps": 88.31952236862219,
+     "frames": 100
+    },
+    {
+     "model": "lite-general",
+     "imgsz": 640,
+     "backend": "openvino-int8",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 13.618391999953019,
+     "ms_p95": 16.47179000210599,
+     "fps": 73.43010834197237,
+     "frames": 100
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 960,
+     "backend": "torch",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 37.35354100015684,
+     "ms_p95": 47.15762500036361,
+     "fps": 26.771223643718308,
+     "frames": 100
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 960,
+     "backend": "torch",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 36.65112499980751,
+     "ms_p95": 44.03235000008863,
+     "fps": 27.28429209213229,
+     "frames": 100
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 960,
+     "backend": "onnx",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 137.8733370000191,
+     "ms_p95": 239.73900999990292,
+     "fps": 7.253033993076279,
+     "frames": 100
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 960,
+     "backend": "onnx",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 136.9061799998235,
+     "ms_p95": 242.47929499888414,
+     "fps": 7.30427216653981,
+     "frames": 100
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 960,
+     "backend": "openvino",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 39.64274000016303,
+     "ms_p95": 44.49199999744451,
+     "fps": 25.225299764746016,
+     "frames": 100
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 960,
+     "backend": "openvino",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 39.82943599989085,
+     "ms_p95": 42.704784998932155,
+     "fps": 25.107059010394735,
+     "frames": 100
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 960,
+     "backend": "openvino-int8",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 20.785777999917627,
+     "ms_p95": 23.59001000113494,
+     "fps": 48.10981816528412,
+     "frames": 100
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 960,
+     "backend": "openvino-int8",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 20.644766999939748,
+     "ms_p95": 25.36385000239534,
+     "fps": 48.4384250983757,
+     "frames": 100
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 640,
+     "backend": "torch",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 20.280339000019012,
+     "ms_p95": 22.406020002017613,
+     "fps": 49.308840448823986,
+     "frames": 100
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 640,
+     "backend": "torch",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 20.23658499991143,
+     "ms_p95": 22.60889500121266,
+     "fps": 49.41545226155385,
+     "frames": 100
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 640,
+     "backend": "onnx",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 65.46756299983826,
+     "ms_p95": 136.5627699993638,
+     "fps": 15.274739950263163,
+     "frames": 100
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 640,
+     "backend": "onnx",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 72.38523000007262,
+     "ms_p95": 140.31639500190067,
+     "fps": 13.814973026942052,
+     "frames": 100
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 640,
+     "backend": "openvino",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 19.86857800027792,
+     "ms_p95": 22.30338000063057,
+     "fps": 50.33072824768899,
+     "frames": 100
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 640,
+     "backend": "openvino",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 20.537255000053847,
+     "ms_p95": 28.46827500125073,
+     "fps": 48.69199900363404,
+     "frames": 100
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 640,
+     "backend": "openvino-int8",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 10.804463999957079,
+     "ms_p95": 12.5175550017957,
+     "fps": 92.55433680041625,
+     "frames": 100
+    },
+    {
+     "model": "lite-court",
+     "imgsz": 640,
+     "backend": "openvino-int8",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 12.742260999766586,
+     "ms_p95": 15.21600999913062,
+     "fps": 78.47900776936825,
+     "frames": 100
+    },
+    {
+     "model": "accurate",
+     "imgsz": 1280,
+     "backend": "torch",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 338.4319239998513,
+     "ms_p95": 375.2150700029233,
+     "fps": 2.9548039918374824,
+     "frames": 100
+    },
+    {
+     "model": "accurate",
+     "imgsz": 1280,
+     "backend": "torch",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 339.05907899963495,
+     "ms_p95": 373.7052449976545,
+     "fps": 2.949338513365916,
+     "frames": 100
+    },
+    {
+     "model": "accurate",
+     "imgsz": 1280,
+     "backend": "onnx",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 872.8355590000501,
+     "ms_p95": 993.0072800012567,
+     "fps": 1.1456911782393855,
+     "frames": 100
+    },
+    {
+     "model": "accurate",
+     "imgsz": 1280,
+     "backend": "onnx",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 893.6424549996445,
+     "ms_p95": 1036.7137949982862,
+     "fps": 1.1190157701274361,
+     "frames": 100
+    },
+    {
+     "model": "accurate",
+     "imgsz": 1280,
+     "backend": "openvino",
+     "device": "cpu",
+     "clip": "random.MOV",
+     "ms_per_frame": 481.74760899997636,
+     "ms_p95": 516.9267300021602,
+     "fps": 2.075775740902637,
+     "frames": 100
+    },
+    {
+     "model": "accurate",
+     "imgsz": 1280,
+     "backend": "openvino",
+     "device": "cpu",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 492.38225700006296,
+     "ms_p95": 527.9072299999825,
+     "fps": 2.030942394416686,
+     "frames": 100
+    }
+   ],
+   "scoring": [
+    {
+     "scorer": "v1-upper",
+     "backend": "torch",
+     "device": "cpu",
+     "ms_per_shot": 25.66070000102627,
+     "profile_ready_s": 2.4692541000003985
+    },
+    {
+     "scorer": "upper",
+     "backend": "torch",
+     "device": "cpu",
+     "ms_per_shot": 11.544099997990998,
+     "profile_ready_s": 0.13673239999843645
+    },
+    {
+     "scorer": "deep",
+     "backend": "torch",
+     "device": "cpu",
+     "ms_per_shot": 36.99430000051507,
+     "profile_ready_s": 15.380630400002701
+    },
+    {
+     "scorer": "v1-upper",
+     "backend": "torch",
+     "device": "cpu",
+     "ms_per_shot": 26.233900000079302,
+     "profile_ready_s": 1.668447299998661
+    },
+    {
+     "scorer": "upper",
+     "backend": "torch",
+     "device": "cpu",
+     "ms_per_shot": 11.49979999900097,
+     "profile_ready_s": 0.14216139999916777
+    },
+    {
+     "scorer": "deep",
+     "backend": "onnx",
+     "device": "cpu",
+     "ms_per_shot": 66.49099999776809,
+     "profile_ready_s": 33.976342699999805
+    }
+   ],
+   "sizes_mb": {
+    "lite-general-960-torch": 6.3,
+    "lite-general-960-onnx": 12.2,
+    "lite-general-960-openvino": 12.3,
+    "lite-general-960-openvino-int8": 4.1,
+    "lite-general-960-tensorrt": 9.7,
+    "lite-general-640-torch": 6.3,
+    "lite-general-640-onnx": 11.9,
+    "lite-general-640-openvino": 12.0,
+    "lite-general-640-openvino-int8": 3.9,
+    "lite-general-640-tensorrt": 8.3,
+    "lite-court-960-torch": 6.1,
+    "lite-court-960-onnx": 12.2,
+    "lite-court-960-openvino": 12.3,
+    "lite-court-960-openvino-int8": 4.1,
+    "lite-court-960-tensorrt": 9.6,
+    "lite-court-640-torch": 6.1,
+    "lite-court-640-onnx": 11.9,
+    "lite-court-640-openvino": 12.0,
+    "lite-court-640-openvino-int8": 3.9,
+    "lite-court-640-tensorrt": 8.3,
+    "accurate-1280-torch": 42.5,
+    "accurate-1280-onnx": 84.8,
+    "accurate-1280-openvino": 84.8,
+    "accurate-1280-tensorrt": 43.9,
+    "motionbert-block1-onnx": 13.0
+   }
+  }
+ },
+ "scorer_sources": {
+  "scorer": "v1-upper",
+  "shots": 50,
+  "max_difference": {
+   "onnx_cpu_fp32 vs torch_cpu_fp32": 0.0,
+   "torch_cpu_fp32 vs torch_gpu_bf16": 1.1736310612481802,
+   "onnx_cpu_fp32 vs torch_gpu_bf16": 1.1736310612481802
+  }
+ }
+}

@@ -38,6 +38,9 @@ FINAL_COMPONENTS = 160
 MODELS_DIR = ROOT / "outputs/pose/models"
 IDENTITY_JSON = ROOT / "data/pose/identity_threshold.json"
 CALIBRATION_JSON = ROOT / "data/pose/score_calibration.json"
+UPPER_CALIBRATION_JSON = ROOT / "data/pose/score_calibration_upper.json"
+LOWER_JOINTS = range(11, 17)        # COCO hips, knees, ankles
+LEG_DISCOUNT = 2.0                  # with the upper-body score, a leg joint is named only if its deviation is this many times larger
 ANCHOR_CLEAN, ANCHOR_FAULT = 80.0, 40.0   # calibrated score of a typical clean shot and of a typical medium fault
 MEDIUM_LEVELS = (2, 3)              # the middle two of each fault's four magnitudes
 SPL_COMMIT = "a3f9cffbde917b1e1747cedd6ec25dfab18c6051"
@@ -73,6 +76,23 @@ def final_b2(path=None, rebuild=False):
     views, metadata = evaluate.training_data(sorted(spl[1].participant.unique()), spl)
     model = baselines.PCAMahalanobis(FINAL_COMPONENTS).fit(views, metadata)
     model.train, model.fitted = None, {}                     # not needed for scoring; keeps the cache small
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "wb") as f:
+        pickle.dump(model, f)
+    return model
+
+
+def final_part(key, path=None, rebuild=False):
+    """Task 10g: an upper-body ("a") or lower-body ("lower") scorer fitted on all SPL players' 2D training views (cached)."""
+    from courtvision.pose import upper                       # upper needs fusion, which needs this module
+    path = path or MODELS_DIR / f"upper_final_{key}.pkl"
+    if path.is_file() and not rebuild:
+        with open(path, "rb") as f:
+            return pickle.load(f)
+    spl = evaluate.load_spl()
+    views, metadata = evaluate.training_data(sorted(spl[1].participant.unique()), spl)
+    model = upper.maker(key, {}, upper.saved_components())().fit(views, metadata)
+    model.train, model.fitted = None, {}
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "wb") as f:
         pickle.dump(model, f)
@@ -142,15 +162,28 @@ def percentile_score(value, references):
     return float(100.0 * (1.0 - np.interp(value, ordered, np.linspace(0.0, 1.0, len(ordered)))))
 
 
+def top_cell(z, upper_focus=False):
+    """(phase, joint) of the largest deviation [phases, 17]. With ``upper_focus``, a leg joint must be ``LEG_DISCOUNT`` times larger."""
+    ranked = np.array(z, float)
+    if upper_focus:
+        ranked[:, list(LOWER_JOINTS)] /= LEG_DISCOUNT
+    phase, joint = np.unravel_index(int(np.nanargmax(ranked)), ranked.shape)
+    return int(phase), int(joint)
+
+
 class FormScorer:
     """Scores shots against one profile's normalised reference windows [k, 48, 17, 3].
 
     ``norm`` chooses the headline score: "spread" (default) or "median" (the earlier score). A calibration
     without a mapping for "spread" scores by the median. ``normalisation`` is the profile's stored
     ``profile_normalisation``; without one (older profiles) it is computed from the references.
+
+    ``b2`` is the model behind the score. With ``legs``, a lower-body model, the card also has a legs bar and the named joint comes
+    mainly from the upper body. ``identity``, if given, is the model for ``relative_distance``, as the identity threshold was
+    calibrated on B2.
     """
 
-    def __init__(self, references, b2=None, calibration="file", norm="spread", normalisation=None):
+    def __init__(self, references, b2=None, calibration="file", norm="spread", normalisation=None, legs=None, identity=None):
         if norm not in SCORE_NORMS:
             raise ValueError(f"norm must be one of {SCORE_NORMS}")
         self.references = np.asarray(references, float)
@@ -160,6 +193,9 @@ class FormScorer:
         others = [self.references[np.arange(k) != i] for i in range(k)]
         self.loo_distances = leave_one_out_distances(self.b2, self.references)
         self.typical_distance = float(np.median(self.loo_distances))
+        self.legs, self.identity = legs, identity or self.b2
+        self.loo_legs = leave_one_out_distances(legs, self.references) if legs is not None else None
+        self.identity_typical = self.typical_distance if self.identity is self.b2 else float(np.median(leave_one_out_distances(self.identity, self.references)))
         loo_maps = np.array([self.knn.deviation_map(self.references[i:i + 1], others[i])[0] for i in range(k)])
         self.loo_cells = self.cells(loo_maps)                                  # [k, phases, joints]
         self.loo_phases = np.nanmean(self.loo_cells, axis=2)                   # [k, phases]
@@ -188,8 +224,12 @@ class FormScorer:
         return "further out" if outward > 0 else "closer in"
 
     def relative_distance(self, query):
-        """B2 distance of a shot to the references divided by the profile's median leave-one-out distance."""
-        return float(self.b2.score(np.asarray(query, float)[None], self.references)[0]) / self.typical_distance
+        """Identity model's distance of a shot to the references divided by the profile's median leave-one-out distance."""
+        return float(self.identity.score(np.asarray(query, float)[None], self.references)[0]) / self.identity_typical
+
+    def legs_bar(self, query):
+        """0-100: where the lower-body distance falls among the profile's own leave-one-out distances."""
+        return percentile_score(float(self.legs.score(query[None], self.references)[0]), self.loo_legs)
 
     def score(self, query):
         """Score card for one normalised shot window [48, 17, 3]."""
@@ -211,7 +251,7 @@ class FormScorer:
             phases = {name: percentile_score(phase_means[i], self.loo_phases[:, i]) for i, name in enumerate(PHASES)}
         spread = np.nanstd(self.loo_cells, axis=0)
         z = (cells - np.nanmean(self.loo_cells, axis=0)) / np.maximum(spread, 0.05 * np.abs(np.nanmean(self.loo_cells, axis=0)) + 1e-6)
-        phase_index, joint = np.unravel_index(int(np.nanargmax(z)), z.shape)
+        phase_index, joint = top_cell(z, upper_focus=self.legs is not None)
         phase = list(PHASES)[phase_index]
         direction = self.direction(query, phase, int(joint))
         label = f"{JOINT_NAMES[joint]} {direction} than your usual shots"
@@ -221,7 +261,7 @@ class FormScorer:
         return {"distance": distance, "relative_distance": relative, "score": score,
                 "normalised_distance": distance / self.divisor, "score_norm": self.norm,
                 "score_method": "calibrated" if self.calibration else "percentile", "percentile_score": percentile,
-                "phases": phases,
+                "phases": phases, **({"legs": self.legs_bar(query)} if self.legs is not None else {}),
                 "map": deviation, "top": {"phase": phase, "joint": int(joint), "name": JOINT_NAMES[joint],
                                           "direction": direction, "z": float(z[phase_index, joint])},
                 "sentence": sentence}
@@ -263,7 +303,7 @@ def fault_touches(kind, phase):
     return start < last and end > first
 
 
-def calibration_samples(condition="fixed", k=ENROLMENT_SHOTS, seed=evaluate.SEED, log=print):
+def calibration_samples(condition="fixed", k=ENROLMENT_SHOTS, seed=evaluate.SEED, log=print, make=None):
     """One row per query of every test player (leave-one-player-out): relative B2 distance and relative
     phase deviations against the player's own first k references, ``condition`` camera."""
     splits = json.loads(datasets.SPLITS.read_text(encoding="utf-8"))
@@ -271,7 +311,7 @@ def calibration_samples(condition="fixed", k=ENROLMENT_SHOTS, seed=evaluate.SEED
     frames = []
     for fold in splits["folds"]:
         views, metadata = evaluate.training_data(fold["train"], spl, seed)
-        b2 = baselines.PCAMahalanobis(FINAL_COMPONENTS).fit(views, metadata)
+        b2 = (make() if make else baselines.PCAMahalanobis(FINAL_COMPONENTS)).fit(views, metadata)
         protocol = evaluate.cached_protocol(fold["test"][0], condition, spl, seed)
         scorer = FormScorer(protocol.references[:k], b2, calibration=None)
         table = protocol.info.reset_index(drop=True)[["base", "fault", "magnitude"]].copy()
@@ -344,7 +384,7 @@ def norm_samples(samples, c):
     return samples.assign(relative_distance=samples[f"spread_{c}"])
 
 
-def enrolment_stability(k=ENROLMENT_SHOTS, seed=evaluate.SEED, draws=ENROLMENT_DRAWS):
+def enrolment_stability(k=ENROLMENT_SHOTS, seed=evaluate.SEED, draws=ENROLMENT_DRAWS, make=None):
     """How much a player's clean score depends on which shots were enrolled: for random enrolment sets of clean
     shots (leave-one-player-out, fixed camera), the median normalised distance of the other shots per c."""
     splits = json.loads(datasets.SPLITS.read_text(encoding="utf-8"))
@@ -352,7 +392,7 @@ def enrolment_stability(k=ENROLMENT_SHOTS, seed=evaluate.SEED, draws=ENROLMENT_D
     rng, rows = np.random.default_rng(seed), []
     for fold in splits["folds"]:
         views, metadata = evaluate.training_data(fold["train"], spl, seed)
-        b2 = baselines.PCAMahalanobis(FINAL_COMPONENTS).fit(views, metadata)
+        b2 = (make() if make else baselines.PCAMahalanobis(FINAL_COMPONENTS)).fit(views, metadata)
         protocol = evaluate.cached_protocol(fold["test"][0], "fixed", spl, seed)
         clean = protocol.queries[(protocol.info.fault == "clean").to_numpy()]
         for draw in range(draws):
@@ -386,11 +426,11 @@ def spread_checks(fixed, stability):
     return checks
 
 
-def fit_score_calibration(k=ENROLMENT_SHOTS, write=True, log=print):
-    """Fit the score mapping on SPL under leave-one-player-out and save data/pose/score_calibration.json."""
-    fixed, random = calibration_samples("fixed", k, log=log), calibration_samples("random", k, log=log)
+def fit_score_calibration(k=ENROLMENT_SHOTS, write=True, log=print, make=None, path=None):
+    """Fit the score mapping on SPL under leave-one-player-out and save it; ``make`` and ``path``, for another score than B2."""
+    fixed, random = calibration_samples("fixed", k, log=log, make=make), calibration_samples("random", k, log=log, make=make)
     mapping = fit_mapping(fixed)
-    checks = spread_checks(fixed, enrolment_stability(k))
+    checks = spread_checks(fixed, enrolment_stability(k, make=make))
     c = choose_spread(checks)
     spread = norm_samples(fixed, c)
     norms = {"median": {**mapping["overall"], "spread_c": 0},
@@ -408,7 +448,7 @@ def fit_score_calibration(k=ENROLMENT_SHOTS, write=True, log=print):
                                  f"across enrolment sets at most {SPREAD_MAX_ENROLMENT_SD:g}"},
               "source": {"data": f"SPL Open Data 3D free throws, commit {SPL_COMMIT}, 2D virtual views",
                          "scheme": "leave-one-player-out: unseen players' shots against their own references",
-                         "players": int(fixed.player.nunique()), "references": k, "components": FINAL_COMPONENTS,
+                         "players": int(fixed.player.nunique()), "references": k, "components": make().fixed_components if make else FINAL_COMPONENTS,
                          "camera": "fixed (one camera per player)", "clean_shots": int((fixed.fault == "clean").sum()),
                          "faulted_shots": int((fixed.fault != "clean").sum())},
               "date": time.strftime("%Y-%m-%d"),
@@ -418,7 +458,7 @@ def fit_score_calibration(k=ENROLMENT_SHOTS, write=True, log=print):
               "report_spread_fixed_camera_nested": nested_report(spread),
               "report_spread_random_camera_nested": nested_report(norm_samples(random, c))}
     if write:
-        CALIBRATION_JSON.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
+        (path or CALIBRATION_JSON).write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
     return result
 
 

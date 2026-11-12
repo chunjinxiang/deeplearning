@@ -16,19 +16,34 @@ Both compare the shot with the player's own enrolled reference shots.
 From the project root, in the pose environment (`requirements-pose.txt`):
 
 ```
-python -m app.pose.live_demo --source 0                          # laptop webcam
-python -m app.pose.live_demo --source videos/some_clip.mp4       # a recording, played at its real frame rate
-python -m app.pose.live_demo --source rtsp://...                 # a stream URL
-python -m app.pose.live_demo --source 0 --model accurate         # yolo11m-pose instead of the fine-tuned yolo11n-pose
-python -m app.pose.live_demo --source 0 --model lite-stock       # stock yolo11n-pose
+python -m app.pose.live_demo --source 0                          # laptop webcam, with lite-general
+python -m app.pose.live_demo --source videos/some_clip.mp4       # a recording at its real frame rate, with lite-court
+python -m app.pose.live_demo --source rtsp://...                 # a stream URL, with lite-general
+python -m app.pose.live_demo --source 0 --model accurate         # stock yolo11m-pose
+python -m app.pose.live_demo --source videos/some_clip.mp4 --model lite-general   # stock Lite on a video file
 ```
 
 | Option | Meaning |
 |---|---|
-| `--model lite` (default) | yolo11n-pose fine-tuned on our court (task 12): 960 px input for video files, 640 px for a webcam or stream |
-| `--model lite-stock` | stock yolo11n-pose at the same input sizes |
-| `--model accurate` | yolo11m-pose at 1280 px input: better keypoints, wants a GPU |
+| `--model lite-court` (default for video files) | yolo11n-pose fine-tuned on our court (task 12), 960 px for video files, 640 px for a webcam or stream |
+| `--model lite-general` (default for a webcam or stream) | stock yolo11n-pose at the same input sizes |
+| `--model accurate` | stock yolo11m-pose at 1280 px: better keypoints, wants a GPU |
+
+**Why the source picks the Lite model.** The court Lite of task 12 finds players on our court that stock misses, but it scores about 0 on COCO (keypoint AP 0.004 against stock's 0.345) and often finds nobody on an unfamiliar scene. A video file is usually our court, and a webcam usually isn't. `lite` and `lite-stock` still work as the earlier names of `lite-court` and `lite-general`.
+
+Task 12b trained a Lite and an Accurate with COCO replay (L2 and M2). Both find people far better on unfamiliar scenes, but neither passed its rule: L2 lost the clicked player in the replay test, and both fell more than 0.03 below stock on COCO keypoints. They stay ablations in `pose_02` section 7.1 and aren't app options. See "Task 12b result, M2" and "Task 12b result, L2" in `docs/pose_plan.md`.
+
+| Option | Meaning |
+|---|---|
+| `--scorer v1-upper` (default) | MotionBERT block 1 with the legs masked, upper-body tokens: it passed the final online test (`pose_03`) with the highest fault AUC; wants a GPU |
+| `--scorer deep` | V1 upper + A, MotionBERT with the legs masked fused with A: the "Deep" option it earned in the session test; wants a GPU |
+| `--scorer upper` | the upper-body score of task 10g (A): the classical scorer, and the default before the final tests |
+| `--show-legs` | shows the legs bar with the upper-body score; off by default |
+| `--scorer b2` | the earlier whole-body B2 score |
 | `--imgsz N` | overrides the detector input size |
+| `--device auto` (default) | CUDA, then Apple MPS, then CPU; or `cuda`, `mps`, `cpu` |
+| `--backend torch` (default) | the pose model on PyTorch; `tensorrt` (NVIDIA, FP16, built per machine), `openvino` or `onnx` (CPU) run its export, and the last two also run the scorer's MotionBERT through ONNX Runtime. See `tools/setup_demo_machine.md` |
+| `--int8` | with `--backend openvino` and a Lite model: its INT8 version |
 | `--enrol-shots N` | shots in a new profile (default 10) |
 | `--score-norm spread` (default) | score relative to the profile's enrolment median + spread |
 | `--score-norm median` | the earlier score, relative to the enrolment median only, for comparison |
@@ -277,7 +292,7 @@ In the task 11 and 11b rows and the notes below, "lite" means **stock** yolo11n-
 - **The stray throw at 32.4 s** is still detected, but enrolment review now keeps it out of the references.
 - **Calibrated scores are much lower than on SPL:** median about 30 rather than 80 in task 11b. Task 11c explains this: see "Why real shots scored lower".
 
-Re-acquisitions for review: `data/pose/live_replay_reacquisitions.csv` has an empty `correct (owner)` column; the before/after crops are in `outputs/pose/replay/` (git-ignored; crops start at the shoulders).
+Re-acquisitions reviewed by the owner: 14/14 correct in `data/pose/live_replay_reacquisitions.csv`, the closest call (colour 0.36, the highest in this file, limit 0.6) still right. In the task 12 replay runs, one re-acquisition at colour 0.59 was also correct. The before/after crops are in `outputs/pose/replay/` (git-ignored; crops start at the shoulders).
 
 **B2 with 10 camera views per trial** was also tried: fixed 0.830 → 0.832, random 0.765 → 0.773. The gain is below the agreed +0.01, so the current B2 stays (`B2-PCA-Mahalanobis-views10` in `data/pose/results_summary.csv`).
 
@@ -312,10 +327,28 @@ All runs below are at **1080p**, the demo setting, so stock Lite was re-run ther
 
 On TrackID3x3 test (human labels), PCK at 0.1, Indoor / Outdoor: stock 0.206 / 0.117, fine-tuned 0.865 / 0.344, Accurate 0.586 / 0.792. **The Indoor figure is inflated:** the model trained on S6 clips of the same setting, and it finds 98% of players where Accurate finds 67%. Outdoor, a court it never saw, is the fairer figure: it finds 51% of players against stock's 14% and Accurate's 83%. On the largest Outdoor players, stock is slightly better (0.347 against 0.304), and on the Drone video the model is far worse than own labels only (0.002 against 0.154).
 
+### Task 10g: the upper-body score
+
+**This default is provisional until the session test.** The score now reads the upper body only: nose, shoulders, elbows and wrists, centred on the shoulders in every frame, with PCA + Mahalanobis fitted on all SPL players (240 components). It passed a rule fixed before any result: at least 0.05 above B2 on own footage for the two arm faults, with the CI above 0, and no more than 0.02 below B2 on SPL's non-knee faults. Evidence: `data/pose/upper_body.json`, `notebooks/pose_02_modelling.ipynb` section 6.4.
+
+| On own footage, later shots | B2 | Upper body |
+|---|---|---|
+| AUC, elbow flare and short follow-through | 0.537 | 0.612 (+0.075, CI +0.049 to +0.099) |
+| Median score: navy, red in recording 1, red in recording 2 | 6, 45, 78 | 74, 70, 78 |
+| Shots where the sentence names a leg joint | 25 of 66 | 8 of 66 |
+
+- **What changed in the app:** the score, and the named joint, where a leg joint must now deviate twice as much as an upper-body joint to be named. Its mapping is in `data/pose/score_calibration_upper.json`, fitted with B2's procedure.
+- **What stayed on B2:** identity suggestions and enrolment outlier flags, as their thresholds were calibrated on B2. Saved profiles work as they are.
+- **The score doesn't see the legs at all.** A knee-bend fault doesn't change it.
+- **The legs bar is hidden by default** (`--show-legs` shows it). It reads 0 on normal multi-spot shots, as most fall beyond all of the profile's leave-one-out distances (median 0, 0, 12 across the 3 groups), and it has no evidence behind it: it was never tested on knee faults. If you turn it on, read it as "different legs from enrolment", not as a fault.
+- **Don't read much into the higher scores yet.** The evidence is synthetic arm faults on 66 shots, and an AUC of 0.61 is still weak. See section 6.4 for why the SPL numbers overstate this score.
+
 ## Known limitations
 
+- **The upper-body score is untested on real faults,** and on SPL it drops below B2 once keypoint noise is added (section 6.4).
+
 - **Lite still misses 8 of 21 shots at 1080p,** against 3 for Accurate. Its joints are also less exact: on Outdoor players it found, 68% were within 0.1 of box height, against 96% for Accurate.
-- **The fine-tuned Lite is fitted to these courts.** It may do much worse on an unfamiliar view: it fell to almost nothing on the TrackID3x3 Drone video. Its hip and knee confidence is also lower than stock's (0.85 and 0.81 against 0.99 and 0.98 on Outdoor).
+- **The fine-tuned Lite is fitted to these courts.** It may do much worse on an unfamiliar view: it fell to almost nothing on the TrackID3x3 Drone video. Its hip and knee confidence is also lower than stock's (0.85 and 0.81 against 0.99 and 0.98 on Outdoor). **On unfamiliar scenes, use `--model accurate` or `--model lite-stock`.** Accurate wants a GPU. Stock runs like Lite, but its joints were far less exact on the TrackID3x3 test (PCK 0.162 against 0.605). A new distillation on other data is planned.
 
 - **Scores on real footage depend on which shots were enrolled,** and are not comparable with SPL (see "Why real shots scored lower").
 - **The score does not reliably show the synthetic faults on our multi-spot footage** (see "Faults hardly change the score on real shots").

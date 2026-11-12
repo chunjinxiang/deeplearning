@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from courtvision.pose import baselines, datasets, dense, evaluate, faults, fusion, live, motionbert, score_diagnosis, viewaug
+from courtvision.pose import baselines, datasets, deep_last, dense, evaluate, faults, fusion, live, motionbert, score_diagnosis, upper, viewaug
 from courtvision.pose.shot_index import ROOT
 
 RESULTS_JSON = ROOT / "data/pose/motionbert_generalisation.json"
@@ -44,7 +44,15 @@ shared = {}                     # fits and distances that fusion and view varian
 
 def builder(spec):
     """(label, a function returning an unfitted scorer) from "B2", "v2", "<variant>:<dense|pooled|3d>",
-    "fusion:<variant>:<pooled|3d>:<equal|weighted>" or "viewaug[-aligned|-oracle|-pitch]:<nearest|nearest-raw|min>"."""
+    "fusion:<variant>:<pooled|3d>:<equal|weighted>", "viewaug[-aligned|-oracle|-pitch]:<nearest|nearest-raw|min>" or
+    "upper:<a|a-release|b|b-0.6|c|d>"."""
+    if spec.startswith("upper:"):
+        return spec, upper.maker(spec.split(":")[1], shared, upper.saved_components())
+    if spec.startswith("deep:"):
+        return spec, deep_last.maker(spec.split(":")[1], shared)
+    if spec.startswith("adapt:"):
+        from courtvision.pose import adapt_eval                        # adapt_eval imports this module
+        return spec, adapt_eval.maker(spec.split(":")[1])
     if spec.startswith("fusion:"):
         _, name, kind, mode = spec.split(":")
         pair = shared.setdefault((name, kind), fusion.Pair(name, kind, live.FINAL_COMPONENTS))
