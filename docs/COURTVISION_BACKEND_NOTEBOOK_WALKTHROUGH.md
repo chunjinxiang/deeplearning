@@ -1,12 +1,25 @@
 # CourtVision Backend MVP notebook walkthrough
 
-Updated and validated 2026-11-11 (guided calibration usability update). The notebook uses the existing CourtVisionService, LocalYoloDetector, RegistrationTracker and player mapping functions.
+Updated 2026-11-13 (court display, temporal estimates, playback and reviewer-free confirmation). The notebook uses the existing CourtVisionService, LocalYoloDetector, RegistrationTracker and player mapping functions.
 
 ## What changed in this usability update
 
 Before: four clicked points could still fail preview because empty basket/side description fields were mandatory. The picker showed only numbers, with no zoom or individual-point correction.
 
 After: guided A-B-C-D clicks establish a session-local convention with no technical orientation form. A highlighted paint diagram, labeled edges, precise zoom, undo/reset and point correction support preview and explicit confirmation. Reinitialization uses the first confirmed labeled frame and requires acknowledgment of the same physical corners. The 12 notebook sections now give actions, success states and recovery instructions, with developer JSON in collapsed optional panels.
+
+
+## Current experience update (2026-11-13)
+
+Choose Video ? Select Reference ? Click A/B/C/D ? Preview ? **Confirm without a name** ? Run ? Watch. The working picker and original physical-corner guide are unchanged. Explicit confirmation and same-corner acknowledgment on reinitialization remain required. An optional backend legacy confirmation label is supported, but the notebook has no name field.
+
+Section 9 shows the source on the left and the original tan-and-white basketball half-court design on the right. It is labeled **illustrative template, dimensions unverified**. Local coordinates stay unitless; no distances, metres or speeds are inferred. Extrapolated coordinates are never clipped into the paint.
+
+Filled colored markers are causal temporal estimates on conservatively associated continuous segments; T1/T2 are not permanent identities. Short trails reset on gaps, uncertainty and reinitialization. Hollow markers indicate raw observations while identity is pending. A ring marks extrapolation. During possible jumping/box-change episodes, the estimated marker disappears and the source label says contact uncertain. Rejected observations never become successful mapped markers. Raw outputs are retained separately in JSON and CSV.
+
+**Play result video** embeds the verified H.264 copy when a local encoder is available and the file is at most 20 MiB. If VS Code remains black, click **Open in external player**; the actual full MP4 path is shown. The original mp4v export is preserved. If encoding is unavailable, external playback and JPG/contact sheets remain available. No codec/model download occurs. Section 10 uses the same stored frame results, with optional developer overlays.
+
+See the [implementation report](../outputs/backend_experience_20261113/IMPLEMENTATION_REPORT.md) for exact changed files, diagnosis of frame 118, before/after images and jitter measurements, new demo/contact sheet paths, and real validation results. Temporal smoothing is not evidence of improved physical position accuracy; the jump heuristic may abstain on fast motion and may miss other airborne episodes. No floor-contact ground truth was invented.
 
 ## Why Mode B was restricted
 
@@ -22,7 +35,7 @@ Open `notebooks/backend/CourtVision_Backend_MVP_Walkthrough.ipynb`, select `.ven
 
 1. Choose **A - Run verified baseline**, then **Open verified baseline**.
 2. Load reference frame **0**. The source SHA256, reviewed annotation hash, native grid, corner confirmations and physical orientation are checked before using the fixture.
-3. Press **Preview calibration**, inspect the overlay, enter your reviewer name, tick the confirmation box, then press **Confirm calibration**.
+3. Press **Preview calibration**, inspect the overlay, tick the confirmation box, then press **Confirm calibration**.
 4. Set end frame **150** and press **Run selected range**. Inspect or export the results in sections 8-11.
 
 Mode A is fixed to `data/videos/IMG_3110.MOV` with SHA256 `9d5cefded6059f305db22fc9f94e9ac706e7778f3e2efd6a6db5fa1c9dde12c2`. It cannot be redirected to another recording. A different reference requires fresh points.
@@ -43,7 +56,7 @@ Mode A is fixed to `data/videos/IMG_3110.MOV` with SHA256 `9d5cefded6059f305db22
 The basket baseline is the boundary at the basket end of the paint. The free-throw line is at its other end. The diagram shows both, including a basket symbol and arrows. Perspective can make these lines look slanted or compressed. Click actual paint intersections, not arcs or the hoop; use consistent stripe edges, including the free-throw edge away from the basket. Choose another reference if a corner is hidden.
 
 4. Use **Use draft / Enter** after four points. This only accepts a draft. Click **Preview calibration** in the notebook and compare the actual labeled frame with the matching top-down diagram. All four point labels and the complete basket, free-throw and side boundaries are shown. A geometrically valid shape is not proof of correct court-line identity.
-5. Enter **Your name**, tick the corner/edge confirmation box and click **Confirm calibration**. Then choose the last frame and **Run selected range**. The existing local YOLO detector and court tracker run on the actual selected video.
+5. Tick the corner/edge confirmation box and click **Confirm calibration**. Then choose the last frame and **Run selected range**. The existing local YOLO detector and court tracker run on the actual selected video.
 6. Inspect the map, video and frame controls. Save CSV tables if needed. Close the notebook service when finished.
 
 ### Correct a point or zoom precisely
@@ -118,7 +131,7 @@ If you cannot identify those same physical corners, or switch baskets, open a ne
 
 Interrupting notebook polling does not cancel the worker. Use **Refresh / collect run** and wait before editing. Restart Kernel and Run All recreates all controls; no processing or confirmation runs automatically. Raw JSON, pixel coordinates and developer metadata are available in collapsed optional panels. Each of the 12 sections explains its action, success state and recovery path.
 
-## Real validation results (2026-11-11)
+## Previous calibration validation (2026-11-11; preserved evidence)
 
 - **58 backend tests passed, zero skips**, including existing admission/policy protections and new no-text calibration, either-side initialization, exact semantic mapping, cursor-anchored zoom, native/display round trips, single-point correction, undo/reset/cancel, read-only saved guide, geometry rejection, confirmation, saved calibration loading and reinitialization identity acknowledgment.
 - **6 existing research policy/gate tests passed**. Exclusions remain active for annotation/propagation/training/evaluation, and unverified research usage still blocks training readiness. No training was run.
@@ -155,9 +168,9 @@ The interactive source notebook contains no automatic confirmation, executed out
 
 Successful admission does not guarantee mapping. Four corners must be visible, the paint must support a usable planar homography, and video quality/camera motion must allow tracking to pass validation. The reference preview checks geometry, not semantic correctness; users must inspect it. Corruption after the first frame is discovered when that frame is requested or processed.
 
-Coordinates are unitless local paint coordinates, not measured full-court positions, distances or speeds. Bounding-box footpoints approximate floor contact; spectators, jumping and occlusion can mislead detections. Persistent player IDs and independently verified player-position accuracy are unavailable. MP4 playback depends on local codecs; JPG panels remain available. The native pickers require a local desktop kernel, and source hashing adds startup time for large files.
+Coordinates are unitless local paint coordinates, not measured full-court positions, distances or speeds. Bounding-box footpoints approximate floor contact; spectators, jumping and occlusion can mislead detections. Conservative continuity-segment IDs and temporal estimates are available, but persistent identity across occlusion/exits and independently verified player-position accuracy are unavailable. Contact uncertainty can suppress a marker. H.264 is generated when a suitable local encoder exists; VS Code webview support remains environment dependent. The external-player button and JPG panels remain available. The native pickers require a local desktop kernel, and source hashing adds startup time for large files.
 
-## Exact changed files in this usability update
+## Historical changed files in the 2026-11-11 calibration update
 
 - `notebooks/backend/CourtVision_Backend_MVP_Walkthrough.ipynb`
 - `tools/backend_walkthrough.py`

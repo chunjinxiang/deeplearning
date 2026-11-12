@@ -125,7 +125,7 @@ class StateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.run.process(3)
         self.draft()
-        for reviewer, confirmed in [("", True), ("tester", False)]:
+        for reviewer, confirmed in [(None, False), ("tester", False)]:
             with self.assertRaises(BackendError):
                 self.run.confirm(reviewer, confirmed)
         self.run.points[NAMES[0]]["x"] += 1
@@ -133,7 +133,7 @@ class StateTests(unittest.TestCase):
             self.run.confirm("tester", True)
         self.run.set_draft(POINTS, ORIENTATION)
         self.run.preview()
-        self.run.confirm("synthetic tester", True)
+        self.run.confirm(orientation_confirmed=True)
         self.run.points[NAMES[0]]["x"] += 1
         with self.assertRaises(ValueError):
             self.run.process(3)

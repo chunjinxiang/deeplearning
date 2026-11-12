@@ -191,7 +191,7 @@ class GuidedServiceTests(unittest.TestCase):
             prefix=f'/sessions/{self.sid}/calibration'
             p=client.post(prefix+'/preview',json=dict(frame_index=0,four_points=POINTS))
             self.assertEqual(p.status_code,200)
-            body=dict(preview_id=p.json()['preview_id'],reviewer='test',orientation_confirmed=True)
+            body=dict(preview_id=p.json()['preview_id'],orientation_confirmed=True)
             self.assertEqual(client.post(prefix+'/confirm',json=body).status_code,200)
             p=client.post(prefix+'/preview',json=dict(frame_index=2,four_points=POINTS))
             body['preview_id']=p.json()['preview_id']

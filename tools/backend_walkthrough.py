@@ -19,10 +19,12 @@ import pandas as pd
 from courtvision.backend.service import CourtVisionService
 from courtvision.backend.contracts import FRAME_RESULT_SCHEMA, encoded_image, integer, SESSION_LOCAL_ORIENTATION
 from courtvision.backend.video_inputs import BASELINE, RIGHTS_STATEMENT, require_inference_source
+from courtvision.backend.rendering import render_frame, DISPLAY_TEMPLATE
+from courtvision.backend.playback import prepare_playback
 from courtvision.court_registration_v2.core import digest, read_json
 from courtvision.court_registration_v2.video_tracking import NAMES
 from courtvision.video_paths import get_project_root
-from tools.run_backend_demo import ANCHOR, PERMISSION, render
+from tools.run_backend_demo import ANCHOR, PERMISSION
 from tools.calibration_picker import (PickerState, pick_corners, calibration_preview,
     GUIDE_NAMES, LABELS, display_size)
 
@@ -34,7 +36,8 @@ PLAYER_COLUMNS = [
     "frame_index", "timestamp_seconds", "detection_index", "player_id", "identity_status",
     "registration_valid", "registration_status", "detector_source", "confidence",
     "foot_x", "foot_y", "u", "v", "mapping_status", "reasons", "warnings",
-    "sensitivity_radius_local",
+    "sensitivity_radius_local", "association_id", "association_status", "association_reliable",
+    "estimated_u", "estimated_v", "estimate_status", "estimate_reasons",
 ]
 FRAME_COLUMNS = [
     "frame_index", "timestamp_seconds", "registration_status", "registration_valid",
@@ -94,7 +97,7 @@ def user_error(exc):
         'corner_identity_confirmation_required': 'Compare with the saved corner guide, then tick the box confirming that A/B/C/D are the same physical corners. For another basket, open a new session.',
         'orientation_conflict': 'Keep the same basket and A/B/C/D corner identities. Open a new session for a different basket.',
         'stale_preview': 'Your preview changed. Click Preview calibration again, check it, and confirm.',
-        'confirmation_required': 'Check the preview, enter your name, tick the confirmation box, then click Confirm calibration.',
+        'confirmation_required': 'Check the preview, tick the confirmation box, then click Confirm calibration.',
         'calibration_not_confirmed': 'Preview the four corners and explicitly confirm before running.',
         'source_restricted': 'This is a protected or excluded project recording. Choose another authorized video; a rights declaration cannot override the restriction.',
         'source_changed': 'The video file changed. Open it as a new session and select its corners again.',
@@ -105,27 +108,16 @@ def user_error(exc):
     return messages.get(getattr(exc, 'code', None), str(exc))
 
 
-def render_with_warnings(frame, result):
-    """Reuse existing demo renderer; add text only, never modify result coordinates."""
-    canvas = cv2.copyMakeBorder(render(frame, result), 0, 90, 0, 0,
-                                cv2.BORDER_CONSTANT, value=(20, 20, 20))
-    counts = Counter(p["mapping_status"] for p in result["players"])
-    text = [
-        f"mapped={counts['mapped']} extrapolated={counts['mapped_extrapolated']} "
-        f"rejected={counts['rejected']} | detector={result['detection']['status']}",
-        "Registration: " + (", ".join(result["registration"]["reasons"]) or "valid (not metric accuracy)"),
-        "Outside-paint positions are extrapolated. Bbox footpoints approximate floor contact. IDs unavailable.",
-    ]
-    for i, line in enumerate(text):
-        cv2.putText(canvas, line, (12, 562 + 27 * i), cv2.FONT_HERSHEY_SIMPLEX,
-                    .52, (235, 235, 235), 1)
-    return canvas
+def render_with_warnings(frame, result, *, debug=False):
+    return render_frame(frame, result, debug=debug)
 
 
 def player_rows(result):
     rows = []
     for index, p in enumerate(result["players"]):
         xy, foot = p["court_xy"], p["footpoint"]
+        association=p.get('association',{});estimate=p.get('position_estimate',{})
+        estimated=estimate.get('court_xy')
         rows.append(dict(frame_index=result["frame_index"], timestamp_seconds=result["timestamp_seconds"],
                          detection_index=index, player_id=p["player_id"], identity_status=p["identity_status"],
                          registration_valid=result["registration"]["valid"],
@@ -135,14 +127,19 @@ def player_rows(result):
                          u=None if xy is None else xy[0], v=None if xy is None else xy[1],
                          mapping_status=p["mapping_status"], reasons="; ".join(p["reasons"]),
                          warnings="; ".join(p["uncertainty"]["warnings"]),
-                         sensitivity_radius_local=p["uncertainty"]["sensitivity_radius_local"]))
+                         sensitivity_radius_local=p["uncertainty"]["sensitivity_radius_local"],
+                         association_id=association.get('id'), association_status=association.get('status'),
+                         association_reliable=association.get('reliable',False),
+                         estimated_u=None if estimated is None else estimated[0],
+                         estimated_v=None if estimated is None else estimated[1],
+                         estimate_status=estimate.get('status'),estimate_reasons='; '.join(estimate.get('reasons',[]))))
     return rows
 
 
 class WalkthroughRun:
     """Thin, fail-closed notebook state around the public service methods."""
 
-    def __init__(self, video_path, mode, *, rights_confirmed=False, declared_by=None):
+    def __init__(self, video_path, mode, *, rights_confirmed=False, declared_by=None, output_root=None):
         if mode not in {"A", "B"}:
             raise ValueError("Choose Mode A or B.")
         if not video_path:
@@ -155,7 +152,7 @@ class WalkthroughRun:
             raise ValueError(RIGHTS_STATEMENT + ' Tick the declaration before opening your video.')
         if not WEIGHTS.is_file() or digest(WEIGHTS) != WEIGHTS_SHA256:
             raise ValueError("Verified local YOLO11n weights are missing or changed. No download attempted.")
-        self.output = ROOT / "outputs/backend_walkthrough" / (
+        self.output = Path(output_root or ROOT / "outputs/backend_walkthrough") / (
             datetime.now().strftime("%Y%m%d_%H%M%S") + "_" + uuid.uuid4().hex[:10])
         self.output.mkdir(parents=True, exist_ok=False)
         self.path, self.mode = selected, mode
@@ -264,7 +261,7 @@ class WalkthroughRun:
         dw, dh = display_size(frame)
         return PickerState(frame.shape[1], frame.shape[0], dw, dh, reference['points']).annotated(frame)
 
-    def confirm(self, reviewer, orientation_confirmed, *, same_corners_confirmed=False):
+    def confirm(self, reviewer=None, orientation_confirmed=False, *, same_corners_confirmed=False):
         self._idle()
         if self.preview_result is None or self.signature() != self.preview_signature:
             raise ValueError("Preview is missing/stale. Preview the current draft before confirming.")
@@ -346,17 +343,22 @@ class WalkthroughRun:
                 writer.release()
         if snapshots:
             cv2.imwrite(str(destination / "contact_sheet.jpg"), np.vstack(snapshots))
+        playback=prepare_playback(destination / 'source_and_court.mp4',len(frame_rows),
+            self.session['video']['fps'],(1500,650)) if frame_rows else None
         summary = dict(run=run, source=self.session["video"], mode=self.mode,
             detector_weights=str(WEIGHTS), detector_weights_sha256=WEIGHTS_SHA256,
             player_observations=sum(mapped.values()), mapping_statuses=dict(mapped),
             rejection_reasons=dict(reasons), detection_frame_statuses=dict(detection),
             schema_validated_frames=len(frame_rows), stable_player_ids=False,
+            association_scope='conservative continuous segments; not global player identity',
+            display_template=DISPLAY_TEMPLATE, playback=playback,
             units="unitless", physical_accuracy_verified=False)
         write_new_json(destination / "summary.json", summary)
         bundle = dict(directory=destination, summary=summary,
                       frames=pd.DataFrame(frame_rows, columns=FRAME_COLUMNS),
                       players=pd.DataFrame(people, columns=PLAYER_COLUMNS),
-                      video=destination / "source_and_court.mp4")
+                      video=Path(playback['video']) if playback else destination / 'source_and_court.mp4',
+                      playback=playback)
         self.exports[run["run_id"]] = bundle
         if csv:
             self.export_csv(bundle)

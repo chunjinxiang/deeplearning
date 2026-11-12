@@ -131,3 +131,20 @@ FRAME_RESULT_SCHEMA['allOf'] = [{
         'mapping_status': {'const': 'rejected'}, 'court_xy': {'type': 'null'}
     }}}}}
 }]
+
+# Optional additive estimates; legacy raw fields retain their original meaning.
+_player['properties']['association'] = {'type':'object',
+    'required':['id','status','reliable','score'], 'properties':{
+        'id':{'type':['string','null']},'status':{'type':'string'},
+        'reliable':{'type':'boolean'},'score':{'type':['number','null']}}}
+_player['properties']['position_estimate'] = {'type':'object',
+    'required':['court_xy','status','reasons','confidence','measured_floor_contact','extrapolated','trail'],
+    'properties':{'court_xy':_nullable_pair,'status':{'enum':['estimated','suppressed','unavailable']},
+        'reasons':{'type':'array','items':{'type':'string'}},'measured_floor_contact':{'const':False},
+        'extrapolated':{'type':'boolean'},'trail':{'type':'array'}},
+    'allOf':[{'if':{'properties':{'status':{'enum':['suppressed','unavailable']}}},
+        'then':{'properties':{'court_xy':{'type':'null'},'trail':{'maxItems':0}}},
+        'else':{'properties':{'court_xy':_pair}}}]}
+_player['allOf'].append({'if':{'properties':{'mapping_status':{'const':'rejected'}}},
+    'then':{'properties':{'position_estimate':{'properties':{
+        'court_xy':{'type':'null'},'trail':{'maxItems':0}}}}}})

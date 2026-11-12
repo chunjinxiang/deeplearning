@@ -217,7 +217,7 @@ class AdmissionTests(unittest.TestCase):
         def service(folder, **kwargs): return CourtVisionService(folder, detector=FixtureDetector())
         with patch.object(ui, 'ROOT', self.folder), patch.object(ui, 'CourtVisionService', side_effect=service), \
              patch.object(ui, 'read_json', side_effect=AssertionError('No historical annotation needed')):
-            run = ui.WalkthroughRun(self.path, 'B', rights_confirmed=True)
+            run = ui.WalkthroughRun(self.path, 'B', rights_confirmed=True, output_root=self.folder/'run')
             try:
                 self.assertEqual(run.points, {})
                 run.reference(0)

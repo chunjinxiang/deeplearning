@@ -60,7 +60,7 @@ class PreviewRequest(InputModel):
 
 class ConfirmationRequest(InputModel):
     preview_id: str
-    reviewer: str
+    reviewer: str | None = Field(default=None, max_length=200)
     orientation_confirmed: StrictBool
     same_corners_confirmed: StrictBool = False
 

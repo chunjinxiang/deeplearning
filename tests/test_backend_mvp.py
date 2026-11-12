@@ -38,9 +38,7 @@ def video_file(path, frames):
 
 class BackendTests(unittest.TestCase):
     def setUp(self):
-        parent = Path('outputs/backend_mvp_20261110/test_fixtures')
-        parent.mkdir(parents=True, exist_ok=True)
-        self.tmp = tempfile.TemporaryDirectory(dir=parent)
+        self.tmp = tempfile.TemporaryDirectory()
         self.folder = Path(self.tmp.name).resolve()
         rng = np.random.default_rng(42)
         self.image = rng.integers(40, 210, (240, 320, 3), dtype=np.uint8)
@@ -95,9 +93,9 @@ class BackendTests(unittest.TestCase):
         self.assertCode('calibration_not_confirmed', self.service.process_video, self.sid)
         preview = self.service.preview_calibration(self.sid, 0, POINTS, ORIENTATION)
         self.assertCode('confirmation_required', self.service.confirm_calibration, self.sid,
-                        preview_id=preview['preview_id'], reviewer='', orientation_confirmed=True)
-        self.assertCode('confirmation_required', self.service.confirm_calibration, self.sid,
                         preview_id=preview['preview_id'], reviewer='tester', orientation_confirmed=False)
+        self.service.confirm_calibration(self.sid, preview_id=preview['preview_id'],
+                                        orientation_confirmed=True)
         self.confirm()
         self.assertCode('orientation_conflict', self.service.preview_calibration,
                         self.sid, 1, POINTS, dict(ORIENTATION, side_0_anchor='other side'))

@@ -36,7 +36,7 @@ Frontend / Python caller
 
 `courtvision/court_registration_v2/video_tracking.py` contains the extracted original tracker. The research runner imports it too; there are no competing tracker implementations. Its LK forward/backward checks, patch correlation, floor support, RANSAC and reserved-point checks, camera-cut checks, geometric rejection thresholds, and failure latch are unchanged. Detector boxes exclude moving person regions where available. Missing detections are explicitly reported; no static-camera fallback is substituted.
 
-Existing `video_paths`, `shot_chart.inspect_video/read_frame`, `court_registration_v2.core.fit_homography`, and `core.Detection.floor_contact` are reused. Legacy integration notebooks, metric mapping modules, teammate scoring, training gates, and reviewed annotations are not changed. Batch player-identity tracking is not run in this streaming service: its lookahead/backfill behavior is not a frame-by-frame identity contract.
+Existing `video_paths`, `shot_chart.inspect_video/read_frame`, `court_registration_v2.core.fit_homography`, and `core.Detection.floor_contact` are reused. Legacy integration notebooks, metric mapping modules, teammate scoring, training gates, and reviewed annotations are not changed. The new causal temporal adapter reuses the existing identity module's shirt descriptor and IoU helpers. The batch identity routine is not invoked: its backfill would change already published frames.
 
 ## Public Python interface
 
@@ -49,7 +49,7 @@ sid = session["session_id"]
 image = service.get_frame(sid, 0, max_width=1280)
 preview = service.preview_calibration(sid, frame_index, four_points)  # guided session-local convention
 service.confirm_calibration(sid, preview_id=preview["preview_id"],
-                            reviewer="operator", orientation_confirmed=True)
+                            orientation_confirmed=True)
 saved = service.save_calibration(sid)
 run = service.process_video(sid, end_frame=150)  # synchronous; background=True also available
 result = service.get_frame_results(sid, 150)
@@ -158,15 +158,17 @@ The preview response contains `preview_id`, `overlay_image`, native `overlay_pol
 Confirm with:
 
 ```json
-{"preview_id":"p_<returned identifier>","reviewer":"operator","orientation_confirmed":true}
+{"preview_id":"p_<returned identifier>","orientation_confirmed":true}
 ```
+
+`reviewer` is optional (omitted/null/blank means no label); a supplied legacy label is preserved. Saved inference confirmations record `confirmation_actor={kind: "session_user", session_id: ...}` separately from historical research review. No identity or review provenance is invented. `orientation_confirmed: true` remains mandatory, including reinitialization.
 
 Changing a preview invalidates the previous preview token. Loading or creating a new preview disables processing until confirmed. Physical orientation must stay identical within a session; a genuinely different basket end needs a new session.
 
 The first confirmed frame and its labeled points are retained as `orientation_reference` in session/preview responses and saved to the session's `orientation_reference.json`. Show that saved labeled frame beside the new reference (fetch its `frame_index` with the existing frame endpoint). Do not prefill its coordinates on the new frame. For subsequent session-local confirmations, the operator must compare the guide and additionally send `same_corners_confirmed: true`; otherwise confirmation returns `corner_identity_confirmation_required`. The reference remains unchanged across resets and later confirmations. A user must start a new session if the same physical corners cannot be identified.
 
 ```json
-{"preview_id":"p_<new preview>","reviewer":"operator","orientation_confirmed":true,"same_corners_confirmed":true}
+{"preview_id":"p_<new preview>","orientation_confirmed":true,"same_corners_confirmed":true}
 ```
 
 Even a rejected new calibration draft clears the previous calibration and current result access. On reference/point edits, call `POST /sessions/{sid}/calibration/reset` (Python: `reset_calibration(sid)`) and clear rendered player dots. Saved exports remain available separately.
@@ -232,19 +234,19 @@ Mapping states: `mapped` (inside paint), `mapped_extrapolated` (outside paint bu
 | `paint_freethrow.side_0` | `(0,1)` |
 | `paint_freethrow.side_1` | `(1,1)` |
 
-`u` increases from physical side_0 to side_1; `v` increases from baseline toward free throw. This is a local projective reference, **not measured court proportions, metres, distance, speed, or a calibrated full-court location**. Plot a labeled unit rectangle. Mapping support is `u∈[-0.45,1.45], v∈[0,1.8]`; outside-paint results are explicitly extrapolated. Do not clamp them into the paint or hide their warning. No NBA/FIBA dimension assumption is made.
+`u` increases from physical side_0 to side_1; `v` increases from baseline toward free throw. This is a local projective reference, **not measured court proportions, metres, distance, speed, or a calibrated full-court location**. The optional display adapter below uses an explicitly illustrative half-court template. Mapping support is `u∈[-0.45,1.45], v∈[0,1.8]`; outside-paint results are explicitly extrapolated. Do not clamp them into the paint or hide their warning. Inference makes no NBA/FIBA dimension assumption. The optional template proportions do not establish actual venue dimensions.
 
-Storage defaults to `outputs/backend_sessions`; override with `COURTVISION_BACKEND_STORAGE`. Each confirmed calibration records named native points, source SHA-256, FPS, native grid, total frames, reference index and decoded-frame hash, physical anchors, reviewer, timestamps and coordinate metadata. Saving creates an immutable calibration-ID JSON. Loading requires exact source identity/grid and matching recomputed geometry, then a fresh preview/confirmation. Similar filenames and old frame counts cannot satisfy these checks. Historical outputs remain inspectable on disk, but sessions/jobs are not restored after process restart.
+Storage defaults to `outputs/backend_sessions`; override with `COURTVISION_BACKEND_STORAGE`. Each confirmed calibration records named native points, source SHA-256, FPS, native grid, total frames, reference index and decoded-frame hash, physical anchors, optional reviewer label, session confirmation actor, timestamps and coordinate metadata. Saving creates an immutable calibration-ID JSON. Loading requires exact source identity/grid and matching recomputed geometry, then a fresh preview/confirmation. Similar filenames and old frame counts cannot satisfy these checks. Historical outputs remain inspectable on disk, but sessions/jobs are not restored after process restart.
 
 Errors use `{"schema_version":"1.0","error":{"code":"...","message":"...","details":{}}}`. HTTP 400: invalid video/calibration/orientation/frame/request; 403: disallowed source path; 404: unknown session/calibration; 409: source mismatch/change, stale preview, confirmation needed, session busy, or frame not processed; 413: upload size limit; 422: request schema failure. Processing-time errors appear in the job's `error` field. UI should display the reason and request correction/reinitialization, not invent coordinates.
 
 ## Handoff sequence and verification
 
 1. Add a video selector or upload control and call `/sessions`.
-2. Fetch a frame, provide four named tools and physical end/side fields; use native coordinate conversion above.
-3. Call preview; show returned overlay and explicit confirm/reviewer control.
+2. Fetch a frame, provide the guided four named corners (no mandatory physical-anchor text fields); use native coordinate conversion above.
+3. Call preview; show returned overlay and explicit confirmation control; no name is required.
 4. Confirm, start processing, poll progress, fetch results for video playback.
-5. Render only non-null `court_xy`; distinguish extrapolation and unavailable IDs. On failure, stop current mapping and offer a new calibration frame.
+5. Use the optional estimate contract below, retaining raw coordinates for diagnostics; distinguish extrapolation, uncertain contact and unavailable association. On failure, stop current mapping and offer a new calibration frame.
 6. Offer save/load calibration; loading always shows a new confirmation preview.
 
 Backend-only demo (choose a new output folder on each run):
@@ -264,3 +266,53 @@ outputs\backend_mvp_20261110\runtime\Scripts\python.exe -B -m unittest tests.tes
 Without HTTP dependencies, the two HTTP tests are explicitly skipped; the core service remains usable. New test videos are generated synthetic fixtures. Tests exercise named-order independence, native scaling, visibility/geometry validation, confirmation, hash-safe persistence, tracking failure/reinitialization, detection adapters, invalid projections and HTTP round trips.
 
 For a future camera source, `FrameProcessor(confirmed_calibration, detector).process_frame(frame_index, timestamp_seconds, native_bgr_frame)` exposes the same core logic. A source adapter must establish source identity/calibration, then deliver consecutive indices, strictly increasing timestamps and fixed native dimensions. A dropped index, changed resolution, or registration failure latches reinitialization. **Live acquisition, latency and recovery have not been validated.**
+
+
+## Optional temporal estimates (2026-11-13)
+
+API/schema version remains **1.0** with additive optional fields. Existing `player_id`, `identity_status`, `xyxy`, `footpoint`, `court_xy`, `mapping_status`, `reasons`, `uncertainty`, detector output and registration matrices retain their exact meanings and values. `court_xy` is always the original bbox-bottom-center projection. Do not replace it with an estimate. Old saved frames without these fields remain valid.
+
+`CourtVisionService` applies `courtvision.backend.temporal.TemporalPositions.update(result, native_bgr_frame)` after the unchanged FrameProcessor. A future streaming adapter can instantiate one TemporalPositions per run and call it in consecutive timestamp order. Never call it during slider seeking; retrieve persisted results instead.
+
+| New field | Meaning |
+|---|---|
+| `temporal.version` | `local_temporal_v1`; optional extension version |
+| `temporal.causal`, `state_reset` | No future frames/backfill; reports segment resets |
+| `players[].association.id` | Nullable calibration-scoped continuity-segment ID, e.g. `c_?:T1`; distinct from legacy `player_id` |
+| `association.status` | `associated`, `tentative`, `ambiguous`, `insufficient_birth_confidence`, or `unavailable` |
+| `association.reliable` | Three consecutive unambiguous geometric/appearance matches passed; not ground-truth identity proof |
+| `association.score` | Nullable heuristic match score, not a probability |
+| `position_estimate.court_xy` | Nullable estimated **unitless local paint** `(u,v)`, never display-template coordinates |
+| `position_estimate.status` | `estimated`, `suppressed`, `unavailable` |
+| `position_estimate.confidence` | `heuristic`, `low`, `unavailable`; not a calibrated probability |
+| `position_estimate.measured_floor_contact` | Always false |
+| `position_estimate.reasons` | Unverified contact, extrapolation, uncertain contact, ambiguous association, warmup or original rejection reasons |
+| `position_estimate.extrapolated` | Retains raw observation's extrapolation flag |
+| `position_estimate.trail` | Up to 12 recent `{frame_index, court_xy}` estimates from this uninterrupted segment; empty on suppression/failure |
+
+Conservative matching uses accepted camera registration for previous-box display displacement, existing shirt HSV/IoU helpers, size/motion gates and a mutual competitor margin. It never trusts frame-local d0/d1 as identities, does not backfill and immediately discards unmatched continuity. After three matches, a causal One Euro filter (minimum cutoff 2 Hz, beta .8, derivative cutoff 1 Hz) smooths in local coordinates. These are engineering defaults, not learned or physically calibrated parameters.
+
+An abrupt raw step over .075 paint units suppresses the estimated position. If the box bottom remains above the previous projected floor level, contact stays uncertain until three observations return near that level. Time alone never proves landing. This heuristic also suppresses some fast genuine motion; it cannot detect every jump or occlusion. No pose model was added and no floor-contact correction is claimed. Discard temporal state on registration failure, changed calibration, frame/timestamp discontinuity, missing observations or ambiguous association. Rejected raw positions always have a null estimate and empty trail. No synthetic detection or predicted position fills a gap.
+
+Consumer behavior: show filled estimates only when association is reliable, raw mapping is accepted and estimate is non-null. A suppressed estimate must stay absent even when raw `court_xy` exists. An optional clearly labeled hollow raw marker may be shown during association warmup/ambiguity. Never label that as stable identity. No trails across gaps, suppression or calibration changes. Stable identity across exits/occlusion is not supported.
+
+## Shared rendering and local playback
+
+```python
+from courtvision.backend.rendering import render_frame, DISPLAY_TEMPLATE
+from courtvision.backend.playback import prepare_playback, open_external
+panel = render_frame(native_bgr_frame, saved_frame_result, debug=False, trails=True)
+# panel: 1500 x 650 BGR. Source frame and result index must match.
+# After writing an original mp4v export:
+playback = prepare_playback(original_mp4, frame_count, fps, (1500, 650))
+# Only following an explicit user click:
+open_external(playback['video'])
+```
+
+The original drawing functions are `draw_court_base`, `draw_paint_area`, `draw_three_point_line`, `draw_basket_details` and `style_court` in `courtvision/court_utils.py`. `video_rendering.CourtCanvas` previously rasterized them using metric inputs. The new `backend.rendering.CourtTemplate` reuses **only the drawing functions** with a separate template transform `x=5.05+4.9*u`, `y=5.8*v`. A/B appear on the template's left by convention, regardless of source-screen side. This is an **illustrative half-court layout with unverified physical geometry**, not a surveyed full-court map. Numbers define drawing proportions only. No historical matrices/camera alignment are used. No inference coordinates are clipped or converted into metres. Off-template points are omitted with a count, not clamped.
+
+Rendering is stateless; trails/estimates are already in the result. `debug=True` adds raw footpoints, raw map crosses, confidence and calibration edges. The clean default shows readable segment labels, estimated markers, extrapolation rings and contact/rejection counts. It does not render rejected or contact-suppressed observations as successful positions.
+
+Playback detects an existing PATH or imageio-ffmpeg executable and verifies libx264 support. It preserves the original MP4, creates a separate H.264/yuv420p/faststart MP4, and decodes **every frame**, checking count, resolution, FPS and timestamp grid. Missing/failed encoding retains the original plus an explicit external-player fallback. No downloads occur. Notebook embedding is limited to 20 MiB; larger clips use the external option. Audio is omitted. Codec verification is separate from VS Code webview playback, which has not been automated.
+
+Current evidence and the exact demonstration paths: [experience implementation report](../outputs/backend_experience_20261113/IMPLEMENTATION_REPORT.md).

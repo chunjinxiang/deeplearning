@@ -142,19 +142,23 @@ class CourtVisionService:
                 confirmation_required=True,orientation_reference=deepcopy(s.orientation_reference),
                 warnings=['Check the actual basket/free-throw edges and corner identities visually. Geometry checks cannot prove semantics.','Four-point fit residual is not independent accuracy.'])
 
-    def confirm_calibration(self,session_id,*,preview_id,reviewer,orientation_confirmed,same_corners_confirmed=False):
+    def confirm_calibration(self,session_id,*,preview_id,orientation_confirmed,reviewer=None,same_corners_confirmed=False):
         s=self._session(session_id)
         with s.lock:
             self._idle(s);self._guard(s,strong=True)
             if s.pending is None or s.pending['preview_id']!=preview_id:
                 raise BackendError('stale_preview','Preview is absent or was superseded; preview again.',status=409)
-            if orientation_confirmed is not True or not isinstance(reviewer,str) or not reviewer.strip():
-                raise BackendError('confirmation_required','Explicit orientation confirmation and reviewer are required.',status=409)
+            if orientation_confirmed is not True:
+                raise BackendError('confirmation_required','Explicit corner/orientation confirmation is required.',status=409)
+            if reviewer is not None and (not isinstance(reviewer,str) or len(reviewer)>200):
+                raise BackendError('invalid_request','Optional confirmation label must be text, at most 200 characters.')
             local=s.pending['orientation'].get('kind')=='session_local'
             if local and s.orientation_reference is not None and same_corners_confirmed is not True:
                 raise BackendError('corner_identity_confirmation_required',
                     'Compare with the saved A/B/C/D guide and confirm these are the same physical corners. A different basket needs a new session.',status=409)
-            cal=deepcopy(s.pending);cal.update(confirmed=True,calibration_id=identifier('c'),reviewer=reviewer.strip(),confirmed_at=now())
+            cal=deepcopy(s.pending);cal.update(confirmed=True,calibration_id=identifier('c'),
+                reviewer=(reviewer.strip() or None) if reviewer is not None else None,
+                confirmation_actor=dict(kind='session_user',session_id=s.id),confirmed_at=now())
             if local:
                 cal['same_corners_confirmed']=same_corners_confirmed is True
             if s.orientation_reference is None:
@@ -248,6 +252,8 @@ class CourtVisionService:
             self._guard(s,strong=True)
             detector=self.detector if run['external'] is None else UnavailableDetector('External detections missing for this frame.')
             engine=FrameProcessor(run['calibration'],detector)
+            from .temporal import TemporalPositions
+            temporal=TemporalPositions()
             start,end=run['requested_range'];cap=cv2.VideoCapture(str(s.video.path));cap.set(cv2.CAP_PROP_POS_FRAMES,start)
             with (run['folder']/'frames.jsonl').open('wb') as stream:
                 for index in range(start,end+1):
@@ -255,6 +261,7 @@ class CourtVisionService:
                     if not ok:raise BackendError('frame_decode_failed',f'Cannot decode requested frame {index}.')
                     supplied=run['external'].get(index) if run['external'] is not None else None
                     result=engine.process_frame(index,index/s.video.fps,frame,detections=supplied,detection_source=run['detection_source'])
+                    temporal.update(result,frame)
                     result.update(session_id=s.id,run_id=run['run_id'],source_sha256=s.video.sha256)
                     line=(json.dumps(result,allow_nan=False)+'\n').encode('utf-8');offset=stream.tell();stream.write(line);stream.flush()
                     with s.lock:
