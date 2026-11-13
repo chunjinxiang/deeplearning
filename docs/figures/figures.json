@@ -403,16 +403,16 @@
    },
    "medians": {
     "B2": {
-     "clean": 51.963334212066385,
-     "faulty": 50.15646940653938
+     "clean": 51.96333421206636,
+     "faulty": 50.156469406539415
     },
     "A": {
-     "clean": 77.47852264335714,
+     "clean": 77.47852264335711,
      "faulty": 73.0953379502813
     },
     "V1 upper": {
-     "clean": 72.6377048691877,
-     "faulty": 68.72171447441454
+     "clean": 72.63770563120598,
+     "faulty": 68.72170221591054
     }
    }
   },
@@ -582,9 +582,6 @@
     }
    }
   }
- },
- "frozen_fingerprint_notes": {
-  "V1 upper": "fit hash matches; SPL fingerprint does not reproduce in this environment"
  },
  "tsne": {
   "file": "docs/figures/block1_tsne.png",

@@ -173,35 +173,24 @@ def make_development():
 # ---------------------------------------------------------------- development scores (items 2a and 7)
 
 DEV_SCORERS = ("B2", "A", "V1 upper")
-FINGERPRINT_NOTES = {}
 
 
 def load_frozen(names):
-    """``frozen.load``'s checks (fit hash, SPL fingerprint, mapping hash), with one difference: a mapping passes if its bytes match the frozen
-    hash with either line ending. Git's autocrlf rewrites the working copies with CRLF on Windows, which changes the raw-byte hash and nothing
-    else (the committed files match their frozen hashes)."""
-    import hashlib
-    from courtvision.pose import evaluate, frozen
-    from courtvision.pose.shot_index import digest
-    record = json.loads(frozen.FROZEN_JSON.read_text(encoding="utf-8"))
-    spl, out = evaluate.load_spl(), {}
-    for name in names:
-        row, path = record["scorers"][name], frozen.FOLDER / f"{frozen.slug(name)}.pkl"
-        if digest(path) != row["fit_sha256"]:
-            raise ValueError(f"{name}: the saved fit isn't the frozen one")
-        out[name] = pickle.loads(path.read_bytes())
-        if frozen.fingerprint(out[name], spl) != row["fingerprint"]:
-            # The fit file is the frozen one (hash above), but its SPL distances no longer round to the frozen fingerprint in this
-            # environment (numpy was changed by the export task's nncf install; other numpy versions don't restore it either). These
-            # figures are development illustrations, so the fit is used and the mismatch is recorded, not hidden.
-            FINGERPRINT_NOTES[name] = "fit hash matches; SPL fingerprint does not reproduce in this environment"
-            print(f"warning: {name}: {FINGERPRINT_NOTES[name]}", flush=True)
-        mapping = row["mapping"]
-        if mapping:
-            raw = (ROOT / mapping["file"]).read_bytes()
-            if mapping["sha256"] not in {hashlib.sha256(raw).hexdigest(), hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()}:
-                raise ValueError(f"{name}: its mapping changed after the freeze")
-    return out
+    """``frozen.load``, unchanged, in the pinned environment (requirements-pose.lock.txt). It must run before anything imports Ultralytics:
+    importing it sets OMP_NUM_THREADS=1, which changes the floating-point summation order enough to move block 1's fingerprint, and the
+    freeze and the final tests ran without it."""
+    import sys
+    missing = [name for name in names if name not in FITS]
+    if missing:
+        if "ultralytics" in sys.modules:
+            raise RuntimeError("load the frozen fits before anything imports ultralytics (it sets OMP_NUM_THREADS=1)")
+        from courtvision.pose import frozen
+        FITS.update(frozen.load(missing))
+    return {name: FITS[name] for name in names}
+
+
+FITS = {}
+NEEDS_FITS = {"scores": DEV_SCORERS, "gallery": DEV_SCORERS, "tsne": ("block 1",), "deviation": ("V1 upper",)}
 
 
 def dev_scores():
@@ -209,13 +198,13 @@ def dev_scores():
     cache = CACHE / "dev_scores.pkl"
     if cache.is_file():
         return pickle.loads(cache.read_bytes())
+    fitted = load_frozen(DEV_SCORERS)
     from app.pose import distill_eval
-    from courtvision.pose import datasets, final_tests, frozen, live, score_diagnosis
+    from courtvision.pose import datasets, final_tests, live, score_diagnosis
     _, table = score_diagnosis.own_shots()
     index = distill_eval.adaptation_index().set_index("shot_uid", drop=False)
     groups = {score_diagnosis.group_name(key): index.loc[group.shot_uid] for key, group in score_diagnosis.players(table).items()}
     windows = {name: distill_eval.usable_windows(group, datasets.KEYPOINTS) for name, group in groups.items()}
-    fitted = load_frozen(list(DEV_SCORERS))
     legs, identity = live.final_part("lower"), live.final_b2()
     rows = []
     for name in DEV_SCORERS:
@@ -537,11 +526,13 @@ def main():
     parser.add_argument("figures", nargs="*", default=list(FIGURES), choices=list(FIGURES))
     args = parser.parse_args()
     style()
+    needed = sorted({fit for name in args.figures for fit in NEEDS_FITS.get(name, ())})
+    if needed:
+        load_frozen(needed)                                  # first, in a clean process: frozen.load's checks, unchanged
     info = json.loads(INFO_JSON.read_text(encoding="utf-8")) if INFO_JSON.is_file() else {}
+    info.pop("frozen_fingerprint_notes", None)               # the 13 Nov workaround's note: every frozen check now passes
     for name in args.figures:
         info[name] = FIGURES[name]()
-        if FINGERPRINT_NOTES:
-            info["frozen_fingerprint_notes"] = {**info.get("frozen_fingerprint_notes", {}), **FINGERPRINT_NOTES}
         INFO_JSON.write_text(json.dumps(info, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)) + "\n", encoding="utf-8")
 
 

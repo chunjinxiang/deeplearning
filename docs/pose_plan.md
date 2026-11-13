@@ -436,6 +436,16 @@ a fingerprint, the distances of 30 fixed SPL shots. The tests read the 0-100 map
 **Note, 13 Nov:** B2's mapping was frozen with CRLF line endings from the Windows working copy; committed byte-exact on 13 Nov with a
 .gitattributes -text rule. Content unchanged; frozen hash unchanged.
 
+**Environment note, 13 Nov.** The export task's install (11 Nov, after the final-test re-run) brought in nncf, which needs numpy below 2.3,
+and pip replaced numpy 2.5.3 with 2.2.6. In that environment `frozen.load` refused V1 upper, B2 + block 1, V3-early and V3-aug: their SPL
+fingerprints moved. V1 upper's 30 fingerprint distances moved by at most 3.1e-5 (relative 7e-7; 4 of 30 changed at the 4th decimal), and its
+0-100 scores on 20 old own adaptation shots by at most 0.00003 points. No test result was computed in that environment. The freeze environment
+(numpy 2.5.3, networkx 3.7, the rest unchanged) was rebuilt fresh as `.venv-pose` and pinned in `requirements-pose.lock.txt`: there,
+`frozen.load` passes for all 9 scorers, unchanged. The export tools moved to their own environment (`requirements-export.txt`). The app warns at
+start if its environment differs from the lock, and Ultralytics' automatic installs are off. The fingerprints also depend on the CPU thread
+setting: importing Ultralytics sets OMP_NUM_THREADS=1, which moves block 1's fingerprint, so `frozen.load` runs before Ultralytics is imported,
+as at the freeze and in the final tests.
+
 **Choices fixed with the freeze, before any score.**
 - **Block 1 uses 240 components,** the median of its 5 validation-chosen counts (160, 240, 200, 240, 240), as A and V1 got theirs. Before this,
   block 1 had no fit on all 5 players. The B2 + block 1 fusion uses B2's 160 and block 1's 240, with equal weights on z-scores.

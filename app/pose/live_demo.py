@@ -167,6 +167,10 @@ def main():
                         help="spread: enrolment median + spread; median: the earlier score, for comparison")
     args = parser.parse_args()
 
+    from app.pose import environment
+    mismatch = environment.warning()
+    if mismatch:
+        print(mismatch)
     source = engine.FrameSource(args.source)
     detector = engine.PoseDetector(args.model, device=args.device, imgsz=args.imgsz, live=not source.is_file, backend=args.backend, int8=args.int8)
     eng = engine.Engine(detector=detector, store=engine.ProfileStore(args.profiles_dir), score_norm=args.score_norm, scorer=args.scorer)

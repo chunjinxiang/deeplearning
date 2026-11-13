@@ -5,29 +5,34 @@ NVIDIA machine. Nothing here changes a model or a result: every file you copy is
 
 ## 1. Clone and make the environment
 
+Use **Python 3.13.7** and install the **exact versions** in `requirements-pose.lock.txt`. They are the environment the scorers were frozen
+in, and `frozen.load`'s fingerprints depend on them: numpy 2.2.6 instead of 2.5.3 changed V1 upper's fingerprint. The app prints a warning
+at start if anything installed differs from the lock (`app/pose/environment.py`).
+
 ```
 git clone <the CourtVision repository> courtvision
 cd courtvision
 git checkout pose/app
-python -m venv .venv
-.venv\Scripts\activate            # Windows; on Linux or macOS: source .venv/bin/activate
+python -m venv .venv-pose
+.venv-pose\Scripts\activate       # Windows; on Linux or macOS: source .venv-pose/bin/activate
 ```
 
-Install torch for the machine first, then the rest:
-
-| Machine | torch | TensorRT |
+| Machine | Install | Notes |
 |---|---|---|
-| RTX 4060 / 3060 laptop (driver 550 or newer) | `pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128` | `pip install tensorrt-cu12` |
-| RTX 50-series | `pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130` | `pip install tensorrt-cu13` |
-| CPU only, or the cloud | `pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu` | none |
-| Apple silicon | `pip install torch torchvision` | none |
+| NVIDIA laptop or PC | `pip install -r requirements-pose.lock.txt --extra-index-url https://download.pytorch.org/whl/cu130` | the freeze's torch build (2.14.1+cu130). It needs NVIDIA driver **580 or newer**: update the RTX 4060 / 3060 laptop's driver first |
+| CPU only, or the cloud | `pip install -r requirements-pose.lock.txt --extra-index-url https://download.pytorch.org/whl/cpu` | the app warns that the torch build is `cpu`; the lock's TensorRT is installed but unused |
+| Apple silicon | `pip install -r requirements-pose.lock.txt` | TensorRT is skipped; the app warns about the torch build |
 
 ```
-pip install -r requirements-pose.txt
 python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+python -c "from app.pose import environment; print(environment.warning() or 'environment matches the lock')"
 ```
 
-On an NVIDIA laptop, the last line must print `True`. If it prints `False`, the CPU build of torch got installed: run the torch line again.
+On an NVIDIA machine, the first line must print `2.14.1+cu130 True`. If it prints `False`, the driver is older than 580 or the CPU build got
+installed. The second line must say the environment matches the lock (on a CPU-only machine, only the torch build differs).
+
+Don't install anything else into `.venv-pose`. The export tools need an older numpy, so they have their own environment (section 3), and
+Ultralytics' automatic installs are switched off (`courtvision/pose/__init__.py`).
 
 ## 2. Copy the model files
 
@@ -50,11 +55,20 @@ avoid that, also copy them from `.cache/models/`. The scores' mappings and the f
 
 ## 3. Optimised pose models
 
+Exports are built in an environment of their own, `.venv-export` (`requirements-export.txt`), never in `.venv-pose`. nncf (OpenVINO INT8)
+needs numpy below 2.3, which would change the app's environment. openvino, onnxruntime and tensorrt are the same versions in both, so the
+app loads what the export environment builds.
+
+```
+python -m venv .venv-export
+.venv-export\Scripts\python -m pip install -r requirements-export.txt --extra-index-url https://download.pytorch.org/whl/cu130
+```
+
 On an NVIDIA machine, build the TensorRT engines. An engine only runs on the GPU and TensorRT version it was built with, so it can't be copied
 from another machine:
 
 ```
-python tools/build_tensorrt.py
+.venv-export\Scripts\python tools/build_tensorrt.py
 ```
 
 It builds 6 engines into `.cache/models/exports/`, including `--model max` (yolo11x-pose at 1920 px, the slowest to build), and prints, for each, its keypoint difference from PyTorch on 20 frames. It should be about
@@ -64,7 +78,7 @@ On a CPU-only machine, make the ONNX and OpenVINO models instead. Or copy the wh
 the `.engine` files.
 
 ```
-python -m courtvision.pose.export pose
+.venv-export\Scripts\python -m courtvision.pose.export pose
 ```
 
 ## 4. Two-minute check
