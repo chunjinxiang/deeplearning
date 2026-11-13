@@ -13,7 +13,7 @@ For the user workflow, open [13 — CourtVision Backend Integration Walkthrough]
 | [gui.py](gui.py), [suggestions.py](suggestions.py) | Research annotation interface and unverified proposals |
 | [learning.py](learning.py), [phase4.py](phase4.py), [augmentation.py](augmentation.py) | Separate learning/readiness/augmentation experiments; opening the backend does not train these models |
 
-Research bundle locks in `phase4.py` record exact source paths and digests; historical tools and snapshots import this namespace. Keeping it preserves those interfaces without compatibility aliases or duplicate tracker implementations. The public imports, schema values, cell IDs, data paths and safety thresholds are unchanged. The [final naming review](../../docs/COURTVISION_FINAL_NAMING_REVIEW.md) records the deferred package migration.
+Research bundle locks in `phase4.py` record exact source paths and digests; historical tools and snapshots import this namespace. Keeping it preserves those interfaces without compatibility aliases or duplicate tracker implementations. The public imports, schema values, cell IDs, data paths and safety thresholds are unchanged. The [archived naming review](../../archives/documentation/development/COURTVISION_FINAL_NAMING_REVIEW.md) records the deferred package migration.
 
 Related locations retain their distinct roles:
 

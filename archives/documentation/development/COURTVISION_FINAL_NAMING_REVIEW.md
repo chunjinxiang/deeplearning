@@ -16,37 +16,37 @@ The review used the notebook index, research storyline, rename manifest, cleanup
 
 | Previous canonical path | Final canonical path | Reason |
 |---|---|---|
-| `notebooks/archive/01_Early_Diagnostics_and_Data_Preparation.ipynb` | [notebooks/archive/01_Data_Preparation_and_Model_Diagnostics.ipynb](../notebooks/archive/01_Data_Preparation_and_Model_Diagnostics.ipynb) | Purpose-based title; notebook bytes unchanged |
-| `notebooks/court_registration_v2/12_Reviewed_Half_Court_Calibration.ipynb` | [notebooks/court_registration/12_Court_Calibration_and_Homography_Validation.ipynb](../notebooks/court_registration/12_Court_Calibration_and_Homography_Validation.ipynb) | Describes annotation/calibration checks; notebook folder no longer exposes an internal version suffix |
-| `notebooks/backend/CourtVision_Backend_MVP_Walkthrough.ipynb` | [notebooks/backend/13_CourtVision_Backend_Integration_Walkthrough.ipynb](../notebooks/backend/13_CourtVision_Backend_Integration_Walkthrough.ipynb) | Single numbered final backend entrypoint |
+| `notebooks/archive/01_Early_Diagnostics_and_Data_Preparation.ipynb` | [notebooks/archive/01_Data_Preparation_and_Model_Diagnostics.ipynb](../../../notebooks/archive/01_Data_Preparation_and_Model_Diagnostics.ipynb) | Purpose-based title; notebook bytes unchanged |
+| `notebooks/court_registration_v2/12_Reviewed_Half_Court_Calibration.ipynb` | [notebooks/court_registration/12_Court_Calibration_and_Homography_Validation.ipynb](../../../notebooks/court_registration/12_Court_Calibration_and_Homography_Validation.ipynb) | Describes annotation/calibration checks; notebook folder no longer exposes an internal version suffix |
+| `notebooks/backend/CourtVision_Backend_MVP_Walkthrough.ipynb` | [notebooks/backend/13_CourtVision_Backend_Integration_Walkthrough.ipynb](../../../notebooks/backend/13_CourtVision_Backend_Integration_Walkthrough.ipynb) | Single numbered final backend entrypoint |
 
 Step 12's opening title is now `12 - Court Calibration and Homography Validation`; step 13's is `13 - CourtVision Backend Integration Walkthrough`. Two Markdown cross-references in step 04 follow the step-01 rename. No executable notebook cell is edited. All other internal historical titles, outputs, figures, cell IDs, metadata and execution counts are retained.
 
-The [CSV manifest](COURTVISION_NOTEBOOK_RENAME_MANIFEST.csv) keeps the original pre-numbering paths and maps them to current canonical files. Added `prior_*` fields record the intermediate canonical path, title, status, hash and notes; `refinement_*` fields record this task's base commit, before/after hashes, changed source-cell indices and rationale. Existing original hashes still identify the pre-numbering notebooks. Earlier audit inventories and experimental manifests are not rewritten.
+The [CSV manifest](../../../docs/COURTVISION_NOTEBOOK_RENAME_MANIFEST.csv) keeps the original pre-numbering paths and maps them to current canonical files. Added `prior_*` fields record the intermediate canonical path, title, status, hash and notes; `refinement_*` fields record this task's base commit, before/after hashes, changed source-cell indices and rationale. Existing original hashes still identify the pre-numbering notebooks. Earlier audit inventories and experimental manifests are not rewritten.
 
 Native PowerShell `Move-Item -LiteralPath` performed the moves after checking source hashes, destination absence and resolved workspace containment. The Git index is read-only in this environment; the previous task already established that `git mv` cannot create `.git/index.lock`. No staging or Git-index workaround was used. Git reports old paths as deleted and new paths as untracked until staging; each file remains present at its mapped destination. There is no duplicate final notebook.
 
 ## C. Final notebook reading order
 
-Numbers indicate presentation order, not experiment timestamps or a Run All sequence. The detailed chronology, evidence and limitations remain in the [research storyline](COURTVISION_RESEARCH_STORYLINE.md).
+Numbers indicate presentation order, not experiment timestamps or a Run All sequence. The detailed chronology, evidence and limitations remain in the [research storyline](../../../docs/COURTVISION_RESEARCH_STORYLINE.md).
 
 | Step | Canonical notebook | Title decision and research role |
 |---|---|---|
-| 01 | [Data Preparation and Model Diagnostics](../notebooks/archive/01_Data_Preparation_and_Model_Diagnostics.ipynb) | Improved: names input preparation and synthetic/model diagnostics without implying all content happened first |
-| 02 | [Detection Data and Threshold Experiments](../notebooks/archive/detection/02_Detection_Data_and_Threshold_Experiments.ipynb) | Retained: detection audits, threshold and preprocessing comparisons |
-| 03 | [YOLO Training and Adaptation](../notebooks/archive/detection/03_YOLO_Training_and_Adaptation.ipynb) | Retained: actual Colab training/adaptation sections, a parallel model branch |
-| 04 | [Shot Tracking and Scoring Experiments](../notebooks/archive/scoring/04_Shot_Tracking_and_Scoring_Experiments.ipynb) | Retained: scoring/tracking history plus separate trajectory-classifier comparisons |
-| 05 | [Geometric Scoring Evaluation](../notebooks/archive/scoring/05_Geometric_Scoring_Evaluation.ipynb) | Retained: cached development replay and a distinct frozen same-session evaluation |
-| 06 | [Shooting Analytics and Court Calibration](../notebooks/analytics/06_Shooting_Analytics_and_Court_Calibration.ipynb) | Retained: descriptive shot statistics, drawing, mask preparation and manual calibration; analytics is supported by its contents |
-| 07 | [Player-to-Court Mapping](../notebooks/analytics/07_Player_to_Court_Mapping.ipynb) | Retained: source-specific calibration reuse and player projection |
-| 08 | [Court Segmentation CNN Experiments](../notebooks/analytics/08_Court_Segmentation_CNN_Experiments.ipynb) | Retained: parallel automatic-calibration alternative; not the deployed calibration method |
-| 09 | [Court Keypoint CNN Experiments](../notebooks/analytics/09_Court_Keypoint_CNN_Experiments.ipynb) | Retained: parallel heatmap/keypoint alternative, including transfer failures |
-| 10 | [Integration Diagnostics](../notebooks/integration/10_Integration_Diagnostics.ipynb) | Retained: diagnostic companion to step 11, not necessarily its historical predecessor |
-| 11 | [Video-to-2D Shot Chart Prototype](../notebooks/integration/11_Video_to_2D_Shot_Chart_Prototype.ipynb) | Retained: earlier integrated metric-court workflow; "Prototype" separates it from the current unitless backend |
-| 12 | [Court Calibration and Homography Validation](../notebooks/court_registration/12_Court_Calibration_and_Homography_Validation.ipynb) | Improved: later annotation/geometry checks; validation is conditional, not a claim of verified pilot dimensions |
-| 13 | [CourtVision Backend Integration Walkthrough](../notebooks/backend/13_CourtVision_Backend_Integration_Walkthrough.ipynb) | Improved: final reading step and current integrated tool |
+| 01 | [Data Preparation and Model Diagnostics](../../../notebooks/archive/01_Data_Preparation_and_Model_Diagnostics.ipynb) | Improved: names input preparation and synthetic/model diagnostics without implying all content happened first |
+| 02 | [Detection Data and Threshold Experiments](../../../notebooks/archive/detection/02_Detection_Data_and_Threshold_Experiments.ipynb) | Retained: detection audits, threshold and preprocessing comparisons |
+| 03 | [YOLO Training and Adaptation](../../../notebooks/archive/detection/03_YOLO_Training_and_Adaptation.ipynb) | Retained: actual Colab training/adaptation sections, a parallel model branch |
+| 04 | [Shot Tracking and Scoring Experiments](../../../notebooks/archive/scoring/04_Shot_Tracking_and_Scoring_Experiments.ipynb) | Retained: scoring/tracking history plus separate trajectory-classifier comparisons |
+| 05 | [Geometric Scoring Evaluation](../../../notebooks/archive/scoring/05_Geometric_Scoring_Evaluation.ipynb) | Retained: cached development replay and a distinct frozen same-session evaluation |
+| 06 | [Shooting Analytics and Court Calibration](../../../notebooks/analytics/06_Shooting_Analytics_and_Court_Calibration.ipynb) | Retained: descriptive shot statistics, drawing, mask preparation and manual calibration; analytics is supported by its contents |
+| 07 | [Player-to-Court Mapping](../../../notebooks/analytics/07_Player_to_Court_Mapping.ipynb) | Retained: source-specific calibration reuse and player projection |
+| 08 | [Court Segmentation CNN Experiments](../../../notebooks/analytics/08_Court_Segmentation_CNN_Experiments.ipynb) | Retained: parallel automatic-calibration alternative; not the deployed calibration method |
+| 09 | [Court Keypoint CNN Experiments](../../../notebooks/analytics/09_Court_Keypoint_CNN_Experiments.ipynb) | Retained: parallel heatmap/keypoint alternative, including transfer failures |
+| 10 | [Integration Diagnostics](../../../notebooks/integration/10_Integration_Diagnostics.ipynb) | Retained: diagnostic companion to step 11, not necessarily its historical predecessor |
+| 11 | [Video-to-2D Shot Chart Prototype](../../../notebooks/integration/11_Video_to_2D_Shot_Chart_Prototype.ipynb) | Retained: earlier integrated metric-court workflow; "Prototype" separates it from the current unitless backend |
+| 12 | [Court Calibration and Homography Validation](../../../notebooks/court_registration/12_Court_Calibration_and_Homography_Validation.ipynb) | Improved: later annotation/geometry checks; validation is conditional, not a claim of verified pilot dimensions |
+| 13 | [CourtVision Backend Integration Walkthrough](../../../notebooks/backend/13_CourtVision_Backend_Integration_Walkthrough.ipynb) | Improved: final reading step and current integrated tool |
 
-[CourtVision Video Classifier Colab](../notebooks/training/CourtVision_Video_Classifier_Colab.ipynb) remains an unnumbered parallel track. Its ownership has not been confirmed, so its path and content are untouched. Its learned outcomes are not claimed to be deployed or accuracy-validated in the final backend.
+[CourtVision Video Classifier Colab](../../../notebooks/training/CourtVision_Video_Classifier_Colab.ipynb) remains an unnumbered parallel track. Its ownership has not been confirmed, so its path and content are untouched. Its learned outcomes are not claimed to be deployed or accuracy-validated in the final backend.
 
 ## D. Final repository navigation
 
@@ -102,7 +102,7 @@ Keeping the other notebook folders preserves local execution context, including 
 
 `courtvision/court_registration_v2/` contains both active geometry/tracking and research learners. `phase4.py:CODE_PATHS` records source filenames for bundle locks; `prepare()` digests them into `lock.json`, and bundle verification later checks them. Active backend contracts, service, processor, detection and admission modules import this package; historical source snapshots and research runners do too. `core.py` binds the genuine `data/court_registration_v2` schema/provenance tree. A complete package migration would need legacy-import and bundle-replay design, not a directory rename or a broad text replacement.
 
-The package remains byte-for-byte unchanged for all Python files. A new [package README](../courtvision/court_registration_v2/README.md) provides functional navigation. No alias package, duplicate tracker, API change or schema migration was introduced. "v2" remains an implementation/provenance identifier; it is not a separate final deployed model.
+The package remains byte-for-byte unchanged for all Python files. A new [package README](../../../courtvision/court_registration_v2/README.md) provides functional navigation. No alias package, duplicate tracker, API change or schema migration was introduced. "v2" remains an implementation/provenance identifier; it is not a separate final deployed model.
 
 The final backend still uses `LocalYoloDetector`, manual four-corner confirmation, `RegistrationTracker`, conservative player identity and temporal stabilization. It integrates Shot Event import, standalone charts and exports. The optional shot baseline and imported events do not certify a teammate Made/Missed model's accuracy. Unitless coordinates, extrapolation warnings, null failure mappings and explicit reinitialization retain their original semantics.
 

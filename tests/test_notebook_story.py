@@ -50,7 +50,7 @@ class NotebookStoryTests(unittest.TestCase):
     def test_current_navigation_notebook_links_resolve(self):
         for name in ("README.md", "notebooks/README.md", "notebooks/integration/README.md",
                      "docs/README.md", "docs/COURTVISION_RESEARCH_STORYLINE.md",
-                     "docs/COURTVISION_FINAL_NAMING_REVIEW.md", "courtvision/court_registration_v2/README.md"):
+                     "docs/COURTVISION_EXPERIMENTS_AND_EVALUATION.md", "courtvision/court_registration_v2/README.md"):
             path = ROOT / name
             targets = re.findall(r"\]\(([^)]+\.ipynb(?:#[^)]*)?)\)", path.read_text(encoding="utf-8"))
             self.assertTrue(targets, name)

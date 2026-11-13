@@ -1,139 +1,75 @@
 # CourtVision
 
-Basketball shooting analytics for AAI3001 Computer Vision and Deep Learning. The current user-facing workflow is the **CourtVision Backend Integration Walkthrough**. The repository also preserves geometric scoring research, court-model alternatives and a separate learned video-classifier training track.
+CourtVision is an AAI3001 Computer Vision and Deep Learning university project for basketball video analysis. The current backend notebook combines manual court calibration, YOLO person detection, guarded homography tracking, multi-player mapping and optional shot-event visualization.
 
-## Start here
+It maps players into **unitless coordinates relative to the paint**. The drawn basketball court is an illustrative template, not a measurement of the venue. The project also preserves experiments in detector adaptation, geometric scoring, court segmentation, keypoint CNNs and learned shot-clip classification.
 
-Read the [numbered notebook journey](notebooks/README.md) for the development story, or open the [current backend walkthrough](notebooks/backend/13_CourtVision_Backend_Integration_Walkthrough.ipynb) to use the tool. The walkthrough supports the reviewed Mode A baseline and Mode B user-provided video, manual calibration, player mapping and shot-event integration. See the [walkthrough instructions](docs/COURTVISION_BACKEND_NOTEBOOK_WALKTHROUGH.md).
+## Run the final notebook
 
-The [research storyline](docs/COURTVISION_RESEARCH_STORYLINE.md) separates recorded chronology from presentation order. The [rename manifest](docs/COURTVISION_NOTEBOOK_RENAME_MANIFEST.csv) maps historical notebook names to current paths. Research notebooks retain outputs and may contain training or historical migration cells: do not Run All to read the story.
+1. Open this repository in local VS Code and select the project's `.venv/Scripts/python.exe` notebook kernel. The notebook uses the existing CV environment and local detector at `notebooks/analytics/yolo11n.pt`; media and weights are not included in Git.
+2. Open [13 - CourtVision Backend Integration Walkthrough](notebooks/backend/13_CourtVision_Backend_Integration_Walkthrough.ipynb). **Restart Kernel and Run All** builds the controls without opening a video or starting processing.
+3. Choose **Run verified baseline** for the fixed IMG_3110 example, or **User-Provided Video > Choose your video** for an authorized local MP4/MOV. A new inference video does not need research-dataset registration.
+4. Load a clear reference frame, click the four visible paint corners in the guided A-B-C-D order, preview and explicitly confirm calibration. New videos start without corner coordinates.
+5. Run the selected inclusive range, initially up to 151 frames. Inspect raw/stabilized player results, video and exports. Shot Event import and the standalone chart are optional.
 
-Use the [documentation index](docs/README.md) for setup, API contracts and research records. The [final naming review](docs/COURTVISION_FINAL_NAMING_REVIEW.md) explains the canonical names and preserved historical identifiers.
+The [walkthrough guide](docs/COURTVISION_BACKEND_NOTEBOOK_WALKTHROUGH.md) explains calibration, ranges, recovery and exports. Native file/corner pickers require a local desktop kernel. Missing media or weights must be supplied through the documented project setup; the notebook does not download a model or train one.
 
-### What runs the integrated backend
+## Main technical pipeline
 
-| Function | Current implementation |
+```text
+Selected video + source checks
+  -> reference frame + four-corner preview/confirmation
+  -> YOLO person boxes + guarded court registration/homography
+  -> player association + raw/stabilized local coordinates
+  -> visualization, JSON/CSV and video export
+  -> optional Shot Event import/baseline + standalone 2D chart
+```
+
+| Component | Implementation |
 |---|---|
-| Notebook controls and frame ranges | `tools/backend_walkthrough.py`, `tools/backend_range_controls.py`, `tools/calibration_picker.py` |
-| Sessions, processing and HTTP API | `courtvision/backend/service.py`, `processor.py`, `http_api.py` |
-| Local YOLO person detection | `courtvision/backend/detection.py` |
+| Notebook controls, frame ranges and corner picker | `tools/backend_walkthrough.py`, `backend_range_controls.py`, `calibration_picker.py` |
+| Sessions, processing, local YOLO and HTTP adapter | `courtvision/backend/service.py`, `processor.py`, `detection.py`, `http_api.py` |
 | Court Registration and Homography | [Package guide](courtvision/court_registration_v2/README.md): `core.py`, `video_tracking.py`, `workflow_policy.py` |
-| Player identity and temporal stabilization | `courtvision/player_identity.py`, `courtvision/backend/temporal.py` |
-| Shot Event import, chart and video export | `courtvision/backend/shot_events.py`, `shot_chart_rendering.py`, `rendering.py`, `playback.py` |
+| Player association and temporal stabilization | `courtvision/player_identity.py`, `courtvision/backend/temporal.py` |
+| Shot events, chart and export | `courtvision/backend/shot_events.py`, `shot_chart_rendering.py`, `rendering.py`, `playback.py` |
 
-The internal `court_registration_v2` import path is retained for compatibility with research bundles and historical tools. It is an implementation identifier, not a second final model. The final backend uses manual calibration and guarded homography tracking; the court CNN experiments remain parallel alternatives. Shot Event import supports teammate integration without claiming a validated learned Made/Missed model is deployed.
+The internal `court_registration_v2` name remains for import and research-bundle compatibility. It does not denote another final model. The final backend uses manual calibration; the experimental court CNNs and segmentation model are not deployed as its initializer.
 
-For court landmark dataset preparation, launch the standalone desktop annotator with `.\.venv\Scripts\python.exe tools\annotate_court_landmarks.py`. See [the annotation guide and asset audit](docs/court_landmark_annotation.md) for mouse controls, source provenance, frame extraction and partial/uncertain labels. It does not run training or alter the integration pipeline.
+## Research and results
 
-For the earlier staged video-to-court prototype, copy basketball test videos into **`data/videos/`** and open [the 15-step integration notebook](notebooks/integration/11_Video_to_2D_Shot_Chart_Prototype.ipynb). Set `VIDEO_NAME = "your_video.mp4"` once in Q2; leave `MAX_TEST_FRAMES=None` for the complete file. Paths and metadata are resolved automatically. Player detection and pixel foot positions run without references; a new video needs reviewed court references before mapping and hoop references before Basic shot analysis. Videos and generated outputs are ignored by Git. See [video file management](docs/video_file_management.md) for supported paths/formats, migration and validation results.
+Start with the [01-13 notebook guide](notebooks/README.md), then read the [research storyline](docs/COURTVISION_RESEARCH_STORYLINE.md) and [experiments and evaluation](docs/COURTVISION_EXPERIMENTS_AND_EVALUATION.md). Numbering is a reading order; several experiments were parallel alternatives.
 
-The separate [CourtVision_Video_Classifier_Colab.ipynb](notebooks/training/CourtVision_Video_Classifier_Colab.ipynb) is a **Google Colab training workflow**, not the backend entrypoint. It remains at its existing path because ownership may be shared with a teammate. The instructions below describe that training track; reorganizing notebooks does not require running it.
+- Detector adaptation improved some development comparisons and worsened others. Detector metrics and shot-outcome accuracy are reported separately.
+- The first court-keypoint CNN achieved 10% validation PCK@5%; conservative augmentation did not consistently improve generalization. Transfer learning improved mean validation error in its matched experiment but still produced unreliable corner identities.
+- A recorded 151-frame backend demonstration preserved four simultaneous player identities. Its 615 accepted mappings out of 617 observations describe pipeline behavior, not ground-truth localization accuracy.
+- The optional real-shot baseline recorded one UNKNOWN with no supported shooter/location. Reliable real Made/Missed accuracy and a fully validated teammate outcome model have not been established.
 
-1. Select a GPU runtime and run the setup cell.
-2. Upload [courtvision_video_colab_setup.zip](outputs/colab_video_classifier_setup/courtvision_video_colab_setup.zip) when prompted. It contains code and manifests, not videos.
-3. Run data preparation, feature extraction, model training and results cells in order.
-4. Save the notebook from Colab back to `notebooks/training/` and retain results/checkpoints in Drive.
+Exact splits, configurations, metrics, experiment distinctions and saved evidence are in the evaluation document. No result above is an arbitrary-new-video accuracy guarantee.
 
-If you already started the same five cells in Colab, continue there. This notebook is a local copy of that workflow; cleanup does not require restarting training or uploading another package.
+## Limits and data boundaries
 
-**Files supporting the separate video-classifier track:**
+All four corners must be visible and correctly identified; camera geometry, video quality and tracking must remain suitable. Failures stay unmapped and require explicit reinitialization. Extrapolation, uncertain floor contact, occlusion and ambiguous identities remain visible limitations. Player IDs are run-local continuity labels, not verified identities. H.264 export depends on an available local encoder; external playback remains available.
 
-| File | Purpose |
+Protected, quarantined and excluded research assets remain restricted by source identity, including renamed copies/uploads. Inference sessions do not grant training or evaluation eligibility. Opening a video records source provenance without fabricating an explicit rights attestation.
+
+## Documentation and teammate integration
+
+| Need | Start here |
 |---|---|
-| [Active Colab notebook](notebooks/training/CourtVision_Video_Classifier_Colab.ipynb) | Run the training workflow and view results |
-| [video_classifier.py](courtvision/video_classifier.py) | Understand the pretrained CNN, MLP and temporal CNN |
-| [video_classifier_v1.json](configs/video_classifier_v1.json) | Review the experiment settings before a new experiment |
+| Run the current tool | [Backend walkthrough](docs/COURTVISION_BACKEND_NOTEBOOK_WALKTHROUGH.md) |
+| Read the research | [Notebook guide](notebooks/README.md), [storyline](docs/COURTVISION_RESEARCH_STORYLINE.md), [evaluation](docs/COURTVISION_EXPERIMENTS_AND_EVALUATION.md) |
+| Connect a frontend | [Frontend/backend API](docs/COURTVISION_FRONTEND_API.md) |
+| Integrate a shooting model | [Shot Event contract and chart integration](docs/COURTVISION_SHOT_EVENT_INTEGRATION.md) |
+| Prepare research annotations | [Annotation guide](docs/court_landmark_annotation.md), [registration schema](docs/court_registration_v2/ANNOTATION_SCHEMA.md) |
 
-You do not need to open or run every Python script. They support the notebook.
+Teammates can provide a `ShotOutcomeProvider` adapter or import data-only Shot Event JSON. The same source/run checks and conservative release-location rules apply. The separate [Colab classifier notebook](notebooks/training/CourtVision_Video_Classifier_Colab.ipynb) remains a training/research track; coordinate with its owner before changing it or running reserved evaluation.
 
-## Parallel video-classifier experiment
+`courtvision/` and `tools/` contain implementation; `notebooks/` contains the canonical reading sequence. `data/`, `models/` and `outputs/` retain source-bound datasets, checkpoints and run evidence. Historical experiment/development records are separated under `archives/documentation/`. The [documentation index](docs/README.md) lists the specialist guides without treating historical reports as current instructions.
 
-The frozen ImageNet ResNet18 encoder extracts visual features from 32 frames per shot clip. We train an MLP head and a temporal CNN head, using three seeds each. The made/missed decision is learned; geometric predictions are not model inputs. The initial preprocessing masks the bottom quarter of each frame to reduce broadcast-scoreboard shortcuts. This cannot guarantee removal of every visual shortcut.
-
-Basketball-51 contains 10,311 downloaded files. Our audit excludes 26 redundant copies and all six files from three conflicting-label pairs, leaving **10,279 clips**. Game IDs linked by identical clips stay together. Split: **6,110 training / 2,144 validation / 2,025 reserved test**. The manifest and exclusions are in [data/basketball51](data/basketball51/). These are our game-group splits, not a reproduction of the paper's splits. Label order is **0=missed, 1=made**.
-
-Sources: [author's dataset release](https://www.kaggle.com/datasets/sarbagyashakya/basketball-51-dataset), [original paper](https://csitcp.org/paper/11/117csit12.pdf). The uploader declares Apache 2.0; broadcast ownership has not been independently verified. Keep videos out of Git.
-
-Completed feature batches and model runs are saved to Drive. After reconnecting, completed batches/runs are reused; an interrupted training seed starts again. The reserved test clips are excluded from this workflow. The retained Colab notebook now displays saved validation summaries and an incomplete reserved-test progress log; those are separate from backend validation, and no final reserved-test result is inferred here. Software tests and successful preparation are not model accuracy. Broadcast validation does not establish performance on our practice recordings.
-
-## Where everything lives
-
-| Folder/file | Role | What you should do |
-|---|---|---|
-| `notebooks/README.md` | Ordered research navigation | Start here for steps 01-13 and the parallel training track |
-| `notebooks/backend/` | Current user-facing backend walkthrough, reading step 13 | Run the controls, then explicitly choose, calibrate and process |
-| `notebooks/analytics/`, `notebooks/integration/`, `notebooks/court_registration/` | Numbered court research, earlier integration and calibration validation | Read in index order; preserve each workflow's prerequisites |
-| `notebooks/training/` | Separate Colab notebook | Coordinate with its owner before training or reserved evaluation |
-| `notebooks/archive/` | Canonical historical research, steps 01-05 | Read saved experiment evidence; do not Run All |
-| `courtvision/` | Reusable models and pipeline modules | Keep; several are needed by historical comparisons |
-| `scripts/` | Helpers called by the notebook and maintenance tools | Keep; see the short guide below |
-| `configs/` | Current settings and frozen historical configurations | Change only the setting for the intended experiment |
-| `data/` | Own annotations, curated datasets and manifests | Keep; preserve session separation |
-| `data/videos/`, `models/`, `notebooks/analytics/yolo11n.pt` | Local footage, research checkpoints and the backend's pinned person detector | Preserve source/weight locations; Mode B also accepts authorized files outside the project |
-| `outputs/` | Results, predictions, feature caches and upload packages | Keep; many experiments reuse these paths |
-| `.cache/`, `.venv/`, `.venv-video/` | Downloads and local Python environments | No manual editing; excluded from Git |
-| `tests/` | Software checks | Run after code changes |
-| `shotannotation.py` | Manual shot annotation tool | Use when labelling new footage |
-| `misc/` | Assignment brief and project diagram | Reference requirements here |
-| `docs/` | Current guides, API contracts and dated research reports | Start at [the documentation index](docs/README.md) |
-| `archives/` | Historical documentation and recovery evidence | Preserve original context and paths |
-
-### Scripts: you do not need to run all of them
-
-| Script | When it is needed |
-|---|---|
-| `colab_video.py` | The active notebook calls it for Colab/Drive handling |
-| `train_video_classifier.py` | The helper calls it for feature extraction and training |
-| `prepare_basketball51.py` | Rebuild the local audited dataset; also provides download utilities |
-| `build_video_colab_bundle.py` | Rebuild the small ZIP after changing training code or manifests |
-| `validate_basketball51.py` | Repeat the CPU decode audit if dataset files change |
-| `verify_hoop_recovery.py` | Historical geometric-pipeline regression check only |
-
-Rebuild the upload package from the project root when needed:
+For a lightweight navigation check from the project root:
 
 ```powershell
-& .\.venv\Scripts\python.exe scripts/build_video_colab_bundle.py
+.venv\Scripts\python.exe -B -m unittest tests.test_notebook_story -v
 ```
 
-Colab uses its own installed CUDA PyTorch. Do not upload either local virtual environment or run the Windows CUDA installation instructions there. `requirements-video.txt` remains available for optional local training.
-
-## Historical notebooks
-
-All existing code cells, execution counts and saved outputs are preserved. Archive banners identify the status; notebook path references were updated after moving.
-
-| Location | Contents |
-|---|---|
-| [YOLO training history](notebooks/archive/detection/03_YOLO_Training_and_Adaptation.ipynb) | Baseline and adaptation training in separate historical sections |
-| [Detection/data experiments](notebooks/archive/detection/02_Detection_Data_and_Threshold_Experiments.ipynb) | Detector audits and dataset development |
-| [Geometric evaluation history](notebooks/archive/scoring/05_Geometric_Scoring_Evaluation.ipynb) | Old cached candidate and later held-out evaluation in separate sections |
-| [Scoring/tracking experiments](notebooks/archive/scoring/04_Shot_Tracking_and_Scoring_Experiments.ipynb) | Detailed chronological development record |
-| [Data preparation and model diagnostics](notebooks/archive/01_Data_Preparation_and_Model_Diagnostics.ipynb) | Input inspection, synthetic diagnostics and detector data preparation |
-
-`CourtVision_Cleaned_Local.ipynb` was previously reorganised into the historical experiment notebooks. Its scoring/tracking work is now [here](notebooks/archive/scoring/04_Shot_Tracking_and_Scoring_Experiments.ipynb). The old `CourtVision_Current_Candidate.ipynb` is now a section of the geometric evaluation history, not an active model.
-
-The **October 29 consolidation** described six notebooks: one training workflow and five historical records. The current tree has **14 canonical notebooks**: 13 reading steps and the separate Colab track. The two historical pairs were merged as records, not into one executable experiment: use a fresh runtime for each historical section and do not Run All. The earlier cleanup recorded removal of four superseded files and `.cache/pip-video` (about 2.7 GB), with recovery evidence at `outputs/project_cleanup_backup_2026-10-29_consolidation/`. That recovery directory is absent from this checkout; this is a historical record, not a currently verified recovery location. This reorganization removed no research content or outputs.
-
-Earlier synthetic and later real-trajectory MLP/CNN experiments are distinct. Preserve their results as development evidence; neither synthetic scores nor selected-trajectory scores are full-system test accuracy. Historical folder names such as `data/independent_test` do not make footage independent once it has been used for tuning.
-
-## Validation and Git commits
-
-Run the software checks from the project root with the existing local environment:
-
-```powershell
-& .\.venv\Scripts\python.exe -m unittest discover -s tests -v
-```
-
-Commit notebooks, Python sources, configurations, requirements, tests, reviewed labels and manifests. Do not commit videos, weights, virtual environments, downloaded ZIPs or generated outputs. Those are covered by `.gitignore`.
-
-The October 29 workflow cleanup moved completed notebooks into the archive and removed only disposable Colab setup-test copies and empty setup-run folders. Training code, model weights, configurations, datasets and the existing Colab package were preserved. A recovery ZIP and verification log are under `outputs/project_cleanup_backup_2026-10-29_v2/`. The previous detailed README is preserved [here](archives/documentation/README_before_workflow_cleanup_2026-10-29.md) as historical documentation.
-
-## Historical training handoff
-
-The following plan belongs to the earlier training track. It is retained as history, not a current backend completion checklist. The numbered research index describes the implemented backend and the limits of the saved model evidence.
-
-1. Complete Colab training and compare both learned classifiers honestly.
-2. Evaluate the selected approach on reserved data and suitable untouched practice footage.
-3. Integrate learned outcome prediction into the video workflow; attempt detection and tracking are still separate work.
-4. Build a simple model-selection demo, then prepare the poster, presentation and reproducible repository for November 29.
-
-Own footage and annotations support the data-curation requirement. Training and comparison support model development. Follow the professor's priority: detection and made/missed reliability first; form analysis and heatmaps are later extensions. See the [assignment brief](misc/ProjectBriefing.pptx).
+Software checks establish behavior, not model accuracy. Keep videos, weights, environments and generated results out of Git; retain their local provenance and experiment associations.
