@@ -122,7 +122,7 @@ def main():
         content+=f'<h2>Implementation checks</h2><p>{checks["tests_passed"]} tests passed, covering old-schema loading, both basket ends, save/load, original coordinates under zoom/pan, hidden-feature preservation, safe backed-up side swaps, concurrent edit protection, and calibration rejection. The notebook executed from both the project root and its own directory, with zero cell errors and calibration correctly blocked. {checks["protected_file_count"]} protected files retained their hashes.</p>'
         content+='<p>Real Tk controls were exercised on a temporary copy of the pilot draft. No live pilot label was saved, relabeled or verified. No training, commit or push was performed.</p>'
     files=['courtvision/court_registration_v2/core.py','courtvision/court_registration_v2/gui.py','courtvision/court_registration_v2/half_court.py',
-           'docs/court_registration_v2/ANNOTATION_SCHEMA.md','notebooks/court_registration_v2/12_Reviewed_Half_Court_Calibration.ipynb',
+           'docs/court_registration_v2/ANNOTATION_SCHEMA.md','notebooks/court_registration/12_Court_Calibration_and_Homography_Validation.ipynb',
            'tools/court_registration_v2/build_notebook.py','tools/court_registration_v2/prepare_half_court_pilot.py',
            'tools/court_registration_v2/check_half_court.py','tests/court_registration_v2/test_half_court.py']
     content+='<h2>Changed or added implementation files</h2><ul>'+''.join('<li><code>'+p+'</code></li>' for p in files)+'</ul><p>Artifacts are separate under <code>outputs/court_registration_v2/half_court/</code>. Official template JSON files, saved pilot draft/image, historical labels/splits and integration notebook remain unchanged. Stop here for human review.</p>'

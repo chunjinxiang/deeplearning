@@ -1,6 +1,6 @@
 # CourtVision: cell-by-cell computer vision demo
 
-This is the earlier integration prototype (reading steps 10-11). See the [numbered research journey](../README.md) and [current backend walkthrough](../backend/CourtVision_Backend_MVP_Walkthrough.ipynb) for step 13.
+This is the earlier integration prototype (reading steps 10-11). See the [numbered research journey](../README.md) and [current backend walkthrough](../backend/13_CourtVision_Backend_Integration_Walkthrough.ipynb) for step 13.
 
 Open `11_Video_to_2D_Shot_Chart_Prototype.ipynb` and run its 15 numbered Python cells. There are no dashboard widgets, browser viewer, upload controls or session objects. The MP4 uses ordinary `IPython.display.Video` playback.
 

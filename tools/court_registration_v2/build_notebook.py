@@ -1,4 +1,4 @@
-"""Build only the isolated half-court v2 notebook; never touch old notebooks."""
+"""Build the court calibration and homography validation research notebook."""
 from pathlib import Path
 import sys
 import inspect
@@ -9,7 +9,7 @@ def main():
     cells=[]
     def md(s):cells.append(nbf.v4.new_markdown_cell(inspect.cleandoc(s)))
     def code(s):cells.append(nbf.v4.new_code_cell(inspect.cleandoc(s)))
-    md('''# CourtVision v2 — Single Basket / Half-Court
+    md('''# 12 - Court Calibration and Homography Validation
     Human annotation and checked geometry only. A one-basket **view** does not prove a
     physically single-basket **venue**. Keep layout and dimensions unknown without evidence.
     Hidden features remain in the general schema without being declared nonexistent.
@@ -157,10 +157,10 @@ def main():
     No model training or automatic calibration follows this step.''')
     nb=nbf.v4.new_notebook(cells=cells,metadata=dict(kernelspec=dict(display_name='Python (CourtVision .venv)',language='python',name='python3'),language_info=dict(name='python',version='3')))
     for i,c in enumerate(nb.cells):c['id']=f'court-registration-v2-{i:02d}'
-    destination=ROOT/'notebooks/court_registration_v2/12_Reviewed_Half_Court_Calibration.ipynb'
+    destination=ROOT/'notebooks/court_registration/12_Court_Calibration_and_Homography_Validation.ipynb'
     text=nbf.writes(nb)+'\n'
     if destination.exists() and destination.read_text(encoding='utf-8')!=text and '--update-generated' not in sys.argv:
-        raise ValueError('Refusing to overwrite an edited notebook. --update-generated rebuilds this v2 notebook only.')
+        raise ValueError('Refusing to overwrite an edited notebook. --update-generated rebuilds this calibration notebook only.')
     destination.parent.mkdir(parents=True,exist_ok=True);destination.write_text(text,encoding='utf-8')
     print(destination)
 

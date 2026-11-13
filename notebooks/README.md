@@ -1,6 +1,6 @@
 # CourtVision notebooks: a numbered development story
 
-Start with this guide to read the research, or open the [current Backend MVP Walkthrough](backend/CourtVision_Backend_MVP_Walkthrough.ipynb) to use CourtVision. Step **13** points to that existing notebook; there is no second “final” copy.
+Start with this guide to read the research, or open the [current Backend Integration Walkthrough](backend/13_CourtVision_Backend_Integration_Walkthrough.ipynb) to use CourtVision. Step **13** points to that existing notebook; there is no second “final” copy.
 
 The numbers are a **recommended presentation order**, not claimed experiment timestamps or an instruction to Run All. Several notebooks consolidate overlapping experiments. Steps 02–04 cross-reference one another; 08–09 are parallel court-model alternatives; 10 is a companion to 11. Step 12 is later than the first integration prototype. The [research storyline](../docs/COURTVISION_RESEARCH_STORYLINE.md) records the Git evidence and adoption boundaries.
 
@@ -14,13 +14,13 @@ Research files retain training, annotation and historical migration cells. Read 
                      ├─ 08 segmentation alternative
                      └─ 09 keypoint alternative
 10 diagnostics ↔ 11 integrated metric-court prototype
-                 → 12 later reviewed v2 geometry → 13 current backend
+                 → 12 calibration/homography validation → 13 current backend
 Separate track: learned video classifiers (teammate ownership unconfirmed)
 ```
 
 | Step | Notebook | Role |
 |---|---|---|
-| 01 | [Early Diagnostics and Data Preparation](archive/01_Early_Diagnostics_and_Data_Preparation.ipynb) | Diagnostic foundation; reconstructed historical material |
+| 01 | [Data Preparation and Model Diagnostics](archive/01_Data_Preparation_and_Model_Diagnostics.ipynb) | Diagnostic foundation; reconstructed historical material |
 | 02 | [Detection Data and Threshold Experiments](archive/detection/02_Detection_Data_and_Threshold_Experiments.ipynb) | Detection evaluation and preprocessing; overlaps steps 03-04 |
 | 03 | [YOLO Training and Adaptation](archive/detection/03_YOLO_Training_and_Adaptation.ipynb) | Parallel model-training branch |
 | 04 | [Shot Tracking and Scoring Experiments](archive/scoring/04_Shot_Tracking_and_Scoring_Experiments.ipynb) | Main shot-baseline history plus parallel trajectory classifiers |
@@ -31,20 +31,31 @@ Separate track: learned video classifiers (teammate ownership unconfirmed)
 | 09 | [Court Keypoint CNN Experiments](analytics/09_Court_Keypoint_CNN_Experiments.ipynb) | Parallel automatic-calibration alternative; not deployed |
 | 10 | [Integration Diagnostics](integration/10_Integration_Diagnostics.ipynb) | Companion diagnostic utility; same generation as step 11 |
 | 11 | [Video-to-2D Shot Chart Prototype](integration/11_Video_to_2D_Shot_Chart_Prototype.ipynb) | Earlier integrated metric-court prototype |
-| 12 | [Reviewed Half-Court Calibration](court_registration_v2/12_Reviewed_Half_Court_Calibration.ipynb) | Later geometry/annotation review workflow |
-| 13 | [Final CourtVision Backend Walkthrough](backend/CourtVision_Backend_MVP_Walkthrough.ipynb) | Current user-facing implementation |
+| 12 | [Court Calibration and Homography Validation](court_registration/12_Court_Calibration_and_Homography_Validation.ipynb) | Later geometry/annotation review workflow |
+| 13 | [CourtVision Backend Integration Walkthrough](backend/13_CourtVision_Backend_Integration_Walkthrough.ipynb) | Current user-facing implementation |
 
 The final backend uses local YOLO person detection, manual four-corner calibration, guarded homography tracking, player association/stabilization and shot-event integration. Neither court CNN branch nor the separate learned shot-clip classifiers is claimed to be its production calibration/outcome model.
 
-## Why the folders and two filenames stay stable
+## Repository navigation and naming
 
-The twelve research notebooks were numbered **in place**. Some analytics cells use a bare `YOLO("yolo11n.pt")`, and existing guides distinguish notebook versus project working directories. Moving everything into `research_story/` would require broader execution/path changes. This index provides a single reading order while retaining those locations and the pinned weight at `analytics/yolo11n.pt`.
+The initial twelve research notebooks were numbered **in place**. The final naming refinement changes only steps 01, 12 and 13. Step 12 now lives in `court_registration/`; step 13 is the single numbered backend entrypoint. Some analytics cells use a bare `YOLO("yolo11n.pt")`, so their directory and local checkpoint remain stable. This index supplies one reading order without moving unrelated experiments.
 
-Step 13 is **BLOCKED for rename**: its working copy was already edited, its path is the current user-facing entrypoint, and historical launchers refer to it. It remains `backend/CourtVision_Backend_MVP_Walkthrough.ipynb`. The [Colab notebook](training/CourtVision_Video_Classifier_Colab.ipynb) is also **BLOCKED for rename pending ownership confirmation**. Neither file was edited by this migration.
+The earlier backend rename blocker is resolved: the prior work was committed in `91c8cab`, the current working tree was clean, and active references could be migrated. Its code, metadata and saved outputs are preserved. The [Colab notebook](training/CourtVision_Video_Classifier_Colab.ipynb) remains **BLOCKED for rename pending ownership confirmation**, with no content changes.
 
-Historical titles, execution counts, outputs, failure traces and dates inside notebooks were retained. Only required filename references changed in source cells. Saved outputs can therefore still print old notebook names; resolve those names using the [rename manifest](../docs/COURTVISION_NOTEBOOK_RENAME_MANIFEST.csv), not by rewriting provenance.
+| Folder | Reader's purpose |
+|---|---|
+| `archive/` | Canonical historical research, steps 01-05; the folder is an evidence collection, not disposable material |
+| `analytics/` | Court analytics and mapping, steps 06-07; parallel CNN alternatives, steps 08-09 |
+| `integration/` | Earlier prototype and its diagnostics, steps 10-11 |
+| `court_registration/` | Court Registration and Homography: annotation and calibration validation, step 12 |
+| `backend/` | Final integrated backend walkthrough, step 13 |
+| `training/` | Separate teammate video-classifier experiment |
 
-## 01. [Early Diagnostics and Data Preparation](archive/01_Early_Diagnostics_and_Data_Preparation.ipynb)
+The [runtime package guide](../courtvision/court_registration_v2/README.md) explains why the internal `court_registration_v2` name remains. It is a compatibility identifier, not another deployed model. See the [final naming review](../docs/COURTVISION_FINAL_NAMING_REVIEW.md) for exact paths, title decisions and validation.
+
+Historical experiment titles, execution counts, outputs, failure traces and dates remain intact. The final refinement updates only the opening display titles of steps 12-13 and two filename cross-references in step 04; executable cells are unchanged. Saved outputs can still print old names. The [rename manifest](../docs/COURTVISION_NOTEBOOK_RENAME_MANIFEST.csv) records both the initial numbering and the subsequent refinement.
+
+## 01. [Data Preparation and Model Diagnostics](archive/01_Data_Preparation_and_Model_Diagnostics.ipynb)
 
 **Role:** Diagnostic foundation; reconstructed historical material.
 
@@ -198,7 +209,7 @@ Historical titles, execution counts, outputs, failure traces and dates inside no
 
 **Chronology.** 81a2480 (2026-11-01) records synchronized integration; ec42816, 3cd542a and a2b5d0e (2026-11-02) record staged rebuilding, identity/full-range processing and separate prerequisites. Confidence: **HIGH** in the stated historical placement, not in model accuracy.
 
-## 12. [Reviewed Half-Court Calibration](court_registration_v2/12_Reviewed_Half_Court_Calibration.ipynb)
+## 12. [Court Calibration and Homography Validation](court_registration/12_Court_Calibration_and_Homography_Validation.ipynb)
 
 **Role:** Later geometry/annotation review workflow.
 
@@ -208,11 +219,11 @@ Historical titles, execution counts, outputs, failure traces and dates inside no
 
 **Limits.** A single-basket view does not prove a single-basket venue. The metric research workflow is distinct from normalized backend paint coordinates, and it does not automatically train a model or verify labels.
 
-**Connection.** Provides the annotation/validation context for the backend's explicit calibration and failure semantics. Shared v2 geometry/provenance infrastructure; do not equate the metric notebook's requirements with an assertion that the backend knows real court dimensions.
+**Connection.** Provides the annotation/validation context for the backend's explicit calibration and failure semantics. Shared Court Registration and Homography infrastructure; do not equate the metric notebook's requirements with an assertion that the backend knows real court dimensions. "Validation" describes the checks performed, not a claim that the pilot's drafts or dimensions are already verified.
 
 **Chronology.** 9357c6a (2026-11-08) and 207d735 (2026-11-09) record v2 annotation/calibration. This is later than the November 1-2 prototype, so it is placed after it. Confidence: **HIGH** in the stated historical placement, not in model accuracy.
 
-## 13. [Final CourtVision Backend Walkthrough](backend/CourtVision_Backend_MVP_Walkthrough.ipynb)
+## 13. [CourtVision Backend Integration Walkthrough](backend/13_CourtVision_Backend_Integration_Walkthrough.ipynb)
 
 **Role:** Current user-facing implementation.
 
@@ -222,9 +233,9 @@ Historical titles, execution counts, outputs, failure traces and dates inside no
 
 **Limits.** Four visible corners, suitable geometry/quality and successful tracking remain required. Failure mappings stay null; coordinates are local/unitless. Imported outcomes and synthetic demos do not establish automatic shooting accuracy.
 
-**Connection.** This is the final reading step and current tool entrypoint. Frontend/teammate consumers use the documented service and Shot Event contracts. Current implementation. Original notebook path preserved as a deliberate compatibility and in-progress-edit exception.
+**Connection.** This is the final reading step and current tool entrypoint. Frontend/teammate consumers use the documented service and Shot Event contracts. Its numbered integration title describes the implemented session, mapping and export workflow without claiming learned outcome accuracy.
 
-**Chronology.** c923401/5258faa (2026-11-11) record user-provided inference; efdb9fb/1811dbf and 2e7ef6f (2026-11-13) record player stability/multi-player behavior and Shot Event integration. The working copy was already edited at task start. Confidence: **HIGH** in the stated historical placement, not in model accuracy.
+**Chronology.** c923401/5258faa (2026-11-11) record user-provided inference; efdb9fb/1811dbf and 2e7ef6f (2026-11-13) record player stability/multi-player behavior and Shot Event integration. Its edits were preserved in the initial numbering task and were committed in `91c8cab` before the final naming refinement. Confidence: **HIGH** in the stated historical placement, not in model accuracy.
 
 ## Parallel track: learned video classifiers
 

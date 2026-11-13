@@ -1,4 +1,6 @@
-# CourtVision Backend MVP notebook walkthrough
+# CourtVision Backend Integration Walkthrough
+
+Current entrypoint: [13 — CourtVision Backend Integration Walkthrough](../notebooks/backend/13_CourtVision_Backend_Integration_Walkthrough.ipynb). The naming refinement preserves executable cells and saved outputs. Older filenames below belong to dated change records; see the [rename manifest](COURTVISION_NOTEBOOK_RENAME_MANIFEST.csv) and [naming review](COURTVISION_FINAL_NAMING_REVIEW.md).
 
 Updated 2026-11-13 (direct video opening, visible metadata/ranges, multi-player display and optional shots). The notebook uses the existing CourtVisionService, LocalYoloDetector, RegistrationTracker and player mapping functions.
 
@@ -29,7 +31,7 @@ Mode A still uses the exact reviewed IMG_3110 baseline and annotation. Mode B op
 
 ## Open in local VS Code
 
-Open `notebooks/backend/CourtVision_Backend_MVP_Walkthrough.ipynb`, select `.venv/Scripts/python.exe`, and Run All. This builds controls only; it does not select files, affirm rights, confirm calibration, start inference or train a model. No HTTP server is needed.
+Open `notebooks/backend/13_CourtVision_Backend_Integration_Walkthrough.ipynb`, select `.venv/Scripts/python.exe`, and Run All. This builds controls only; it does not select files, affirm rights, confirm calibration, start inference or train a model. No HTTP server is needed.
 
 ## Mode A: Run verified baseline
 
@@ -172,7 +174,7 @@ $env:PYTHONPATH = (Resolve-Path outputs/backend_inference_validation_deps).Path
 .venv/Scripts/python.exe -X utf8 -B -m unittest discover -s tests -p "test_backend*.py" -v
 ```
 
-The interactive source notebook contains no automatic confirmation, executed outputs or validation harness.
+Running the interactive source notebook builds controls without automatically confirming calibration or starting processing. Its saved widget outputs are preserved; they are not a substitute for running a new session.
 
 ## Remaining limits
 

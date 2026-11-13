@@ -1,4 +1,6 @@
-# CourtVision research storyline and notebook migration
+# CourtVision Research Storyline
+
+Canonical paths reflect the final naming refinement after commit `91c8cab`. The [final naming review](COURTVISION_FINAL_NAMING_REVIEW.md) records the latest changes and tests. Sections explicitly labeled "initial numbering" below retain the earlier migration evidence.
 
 Prepared 2026-11-14, Asia/Singapore. Start with the [numbered notebook guide](../notebooks/README.md). The [rename manifest](COURTVISION_NOTEBOOK_RENAME_MANIFEST.csv) records exact original/new paths, exceptions and preservation hashes. This is a presentation and reference migration; no CV algorithm, dataset, annotation, checkpoint, research gate or teammate model was changed.
 
@@ -14,7 +16,7 @@ For example, the scoring notebook spans October 15–29, while the detector audi
 
 | Reading step | Strongest historical evidence | Interpretation |
 |---|---|---|
-| 01: [Early Diagnostics and Data Preparation](../notebooks/archive/01_Early_Diagnostics_and_Data_Preparation.ipynb) | ce99324 (2026-10-29) organized this extracted notebook; 88fad2f consolidated the historical records. Its opening notes identify original diagnostics cells 0-16. This is a reading-order foundation, not proof that all its cells predate every experiment. | MEDIUM; Diagnostic foundation; reconstructed historical material. |
+| 01: [Data Preparation and Model Diagnostics](../notebooks/archive/01_Data_Preparation_and_Model_Diagnostics.ipynb) | ce99324 (2026-10-29) organized this extracted notebook; 88fad2f consolidated the historical records. Its opening notes identify original diagnostics cells 0-16. This is a reading-order foundation, not proof that all its cells predate every experiment. | MEDIUM; Diagnostic foundation; reconstructed historical material. |
 | 02: [Detection Data and Threshold Experiments](../notebooks/archive/detection/02_Detection_Data_and_Threshold_Experiments.ipynb) | 0f06168 and 912ff8d (2026-10-27) record the audit and rejected thresholds; 05a5c8c and fc601ff (2026-10-29) record adaptation evaluation. The notebook combines work from both dates. | HIGH; Detection evaluation and preprocessing; overlaps steps 03-04. |
 | 03: [YOLO Training and Adaptation](../notebooks/archive/detection/03_YOLO_Training_and_Adaptation.ipynb) | 88fad2f (2026-10-29) consolidated two previously separate training notebooks; section headings retain their original filenames. This packaging date is not a precise date for every Colab execution. | MEDIUM; Parallel model-training branch. |
 | 04: [Shot Tracking and Scoring Experiments](../notebooks/archive/scoring/04_Shot_Tracking_and_Scoring_Experiments.ipynb) | 3159697 (2026-10-15) established the reorganized shot-evaluation history; October 20 scoring commits precede October 27 practice experiments; c703c4c (2026-10-29) records expanded trajectory training. The file spans multiple stages. | HIGH; Main shot-baseline history plus parallel trajectory classifiers. |
@@ -25,14 +27,14 @@ For example, the scoring notebook spans October 15–29, while the detector audi
 | 09: [Court Keypoint CNN Experiments](../notebooks/analytics/09_Court_Keypoint_CNN_Experiments.ipynb) | 217de65 (2026-11-01) names the keypoint CNN baseline; 68a2905, 8086942 and 19913dc record outdoor preparation/review/fine-tuning. Git --follow also traces earlier analytics ancestry, which is not evidence the CNN existed on October 30. | HIGH; Parallel automatic-calibration alternative; not deployed. |
 | 10: [Integration Diagnostics](../notebooks/integration/10_Integration_Diagnostics.ipynb) | 81a2480 (2026-11-01) introduced the integration generation; ec42816 and a2b5d0e (2026-11-02) revised its diagnostic/prerequisite workflow. | HIGH; Companion diagnostic utility; same generation as step 11. |
 | 11: [Video-to-2D Shot Chart Prototype](../notebooks/integration/11_Video_to_2D_Shot_Chart_Prototype.ipynb) | 81a2480 (2026-11-01) records synchronized integration; ec42816, 3cd542a and a2b5d0e (2026-11-02) record staged rebuilding, identity/full-range processing and separate prerequisites. | HIGH; Earlier integrated metric-court prototype. |
-| 12: [Reviewed Half-Court Calibration](../notebooks/court_registration_v2/12_Reviewed_Half_Court_Calibration.ipynb) | 9357c6a (2026-11-08) and 207d735 (2026-11-09) record v2 annotation/calibration. This is later than the November 1-2 prototype, so it is placed after it. | HIGH; Later geometry/annotation review workflow. |
-| 13: [Final CourtVision Backend Walkthrough](../notebooks/backend/CourtVision_Backend_MVP_Walkthrough.ipynb) | c923401/5258faa (2026-11-11) record user-provided inference; efdb9fb/1811dbf and 2e7ef6f (2026-11-13) record player stability/multi-player behavior and Shot Event integration. The working copy was already edited at task start. | HIGH; Current user-facing implementation. |
+| 12: [Court Calibration and Homography Validation](../notebooks/court_registration/12_Court_Calibration_and_Homography_Validation.ipynb) | 9357c6a (2026-11-08) and 207d735 (2026-11-09) record v2 annotation/calibration. This is later than the November 1-2 prototype, so it is placed after it. | HIGH; Later geometry/annotation review workflow. |
+| 13: [CourtVision Backend Integration Walkthrough](../notebooks/backend/13_CourtVision_Backend_Integration_Walkthrough.ipynb) | c923401/5258faa (2026-11-11) record user-provided inference; efdb9fb/1811dbf and 2e7ef6f (2026-11-13) record player stability/multi-player behavior and Shot Event integration. Its edits were preserved in the initial numbering task and committed in 91c8cab before the final naming refinement. | HIGH; Current user-facing implementation. |
 
-The early diagnostics notebook was extracted/organized on October 29; its title identifies diagnostic content, not a claim that every cell was the first code written. The keypoint notebook's Git ancestry includes October 30 shooting analytics; commit `217de65` on November 1 is the stronger evidence for the actual keypoint-CNN stage. Consolidated training/evaluation sections retain the filenames of their earlier source notebooks rather than pretending those were one experiment.
+The data preparation/diagnostics notebook was extracted/organized on October 29; its title identifies diagnostic content, not a claim that every cell was the first code written. The keypoint notebook's Git ancestry includes October 30 shooting analytics; commit `217de65` on November 1 is the stronger evidence for the actual keypoint-CNN stage. Consolidated training/evaluation sections retain the filenames of their earlier source notebooks rather than pretending those were one experiment.
 
 ## Data preparation, detection and scoring
 
-[Early Diagnostics and Data Preparation](../notebooks/archive/01_Early_Diagnostics_and_Data_Preparation.ipynb) documents feature inspection, synthetic trajectory smoke tests, frame extraction and grouped detector preparation. The current copy has no saved outputs, so it establishes methods rather than a measured score. Synthetic MLP/CNN success must not be reported as real basketball classification accuracy.
+[Data Preparation and Model Diagnostics](../notebooks/archive/01_Data_Preparation_and_Model_Diagnostics.ipynb) documents feature inspection, synthetic trajectory smoke tests, frame extraction and grouped detector preparation. The current copy has no saved outputs, so it establishes methods rather than a measured score. Synthetic MLP/CNN success must not be reported as real basketball classification accuracy.
 
 [Detection Data and Threshold Experiments](../notebooks/archive/detection/02_Detection_Data_and_Threshold_Experiments.ipynb) supplies concrete preparation evidence: 44 audit images selected independently of model predictions, manually reviewed labels, and 60 extra training images packaged with the original 145 training/40 validation split. Its saved comparisons make an important distinction: cleaner frame-level detections do not necessarily produce more correct complete shot outcomes. Cell 7 records 26/44 correct at ball threshold 0.10 and 19/44 at 0.50. Those results supported rejecting that threshold change for the historical candidate.
 
@@ -60,11 +62,11 @@ The early diagnostics notebook was extracted/organized on October 29; its title 
 
 The fifteen-stage prototype connects selection, detection, bottom-center foot estimates, independent geometry checks, bidirectional LK/RANSAC alignment, persistent identities, shot association and synchronized exports. Automatic outcomes and manually reviewed outcomes stay separate. The canonical saved run selects 3378 frames and records person detections on 3376; it then stops at Q9 because reviewed court coverage is missing. That preserved failure shows stage gating. Earlier completed validations are separate records in [stage prerequisite validation](stage_prerequisites_validation.md), [video management](video_file_management.md) and [integration instructions](../notebooks/integration/README.md); this migration did not rerun them.
 
-[Reviewed Half-Court Calibration](../notebooks/court_registration_v2/12_Reviewed_Half_Court_Calibration.ipynb) formalizes source identity, draft/review status, physical-end/side anchors, unknown venue dimensions and independent geometry checks. Its source refuses unsupported metric calibration and never fills hidden landmarks or unverified dimensions with defaults. Executed copies under `outputs/court_registration_v2/half_court/` preserve the validation context; the canonical notebook itself has no saved outputs. This metric research workflow is distinct from the backend's unitless paint coordinate mapping, although both depend on the v2 geometry/provenance infrastructure.
+[Court Calibration and Homography Validation](../notebooks/court_registration/12_Court_Calibration_and_Homography_Validation.ipynb) formalizes source identity, draft/review status, physical-end/side anchors, unknown venue dimensions and independent geometry checks. Its source refuses unsupported metric calibration and never fills hidden landmarks or unverified dimensions with defaults. Executed copies under `outputs/court_registration_v2/half_court/` preserve the validation context; the canonical notebook itself has no saved outputs. This metric research workflow is distinct from the backend's unitless paint coordinate mapping, although both depend on the Court Registration and Homography infrastructure. The title describes a validation workflow, not a successfully certified pilot: drafts and unknown dimensions remain blockers.
 
 ## Current implementation and what powers it
 
-[Final CourtVision Backend Walkthrough](../notebooks/backend/CourtVision_Backend_MVP_Walkthrough.ipynb) is the current user-facing notebook. Its filename stays unchanged because it was already edited and is an established entrypoint. There is no renamed duplicate final notebook. Mode A retains the reviewed IMG_3110 baseline. Mode B admits ordinary new inference videos without adding them to the historical research whitelist, retains protected-source checks, starts with empty corners and requires explicit calibration confirmation. The later UI does not fabricate a rights attestation when no checkbox was supplied.
+[CourtVision Backend Integration Walkthrough](../notebooks/backend/13_CourtVision_Backend_Integration_Walkthrough.ipynb) is the single current user-facing notebook, now numbered as step 13. Its earlier edited state was preserved and subsequently committed; the final refinement safely migrated current references while preserving all code and saved outputs. Mode A retains the reviewed IMG_3110 baseline. Mode B admits ordinary new inference videos without adding them to the historical research whitelist, retains protected-source checks, starts with empty corners and requires explicit calibration confirmation. The later UI does not fabricate a rights attestation when no checkbox was supplied.
 
 | Responsibility | Existing modules, unchanged except the noted help-path string |
 |---|---|
@@ -80,6 +82,8 @@ The fifteen-stage prototype connects selection, detection, bottom-center foot es
 
 The [Frontend API](COURTVISION_FRONTEND_API.md), [Shot Event integration contract](COURTVISION_SHOT_EVENT_INTEGRATION.md) and [walkthrough guide](COURTVISION_BACKEND_NOTEBOOK_WALKTHROUGH.md) remain current integration references. Existing 1.0 provider compatibility and the 1.1 import layer are not duplicate models. A teammate outcome import is an integration capability, not proof that a learned classifier has replaced the existing automatic baseline.
 
+**Court Registration and Homography** is the user-facing name. The internal `courtvision/court_registration_v2/` package remains unchanged: research bundle locks record its source paths and hashes, historical tools import it, and the same namespace contains experimental annotation/learning modules. A cosmetic package move would need a separate compatibility migration. The [package guide](../courtvision/court_registration_v2/README.md) identifies the active geometry/tracker modules and the separate research code. Dataset, output, phase and schema names retain their scientific meaning.
+
 The backend preserves raw versus stabilized values, failure-null mappings, explicit reinitialization and unitless local coordinates. Four visible corners, suitable camera geometry/video quality and validated tracking remain prerequisites. Identity association can be ambiguous; foot estimates are affected by jumping/occlusion. UNKNOWN outcomes and unmapped events remain in output accounting. A full-court chart is a display template, not evidence that a single calibrated view accurately covers both baskets. The HTTP adapter remains a local single-worker prototype.
 
 ## Separate teammate/model track
@@ -88,11 +92,11 @@ The backend preserves raw versus stabilized values, failure-null mappings, expli
 
 ## Migration choices and exact mapping
 
-Twelve notebooks were renamed in their existing directories. This retains relative weight lookup and working-directory assumptions without rewriting experimental code. A single index is safer than moving them all to `research_story/` or creating parallel final copies. Notebook cell titles stay historical; filenames/navigation provide the new presentation labels.
+The initial numbering renamed twelve notebooks in place. This refinement changes three canonical paths: step 01 gets a purpose-based diagnostic title; step 12 moves to `notebooks/court_registration/` with a calibration/validation title; step 13 becomes the numbered backend integration walkthrough. Other locations retain their working-directory and checkpoint assumptions. Only two opening display headings and two Markdown filename references change inside notebooks; executable cells, saved outputs and historical experiment narratives are preserved.
 
 | Step | Original path | Current path | Status |
 |---|---|---|---|
-| 01 | `notebooks/archive/CourtVision_Early_Diagnostics.ipynb` | [notebooks/archive/01_Early_Diagnostics_and_Data_Preparation.ipynb](../notebooks/archive/01_Early_Diagnostics_and_Data_Preparation.ipynb) | Renamed in place |
+| 01 | `notebooks/archive/CourtVision_Early_Diagnostics.ipynb` | [notebooks/archive/01_Data_Preparation_and_Model_Diagnostics.ipynb](../notebooks/archive/01_Data_Preparation_and_Model_Diagnostics.ipynb) | Renamed in place |
 | 02 | `notebooks/archive/detection/CourtVision_Detection_Data_Experiments.ipynb` | [notebooks/archive/detection/02_Detection_Data_and_Threshold_Experiments.ipynb](../notebooks/archive/detection/02_Detection_Data_and_Threshold_Experiments.ipynb) | Renamed in place |
 | 03 | `notebooks/archive/detection/CourtVision_YOLO_Training_History.ipynb` | [notebooks/archive/detection/03_YOLO_Training_and_Adaptation.ipynb](../notebooks/archive/detection/03_YOLO_Training_and_Adaptation.ipynb) | Renamed in place |
 | 04 | `notebooks/archive/scoring/CourtVision_Scoring_Tracking_Experiments.ipynb` | [notebooks/archive/scoring/04_Shot_Tracking_and_Scoring_Experiments.ipynb](../notebooks/archive/scoring/04_Shot_Tracking_and_Scoring_Experiments.ipynb) | Renamed in place |
@@ -103,15 +107,19 @@ Twelve notebooks were renamed in their existing directories. This retains relati
 | 09 | `notebooks/analytics/CourtVision_Court_Keypoint_Detection.ipynb` | [notebooks/analytics/09_Court_Keypoint_CNN_Experiments.ipynb](../notebooks/analytics/09_Court_Keypoint_CNN_Experiments.ipynb) | Renamed in place |
 | 10 | `notebooks/integration/CourtVision_Integration_Diagnostics.ipynb` | [notebooks/integration/10_Integration_Diagnostics.ipynb](../notebooks/integration/10_Integration_Diagnostics.ipynb) | Renamed in place |
 | 11 | `notebooks/integration/CourtVision_Video_to_2D_Shot_Chart.ipynb` | [notebooks/integration/11_Video_to_2D_Shot_Chart_Prototype.ipynb](../notebooks/integration/11_Video_to_2D_Shot_Chart_Prototype.ipynb) | Renamed in place |
-| 12 | `notebooks/court_registration_v2/01_ground_truth_calibration.ipynb` | [notebooks/court_registration_v2/12_Reviewed_Half_Court_Calibration.ipynb](../notebooks/court_registration_v2/12_Reviewed_Half_Court_Calibration.ipynb) | Renamed in place |
-| 13 | `notebooks/backend/CourtVision_Backend_MVP_Walkthrough.ipynb` | [notebooks/backend/CourtVision_Backend_MVP_Walkthrough.ipynb](../notebooks/backend/CourtVision_Backend_MVP_Walkthrough.ipynb) | BLOCKED for rename; retained |
+| 12 | `notebooks/court_registration_v2/01_ground_truth_calibration.ipynb` | [notebooks/court_registration/12_Court_Calibration_and_Homography_Validation.ipynb](../notebooks/court_registration/12_Court_Calibration_and_Homography_Validation.ipynb) | Renamed and moved |
+| 13 | `notebooks/backend/CourtVision_Backend_MVP_Walkthrough.ipynb` | [notebooks/backend/13_CourtVision_Backend_Integration_Walkthrough.ipynb](../notebooks/backend/13_CourtVision_Backend_Integration_Walkthrough.ipynb) | Renamed in place; previous blocker resolved |
 | Parallel | `notebooks/training/CourtVision_Video_Classifier_Colab.ipynb` | [notebooks/training/CourtVision_Video_Classifier_Colab.ipynb](../notebooks/training/CourtVision_Video_Classifier_Colab.ipynb) | BLOCKED for rename; retained |
 
-`git mv` was attempted after path/hash checks but the sandbox denied writing `.git/index.lock`. Native PowerShell `Move-Item -LiteralPath` then performed the twelve verified in-place renames after resolving both endpoints inside the workspace. No files were deleted and nothing was staged, committed or pushed. Git currently represents unstaged moves as missing old paths plus untracked new paths; the manifest and hashes provide the explicit pairing. Git can recognize the renames when the user later stages the work.
+The CSV manifest retains original pre-numbering paths and maps them to the current canonical files. Its `prior_*` and `refinement_*` columns preserve the intermediate paths, previous status/hash and final-refinement evidence. The separate cleanup audit and inventory remain unchanged historical snapshots.
+
+### Initial numbering evidence (before the final naming refinement)
+
+In the earlier task, `git mv` was attempted after path/hash checks but the sandbox denied writing `.git/index.lock`. Native PowerShell `Move-Item -LiteralPath` performed the twelve verified in-place renames. That task did not stage, commit or push. Those changes were subsequently committed as `91c8cab` before this refinement began; the following counts describe that earlier task, not the current Git diff.
 
 Seven renamed notebooks are byte-identical. Five needed filename changes in eleven source cells: step 03 cell 12; step 04 cells 1, 4, 5, 26, 31, 53, 82; step 06 cell 35; step 07 cell 0; step 10 cell 0. Indices are zero-based. A source-field-only JSON patch preserved original serialization elsewhere, and a deep comparison verified that no output, execution count, cell metadata, notebook metadata, figure payload or non-reference source content changed. The manifest stores before/after byte hashes and a hash of the notebook JSON with cell source fields removed.
 
-### Reference updates
+### Initial numbering reference updates
 
 Current navigation was updated in root README, `notebooks/integration/README.md`, `docs/court_landmark_annotation.md`, `docs/video_file_management.md` and `docs/court_registration_v2/ANNOTATION_SCHEMA.md`. The dated video-management/stage-prerequisite reports explicitly retain their historical changed-file lists and now point to the migration map. Historical audit files, output logs/manifests, source snapshots and validation notebooks were not rewritten.
 
@@ -142,7 +150,7 @@ No current Python notebook target is intended to retain a missing renamed path. 
 - Historical notebooks retain `C:/Users/zisty/Documents/JX/deeplearning`, old video/weight locations, external downloads and original-session dependencies. Portability repairs would be a separate task, not a reason to change recorded results.
 - `tools/court_registration_v2/check_phase1.py` has an existing phase-specific `NON-METRIC diagnostic only` output assertion that is not emitted by the later half-court notebook. Its target path was migrated, but its historical real-image/GUI checks were not run or rewritten. `check_half_court.py` also assumes a restricted phase-specific Git diff and existing protected-file snapshot. The focused builder test below avoids these unrelated historical assumptions and does not execute notebook cells.
 
-## Verification
+## Initial numbering verification (historical)
 
 **Result: 74 focused tests passed (6.450 seconds reported by unittest), with zero failures or skips.** This includes five new navigation/builder/import tests and existing video-path, staged workflow, calibration-state, frame-range and court-geometry/persistence regressions.
 
@@ -165,7 +173,7 @@ Checks completed:
 
 The existing workflow tests execute selected prototype cells only against controlled synthetic fixtures. Tests otherwise use generated videos/mocks and, for one persistence check, the existing saved Court A calibration. No protected video was accessed, no full research notebook or training experiment was run, and no real-video end-to-end baseline was rerun. The scope of this validation is migration integrity and affected software behavior, not renewed model-accuracy measurement.
 
-### Git status and change summary
+### Initial numbering Git status and change summary (historical)
 
 Twelve verified filesystem renames are unstaged: Git status shows twelve old paths as D and twelve new paths as ?? because the real index is read-only. Content is present at every new path; these are not discarded notebooks. Sixteen existing reference/navigation files have 48 inserted and 33 removed text lines in the scoped Git diff. Four files were added for this task: notebooks/README.md, docs/COURTVISION_RESEARCH_STORYLINE.md, docs/COURTVISION_NOTEBOOK_RENAME_MANIFEST.csv and tests/test_notebook_story.py.
 

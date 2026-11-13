@@ -24,7 +24,7 @@ from courtvision.court_registration_v2.suggestions import mask_vertices
 OUT=ROOT/'outputs/court_registration_v2/phase1'
 
 def notebook_checks():
-    notebook=ROOT/'notebooks/court_registration_v2/12_Reviewed_Half_Court_Calibration.ipynb'
+    notebook=ROOT/'notebooks/court_registration/12_Court_Calibration_and_Homography_Validation.ipynb'
     reports=[]
     for name,working in [('project_root',ROOT),('notebook_directory',notebook.parent)]:
         nb=nbformat.read(notebook,as_version=4);nbformat.validate(nb)

@@ -21,7 +21,7 @@ def main():
     (OUT/'tests.txt').write_text(stream.getvalue(),encoding='utf-8')
     if not tests.wasSuccessful():raise AssertionError(stream.getvalue())
     print('Tests passed:',tests.testsRun,flush=True)
-    notebook=ROOT/'notebooks/court_registration_v2/12_Reviewed_Half_Court_Calibration.ipynb'
+    notebook=ROOT/'notebooks/court_registration/12_Court_Calibration_and_Homography_Validation.ipynb'
     checks=[]
     for name,working in [('project_root',ROOT),('notebook_directory',notebook.parent)]:
         nb=nbformat.read(notebook,as_version=4);nbformat.validate(nb)
@@ -42,7 +42,7 @@ def main():
     assert not changed,changed
     modifications=subprocess.check_output(['git','diff','--name-only'],cwd=ROOT,text=True).splitlines()
     allowed=('courtvision/court_registration_v2/','docs/court_registration_v2/',
-             'notebooks/court_registration_v2/12_Reviewed_Half_Court_Calibration.ipynb','tools/court_registration_v2/','tests/court_registration_v2/')
+             'notebooks/court_registration/12_Court_Calibration_and_Homography_Validation.ipynb','tools/court_registration_v2/','tests/court_registration_v2/')
     assert all(p.startswith(allowed) for p in modifications),modifications
     write_json(OUT/'verification.json',dict(tests_passed=tests.testsRun,notebooks=checks,
         protected_file_count=len(protected),protected_files_changed=changed,modified_tracked_files=modifications,

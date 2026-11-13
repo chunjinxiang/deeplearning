@@ -1,11 +1,12 @@
 """Notebook navigation/build contracts; no research notebook or media execution."""
-from contextlib import redirect_stdout
+from contextlib import chdir, redirect_stdout
 import ast
 import csv
 import io
 import json
 from pathlib import Path
 import re
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -35,17 +36,21 @@ class NotebookStoryTests(unittest.TestCase):
             with self.subTest(path=row["new_path"]):
                 target = ROOT / row["new_path"]
                 self.assertTrue(target.is_file())
-                if row["rename_status"] == "RENAMED_IN_PLACE":
+                if row["rename_status"] in {"RENAMED_IN_PLACE", "RENAMED_AND_MOVED"}:
                     self.assertFalse((ROOT / row["original_path"]).exists())
-                    self.assertEqual(Path(row["original_path"]).parent, Path(row["new_path"]).parent)
+                    if row["rename_status"] == "RENAMED_IN_PLACE":
+                        self.assertEqual(Path(row["original_path"]).parent, Path(row["new_path"]).parent)
                     self.assertTrue(target.name.startswith(row["sequence_number"] + "_"))
                 else:
                     self.assertEqual(row["rename_status"], "BLOCKED")
                     self.assertEqual(row["original_path"], row["new_path"])
-        self.assertEqual(self.numbered["13"]["new_path"], "notebooks/backend/CourtVision_Backend_MVP_Walkthrough.ipynb")
+        self.assertEqual(Path(self.numbered["12"]["new_path"]).parent, Path("notebooks/court_registration"))
+        self.assertEqual(self.numbered["13"]["new_path"], "notebooks/backend/13_CourtVision_Backend_Integration_Walkthrough.ipynb")
 
     def test_current_navigation_notebook_links_resolve(self):
-        for name in ("README.md", "notebooks/README.md", "docs/COURTVISION_RESEARCH_STORYLINE.md"):
+        for name in ("README.md", "notebooks/README.md", "notebooks/integration/README.md",
+                     "docs/README.md", "docs/COURTVISION_RESEARCH_STORYLINE.md",
+                     "docs/COURTVISION_FINAL_NAMING_REVIEW.md", "courtvision/court_registration_v2/README.md"):
             path = ROOT / name
             targets = re.findall(r"\]\(([^)]+\.ipynb(?:#[^)]*)?)\)", path.read_text(encoding="utf-8"))
             self.assertTrue(targets, name)
@@ -97,6 +102,42 @@ class NotebookStoryTests(unittest.TestCase):
         self.assertTrue(callable(LocalYoloDetector))
         self.assertTrue(callable(RegistrationTracker))
         self.assertTrue(run_backend_demo.ANCHOR.is_file())
+
+    def test_renamed_walkthrough_initializes_from_both_working_directories(self):
+        """Execute the actual controls; fail on accidental media/model/session startup."""
+        from courtvision.backend.service import CourtVisionService
+        import cv2
+        import torch
+
+        target = ROOT / self.numbered["13"]["new_path"]
+        notebook = nbformat.read(target, as_version=4)
+        previous_cv_threads, previous_torch_threads = cv2.getNumThreads(), torch.get_num_threads()
+        try:
+            for directory in (ROOT, target.parent):
+                with self.subTest(directory=directory), chdir(directory), \
+                     patch("sys.path", list(sys.path)), \
+                     patch("IPython.display.display"), redirect_stdout(io.StringIO()), \
+                     patch("cv2.VideoCapture", side_effect=AssertionError("No video on startup")) as decoder, \
+                     patch("courtvision.backend.detection.LocalYoloDetector", side_effect=AssertionError("No model on startup")) as detector, \
+                     patch.object(CourtVisionService, "create_session", side_effect=AssertionError("No session on startup")) as session:
+                    scope = {}
+                    for index, cell in enumerate(notebook.cells):
+                        if cell.cell_type == "code":
+                            exec(compile(cell.source, str(target) + f":cell{index}", "exec"), scope)
+                    self.assertEqual(scope["ROOT"], ROOT)
+                    self.assertIsNone(scope["work"])
+                    self.assertEqual(scope["mode"].value, "A")
+                    scope["mode"].value = "B"
+                    self.assertIsNone(scope["chosen_video"])
+                    self.assertIsNone(scope["work"])
+                    self.assertEqual(scope["ui_errors"], [])
+                    decoder.assert_not_called()
+                    detector.assert_not_called()
+                    session.assert_not_called()
+                    scope["cleanup"]()
+        finally:
+            cv2.setNumThreads(previous_cv_threads)
+            torch.set_num_threads(previous_torch_threads)
 
 
 if __name__ == "__main__":

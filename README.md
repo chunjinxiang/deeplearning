@@ -1,12 +1,27 @@
 # CourtVision
 
-Basketball shooting analytics for AAI3001 Computer Vision and Deep Learning. The current user-facing workflow is the **CourtVision Backend MVP Walkthrough**. The repository also preserves geometric scoring research, court-model alternatives and a separate learned video-classifier training track.
+Basketball shooting analytics for AAI3001 Computer Vision and Deep Learning. The current user-facing workflow is the **CourtVision Backend Integration Walkthrough**. The repository also preserves geometric scoring research, court-model alternatives and a separate learned video-classifier training track.
 
 ## Start here
 
-Read the [numbered notebook journey](notebooks/README.md) for the development story, or open the [current backend walkthrough](notebooks/backend/CourtVision_Backend_MVP_Walkthrough.ipynb) to use the tool. The walkthrough supports the reviewed Mode A baseline and Mode B user-provided video, manual calibration, player mapping and shot-event integration. See the [walkthrough instructions](docs/COURTVISION_BACKEND_NOTEBOOK_WALKTHROUGH.md).
+Read the [numbered notebook journey](notebooks/README.md) for the development story, or open the [current backend walkthrough](notebooks/backend/13_CourtVision_Backend_Integration_Walkthrough.ipynb) to use the tool. The walkthrough supports the reviewed Mode A baseline and Mode B user-provided video, manual calibration, player mapping and shot-event integration. See the [walkthrough instructions](docs/COURTVISION_BACKEND_NOTEBOOK_WALKTHROUGH.md).
 
 The [research storyline](docs/COURTVISION_RESEARCH_STORYLINE.md) separates recorded chronology from presentation order. The [rename manifest](docs/COURTVISION_NOTEBOOK_RENAME_MANIFEST.csv) maps historical notebook names to current paths. Research notebooks retain outputs and may contain training or historical migration cells: do not Run All to read the story.
+
+Use the [documentation index](docs/README.md) for setup, API contracts and research records. The [final naming review](docs/COURTVISION_FINAL_NAMING_REVIEW.md) explains the canonical names and preserved historical identifiers.
+
+### What runs the integrated backend
+
+| Function | Current implementation |
+|---|---|
+| Notebook controls and frame ranges | `tools/backend_walkthrough.py`, `tools/backend_range_controls.py`, `tools/calibration_picker.py` |
+| Sessions, processing and HTTP API | `courtvision/backend/service.py`, `processor.py`, `http_api.py` |
+| Local YOLO person detection | `courtvision/backend/detection.py` |
+| Court Registration and Homography | [Package guide](courtvision/court_registration_v2/README.md): `core.py`, `video_tracking.py`, `workflow_policy.py` |
+| Player identity and temporal stabilization | `courtvision/player_identity.py`, `courtvision/backend/temporal.py` |
+| Shot Event import, chart and video export | `courtvision/backend/shot_events.py`, `shot_chart_rendering.py`, `rendering.py`, `playback.py` |
+
+The internal `court_registration_v2` import path is retained for compatibility with research bundles and historical tools. It is an implementation identifier, not a second final model. The final backend uses manual calibration and guarded homography tracking; the court CNN experiments remain parallel alternatives. Shot Event import supports teammate integration without claiming a validated learned Made/Missed model is deployed.
 
 For court landmark dataset preparation, launch the standalone desktop annotator with `.\.venv\Scripts\python.exe tools\annotate_court_landmarks.py`. See [the annotation guide and asset audit](docs/court_landmark_annotation.md) for mouse controls, source provenance, frame extraction and partial/uncertain labels. It does not run training or alter the integration pipeline.
 
@@ -47,20 +62,21 @@ Completed feature batches and model runs are saved to Drive. After reconnecting,
 |---|---|---|
 | `notebooks/README.md` | Ordered research navigation | Start here for steps 01-13 and the parallel training track |
 | `notebooks/backend/` | Current user-facing backend walkthrough, reading step 13 | Run the controls, then explicitly choose, calibrate and process |
-| `notebooks/analytics/`, `notebooks/integration/`, `notebooks/court_registration_v2/` | Numbered court research, integration and calibration | Read in index order; preserve each workflow's prerequisites |
+| `notebooks/analytics/`, `notebooks/integration/`, `notebooks/court_registration/` | Numbered court research, earlier integration and calibration validation | Read in index order; preserve each workflow's prerequisites |
 | `notebooks/training/` | Separate Colab notebook | Coordinate with its owner before training or reserved evaluation |
-| `notebooks/archive/` | Completed and earlier experiments | Reference only; do not Run All |
+| `notebooks/archive/` | Canonical historical research, steps 01-05 | Read saved experiment evidence; do not Run All |
 | `courtvision/` | Reusable models and pipeline modules | Keep; several are needed by historical comparisons |
 | `scripts/` | Helpers called by the notebook and maintenance tools | Keep; see the short guide below |
 | `configs/` | Current settings and frozen historical configurations | Change only the setting for the intended experiment |
 | `data/` | Own annotations, curated datasets and manifests | Keep; preserve session separation |
-| `videos/`, `best.pt`, `best_custom.pt` | Original footage and detector weights | Keep in place for reproducibility |
+| `data/videos/`, `models/`, `notebooks/analytics/yolo11n.pt` | Local footage, research checkpoints and the backend's pinned person detector | Preserve source/weight locations; Mode B also accepts authorized files outside the project |
 | `outputs/` | Results, predictions, feature caches and upload packages | Keep; many experiments reuse these paths |
 | `.cache/`, `.venv/`, `.venv-video/` | Downloads and local Python environments | No manual editing; excluded from Git |
 | `tests/` | Software checks | Run after code changes |
 | `shotannotation.py` | Manual shot annotation tool | Use when labelling new footage |
 | `misc/` | Assignment brief and project diagram | Reference requirements here |
-| `archives/`, `docs/` | Historical documentation and supporting notes | Reference only |
+| `docs/` | Current guides, API contracts and dated research reports | Start at [the documentation index](docs/README.md) |
+| `archives/` | Historical documentation and recovery evidence | Preserve original context and paths |
 
 ### Scripts: you do not need to run all of them
 
@@ -91,7 +107,7 @@ All existing code cells, execution counts and saved outputs are preserved. Archi
 | [Detection/data experiments](notebooks/archive/detection/02_Detection_Data_and_Threshold_Experiments.ipynb) | Detector audits and dataset development |
 | [Geometric evaluation history](notebooks/archive/scoring/05_Geometric_Scoring_Evaluation.ipynb) | Old cached candidate and later held-out evaluation in separate sections |
 | [Scoring/tracking experiments](notebooks/archive/scoring/04_Shot_Tracking_and_Scoring_Experiments.ipynb) | Detailed chronological development record |
-| [Early diagnostics](notebooks/archive/01_Early_Diagnostics_and_Data_Preparation.ipynb) | Earlier debugging and synthetic experiments |
+| [Data preparation and model diagnostics](notebooks/archive/01_Data_Preparation_and_Model_Diagnostics.ipynb) | Input inspection, synthetic diagnostics and detector data preparation |
 
 `CourtVision_Cleaned_Local.ipynb` was previously reorganised into the historical experiment notebooks. Its scoring/tracking work is now [here](notebooks/archive/scoring/04_Shot_Tracking_and_Scoring_Experiments.ipynb). The old `CourtVision_Current_Candidate.ipynb` is now a section of the geometric evaluation history, not an active model.
 
