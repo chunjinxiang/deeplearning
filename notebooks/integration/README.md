@@ -1,6 +1,8 @@
 # CourtVision: cell-by-cell computer vision demo
 
-Open `CourtVision_Video_to_2D_Shot_Chart.ipynb` and run its 15 numbered Python cells. There are no dashboard widgets, browser viewer, upload controls or session objects. The MP4 uses ordinary `IPython.display.Video` playback.
+This is the earlier integration prototype (reading steps 10-11). See the [numbered research journey](../README.md) and [current backend walkthrough](../backend/CourtVision_Backend_MVP_Walkthrough.ipynb) for step 13.
+
+Open `11_Video_to_2D_Shot_Chart_Prototype.ipynb` and run its 15 numbered Python cells. There are no dashboard widgets, browser viewer, upload controls or session objects. The MP4 uses ordinary `IPython.display.Video` playback.
 
 ## Run in VS Code
 
@@ -67,9 +69,9 @@ Each export goes to a new directory under `outputs/integration/notebook_exports/
 
 Removed `courtvision/demo_ui.py`, `integration_ui.py`, `demo_viewer.html` and the old mixed `demo_viewer.py`. Its useful rendering/provenance logic moved to `video_rendering.py`, and player observations/projection moved to `player_mapping.py`. Verified prediction discovery moved to `shot_chart.py`. `camera_alignment.py` adds independent geometry diagnostics and cache access while retaining the existing dynamic alignment algorithm. UI-only tests and the direct ipywidgets requirement were removed; backend rendering, cache, review-provenance and scoring tests remain.
 
-The original `CourtVision_Shooting_Analytics.ipynb` and `court_utils.py` supply the court drawing, CVAT/manual calibration concepts, A/B/C/D perspective transform and bottom-center player mapping. No file named `CourtVision_Shooting_Analytics_Cleaned.ipynb` exists in this checkout. The original analytics notebooks, datasets, test videos, annotations, model checkpoints, existing calibration files and previous outputs are preserved. Teammate ball tracking, detection/scoring rules and configuration files are unchanged.
+The original `06_Shooting_Analytics_and_Court_Calibration.ipynb` and `court_utils.py` supply the court drawing, CVAT/manual calibration concepts, A/B/C/D perspective transform and bottom-center player mapping. No file named `CourtVision_Shooting_Analytics_Cleaned.ipynb` exists in this checkout. The original analytics notebooks, datasets, test videos, annotations, model checkpoints, existing calibration files and previous outputs are preserved. Teammate ball tracking, detection/scoring rules and configuration files are unchanged.
 
-`CourtVision_Integration_Diagnostics.ipynb` now contains ordinary Python diagnostics for saved team outputs, source Frame 54 and camera alignment. It is separate from the 15-step final demo.
+`10_Integration_Diagnostics.ipynb` now contains ordinary Python diagnostics for saved team outputs, source Frame 54 and camera alignment. It is separate from the 15-step integration prototype.
 
 ## Validation evidence
 

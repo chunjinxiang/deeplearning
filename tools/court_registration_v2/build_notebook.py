@@ -157,7 +157,7 @@ def main():
     No model training or automatic calibration follows this step.''')
     nb=nbf.v4.new_notebook(cells=cells,metadata=dict(kernelspec=dict(display_name='Python (CourtVision .venv)',language='python',name='python3'),language_info=dict(name='python',version='3')))
     for i,c in enumerate(nb.cells):c['id']=f'court-registration-v2-{i:02d}'
-    destination=ROOT/'notebooks/court_registration_v2/01_ground_truth_calibration.ipynb'
+    destination=ROOT/'notebooks/court_registration_v2/12_Reviewed_Half_Court_Calibration.ipynb'
     text=nbf.writes(nb)+'\n'
     if destination.exists() and destination.read_text(encoding='utf-8')!=text and '--update-generated' not in sys.argv:
         raise ValueError('Refusing to overwrite an edited notebook. --update-generated rebuilds this v2 notebook only.')

@@ -306,7 +306,7 @@ def load_calibration(matrix_path):
         if not path.is_file():
             raise FileNotFoundError(
                 f"Calibration file missing: {path}. Complete manual calibration "
-                "in notebooks/analytics/CourtVision_Shooting_Analytics.ipynb, "
+                "in notebooks/analytics/06_Shooting_Analytics_and_Court_Calibration.ipynb, "
                 "then run its 'Save calibration for reuse' cell to create both "
                 "the .npy matrix and .json metadata before running tracking."
             )

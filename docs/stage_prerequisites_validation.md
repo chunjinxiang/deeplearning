@@ -1,5 +1,7 @@
 # Stage-specific reference prerequisites
 
+Notebook navigation was updated on 2026-11-14. Historical changed-file lists and validation paths below retain their original names; use the [rename manifest](COURTVISION_NOTEBOOK_RENAME_MANIFEST.csv) and [numbered index](../notebooks/README.md) for current canonical paths.
+
 Validated on 2026-11-02 using the actual local `video_test_5.mp4` and the existing IMG_3111 regression. The main notebook retains its 32 cells and 15 numbered steps. The selected `VIDEO_NAME = "video_test_5.mp4"` and `MAX_TEST_FRAMES=None` were preserved.
 
 ## Fix and first-time workflow

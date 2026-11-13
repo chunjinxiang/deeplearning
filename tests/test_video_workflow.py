@@ -156,7 +156,7 @@ class WorkflowTests(unittest.TestCase):
         workflow.require_alignments(rows,20,[cal])
 
     def notebook_source(self,number):
-        path = Path(__file__).resolve().parents[1]/'notebooks/integration/CourtVision_Video_to_2D_Shot_Chart.ipynb'
+        path = Path(__file__).resolve().parents[1]/'notebooks/integration/11_Video_to_2D_Shot_Chart_Prototype.ipynb'
         return ''.join(json.loads(path.read_text(encoding='utf-8'))['cells'][number*2]['source'])
 
     def test_q4_q5_execute_without_any_reference_inputs(self):

@@ -629,7 +629,7 @@ def main():
     root = project_path('.')
     protected = [p for p in dataset.root.rglob('*') if p.is_file()]
     protected += list((root/'courtvision').glob('*.py'))
-    protected += [root/'notebooks/integration/CourtVision_Video_to_2D_Shot_Chart.ipynb']
+    protected += [root/'notebooks/integration/11_Video_to_2D_Shot_Chart_Prototype.ipynb']
     protected += [project_path(args.external)]
     before = {str(p.relative_to(root)):digest_file(p) for p in protected}
     write_json(output/'input_hashes.json',before)

@@ -1,9 +1,11 @@
 # Video file management
 
+Notebook navigation was updated on 2026-11-14. Historical changed-file lists and validation paths below retain their original names; use the [rename manifest](COURTVISION_NOTEBOOK_RENAME_MANIFEST.csv) and [numbered index](../notebooks/README.md) for current canonical paths.
+
 ## Add and select a video
 
 1. Copy your basketball video into **`data/videos/`** inside this checkout. Keep a distinct filename for each recording.
-2. Open `notebooks/integration/CourtVision_Video_to_2D_Shot_Chart.ipynb` and run Q1.
+2. Open `notebooks/integration/11_Video_to_2D_Shot_Chart_Prototype.ipynb` and run Q1.
 3. In Q2, set **only the filename**:
 
    ```python
@@ -58,7 +60,7 @@ The audit covered Python modules, scripts, notebook code cells, configurations a
 The following were deliberately preserved:
 
 - `notebooks/archive/**`: historical experiments, their old paths and saved outputs are evidence, not the new-video entry point.
-- `CourtVision_Shooting_Analytics.ipynb` and the original IMG_3110 teaching section of `CourtVision_Player_Court_Tracking.ipynb`: specific calibration-image/annotation examples tied to `data/court_mapping`, not interchangeable new-video runs. The latter's general MVP3 section now rejects old calibration metadata lacking content identity and directs the user to recalibrate.
+- `06_Shooting_Analytics_and_Court_Calibration.ipynb` and the original IMG_3110 teaching section of `07_Player_to_Court_Mapping.ipynb`: specific calibration-image/annotation examples tied to `data/court_mapping`, not interchangeable new-video runs. The latter's general MVP3 section now rejects old calibration metadata lacking content identity and directs the user to recalibrate.
 - Basketball51/Colab training manifests, dataset preparation/validation scripts and `video_classifier.py`: explicit curated dataset paths remain unchanged. No dataset was moved into `data/videos/`.
 - `scripts/verify_hoop_recovery.py`: replays fingerprinted historical runs from their saved metadata; it must not substitute a similarly named new recording.
 - Existing saved references, review labels, prediction caches and historical validation reports: no paths or fingerprints were rewritten.

@@ -30,7 +30,7 @@ def main():
 <p>8 November 2026. Foundation and annotation workflow only. No model training, learned inference, source reorganization, integration changes, commits or pushes.</p>
 <div class="note"><b>Implemented and checked.</b> The notebook, semantic schema, local desktop annotator, template catalogue, classical-CV suggestions and reference-only dataset queue are ready. Real metric registration still requires a human to verify venue dimensions, orientation and new semantic labels. Existing reviewed pixels are demonstrated in a dimensionless diagnostic, not promoted to new ground truth.</div>''']
     parts.append('<h2>Deliverables</h2><ul>')
-    for p,title in [('notebooks/court_registration_v2/01_ground_truth_calibration.ipynb','Student notebook: 10 sections, nine executable cells'),
+    for p,title in [('notebooks/court_registration_v2/12_Reviewed_Half_Court_Calibration.ipynb','Student notebook: 10 sections, nine executable cells'),
         ('docs/court_registration_v2/ANNOTATION_SCHEMA.md','Schema, edge convention, launch and annotation instructions'),
         ('tools/annotate_court_geometry.py','Desktop Tkinter annotation launcher'),
         ('courtvision/court_registration_v2/core.py','Explicit templates, annotation validation and checked homography'),

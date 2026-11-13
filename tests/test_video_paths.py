@@ -166,7 +166,7 @@ class VideoPathTests(unittest.TestCase):
 
     def test_main_notebook_selects_once_without_changing_stage_structure(self):
         root = Path(paths.__file__).resolve().parents[1]
-        notebook = json.loads((root / "notebooks/integration/CourtVision_Video_to_2D_Shot_Chart.ipynb").read_text(encoding="utf-8"))
+        notebook = json.loads((root / "notebooks/integration/11_Video_to_2D_Shot_Chart_Prototype.ipynb").read_text(encoding="utf-8"))
         code = ["".join(c["source"]) for c in notebook["cells"] if c["cell_type"] == "code"]
         numbered = [s.splitlines()[0] for s in code if s.startswith("# Q")]
         self.assertEqual(numbered, [f"# Q{i}" for i in range(1, 16)])

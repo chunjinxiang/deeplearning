@@ -269,7 +269,7 @@ Native-resolution previews: `data/court_registration_v2/previews/<image_id>.png`
 Recoverable drafts, previous saved versions and session position stay inside
 the v2 folder. Save checks for concurrent changes. No original image is drawn on.
 
-Open `notebooks/court_registration_v2/01_ground_truth_calibration.ipynb` with
+Open `notebooks/court_registration_v2/12_Reviewed_Half_Court_Calibration.ipynb` with
 the project Python kernel. Run cells in order. It displays the selected-end
 annotation pixels if metric setup is unavailable, without computing a fallback
 homography from legacy labels. Saved, reviewed v2 labels and verified physical

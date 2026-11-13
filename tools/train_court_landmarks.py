@@ -275,7 +275,7 @@ def protected_inputs(dataset, root):
     paths = list(p for p in dataset.rglob('*') if p.is_file())
     paths += [p for p in (root/'data/court_landmarks').rglob('*') if p.is_file()]
     paths += list((root/'courtvision').glob('*.py'))
-    paths += [root/'notebooks/integration/CourtVision_Video_to_2D_Shot_Chart.ipynb']
+    paths += [root/'notebooks/integration/11_Video_to_2D_Shot_Chart_Prototype.ipynb']
     paths += list((root/'models').rglob('*.pt'))
     return {p.relative_to(root).as_posix():digest_file(p) for p in paths}
 

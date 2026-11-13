@@ -109,7 +109,7 @@ The 20 outdoor JPEGs all matched decoded pixels in `Basketball_Court_Segmentatio
 
 The external keypoint archive's README describes FIBA-targeted labels. Its 33 IDs have a separate schema; earlier notebooks propose left-paint `04/12/14/05` and right-paint `37/28/30/38` mappings. Those proposals are not sufficient to automatically certify every image's basket identity, visibility or court standard. COCO `v=0` positions may be sentinels; they must never be imported as observed locations. The basename-origin audit found no cross-split overlaps for that archive, but filenames alone cannot establish independent courts, games or scenes.
 
-Relevant prior work remains in `notebooks/analytics/CourtVision_Court_Keypoint_Detection.ipynb`, `CourtVision_Court_Segmentation_CNN.ipynb`, `CourtVision_Player_Court_Tracking.ipynb`, and `CourtVision_Shooting_Analytics.ipynb`. Earlier CSV quality flags sometimes differ from later per-image JSON review statuses; history was retained rather than reconciled into invented approval. No experiment/training cells were executed.
+Relevant prior work remains in `notebooks/analytics/09_Court_Keypoint_CNN_Experiments.ipynb`, `08_Court_Segmentation_CNN_Experiments.ipynb`, `07_Player_to_Court_Mapping.ipynb`, and `06_Shooting_Analytics_and_Court_Calibration.ipynb`. Earlier CSV quality flags sometimes differ from later per-image JSON review statuses; history was retained rather than reconciled into invented approval. No experiment/training cells were executed.
 
 ## Prepared starter dataset and sampling
 
