@@ -1,0 +1,94 @@
+{
+ "flare": {
+  "file": "docs/figures/gifs/elbow_flare.gif",
+  "frames": 54,
+  "fps": 12.5,
+  "seconds": 4.32,
+  "width": 684,
+  "height": 360,
+  "bytes": 245067,
+  "source": "SPL P0002 trial T0001, front view",
+  "fault": "elbow_flare 20 deg",
+  "speed": "the 48 grid frames (1.3 s) at 12 fps: about 3x slow motion"
+ },
+ "cameras": {
+  "file": "docs/figures/gifs/virtual_cameras.gif",
+  "frames": 54,
+  "fps": 12.5,
+  "seconds": 4.32,
+  "width": 600,
+  "height": 480,
+  "bytes": 198579,
+  "source": "SPL P0002 trial T0001",
+  "cameras": {
+   "yaw_deg": [
+    -60,
+    -20,
+    20,
+    60
+   ],
+   "pitch": 10.0,
+   "distance": 8.0,
+   "height": 1.5
+  },
+  "note": "yaw 0 is behind the shooter; fixed cameras inside project.RANGES",
+  "speed": "48 grid frames at 12 fps: about 3x slow motion"
+ },
+ "legs": {
+  "file": "docs/figures/gifs/legs_masked.gif",
+  "frames": 54,
+  "fps": 12.5,
+  "seconds": 4.32,
+  "width": 684,
+  "height": 360,
+  "bytes": 229253,
+  "source": "old own footage, adaptation shot trajectory_training_batch_v2_001 (skeleton only)",
+  "speed": "48 grid frames at 12 fps: about 3x slow motion"
+ },
+ "distill": {
+  "file": "docs/figures/gifs/distill_distant_player.gif",
+  "frames": 50,
+  "fps": 10.0,
+  "seconds": 5.0,
+  "width": 806,
+  "height": 430,
+  "bytes": 2190791,
+  "source": "old own footage IMG_3111.MOV, 412.6-417.6 s, a distillation validation block",
+  "chosen_by": "the most teacher-labelled small people (height < 0.15 of the frame) in a 5 s validation span",
+  "crop": "square, 0.45 of the frame height, the same for both panels",
+  "people_drawn_total": {
+   "stock": 64,
+   "distilled": 94
+  },
+  "speed": "real speed"
+ },
+ "app": {
+  "file": "docs/figures/gifs/live_app_replay.gif",
+  "frames": 50,
+  "fps": 10.0,
+  "seconds": 5.0,
+  "width": 853,
+  "height": 480,
+  "bytes": 1157112,
+  "source": "old own replay clip practice_session_02_camera_a_first_180s_cfr30.mp4 (adaptation set, not test)",
+  "settings": "app defaults for a video file: distill-own-trackid-960 960, scorer v1-upper; enrolled 'red' by the scripted reviewer of app/pose/replay.py",
+  "shot": "the first shot scored after enrolment",
+  "release_s": 139.2,
+  "score_shown": 87.8,
+  "speed": "real speed, every 3rd frame"
+ },
+ "phones": {
+  "file": "docs/figures/gifs/session_two_phones.gif",
+  "frames": 60,
+  "fps": 14.3,
+  "seconds": 4.2,
+  "width": 806,
+  "height": 430,
+  "bytes": 1878917,
+  "source": "6 Nov session, recording individual_1, shot individual_1-016258-0, phones A and B synced by audio",
+  "shooter": "p2",
+  "chosen_by": "real shot, confident phone B match, the largest shooter on both phones",
+  "poses": "saved Accurate (yolo11m-pose 1280) poses; no score computed",
+  "speed": "half speed (30 fps source at 15 fps)"
+ }
+}
