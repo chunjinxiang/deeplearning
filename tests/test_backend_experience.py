@@ -65,7 +65,7 @@ class TemporalTests(unittest.TestCase):
         t.update(result(4,[]),IMAGE)
         r=t.update(result(5),IMAGE);self.assertIsNone(r['players'][0]['position_estimate']['court_xy'])
         for f in range(6,9):r=t.update(result(f),IMAGE)
-        self.assertNotEqual(r['players'][0]['association']['id'],identity)
+        self.assertEqual(r['players'][0]['association']['id'],identity)
         bad=result(9);bad['players'][0].update(court_xy=None,mapping_status='rejected',reasons=['unstable_projection'])
         t.update(bad,IMAGE);self.assertIsNone(bad['players'][0]['position_estimate']['court_xy'])
         self.assertEqual(bad['players'][0]['position_estimate']['trail'],[])

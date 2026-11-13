@@ -71,7 +71,11 @@ class ProcessRequest(InputModel):
     detection_source: Literal['external', 'fixture'] = 'external'
 
 
-def create_app(service=None, *, allowed_video_roots=None, upload_limit_bytes=8 * 1024**3):
+class ShotRequest(InputModel):
+    hoop_reference: dict | None = None
+
+
+def create_app(service=None, *, allowed_video_roots=None, upload_limit_bytes=8 * 1024**3, shot_provider=None):
     """Factory; tests/embedding can inject a service and permitted filesystem roots."""
     own_service = service is None
     service = service or CourtVisionService(
@@ -129,6 +133,19 @@ def create_app(service=None, *, allowed_video_roots=None, upload_limit_bytes=8 *
     @app.get('/schemas/frame-result')
     def frame_schema():
         return FRAME_RESULT_SCHEMA
+
+    @app.get('/schemas/shot-event')
+    def shot_schema():
+        from .shots import SHOT_EVENT_SCHEMA
+        return SHOT_EVENT_SCHEMA
+
+    @app.post('/sessions/{session_id}/shots')
+    def analyze_shots(session_id: str, body: ShotRequest):
+        return service.analyze_shots(session_id,provider=shot_provider,hoop_reference=body.hoop_reference)
+
+    @app.get('/sessions/{session_id}/shots')
+    def get_shots(session_id: str):
+        return service.get_shots(session_id)
 
     @app.post('/videos', status_code=201)
     async def upload_video(request: Request, filename: str):

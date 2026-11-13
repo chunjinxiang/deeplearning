@@ -148,3 +148,13 @@ _player['properties']['position_estimate'] = {'type':'object',
 _player['allOf'].append({'if':{'properties':{'mapping_status':{'const':'rejected'}}},
     'then':{'properties':{'position_estimate':{'properties':{
         'court_xy':{'type':'null'},'trail':{'maxItems':0}}}}}})
+
+FRAME_RESULT_SCHEMA['properties']['counts']={'type':'object','properties':{
+    k:{'type':'integer','minimum':0} for k in ['detector_post_nms','preserved_observations',
+        'valid_boxes','mapped','rejected','extrapolated','associated','estimates',
+        'contact_suppressed','source_boxes','display_positions','court_markers','outside_display','lost_tracks']}}
+FRAME_RESULT_SCHEMA['properties']['counts']['properties']['detector_pre_nms']={'type':'null'}
+FRAME_RESULT_SCHEMA['properties']['tracks']={'type':'array','items':{'type':'object',
+    'required':['id','label','status','observed','last_observed_frame','seconds_since_observation'],
+    'properties':{'id':{'type':['string','null']},'label':{'type':['string','null']},
+        'status':{'enum':['tentative','confirmed','lost']},'observed':{'type':'boolean'}}}}

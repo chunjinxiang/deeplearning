@@ -15,7 +15,7 @@ Choose Video ? Select Reference ? Click A/B/C/D ? Preview ? **Confirm without a 
 
 Section 9 shows the source on the left and the original tan-and-white basketball half-court design on the right. It is labeled **illustrative template, dimensions unverified**. Local coordinates stay unitless; no distances, metres or speeds are inferred. Extrapolated coordinates are never clipped into the paint.
 
-Filled colored markers are causal temporal estimates on conservatively associated continuous segments; T1/T2 are not permanent identities. Short trails reset on gaps, uncertainty and reinitialization. Hollow markers indicate raw observations while identity is pending. A ring marks extrapolation. During possible jumping/box-change episodes, the estimated marker disappears and the source label says contact uncertain. Rejected observations never become successful mapped markers. Raw outputs are retained separately in JSON and CSV.
+Filled colored markers are causal temporal estimates on conservatively associated continuous segments; Player 1/2/3/4 labels are supported run-scoped identities, not permanent identities. Short trails reset on gaps, uncertainty and reinitialization. Hollow markers indicate raw observations while identity is pending. A ring marks extrapolation. During possible jumping/box-change episodes, the estimated marker disappears and the source label says contact uncertain. Rejected observations never become successful mapped markers. Raw outputs are retained separately in JSON and CSV.
 
 **Play result video** embeds the verified H.264 copy when a local encoder is available and the file is at most 20 MiB. If VS Code remains black, click **Open in external player**; the actual full MP4 path is shown. The original mp4v export is preserved. If encoding is unavailable, external playback and JPG/contact sheets remain available. No codec/model download occurs. Section 10 uses the same stored frame results, with optional developer overlays.
 
@@ -127,7 +127,7 @@ A tracking failure stops the segment with null homographies and null player coor
 
 Collect/export the stopped segment first. Load a clear later frame and select four fresh points. The session retains the **first confirmed labeled frame** and its A/B/C/D identities as a read-only guide, shown in section 4 and available through G in the picker. Compare with this guide; preview and explicitly confirm both the corner/edge checklist and **A/B/C/D are the same physical corners**. The backend rejects subsequent session-local confirmation without that acknowledgment. The original guide is never replaced by later calibrations, and original points are never copied onto a new reference.
 
-If you cannot identify those same physical corners, or switch baskets, open a new session. Identity is user-verified; geometry cannot recognize a court corner across a cut. No continuity across a tracking gap is claimed. Draft changes clear calibration/current results; earlier exports stay separate.
+If you cannot identify those same physical corners, or switch baskets, open a new session. Identity is user-verified; geometry cannot recognize a court corner across a cut. No continuity across a registration failure or camera cut is claimed. Draft changes clear calibration/current results; earlier exports stay separate.
 
 Interrupting notebook polling does not cancel the worker. Use **Refresh / collect run** and wait before editing. Restart Kernel and Run All recreates all controls; no processing or confirmation runs automatically. Raw JSON, pixel coordinates and developer metadata are available in collapsed optional panels. Each of the 12 sections explains its action, success state and recovery path.
 
@@ -168,7 +168,7 @@ The interactive source notebook contains no automatic confirmation, executed out
 
 Successful admission does not guarantee mapping. Four corners must be visible, the paint must support a usable planar homography, and video quality/camera motion must allow tracking to pass validation. The reference preview checks geometry, not semantic correctness; users must inspect it. Corruption after the first frame is discovered when that frame is requested or processed.
 
-Coordinates are unitless local paint coordinates, not measured full-court positions, distances or speeds. Bounding-box footpoints approximate floor contact; spectators, jumping and occlusion can mislead detections. Conservative continuity-segment IDs and temporal estimates are available, but persistent identity across occlusion/exits and independently verified player-position accuracy are unavailable. Contact uncertainty can suppress a marker. H.264 is generated when a suitable local encoder exists; VS Code webview support remains environment dependent. The external-player button and JPG panels remain available. The native pickers require a local desktop kernel, and source hashing adds startup time for large files.
+Coordinates are unitless local paint coordinates, not measured full-court positions, distances or speeds. Bounding-box footpoints approximate floor contact; spectators, jumping and occlusion can mislead detections. Conservative run-local IDs and temporal estimates are available, including cautious short-occlusion recovery. Reliable identity across long occlusions/exits and independently verified player-position accuracy are unavailable. Contact uncertainty can suppress a marker. H.264 is generated when a suitable local encoder exists; VS Code webview support remains environment dependent. The external-player button and JPG panels remain available. The native pickers require a local desktop kernel, and source hashing adds startup time for large files.
 
 ## Historical changed files in the 2026-11-11 calibration update
 
@@ -184,3 +184,16 @@ Coordinates are unitless local paint coordinates, not measured full-court positi
 - `docs/COURTVISION_FRONTEND_API.md`
 
 `video_inputs.py`, `workflow_policy.py`, all historical research annotations/data/checkpoints, and detector/tracker/mapping algorithms are unchanged. No teammate frontend files changed. Generated tests/results stay in ignored outputs; previous validation results were preserved. No commits or pushes.
+
+
+## Multi-player and optional shots update (2026-11-13)
+
+The normal workflow is unchanged. Section 8 now reports detections, reliable identities, raw accepted/rejected maps and actual displayed markers separately. Multiple players are processed independently. Every valid detection box stays visible even when its map is unavailable. Player labels/colors persist when association checks pass; brief occlusions retain identity evidence for up to .3 s but draw no hidden positions. Reacquisition requires additional checks and resets smoothing/trails. `Obs N` is frame-local and has no persistent-identity claim. A camera cut requires the existing manual reinitialization workflow.
+
+Optional: after collecting player results, expand **Optional Shot Outcome Baseline** in section 8. **Choose rim for shots**, drag a tight box around the actual rim, check the preview, tick confirmation and run. If hoop tracking fails, **Improve rim tracking** can select a larger rigid textured backboard patch; avoid the ball and net, then reconfirm. This configuration applies only to optional shot inference; person mapping does not need it.
+
+The baseline displays MADE/MISSED/UNKNOWN counts and an event table. Only supported release-time shooter locations receive shot-chart markers. A missing or ambiguous shooter stays null, even if an outcome was detected. No event is not a miss. Existing ball/hoop/scoring code is reused and can be replaced through `ShotOutcomeProvider`; no teammate module is edited.
+
+A new export preserves the original player-only video and adds shot JSON/CSV, source-synchronized outcome counters and supported chart markers. Track JSON/CSV includes lost states without invented coordinates; observation CSV includes all boxes, raw footpoints/coordinates and separate estimates. H.264 and external playback remain available. Full output paths are shown.
+
+[Current implementation report, exact changed files and limitations](../outputs/backend_multi_shots_20261113/IMPLEMENTATION_REPORT.md) includes the real four-player demo, before/after views, stage counts, identity behavior, real UNKNOWN prediction, unsuccessful shot case and regression evidence. The temporary baseline has not demonstrated reliable real MADE and MISSED predictions; synthetic classifier tests are reported separately. The native selectors were exercised with simulated callbacks in automated notebook tests, not new human mouse testing.

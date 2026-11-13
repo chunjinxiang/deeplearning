@@ -276,7 +276,7 @@ API/schema version remains **1.0** with additive optional fields. Existing `play
 
 | New field | Meaning |
 |---|---|
-| `temporal.version` | `local_temporal_v1`; optional extension version |
+| `temporal.version` | `local_temporal_v2`; optional extension version (v1 saved results remain readable) |
 | `temporal.causal`, `state_reset` | No future frames/backfill; reports segment resets |
 | `players[].association.id` | Nullable calibration-scoped continuity-segment ID, e.g. `c_?:T1`; distinct from legacy `player_id` |
 | `association.status` | `associated`, `tentative`, `ambiguous`, `insufficient_birth_confidence`, or `unavailable` |
@@ -290,11 +290,11 @@ API/schema version remains **1.0** with additive optional fields. Existing `play
 | `position_estimate.extrapolated` | Retains raw observation's extrapolation flag |
 | `position_estimate.trail` | Up to 12 recent `{frame_index, court_xy}` estimates from this uninterrupted segment; empty on suppression/failure |
 
-Conservative matching uses accepted camera registration for previous-box display displacement, existing shirt HSV/IoU helpers, size/motion gates and a mutual competitor margin. It never trusts frame-local d0/d1 as identities, does not backfill and immediately discards unmatched continuity. After three matches, a causal One Euro filter (minimum cutoff 2 Hz, beta .8, derivative cutoff 1 Hz) smooths in local coordinates. These are engineering defaults, not learned or physically calibrated parameters.
+Conservative matching uses accepted camera registration for previous-box display displacement, existing shirt HSV/IoU helpers, size/motion gates and a mutual competitor margin. It never trusts frame-local d0/d1 as identities or backfills published frames. Version 2 retains unmatched identity/motion evidence for at most 0.3 seconds, emits no hidden player location, and requires stricter appearance/overlap checks plus a second successful observation before reusing an ID. After three matches, a causal One Euro filter (minimum cutoff 2 Hz, beta .8, derivative cutoff 1 Hz) smooths in local coordinates. These are engineering defaults, not learned or physically calibrated parameters.
 
-An abrupt raw step over .075 paint units suppresses the estimated position. If the box bottom remains above the previous projected floor level, contact stays uncertain until three observations return near that level. Time alone never proves landing. This heuristic also suppresses some fast genuine motion; it cannot detect every jump or occlusion. No pose model was added and no floor-contact correction is claimed. Discard temporal state on registration failure, changed calibration, frame/timestamp discontinuity, missing observations or ambiguous association. Rejected raw positions always have a null estimate and empty trail. No synthetic detection or predicted position fills a gap.
+An abrupt raw step over .075 paint units suppresses the estimated position. If the box bottom remains above the previous projected floor level, contact stays uncertain until three observations return near that level. Time alone never proves landing. This heuristic also suppresses some fast genuine motion; it cannot detect every jump or occlusion. No pose model was added and no floor-contact correction is claimed. Discard temporal state on registration failure, changed calibration, frame/timestamp discontinuity, expired gaps or ambiguous association. Any missing observation clears smoothing/trails; retained short-gap identity evidence is separate. Rejected raw positions always have a null estimate and empty trail. No synthetic detection or predicted position fills a gap.
 
-Consumer behavior: show filled estimates only when association is reliable, raw mapping is accepted and estimate is non-null. A suppressed estimate must stay absent even when raw `court_xy` exists. An optional clearly labeled hollow raw marker may be shown during association warmup/ambiguity. Never label that as stable identity. No trails across gaps, suppression or calibration changes. Stable identity across exits/occlusion is not supported.
+Consumer behavior: show filled estimates only when association is reliable, raw mapping is accepted and estimate is non-null. A suppressed estimate must stay absent even when raw `court_xy` exists. An optional clearly labeled hollow raw marker may be shown during association warmup/ambiguity. Never label that as stable identity. No trails across gaps, suppression or calibration changes. Identity across long gaps/exits is not supported. Brief occlusion recovery is heuristic and can abstain; it is not guaranteed reidentification.
 
 ## Shared rendering and local playback
 
@@ -316,3 +316,63 @@ Rendering is stateless; trails/estimates are already in the result. `debug=True`
 Playback detects an existing PATH or imageio-ffmpeg executable and verifies libx264 support. It preserves the original MP4, creates a separate H.264/yuv420p/faststart MP4, and decodes **every frame**, checking count, resolution, FPS and timestamp grid. Missing/failed encoding retains the original plus an explicit external-player fallback. No downloads occur. Notebook embedding is limited to 20 MiB; larger clips use the external option. Audio is omitted. Codec verification is separate from VS Code webview playback, which has not been automated.
 
 Current evidence and the exact demonstration paths: [experience implementation report](../outputs/backend_experience_20261113/IMPLEMENTATION_REPORT.md).
+
+
+## Multi-player stage accounting and short occlusions (2026-11-13)
+
+All post-NMS person detections remain in `players[]`, including rejected mappings. There is no top-one selection. Each observation has its own raw box, footpoint, mapping, association and estimate. A rejected or contact-suppressed observation never discards another player. Detector parameters and raw projection rules are unchanged.
+
+Optional `counts` reports `detector_post_nms`, `preserved_observations`, `valid_boxes`, `mapped`, `rejected`, `extrapolated`, `associated`, `estimates`, `contact_suppressed`, `source_boxes`, `display_positions`, `court_markers`, `outside_display`, `lost_tracks`. `detector_pre_nms` is null because the adapter does not expose proposals; these are not visible-person recall counts. `display_positions` counts supported unsuppressed coordinates; `court_markers` counts those inside the illustrative image and `outside_display` counts omissions, without clipping coordinates. A duplicate detector observation can remain in raw outputs without receiving a new confident identity. Mapping acceptance is not semantic proof that a person is a basketball player.
+
+`association.label` is `Player N` when reliable. ID strings remain calibration-scoped `c_?:TN`; preserve them rather than parsing labels. `reacquiring` is a new unreliable status: no public ID/estimate on the first return after a gap. Independent image-motion prediction supports association only. A gap of at most 0.3 s requires tighter appearance (.3), overlap (.1) and competitor-margin (.18) checks and a second unambiguous observation to restore the old ID. Normal consecutive association retains prior gates. Ambiguous crossings terminate affected identities; expired tracks are not recycled. Smoothing and trails restart after a gap even when identity returns.
+
+Optional frame `tracks[]` contains nullable `id`/`label`, `status` (`tentative`, `confirmed`, `lost`), `observed`, `last_observed_frame` and `seconds_since_observation`. **Lost track records have no current coordinates. Do not draw them as players.** Reset displayed tracks on a new run/calibration/cut. The renderer shows every valid source box, every supported map marker, consistent labels/colors, and separate detection/ID/mapping counts. Contact suppression remains distinct from raw projection rejection.
+
+## Replaceable ShotOutcomeProvider
+
+Shot inference is opt-in and runs after a finished mapping segment. It cannot rewrite player results. Python:
+
+```python
+from courtvision.backend.shots import ShotOutcomeProvider, ShotContext
+
+class TeammateProvider:
+    def analyze(self, context: ShotContext) -> dict:
+        # context.video, start_frame, end_frame; context.get_result(frame)
+        # Return actual model evidence; [] if no observed attempt.
+        return {"events": [], "diagnostics": {"provider": "team_model_v1"}}
+
+answer = service.analyze_shots(sid, provider=TeammateProvider())
+answer = service.get_shots(sid)
+# HTTP server injection, no detector/tracker rewrite:
+app = create_app(service, shot_provider=TeammateProvider())
+```
+
+`POST /sessions/{sid}/shots` accepts `{"hoop_reference": null}` or a confirmed native-pixel hoop reference; `GET /sessions/{sid}/shots` returns the latest analysis for the current run. `GET /schemas/shot-event` publishes the event schema. The local endpoint is synchronous; a frontend should show a busy state and avoid calibration edits while it runs. Every analysis gets a unique immutable JSON file under service storage `shots/`; metadata binds it to source SHA256, run and inclusive source-frame range. Resetting calibration clears current shot access along with current player results. Invalid provider output returns `invalid_shot_events` without modifying raw frames.
+
+The default `LocalShotBaseline` reuses `BallTracker`, `AttemptDetector`, `ReboundReviewAnalyzer`, `basic_detector.track_hoops` / `BallCropRecovery`, and `shot_chart.associate_shooter` without modifying teammate-owned files. The optional ball pass uses the already-loaded local YOLO11n sports-ball class (.25 confidence, 1280 input). The person predictor/options are unchanged. Existing crop recovery's two-player crop budget limits **additional ball searches**, never the player output list.
+
+COCO has no hoop class. The default provider therefore needs a user-selected, explicitly confirmed rim reference produced by `basic_detector.make_hoop_reference(video, box, reference_frame, start_frame=?, end_frame=?)`; it must match the actual processed range, source hash and native grid. Default mode is tracked, not an assumed static hoop. The notebook reuses the existing rim selector. If necessary, **Improve rim tracking** selects a rigid textured backboard patch, avoiding ball/net; tracking thresholds are not relaxed. Missing references produce `events: []`, unavailable diagnostics and unknown coverage. This is not a claim of zero attempts or zero makes. A future teammate provider with its own hoop evidence need not use the manual reference.
+
+### Shot Event Contract 1.0
+
+| Field | Contract |
+|---|---|
+| `schema_version`, `shot_id` | `1.0`; unique nonempty event ID within analysis |
+| `release_frame`, `release_timestamp` | Nullable observed release estimate; timestamp = source frame / FPS |
+| `outcome_frame`, `outcome_timestamp` | Decision frame in processed range, including UNKNOWN decisions |
+| `outcome` | `made`, `missed`, `unknown` |
+| `confidence` | Nullable probability/score supplied by provider; baseline uses null (uncalibrated) |
+| `evidence` | Provider evidence and failure reasons; baseline includes trajectory candidate and shooter checks |
+| `outcome_source` | Versioned producer name; default `local_trajectory_baseline_v1` |
+| `shooter_track_id` | Nullable reliable release-time track ID, never default Player 1 |
+| `release_court_xy` | Nullable local paint coordinates from the accepted **release-frame estimate**, never outcome-time coordinates |
+| `association_status` | `associated_estimate` or `unassociated` |
+| `mapping_status` | `mapped`, `mapped_extrapolated`, `unavailable` |
+
+The default provider uses observed ball departure and flight consistency to associate a shooter. Multiple possible balls, long observation gaps, moving/airborne contact or ambiguous people cause abstention. Release-time location requires the existing stable pre-departure-foot evidence plus a valid, non-suppressed release-frame estimate. Release and chart location may remain null even when an outcome exists. External provider output is validated against source range, timestamps and saved reliable release identity/estimate. Finite JSON and unique event IDs are required. Providers remain responsible for evidence quality; schema validation is not accuracy validation.
+
+Interpolate-supported outcomes are downgraded to UNKNOWN; missing balls/hoops are not misses. Undetected attempts produce no invented events. This is an image-trajectory baseline, not proof of a 3D basket. No manual outcomes, label files, model downloads or training are inputs.
+
+`render_frame(..., shot_events=answer['events'])` shows only events whose outcome frame has occurred. Made circles, missed crosses and unknown diamonds use only non-null associated release coordinates. Unassociated events remain in the event table/counters. All positions remain unitless; the tan half court remains an illustrative unverified template. Notebook shot analysis writes a **new** H.264 export and shot JSON/CSV, preserving the player-only export. Track JSON/CSV and observation CSV retain separate raw/estimated coordinates and boxes.
+
+Real evidence: [multi-player/shot implementation report](../outputs/backend_multi_shots_20261113/IMPLEMENTATION_REPORT.md). The real four-player clip passed mapping; the tested shot baseline produced an UNKNOWN event and an empty-event failure case. Reliable real MADE and MISSED predictions have not both been demonstrated.

@@ -262,6 +262,8 @@ class CourtVisionService:
                     supplied=run['external'].get(index) if run['external'] is not None else None
                     result=engine.process_frame(index,index/s.video.fps,frame,detections=supplied,detection_source=run['detection_source'])
                     temporal.update(result,frame)
+                    from .diagnostics import frame_counts
+                    result['counts']=frame_counts(result)
                     result.update(session_id=s.id,run_id=run['run_id'],source_sha256=s.video.sha256)
                     line=(json.dumps(result,allow_nan=False)+'\n').encode('utf-8');offset=stream.tell();stream.write(line);stream.flush()
                     with s.lock:
@@ -292,3 +294,41 @@ class CourtVisionService:
             path=run['folder']/'frames.jsonl';offset=run['offsets'][frame_index]
         with path.open('rb') as f:f.seek(offset);result=json.loads(f.readline())
         return result
+
+    def analyze_shots(self,session_id,*,provider=None,hoop_reference=None):
+        """Optional post-process: providers cannot rewrite player/run results."""
+        from .shots import ShotContext, LocalShotBaseline, validate_events
+        s=self._session(session_id)
+        with s.lock:
+            self._idle(s);self._guard(s,strong=True)
+            run=s.run
+            if run is None or not run.get('processed_frames') or 'finished_at' not in run:
+                raise BackendError('frames_required','Finish a mapping segment before analyzing shots.',status=409)
+            s.busy=True
+        try:
+            context=ShotContext(s.video,run['requested_range'][0],run['last_processed_frame'],
+                lambda f:self.get_frame_results(session_id,f),self.detector,deepcopy(hoop_reference))
+            answer=(provider or LocalShotBaseline()).analyze(context)
+            if not isinstance(answer,dict) or 'events' not in answer:
+                raise BackendError('invalid_shot_events','Provider must return an events list and optional diagnostics.')
+            events=validate_events(answer['events'],context)
+            self._guard(s,strong=True)
+            # Keep Windows paths short; unique exclusive files need no extra
+            # long temporary suffix under session/run/calibration directories.
+            aid=identifier('shots');folder=self.storage/'shots';folder.mkdir(exist_ok=True)
+            response=dict(schema_version='1.0',analysis_id=aid,session_id=s.id,run_id=run['run_id'],
+                source_sha256=s.video.sha256,frame_range=[context.start_frame,context.end_frame],
+                events=events,diagnostics=answer.get('diagnostics',{}))
+            with (folder/(aid+'.json')).open('x',encoding='utf-8') as stream:
+                json.dump(response,stream,indent=2,allow_nan=False)
+            with s.lock:run['shot_analysis_id']=aid
+            return response
+        finally:
+            with s.lock:s.busy=False
+
+    def get_shots(self,session_id):
+        s=self._session(session_id)
+        with s.lock:
+            if s.run is None or not s.run.get('shot_analysis_id'):
+                return dict(schema_version='1.0',events=[],status='not_run')
+            return read_json(self.storage/'shots'/(s.run['shot_analysis_id']+'.json'))

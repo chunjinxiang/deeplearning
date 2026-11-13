@@ -38,11 +38,16 @@ PLAYER_COLUMNS = [
     "foot_x", "foot_y", "u", "v", "mapping_status", "reasons", "warnings",
     "sensitivity_radius_local", "association_id", "association_status", "association_reliable",
     "estimated_u", "estimated_v", "estimate_status", "estimate_reasons",
+    "x1", "y1", "x2", "y2", "track_label",
 ]
 FRAME_COLUMNS = [
     "frame_index", "timestamp_seconds", "registration_status", "registration_valid",
     "reinitialization_required", "reasons", "detections", "detector_status",
+    "detector_post_nms", "preserved_observations", "valid_boxes", "mapped", "rejected",
+    "extrapolated", "associated", "estimates", "contact_suppressed", "source_boxes", "display_positions", "court_markers", "outside_display", "lost_tracks",
 ]
+TRACK_COLUMNS = ["frame_index", "id", "label", "status", "observed",
+    "last_observed_frame", "seconds_since_observation"]
 
 
 def write_new_json(path, value):
@@ -108,8 +113,8 @@ def user_error(exc):
     return messages.get(getattr(exc, 'code', None), str(exc))
 
 
-def render_with_warnings(frame, result, *, debug=False):
-    return render_frame(frame, result, debug=debug)
+def render_with_warnings(frame, result, *, debug=False, shot_events=None):
+    return render_frame(frame, result, debug=debug, shot_events=shot_events)
 
 
 def player_rows(result):
@@ -118,6 +123,7 @@ def player_rows(result):
         xy, foot = p["court_xy"], p["footpoint"]
         association=p.get('association',{});estimate=p.get('position_estimate',{})
         estimated=estimate.get('court_xy')
+        box=p['xyxy'] or [None]*4
         rows.append(dict(frame_index=result["frame_index"], timestamp_seconds=result["timestamp_seconds"],
                          detection_index=index, player_id=p["player_id"], identity_status=p["identity_status"],
                          registration_valid=result["registration"]["valid"],
@@ -132,7 +138,8 @@ def player_rows(result):
                          association_reliable=association.get('reliable',False),
                          estimated_u=None if estimated is None else estimated[0],
                          estimated_v=None if estimated is None else estimated[1],
-                         estimate_status=estimate.get('status'),estimate_reasons='; '.join(estimate.get('reasons',[]))))
+                         estimate_status=estimate.get('status'),estimate_reasons='; '.join(estimate.get('reasons',[])),
+                         x1=box[0],y1=box[1],x2=box[2],y2=box[3],track_label=association.get('label')))
     return rows
 
 
@@ -285,14 +292,17 @@ class WalkthroughRun:
         # No external boxes: the service executes the configured real local detector.
         return self.service.process_video(self.sid, end_frame=end_frame, background=True)
 
-    def export(self, csv=False):
+    def export(self, csv=False, *, shot_bundle=None):
         self._idle()
         self.service._guard(self.service._session(self.sid), strong=True)
         run = self.service.get_session(self.sid)["processing"]
         if run["status"] == "not_started":
             raise ValueError("No processing run to export.")
-        if run["run_id"] in self.exports:
-            bundle = self.exports[run["run_id"]]
+        if shot_bundle is not None and (shot_bundle['run_id']!=run['run_id'] or shot_bundle['source_sha256']!=self.session['video']['video_sha256']):
+            raise ValueError('Shot results belong to another source or run.')
+        key=run['run_id']+(':'+shot_bundle['analysis_id'] if shot_bundle else '')
+        if key in self.exports:
+            bundle = self.exports[key]
             if csv:
                 self.export_csv(bundle)
             return bundle
@@ -303,7 +313,7 @@ class WalkthroughRun:
         writer = None
         frame_rows, people = [], []
         mapped, detection, reasons = Counter(), Counter(), Counter()
-        snapshots = []
+        snapshots = [];track_rows=[]
         validator = jsonschema.Draft202012Validator(FRAME_RESULT_SCHEMA)
         try:
             with (destination / "frame_results.jsonl").open("x", encoding="utf-8") as stream:
@@ -315,7 +325,7 @@ class WalkthroughRun:
                     ok, frame = cap.read()
                     if not ok:
                         raise RuntimeError(f"Export decode failed at frame {index}; backend JSON is preserved.")
-                    shown = render_with_warnings(frame, result)
+                    shown = render_frame(frame,result,shot_events=shot_bundle['events'] if shot_bundle else None)
                     if writer is None:
                         writer = cv2.VideoWriter(str(destination / "source_and_court.mp4"),
                             cv2.VideoWriter_fourcc(*"mp4v"), self.session["video"]["fps"],
@@ -328,11 +338,12 @@ class WalkthroughRun:
                     for p in result["players"]:
                         reasons.update(p["reasons"])
                     people.extend(player_rows(result))
+                    track_rows.extend(dict(frame_index=index,**t) for t in result.get('tracks',[]))
                     frame_rows.append(dict(frame_index=index, timestamp_seconds=result["timestamp_seconds"],
                         registration_status=result["registration"]["status"], registration_valid=result["registration"]["valid"],
                         reinitialization_required=result["registration"]["reinitialization_required"],
                         reasons="; ".join(result["registration"]["reasons"]), detections=len(result["players"]),
-                        detector_status=result["detection"]["status"]))
+                        detector_status=result["detection"]["status"],**result.get('counts',{})))
                     if index in {0, 60, 118, 150, run["requested_range"][0], run["last_processed_frame"]}:
                         cv2.imwrite(str(destination / f"frame_{index:06d}.jpg"), shown)
                         write_new_json(destination / f"frame_{index:06d}.json", result)
@@ -343,23 +354,31 @@ class WalkthroughRun:
                 writer.release()
         if snapshots:
             cv2.imwrite(str(destination / "contact_sheet.jpg"), np.vstack(snapshots))
+        write_new_json(destination/'tracks.json',track_rows)
+        pd.DataFrame(track_rows,columns=TRACK_COLUMNS).to_csv(destination/'tracks.csv',index=False)
+        if shot_bundle is not None:
+            write_new_json(destination/'shot_events.json',shot_bundle)
+            pd.DataFrame(shot_bundle['events'],columns=['shot_id','release_frame','release_timestamp',
+                'outcome_frame','outcome_timestamp','outcome','confidence','outcome_source','shooter_track_id',
+                'release_court_xy','association_status','mapping_status','evidence']).to_csv(destination/'shot_events.csv',index=False)
         playback=prepare_playback(destination / 'source_and_court.mp4',len(frame_rows),
             self.session['video']['fps'],(1500,650)) if frame_rows else None
         summary = dict(run=run, source=self.session["video"], mode=self.mode,
             detector_weights=str(WEIGHTS), detector_weights_sha256=WEIGHTS_SHA256,
             player_observations=sum(mapped.values()), mapping_statuses=dict(mapped),
             rejection_reasons=dict(reasons), detection_frame_statuses=dict(detection),
-            schema_validated_frames=len(frame_rows), stable_player_ids=False,
-            association_scope='conservative continuous segments; not global player identity',
+            schema_validated_frames=len(frame_rows), stable_player_ids=False, local_track_ids=True,
+            association_scope='conservative run-local IDs with short-gap recovery; not global identity',
             display_template=DISPLAY_TEMPLATE, playback=playback,
+            shot_counts=dict(Counter(e['outcome'] for e in shot_bundle['events'])) if shot_bundle else None,
             units="unitless", physical_accuracy_verified=False)
         write_new_json(destination / "summary.json", summary)
         bundle = dict(directory=destination, summary=summary,
                       frames=pd.DataFrame(frame_rows, columns=FRAME_COLUMNS),
                       players=pd.DataFrame(people, columns=PLAYER_COLUMNS),
                       video=Path(playback['video']) if playback else destination / 'source_and_court.mp4',
-                      playback=playback)
-        self.exports[run["run_id"]] = bundle
+                      playback=playback,shots=shot_bundle)
+        self.exports[key] = bundle
         if csv:
             self.export_csv(bundle)
         return bundle

@@ -210,6 +210,9 @@ class StateTests(unittest.TestCase):
         self.assertEqual(list(table.columns), ui.PLAYER_COLUMNS)
         self.assertTrue(table.empty)
         self.assertEqual(len(bundle["frames"]), 2)
+        tracks = ui.pd.read_csv(bundle["directory"] / "tracks.csv")
+        self.assertTrue(tracks.empty)
+        self.assertEqual(list(tracks.columns), ui.TRACK_COLUMNS)
 
 
 if __name__ == "__main__":
