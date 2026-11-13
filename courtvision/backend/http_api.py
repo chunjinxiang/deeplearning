@@ -29,8 +29,9 @@ class InputModel(BaseModel):
 
 class SessionRequest(InputModel):
     video_source: str
-    rights_confirmed: StrictBool = False
-    declared_by: str | None = Field(default=None, min_length=1, max_length=200)
+    rights_confirmed: StrictBool = Field(default=False, description='Optional actual user attestation. Never infer True from file selection.')
+    declared_by: str | None = Field(default=None, min_length=1, max_length=200,
+        description='Optional session label; declarant label only when rights_confirmed is explicitly true.')
 
 
 class Point(InputModel):

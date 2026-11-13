@@ -72,9 +72,15 @@ class CourtVisionService:
 
     def _source(self,s):
         return dict(video_sha256=s.video.sha256,width=s.video.width,height=s.video.height,
-            fps=s.video.fps,total_frames=s.video.frames,filename=s.video.path.name)
+            fps=s.video.fps,total_frames=s.video.frames,filename=s.video.path.name,
+            duration_seconds=s.video.frames/s.video.fps,duration_is_estimate=True,
+            frame_count_source='container_metadata')
 
     def create_session(self,video_source,*,rights_confirmed=False,declared_by=None):
+        """Open a permitted source. Only an explicit True records a rights attestation.
+
+        Without one, declared_by is an optional session label, not a declarant.
+        """
         video,stamp,admission=admit_video(video_source,rights_confirmed=rights_confirmed,
             declared_by=declared_by,max_bytes=self.max_video_bytes)
         sid=identifier('s');folder=self.storage/'sessions'/sid;folder.mkdir(parents=True)

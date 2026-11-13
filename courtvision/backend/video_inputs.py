@@ -1,9 +1,11 @@
 """Inference admission only; never grants research-dataset eligibility.
 
 Read existing restriction metadata, never open protected media to build an index.
-Unknown sources need a session declaration, not a historical annotation/whitelist.
+User-provided sources need no historical annotation/whitelist or rights checkbox.
+Absence of an optional attestation is recorded, never converted into consent.
 """
 from datetime import datetime, timezone
+import math
 import cv2
 
 from courtvision.court_registration_v2 import workflow_policy
@@ -21,6 +23,25 @@ PERMISSION = ROOT / 'data/court_registration_v2/provenance/court_a_user_attestat
 MAX_VIDEO_BYTES = 8 * 1024**3
 MAX_FRAME_PIXELS = 8192 * 4320
 RIGHTS_STATEMENT = 'I affirm that I have the right to process this video with CourtVision for inference.'
+
+
+def validate_video_metadata(total_frames, fps, width, height):
+    """Reject missing/nonfinite/fractional frame grids without scanning the video."""
+    values = (total_frames, fps, width, height)
+    try:
+        if any(isinstance(v, bool) or not math.isfinite(v) or v <= 0 for v in values):
+            raise ValueError
+        if any(int(v) != v for v in (total_frames, width, height)):
+            raise ValueError
+        if not math.isfinite(total_frames / fps):
+            raise ValueError
+    except (TypeError, ValueError, OverflowError, ZeroDivisionError) as exc:
+        raise BackendError('invalid_video_metadata',
+            'Video metadata must provide a positive whole frame count and resolution, and finite positive FPS. '
+            'The frame range cannot be determined safely; select an indexed MP4/MOV with valid metadata.') from exc
+    return dict(total_frames=int(total_frames), fps=float(fps), width=int(width), height=int(height),
+                duration_seconds=total_frames/fps, duration_is_estimate=True,
+                frame_count_source='container_metadata')
 
 
 def _name(value):
@@ -91,21 +112,24 @@ def admit_video(video_source, *, rights_confirmed=False, declared_by=None, max_b
         stamp = (before.st_size, before.st_mtime_ns)
         if not 0 < before.st_size <= max_bytes:
             raise BackendError('video_size_limit', f'Video must be nonempty and no larger than {max_bytes:,} bytes.', status=413)
-        if not rights_confirmed and path != BASELINE.resolve():
-            raise BackendError('rights_declaration_required', 'Affirm your right to process this video before opening it.', status=403)
         sha256 = digest(path)
         require_inference_source(path, sha256)
         if rights_confirmed:
             declaration = dict(kind='user_declaration', affirmed=True, statement=RIGHTS_STATEMENT,
                                declared_by=declared_by.strip() if declared_by else None)
-        else:
+        elif path == BASELINE.resolve():
             declaration = baseline_evidence(path, sha256)
+        else:
+            declaration = dict(kind='user_provided', rights_attestation='not_provided',
+                               session_label=declared_by.strip() if declared_by else None)
         # Bound native image allocation before inspect_video decodes its first frame.
         cap = cv2.VideoCapture(str(path))
         try:
             w, h = cap.get(cv2.CAP_PROP_FRAME_WIDTH), cap.get(cv2.CAP_PROP_FRAME_HEIGHT)
             if w > 8192 or h > 8192 or w * h > MAX_FRAME_PIXELS:
                 raise BackendError('video_resolution_limit', 'Video exceeds the native resolution limit (8192 per side, 8192 x 4320 pixels).')
+            if cap.isOpened():
+                validate_video_metadata(cap.get(cv2.CAP_PROP_FRAME_COUNT), cap.get(cv2.CAP_PROP_FPS), w, h)
         finally:
             cap.release()
         video = inspect_video(path)  # Actual first-frame decode + native grid/FPS/count validation.

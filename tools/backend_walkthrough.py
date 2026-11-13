@@ -18,7 +18,8 @@ import pandas as pd
 
 from courtvision.backend.service import CourtVisionService
 from courtvision.backend.contracts import FRAME_RESULT_SCHEMA, encoded_image, integer, SESSION_LOCAL_ORIENTATION
-from courtvision.backend.video_inputs import BASELINE, RIGHTS_STATEMENT, require_inference_source
+from courtvision.backend.video_inputs import BASELINE, require_inference_source
+from tools.backend_range_controls import FrameRangeControls, selected_range
 from courtvision.backend.rendering import render_frame, DISPLAY_TEMPLATE
 from courtvision.backend.playback import prepare_playback
 from courtvision.court_registration_v2.core import digest, read_json
@@ -155,8 +156,6 @@ class WalkthroughRun:
         selected = Path(video_path).expanduser().resolve()
         if mode == "A" and selected != BASELINE.resolve():
             raise ValueError("Mode A is restricted to the verified IMG_3110 fixture.")
-        if mode == "B" and rights_confirmed is not True:
-            raise ValueError(RIGHTS_STATEMENT + ' Tick the declaration before opening your video.')
         if not WEIGHTS.is_file() or digest(WEIGHTS) != WEIGHTS_SHA256:
             raise ValueError("Verified local YOLO11n weights are missing or changed. No download attempted.")
         self.output = Path(output_root or ROOT / "outputs/backend_walkthrough") / (
@@ -285,8 +284,7 @@ class WalkthroughRun:
         self._idle()
         if self.confirmed_signature is None or self.signature() != self.confirmed_signature:
             raise ValueError("Explicit confirmation of the current preview is required before processing.")
-        integer(end_frame, "end frame", self.reference_index, self.session["video"]["total_frames"] - 1)
-        count = end_frame - self.reference_index + 1
+        count = selected_range(self.session['video'], self.reference_index, end_frame)['selected_frames']
         if count > 600 and not allow_long:
             raise ValueError(f"Requested {count} frames. Explicitly enable the long-run acknowledgement or shorten the range.")
         # No external boxes: the service executes the configured real local detector.

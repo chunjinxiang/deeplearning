@@ -1,6 +1,6 @@
 # CourtVision Backend MVP notebook walkthrough
 
-Updated 2026-11-13 (court display, temporal estimates, playback and reviewer-free confirmation). The notebook uses the existing CourtVisionService, LocalYoloDetector, RegistrationTracker and player mapping functions.
+Updated 2026-11-13 (direct video opening, visible metadata/ranges, multi-player display and optional shots). The notebook uses the existing CourtVisionService, LocalYoloDetector, RegistrationTracker and player mapping functions.
 
 ## What changed in this usability update
 
@@ -25,7 +25,7 @@ See the [implementation report](../outputs/backend_experience_20261113/IMPLEMENT
 
 The previous `video_catalog()` required every input to match historical source-specific research clearance evidence. Only three Court A recordings passed. `WalkthroughRun` applied that allowlist to both modes, so an ordinary authorized user video could never reach calibration. This confused eligibility for a reviewed research dataset with permission for a user inference session.
 
-Mode A still uses the exact reviewed IMG_3110 baseline and annotation. Mode B now requires a session rights declaration and validates the supplied source. It reads project restriction metadata to enforce exclusions, quarantine and held-out protection, but requires no historical registry membership or annotation. Research `train`/`validation` roles and unverified training-license status do not themselves authorize or prohibit ordinary inference. Explicit restrictions still take precedence. Training/evaluation gates and all historical records are unchanged.
+Mode A still uses the exact reviewed IMG_3110 baseline and annotation. Mode B opens the selected source without a separate rights checkbox and validates its identity. Admission explicitly records that no rights attestation was provided; it does not invent permission or historical review. It reads project restriction metadata to enforce exclusions, quarantine and held-out protection, but requires no historical registry membership or annotation. Research `train`/`validation` roles and unverified training-license status do not themselves authorize or prohibit ordinary inference. Explicit restrictions still take precedence. Training/evaluation gates and all historical records are unchanged.
 
 ## Open in local VS Code
 
@@ -42,7 +42,7 @@ Mode A is fixed to `data/videos/IMG_3110.MOV` with SHA256 `9d5cefded6059f305db22
 
 ## Mode B: User-Provided Video
 
-1. Choose **B - User-Provided Video**, click **Choose your video**, select an authorized MP4/MOV, tick the rights declaration and click **Open my video**. Files can remain outside `data/videos`; no dataset registration is needed.
+1. Choose **B - User-Provided Video**, click **Choose your video** and select an authorized MP4/MOV. The selection opens immediately, without a rights checkbox or another Open click. Files can remain outside `data/videos`; no dataset registration is needed.
 2. Select a frame with all four paint corners visible and click **Load reference frame**. There are no prefilled coordinates, basket-end dropdowns or mandatory orientation descriptions.
 3. Click **Choose or correct corners**. Follow the highlighted diagram around the paint perimeter:
 
@@ -88,7 +88,19 @@ The initial A is the user's chosen physical baseline corner. A-B defines the fir
 
 The internal matrix order remains A,D,B,C. No homography, tracker or projection algorithm was rewritten. Mode A retains its reviewed legacy orientation, and reviewed research annotation formats remain unchanged.
 
-The inference-rights declaration still records the source SHA256, timestamp and `scope="inference_only"`. It grants no dataset eligibility. See the API handoff for the upload/session contract.
+Opening records source SHA256, timestamp, `scope="inference_only"`, `grants_dataset_eligibility=false`, and `rights_attestation="not_provided"`. A blank optional session label stays null. The notebook never sends a fabricated `rights_confirmed: true`. Existing API callers may still supply a real optional attestation; see the API handoff.
+
+## Video information, range and progress
+
+Immediately after opening, a persistent panel shows filename, total frame count, valid indices `0..total_frames-1`, reported FPS, approximate video duration and native resolution. The same panel appears near the reference and processing controls.
+
+**Start / Reference Frame** is one shared control in sections 3 and 7. It is the calibrated starting frame, not an independent skip offset. Changing it invalidates confirmation; load that frame, choose its corners, preview and confirm again. **End Frame (inclusive)** is bounded by Start and the actual reported last index. The default selects up to 151 frames, including one-frame/short recordings. A video with hundreds of thousands of frames opens with the same short default and no processing.
+
+The live summary shows selected absolute start/end, selected frame count, approximate selected video time and total video frames. More than 600 selected frames produces a large-job warning and requires the existing acknowledgment; changing the range clears it. Bounds and initial values reset when switching sources. Submission validates the range again; invalid direct requests return clear errors.
+
+Progress shows processed/selected frames, percentage, selected absolute indices and processed video seconds. Total video length is shown separately. These durations describe video time (`frames/FPS`); processing time depends on the machine and workload. A stopped segment retains its actual partial progress.
+
+Missing or invalid count/FPS/resolution fails with `invalid_video_metadata`. Indexed MP4/MOV opening uses container metadata plus first-frame validation, without a full decoded-video scan. Source hashing is still required. Metadata-derived duration is approximate, especially for variable frame rates. Later corruption or incorrect container counts can still cause a clear decode failure; no result is invented for an undecodable frame.
 
 ## Input validation and restrictions
 
@@ -105,13 +117,11 @@ No registry rows, annotations, datasets, checkpoints, readiness gates or trainin
 See [the API handoff](COURTVISION_FRONTEND_API.md) for all endpoints and named-point payloads.
 
 1. Send the raw file as `application/octet-stream` to `POST /videos?filename=game.mp4`.
-2. Obtain the user's rights affirmation, then send the returned token to `POST /sessions`:
+2. Send the returned token to `POST /sessions`:
 
 ```json
 {
-  "video_source": "uploads/<returned-token>_game.mp4",
-  "rights_confirmed": true,
-  "declared_by": "Optional operator name"
+  "video_source": "uploads/<returned-token>_game.mp4"
 }
 ```
 
@@ -119,7 +129,7 @@ See [the API handoff](COURTVISION_FRONTEND_API.md) for all endpoints and named-p
 4. On reinitialization, show the saved `orientation_reference` frame/points. Collect fresh coordinates for those SAME physical corners. Confirmation additionally requires `same_corners_confirmed: true` after the user compares the guide.
 5. Call `POST /sessions/{sid}/calibration/reset` when starting a new reference/draft and clear displayed player positions. A rejected preview also revokes earlier calibration and results.
 
-The Python equivalent is `service.create_session(absolute_path, rights_confirmed=True, declared_by="operator")`. HTTP filesystem paths remain confined to configured roots or uploads. Upload receipt is unvalidated storage; session creation performs media validation. Rejected/oversized/interrupted uploads remove their partial files. The API remains a local single-worker prototype; deployment/authentication is outside this change.
+The Python equivalent is `service.create_session(absolute_path)` (optional `declared_by` is a session label). HTTP filesystem paths remain confined to configured roots or uploads. Upload receipt is unvalidated storage; session creation performs media validation. Rejected/oversized/interrupted uploads remove their partial files. The API remains a local single-worker prototype; deployment/authentication is outside this change.
 
 ## Failure and reinitialization
 

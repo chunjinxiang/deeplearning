@@ -82,9 +82,22 @@ class AdmissionTests(unittest.TestCase):
         np.testing.assert_allclose(result['players'][0]['court_xy'], [.5, .5], atol=.01)
         self.assertEqual(digest(inputs.REGISTRY), before)
 
-    def test_declaration_is_required_and_strict(self):
+    def test_without_attestation_records_source_only_and_optional_label(self):
+        session = self.service.create_session(self.path, declared_by='Optional fixture label')
+        a = session['admission']
+        self.assertEqual(a['kind'], 'user_provided')
+        self.assertEqual(a['rights_attestation'], 'not_provided')
+        self.assertEqual(a['session_label'], 'Optional fixture label')
+        self.assertEqual(a['source_sha256'], digest(self.path))
+        for key in ['statement', 'affirmed', 'declared_by', 'evidence']:
+            self.assertNotIn(key, a)
+        self.assertFalse(a['grants_dataset_eligibility'])
+        self.assertEqual(session['processing']['status'], 'not_started')
+        self.assertIsNone(self.service.create_session(self.path)['admission']['session_label'])
+
+    def test_optional_attestation_remains_strict(self):
         with patch.object(inputs, 'inspect_video') as decode:
-            for value in [False, None, 1, 'true']:
+            for value in [None, 1, 'true']:
                 with self.subTest(value=value), self.assertRaises(BackendError):
                     self.service.create_session(self.path, rights_confirmed=value)
             decode.assert_not_called()
@@ -151,7 +164,7 @@ class AdmissionTests(unittest.TestCase):
             with self.subTest(name=name), patch.object(inputs, 'digest') as hashing, \
                  patch.object(inputs.cv2, 'VideoCapture') as decoder:
                 self.assertCode('source_restricted', self.service.create_session,
-                                inputs.ROOT / 'data/videos' / name, rights_confirmed=True)
+                                inputs.ROOT / 'data/videos' / name)
                 hashing.assert_not_called(); decoder.assert_not_called()
 
     def test_real_restriction_hash_metadata_blocks_renamed_inputs_before_decode(self):
@@ -161,14 +174,14 @@ class AdmissionTests(unittest.TestCase):
             sha = next(g['source_sha256'] for g in groups if g.get('recording_id') == name)
             with self.subTest(name=name), patch.object(inputs, 'digest', return_value=sha), \
                  patch.object(inputs.cv2, 'VideoCapture') as decoder:
-                self.assertCode('source_restricted', self.service.create_session, self.path, rights_confirmed=True)
+                self.assertCode('source_restricted', self.service.create_session, self.path)
                 decoder.assert_not_called()
 
     def test_renamed_synthetic_protected_bytes_are_blocked(self):
         renamed = self.folder / 'innocent_name.mov'; renamed.write_bytes(self.path.read_bytes())
         for split in ['quarantine', 'test', 'excluded_by_user']:
             with self.subTest(split=split), self.registry(split=split), patch.object(inputs.cv2, 'VideoCapture') as decoder:
-                self.assertCode('source_restricted', self.service.create_session, renamed, rights_confirmed=True)
+                self.assertCode('source_restricted', self.service.create_session, renamed)
                 decoder.assert_not_called()
 
     def test_unverified_training_license_is_not_an_inference_whitelist(self):
@@ -217,15 +230,15 @@ class AdmissionTests(unittest.TestCase):
         def service(folder, **kwargs): return CourtVisionService(folder, detector=FixtureDetector())
         with patch.object(ui, 'ROOT', self.folder), patch.object(ui, 'CourtVisionService', side_effect=service), \
              patch.object(ui, 'read_json', side_effect=AssertionError('No historical annotation needed')):
-            run = ui.WalkthroughRun(self.path, 'B', rights_confirmed=True, output_root=self.folder/'run')
+            run = ui.WalkthroughRun(self.path, 'B', output_root=self.folder/'run')
             try:
                 self.assertEqual(run.points, {})
                 run.reference(0)
                 self.assertEqual(run.points, {})
                 self.assertEqual(run.orientation, {})
                 self.assertEqual(run.session['video']['video_sha256'], digest(self.path))
+                self.assertEqual(run.session['admission']['rights_attestation'], 'not_provided')
             finally: run.close()
-        with self.assertRaises(ValueError): ui.WalkthroughRun(self.path, 'B')
         with self.assertRaises(ValueError): ui.WalkthroughRun(self.path, 'A', rights_confirmed=True)
 
     @unittest.skipUnless(importlib.util.find_spec('fastapi'), 'Optional HTTP dependencies not installed')
@@ -236,7 +249,10 @@ class AdmissionTests(unittest.TestCase):
             upload = client.post('/videos?filename=my_game.mp4', content=self.path.read_bytes())
             self.assertEqual(upload.status_code, 201)
             source = upload.json()['video_source']
-            self.assertEqual(client.post('/sessions', json=dict(video_source=source)).status_code, 403)
+            opened = client.post('/sessions', json=dict(video_source=source))
+            self.assertEqual(opened.status_code, 201)
+            self.assertEqual(opened.json()['admission']['rights_attestation'], 'not_provided')
+            self.assertNotIn('affirmed', opened.json()['admission'])
             self.assertEqual(client.post('/sessions', json=dict(video_source=source, rights_confirmed='true')).status_code, 422)
             created = client.post('/sessions', json=dict(video_source=source, rights_confirmed=True, declared_by='Fixture author'))
             self.assertEqual(created.status_code, 201)

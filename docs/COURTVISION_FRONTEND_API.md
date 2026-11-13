@@ -86,19 +86,23 @@ Select one project video:
 
 Bare filenames resolve in `data/videos`, independently of the shell working directory. HTTP paths are confined to the configured video root and backend upload directory. The Python service also accepts explicit absolute paths for authorized local inputs. Existing project scope exclusions are respected.
 
-The fixed IMG_3110 baseline above uses its existing reviewed evidence. **Every user-provided source requires a session rights declaration**, with an optional declarant name:
+The fixed IMG_3110 baseline above uses its existing reviewed evidence. User-provided inference sources can be opened without a separate rights checkbox:
 
 ```json
-{"video_source": "uploads/<unique>_game.mp4", "rights_confirmed": true, "declared_by": "operator"}
+{"video_source": "uploads/<unique>_game.mp4"}
 ```
 
-In Python, use `service.create_session(absolute_path, rights_confirmed=True, declared_by="operator")`. The caller must obtain the user's affirmation before setting this flag. The returned `admission` record stores the statement, timestamp, source SHA256 and `scope="inference_only"`; it is persisted as the session's `admission.json`. It does not grant dataset eligibility or alter research provenance. Ordinary new videos need no research registry entry or reviewed annotation. Existing quarantine, explicit exclusion and protected held-out identities remain blocked by name and SHA256 before decoding, including renamed/reuploaded copies. An unverified training license alone is not an inference whitelist rule.
+In Python, use `service.create_session(absolute_path)`. An optional `declared_by` string is stored as a `session_label` when no rights attestation was supplied. Default admission is `kind="user_provided"`, `rights_attestation="not_provided"`, with timestamp, source SHA256, `scope="inference_only"` and `grants_dataset_eligibility=false`. It contains no fabricated `affirmed`, `statement`, declarant or historical evidence. The record persists in `admission.json`.
 
-Alternatively `POST /videos?filename=game.mp4` with the file itself as the request body and `Content-Type: application/octet-stream`. The response includes `video_source: "uploads/<unique>_game.mp4"`; submit that token and the rights declaration to `/sessions`. Uploads stream to disk with an 8 GiB default limit (bounded by both `create_app` and the service limit). Upload receipt does not prove video validity; session creation checks actual first-frame decoding, native resolution, positive FPS/frame count, size and stable source identity. Native dimensions are limited to 8192 per side and 8192 x 4320 total pixels. Later decode/tracking failures stop processing. Failed/interrupted/restricted uploads have their partial files removed. No pre-existing video is overwritten or deleted.
+For compatibility, a caller that actually obtains an explicit affirmation may still send `rights_confirmed: true` and an optional `declared_by`; that creates the existing `user_declaration` record. Never infer this flag from selecting/uploading/opening a file. False/omitted does not claim verified legal permission or a denial of rights.
+
+Ordinary new videos need no research registry entry or reviewed annotation. Existing quarantine, explicit exclusion and protected held-out identities remain blocked by name and SHA256 before decoding, including renamed/reuploaded copies. Optional attestation cannot override those checks. Admission does not grant dataset eligibility or alter research provenance. An unverified training license alone is not an inference whitelist rule.
+
+Alternatively `POST /videos?filename=game.mp4` with the file itself as the request body and `Content-Type: application/octet-stream`. The response includes `video_source: "uploads/<unique>_game.mp4"`; submit that token to `/sessions`. Uploads stream to disk with an 8 GiB default limit (bounded by both `create_app` and the service limit). Upload receipt does not prove video validity; session creation checks actual first-frame decoding, native resolution, positive FPS/frame count, size and stable source identity. Native dimensions are limited to 8192 per side and 8192 x 4320 total pixels. Later decode/tracking failures stop processing. Failed/interrupted/restricted uploads have their partial files removed. No pre-existing video is overwritten or deleted.
 
 Initialize the frontend with **no corner coordinates** for each new video. Users select a suitable reference, click four guided corners A-B-C-D around the paint perimeter, inspect the preview and explicitly confirm. No basket-end dropdown or physical-anchor text fields are required for user inference. Readability alone does not establish suitable geometry or successful mapping.
 
-Session metadata includes `video_sha256`, `width`, `height`, `fps`, `total_frames` and `filename`. Frame responses include `timestamp_seconds`, `source_sha256` and `image`:
+Session metadata includes `video_sha256`, `width`, `height`, `fps`, `total_frames`, `filename`, `duration_seconds`, `duration_is_estimate: true` and `frame_count_source: "container_metadata"`. Duration is total frames / reported FPS; it is an estimate of video time, not processing runtime or a verified variable-frame-rate timeline. Missing/nonfinite/nonpositive metadata and fractional frame counts are rejected with `invalid_video_metadata`; the notebook disables selection instead of inventing counts. Indexed MP4/MOV admission reads one frame and does not scan all decoded frames. Existing source hashing still reads file bytes. Corruption or inaccurate counts discovered during later decoding stop the run. Frame responses include `timestamp_seconds`, `source_sha256` and `image`:
 
 ```json
 {
@@ -180,6 +184,10 @@ Even a rejected new calibration draft clears the previous calibration and curren
 ```
 
 `end_frame` is inclusive. Omit it to process through the video's last frame. Processing starts at the **confirmed reference frame**, which can be any suitable frame. An earlier prefix is explicitly reported as unprocessed; backward tracking is not implemented. No silent frame cap. The demo CLI's 150-frame cap is only a deliberate short integration fixture.
+
+The notebook always sends an explicit end: its default is `min(reference_frame + 150, total_frames - 1)`. Opening a video starts no job. It enforces `0 <= start <= end < total_frames` and requires acknowledgment for more than 600 frames. Start is the shared calibrated reference control; changing it revokes confirmation. The video panel and range bounds refresh on each new source. Frontends should use the same bounded selection rather than omit `end_frame` inadvertently.
+
+Progress is `processed_frames / (requested_range[1] - requested_range[0] + 1)`; multiply by 100 for percentage. Display the absolute selected indices and total video frames separately. Processed video time is approximately `processed_frames / fps`. A stopped run can finish below 100%; do not relabel it as successful completion. These calculations do not estimate wall-clock completion time.
 
 Poll `GET /sessions/{sid}` for `processing.status`, `requested_range`, `processed_frames`, `last_processed_frame`, accepted/rejected counts, `error`, and `run_id`. HTTP processing runs in a single background queue. Results are streamed to JSONL, with a per-frame offset index; video images are not accumulated in memory. Uploaded external detection dictionaries are held in memory, so prefer the detector adapter for long recordings. Source hashing can take time before the job is accepted. Changing calibration while processing returns `session_busy`.
 
