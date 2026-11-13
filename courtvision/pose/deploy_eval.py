@@ -54,7 +54,7 @@ def exports():
     for choice, (weights, sizes) in export.MODELS.items():
         for imgsz in sizes:
             for backend, int8 in VARIANTS:
-                if int8 and choice not in export.INT8:
+                if int8 and choice not in export.INT8 or choice in export.TENSORRT_ONLY and backend != "tensorrt":
                     continue
                 path = deploy.export_path(weights, imgsz, backend, int8)
                 if path.exists():

@@ -40,13 +40,15 @@ def frames(clip, count):
     return out
 
 
-def pose_rows(device, clips, count):
+def pose_rows(device, clips, count, models=None):
     rows = []
     gpu = str(device).startswith("cuda")
     for choice, (weights, sizes) in export.MODELS.items():
+        if models and choice not in models or choice in export.TENSORRT_ONLY and not gpu:
+            continue
         for imgsz in sizes:
             for backend, int8 in (("torch", False), ("onnx", False), ("openvino", False), ("openvino", True), ("tensorrt", False)):
-                if int8 and choice not in export.INT8 or backend == "tensorrt" and not gpu:
+                if int8 and choice not in export.INT8 or backend == "tensorrt" and not gpu or choice in export.TENSORRT_ONLY and backend not in ("torch", "tensorrt"):
                     continue
                 if backend != "torch" and not deploy.export_path(weights, imgsz, backend, int8).exists():
                     continue
@@ -128,14 +130,15 @@ def main():
     parser.add_argument("--clip", nargs="+", default=[str(clip) for clip in CLIPS if clip.is_file()], help="1080p clips to time (default: the two used for the project's table)")
     parser.add_argument("--frames", type=int, default=300)
     parser.add_argument("--json", default=None, help="also save the table here")
+    parser.add_argument("--models", nargs="+", default=None, choices=list(export.MODELS), help="time only these pose models, and no scorer")
     args = parser.parse_args()
     device = deploy.resolve_device(args.device)
     clips = {Path(clip).name: frames(clip, args.frames) for clip in args.clip}
     if not clips:
         sys.exit("No clip found: pass one with --clip.")
     print(json.dumps(machine(device)))
-    table = {"machine": machine(device), "pose": pose_rows(device, clips, args.frames),
-             "scoring": scoring_rows(device, "torch") + (scoring_rows("cpu", "onnx") if deploy.MOTIONBERT_ONNX.is_file() else []), "sizes_mb": sizes()}
+    table = {"machine": machine(device), "pose": pose_rows(device, clips, args.frames, args.models),
+             "scoring": [] if args.models else scoring_rows(device, "torch") + (scoring_rows("cpu", "onnx") if deploy.MOTIONBERT_ONNX.is_file() else []), "sizes_mb": sizes()}
     if args.json:
         Path(args.json).write_text(json.dumps(table, indent=1) + "\n", encoding="utf-8")
         print(f"saved {args.json}")

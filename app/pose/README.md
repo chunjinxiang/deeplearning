@@ -21,6 +21,7 @@ python -m app.pose.live_demo --source videos/some_clip.mp4       # a recording a
 python -m app.pose.live_demo --source rtsp://...                 # a stream URL, with lite-general
 python -m app.pose.live_demo --source 0 --model accurate         # stock yolo11m-pose
 python -m app.pose.live_demo --source videos/some_clip.mp4 --model lite-general   # stock Lite on a video file
+python -m app.pose.live_demo --source videos/some_clip.mp4 --model max --backend tensorrt   # yolo11x-pose, pose display only
 ```
 
 | Option | Meaning |
@@ -28,6 +29,7 @@ python -m app.pose.live_demo --source videos/some_clip.mp4 --model lite-general 
 | `--model lite-court` (default for video files) | yolo11n-pose fine-tuned on our court (task 12), 960 px for video files, 640 px for a webcam or stream |
 | `--model lite-general` (default for a webcam or stream) | stock yolo11n-pose at the same input sizes |
 | `--model accurate` | stock yolo11m-pose at 1280 px: better keypoints, wants a GPU |
+| `--model max` | stock yolo11x-pose at 1920 px, for video files only and pose display only (no score): see its model card below. Use with `--backend tensorrt` |
 
 **Why the source picks the Lite model.** The court Lite of task 12 finds players on our court that stock misses, but it scores about 0 on COCO (keypoint AP 0.004 against stock's 0.345) and often finds nobody on an unfamiliar scene. A video file is usually our court, and a webcam usually isn't. `lite` and `lite-stock` still work as the earlier names of `lite-court` and `lite-general`.
 
@@ -42,7 +44,7 @@ Task 12b trained a Lite and an Accurate with COCO replay (L2 and M2). Both find 
 | `--scorer b2` | the earlier whole-body B2 score |
 | `--imgsz N` | overrides the detector input size |
 | `--device auto` (default) | CUDA, then Apple MPS, then CPU; or `cuda`, `mps`, `cpu` |
-| `--backend torch` (default) | the pose model on PyTorch; `tensorrt` (NVIDIA, FP16, built per machine), `openvino` or `onnx` (CPU) run its export, and the last two also run the scorer's MotionBERT through ONNX Runtime. See `tools/setup_demo_machine.md` |
+| `--backend torch` (default) | the pose model on PyTorch; `tensorrt` (NVIDIA, FP16, built per machine), `openvino` or `onnx` (CPU) run its export, and with the last two `--scorer deep` also runs its MotionBERT through ONNX Runtime (v1-upper stays on PyTorch). See `tools/setup_demo_machine.md` |
 | `--int8` | with `--backend openvino` and a Lite model: its INT8 version |
 | `--enrol-shots N` | shots in a new profile (default 10) |
 | `--score-norm spread` (default) | score relative to the profile's enrolment median + spread |
@@ -56,6 +58,29 @@ On first use, the stock pose weights are downloaded to `.cache/models/` and chec
 **The fine-tuned Lite weights are not in git or downloaded.** Copy `distill-own-trackid-960.pt` into `.cache/models/` by hand; it is checked against its sha256. Without the file, `--model lite` warns and uses stock yolo11n-pose, which finds far fewer distant players.
 
 The first run also fits the final B2 model on the SPL data, takes a few seconds, and caches it in `outputs/pose/models/b2_final.pkl`.
+
+### Model card: `--model max` (post-freeze task A, `data/pose/max_model.json`)
+
+| | |
+|---|---|
+| Model | stock yolo11x-pose (COCO), task 12's teacher; sha256 `013c43543b0751b8918486ba96e01ee44a59040683a07f96cc22bcc2cb7785f8`, 118.5 MB |
+| Input | 1920 px, one pass, no flip (task 12 used a flip as well, only to make training labels) |
+| Use | **Video files only, pose display only.** Refused for a webcam or stream, never the default. It draws the skeleton, but gives no score and can't enrol a player |
+| Runs on | TensorRT FP16 (`--backend tensorrt`, engine 120.6 MB, built per machine by `tools/build_tensorrt.py`); otherwise PyTorch. No ONNX or OpenVINO version: too slow for a CPU |
+| Speed, 1080p, project PC (RTX 5070 Ti) | TensorRT 30 FPS (33 ms per frame); PyTorch 12-13 FPS (80 ms). Accurate: 108-116 and 58 FPS |
+| TensorRT against PyTorch | 0.0016 box heights mean keypoint difference on 200 old own frames, all 293 people matched |
+| Keypoints (task 12, TrackID3x3 test, PCK at 0.1) | Indoor 0.642, Outdoor 0.933, Drone 0.969; Accurate 0.586, 0.792, 0.608 |
+
+**Why no score.** The rule, fixed before the result: max may feed the scorers only if the scores from its poses rank the same shots as the scores from Accurate's, with a pooled Spearman of at least 0.9 for both V1 upper and V1 upper + A. It was tested on 66 later shots of the old own adaptation footage (3 groups, 2 players, 10 enrolment shots each), never the test footage. It failed:
+
+| Scorer | Spearman, pooled | Max minus Accurate, mean | Mean absolute difference | Per group: 01 navy, 01 red, 02 red |
+|---|---|---|---|---|
+| V1 upper | 0.86 | -7.0 points | 8.1 | 0.48, 0.90, 0.95 |
+| V1 upper + A | 0.79 | -7.8 points | 8.5 | 0.50, 0.63, 0.93 |
+
+So the frozen scores, mapped and tested with Accurate's poses, aren't interchangeable with scores from max's poses. This says the two differ, not which is right.
+
+**Limits.** Max took no part in the final tests. The agreement check has 3 groups from 2 players. Speed was measured only on this PC: on a laptop GPU it will be slower, and a video file then drops frames to keep real time.
 
 ## Demo helper: convert a video to 1080p
 

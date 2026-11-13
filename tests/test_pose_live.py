@@ -522,11 +522,43 @@ class ModelChoiceTests(unittest.TestCase):
             self.assertEqual(engine.PoseDetector(device="cpu", live=True).choice, "lite-general")
             self.assertEqual(engine.PoseDetector(device="cpu", live=True).name, engine.LITE_STOCK)
 
-    def test_the_three_options(self):
-        self.assertEqual(set(engine.DETECTORS), {"lite-court", "lite-general", "accurate"})
+    def test_the_four_options(self):
+        self.assertEqual(set(engine.DETECTORS), {"lite-court", "lite-general", "accurate", "max"})
         self.assertEqual(engine.DETECTORS["lite-court"][0], engine.LITE_STUDENT)
         self.assertEqual(engine.DETECTORS["lite-general"][0], "yolo11n-pose")
         self.assertEqual(engine.DETECTORS["accurate"][0], "yolo11m-pose")
+        self.assertEqual(engine.DETECTORS["max"], ("yolo11x-pose", {"file": 1920}))
+
+    def test_max_is_for_video_files_only_and_never_the_default(self):
+        self.assertNotIn("max", (engine.default_model(live=True), engine.default_model(live=False)))
+        with mock.patch.object(engine.extract, "load_model", return_value=None):
+            self.assertEqual(engine.PoseDetector("max", device="cpu").imgsz, 1920)
+            with self.assertRaisesRegex(ValueError, "video files only"):
+                engine.PoseDetector("max", device="cpu", live=True)
+            with self.assertRaisesRegex(ValueError, "video files only"):
+                engine.PoseDetector("max", device="cpu", live=True, imgsz=640)
+
+
+class MaxDisplayOnlyTests(unittest.TestCase):
+    detector = type("Detector", (), {"choice": "max", "device": "cpu", "backend": "torch"})()
+
+    def test_display_only_max_neither_enrols_nor_scores(self):
+        with mock.patch.object(engine, "MAX_FEEDS_SCORERS", False):
+            eng = new_engine(b2=tiny_b2(), detector=self.detector)
+            self.assertTrue(eng.display_only)
+            self.assertEqual(eng.start_enrolment("Cy", "right")["type"], "enrolment_refused")
+            self.assertIsNone(eng.enrolment)
+            events = run(eng, *stream(1))
+        self.assertIn("release", [event["type"] for event in events])
+        self.assertTrue(all(event["type"] != "shot_scored" for event in events))
+        self.assertIn(engine.DISPLAY_ONLY_NOTE, [event.get("reason") for event in events])
+
+    def test_max_scores_when_the_check_allows_it(self):
+        with mock.patch.object(engine, "MAX_FEEDS_SCORERS", True):
+            self.assertFalse(new_engine(detector=self.detector).display_only)
+        other = type("Detector", (), {"choice": "accurate", "device": "cpu", "backend": "torch"})()
+        with mock.patch.object(engine, "MAX_FEEDS_SCORERS", False):
+            self.assertFalse(new_engine(detector=other).display_only)
 
     def test_earlier_names_still_work(self):
         with mock.patch.object(engine.extract, "load_model", return_value=None):

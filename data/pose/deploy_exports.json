@@ -98,6 +98,14 @@
    "bytes": 43916700,
    "sha256": "119b71bca4ef27cbdef1c1c209ff793699dbf9e4fbc7a3481a574ab9c2db6069"
   },
+  "max-1920-torch": {
+   "bytes": 118481010,
+   "sha256": "162bda22f0541f4a4777401fff7e900823a213d2b14bfc258234550c1bb6680e"
+  },
+  "max-1920-tensorrt": {
+   "bytes": 120552532,
+   "sha256": "3a99b0854f25615860138ae127e1d61090b8009647c469b47c19368e0f9f8b61"
+  },
   "motionbert-block1-onnx": {
    "bytes": 12969171,
    "sha256": "7a0099e8cb84a985fafe6c5432ff230afe2db7e2451611b3a0a65264a009b383"

@@ -45,8 +45,8 @@ by its sha256 when the app loads it; a missing file makes the app warn and fall 
 | `outputs/pose/profiles/*.json` and `*.npz` | small | players already enrolled (optional) | | players enrol again in the app |
 | `outputs/pose/distill/replay_clips/practice_session_02_first_180s_1080p.mp4` | | the 2-minute check below (optional) | | use any 1080p clip |
 
-Stock `yolo11n-pose.pt` and `yolo11m-pose.pt` download on first use (internet needed once). To avoid that, also copy `.cache/models/yolo11n-pose.pt`
-and `.cache/models/yolo11m-pose.pt`. The scores' mappings and the frozen hashes are committed (`data/pose/`), so nothing else is needed.
+Stock `yolo11n-pose.pt`, `yolo11m-pose.pt` and `yolo11x-pose.pt` (for `--model max`, 118 MB) download on first use (internet needed once). To
+avoid that, also copy them from `.cache/models/`. The scores' mappings and the frozen hashes are committed (`data/pose/`), so nothing else is needed.
 
 ## 3. Optimised pose models
 
@@ -57,7 +57,7 @@ from another machine:
 python tools/build_tensorrt.py
 ```
 
-It builds 5 engines into `.cache/models/exports/` and prints, for each, its keypoint difference from PyTorch on 20 frames. It should be about
+It builds 6 engines into `.cache/models/exports/`, including `--model max` (yolo11x-pose at 1920 px, the slowest to build), and prints, for each, its keypoint difference from PyTorch on 20 frames. It should be about
 0.001 box heights, with all people matched.
 
 On a CPU-only machine, make the ONNX and OpenVINO models instead. Or copy the whole `.cache/models/exports/` folder from the project PC, except

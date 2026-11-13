@@ -5,6 +5,7 @@ Run from the project root (pose environment):
     python -m app.pose.live_demo --source videos/clip.mp4          # a recording at real speed, with lite-court (task 12)
     python -m app.pose.live_demo --source 0 --model accurate       # stock yolo11m-pose
     python -m app.pose.live_demo --source clip.mp4 --model lite-general     # stock Lite on a video file
+    python -m app.pose.live_demo --source clip.mp4 --model max --backend tensorrt   # yolo11x-pose, video files only
 
 Mouse: left click = follow that player; right click = back to automatic choice.
 Keys: E = enrol a new player (name and shooting hand are typed in the terminal), Y / N = answer the
@@ -150,9 +151,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--source", default="0", help="webcam index, video file or stream URL")
     parser.add_argument("--model", default=None, choices=[*engine.DETECTORS, *engine.ALIASES],
-                        help="default: lite-court for a video file, lite-general for a webcam or stream")
+                        help="default: lite-court for a video file, lite-general for a webcam or stream; max (yolo11x-pose) is for video files only")
     parser.add_argument("--imgsz", type=int, default=None,
-                        help="detector input size (default: Lite 960 for video files, 640 for webcam or stream; accurate 1280)")
+                        help="detector input size (default: Lite 960 for video files, 640 for webcam or stream; accurate 1280; max 1920)")
     parser.add_argument("--scorer", default="v1-upper", choices=list(engine.SCORERS),
                         help="upper: the upper-body score of task 10g, provisional until the session test; b2: the earlier whole-body score")
     parser.add_argument("--show-legs", action="store_true", help="show the legs bar with the upper-body score; off by default, as it has no evidence behind it")
@@ -172,6 +173,8 @@ def main():
     eng.prepare_profiles()
     print(f"Source: {args.source} ({source.fps:.0f} fps)  model: {detector.choice} ({detector.name}) at {detector.imgsz} px, {detector.backend} on {detector.device}  "
           f"profiles: {sorted(eng.profiles) or 'none'}")
+    if eng.display_only:
+        print(engine.DISPLAY_ONLY_NOTE)
     print(HELP)
     view = {"scale": 1.0}
 
@@ -213,7 +216,8 @@ def main():
                 if hand not in ("right", "left"):
                     print("Hand must be right or left; enrolment not started.")
                     continue
-                print(describe(eng.start_enrolment(name, hand, args.enrol_shots)) + " - take the shots now")
+                started_enrolment = eng.start_enrolment(name, hand, args.enrol_shots)
+                print(started_enrolment["reason"] if started_enrolment["type"] == "enrolment_refused" else describe(started_enrolment) + " - take the shots now")
             if cv2.getWindowProperty(WINDOW, cv2.WND_PROP_VISIBLE) < 1:
                 break
     finally:

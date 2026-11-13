@@ -26,6 +26,25 @@ class ExportListTests(unittest.TestCase):
         self.assertEqual(export.MODELS["accurate"], ("yolo11m-pose", (1280,)))
         self.assertEqual(export.INT8, ("lite-general", "lite-court"))
 
+    def test_max_is_tensorrt_only(self):
+        self.assertEqual(export.MODELS["max"], ("yolo11x-pose", (1920,)))
+        self.assertEqual(export.TENSORRT_ONLY, ("max",))
+        with mock.patch.object(export, "export_one") as one:
+            export.export_pose()
+        self.assertNotIn("yolo11x-pose", [call.args[0] for call in one.call_args_list])
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(deploy, "EXPORTS", Path(folder)), mock.patch.object(export, "export_one") as one:
+            export.export_tensorrt()                                         # never the real exports folder
+        self.assertIn(("yolo11x-pose", 1920, "tensorrt"), [call.args for call in one.call_args_list])
+
+    def test_the_build_leaves_no_onnx_option_for_max(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(deploy, "EXPORTS", Path(folder)), mock.patch.object(export, "export_one"):
+            stray = deploy.export_path("yolo11x-pose", 1920, "onnx")
+            stray.write_bytes(b"")
+            export.export_tensorrt()
+            self.assertFalse(stray.exists())
+            stray.write_bytes(b"")
+            self.assertNotIn("max", [row[1] for row in deploy_eval.exports()])
+
     def test_calibration_uses_old_own_frames_only(self):
         with tempfile.TemporaryDirectory() as folder:
             images = Path(folder) / "images/own_train"
@@ -73,6 +92,22 @@ class ParityTests(unittest.TestCase):
 
     def test_labels(self):
         self.assertEqual(deploy_eval.label("lite-court", 960, "openvino", True), "lite-court-960-openvino-int8")
+
+
+class MaxAgreementTests(unittest.TestCase):
+    def test_compare_uses_only_shots_in_both(self):
+        from app.pose import max_eval
+        row = max_eval.compare({"a": 10.0, "b": 20.0, "c": 30.0, "d": 5.0}, {"a": 12.0, "b": 22.0, "c": 33.0, "e": 1.0})
+        self.assertEqual(row["shots"], 3)
+        self.assertAlmostEqual(row["spearman"], 1.0)
+        self.assertAlmostEqual(row["mean_difference"], -7 / 3)
+        self.assertAlmostEqual(row["mean_absolute_difference"], 7 / 3)
+
+    def test_the_rule_needs_both_scorers(self):
+        from app.pose import max_eval
+        self.assertTrue(max_eval.decide({"v1-upper": {"spearman": 0.95}, "deep": {"spearman": 0.9}}))
+        self.assertFalse(max_eval.decide({"v1-upper": {"spearman": 0.95}, "deep": {"spearman": 0.89}}))
+        self.assertFalse(max_eval.decide({"v1-upper": {"spearman": None}, "deep": {"spearman": 0.99}}))
 
 
 class BenchmarkTests(unittest.TestCase):
