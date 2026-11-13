@@ -14,13 +14,14 @@ import uuid
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt
+from fastapi.responses import JSONResponse, FileResponse
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, RootModel
 
 from courtvision.video_paths import get_project_root, VIDEO_SUFFIXES
 from .contracts import BackendError, FRAME_RESULT_SCHEMA, VERSION
 from .service import CourtVisionService
 from .video_inputs import require_inference_source
+from .shot_events import (SHOT_IMPORT_SCHEMA, SHOT_COLLECTION_SCHEMA, SUMMARY_SCHEMA, ARTIFACT_SCHEMA)
 
 
 class InputModel(BaseModel):
@@ -74,6 +75,28 @@ class ProcessRequest(InputModel):
 
 class ShotRequest(InputModel):
     hoop_reference: dict | None = None
+
+
+# Core JSON Schemas are the single contract source. The service performs
+# semantic validation against the actual session/run and saved player results.
+class ShotImportRequest(RootModel[dict]):
+    model_config = ConfigDict(json_schema_extra=SHOT_IMPORT_SCHEMA)
+
+
+class ShotCollectionResponse(RootModel[dict]):
+    model_config = ConfigDict(json_schema_extra=SHOT_COLLECTION_SCHEMA)
+
+
+class ShotSummaryResponse(RootModel[dict]):
+    model_config = ConfigDict(json_schema_extra=SUMMARY_SCHEMA)
+
+
+class ShotArtifactsResponse(RootModel[dict]):
+    model_config = ConfigDict(json_schema_extra=ARTIFACT_SCHEMA)
+
+
+class ShotRenderRequest(InputModel):
+    analysis_id: str | None = None
 
 
 def create_app(service=None, *, allowed_video_roots=None, upload_limit_bytes=8 * 1024**3, shot_provider=None):
@@ -136,17 +159,49 @@ def create_app(service=None, *, allowed_video_roots=None, upload_limit_bytes=8 *
         return FRAME_RESULT_SCHEMA
 
     @app.get('/schemas/shot-event')
-    def shot_schema():
-        from .shots import SHOT_EVENT_SCHEMA
+    def shot_schema(version: Literal['1.0','1.1']='1.1'):
+        if version=='1.0':
+            from .shots import SHOT_EVENT_SCHEMA
+        else:
+            from .shot_events import SHOT_EVENT_SCHEMA
         return SHOT_EVENT_SCHEMA
 
-    @app.post('/sessions/{session_id}/shots')
+    @app.get('/schemas/shot-import')
+    def shot_import_schema():
+        return SHOT_IMPORT_SCHEMA
+
+    @app.post('/sessions/{session_id}/shots',response_model=ShotCollectionResponse)
     def analyze_shots(session_id: str, body: ShotRequest):
         return service.analyze_shots(session_id,provider=shot_provider,hoop_reference=body.hoop_reference)
 
-    @app.get('/sessions/{session_id}/shots')
+    @app.get('/sessions/{session_id}/shots',response_model=ShotCollectionResponse)
     def get_shots(session_id: str):
         return service.get_shots(session_id)
+
+    @app.post('/sessions/{session_id}/shots/import',response_model=ShotCollectionResponse)
+    def import_shots(session_id: str, body: ShotImportRequest):
+        return service.import_shots(session_id,body.root)
+
+    @app.get('/sessions/{session_id}/shots/summary',response_model=ShotSummaryResponse)
+    def shot_summary(session_id: str):
+        return service.get_shot_summary(session_id)
+
+    @app.post('/sessions/{session_id}/shots/render',response_model=ShotArtifactsResponse)
+    def render_shots(session_id: str, body: ShotRenderRequest | None=None):
+        return service.render_shot_chart(session_id,analysis_id=body.analysis_id if body else None)
+
+    @app.get('/sessions/{session_id}/shots/artifacts',response_model=ShotArtifactsResponse)
+    def shot_artifacts(session_id: str):
+        return service.get_shot_artifacts(session_id)
+
+    @app.get('/sessions/{session_id}/shots/artifacts/{artifact_id}/{filename}',
+        responses={200:{'description':'Generated PNG/SVG/JSON/CSV artifact',
+                        'content':{'image/png':{},'image/svg+xml':{},'application/json':{},'text/csv':{}}}})
+    def shot_artifact(session_id: str, artifact_id: str, filename: str):
+        from .shot_chart_rendering import ARTIFACT_TYPES
+        path=service.shot_artifact_file(session_id,artifact_id,filename)
+        return FileResponse(path,media_type=ARTIFACT_TYPES[filename],filename=filename,
+                            content_disposition_type='inline' if filename=='shot_chart.png' else 'attachment')
 
     @app.post('/videos', status_code=201)
     async def upload_video(request: Request, filename: str):

@@ -142,7 +142,7 @@ def render_frame(frame, result, *, debug=False, trails=True, raw=False, shot_eve
     if debug and result['registration']['valid']:
         points=np.array([source(p) for p in result['registration']['paint_corners']],np.int32)
         cv2.polylines(panel,[points[[0,2,3,1]]],True,(40,240,240),2)
-    visible=[e for e in (shot_events or []) if e['outcome_frame']<=result['frame_index']]
+    visible=[e for e in (shot_events or []) if e['outcome_frame'] is not None and e['outcome_frame']<=result['frame_index']]
     for event in visible:
         xy=event.get('release_court_xy')
         if xy is None:continue

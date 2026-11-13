@@ -355,13 +355,13 @@ answer = service.get_shots(sid)
 app = create_app(service, shot_provider=TeammateProvider())
 ```
 
-`POST /sessions/{sid}/shots` accepts `{"hoop_reference": null}` or a confirmed native-pixel hoop reference; `GET /sessions/{sid}/shots` returns the latest analysis for the current run. `GET /schemas/shot-event` publishes the event schema. The local endpoint is synchronous; a frontend should show a busy state and avoid calibration edits while it runs. Every analysis gets a unique immutable JSON file under service storage `shots/`; metadata binds it to source SHA256, run and inclusive source-frame range. Resetting calibration clears current shot access along with current player results. Invalid provider output returns `invalid_shot_events` without modifying raw frames.
+`POST /sessions/{sid}/shots` accepts `{"hoop_reference": null}` or a confirmed native-pixel hoop reference; `GET /sessions/{sid}/shots` returns the latest analysis for the current run. `GET /schemas/shot-event` now publishes Shot Event 1.1; `?version=1.0` retrieves the original baseline contract. The service normalizes both providers and imports into 1.1 while retaining 1.0 field names and abstentions. The local endpoint is synchronous; a frontend should show a busy state and avoid calibration edits while it runs. Every analysis gets a unique immutable JSON file under service storage `shots/`; metadata binds it to source SHA256, run and inclusive source-frame range. Resetting calibration clears current shot access along with current player results. Invalid provider output returns `invalid_shot_events` without modifying raw frames.
 
 The default `LocalShotBaseline` reuses `BallTracker`, `AttemptDetector`, `ReboundReviewAnalyzer`, `basic_detector.track_hoops` / `BallCropRecovery`, and `shot_chart.associate_shooter` without modifying teammate-owned files. The optional ball pass uses the already-loaded local YOLO11n sports-ball class (.25 confidence, 1280 input). The person predictor/options are unchanged. Existing crop recovery's two-player crop budget limits **additional ball searches**, never the player output list.
 
 COCO has no hoop class. The default provider therefore needs a user-selected, explicitly confirmed rim reference produced by `basic_detector.make_hoop_reference(video, box, reference_frame, start_frame=?, end_frame=?)`; it must match the actual processed range, source hash and native grid. Default mode is tracked, not an assumed static hoop. The notebook reuses the existing rim selector. If necessary, **Improve rim tracking** selects a rigid textured backboard patch, avoiding ball/net; tracking thresholds are not relaxed. Missing references produce `events: []`, unavailable diagnostics and unknown coverage. This is not a claim of zero attempts or zero makes. A future teammate provider with its own hoop evidence need not use the manual reference.
 
-### Shot Event Contract 1.0
+### Legacy Shot Event Contract 1.0
 
 | Field | Contract |
 |---|---|
@@ -384,3 +384,32 @@ Interpolate-supported outcomes are downgraded to UNKNOWN; missing balls/hoops ar
 `render_frame(..., shot_events=answer['events'])` shows only events whose outcome frame has occurred. Made circles, missed crosses and unknown diamonds use only non-null associated release coordinates. Unassociated events remain in the event table/counters. All positions remain unitless; the tan half court remains an illustrative unverified template. Notebook shot analysis writes a **new** H.264 export and shot JSON/CSV, preserving the player-only export. Track JSON/CSV and observation CSV retain separate raw/estimated coordinates and boxes.
 
 Real evidence: [multi-player/shot implementation report](../outputs/backend_multi_shots_20261113/IMPLEMENTATION_REPORT.md). The real four-player clip passed mapping; the tested shot baseline produced an UNKNOWN event and an empty-event failure case. Reliable real MADE and MISSED predictions have not both been demonstrated.
+
+
+## Shot Event integration and standalone chart (contract 1.1)
+
+Frame/player API contracts remain 1.0; **shot events are independently versioned 1.1**. See [Shot Event integration guide](COURTVISION_SHOT_EVENT_INTEGRATION.md) for the complete contract, adapter example, release-time rules, notebook instructions and tests.
+
+| Method / route | Result |
+|---|---|
+| `GET /schemas/shot-event?version=1.1` | Normalized event schema; explicit `1.0` remains available |
+| `GET /schemas/shot-import` | JSON import envelope and accepted event schema |
+| `POST /sessions/{sid}/shots` | Existing provider/baseline analysis; replaces active analysis, retains immutable earlier files |
+| `POST /sessions/{sid}/shots/import` | Validates and atomically merges predictions by `shot_id` within current run |
+| `GET /sessions/{sid}/shots` | Current normalized events, source/run identity, evidence and summary |
+| `GET /sessions/{sid}/shots/summary` | Overall/per-player counts and percentages, including unresolved events |
+| `POST /sessions/{sid}/shots/render` | Generates independent PNG/SVG and JSON/CSV; optional `analysis_id` guards stale requests |
+| `GET /sessions/{sid}/shots/artifacts` | Current artifact manifest with relative download URLs, MIME types, sizes and SHA256 |
+| `GET /sessions/{sid}/shots/artifacts/{artifact_id}/{filename}` | Download allowlisted file bound to this session/run |
+
+Import requires `schema_version`, actual `source_sha256`, current `run_id`, and `events`; optional `session_id` must also match. Events minimally need `shot_id`, `outcome`, `outcome_source`, and a release or outcome frame/timestamp. Full normalized records add source identity, nullable times, attempt confidence, association/mapping reasons, position provenance and consistent player label/color. Existing names `confidence`, `release_timestamp`, `outcome_timestamp`, `release_court_xy` remain unchanged; timestamps are seconds. See the schemas for all fields.
+
+Identical IDs/predictions are retries, not new attempts. Conflicting predictions under an existing ID return HTTP 409 without importing any part of the batch. Different IDs are considered different events; providers must supply stable IDs for the same physical attempt. The source, run and source-frame grid are verified. Provider output remains **predictions**, never reviewed annotations or dataset eligibility. Import does not rerun or modify player processing.
+
+Location resolution uses the saved reliable identity at release and a valid, non-suppressed release-time estimate (accepted raw projection only if no estimate exists). Outcome-time locations are never substituted. Explicit provider abstentions remain null. Supplied coordinates must use compatible unitless paint coordinates and match accepted release evidence; incompatible coordinate systems are rejected and unvalidated finite positions become null with a reason. Unassociated Made/Missed events still count globally. Unknown is excluded from `made / (made + missed)`; zero denominator returns null, displayed as N/A.
+
+Standalone artifacts: `shot_chart.png`, `shot_chart.svg`, `shot_chart_data.json`, `shot_events_resolved.json`, `shot_events.csv`, `shot_summary.json`, `shot_summary.csv`. Charts use player colors and outcome shapes, with statistics above the original tan/white half court. The template is illustrative, never verified physical geometry. No shot marker is invented when evidence is unavailable. Artifact downloads need the running session; files persist locally after service closure.
+
+The notebook exposes import, preview/current baseline events, chart generation, PNG opening and artifact links in section 8. Its optional synthetic demo creates its own fixture video/service and visibly marks every chart. Normal imports default to `data_kind=model_predictions`; `synthetic_demo` documents are rejected in ordinary sessions. The data-kind field declares provenance; it cannot prove a provider is truthful. Never relabel synthetic fixtures as model predictions.
+
+Shot operations are synchronous and limited to 5,000 events per run / 8 MiB JSON per import. Show a busy state and refresh after completion. Return `not_run`/empty events before analysis and `not_rendered` before chart creation. A run/calibration change invalidates the current events/chart. New event imports invalidate the current chart; identical retries retain it. Earlier generated files remain immutable and downloadable within the same current run.

@@ -95,6 +95,29 @@ def decode_image(payload):
     return image
 
 
+def choose_shot_json():
+    """Read bounded JSON data from a native picker; never load executable models."""
+    import tkinter as tk
+    from tkinter import filedialog
+    from courtvision.backend.shot_events import MAX_IMPORT_BYTES
+    root=None
+    try:
+        root=tk.Tk();root.withdraw();root.attributes('-topmost',True)
+        filename=filedialog.askopenfilename(parent=root,title='Import teammate shot events JSON',
+                                           filetypes=[('Shot event JSON','*.json')])
+        if not filename:return None
+        path=Path(filename).resolve()
+        if path.suffix.casefold()!='.json' or not path.is_file() or path.stat().st_size>MAX_IMPORT_BYTES:
+            raise ValueError('Choose a JSON file no larger than 8 MiB.')
+        with path.open('rb') as stream:data=stream.read(MAX_IMPORT_BYTES+1)
+        if len(data)>MAX_IMPORT_BYTES:raise ValueError('Shot JSON exceeds 8 MiB.')
+        return json.loads(data)
+    except tk.TclError as exc:
+        raise RuntimeError('JSON selection needs a local desktop kernel; the frontend can use the shot import API.') from exc
+    finally:
+        if root is not None:root.destroy()
+
+
 def user_error(exc):
     """Short recovery instructions; raw contracts remain available in diagnostics."""
     messages = {

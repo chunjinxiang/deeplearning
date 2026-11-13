@@ -43,6 +43,9 @@ class ShotContext:
     get_result: Callable
     person_detector: object = None
     hoop_reference: dict | None = None
+    session_id: str | None = None
+    run_id: str | None = None
+    data_kind: str = 'model_predictions'
 
 
 class ShotOutcomeProvider(Protocol):
@@ -50,6 +53,8 @@ class ShotOutcomeProvider(Protocol):
 
     The provider owns evidence/outcomes. IDs and release mapping must reference
     reliable saved observations. Return an empty list when no attempt is seen.
+    Shot Event 1.1 accepts minimal outcome/time evidence; the shared service
+    normalizes it. Existing 1.0 baseline events retain their explicit abstentions.
     """
     def analyze(self, context: ShotContext) -> dict: ...
 

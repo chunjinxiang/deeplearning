@@ -47,10 +47,14 @@ class CourtVisionService:
     Video processing is forward-only from the confirmed reference frame; no
     implicit mapping is produced for its uncalibrated prefix.
     """
-    def __init__(self,storage_directory=None,*,detector=None,player_weights=None,max_video_bytes=MAX_VIDEO_BYTES):
+    def __init__(self,storage_directory=None,*,detector=None,player_weights=None,max_video_bytes=MAX_VIDEO_BYTES,
+                 shot_data_kind='model_predictions'):
         self.storage=Path(storage_directory or get_project_root()/'outputs/backend_sessions').resolve()
         self.storage.mkdir(parents=True,exist_ok=True)
         self.max_video_bytes=max_video_bytes
+        if shot_data_kind not in {'model_predictions','synthetic_demo'}:
+            raise ValueError('Shot data kind must be model_predictions or synthetic_demo.')
+        self.shot_data_kind=shot_data_kind
         self.detector=detector if detector is not None else optional_local_detector(player_weights,self.storage/'detector_settings')
         self.sessions={};self.lock=threading.RLock();self.executor=ThreadPoolExecutor(max_workers=1,thread_name_prefix='courtvision')
 
@@ -303,7 +307,8 @@ class CourtVisionService:
 
     def analyze_shots(self,session_id,*,provider=None,hoop_reference=None):
         """Optional post-process: providers cannot rewrite player/run results."""
-        from .shots import ShotContext, LocalShotBaseline, validate_events
+        from .shots import LocalShotBaseline, validate_events
+        from .shot_events import normalize_events, merge_events
         s=self._session(session_id)
         with s.lock:
             self._idle(s);self._guard(s,strong=True)
@@ -312,23 +317,16 @@ class CourtVisionService:
                 raise BackendError('frames_required','Finish a mapping segment before analyzing shots.',status=409)
             s.busy=True
         try:
-            context=ShotContext(s.video,run['requested_range'][0],run['last_processed_frame'],
-                lambda f:self.get_frame_results(session_id,f),self.detector,deepcopy(hoop_reference))
+            context=self._shot_context(s,hoop_reference)
             answer=(provider or LocalShotBaseline()).analyze(context)
             if not isinstance(answer,dict) or 'events' not in answer:
                 raise BackendError('invalid_shot_events','Provider must return an events list and optional diagnostics.')
-            events=validate_events(answer['events'],context)
+            # Retain the existing strict baseline contract before normalizing.
+            legacy=[e for e in answer['events'] if isinstance(e,dict) and e.get('schema_version')=='1.0'] if isinstance(answer['events'],list) else []
+            validate_events(legacy,context)
+            events,_=merge_events([],normalize_events(answer['events'],context))
             self._guard(s,strong=True)
-            # Keep Windows paths short; unique exclusive files need no extra
-            # long temporary suffix under session/run/calibration directories.
-            aid=identifier('shots');folder=self.storage/'shots';folder.mkdir(exist_ok=True)
-            response=dict(schema_version='1.0',analysis_id=aid,session_id=s.id,run_id=run['run_id'],
-                source_sha256=s.video.sha256,frame_range=[context.start_frame,context.end_frame],
-                events=events,diagnostics=answer.get('diagnostics',{}))
-            with (folder/(aid+'.json')).open('x',encoding='utf-8') as stream:
-                json.dump(response,stream,indent=2,allow_nan=False)
-            with s.lock:run['shot_analysis_id']=aid
-            return response
+            return self._store_shots(s,events,answer.get('diagnostics',{}))
         finally:
             with s.lock:s.busy=False
 
@@ -336,5 +334,96 @@ class CourtVisionService:
         s=self._session(session_id)
         with s.lock:
             if s.run is None or not s.run.get('shot_analysis_id'):
-                return dict(schema_version='1.0',events=[],status='not_run')
+                return dict(schema_version='1.1',events=[],status='not_run')
             return read_json(self.storage/'shots'/(s.run['shot_analysis_id']+'.json'))
+
+    def _shot_context(self,s,hoop_reference=None):
+        from .shots import ShotContext
+        run=s.run
+        if run is None or not run.get('processed_frames') or 'finished_at' not in run:
+            raise BackendError('frames_required','Finish a mapping segment before using shot events.',status=409)
+        return ShotContext(s.video,run['requested_range'][0],run['last_processed_frame'],
+            lambda f:self.get_frame_results(s.id,f),self.detector,deepcopy(hoop_reference),
+            s.id,run['run_id'],self.shot_data_kind)
+
+    def _store_shots(self,s,events,diagnostics,import_result=None):
+        from .shot_events import EVENT_VERSION, shot_summary
+        context=self._shot_context(s)
+        aid=identifier('shots');folder=self.storage/'shots';folder.mkdir(exist_ok=True)
+        response=dict(schema_version=EVENT_VERSION,analysis_id=aid,session_id=s.id,run_id=s.run['run_id'],
+            source_sha256=s.video.sha256,filename=s.video.path.name,fps=s.video.fps,
+            frame_range=[context.start_frame,context.end_frame],coordinate_system=deepcopy(COORDINATES),
+            data_kind=self.shot_data_kind,events=events,diagnostics=diagnostics,summary=shot_summary(events))
+        if import_result is not None:response['import_result']=import_result
+        try:serialized=json.dumps(response,indent=2,allow_nan=False)
+        except (TypeError,ValueError) as exc:raise BackendError('invalid_shot_events','Provider diagnostics must be finite JSON.') from exc
+        with (folder/(aid+'.json')).open('x',encoding='utf-8') as stream:stream.write(serialized)
+        with s.lock:
+            s.run['shot_analysis_id']=aid
+            s.run.pop('shot_artifact_id',None)
+        return response
+
+    def import_shots(self,session_id,document):
+        """Atomic merge by shot_id in this run; identical retries never add counts."""
+        from .shot_events import JsonShotProvider, normalize_events, merge_events
+        s=self._session(session_id)
+        with s.lock:
+            self._idle(s);self._guard(s,strong=True)
+            context=self._shot_context(s);s.busy=True
+        try:
+            incoming=normalize_events(JsonShotProvider(document).analyze(context)['events'],context)
+            current=self.get_shots(session_id)
+            events,counts=merge_events(current['events'],incoming)
+            self._guard(s,strong=True)
+            if not counts['added'] and current.get('analysis_id'):
+                return dict(current,import_result=counts)
+            return self._store_shots(s,events,{'provider':'json_import','ground_truth':False},counts)
+        finally:
+            with s.lock:s.busy=False
+
+    def get_shot_summary(self,session_id):
+        from .shot_events import shot_summary
+        data=self.get_shots(session_id)
+        return dict(shot_summary(data['events']),analysis_id=data.get('analysis_id'),
+                    data_kind=data.get('data_kind',self.shot_data_kind))
+
+    def render_shot_chart(self,session_id,*,analysis_id=None):
+        from .shot_chart_rendering import render_shot_artifacts
+        s=self._session(session_id)
+        with s.lock:
+            self._idle(s);self._guard(s,strong=True);self._shot_context(s)
+            data=self.get_shots(session_id)
+            if not data.get('analysis_id'):
+                raise BackendError('shots_required','Run the optional baseline or import shot events first.',status=409)
+            if analysis_id is not None and analysis_id!=data['analysis_id']:
+                raise BackendError('shot_analysis_changed','Shot events changed; refresh before rendering.',status=409)
+            s.busy=True
+        try:
+            aid=identifier('chart');folder=self.storage/'shot_charts'/aid
+            manifest=render_shot_artifacts(data,folder,aid)
+            self._guard(s,strong=True)
+            with s.lock:s.run['shot_artifact_id']=aid
+            return manifest
+        finally:
+            with s.lock:s.busy=False
+
+    def get_shot_artifacts(self,session_id):
+        s=self._session(session_id)
+        with s.lock:
+            aid=s.run.get('shot_artifact_id') if s.run else None
+            if aid is None:return dict(status='not_rendered',files=[])
+            return read_json(self.storage/'shot_charts'/aid/'manifest.json')
+
+    def shot_artifact_file(self,session_id,artifact_id,filename):
+        """Allowlisted files from this session/run only; no client filesystem paths."""
+        from .shot_chart_rendering import ARTIFACT_TYPES
+        s=self._session(session_id)
+        if not re.fullmatch(r'chart_[0-9a-f]{32}',artifact_id) or filename not in ARTIFACT_TYPES:
+            raise BackendError('artifact_not_found','Unknown shot artifact.',status=404)
+        folder=self.storage/'shot_charts'/artifact_id
+        try:manifest=read_json(folder/'manifest.json')
+        except (OSError,ValueError) as exc:raise BackendError('artifact_not_found','Shot artifact is unavailable.',status=404) from exc
+        with s.lock:
+            if manifest['session_id']!=s.id or not s.run or manifest['run_id']!=s.run['run_id']:
+                raise BackendError('artifact_not_found','Artifact does not belong to this session/run.',status=404)
+        return folder/filename

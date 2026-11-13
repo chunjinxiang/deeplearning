@@ -191,7 +191,8 @@ class ShotContractTests(unittest.TestCase):
             def get_shots(self,sid):return dict(events=[event()],schema_version='1.0')
         service=Service();provider=object()
         with TestClient(create_app(service,shot_provider=provider)) as client:
-            self.assertEqual(client.get('/schemas/shot-event').json()['properties']['schema_version']['const'],'1.0')
+            self.assertEqual(client.get('/schemas/shot-event').json()['properties']['schema_version']['const'],'1.1')
+            self.assertEqual(client.get('/schemas/shot-event?version=1.0').json()['properties']['schema_version']['const'],'1.0')
             response=client.post('/sessions/example/shots',json={})
             self.assertEqual(response.status_code,200)
             self.assertIs(service.args['provider'],provider)
