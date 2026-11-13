@@ -433,6 +433,9 @@ a fingerprint, the distances of 30 fixed SPL shots. The tests read the 0-100 map
 | V3-aug | candidate (online) | online | V3-early with geometric augmentation, final model, block 1 upper tokens, 200 components, PCA on real + SPL | `9e1419ccfadfc7a5` | `1e35a888af514a82` |
 | A-real | classical control (online) | online | A with its PCA and normal-variation model on real + SPL, 240 components | `e8dd6490e647c397` | `bc93d68f4477f587` |
 
+**Note, 13 Nov:** B2's mapping was frozen with CRLF line endings from the Windows working copy; committed byte-exact on 13 Nov with a
+.gitattributes -text rule. Content unchanged; frozen hash unchanged.
+
 **Choices fixed with the freeze, before any score.**
 - **Block 1 uses 240 components,** the median of its 5 validation-chosen counts (160, 240, 200, 240, 240), as A and V1 got theirs. Before this,
   block 1 had no fit on all 5 players. The B2 + block 1 fusion uses B2's 160 and block 1's 240, with equal weights on z-scores.
