@@ -1,6 +1,6 @@
 """Short GIFs for the pose notebooks, so a reader on GitHub (which plays no embedded video) can see how the system works.
 
-Six GIFs, each at most 854x480, 10-15 fps, 6 s and about 3 MB, saved in docs/figures/gifs/:
+Seven GIFs, each at most 854x480, 10-15 fps, 6 s and about 3 MB, saved in docs/figures/gifs/:
 
 - flare:   one SPL shot as a skeleton, next to the same shot with a 20 degree elbow flare (pose_01 section 5.1).
 - cameras: the same SPL shot through four fixed virtual cameras (pose_01 section 4.3).
@@ -11,12 +11,13 @@ Six GIFs, each at most 854x480, 10-15 fps, 6 s and about 3 MB, saved in docs/fig
 - app:     the live app replaying the old own replay clip (adaptation set, not test) with its default settings: the first shot
            scored after a scripted enrolment, with the score card (pose_03 section 8).
 - phones:  one 6 Nov shot from phone A and phone B, synced, with the saved Accurate skeletons. No score is computed (pose_03 2).
+- references: one old own player's 10 enrolment shots as faint skeletons, with their next shot on top; no score (pose_03 section 8).
 
 Faces: on every video frame, each person's head is blurred (``pose_eval.blur_heads``), from the drawn model's people plus
 yolo11x-pose at 1920 px, so people the drawn model misses are blurred too. A contact sheet of every 3rd frame goes to
 outputs/pose/gifs_check/ (git-ignored) for checking by eye. The online test videos are never read.
 
-Usage, from the project root: python tools/make_gifs.py [flare cameras distill legs app phones]
+Usage, from the project root: python tools/make_gifs.py [flare cameras distill legs app phones references]
 """
 import argparse
 import copy
@@ -333,6 +334,33 @@ def make_legs():
                                                  "speed": "48 grid frames at 12 fps: about 3x slow motion"})
 
 
+def make_references(group_name="02 red"):
+    """One player's 10 enrolment shots as faint skeletons, with their next shot on top: what a profile compares against. Old own
+    adaptation shots, stored Accurate keypoints, normalised windows; skeletons only, and no score."""
+    from app.pose import distill_eval
+    from courtvision.pose import live, score_diagnosis
+    _, table = score_diagnosis.own_shots()
+    index = distill_eval.adaptation_index().set_index("shot_uid", drop=False)
+    groups = {score_diagnosis.group_name(key): index.loc[group.shot_uid] for key, group in score_diagnosis.players(table).items()}
+    windows = distill_eval.usable_windows(groups[group_name], datasets.KEYPOINTS)
+    uids = list(windows)
+    references = np.array([windows[u] for u in uids[:live.ENROLMENT_SHOTS]], float)
+    new = np.asarray(windows[uids[live.ENROLMENT_SHOTS]], float)
+    canvas = Canvas([references, new[None]], (420, 420))
+    frames = []
+    for row in list(range(48)) + [47] * 6:
+        image = canvas.blank()
+        for reference in references:
+            draw_pose(image, canvas, reference[row], colour=GHOST, thickness=2, seen=reference[row, :, 2] > 0)
+        draw_pose(image, canvas, new[row], thickness=3, seen=new[row, :, 2] > 0)
+        put(image, f"{group_name}: 10 references (grey), next shot (colour)", (10, 24), 0.5)
+        timeline(image, row)
+        frames.append(image)
+    return write_gif("reference_shots", frames, 12, {"source": f"old own footage, group {group_name}: its first 10 usable adaptation shots "
+                                                     f"and shot {uids[live.ENROLMENT_SHOTS]} (skeletons only, no score)",
+                                                     "speed": "48 grid frames at 12 fps: about 3x slow motion"})
+
+
 # ---------------------------------------------------------------- video GIFs
 
 def make_distill(seconds=5.0, gif_fps=10, crop_share=0.45):
@@ -480,7 +508,8 @@ def make_phones(half_window_s=1.0, gif_fps=15):
         "poses": "saved Accurate (yolo11m-pose 1280) poses; no score computed", "speed": "half speed (30 fps source at 15 fps)"})
 
 
-GIFS = {"flare": make_flare, "cameras": make_cameras, "distill": make_distill, "legs": make_legs, "app": make_app, "phones": make_phones}
+GIFS = {"flare": make_flare, "cameras": make_cameras, "distill": make_distill, "legs": make_legs, "app": make_app, "phones": make_phones,
+        "references": make_references}
 
 
 def main():

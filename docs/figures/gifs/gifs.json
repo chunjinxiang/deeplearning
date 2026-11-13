@@ -90,5 +90,16 @@
   "chosen_by": "real shot, confident phone B match, the largest shooter on both phones",
   "poses": "saved Accurate (yolo11m-pose 1280) poses; no score computed",
   "speed": "half speed (30 fps source at 15 fps)"
+ },
+ "references": {
+  "file": "docs/figures/gifs/reference_shots.gif",
+  "frames": 54,
+  "fps": 12.5,
+  "seconds": 4.32,
+  "width": 420,
+  "height": 420,
+  "bytes": 496900,
+  "source": "old own footage, group 02 red: its first 10 usable adaptation shots and shot trajectory_training_batch_v2_011 (skeletons only, no score)",
+  "speed": "48 grid frames at 12 fps: about 3x slow motion"
  }
 }
