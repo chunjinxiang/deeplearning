@@ -443,8 +443,10 @@ fingerprints moved. V1 upper's 30 fingerprint distances moved by at most 3.1e-5 
 (numpy 2.5.3, networkx 3.7, the rest unchanged) was rebuilt fresh as `.venv-pose` and pinned in `requirements-pose.lock.txt`: there,
 `frozen.load` passes for all 9 scorers, unchanged. The export tools moved to their own environment (`requirements-export.txt`). The app warns at
 start if its environment differs from the lock, and Ultralytics' automatic installs are off. The fingerprints also depend on the CPU thread
-setting: importing Ultralytics sets OMP_NUM_THREADS=1, which moves block 1's fingerprint, so `frozen.load` runs before Ultralytics is imported,
-as at the freeze and in the final tests.
+setting: importing Ultralytics first sets OMP_NUM_THREADS=1, so every thread pool runs one thread. That failed four fingerprints (block 1,
+V1 upper, V3-early, V3-aug) and moved V1 upper's distances by up to 2.7e-5 and its scores on 20 old own shots by up to 6e-5 points. Since
+14 Nov, `frozen.load` and every frozen fit's scoring run at the freeze's 14 threads and restore the previous count
+(`courtvision/pose/threads.py`), so they pass and give the freeze's scores in either import order (`tests/test_pose_threads.py`).
 
 **Choices fixed with the freeze, before any score.**
 - **Block 1 uses 240 components,** the median of its 5 validation-chosen counts (160, 240, 200, 240, 240), as A and V1 got theirs. Before this,

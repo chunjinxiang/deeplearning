@@ -13,7 +13,7 @@ import pickle
 
 import numpy as np
 
-from courtvision.pose import adapt_eval, adapt_train, baselines, deep_last, evaluate, extract, live, motionbert, upper
+from courtvision.pose import adapt_eval, adapt_train, baselines, deep_last, evaluate, extract, live, motionbert, threads, upper
 from courtvision.pose.shot_index import ROOT, digest
 
 FROZEN_JSON = ROOT / "data/pose/frozen_models.json"
@@ -133,25 +133,28 @@ def saved_fit(name, device=None, backend="torch"):
         if digest(path) != row["fit_sha256"]:
             raise ValueError(f"{path.name} isn't the frozen fit")
         with open(path, "rb") as f, deploy.tensors_on(device):
-            _FITS[key] = deploy.place(pickle.load(f), device, backend, onnx_allowed=name in deploy.ONNX_SCORERS)
+            _FITS[key] = threads.pin(deploy.place(pickle.load(f), device, backend, onnx_allowed=name in deploy.ONNX_SCORERS))
     return _FITS[key]
 
 
 def load(names=None):
-    """{name: fitted scorer} from the saved fits, refusing any that isn't the frozen one."""
+    """{name: fitted scorer} from the saved fits, refusing any that isn't the frozen one. The checks run at the freeze's thread count, and each
+    fit scores at it afterwards (``threads.pin``), whatever was imported before."""
     record = json.loads(FROZEN_JSON.read_text(encoding="utf-8"))
     spl, out = evaluate.load_spl(), {}
-    for name in names or record["scorers"]:
-        row, path = record["scorers"][name], FOLDER / f"{slug(name)}.pkl"
-        if digest(path) != row["fit_sha256"]:
-            raise ValueError(f"{name}: the saved fit isn't the frozen one")
-        with open(path, "rb") as f:
-            out[name] = pickle.load(f)
-        if fingerprint(out[name], spl) != row["fingerprint"]:
-            raise ValueError(f"{name}: scores differ from the frozen fingerprint")
-        mapping = row["mapping"]
-        if mapping and digest(ROOT / mapping["file"]) != mapping["sha256"]:
-            raise ValueError(f"{name}: its mapping changed after the freeze")
+    with threads.freeze_threads():
+        for name in names or record["scorers"]:
+            row, path = record["scorers"][name], FOLDER / f"{slug(name)}.pkl"
+            if digest(path) != row["fit_sha256"]:
+                raise ValueError(f"{name}: the saved fit isn't the frozen one")
+            with open(path, "rb") as f:
+                out[name] = pickle.load(f)
+            if fingerprint(out[name], spl) != row["fingerprint"]:
+                raise ValueError(f"{name}: scores differ from the frozen fingerprint")
+            mapping = row["mapping"]
+            if mapping and digest(ROOT / mapping["file"]) != mapping["sha256"]:
+                raise ValueError(f"{name}: its mapping changed after the freeze")
+            threads.pin(out[name])
     return out
 
 

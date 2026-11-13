@@ -176,14 +176,10 @@ DEV_SCORERS = ("B2", "A", "V1 upper")
 
 
 def load_frozen(names):
-    """``frozen.load``, unchanged, in the pinned environment (requirements-pose.lock.txt). It must run before anything imports Ultralytics:
-    importing it sets OMP_NUM_THREADS=1, which changes the floating-point summation order enough to move block 1's fingerprint, and the
-    freeze and the final tests ran without it."""
-    import sys
+    """``frozen.load``, unchanged, in the pinned environment (requirements-pose.lock.txt), loaded once per run. It sets the freeze's thread count
+    itself (courtvision/pose/threads.py), so what was imported before doesn't matter."""
     missing = [name for name in names if name not in FITS]
     if missing:
-        if "ultralytics" in sys.modules:
-            raise RuntimeError("load the frozen fits before anything imports ultralytics (it sets OMP_NUM_THREADS=1)")
         from courtvision.pose import frozen
         FITS.update(frozen.load(missing))
     return {name: FITS[name] for name in names}
