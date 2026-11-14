@@ -38,8 +38,8 @@ notebooks and large training artifacts remain on their own branches.
 
 ## Run and view
 
-Open `notebooks/shot_03_evaluation.ipynb`, the **Recorded shooting + pose + court
-integration** section near the end. Its display cell reads the committed small
+Open `notebooks/integration/recorded_pipeline_evaluation.ipynb`, the **Recorded shooting + pose + court
+integration** section (cell 4). Its display cell reads the committed small
 result snapshot and figure; it can run alone after a kernel restart, using the
 normal shooting kernel. No inference runs from that display cell.
 
@@ -124,9 +124,9 @@ Observed results:
 - All 44 frozen GRU outcomes were reproduced unchanged. No YOLO or pose
   inference or training was needed for this milestone.
 
-In `notebooks/shot_03_evaluation.ipynb`, run **cell 112** under **Confirmed paint
+In `notebooks/integration/recorded_pipeline_evaluation.ipynb`, run **cell 7** under **Confirmed paint
 calibration and release matching**. It works alone after a kernel restart and
-shows the table and saved figures. **Cell 114** plays the full-frame shot 3
+shows the table and saved figures. **Cell 9** plays the full-frame shot 3
 review clip if the ignored local video exists. Existing experiments are retained.
 
 Reproduce (separate integration environment, from repository root):
@@ -162,9 +162,39 @@ Run `python -m integration.review_shooter` in the integration environment to
 reproduce the cached-data join and figures. No video inference/training runs.
 The original five-match snapshot remains `results/court_release_v1.json`; the
 reviewed result is `results/court_release_v2.json`, with detailed local output in
-`outputs/integration_shooter_review_v1/`. Notebook cell **117** displays this
+`outputs/integration_shooter_review_v1/`. Integration notebook cell **12** displays this
 updated table, before/after coverage, and release-frame evidence without setup.
-Cells 112 and 114 remain the earlier result and the original full replay.
+Cells 7 and 9 retain the earlier result and the original full replay.
+
+### Combined result contract and notebook organization
+
+One dedicated integration notebook now holds the 11 original integration cells,
+moved intact from shooting evaluation with their outputs and graphs. Shooting
+cells 1-107 stay unchanged; a link replaces the moved sections. No teammate
+research notebooks or model code were moved. Pose research still lives on
+`pose/dev`, court research on `feature/automatic-court-segmentation`.
+
+**Latest display: cell 15** in
+`notebooks/integration/recorded_pipeline_evaluation.ipynb`. It runs alone after a
+kernel restart and shows the combined six-shot table and all-recording coverage.
+This branch's pose notebooks remain placeholders, not the teammate's full work.
+
+`combine_results.py` joins exact source/shot IDs into one app-facing record per
+shot, with separate `shooting`, `shooter`, `pose` and `court` objects. It preserves
+all 44 GRU decisions and explicitly represents the 38 events without pose/court
+processing. Feedback and coordinates are nullable with reasons; absence never
+changes an outcome or creates a success. `results/combined_recorded_v1.json`
+contains the versioned saved result. Reproduce with:
+
+```powershell
+& .\.venv-integration\Scripts\python.exe -m integration.combine_results
+& .\.venv-integration\Scripts\python.exe -m unittest discover -s tests -p test_combined_results.py -v
+```
+
+This is the data boundary for a recorded-video app view, not a new fusion model
+or finished dashboard. Pose/card rendering belongs in `app/pose/`, court services
+in `courtvision/backend/`, court registration in `courtvision/court_registration_v2/`,
+and cross-component joins in `integration/`. The combined UI remains `app/main.py`.
 
 Next: extend mapping coverage and test the actual demo view. This recorded test
 does not establish continuous automatic calibration recovery or a combined live

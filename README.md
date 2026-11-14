@@ -1,10 +1,10 @@
 # CourtVision
 
-AAI3001 basketball shooting analytics. This branch (`2.0`) contains Justin's made/missed work, its development history, and the shooting demo. Submission: November 29.
+AAI3001 basketball shooting analytics. The `integration-shots_pose_court` branch combines Justin's shooting work from `2.0` with pinned teammate pose/court runtime code. The original models and research branches remain intact. Submission: November 29.
 
 ## Start here
 
-Use the existing `.venv-video` kernel in VS Code. There are **three active shooting notebooks**; pose notebooks remain teammate skeletons on this branch.
+Use the existing `.venv-video` kernel in VS Code for saved notebook results. There are **three shooting notebooks and one separate integration notebook**; pose notebooks remain teammate skeletons on this branch.
 
 | Notebook | Purpose | Latest sections |
 |---|---|---|
@@ -14,12 +14,15 @@ Use the existing `.venv-video` kernel in VS Code. There are **three active shoot
 | [pose_01_data_and_eda](notebooks/pose_01_data_and_eda.ipynb) | Pose data/EDA | Teammate skeleton; untouched by shooting cleanup |
 | [pose_02_modelling](notebooks/pose_02_modelling.ipynb) | Pose modelling | Teammate skeleton |
 | [pose_03_evaluation](notebooks/pose_03_evaluation.ipynb) | Pose evaluation | Teammate skeleton |
+| [recorded_pipeline_evaluation](notebooks/integration/recorded_pipeline_evaluation.ipynb) | Combined shooting + pose + court checks | Latest combined result: **cell 15**, standalone after kernel restart |
 
 Each shooting notebook starts with contents links. Cell numbers in these guides count **all Markdown and code cells**, not execution counters such as `[5]`. The cleanup preserved cell order and all experiment code cells.
 
 ### Review results after a kernel restart
 
-1. Run **cell 2 (setup)** in the chosen notebook.
+For the three shooting notebooks (the integration notebook's display cells run independently):
+
+1. Run **cell 2 (setup)** in the chosen shooting notebook.
 2. Leave `RUN_EXPERIMENTS = False`. **Run All** then displays the notebook's saved tables, curves and figures. It does not run the historical experiments, retrain models, decode videos or write experiment artifacts.
 3. These displays are **saved evidence**, not newly verified performance. The setup reads the notebook's saved outputs once. Save the notebook before restarting if you have just produced new results.
 4. You can also read the existing outputs without running any cells.
@@ -64,7 +67,7 @@ Earlier public benchmark, same-visit visual MLP/CNN, trajectory and fusion-pilot
 
 - [Offline shooting workflow](app/README.md): video input, automatic proposals, SAM tracking, frozen GRU outcomes and an annotated review video. It has a camera-specific practice preset and runs offline.
 - [Live camera prototype](live-demo/README.md): iPhone/Mac setup, YOLO boxes, observed ball trail and combined-GRU outcomes. It uses a different input pipeline from the SAM evaluation.
-- `app/main.py` remains a combined-dashboard placeholder. Pose/court integration, finished model selection, miniature-hoop validation, Grad-CAM and calibration are not completed by this branch's shooting experiments.
+- `app/main.py` remains a combined-dashboard placeholder. Recorded component joining and reviewed paint calibration are demonstrated in the integration notebook; finished model selection, full-video pose/court coverage, miniature-hoop validation and continuous live integration remain unfinished.
 
 Next: validate actual demonstration-device timing and miniature-hoop detection/coverage, then integrate with teammates under the agreed application interfaces. Keep the frozen reference results intact. Cleanup itself does not change the model or improve measured accuracy.
 
@@ -74,6 +77,9 @@ Next: validate actual demonstration-device timing and miniature-hoop detection/c
 |---|---|
 | `notebooks/shot_*.ipynb` | Three shooting workflow notebooks |
 | `notebooks/pose_*.ipynb`, `courtvision/pose/` | Teammate pose workspace |
+| `notebooks/integration/`, `integration/` | Combined evaluation notebook, adapters, review records and small result snapshots |
+| `courtvision/backend/`, `courtvision/court_registration_v2/` | Court mapping service, frame/identity processing, calibration and registration |
+| `app/pose/` | Teammate pose runtime, replay and live application code |
 | `courtvision/` | Shared models, detection/tracking, evaluation and historical baselines |
 | `app/` | Offline shooting workflow and future combined dashboard |
 | `live-demo/` | Separate real-time camera prototype and portable transfer tooling |
@@ -124,16 +130,21 @@ an adapter; it does not replace the shooting model or merge their research
 notebooks. See [the integration guide](integration/README.md) and
 [source provenance](integration/upstream_manifest.json).
 
-The recorded smoke test reproduces all **44/44** saved automatic GRU outcomes and
-produces **five pose cards from six queries**, withholding an ambiguous shooter.
-All real court locations are currently unavailable because calibration is not
-confirmed for this recording. A generated-video test verifies the calibrated
-mapping connection separately. These checks do not establish new accuracy or
-real-time performance.
+The latest recorded check preserves **44 shooting outcomes**, with **six shooter
+matches, five pose cards and five estimated court locations** in the reviewed
+six-attempt subset. Shot 3 identity is user-confirmed; its form score and location
+remain withheld. The other 38 attempts have not received pose/court processing.
+Confirmed paint calibration includes one manual restart and an unmapped gap;
+coordinates are unitless, not distances or three-point labels.
 
-Open `notebooks/shot_03_evaluation.ipynb`, **cell 109** (under “Recorded shooting +
-pose + court integration”), for the results and six-shot visual. This cell runs
-alone after a kernel restart in the normal shooting kernel. No training runs.
+Open `notebooks/integration/recorded_pipeline_evaluation.ipynb`, **cell 15**, for
+the combined table and availability chart. This cell runs alone after a kernel
+restart in the normal shooting kernel. No training or inference runs. The earlier
+integration history and figures were moved intact from shooting evaluation into
+this notebook; `shot_03_evaluation` now contains a navigation link instead.
+`integration/combine_results.py` creates one app-facing record per shot, keeping
+shooting, pose and court availability separate. `app/main.py` is still a placeholder.
+These checks establish data compatibility, not new accuracy or live performance.
 The original pose research notebooks stay on `pose/dev`; this branch's pose
 notebook placeholders were not overwritten. The original court research and
 training history stay on `feature/automatic-court-segmentation`.
