@@ -4,10 +4,10 @@
     let token = null, opening = null, pending = null, closing = null;
     let closed = false, finalView = null;
     return {
-      begin(model = "gru") {
+      begin(model = "gru", options = {}) {
         if (opening || token || closing) throw Error('Session already started');
         if (!['gru', 'cnn'].includes(model)) throw Error('Unknown model');
-        opening = post('/start', {headers:{'X-Model':model}}).then(data => { token = data.token; return data; });
+        opening = post('/start', {headers:{'X-Model':model,...(options.pose ? {'X-Pose':'on'} : {})}}).then(data => { token = data.token; return data; });
         return opening;
       },
       frame(time, blob) {
@@ -17,6 +17,13 @@
           body:blob, signal:AbortSignal.timeout(30000)});
         pending = request;
         return request.finally(() => { if (pending === request) pending = null; });
+      },
+      async waitForFrame() { if(pending) { try { await pending; } catch (_) {} } },
+      async selectShooter(frame, person) {
+        if(pending) await pending;
+        if(!token || closed || closing) throw Error('Session is finishing');
+        return post('/shooter',{headers:{'X-Session':token,'X-Pose-Frame':String(frame),
+          'X-Person':person===null?'clear':String(person)}});
       },
       finish() {
         if (closed) return Promise.resolve(finalView);

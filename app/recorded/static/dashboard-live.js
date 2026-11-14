@@ -66,8 +66,12 @@
   });
   root.CourtVisionLiveConfig={
     idPrefix:'live-',apiPrefix:'/api/live',sampleUrl:'/api/live/sample.mp4',
-    onResults(data){renderStatistics(data.counts);el('live-empty-history').hidden=data.events.length!==0;},
-    onReset(label,isSample){
+    startOptions(){return {pose:el('live-pose-enabled').checked};},
+    onBusy(active){el('live-pose-enabled').disabled=active;},
+    drawOverlay(ctx,data){root.CourtVisionPosePreview.draw(ctx,data.pose);},
+    onResults(data){root.CourtVisionPosePreview.update(data.pose,data.closed);renderStatistics(data.counts);el('live-empty-history').hidden=data.events.length!==0;},
+    onReset(label,isSample,startData){
+      root.CourtVisionPosePreview.reset(startData.pose);
       started=true;sample=isSample;
       renderStatistics({made:0,missed:0,unknown:0});el('live-empty-history').hidden=false;
       el('live-source-kind').textContent=isSample?'Sample replay · live inference':'Live camera · live inference';

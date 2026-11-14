@@ -13,7 +13,7 @@ frozen **Combined GRU / Trajectory 1D CNN** outcomes, video, history and statist
 - Run `python -m app.main --device auto` using the integration environment.
 - Live models load only on Start. Inference delegates to the existing shared engine;
   no training, model replacement or recorded-result rewrite occurs.
-- Live pose/court inference and arbitrary uploads are not implemented. Those pages
+- Optional live shooter selection and a frozen skeleton preview are connected. Live form scoring, court mapping and arbitrary uploads are not implemented. Pose/Court pages
   remain recorded analysis. The standalone port-8765 prototype is still available.
 - Model choice is an architecture comparison, not a promise of equal reliability.
   Rehearse the actual camera/miniature hoop before the class demonstration.

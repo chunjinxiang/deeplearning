@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import secrets
 import threading
+from .pose import FrozenPoseDetector, SelectedPersonPreview
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL_LABELS = {'gru':'Combined GRU', 'cnn':'Trajectory 1D CNN'}
@@ -18,7 +19,7 @@ class LiveError(Exception):
 
 class DashboardLiveService:
     """One active local camera session, serialized frames and idempotent Stop."""
-    def __init__(self, device='auto', loader=None):
+    def __init__(self, device='auto', loader=None, pose_loader=None):
         self.device = device
         self.loader = loader or self._load
         self.lock = threading.Lock()
@@ -26,6 +27,9 @@ class DashboardLiveService:
         self.token = self.session = self.shape = self.final = None
         self.model_name = 'gru'
         self.closed = True
+        self.pose_loader = pose_loader or FrozenPoseDetector
+        self.pose_detector = None
+        self.pose = SelectedPersonPreview()
 
     def _load(self):
         os.environ.setdefault('PYTORCH_ENABLE_MPS_FALLBACK','1')
@@ -42,7 +46,7 @@ class DashboardLiveService:
         self.device = device
         return models, module.LiveSession
 
-    def start(self, model_name):
+    def start(self, model_name, pose_enabled=False):
         if model_name not in MODEL_LABELS:
             raise LiveError(400,'Choose Combined GRU or Trajectory 1D CNN.')
         with self.lock:
@@ -54,11 +58,16 @@ class DashboardLiveService:
                     raise LiveError(503,'Live models could not load. Check Terminal and prepared live-demo assets; try --device cpu for an accelerator error.') from error
             if self.session is not None and not self.closed:
                 self.session.finish()
+            pose_error=None
+            if pose_enabled and self.pose_detector is None:
+                try:self.pose_detector=self.pose_loader(self.device)
+                except Exception as error:pose_error=str(error)
+            self.pose=SelectedPersonPreview(self.pose_detector,pose_enabled,pose_error)
             self.token = secrets.token_hex(16)
             self.model_name = model_name
             self.session = self.shape = self.final = None
             self.closed = False
-            return dict(token=self.token,device=self.device,model=model_name,model_label=MODEL_LABELS[model_name])
+            return dict(token=self.token,device=self.device,model=model_name,model_label=MODEL_LABELS[model_name],pose=self.pose.snapshot())
 
     def _authenticate(self, token):
         if not token or token != self.token:
@@ -83,19 +92,30 @@ class DashboardLiveService:
                     self.shape = image.shape
                 if image.shape != self.shape:
                     raise ValueError('Camera orientation changed. Stop and restart.')
-                return self.session.update(image,seconds)
+                view=self.session.update(image,seconds)
+                return {**view,'pose':self.pose.update(image,seconds,view['boxes'])}
             except (ValueError,TypeError) as error:
                 raise LiveError(400,str(error)) from error
             except Exception as error:
                 print(f'Live inference failed: {error}',flush=True)
                 raise LiveError(500,'Inference failed. Check Terminal; try --device cpu for an accelerator error.') from error
 
+    def select_shooter(self, token, frame_id, person):
+        with self.lock:
+            self._authenticate(token)
+            if self.closed:raise LiveError(409,'Start a live session before selecting a shooter.')
+            try:
+                if isinstance(frame_id,bool) or not isinstance(frame_id,int):raise ValueError('Invalid selection frame.')
+                if person is not None and (isinstance(person,bool) or not isinstance(person,int)):raise ValueError('Invalid person.')
+                return self.pose.select(frame_id,person)
+            except ValueError as error:raise LiveError(409,str(error)) from error
+
     def stop(self, token):
         with self.lock:
             self._authenticate(token)
             if not self.closed:
                 session = self.session or self.session_factory(self.models,1280,self.model_name)
-                self.final = session.finish()
+                self.final = {**session.finish(),'pose':self.pose.snapshot(closed=True)}
                 self.closed = True
             return self.final
 

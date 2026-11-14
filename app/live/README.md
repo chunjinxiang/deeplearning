@@ -21,7 +21,7 @@ Starting a session resets its history and totals. Recorded review stays unchange
 
 ## MacBook Pro M4 portable package
 
-Extract **CourtVision-dashboard-live-Mac-v1.zip**. In a native Mac Terminal, `cd`
+Extract **CourtVision-dashboard-live-pose-preview-Mac-v1.zip**. In a native Mac Terminal, `cd`
 into the extracted **CourtVision-dashboard** folder, then run:
 
 ```bash
@@ -51,6 +51,32 @@ attempts. Leaving Live mode for Recorded/Pose/Court also stops the session. Wait
 for **Final results** before closing the browser; tab-close finalization is only
 best effort. Use **Ctrl+C in Terminal** to stop the server itself.
 
+## Select a shooter and show the skeleton
+
+1. In **Shooting > Live camera**, tick **Enable skeleton preview next session** before starting.
+2. Choose CNN/GRU and start the camera or practice sample. Model loading/warm-up happens before sample playback.
+3. Click **Select shooter**. Processing pauses on a frame with numbered person boxes. Choose the matching **Person N** button; the feed resumes automatically.
+4. Look for the mint **SELECTED** box and skeleton. **Clear selection** removes it. Selection is reset on every new session.
+5. If the selected person is lost, overlaps someone or there is a long frame gap, selection is revoked. Click **Select shooter** again once they are clearly visible. Never shoot while selecting: shooting analysis is paused too. The camera itself is not recorded during the pause.
+
+The app loads the existing hash-verified **YOLO11m-pose** weights, with no training,
+weight replacement or automatic download. This is a **640-pixel inference preview**;
+the recorded form extraction used 1280. Only joints with confidence at least 0.5
+are drawn. Skeletons use the current processed frame, with no stale joint carryover.
+A pose failure leaves the shooting pipeline usable. Untick the option and restart
+to return to shooting-only processing. Time spent selecting is excluded from the
+processed-fps display.
+
+Selection is a conservative geometric track, not verified person re-identification.
+It controls only this preview: it does **not yet** attribute shot results to that
+person or calculate form feedback/court coordinates. The Pose Consultant page
+still reviews saved footage, and navigating there ends the live session.
+
+An additional pose forward pass can reduce camera throughput. Same-frame replay
+parity cannot guarantee identical camera outcomes when fewer frames are processed.
+Test both modes on the actual Mac and keep the overlay off if tracking becomes too
+sparse. Miniature-hoop and live pose quality still need an on-device rehearsal.
+
 ## Interpreting results
 
 - Counts are the selected model's current-session predictions, not ground truth.
@@ -65,7 +91,7 @@ best effort. Use **Ctrl+C in Terminal** to stop the server itself.
 
 ## Verification and files
 
-`service.py` adapts the existing `live-demo/engine.py`. `routes.py` supplies local
+`service.py` adapts the existing `live-demo/engine.py`. `pose.py` adds the optional frozen detector and selected-person preview without editing the pose teammate's modules. `routes.py` supplies local
 same-origin endpoints. `app/recorded/static/dashboard-live.js` handles the mode
 and statistics; capture and finalization reuse `live-demo/camera.js` and `session.js`.
 
@@ -76,3 +102,5 @@ Its saved proof is `outputs/live_dashboard_integration_v1/api_smoke.json`.
 The notebook's final live-dashboard section shows the results and limitations.
 Rebuild a new named archive with `scripts/build_live_dashboard_bundle.py --output PATH`;
 exclusive creation protects existing handoff archives.
+
+The live pose preview has additional checks in `tests/test_live_pose.py` and `tests/test_live_pose.js`. `scripts/validate_live_pose_preview.py` compares both shooting models with preview off/on using the same 600 frames. Its proof and figures are in the final section of `notebooks/integration/recorded_pipeline_evaluation.ipynb`.

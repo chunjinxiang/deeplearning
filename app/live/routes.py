@@ -33,9 +33,18 @@ def install_live_routes(api, service=None):
             return JSONResponse({'error':'Use the local dashboard address.'},status_code=403)
         try:
             if action == 'start':
-                result=await run_in_threadpool(service.start,request.headers.get('x-model','gru'))
+                pose=request.headers.get('x-pose','off')
+                if pose not in {'on','off'}:raise LiveError(400,'Invalid pose preview option.')
+                result=await run_in_threadpool(service.start,request.headers.get('x-model','gru'),pose=='on')
             elif action == 'stop':
                 result=await run_in_threadpool(service.stop,request.headers.get('x-session'))
+            elif action == 'shooter':
+                try:
+                    frame_id=int(request.headers.get('x-pose-frame',''))
+                    value=request.headers.get('x-person','')
+                    person=None if value=='clear' else int(value)
+                except ValueError:raise LiveError(400,'Invalid person or selection frame.')
+                result=await run_in_threadpool(service.select_shooter,request.headers.get('x-session'),frame_id,person)
             elif action == 'frame':
                 payload=bytearray()
                 async for chunk in request.stream():

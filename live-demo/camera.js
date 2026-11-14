@@ -3,7 +3,7 @@ const settings = window.CourtVisionLiveConfig || {};
 const el = id => document.getElementById((settings.idPrefix || "") + id);
 const video = el("feed"), screen = el("screen"), ctx = screen.getContext("2d");
 const snapshot = document.createElement("canvas"), snap = snapshot.getContext("2d");
-let run = 0, stream = null, transport = null, stopping = null, active = false;
+let run = 0, stream = null, transport = null, stopping = null, active = false, selectionPaused = false, sampleSource = false, pausedMs = 0, pauseStarted = null;
 const colors = {ball:"#ffbf47",hoop:"#99f77a",player:"#7dd1ff"};
 function busy(value) {
   active = value;
@@ -14,6 +14,7 @@ function busy(value) {
 async function stop(message) {
   if (stopping) return stopping;
   run++;
+  selectionPaused=false;
   if (stream) stream.getTracks().forEach(track=>track.stop());
   stream = null;
   video.pause(); video.srcObject = null; video.removeAttribute("src"); video.load();
@@ -97,6 +98,7 @@ function draw(data) {
   ctx.fillStyle="#ffb449";
   for(const [,x,y] of data.trail){ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill();}
   if(data.hoop){const [x,y,r,b]=data.hoop;ctx.strokeStyle="#fff";ctx.setLineDash([6,4]);ctx.strokeRect(x,y,r-x,b-y);ctx.setLineDash([]);}
+  settings.drawOverlay?.(ctx,data);
   showResults(data);
 }
 function showResults(data) {
@@ -110,7 +112,7 @@ function showResults(data) {
 }
 async function start(sample) {
   if (stopping || transport) return;
-  const id=++run; busy(true);
+  const id=++run; selectionPaused=false;sampleSource=sample;pausedMs=0;pauseStarted=null;busy(true);
   try {
     el("status").textContent="Opening feed…";
     el("source").hidden=false;
@@ -137,9 +139,10 @@ async function start(sample) {
     el("status").textContent="Loading the selected model…";
     transport = CourtVisionSession.createSessionTransport(post);
     const current = transport;
-    const {device,model_label}=await current.begin(el("model").value);
+    const startData=await current.begin(el("model").value,settings.startOptions?.() || {});
+    const {device,model_label}=startData;
     if(id!==run)return;
-    settings.onReset?.(model_label, sample);
+    settings.onReset?.(model_label, sample, startData);
     if(sample) await video.play();
     if(id!==run)return;
     el("active-model").textContent="Results model: " + model_label;
@@ -154,8 +157,10 @@ async function start(sample) {
     let last=-1, startTime=performance.now(), processed=0, waitingSince=null;
     const nextTime=frameReader(sample);
     while(id===run && !video.ended) {
+      if(selectionPaused){await new Promise(resolve=>setTimeout(resolve,30));continue;}
       const time=await nextTime();
       if(id!==run)return;
+      if(selectionPaused)continue;
       if(video.readyState<2 || time===null || stream?.getVideoTracks()[0]?.muted || video.paused){
         waitingSince ??= performance.now();
         if(performance.now()-waitingSince>1500)el("status").textContent=
@@ -180,7 +185,7 @@ async function start(sample) {
       } finally {clearTimeout(slow);}
       if(id!==run)return;
       draw(data);processed++;
-      el("speed").textContent=`${device.toUpperCase()} · ${(processed*1000/(performance.now()-startTime)).toFixed(1)} processed fps · Orange: original track · Cyan: recovery track`;
+      el("speed").textContent=`${device.toUpperCase()} · ${(processed*1000/(Math.max(1,performance.now()-startTime-pausedMs))).toFixed(1)} processed fps · Orange: original track · Cyan: recovery track`;
     }
     if(id===run) await stop("Sample finished.");
   } catch(err) {if(id===run)await stop(err.message);}
@@ -198,5 +203,19 @@ function describeModel() {
 el("model").onchange=describeModel;
 describeModel();
 
-window.CourtVisionLive = {stop, isActive: () => active};
+window.CourtVisionLive = {
+  stop, isActive: () => active,
+  async pauseSelection(value) {
+    if(!transport || stopping)return;
+    if(value && !selectionPaused)pauseStarted=performance.now();
+    if(!value && pauseStarted!==null){pausedMs+=performance.now()-pauseStarted;pauseStarted=null;}
+    selectionPaused=value;
+    if(sampleSource){if(value)video.pause();else await video.play();}
+    if(value)await transport.waitForFrame();
+  },
+  async selectShooter(frame,person){
+    if(!transport || stopping)throw Error('Start the feed first.');
+    return transport.selectShooter(frame,person);
+  }
+};
 })();

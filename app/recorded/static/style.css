@@ -1003,3 +1003,7 @@ body[data-page=court] #timeline-history { max-height: 110px; }
 .live-table-wrap .unknown { color:#ffc175; }
 [aria-disabled=true] { opacity:.5; cursor:not-allowed; }
 @media(max-width:700px) { .live-source-row { flex-wrap:wrap; } .live-insight-panel h2 { font-size:21px; } }
+
+.live-pose-panel { margin:20px 0; }
+.live-pose-panel label { font-size:13px; line-height:1.6; }
+.pose-person-choices { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }

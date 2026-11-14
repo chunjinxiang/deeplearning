@@ -72,15 +72,25 @@
 <p id="live-status" class="notice" role="status">Choose a model, then try the sample or connect your camera.</p>
 <div class="controls live-controls"><button id="live-connect">Find cameras</button><label for="live-camera">Camera<select id="live-camera" aria-label="Live camera"><option value="">Choose camera</option></select></label><button id="live-start" class="primary">Start camera</button><button id="live-sample">Play practice sample</button><button id="live-stop" disabled>Stop</button></div>
 <div class="live-source-row"><figure id="live-source" hidden><video id="live-feed" muted playsinline aria-label="Camera source preview"></video><figcaption id="live-source-label" class="small">Source preview</figcaption></figure><div><p id="live-speed" class="small">Keep the camera fixed and one basket in view. Processing runs on this laptop.</p><p id="live-pending" class="small">0 pending proposals</p></div></div>
+<hr><div class="live-pose-panel">
+<p class="eyebrow">SHOOTER &amp; SKELETON</p>
+<label><input type="checkbox" id="live-pose-enabled"> Enable skeleton preview next session</label>
+<p class="small">Uses the existing YOLO11m-pose weights. Optional extra processing; watch the processed frame rate.</p>
+<div class="controls"><button id="live-pose-select" disabled>Select shooter</button><button id="live-pose-clear" disabled>Clear selection</button><button id="live-pose-resume" hidden>Resume feed</button></div>
+<p id="live-pose-status" class="small" aria-live="polite">Skeleton preview is off.</p>
+<div id="live-pose-people" class="pose-person-choices" aria-label="Choose the shooter" hidden></div>
+<p class="small">Selection is for this skeleton preview only. Form feedback, shot-to-person matching and live court positions are not enabled yet.</p>
+</div>
 </section>
 <aside class="panel live-insight-panel" aria-label="Live model and latest prediction">
 <p class="eyebrow">OUTCOME MODEL</p><label for="live-model" class="small">Choose before starting</label>
 <select id="live-model" aria-label="Live outcome model"><option value="gru">Combined GRU (default)</option><option value="cnn">Trajectory 1D CNN</option></select>
 <p id="live-model-info" class="small"></p><p id="live-active-model" class="tag">Results model: Combined GRU</p>
 <p class="small">Stop before changing models. Starting a new session clears its history and statistics.</p>
-<hr><p class="eyebrow">LATEST ATTEMPT</p><h2 id="live-result">Waiting for first attempt</h2><p id="live-counts" class="small">Made 0 · Missed 0 · Unknown 0</p>
+<hr>
+<p class="eyebrow">LATEST ATTEMPT</p><h2 id="live-result">Waiting for first attempt</h2><p id="live-counts" class="small">Made 0 · Missed 0 · Unknown 0</p>
 <hr><p class="eyebrow">WHAT THIS SESSION SHOWS</p><p class="small">YOLO11 ball, hoop and player detections; orange original track and cyan recovery track; learned made/missed outcomes.</p>
-<p class="notice">Live pose feedback and court locations are not connected yet. Those pages review saved footage. No live shot locations are inferred here.</p>
+<p class="notice">Live form scores and court locations are not connected yet. Those pages review saved footage. No live shot locations are inferred here.</p>
 </aside></div>
 <section class="panel live-history-panel" aria-label="Live shot results">
 <div class="panel-heading"><div><p class="eyebrow">THIS SESSION</p><h2>Shot results</h2></div><span class="tag">Updates with each accepted attempt</span></div>
@@ -91,5 +101,5 @@
 <footer><span>COURTVISION <span class="accent">/</span> SHOOTING · FORM · LOCATION</span><span id="footer-context">Recorded review · predictions are not ground truth</span></footer>
 </main>
 <script src="/static/timeline.js" defer></script><script src="/static/court.js" defer></script><script src="/static/court_analytics.js" defer></script><script src="/static/pose.js" defer></script><script src="/static/app.js" defer></script>
-<script src="/live-assets/session.js" defer></script><script src="/static/dashboard-live.js" defer></script><script src="/live-assets/camera.js" defer></script>
+<script src="/live-assets/session.js" defer></script><script src="/static/live-pose.js" defer></script><script src="/static/dashboard-live.js" defer></script><script src="/live-assets/camera.js" defer></script>
 </body></html>
