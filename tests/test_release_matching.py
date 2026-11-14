@@ -61,4 +61,44 @@ class ReleaseMatchingTests(unittest.TestCase):
         self.assertIsNone(result['events'][0]['release_court_xy'])
 
 
+class ReviewedIdentityTests(unittest.TestCase):
+    def setUp(self):
+        ReleaseMatchingTests.setUp(self)
+        self.pose.update(status='unavailable',reason='ambiguous pose selection')
+        self.review=dict(confirmed=True,review_id='review1',shot_id='s1',source_sha256=self.sha,
+                         confirmed_player='navy',selected_pose_track='primary',reviewer='Justin')
+
+    def test_review_resolves_identity_without_promoting_form_score(self):
+        from copy import deepcopy
+        from integration.review_shooter import reviewed_association
+        before=deepcopy(self.pose)
+        assisted,match=reviewed_association(self.review,self.pose,self.ctx,self.boxes,6)
+        self.assertEqual(self.pose,before)
+        self.assertEqual(assisted['status'],'unavailable')
+        self.assertNotIn('card',assisted)
+        self.assertEqual(match['identity_basis'],'user_confirmed')
+        self.assertEqual(match['shooter_track_id'],'court:T1')
+
+    def test_confirmation_does_not_override_contact_suppression_or_outcome(self):
+        from integration.review_shooter import reviewed_association
+        self.rows[6]['players'][0]=person(suppressed=True)
+        assisted,match=reviewed_association(self.review,self.pose,self.ctx,self.boxes,6)
+        event=dict(prediction_id='s1',predicted='made',start_tick=0,end_tick=10,emitted_tick=10)
+        result=join_recorded([event],self.ctx,self.sha,dict(source_sha256=self.sha,events=[assisted]),
+                             release_associations={'s1':match})
+        self.assertEqual(result['events'][0]['shooter_track_id'],'court:T1')
+        self.assertIsNone(result['events'][0]['release_court_xy'])
+        self.assertEqual(result['events'][0]['outcome'],'made')
+        self.assertEqual(result['pose_by_shot']['s1']['status'],'unavailable')
+
+    def test_wrong_or_unconfirmed_review_rejected(self):
+        from integration.review_shooter import reviewed_association
+        for changes in [dict(confirmed=False),dict(shot_id='other'),dict(source_sha256='b'*64),
+                        dict(selected_pose_track='unverified_other')]:
+            with self.subTest(changes=changes),self.assertRaises(ValueError):
+                reviewed_association(dict(self.review,**changes),self.pose,self.ctx,self.boxes,6)
+        with self.assertRaises(ValueError):
+            reviewed_association(self.review,self.pose,self.ctx,self.boxes,7)
+
+
 if __name__=='__main__':unittest.main()

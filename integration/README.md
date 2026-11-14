@@ -143,6 +143,29 @@ Saved runs are not overwritten. Changed inputs require a new output version.
 or `.jpg` provide small reviewable evidence; raw runs and the review video stay
 under ignored `outputs/`. No dependency or model changes are required.
 
-Next: resolve the ambiguous shot 3 identity/release from its full replay, then
-extend mapping coverage and test the actual demo view. This recorded test does
-not establish continuous automatic calibration recovery or a combined live app.
+### Shot 3 identity review (follow-up)
+
+Justin confirmed the navy-shirted shooter after the full replay. The review in
+`reviews/shot_003_identity_v1.json` binds that statement to the exact source,
+saved pose tracks and court run. Visual inspection identified the primary pose
+track as navy and the runner-up as red. The unchanged pose release estimator
+returned frame 547. Unique box matches on frames 545-547 link navy to court T2.
+
+`review_shooter.py` records this as **user-assisted identity**, not automatic
+shooter-detection accuracy. Six of six shooters are now associated, but only
+five locations remain available: the original court estimate at shot 3's release
+is suppressed (`floor_contact_uncertain`, `prolonged_contact_uncertainty`).
+The raw bbox footpoint is not substituted. The original ambiguous pose/form
+score stays unavailable; no model or shot outcome changes.
+
+Run `python -m integration.review_shooter` in the integration environment to
+reproduce the cached-data join and figures. No video inference/training runs.
+The original five-match snapshot remains `results/court_release_v1.json`; the
+reviewed result is `results/court_release_v2.json`, with detailed local output in
+`outputs/integration_shooter_review_v1/`. Notebook cell **117** displays this
+updated table, before/after coverage, and release-frame evidence without setup.
+Cells 112 and 114 remain the earlier result and the original full replay.
+
+Next: extend mapping coverage and test the actual demo view. This recorded test
+does not establish continuous automatic calibration recovery or a combined live
+app. Matching a confirmed shooter does not prove their physical release location.

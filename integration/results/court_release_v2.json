@@ -1,0 +1,780 @@
+{
+  "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+  "calibration_review": {
+    "source_video": "videos/practice_session_01_camera_a_first_330s.mov",
+    "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+    "reference_frame": 0,
+    "source_size": [
+      3840,
+      2160
+    ],
+    "confirmed": true,
+    "reviewer": "Justin",
+    "confirmation_date": "2026-11-14",
+    "confirmation": "User confirmed the displayed A-D corners as the yellow paint from basket baseline to free-throw line, explicitly not the three-point line.",
+    "coordinate_convention": "Native pixels; displayed 1280x720 guide coordinates multiplied by three.",
+    "points": {
+      "paint_baseline.side_0": {
+        "x": 537,
+        "y": 1728,
+        "visibility": "visible"
+      },
+      "paint_baseline.side_1": {
+        "x": 1338,
+        "y": 1566,
+        "visibility": "visible"
+      },
+      "paint_freethrow.side_0": {
+        "x": 2637,
+        "y": 1776,
+        "visibility": "visible"
+      },
+      "paint_freethrow.side_1": {
+        "x": 2616,
+        "y": 1623,
+        "visibility": "visible"
+      }
+    },
+    "limitations": [
+      "D lies beside a player and is the least clear corner; pixel accuracy is not independently verified.",
+      "Local unitless paint coordinates, not metres or a full-court/three-point calibration.",
+      "Applies only to this exact video and frame grid."
+    ]
+  },
+  "processed_frames": 1008,
+  "events": 6,
+  "outcomes_changed": 0,
+  "associated": 6,
+  "mapped": 5,
+  "rows": [
+    {
+      "shot_id": "all_frames_001",
+      "outcome": "missed",
+      "pose_player": "navy",
+      "release_frame": 50,
+      "identity_status": "associated_estimate",
+      "court_track": "c_d4330937529d4ebe8fc5ecb21545198f:T1",
+      "mapping_status": "mapped_extrapolated",
+      "court_xy": [
+        -0.04016766694626804,
+        0.3338591359731245
+      ],
+      "reason": "accepted_existing_release_estimate",
+      "identity_basis": "annotation_assisted"
+    },
+    {
+      "shot_id": "all_frames_002",
+      "outcome": "made",
+      "pose_player": "navy",
+      "release_frame": 330,
+      "identity_status": "associated_estimate",
+      "court_track": "c_10b358b682604b2fb72dcab1a728beab:T2",
+      "mapping_status": "mapped",
+      "court_xy": [
+        0.8803142514499555,
+        0.27316531157548807
+      ],
+      "reason": "accepted_existing_release_estimate",
+      "identity_basis": "annotation_assisted"
+    },
+    {
+      "shot_id": "all_frames_003",
+      "outcome": "made",
+      "pose_player": "navy",
+      "release_frame": 547,
+      "identity_status": "associated_estimate",
+      "court_track": "c_10b358b682604b2fb72dcab1a728beab:T2",
+      "mapping_status": "unavailable",
+      "court_xy": null,
+      "reason": "release_ground_contact_or_mapping_unavailable",
+      "identity_basis": "user_confirmed"
+    },
+    {
+      "shot_id": "all_frames_004",
+      "outcome": "missed",
+      "pose_player": "red",
+      "release_frame": 695,
+      "identity_status": "associated_estimate",
+      "court_track": "c_10b358b682604b2fb72dcab1a728beab:T1",
+      "mapping_status": "mapped_extrapolated",
+      "court_xy": [
+        -0.084189643625202,
+        0.27485391139396925
+      ],
+      "reason": "accepted_existing_release_estimate",
+      "identity_basis": "annotation_assisted"
+    },
+    {
+      "shot_id": "all_frames_005",
+      "outcome": "made",
+      "pose_player": "navy",
+      "release_frame": 886,
+      "identity_status": "associated_estimate",
+      "court_track": "c_10b358b682604b2fb72dcab1a728beab:T2",
+      "mapping_status": "mapped",
+      "court_xy": [
+        0.920775423466325,
+        0.4010641646627866
+      ],
+      "reason": "accepted_existing_release_estimate",
+      "identity_basis": "annotation_assisted"
+    },
+    {
+      "shot_id": "all_frames_006",
+      "outcome": "made",
+      "pose_player": "navy",
+      "release_frame": 1118,
+      "identity_status": "associated_estimate",
+      "court_track": "c_10b358b682604b2fb72dcab1a728beab:T2",
+      "mapping_status": "mapped",
+      "court_xy": [
+        0.969810075260577,
+        0.5754844328780816
+      ],
+      "reason": "accepted_existing_release_estimate",
+      "identity_basis": "annotation_assisted"
+    }
+  ],
+  "associations": {
+    "all_frames_001": {
+      "status": "associated_estimate",
+      "reason": "unique_same_frame_box_with_adjacent_support",
+      "release_frame": 50,
+      "shooter_track_id": "c_d4330937529d4ebe8fc5ecb21545198f:T1",
+      "support": [
+        {
+          "frame": 48,
+          "track_id": "c_d4330937529d4ebe8fc5ecb21545198f:T1",
+          "iou": 0.9818757955071293,
+          "margin": 0.9818757955071293
+        },
+        {
+          "frame": 49,
+          "track_id": "c_d4330937529d4ebe8fc5ecb21545198f:T1",
+          "iou": 0.958236992503905,
+          "margin": 0.958236992503905
+        },
+        {
+          "frame": 50,
+          "track_id": "c_d4330937529d4ebe8fc5ecb21545198f:T1",
+          "iou": 0.9249312138919211,
+          "margin": 0.9249312138919211
+        }
+      ],
+      "mapping_status": "mapped_extrapolated",
+      "location_reason": "accepted_existing_release_estimate"
+    },
+    "all_frames_002": {
+      "status": "associated_estimate",
+      "reason": "unique_same_frame_box_with_adjacent_support",
+      "release_frame": 330,
+      "shooter_track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+      "support": [
+        {
+          "frame": 328,
+          "track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+          "iou": 0.9508509770826887,
+          "margin": 0.9508509770826887
+        },
+        {
+          "frame": 329,
+          "track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+          "iou": 0.934078556388281,
+          "margin": 0.934078556388281
+        },
+        {
+          "frame": 330,
+          "track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+          "iou": 0.8859598773742906,
+          "margin": 0.8859598773742906
+        }
+      ],
+      "mapping_status": "mapped",
+      "location_reason": "accepted_existing_release_estimate"
+    },
+    "all_frames_003": {
+      "status": "associated_estimate",
+      "reason": "unique_same_frame_box_with_adjacent_support",
+      "release_frame": 547,
+      "shooter_track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+      "support": [
+        {
+          "frame": 545,
+          "track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+          "iou": 0.929947711870468,
+          "margin": 0.929947711870468
+        },
+        {
+          "frame": 546,
+          "track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+          "iou": 0.9201141525804998,
+          "margin": 0.9201141525804998
+        },
+        {
+          "frame": 547,
+          "track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+          "iou": 0.8522735402649743,
+          "margin": 0.8522735402649743
+        }
+      ],
+      "mapping_status": "unavailable",
+      "location_reason": "release_ground_contact_or_mapping_unavailable",
+      "identity_basis": "user_confirmed",
+      "reviewer": "Justin",
+      "release_basis": "unchanged_pose_release_estimator",
+      "review_id": "shot_003_identity_v1"
+    },
+    "all_frames_004": {
+      "status": "associated_estimate",
+      "reason": "unique_same_frame_box_with_adjacent_support",
+      "release_frame": 695,
+      "shooter_track_id": "c_10b358b682604b2fb72dcab1a728beab:T1",
+      "support": [
+        {
+          "frame": 693,
+          "track_id": "c_10b358b682604b2fb72dcab1a728beab:T1",
+          "iou": 0.8850786523582691,
+          "margin": 0.8850786523582691
+        },
+        {
+          "frame": 694,
+          "track_id": "c_10b358b682604b2fb72dcab1a728beab:T1",
+          "iou": 0.828159972653433,
+          "margin": 0.828159972653433
+        },
+        {
+          "frame": 695,
+          "track_id": "c_10b358b682604b2fb72dcab1a728beab:T1",
+          "iou": 0.8481229627430894,
+          "margin": 0.8481229627430894
+        }
+      ],
+      "mapping_status": "mapped_extrapolated",
+      "location_reason": "accepted_existing_release_estimate"
+    },
+    "all_frames_005": {
+      "status": "associated_estimate",
+      "reason": "unique_same_frame_box_with_adjacent_support",
+      "release_frame": 886,
+      "shooter_track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+      "support": [
+        {
+          "frame": 884,
+          "track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+          "iou": 0.9595075108936674,
+          "margin": 0.9595075108936674
+        },
+        {
+          "frame": 885,
+          "track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+          "iou": 0.8979382065334389,
+          "margin": 0.8979382065334389
+        },
+        {
+          "frame": 886,
+          "track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+          "iou": 0.9735341647769098,
+          "margin": 0.9735341647769098
+        }
+      ],
+      "mapping_status": "mapped",
+      "location_reason": "accepted_existing_release_estimate"
+    },
+    "all_frames_006": {
+      "status": "associated_estimate",
+      "reason": "unique_same_frame_box_with_adjacent_support",
+      "release_frame": 1118,
+      "shooter_track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+      "support": [
+        {
+          "frame": 1116,
+          "track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+          "iou": 0.9407459221937087,
+          "margin": 0.9407459221937087
+        },
+        {
+          "frame": 1117,
+          "track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+          "iou": 0.9307496248567084,
+          "margin": 0.9307496248567084
+        },
+        {
+          "frame": 1118,
+          "track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+          "iou": 0.9706928673490958,
+          "margin": 0.9706928673490958
+        }
+      ],
+      "mapping_status": "mapped",
+      "location_reason": "accepted_existing_release_estimate"
+    }
+  },
+  "last_registration": {
+    "status": "rejected",
+    "valid": false,
+    "reinitialization_required": true,
+    "H_image_to_local": null,
+    "H_local_to_image": null,
+    "paint_corners": null,
+    "reasons": [
+      "reserved_track_check_failed"
+    ],
+    "quality": {
+      "accepted": false,
+      "reasons": [
+        "reserved_track_check_failed"
+      ],
+      "cut_sad": 5.433402777777777,
+      "cut_histogram": 0.01691425268871614,
+      "detected": 50,
+      "flow_accepted": 41,
+      "fb_median": 0.0010986328125,
+      "H_previous_to_current": [
+        [
+          0.9331095366240882,
+          -0.036724371029280604,
+          28.165028919098322
+        ],
+        [
+          -0.01753053806901081,
+          0.9115782207165494,
+          29.59797695622343
+        ],
+        [
+          -3.072872850579961e-05,
+          -6.405937236198984e-05,
+          1.0
+        ]
+      ],
+      "inliers": 27,
+      "inlier_fraction": 0.84375,
+      "median_residual_px": 0.1371151520801323,
+      "reserved_median_error_px": 0.3132980608532858,
+      "reserved_within3": 0.7777777777777778,
+      "support_area_fraction": 0.03144585503472222,
+      "paint_area_ratio": 1.004634319786169,
+      "reinitialization_required": true
+    },
+    "warnings": [],
+    "orientation": {
+      "kind": "session_local",
+      "convention": "paint_perimeter_v1"
+    }
+  },
+  "limitations": [
+    "Six-shot development integration check, not model accuracy or live speed.",
+    "Pose identity is annotation-assisted; release frames are pose estimates, not user-verified timings.",
+    "Confirmed paint corners define unitless local coordinates; no metres or three-point labels.",
+    "Coordinates are bbox-based position estimates, not measured floor contact.",
+    "One manually confirmed restart; the frame 95-299 gap is not mapped. Track IDs are scoped to their calibration segment.",
+    "Shot 3 identity confirmed by Justin after full replay. Its original ambiguous pose/form score remains withheld. Identity confirmation does not confirm release timing or floor contact."
+  ],
+  "segments": [
+    {
+      "calibration_review": {
+        "source_video": "videos/practice_session_01_camera_a_first_330s.mov",
+        "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+        "reference_frame": 0,
+        "source_size": [
+          3840,
+          2160
+        ],
+        "confirmed": true,
+        "reviewer": "Justin",
+        "confirmation_date": "2026-11-14",
+        "confirmation": "User confirmed the displayed A-D corners as the yellow paint from basket baseline to free-throw line, explicitly not the three-point line.",
+        "coordinate_convention": "Native pixels; displayed 1280x720 guide coordinates multiplied by three.",
+        "points": {
+          "paint_baseline.side_0": {
+            "x": 537,
+            "y": 1728,
+            "visibility": "visible"
+          },
+          "paint_baseline.side_1": {
+            "x": 1338,
+            "y": 1566,
+            "visibility": "visible"
+          },
+          "paint_freethrow.side_0": {
+            "x": 2637,
+            "y": 1776,
+            "visibility": "visible"
+          },
+          "paint_freethrow.side_1": {
+            "x": 2616,
+            "y": 1623,
+            "visibility": "visible"
+          }
+        },
+        "limitations": [
+          "D lies beside a player and is the least clear corner; pixel accuracy is not independently verified.",
+          "Local unitless paint coordinates, not metres or a full-court/three-point calibration.",
+          "Applies only to this exact video and frame grid."
+        ]
+      },
+      "processing": {
+        "run_id": "r_15567f0610944578bc865ecc4b74ee73",
+        "status": "reinitialization_required",
+        "requested_range": [
+          0,
+          1211
+        ],
+        "unprocessed_prefix": null,
+        "processed_frames": 96,
+        "last_processed_frame": 95,
+        "registration_accepted_frames": 95,
+        "registration_rejected_frames": 1,
+        "calibration_id": "c_d4330937529d4ebe8fc5ecb21545198f",
+        "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+        "created_at": "2026-11-14T11:22:47.464485+00:00",
+        "error": null,
+        "detection_source": "external",
+        "finished_at": "2026-11-14T11:22:52.133173+00:00"
+      }
+    },
+    {
+      "calibration_review": {
+        "source_video": "videos/practice_session_01_camera_a_first_330s.mov",
+        "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+        "reference_frame": 300,
+        "source_size": [
+          3840,
+          2160
+        ],
+        "confirmed": true,
+        "reviewer": "Justin",
+        "confirmation_date": "2026-11-14",
+        "confirmation": "Justin confirmed the same displayed A-D paint corners on the clearer frame at 10 seconds, after reviewing the restart image.",
+        "coordinate_convention": "Native pixels; displayed 1280x720 guide coordinates multiplied by three.",
+        "points": {
+          "paint_baseline.side_0": {
+            "x": 537,
+            "y": 1698,
+            "visibility": "visible"
+          },
+          "paint_baseline.side_1": {
+            "x": 1338,
+            "y": 1536,
+            "visibility": "visible"
+          },
+          "paint_freethrow.side_0": {
+            "x": 2637,
+            "y": 1746,
+            "visibility": "visible"
+          },
+          "paint_freethrow.side_1": {
+            "x": 2616,
+            "y": 1593,
+            "visibility": "visible"
+          }
+        },
+        "limitations": [
+          "Visually confirmed approximate corners; pixel accuracy is not independently verified.",
+          "Local unitless paint coordinates, not metres or a full-court/three-point calibration.",
+          "Applies only to this exact video and frame grid."
+        ]
+      },
+      "processing": {
+        "run_id": "r_d9b1ac241a504b05aaa92edcd7078d8f",
+        "status": "completed",
+        "requested_range": [
+          300,
+          1211
+        ],
+        "unprocessed_prefix": [
+          0,
+          299
+        ],
+        "processed_frames": 912,
+        "last_processed_frame": 1211,
+        "registration_accepted_frames": 912,
+        "registration_rejected_frames": 0,
+        "calibration_id": "c_10b358b682604b2fb72dcab1a728beab",
+        "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+        "created_at": "2026-11-14T11:27:43.225393+00:00",
+        "error": null,
+        "detection_source": "external",
+        "finished_at": "2026-11-14T11:28:11.350617+00:00"
+      }
+    }
+  ],
+  "verification": {
+    "shooting_verification": {
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "events_sha256": "2138e5e911c6bf75fe7d7f52b7b4c714dd523163bb5279bebb72ff6e2d6ff302",
+      "reproduced": 44,
+      "changed": 0,
+      "protected_assets": {
+        "live-demo/assets/best_custom_v2.pt": "fba790611f7059e0fe047efe73d37fe7e1f658c9e866c0d96aba47f1440e8e2f",
+        "live-demo/assets/combined/combined_seed_17.pt": "d1236b174549a565e925c4742ef1ab00862285c7bedb1e833dd20add602874ce",
+        "live-demo/assets/combined/combined_seed_29.pt": "9a5cfb23748dcc6e7ba08cb7f2413d17d1d22481c51ac92a3000a5772bcfa883",
+        "live-demo/assets/combined/combined_seed_43.pt": "d9eccf491e209be85bdcc98d800d18752dc12fa266d0afd8bbb5fb4a5202c67f",
+        "live-demo/assets/combined/frozen_manifest.json": "07ae187bb6f56d605ddccdd7503400b31a1dd8a9f3990687c4a5e2fd1df767b7",
+        "live-demo/assets/combined/sampling.py": "dd083b921326d19ea69b3ef6d803d569763a9b1daacd8353502f109018f28dc2"
+      },
+      "method": "Fresh frozen GRU inference on original cached measured trajectories, original .venv-video runtime.",
+      "training": false,
+      "new_yolo_inference": false
+    },
+    "shooting_checks": {
+      "run": 47,
+      "passed": 47,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "success": true,
+      "skip_reasons": []
+    },
+    "integration_checks": {
+      "run": 175,
+      "passed": 174,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 1,
+      "success": true,
+      "skip_reasons": [
+        "needs the frozen fits and SPL sequences (not committed)"
+      ]
+    },
+    "preservation": {
+      "upstream_files_unchanged": 175,
+      "original_files_changed": [
+        ".gitignore",
+        "README.md",
+        "notebooks/shot_03_evaluation.ipynb"
+      ],
+      "original_experiment_cells_unchanged": 107,
+      "pose_assets_unchanged": 9,
+      "branches": {
+        "2.0": "164193ee09e7a5f0858755b5ef83d78416d71057",
+        "origin/pose/dev": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+        "origin/feature/automatic-court-segmentation": "84fd5a18a916e97147c5c85621b1187e69e737c5"
+      },
+      "pose_assets_sha256": {
+        "outputs/pose/models/frozen/v1-upper.pkl": "f494fd832bc6cad00f01a03257b0fe441125747cc9a9062b10f524b32a75d98d",
+        "outputs/pose/models/frozen/v1-upper-plus-a.pkl": "d92db7553a065f79ab8c4449fc5828112e2c81b0eadce21b22794fcf39706957",
+        "outputs/pose/models/upper_final_a.pkl": "33b62b2be96016c546e772bb02a86a544f47b9f988fe8613e3b3bec56589f623",
+        "outputs/pose/models/upper_final_lower.pkl": "337c4d1c5d1ea75fdd2e7528aac058982ddb948745c2809384e24c4c7a489923",
+        "outputs/pose/models/b2_final.pkl": "3af0f44d74385475f218d05c35402b4173f3843d3f7642dcd2319165e4f0feb5",
+        ".cache/models/distill-own-trackid-960.pt": "2aff9b54a2db6395d6a26c51e9265cd0cb29f23d5b773e0ba7f07237044df856",
+        ".cache/models/yolo11n-pose.pt": "869e83fcdffdc7371fa4e34cd8e51c838cc729571d1635e5141e3075e9319dc0",
+        ".cache/models/yolo11m-pose.pt": "29b17eaf3a3117cbea906090dbedf9159f7c6a49db58ec8b99ed2dfde1cf6eb2",
+        ".cache/models/yolo11x-pose.pt": "013c43543b0751b8918486ba96e01ee44a59040683a07f96cc22bcc2cb7785f8"
+      }
+    }
+  },
+  "first_segment_processing": {
+    "run_id": "r_15567f0610944578bc865ecc4b74ee73",
+    "status": "reinitialization_required",
+    "requested_range": [
+      0,
+      1211
+    ],
+    "unprocessed_prefix": null,
+    "processed_frames": 96,
+    "last_processed_frame": 95,
+    "registration_accepted_frames": 95,
+    "registration_rejected_frames": 1,
+    "calibration_id": "c_d4330937529d4ebe8fc5ecb21545198f",
+    "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+    "error": null,
+    "detection_source": "external"
+  },
+  "accepted_registration_frames": 1007,
+  "unmapped_gap": [
+    95,
+    299
+  ],
+  "identity_review": {
+    "review_id": "shot_003_identity_v1",
+    "shot_id": "all_frames_003",
+    "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+    "confirmed": true,
+    "confirmed_player": "navy",
+    "reviewer": "Justin",
+    "confirmation_date": "2026-11-14",
+    "confirmation": "the navy-shirted player is the shooter",
+    "scope": "Identity only; no outcome, form score, ground-contact or exact release-frame confirmation.",
+    "selected_pose_track": "primary",
+    "track_selection_basis": "Assistant visually inspected saved primary and runner-up boxes at frames 544, 547 and 550: primary encloses navy, runner-up encloses red.",
+    "court_frames_path": "outputs/integration_court_release_restart_v1/backend/sessions/s_59ebd92f34a344eda7ca1e5bc59092fb/runs/r_d9b1ac241a504b05aaa92edcd7078d8f/frames.jsonl",
+    "input_sha256": {
+      "outputs/integration_court_release_restart_v1/backend/sessions/s_59ebd92f34a344eda7ca1e5bc59092fb/runs/r_d9b1ac241a504b05aaa92edcd7078d8f/frames.jsonl": "5081cca780807059c3e7c6db7b76f6b2fb470918a0b64c0a69d08f9c6d930bc2",
+      "outputs/integration_recorded_v1/pose_keypoints/all_frames_003.npz": "f023b4ff203d836cb30ea4e8f8746dcea37a258c4aaf664221ddd19f9762b619",
+      "outputs/integration_recorded_v1/pose_selection.json": "9f70f7392896ea4b0cfed48676d5e3957d543b09fa5d9534547f7bd8fa9ae015",
+      "outputs/integration_recorded_v1/pose_sidecar.json": "a9bb1e881a43372d6068c5917380b10d0f6da2c45a6d691aff8bd563b819573e",
+      "integration/results/court_release_v1.json": "a37292340fd5a6a60b1bb3ac3a762d41351782e574afc0cac61669e48094465e",
+      "outputs/live_development_replay_v1/all_frames_events.json": "2138e5e911c6bf75fe7d7f52b7b4c714dd523163bb5279bebb72ff6e2d6ff302"
+    }
+  },
+  "reviewed_event": {
+    "schema_version": "1.1",
+    "shot_id": "all_frames_003",
+    "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+    "session_id": "s_59ebd92f34a344eda7ca1e5bc59092fb",
+    "run_id": "r_d9b1ac241a504b05aaa92edcd7078d8f",
+    "release_frame": 547,
+    "release_timestamp": 18.23222861759063,
+    "outcome_frame": 638,
+    "outcome_timestamp": 21.265378168231848,
+    "outcome": "made",
+    "confidence": null,
+    "shot_attempt_confidence": null,
+    "outcome_source": "combined_gru_17_29_43_v1",
+    "shooter_track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+    "release_court_xy": null,
+    "coordinate_system": {
+      "id": "local_paint_unit_v1",
+      "units": "unitless",
+      "physical_dimensions_verified": false,
+      "origin": "paint_baseline.side_0",
+      "u_axis": "side_0_to_side_1",
+      "v_axis": "baseline_to_freethrow_at_visible_end",
+      "paint_corners": {
+        "paint_baseline.side_0": [
+          0.0,
+          0.0
+        ],
+        "paint_baseline.side_1": [
+          1.0,
+          0.0
+        ],
+        "paint_freethrow.side_0": [
+          0.0,
+          1.0
+        ],
+        "paint_freethrow.side_1": [
+          1.0,
+          1.0
+        ]
+      },
+      "mapping_support": {
+        "u": [
+          -0.45,
+          1.45
+        ],
+        "v": [
+          0.0,
+          1.8
+        ]
+      },
+      "warning": "Local projective reference, not metres, full-court dimensions, distance or speed."
+    },
+    "association_status": "associated_estimate",
+    "mapping_status": "unavailable",
+    "association_reasons": [
+      "identity_verified_at_release"
+    ],
+    "mapping_reasons": [
+      "provider_withheld_location"
+    ],
+    "evidence": {
+      "shooting_reason": "learned_GRU",
+      "observed_samples": 31,
+      "original_tick": 638,
+      "tick_hz": 30,
+      "source_offset_seconds": 0,
+      "release_association": {
+        "status": "associated_estimate",
+        "reason": "unique_same_frame_box_with_adjacent_support",
+        "release_frame": 547,
+        "shooter_track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+        "support": [
+          {
+            "frame": 545,
+            "track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+            "iou": 0.929947711870468,
+            "margin": 0.929947711870468
+          },
+          {
+            "frame": 546,
+            "track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+            "iou": 0.9201141525804998,
+            "margin": 0.9201141525804998
+          },
+          {
+            "frame": 547,
+            "track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+            "iou": 0.8522735402649743,
+            "margin": 0.8522735402649743
+          }
+        ],
+        "mapping_status": "unavailable",
+        "location_reason": "release_ground_contact_or_mapping_unavailable",
+        "identity_basis": "user_confirmed",
+        "reviewer": "Justin",
+        "release_basis": "unchanged_pose_release_estimator",
+        "review_id": "shot_003_identity_v1"
+      }
+    },
+    "uncertainty": {
+      "probabilities_calibrated": false,
+      "pose_changes_outcome": false
+    },
+    "position_provenance": {
+      "kind": "unavailable",
+      "requested_shooter_track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+      "supplied_release_court_xy": null,
+      "supplied_coordinate_system": null,
+      "release_timestamp_basis": "reported_frame_divided_by_fps",
+      "outcome_timestamp_basis": "reported_frame_divided_by_fps"
+    },
+    "player_label": "Player 2",
+    "player_color": "#1964B3"
+  },
+  "reviewed_pose_sidecar": {
+    "shot_id": "all_frames_003",
+    "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+    "player": "navy",
+    "identity_basis": "user_confirmed",
+    "model": "v1-upper",
+    "status": "unavailable",
+    "reason": "runner-up within 0.15 box heights",
+    "release_frame": 547,
+    "release_timestamp": 18.23222861759063,
+    "shooter_box": [
+      1809.738525390625,
+      1090.63671875,
+      1925.71533203125,
+      1572.1005859375
+    ],
+    "identity_review": {
+      "review_id": "shot_003_identity_v1",
+      "shot_id": "all_frames_003",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "confirmed": true,
+      "confirmed_player": "navy",
+      "reviewer": "Justin",
+      "confirmation_date": "2026-11-14",
+      "confirmation": "the navy-shirted player is the shooter",
+      "scope": "Identity only; no outcome, form score, ground-contact or exact release-frame confirmation.",
+      "selected_pose_track": "primary",
+      "track_selection_basis": "Assistant visually inspected saved primary and runner-up boxes at frames 544, 547 and 550: primary encloses navy, runner-up encloses red.",
+      "court_frames_path": "outputs/integration_court_release_restart_v1/backend/sessions/s_59ebd92f34a344eda7ca1e5bc59092fb/runs/r_d9b1ac241a504b05aaa92edcd7078d8f/frames.jsonl",
+      "input_sha256": {
+        "outputs/integration_court_release_restart_v1/backend/sessions/s_59ebd92f34a344eda7ca1e5bc59092fb/runs/r_d9b1ac241a504b05aaa92edcd7078d8f/frames.jsonl": "5081cca780807059c3e7c6db7b76f6b2fb470918a0b64c0a69d08f9c6d930bc2",
+        "outputs/integration_recorded_v1/pose_keypoints/all_frames_003.npz": "f023b4ff203d836cb30ea4e8f8746dcea37a258c4aaf664221ddd19f9762b619",
+        "outputs/integration_recorded_v1/pose_selection.json": "9f70f7392896ea4b0cfed48676d5e3957d543b09fa5d9534547f7bd8fa9ae015",
+        "outputs/integration_recorded_v1/pose_sidecar.json": "a9bb1e881a43372d6068c5917380b10d0f6da2c45a6d691aff8bd563b819573e",
+        "integration/results/court_release_v1.json": "a37292340fd5a6a60b1bb3ac3a762d41351782e574afc0cac61669e48094465e",
+        "outputs/live_development_replay_v1/all_frames_events.json": "2138e5e911c6bf75fe7d7f52b7b4c714dd523163bb5279bebb72ff6e2d6ff302"
+      }
+    }
+  },
+  "reviewed_location_evidence": {
+    "court_xy": null,
+    "status": "suppressed",
+    "reasons": [
+      "floor_contact_uncertain",
+      "prolonged_contact_uncertainty"
+    ],
+    "confidence": "low",
+    "measured_floor_contact": false,
+    "extrapolated": false,
+    "trail": []
+  },
+  "before_review": {
+    "associated": 5,
+    "mapped": 5
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "review_id": "shot_003_identity_v1",
+  "shot_id": "all_frames_003",
+  "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+  "confirmed": true,
+  "confirmed_player": "navy",
+  "reviewer": "Justin",
+  "confirmation_date": "2026-11-14",
+  "confirmation": "the navy-shirted player is the shooter",
+  "scope": "Identity only; no outcome, form score, ground-contact or exact release-frame confirmation.",
+  "selected_pose_track": "primary",
+  "track_selection_basis": "Assistant visually inspected saved primary and runner-up boxes at frames 544, 547 and 550: primary encloses navy, runner-up encloses red.",
+  "court_frames_path": "outputs/integration_court_release_restart_v1/backend/sessions/s_59ebd92f34a344eda7ca1e5bc59092fb/runs/r_d9b1ac241a504b05aaa92edcd7078d8f/frames.jsonl",
+  "input_sha256": {
+    "outputs/integration_court_release_restart_v1/backend/sessions/s_59ebd92f34a344eda7ca1e5bc59092fb/runs/r_d9b1ac241a504b05aaa92edcd7078d8f/frames.jsonl": "5081cca780807059c3e7c6db7b76f6b2fb470918a0b64c0a69d08f9c6d930bc2",
+    "outputs/integration_recorded_v1/pose_keypoints/all_frames_003.npz": "f023b4ff203d836cb30ea4e8f8746dcea37a258c4aaf664221ddd19f9762b619",
+    "outputs/integration_recorded_v1/pose_selection.json": "9f70f7392896ea4b0cfed48676d5e3957d543b09fa5d9534547f7bd8fa9ae015",
+    "outputs/integration_recorded_v1/pose_sidecar.json": "a9bb1e881a43372d6068c5917380b10d0f6da2c45a6d691aff8bd563b819573e",
+    "integration/results/court_release_v1.json": "a37292340fd5a6a60b1bb3ac3a762d41351782e574afc0cac61669e48094465e",
+    "outputs/live_development_replay_v1/all_frames_events.json": "2138e5e911c6bf75fe7d7f52b7b4c714dd523163bb5279bebb72ff6e2d6ff302"
+  }
+}
