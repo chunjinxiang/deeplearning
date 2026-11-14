@@ -205,3 +205,43 @@ Notebook cells 16–17 show the app milestone and screenshot; no training runs.
 Next: extend mapping coverage and test the actual demo view. This recorded test
 does not establish continuous automatic calibration recovery or a combined live
 app. Matching a confirmed shooter does not prove their physical release location.
+
+## Full-recording extension and cumulative map
+
+`integration/extend_recorded.py` adds the `pose`, `court`, and `combine` stages.
+It extracted only the 38 missing automatic query windows, reused the frozen
+pose/model assets, and replayed cached player detections from the confirmed
+frame-300 court calibration. The first six result records remain byte-equivalent
+as JSON data, including shot 3's withheld form score and location.
+
+The active app snapshot is `results/combined_recorded_v2.json`. All 44 attempts
+were checked: **32 pose cards, 30 matched shooters, 25 accepted location estimates**.
+Twelve pose cards are withheld (nine ambiguities, two missing identities, one
+incomplete window). Nineteen locations are withheld (11 pose/identity limitations,
+five ground-contact/mapping limitations, three after registration stopped).
+Nineteen accepted positions are extrapolated outside the calibrated paint;
+these are not measured distances or a full-court shot chart.
+
+The court run accepted 8,704 frames, then stopped at frame 9004 with
+`reserved_track_check_failed` while a player occluded the view. The missing cache
+entry at frame 8253 remained explicitly unavailable. No detections were invented.
+The proposed frame-9120 restart was rejected twice by Justin and was **not used**.
+`reviews/court_restart_9120_pending.json` records that pending review. Shots 42-44
+retain their shooting and pose outputs, but their locations remain unavailable.
+
+To place exact restart corners, run `python -m integration.extend_recorded pick-restart`
+in the integration environment. This uses the unchanged teammate desktop picker
+and saves an **unconfirmed draft** under `outputs/integration_full_recorded_v1/`.
+The draft needs preview review before any subsequent court replay.
+
+The app's **Play full recording** button follows attempts and builds a map/history
+from playback time. Locations appear at release; map outcome colours wait until
+the saved decision. Missing-release attempts enter history at decision time.
+Backward seeking removes future entries. Every attempt remains in the history,
+including those with no coordinates. This is recorded playback, not live inference.
+
+Notebook **cell 19** shows the comparison, coverage graph, full table and app
+screenshot; it runs independently in `.venv-video`. All previous evidence cells
+remain. Checks: `python -m integration.checks integration` (190 tests: 189 pass,
+one optional-data skip), plus `node --test tests/test_recorded_timeline.js` (four
+pass). The original GRU still reproduces 44/44 saved outcomes.

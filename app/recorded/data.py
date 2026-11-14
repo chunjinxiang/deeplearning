@@ -17,9 +17,11 @@ def digest(path):
     return h.hexdigest()
 
 
-def load_review(root=ROOT):
+def load_review(root=ROOT, snapshot_name='combined_recorded_v2.json'):
     root = Path(root)
-    snapshot = root / 'integration/results/combined_recorded_v1.json'
+    if snapshot_name not in {'combined_recorded_v1.json','combined_recorded_v2.json'}:
+        raise ValueError('Choose a known recorded snapshot version.')
+    snapshot = root / 'integration/results' / snapshot_name
     data = json.loads(snapshot.read_text(encoding='utf-8'))
     if data['schema_version'] != 'courtvision.combined_recorded.v1':
         raise ValueError('Unsupported combined result format.')
@@ -52,6 +54,7 @@ def load_review(root=ROOT):
             'release_seconds': None if release is None else release / data['fps'],
         }
     data['snapshot_sha256'] = digest(snapshot)
+    data['snapshot_name'] = snapshot_name
     data['source_name'] = SOURCE.name
     return data
 

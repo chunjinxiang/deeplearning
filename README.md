@@ -14,7 +14,7 @@ Use the existing `.venv-video` kernel in VS Code for saved notebook results. The
 | [pose_01_data_and_eda](notebooks/pose_01_data_and_eda.ipynb) | Pose data/EDA | Teammate skeleton; untouched by shooting cleanup |
 | [pose_02_modelling](notebooks/pose_02_modelling.ipynb) | Pose modelling | Teammate skeleton |
 | [pose_03_evaluation](notebooks/pose_03_evaluation.ipynb) | Pose evaluation | Teammate skeleton |
-| [recorded_pipeline_evaluation](notebooks/integration/recorded_pipeline_evaluation.ipynb) | Combined shooting + pose + court checks | Combined table: **cell 15**; app screenshot: **cell 17**. Both standalone after kernel restart |
+| [recorded_pipeline_evaluation](notebooks/integration/recorded_pipeline_evaluation.ipynb) | Combined shooting + pose + court checks | Latest full-recording results and playback map: **cell 19**, standalone after kernel restart. Cells 15/17 preserve the initial milestone |
 
 Each shooting notebook starts with contents links. Cell numbers in these guides count **all Markdown and code cells**, not execution counters such as `[5]`. The cleanup preserved cell order and all experiment code cells.
 

@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 const video = $('video');
-let data, selected, number;
+let data, selected, number, followPlayback=false;
 const time = seconds => `${Math.floor(seconds/60)}:${String(Math.floor(seconds%60)).padStart(2,'0')}`;
 const text = (id, value) => { $(id).textContent = value; };
 function seek(seconds, play=false) {
@@ -9,6 +9,7 @@ function seek(seconds, play=false) {
   if(video.readyState >= 1) apply(); else video.addEventListener('loadedmetadata',apply,{once:true});
 }
 function choose(index, jump=true) {
+  if(jump) followPlayback=false;
   selected = data.records[index]; number = index+1;
   const {shooting, shooter, pose, court, playback} = selected;
   document.querySelectorAll('.shot').forEach((b,i)=>{b.classList.toggle('active',i===index);b.setAttribute('aria-pressed',String(i===index));});
@@ -16,9 +17,9 @@ function choose(index, jump=true) {
   text('window',`${time(playback.start_seconds)}–${time(playback.end_seconds)}`);
   text('outcome',shooting.outcome.charAt(0).toUpperCase()+shooting.outcome.slice(1));
   text('decision',`Saved decision at ${playback.decision_seconds.toFixed(2)}s. No calibrated probability is available.`);
-  text('shooter',shooter.player ? `${shooter.player} shirt` : 'Not processed');
+  text('shooter',shooter.player ? `${shooter.player} shirt` : (shooter.status==='not_processed'?'Not processed':'Identity unavailable'));
   const identityLabel = {user_confirmed:'Confirmed by you',annotation_assisted:'Annotation-assisted match'};
-  text('identity',shooter.player ? `${identityLabel[shooter.identity_basis] || 'Estimated identity'}. Release frame ${shooter.release_frame}.` : 'Shooter association has not been processed for this attempt.');
+  text('identity',shooter.player ? `${identityLabel[shooter.identity_basis] || 'Estimated identity'}. ${shooter.release_frame==null?'Release unavailable.':`Release frame ${shooter.release_frame}.`}${shooter.track_id==null?' Court track not reliably linked.':''}` : (shooter.status==='not_processed'?'Shooter association has not been processed for this attempt.':'A reviewed player identity or reliable release association is unavailable.'));
   text('score',pose.consistency_score == null ? (pose.status==='not_processed'?'Not processed':'Score unavailable') : `${pose.consistency_score.toFixed(1)} / 100`);
   text('feedback',pose.feedback || 'No pose feedback available.');
   text('pose-reason',pose.reason?.includes('runner-up') ? 'The original pose extraction could not reliably separate the two players. Confirming identity does not repair that extraction.' : (pose.reason || 'Provisional pose reference; review with the recorded action.'));
@@ -31,10 +32,42 @@ function choose(index, jump=true) {
   if(jump){video.pause();seek(playback.start_seconds);}
   text('playback-status',`Cards refer to shot ${number}.`);
 }
-$('play').onclick = () => seek(selected.playback.start_seconds,true);
-$('release').onclick = () => {video.pause();seek(selected.playback.release_seconds);};
+$('play').onclick = () => {followPlayback=false;seek(selected.playback.start_seconds,true);};
+$('release').onclick = () => {followPlayback=false;video.pause();seek(selected.playback.release_seconds);};
+$('play-all').onclick = () => {followPlayback=true;$('stop').checked=false;choose(0,false);seek(0,true);};
+function updateMap() {
+  if(!data) return;
+  const seen=shotsAtTime(data.records,video.currentTime);
+  const located=seen.filter(s=>s.row.court.xy!=null);
+  text('timeline-count',`${seen.length} attempts · ${located.length} located · ${seen.length-located.length} location unavailable`);
+  $('timeline-dots').replaceChildren();$('timeline-history').replaceChildren();
+  for(const item of seen){
+    const {row,index,outcome,timeBasis}=item;
+    const button=document.createElement('button');button.className='history-shot';
+    button.textContent=`${index+1} · ${outcome}${row.court.xy==null?' · no location':''}`;
+    button.title=`Shot ${index+1}: ${timeBasis}. ${row.court.reason || ''}`;
+    button.onclick=()=>choose(index);$('timeline-history').append(button);
+    if(row.court.xy==null) continue;
+    const ns='http://www.w3.org/2000/svg';
+    const group=document.createElementNS(ns,'g');
+    group.setAttribute('transform',`translate(${110+200*row.court.xy[0]},${35+110*row.court.xy[1]})`);
+    group.setAttribute('role','button');group.setAttribute('tabindex','0');
+    group.setAttribute('aria-label',`Shot ${index+1}: ${outcome}`);
+    const dot=document.createElementNS(ns,'circle');dot.setAttribute('r','10');
+    dot.setAttribute('fill',outcome==='made'?'#117c63':outcome==='missed'?'#bc5c22':'#687b88');
+    dot.setAttribute('stroke','white');dot.setAttribute('stroke-width','1.5');
+    const label=document.createElementNS(ns,'text');label.setAttribute('text-anchor','middle');label.setAttribute('dy','4');
+    label.setAttribute('class','dot-label');label.textContent=index+1;
+    const title=document.createElementNS(ns,'title');title.textContent=`Shot ${index+1}: ${outcome} (${row.court.status})`;
+    group.append(dot,label,title);group.onclick=()=>choose(index);
+    group.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(index);}};
+    $('timeline-dots').append(group);
+  }
+  if(followPlayback){const current=seen.length?seen.at(-1).index:0;if(current+1!==number)choose(current,false);}
+}
 video.addEventListener('timeupdate',()=>{
   if(!selected) return;
+  updateMap();
   const p=selected.playback, inside=video.currentTime >= p.start_seconds-.05 && video.currentTime <= p.end_seconds+.05;
   text('playback-status',inside?`Reviewing shot ${number} · ${video.currentTime.toFixed(2)}s`:`Playback outside shot ${number}'s window. Cards still refer to selected shot ${number}.`);
   if($('stop').checked && !video.paused && video.currentTime >= p.end_seconds) video.pause();
@@ -50,9 +83,9 @@ async function start(){
   data.records.forEach((row,i)=>{const b=document.createElement('button');b.className='shot';b.textContent=`Shot ${i+1}`;const outcome=document.createElement('strong');outcome.textContent=row.shooting.outcome;const note=document.createElement('small');note.textContent=row.pose.status==='not_processed'?'Shooting only':'Pose + court reviewed';b.append(outcome,note);b.onclick=()=>choose(i);$('shots').append(b);});
   data.limitations.forEach(line=>{const li=document.createElement('li');li.textContent=line;$('limitations').append(li);});
   text('source',`Source: ${data.source_name} · SHA256 ${data.source_sha256}`);
-  text('snapshot',`Saved combined results: ${data.snapshot_sha256}. Coverage counts above are not accuracy.`);
-  if(data.media_available){video.src='/media/review.mp4';$('play').disabled=false;}
+  text('snapshot',`Saved combined results: ${data.snapshot_name} · ${data.snapshot_sha256}. Coverage counts above are not accuracy.`);
+  if(data.media_available){video.src='/media/review.mp4';$('play').disabled=false;$('play-all').disabled=false;}
   else{text('media-message','Playback copy missing. Run python -m app.recorded.prepare_media, then restart the app. Saved results remain viewable.');$('media-message').hidden=false;}
-  choose(0);
+  choose(0);updateMap();
 }
 start().catch(error=>{text('error',error.message);$('error').hidden=false;});

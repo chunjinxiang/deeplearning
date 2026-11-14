@@ -207,11 +207,113 @@ def court():
     finally:service.close()
 
 
+def combine_full():
+    from types import SimpleNamespace
+    from courtvision.backend.shots import ShotContext
+    from integration.combine_results import combine
+    protocol, events, protected=verify_inputs()
+    poses=read(OUT/'pose_sidecar.json')
+    court_report=read(OUT/'court/report.json')
+    frames_path=ROOT/court_report['frames_path']
+    assert digest(frames_path)==court_report['frames_sha256']
+    frames={}
+    with frames_path.open() as stream:
+        for line in stream:
+            row=json.loads(line)
+            assert row['source_sha256']==protocol['video_sha256']
+            frames[row['frame_index']]=row
+    first=frames[min(frames)]
+    def get_frame(frame):
+        return frames.get(frame,dict(frame_index=frame,registration=dict(valid=False,
+            reasons=['not_processed_after_registration_stop']),players=[]))
+    context=ShotContext(SimpleNamespace(sha256=protocol['video_sha256'],fps=protocol['source_fps']),
+        court_report['reference_frame'],court_report['requested_end_frame'],get_frame,
+        session_id=first['session_id'],run_id=first['run_id'])
+    original=read(ROOT/'integration/results/court_release_v2.json')
+    old_ids={r['shot_id'] for r in original['rows']}
+    new_poses=[p for p in poses['events'] if p['shot_id'] not in old_ids]
+    associations={}
+    for p in new_poses:
+        with np.load(OUT/'pose_keypoints'/f"{p['shot_id']}.npz",allow_pickle=False) as z:
+            boxes={int(f):b for f,b in zip(z['frame_indices'],z['boxes'])}
+        associations[p['shot_id']]=match_release(p,context,boxes)
+    joined=join_recorded([e for e in events if e['prediction_id'] not in old_ids],context,
+        protocol['video_sha256'],dict(source_sha256=protocol['video_sha256'],events=new_poses),
+        release_associations=associations)
+    by_pose={p['shot_id']:p for p in new_poses}
+    rows=deepcopy(original['rows'])
+    for event in joined['events']:
+        p=by_pose[event['shot_id']];a=associations[event['shot_id']]
+        rows.append(dict(shot_id=event['shot_id'],outcome=event['outcome'],pose_player=p.get('player'),
+            release_frame=p.get('release_frame'),identity_status=a['status'],court_track=a['shooter_track_id'],
+            mapping_status=event['mapping_status'],court_xy=event.get('release_court_xy'),
+            reason=a.get('location_reason',a['reason']),identity_basis=p['identity_basis']))
+    court=dict(source_sha256=protocol['video_sha256'],rows=rows,associations=associations,
+        processing=court_report,original_first_six='integration/results/court_release_v2.json')
+    save(OUT/'court_sidecar.json',court)
+    payload=combine(events,poses,court,protocol['video_sha256'],protocol['source_fps'])
+    payload['limitations']=[
+        'All 44 attempts checked; unavailable results remain withheld. Coverage is not accuracy.',
+        'Original first-six results and all shooting predictions are preserved.',
+        'Player/hand labels are annotation-assisted; two player labels are missing.',
+        'Provisional form references exclude the query itself; scores do not measure correctness.',
+        'Pose feedback remains separate from the GRU outcome; no new fusion or training.',
+        'Unitless paint coordinates are estimates, not metres or two/three-point labels.',
+        'The existing confirmed calibration begins at frame 300; the earlier unmapped gap remains.',
+        f"Court replay ended at frame {court_report['processing']['last_processed_frame']}: {court_report['processing']['status']}.",
+        'Cached player detections are absent at frame 8253; the backend records that absence explicitly.',
+    ]
+    paths=[REPLAY/'all_frames_events.json',REPLAY/'protocol.json',OUT/'pose_sidecar.json',
+           OUT/'court_sidecar.json',ROOT/'integration/results/court_release_v2.json']
+    payload['input_sha256']={p.relative_to(ROOT).as_posix():digest(p) for p in paths}
+    payload['version']='full_recorded_v1'
+    previous=read(ROOT/'integration/results/combined_recorded_v1.json')
+    assert payload['records'][:6]==previous['records'][:6], 'Original reviewed results changed.'
+    assert [r['shooting'] for r in payload['records']]==[r['shooting'] for r in previous['records']]
+    for path,wanted in protected.items():assert digest(ROOT/path)==wanted,path
+    target=ROOT/'integration/results/combined_recorded_v2.json'
+    if target.exists():assert read(target)==payload,'Use a new snapshot version for changed results.'
+    else:save(target,payload)
+    pd.DataFrame(rows).to_csv(OUT/'court_summary.csv',index=False)
+    print(json.dumps(payload['summary'],indent=2),flush=True)
+    print(pd.DataFrame(rows)[['shot_id','release_frame','identity_status','mapping_status','reason']].to_string(index=False))
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage',choices=['pose','court'])
+    parser.add_argument('stage',choices=['pose','court','combine','pick-restart'])
     args=parser.parse_args()
-    {'pose':pose,'court':court}[args.stage]()
+    {'pose':pose,'court':court,'combine':combine_full,'pick-restart':pick_restart}[args.stage]()
+
+
+def pick_restart():
+    """Let the user place exact corners with the teammate's existing picker.
+
+    Enter saves an unconfirmed draft, not an applied calibration. The two
+    rejected assistant proposals are not used to process any court frame.
+    """
+    import cv2
+    from tools.calibration_picker import pick_corners, calibration_preview
+    protocol,_,_=verify_inputs()
+    assert digest(VIDEO)==protocol['video_sha256']
+    capture=cv2.VideoCapture(str(VIDEO))
+    try:
+        capture.set(cv2.CAP_PROP_POS_FRAMES,9120);ok,frame=capture.read()
+        assert ok,'Could not decode the review frame.'
+    finally:capture.release()
+    print('Click A, B, C, D in perimeter order. Wheel zooms; U undoes; Enter saves a draft; Esc cancels.',flush=True)
+    points=pick_corners(frame)
+    if points is None:
+        print('Cancelled; no calibration changed.');return
+    OUT.mkdir(parents=True,exist_ok=True)
+    draft=OUT/'calibration_restart_user_draft.json'
+    if draft.exists():
+        raise FileExistsError('A user draft already exists. Review it before creating another.')
+    save(draft,dict(source_video=VIDEO.relative_to(ROOT).as_posix(),source_sha256=protocol['video_sha256'],
+        reference_frame=9120,source_size=protocol['source_size'],confirmed=False,reviewer='Justin',points=points,
+        status='User-selected draft; verify displayed preview before applying.'))
+    cv2.imwrite(str(OUT/'calibration_restart_user_preview.jpg'),calibration_preview(frame,points))
+    print(f'Draft saved: {draft}\nNo court replay or model changes were made.',flush=True)
 
 
 if __name__=='__main__':main()

@@ -15,7 +15,7 @@ class RecordedAppTests(unittest.TestCase):
         cls.review = load_review()
 
     def test_all_shots_keep_original_components(self):
-        original = json.loads((ROOT / 'integration/results/combined_recorded_v1.json').read_text())
+        original = json.loads((ROOT / 'integration/results' / self.review['snapshot_name']).read_text())
         self.assertEqual(len(self.review['records']), 44)
         for displayed, saved in zip(self.review['records'], original['records']):
             for component in ['shooting', 'shooter', 'pose', 'court']:
@@ -32,7 +32,9 @@ class RecordedAppTests(unittest.TestCase):
         self.assertEqual(row['shooting']['outcome'], 'made')
 
     def test_unprocessed_shots_and_missing_media_are_explicit(self):
-        client = TestClient(create_app(self.review))
+        # Archived six-shot snapshot still demonstrates the unprocessed state.
+        old = load_review(snapshot_name='combined_recorded_v1.json')
+        client = TestClient(create_app(old))
         row = client.get('/api/shots/all_frames_007').json()
         self.assertEqual(row['pose']['status'], 'not_processed')
         self.assertEqual(row['court']['status'], 'not_processed')
@@ -72,7 +74,7 @@ class RecordedAppTests(unittest.TestCase):
             data = deepcopy(self.review)
             data['input_sha256'] = {'changed.json': 'incorrect-hash'}
             (Path(tmp) / 'changed.json').write_text('{}')
-            (folder / 'combined_recorded_v1.json').write_text(json.dumps(data))
+            (folder / 'combined_recorded_v2.json').write_text(json.dumps(data))
             with self.assertRaisesRegex(ValueError, 'Saved input changed'):
                 load_review(tmp)
 
