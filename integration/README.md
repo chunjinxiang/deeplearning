@@ -472,3 +472,43 @@ No app restart is needed. Next, test recovery from persistent warnings with
 identity and registration safeguards; additional examples would be needed to
 validate any revised check rather than reporting tuning on this reference as a
 fresh test.
+
+## Persistent-warning recovery experiment (not promoted)
+
+Run `python -m integration.run_persistent_contact_recovery` in `.venv-integration`.
+This replays cached observations only. `integration/persistent_contact_recovery.py`
+tests at least 0.6 seconds of consecutive stable ankles and box-bottom estimates,
+confident lower-body joints, continuous identity/registration and stable court
+projection. It removes the earlier knee-extension/hip-rise requirements, retains
+the previous stability limits, and never resets the active tracker. Candidate
+points must be inside the attempt, within 0.5 seconds before release; support
+history may include preceding context. No shot-specific thresholds or labels
+enter this check. The alternative was designed after the reference review, so
+this is development analysis, not independent validation.
+
+**Result:** no recovery. Shot 3 fails projection stability in all 14 eligible
+windows; shot 28 fails ankle and box-bottom stability in all 15 windows. All 180
+reviewed frames fail the rolling stability check, including 154 grounded frames.
+Zero passes among 18 airborne frames therefore does not demonstrate useful
+discrimination. The airborne sample has no prolonged warnings; the separate
+stability-only column ensures the motion guard is still examined on those frames.
+A synthetic stationary elevated skeleton also passes motion-only constraints,
+showing why stability alone cannot establish floor contact.
+
+Notebook **cell 37** runs independently after a kernel restart and contains the
+five-withheld-shot table, reviewed-frame comparison, all eligible window metrics,
+and source-image overlays for shots 3/28. Cyan marks pose ankles, magenta marks
+the box-bottom estimate, and amber shows the old anchor's projected image level
+(not a physical court marking). The current warnings are about 3.37 and 6.00
+seconds old respectively. Visible contact does not establish the accuracy of a
+replacement coordinate.
+
+Tracked result: `integration/results/persistent_contact_recovery_v1.json`.
+Figures: `docs/figures/integration_persistent_recovery_checks.png` and
+`docs/figures/integration_persistent_recovery_source.jpg`.
+Eight added tests cover causality, identity/scope interruptions, joint confidence,
+projection failure, preservation, and the limitation of motion-only evidence.
+All 39 existing locations, shooting/pose outputs, trained weights and the active
+v6 app snapshot remain unchanged. No candidate is promoted and no app restart is
+needed. Further recovery needs better shoe/ground-point evidence and coordinate
+validation, not a threshold sweep to force these two development shots through.
