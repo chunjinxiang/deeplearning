@@ -29,9 +29,9 @@ notebooks and large training artifacts remain on their own branches.
   supply **provisional integration references**. They are not approved examples
   of correct technique. Consistency scores are not shooting probabilities.
 - One of six query shooters was ambiguous; its pose score was withheld.
-- Four paint corners could not be confidently established from this footage.
-  **Calibration is unconfirmed and all real shot coordinates remain null.**
-  No nearest player, later footpoint, or guessed corner is substituted.
+- In the original smoke test, calibration was unconfirmed and all coordinates
+  were null. The subsequent confirmed-calibration check below maps five of six
+  release estimates. The original smoke-test snapshot remains unchanged.
 - The calibrated mapping connection is exercised with a generated-video fixture
   in `test_integration_recorded.py`. That checks data flow, not real court accuracy.
 - This is recorded replay, not a real-time throughput or Mac/iPhone test.
@@ -92,12 +92,57 @@ The court walkthrough's optional stock detector is also local/ignored:
 Its upstream tests require that file even though the integration uses cached
 shooting outcomes. It is not the trained ball/hoop/player detector.
 
-## Next integration milestone
+## Confirmed paint calibration and release association (2026-11-14)
 
-Confirm four visible paint corners on suitable development footage, then replay
-consecutive native frames through `CourtVisionService`. Link the pose-selected
-shooter to a reliable court track at the **same release frame**, using observed
-boxes; leave ambiguity unassociated. The adapter already accepts validated
-release associations. Only then demonstrate real shot locations and build the
-combined dashboard/live interface. This test does not promote any model or
-change the default shooting classifier.
+Justin confirmed the displayed yellow **paint** corners at frame 0 and the same
+physical corners at frame 300. A-D is the basket baseline; B-C is the free-throw
+line. These are **not three-point lines**. The two small calibration JSON files
+record the exact source hash, native pixel coordinates, confirmation and limits.
+
+`calibrate_recorded.py` reuses saved YOLO player boxes (1280x720), scales them to
+native 3840x2160 pixels, and calls the teammate's unchanged court service.
+`release_matching.py` compares the existing pose-selected box with court boxes
+at the estimated release frame. It requires unique overlap, a reliable court
+track, and the same ID on at least one of the two preceding frames. This selects
+the recipient of feedback; it does not classify made/missed. Pose selection
+remains annotation-assisted and release timing remains an estimate.
+
+Observed results:
+
+- First segment: frames 0-94 accepted; frame 95 rejected by the reserved-feature
+  alignment check. A nearby red-shirted player obscures the court in that frame.
+  Occlusion is a plausible contributor, not a proven exclusive cause.
+- After Justin confirmed the clearer frame 300, all 912 frames through 1211
+  completed. Frames 95-299 are not mapped; no implicit reset bypasses a failure.
+- Five of six attempts have associated court tracks and release-position
+  estimates. Shot 3 remains unassociated because the upstream pose selection
+  was ambiguous. Shots 1 and 4 are extrapolated just outside the paint.
+- Calibration-segment track IDs stay separate; `T1` in one segment is not
+  automatically the same person as `T1` in another segment.
+- Coordinates are unitless and bbox-based, not verified floor contacts,
+  distances, two/three-point labels, or new accuracy measurements.
+- All 44 frozen GRU outcomes were reproduced unchanged. No YOLO or pose
+  inference or training was needed for this milestone.
+
+In `notebooks/shot_03_evaluation.ipynb`, run **cell 112** under **Confirmed paint
+calibration and release matching**. It works alone after a kernel restart and
+shows the table and saved figures. **Cell 114** plays the full-frame shot 3
+review clip if the ignored local video exists. Existing experiments are retained.
+
+Reproduce (separate integration environment, from repository root):
+
+```powershell
+& .\.venv-integration\Scripts\python.exe -m integration.calibrate_recorded
+& .\.venv-integration\Scripts\python.exe -m integration.calibrate_recorded --calibration integration/calibration_practice_restart_v1.json --output outputs/integration_court_release_restart_v1
+& .\.venv-integration\Scripts\python.exe -m integration.visualize_release_review --review-video
+& .\.venv-integration\Scripts\python.exe -m integration.checks integration
+```
+
+Saved runs are not overwritten. Changed inputs require a new output version.
+`integration/results/court_release_v1.json` and `docs/figures/integration_*.png`
+or `.jpg` provide small reviewable evidence; raw runs and the review video stay
+under ignored `outputs/`. No dependency or model changes are required.
+
+Next: resolve the ambiguous shot 3 identity/release from its full replay, then
+extend mapping coverage and test the actual demo view. This recorded test does
+not establish continuous automatic calibration recovery or a combined live app.
