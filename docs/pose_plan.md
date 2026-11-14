@@ -324,6 +324,28 @@ All four are drawn once per shot, and both phones of a pair get the same draw, s
 
 **Rule.** V3-aug joins the online test if its SPL random-camera AUC over non-knee faults is not more than 0.03 below block 1's on the same 2 players. A 2-player mean against the 5-player bar of 0.745 would mostly show which players were picked, so that bar is reported and doesn't decide. If V3-aug joins, it is a fifth candidate under "One rule for all candidates", and the report states how many were compared, 4 or 5. Its 0-100 mapping then rests on 2 players, as only 2 fold models exist, and is reported as such.
 
+## Post-freeze task A: the teacher as a "max" pose model (pre-registered 13 Nov, before any result; `data/pose/max_model.json`)
+
+No frozen test result, model or setting changes: the defaults stay, and max is a new option. Max is yolo11x-pose, task 12's teacher, at
+1920 px in one pass with no flip (task 12's `teacher-1920` row). It is for video files only, never the default, and refused for a webcam
+or stream. It runs on TensorRT FP16, with PyTorch as the fallback; there are no ONNX or OpenVINO exports of it.
+
+- **Parity:** keypoint difference of the TensorRT engine from PyTorch at 1920 px, on the same 200 old own validation frames as the other
+  exports. **Speed:** FPS at 1080p on this PC, PyTorch on CUDA and TensorRT, on `random.MOV` and the 1080p replay clip.
+- **Score agreement, deciding whether max may feed the scorers.** Old own adaptation shots only: the 102 labelled adaptation shots, in the
+  three own groups of `score_diagnosis.players` (01 navy, 01 red, 02 red). Never the reserved own test clips, the 6 Nov session or the
+  online videos. The scoring path is the app's (`live.FormScorer` with the frozen fit and its mapping, PyTorch on the GPU), as in the
+  final tests. Each group enrols its first 10 usable shots separately per pose model and scores every later shot. Spearman between the
+  scores from max and from stock Accurate (`yolo11m-pose` at 1280, the stored keypoints) is pooled over the later shots both models made
+  usable.
+- **Rule:** max may feed the scorers only if the pooled Spearman is at least 0.9 for both V1 upper and V1 upper + A. Otherwise it is offered
+  for pose display only: the skeleton is drawn, with no enrolment and no score. Per-group Spearman and the mean score difference (max minus
+  Accurate) are reported, but don't decide.
+- **Result, 13 Nov:** max fails, so it is for pose display only (`app/pose/README.md`, model card). Pooled Spearman over 66 later shots:
+  V1 upper 0.86, V1 upper + A 0.79; scores from max were 7.0 and 7.8 points lower on average. Per group (01 navy, 01 red, 02 red): 0.48,
+  0.90, 0.95 and 0.50, 0.63, 0.93. TensorRT against PyTorch: 0.0016 box heights, all people matched. At 1080p on this PC: TensorRT 30 FPS,
+  PyTorch 12-13 FPS.
+
 ## Deployment, 12 Nov 2026 (`pose_03` section 8, `data/pose/deploy_results.json`, `tools/setup_demo_machine.md`)
 
 No model, setting or test result changed. The app has `--device auto|cuda|mps|cpu` and `--backend torch|onnx|openvino|tensorrt`
@@ -410,6 +432,21 @@ a fingerprint, the distances of 30 fixed SPL shots. The tests read the 0-100 map
 | V3-early | candidate (online) | online | MotionBERT with blocks 1-2 fine-tuned on real footage, final model, block 1 upper tokens, 160 components, PCA on real + SPL | `60b5bf17b63138f3` | `0531e4cfac3c36e4` |
 | V3-aug | candidate (online) | online | V3-early with geometric augmentation, final model, block 1 upper tokens, 200 components, PCA on real + SPL | `9e1419ccfadfc7a5` | `1e35a888af514a82` |
 | A-real | classical control (online) | online | A with its PCA and normal-variation model on real + SPL, 240 components | `e8dd6490e647c397` | `bc93d68f4477f587` |
+
+**Note, 13 Nov:** B2's mapping was frozen with CRLF line endings from the Windows working copy; committed byte-exact on 13 Nov with a
+.gitattributes -text rule. Content unchanged; frozen hash unchanged.
+
+**Environment note, 13 Nov.** The export task's install (11 Nov, after the final-test re-run) brought in nncf, which needs numpy below 2.3,
+and pip replaced numpy 2.5.3 with 2.2.6. In that environment `frozen.load` refused V1 upper, B2 + block 1, V3-early and V3-aug: their SPL
+fingerprints moved. V1 upper's 30 fingerprint distances moved by at most 3.1e-5 (relative 7e-7; 4 of 30 changed at the 4th decimal), and its
+0-100 scores on 20 old own adaptation shots by at most 0.00003 points. No test result was computed in that environment. The freeze environment
+(numpy 2.5.3, networkx 3.7, the rest unchanged) was rebuilt fresh as `.venv-pose` and pinned in `requirements-pose.lock.txt`: there,
+`frozen.load` passes for all 9 scorers, unchanged. The export tools moved to their own environment (`requirements-export.txt`). The app warns at
+start if its environment differs from the lock, and Ultralytics' automatic installs are off. The fingerprints also depend on the CPU thread
+setting: importing Ultralytics first sets OMP_NUM_THREADS=1, so every thread pool runs one thread. That failed four fingerprints (block 1,
+V1 upper, V3-early, V3-aug) and moved V1 upper's distances by up to 2.7e-5 and its scores on 20 old own shots by up to 6e-5 points. Since
+14 Nov, `frozen.load` and every frozen fit's scoring run at the freeze's 14 threads and restore the previous count
+(`courtvision/pose/threads.py`), so they pass and give the freeze's scores in either import order (`tests/test_pose_threads.py`).
 
 **Choices fixed with the freeze, before any score.**
 - **Block 1 uses 240 components,** the median of its 5 validation-chosen counts (160, 240, 200, 240, 240), as A and V1 got theirs. Before this,

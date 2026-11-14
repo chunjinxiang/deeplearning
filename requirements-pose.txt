@@ -1,6 +1,7 @@
-# Pose/form work (notebooks/pose_*.ipynb, courtvision/pose/). See docs/pose_plan.md.
-# For NVIDIA CUDA support, install torch from the official wheel index first, e.g.
-# python -m pip install torch --index-url https://download.pytorch.org/whl/cu130
+# Pose/form work (notebooks/pose_*.ipynb, courtvision/pose/, app/pose/). See docs/pose_plan.md.
+# These are ranges. To run the frozen scorers exactly as tested, install the exact versions instead: requirements-pose.lock.txt
+# (tools/setup_demo_machine.md); frozen.load's fingerprints need them (numpy 2.5.3, for example). The app warns if they differ.
+# For NVIDIA CUDA support, install torch from the official wheel index, e.g. --extra-index-url https://download.pytorch.org/whl/cu130
 # RTX 50-series (Blackwell) GPUs need cu128 or newer; older indexes lack their kernels.
 numpy>=1.26,<3
 pandas>=2,<3
@@ -14,10 +15,9 @@ torchinfo>=1.8,<2
 scikit-learn>=1.4,<2
 scipy>=1.11,<2
 ipykernel>=6,<8
-# Exports for the live app (courtvision/pose/export.py, tools/setup_demo_machine.md): ONNX, ONNX Runtime (CPU), OpenVINO and its INT8 tool.
+# Running the exported pose models (tools/setup_demo_machine.md): ONNX Runtime and OpenVINO on the CPU; Ultralytics needs onnx to load ONNX.
 onnx>=1.17,<2
-onnxslim>=0.1.50
 onnxruntime>=1.20,<2
 openvino>=2025.0,<2027
-nncf>=2.14,<3
-# TensorRT, NVIDIA machines only, matching the CUDA build of torch: pip install tensorrt-cu12 (torch cu12x) or tensorrt-cu13 (torch cu13x).
+# TensorRT, NVIDIA machines only, matching the CUDA build of torch: tensorrt-cu12 (torch cu12x) or tensorrt-cu13 (torch cu13x).
+# Building the exports (nncf for OpenVINO INT8, onnxslim) needs an older numpy, so it has its own environment: requirements-export.txt.

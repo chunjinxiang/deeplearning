@@ -5,6 +5,7 @@
   ONNX and OpenVINO, plus OpenVINO INT8 of both Lites. INT8 is calibrated on 300 of task 12's own training frames (IMG_3110 and IMG_3111
   training blocks): never the replay clip, the reserved clips, the 6 Nov session or the online videos.
 - tensorrt: FP16 engines of the same models, built on this machine (tools/build_tensorrt.py), as an engine only runs where it was built.
+  Also max (yolo11x-pose at 1920 px, video files only, post-freeze task A), which is TensorRT only: on a CPU it would be far too slow.
 - motionbert: block 1 of the pretrained MotionBERT, which v1-upper and deep use, to ONNX with a dynamic batch.
 
 Usage: python -m courtvision.pose.export pose | tensorrt | motionbert | manifest | all
@@ -21,8 +22,10 @@ import numpy as np
 from courtvision.pose import deploy, distill, extract, trackid
 from courtvision.pose.shot_index import ROOT, digest
 
-MODELS = {"lite-general": ("yolo11n-pose", (960, 640)), "lite-court": ("distill-own-trackid-960", (960, 640)), "accurate": ("yolo11m-pose", (1280,))}
+MODELS = {"lite-general": ("yolo11n-pose", (960, 640)), "lite-court": ("distill-own-trackid-960", (960, 640)), "accurate": ("yolo11m-pose", (1280,)),
+          "max": ("yolo11x-pose", (1920,))}
 INT8 = ("lite-general", "lite-court")
+TENSORRT_ONLY = ("max",)
 CALIBRATION_FRAMES = 300
 MANIFEST_JSON = ROOT / "data/pose/deploy_exports.json"
 CALIBRATION = ROOT / "outputs/pose/deploy"
@@ -88,7 +91,9 @@ def export_one(weights, imgsz, backend, int8=False):
 
 
 def export_pose():
-    for _, (weights, sizes) in MODELS.items():
+    for choice, (weights, sizes) in MODELS.items():
+        if choice in TENSORRT_ONLY:
+            continue
         for imgsz in sizes:
             for backend in ("onnx", "openvino"):
                 export_one(weights, imgsz, backend)
@@ -99,9 +104,11 @@ def export_pose():
 
 
 def export_tensorrt():
-    for _, (weights, sizes) in MODELS.items():
+    for choice, (weights, sizes) in MODELS.items():
         for imgsz in sizes:
             export_one(weights, imgsz, "tensorrt")
+            if choice in TENSORRT_ONLY:                                       # the ONNX file the build goes through isn't an option
+                deploy.export_path(weights, imgsz, "onnx").unlink(missing_ok=True)
 
 
 def export_motionbert(windows=64):

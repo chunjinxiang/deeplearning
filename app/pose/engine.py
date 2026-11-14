@@ -30,8 +30,14 @@ LITE_STUDENT = "distill-own-trackid-960"       # task 12; the weights are not co
 LITE_STUDENT_SHA256 = "2aff9b54a2db6395d6a26c51e9265cd0cb29f23d5b773e0ba7f07237044df856"
 LITE_STUDENT_PATH = extract.ROOT / ".cache/models" / f"{LITE_STUDENT}.pt"
 DETECTORS = {"lite-court": (LITE_STUDENT, LITE_SIZES), "lite-general": (LITE_STOCK, LITE_SIZES),
-             "accurate": ("yolo11m-pose", {"file": 1280, "live": 1280})}
+             "accurate": ("yolo11m-pose", {"file": 1280, "live": 1280}),
+             "max": ("yolo11x-pose", {"file": 1920})}                # task 12's teacher, one pass; video files only (post-freeze task A)
 ALIASES = {"lite": "lite-court", "lite-stock": "lite-general"}      # the names before task 12b, kept for saved runs and scripts
+FILE_ONLY = ("max",)
+# Post-freeze task A (data/pose/max_model.json): max feeds the scorers only if its scores agree with Accurate's (pooled Spearman at least
+# 0.9 for V1 upper and V1 upper + A on old own shots). Otherwise it is for pose display only: no enrolment and no score.
+MAX_FEEDS_SCORERS = False
+DISPLAY_ONLY_NOTE = "max is for pose display only: its scores didn't agree closely enough with Accurate's (app/pose/README.md)"
 
 
 SCORERS = ("v1-upper", "upper", "deep", "b2")
@@ -136,13 +142,16 @@ def lite_student_weights():
 
 class PoseDetector:
     """YOLO11-pose: "lite-court" = yolo11n-pose fine-tuned on our court (task 12), "lite-general" = stock yolo11n-pose,
-    "accurate" = stock yolo11m-pose; "lite" and "lite-stock" are the earlier names. With no model, the source decides (``default_model``).
+    "accurate" = stock yolo11m-pose, "max" = yolo11x-pose at 1920 px, for video files only; "lite" and "lite-stock" are the earlier
+    names. With no model, the source decides (``default_model``).
     Returns boxes [N, 4] and keypoints [N, 17, 3] (x, y, confidence) in frame pixels.
     The input size defaults by source: video files can afford more than a laptop webcam (``live=True``); ``imgsz``
     overrides it, and ``weights`` runs another weights file at that model's input sizes."""
 
     def __init__(self, model=None, device=None, imgsz=None, live=False, weights=None, backend="torch", int8=False):
         self.choice = ALIASES.get(model, model) or default_model(live)
+        if self.choice in FILE_ONLY and live:
+            raise ValueError(f"--model {self.choice} is for video files only: it is too slow for a webcam or stream")
         name, sizes = DETECTORS[self.choice]
         if name == LITE_STUDENT and weights is None:
             weights = lite_student_weights()
@@ -371,6 +380,7 @@ class Engine:
         self.backend = backend or getattr(detector, "backend", "torch")
         self.b2 = b2
         self.scorer_name = scorer or ("b2" if b2 is not None else "v1-upper")  # one of SCORERS; a given B2 means b2
+        self.display_only = getattr(detector, "choice", None) == "max" and not MAX_FEEDS_SCORERS   # post-freeze task A
         self.score_norm = score_norm                   # ``live.FormScorer``: "spread", or "median" to compare
         self.tracker = StreamTracker()
         self.releases = ReleaseDetector()
@@ -450,6 +460,8 @@ class Engine:
         ``shots`` are accepted, outliers go through ``review_outlier``; then the profile is saved."""
         if hand not in ("right", "left"):
             raise ValueError("hand must be 'right' or 'left'")
+        if self.display_only:
+            return {"type": "enrolment_refused", "reason": DISPLAY_ONLY_NOTE}
         self.enrolment = {"name": name, "hand": hand, "target": shots, "stage": "collect", "queue": [], "accepted": [],
                           "flagged": [], "log": [], "outliers": None}
         return {"type": "enrolment_started", "name": name, "hand": hand, "shots": shots}
@@ -772,6 +784,8 @@ class Engine:
 
     def on_release(self, found, times, boxes, keypoints, wall):
         """Enrol, identify and score, or report the shot as unscored."""
+        if self.display_only:
+            return [{"type": "shot_unscored", "reason": DISPLAY_ONLY_NOTE}]
         spot = self.shot_spot(found, times, boxes, keypoints)
         if self.enrolment:
             return self.enrol(*live.shot_window(times, keypoints, found["time"], self.enrolment["hand"]), found, spot)

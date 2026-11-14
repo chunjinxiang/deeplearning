@@ -1,0 +1,667 @@
+{
+ "development": {
+  "file": "docs/figures/development_story.png",
+  "rows": [
+   {
+    "model": "B2",
+    "status": "option",
+    "spl_random_auc": 0.7653,
+    "spl_note": "",
+    "spl_source": "results_summary.csv random k=10: B2-PCA-Mahalanobis",
+    "own_auc": 0.5371,
+    "own_source": "upper_body.json: own/variants/a/overall/baseline_auc"
+   },
+   {
+    "model": "v1 CNN",
+    "status": "ablation",
+    "spl_random_auc": 0.5728,
+    "spl_note": "",
+    "spl_source": "results_summary.csv random k=10: v1-tcnn-lid0-seed0, v1-tcnn-lid0-seed1, v1-tcnn-lid0-seed2",
+    "own_auc": null,
+    "own_source": "not measured"
+   },
+   {
+    "model": "masked CNN",
+    "status": "ablation",
+    "spl_random_auc": 0.5648,
+    "spl_note": "",
+    "spl_source": "results_summary.csv random k=10: e3-mask-nce0-maha-seed0, e3-mask-nce0-maha-seed1, e3-mask-nce0-maha-seed2",
+    "own_auc": null,
+    "own_source": "not measured"
+   },
+   {
+    "model": "v2 transformer",
+    "status": "ablation",
+    "spl_random_auc": 0.5858,
+    "spl_note": "",
+    "spl_source": "results_summary.csv random k=10: v2-stt-nce0-maha-seed0, v2-stt-nce0-maha-seed1, v2-stt-nce0-maha-seed2",
+    "own_auc": null,
+    "own_source": "not measured"
+   },
+   {
+    "model": "comparator",
+    "status": "ablation",
+    "spl_random_auc": 0.533,
+    "spl_note": "held-out faults (B2 0.744)",
+    "spl_source": "results_lofo.csv random: comparator-base-seed0",
+    "own_auc": null,
+    "own_source": "not measured"
+   },
+   {
+    "model": "3D lifter",
+    "status": "ablation",
+    "spl_random_auc": 0.6566,
+    "spl_note": "held-out faults (B2 0.744)",
+    "spl_source": "results_lofo.csv random: B2-lifted",
+    "own_auc": null,
+    "own_source": "not measured"
+   },
+   {
+    "model": "MotionBERT frozen",
+    "status": "ablation",
+    "spl_random_auc": 0.733,
+    "spl_note": "",
+    "spl_source": "results_summary.csv random k=10: mb-frozen-pooled-seed0",
+    "own_auc": 0.5205,
+    "own_source": "motionbert_generalisation.json: own_footage/mb-frozen:pooled/best/mean_auc"
+   },
+   {
+    "model": "MotionBERT fine-tuned",
+    "status": "ablation",
+    "spl_random_auc": 0.7125,
+    "spl_note": "best of 3 (mb-masked-pooled)",
+    "spl_source": "results_summary.csv random k=10: best of mb-masked-pooled-seed0, mb-lift-camera-3d-b2-seed0, mb-lift-canonical-3d-b2-seed0",
+    "own_auc": null,
+    "own_source": "not measured"
+   },
+   {
+    "model": "block 1",
+    "status": "ablation",
+    "spl_random_auc": 0.7676,
+    "spl_note": "",
+    "spl_source": "results_summary.csv random k=10: mb-frozen-block1-pooled-seed0",
+    "own_auc": 0.5205,
+    "own_source": "combined_models.json: own_footage/mb-frozen-block1:pooled/best/mean_auc"
+   },
+   {
+    "model": "A (upper body)",
+    "status": "option",
+    "spl_random_auc": 0.8507,
+    "spl_note": "",
+    "spl_source": "results_summary.csv random k=10: upper-b2",
+    "own_auc": 0.6117,
+    "own_source": "upper_body.json: own/variants/a/overall/auc"
+   },
+   {
+    "model": "V1 upper",
+    "status": "default",
+    "spl_random_auc": 0.7931,
+    "spl_note": "",
+    "spl_source": "results_summary.csv random k=10: v1-legs-masked-fixed-upper",
+    "own_auc": 0.5828,
+    "own_source": "deep_last.json: own/v1-upper/overall/auc"
+   },
+   {
+    "model": "V1 upper + A (fusion)",
+    "status": "option",
+    "spl_random_auc": 0.8322,
+    "spl_note": "",
+    "spl_source": "results_summary.csv random k=10: deep-fusion-0.5",
+    "own_auc": 0.601,
+    "own_source": "deep_last.json: own/fusion/overall/auc"
+   },
+   {
+    "model": "V3-early",
+    "status": "ablation",
+    "spl_random_auc": 0.7366,
+    "spl_note": "",
+    "spl_source": "results_summary.csv random k=10: v3-early-b1-upper",
+    "own_auc": null,
+    "own_source": "trained on own footage"
+   },
+   {
+    "model": "V3-aug",
+    "status": "ablation",
+    "spl_random_auc": 0.7495,
+    "spl_note": "2 SPL players",
+    "spl_source": "results_summary.csv random k=10: v3-aug-2p",
+    "own_auc": null,
+    "own_source": "trained on own footage"
+   }
+  ],
+  "note": "own-footage AUCs come from each section's own test of the adaptation shots; the protocols are close but were run at different times"
+ },
+ "views": {
+  "file": "docs/figures/view_shift.png",
+  "values": {
+   "B2": {
+    "source": "motionbert_generalisation.json: view_shift/B2",
+    "0": 0.8643,
+    "10": 0.8571,
+    "20": 0.8281,
+    "30": 0.7906,
+    "45": 0.7402
+   },
+   "A": {
+    "source": "upper_body.json: view_shift/a",
+    "0": 0.8774,
+    "10": 0.8787,
+    "20": 0.8746,
+    "30": 0.8645,
+    "45": 0.8409
+   },
+   "block 1": {
+    "source": "combined_models.json: view_shift/mb-frozen-block1:pooled",
+    "0": 0.8673,
+    "10": 0.8627,
+    "20": 0.8448,
+    "30": 0.8157,
+    "45": 0.7646
+   },
+   "V1 upper": {
+    "source": "deep_last.json: view_shift/v1-upper",
+    "0": 0.8495,
+    "10": 0.8502,
+    "20": 0.8388,
+    "30": 0.8182,
+    "45": 0.7797
+   }
+  }
+ },
+ "speed": {
+  "file": "docs/figures/speed_vs_accuracy.png",
+  "source": "data/pose/deploy_results.json speed/{cuda,cpu}/pose (clip practice_session_02_first_180s_1080p.mp4) and trackid (exports); PyTorch PCK: distill_results.json trackid (task 12 path); max speed: max_model.json",
+  "points": [
+   {
+    "device": "cuda",
+    "model": "max",
+    "imgsz": 1920,
+    "backend": "torch",
+    "fps": 12.6,
+    "pck_0.1": 0.848,
+    "pck_path": "task 12 path"
+   },
+   {
+    "device": "cuda",
+    "model": "accurate",
+    "imgsz": 1280,
+    "backend": "torch",
+    "fps": 58.6,
+    "pck_0.1": 0.662,
+    "pck_path": "task 12 path"
+   },
+   {
+    "device": "cuda",
+    "model": "lite-court",
+    "imgsz": 960,
+    "backend": "torch",
+    "fps": 92.0,
+    "pck_0.1": 0.404,
+    "pck_path": "task 12 path"
+   },
+   {
+    "device": "cuda",
+    "model": "lite-general",
+    "imgsz": 960,
+    "backend": "torch",
+    "fps": 94.9,
+    "pck_0.1": 0.114,
+    "pck_path": "task 12 path"
+   },
+   {
+    "device": "cuda",
+    "model": "lite-court",
+    "imgsz": 640,
+    "backend": "torch",
+    "fps": 101.3,
+    "pck_0.1": 0.3,
+    "pck_path": "task 12 path"
+   },
+   {
+    "device": "cuda",
+    "model": "lite-general",
+    "imgsz": 640,
+    "backend": "torch",
+    "fps": 102.2,
+    "pck_0.1": 0.026,
+    "pck_path": "task 12 path"
+   },
+   {
+    "device": "cuda",
+    "model": "accurate",
+    "imgsz": 1280,
+    "backend": "tensorrt",
+    "fps": 116.3,
+    "pck_0.1": 0.674,
+    "pck_path": "export path"
+   },
+   {
+    "device": "cuda",
+    "model": "lite-general",
+    "imgsz": 960,
+    "backend": "tensorrt",
+    "fps": 275.4,
+    "pck_0.1": 0.17,
+    "pck_path": "export path"
+   },
+   {
+    "device": "cuda",
+    "model": "lite-court",
+    "imgsz": 960,
+    "backend": "tensorrt",
+    "fps": 282.8,
+    "pck_0.1": 0.415,
+    "pck_path": "export path"
+   },
+   {
+    "device": "cpu",
+    "model": "accurate",
+    "imgsz": 1280,
+    "backend": "onnx",
+    "fps": 1.1,
+    "pck_0.1": 0.673,
+    "pck_path": "export path"
+   },
+   {
+    "device": "cpu",
+    "model": "accurate",
+    "imgsz": 1280,
+    "backend": "openvino",
+    "fps": 2.0,
+    "pck_0.1": 0.673,
+    "pck_path": "export path"
+   },
+   {
+    "device": "cpu",
+    "model": "accurate",
+    "imgsz": 1280,
+    "backend": "torch",
+    "fps": 2.9,
+    "pck_0.1": 0.662,
+    "pck_path": "task 12 path"
+   },
+   {
+    "device": "cpu",
+    "model": "lite-court",
+    "imgsz": 960,
+    "backend": "onnx",
+    "fps": 7.3,
+    "pck_0.1": 0.415,
+    "pck_path": "export path"
+   },
+   {
+    "device": "cpu",
+    "model": "lite-general",
+    "imgsz": 960,
+    "backend": "onnx",
+    "fps": 7.8,
+    "pck_0.1": 0.171,
+    "pck_path": "export path"
+   },
+   {
+    "device": "cpu",
+    "model": "lite-general",
+    "imgsz": 960,
+    "backend": "openvino",
+    "fps": 19.6,
+    "pck_0.1": 0.17,
+    "pck_path": "export path"
+   },
+   {
+    "device": "cpu",
+    "model": "lite-court",
+    "imgsz": 960,
+    "backend": "openvino",
+    "fps": 25.1,
+    "pck_0.1": 0.415,
+    "pck_path": "export path"
+   },
+   {
+    "device": "cpu",
+    "model": "lite-court",
+    "imgsz": 960,
+    "backend": "torch",
+    "fps": 27.3,
+    "pck_0.1": 0.404,
+    "pck_path": "task 12 path"
+   },
+   {
+    "device": "cpu",
+    "model": "lite-general",
+    "imgsz": 960,
+    "backend": "torch",
+    "fps": 28.0,
+    "pck_0.1": 0.114,
+    "pck_path": "task 12 path"
+   },
+   {
+    "device": "cpu",
+    "model": "lite-general",
+    "imgsz": 960,
+    "backend": "openvino-int8",
+    "fps": 34.7,
+    "pck_0.1": 0.148,
+    "pck_path": "export path"
+   },
+   {
+    "device": "cpu",
+    "model": "lite-general",
+    "imgsz": 640,
+    "backend": "torch",
+    "fps": 36.7,
+    "pck_0.1": 0.026,
+    "pck_path": "task 12 path"
+   },
+   {
+    "device": "cpu",
+    "model": "lite-court",
+    "imgsz": 960,
+    "backend": "openvino-int8",
+    "fps": 48.4,
+    "pck_0.1": 0.423,
+    "pck_path": "export path"
+   },
+   {
+    "device": "cpu",
+    "model": "lite-court",
+    "imgsz": 640,
+    "backend": "torch",
+    "fps": 49.4,
+    "pck_0.1": 0.3,
+    "pck_path": "task 12 path"
+   }
+  ],
+  "not_shown_no_pck": [
+   "lite-court-640-onnx (cpu)",
+   "lite-court-640-openvino (cpu)",
+   "lite-court-640-openvino-int8 (cpu)",
+   "lite-court-640-tensorrt (cuda)",
+   "lite-general-640-onnx (cpu)",
+   "lite-general-640-openvino (cpu)",
+   "lite-general-640-openvino-int8 (cpu)",
+   "lite-general-640-tensorrt (cuda)",
+   "max-1920-tensorrt (cuda)"
+  ]
+ },
+ "scores": {
+  "histograms": {
+   "file": "docs/figures/dev_score_histograms.png",
+   "data": "old own adaptation shots, stored Accurate keypoints; frozen fits and mappings; arm faults as final_tests.ARM (elbow flare 15 and 20 deg, short follow-through 0.6 and 0.8)",
+   "counts": {
+    "01 navy": {
+     "usable": 35,
+     "later": 25
+    },
+    "01 red": {
+     "usable": 25,
+     "later": 15
+    },
+    "02 red": {
+     "usable": 36,
+     "later": 26
+    }
+   },
+   "medians": {
+    "B2": {
+     "clean": 51.96333421206636,
+     "faulty": 50.156469406539415
+    },
+    "A": {
+     "clean": 77.47852264335711,
+     "faulty": 73.0953379502813
+    },
+    "V1 upper": {
+     "clean": 72.63770563120598,
+     "faulty": 68.72170221591054
+    }
+   }
+  },
+  "summaries": {
+   "file": "docs/figures/test_summaries.png",
+   "source": "data/pose/final_tests.json: online/scorers and angle/phones/{A,B}, per_shooter arm_auc and median_score (scores of clean later shots)",
+   "values": {
+    "online": {
+     "olsino": {
+      "B2": {
+       "arm_auc": 0.7013476020610385,
+       "median_score": 83.6555367262818
+      },
+      "A": {
+       "arm_auc": 0.6775333597569031,
+       "median_score": 74.78573895250821
+      },
+      "V1 upper": {
+       "arm_auc": 0.7242700488836041,
+       "median_score": 76.86359875866438
+      }
+     },
+     "babic": {
+      "B2": {
+       "arm_auc": 0.8815058567805821,
+       "median_score": 71.19148382847972
+      },
+      "A": {
+       "arm_auc": 0.8195870064001933,
+       "median_score": 83.22350226710013
+      },
+      "V1 upper": {
+       "arm_auc": 0.8937930201666465,
+       "median_score": 76.79382147696673
+      }
+     },
+     "hamforfree": {
+      "B2": {
+       "arm_auc": 0.8780038642676006,
+       "median_score": 75.39833168419021
+      },
+      "A": {
+       "arm_auc": 0.7349052046854245,
+       "median_score": 80.10742830648603
+      },
+      "V1 upper": {
+       "arm_auc": 0.7841444270015698,
+       "median_score": 74.87251987216702
+      }
+     }
+    },
+    "session, phone A": {
+     "p1": {
+      "B2": {
+       "arm_auc": 0.5431841831425599,
+       "median_score": 79.23751416455728
+      },
+      "A": {
+       "arm_auc": 0.6496126719852006,
+       "median_score": 80.07041396910809
+      },
+      "V1 upper": {
+       "arm_auc": 0.6351312290438201,
+       "median_score": 85.17724561308728
+      }
+     },
+     "p2": {
+      "B2": {
+       "arm_auc": 0.5660749506903353,
+       "median_score": 92.92655518435545
+      },
+      "A": {
+       "arm_auc": 0.5923734385272846,
+       "median_score": 89.61142879801704
+      },
+      "V1 upper": {
+       "arm_auc": 0.6393819855358316,
+       "median_score": 86.92045975027321
+      }
+     },
+     "p3": {
+      "B2": {
+       "arm_auc": 0.5583677685950412,
+       "median_score": 83.9818627263985
+      },
+      "A": {
+       "arm_auc": 0.5929752066115703,
+       "median_score": 79.07693166073363
+      },
+      "V1 upper": {
+       "arm_auc": 0.6012396694214875,
+       "median_score": 70.67765644493666
+      }
+     },
+     "p4": {
+      "B2": {
+       "arm_auc": 0.5598977355734112,
+       "median_score": 83.30967851813539
+      },
+      "A": {
+       "arm_auc": 0.6066471877282689,
+       "median_score": 87.90848255742515
+      },
+      "V1 upper": {
+       "arm_auc": 0.6227173119065011,
+       "median_score": 84.70628275351537
+      }
+     }
+    },
+    "session, phone B": {
+     "p1": {
+      "B2": {
+       "arm_auc": 0.5252345091821906,
+       "median_score": 61.417321390461396
+      },
+      "A": {
+       "arm_auc": 0.6249504558065795,
+       "median_score": 76.70038573739728
+      },
+      "V1 upper": {
+       "arm_auc": 0.6010701545778835,
+       "median_score": 77.89810803435107
+      }
+     },
+     "p2": {
+      "B2": {
+       "arm_auc": 0.54484375,
+       "median_score": 88.98526494409428
+      },
+      "A": {
+       "arm_auc": 0.5696875,
+       "median_score": 87.3619965628315
+      },
+      "V1 upper": {
+       "arm_auc": 0.596875,
+       "median_score": 80.19168305708759
+      }
+     },
+     "p3": {
+      "B2": {
+       "arm_auc": 0.5373192148760331,
+       "median_score": 73.12537678111838
+      },
+      "A": {
+       "arm_auc": 0.5920712809917356,
+       "median_score": 75.15680641989408
+      },
+      "V1 upper": {
+       "arm_auc": 0.5991735537190083,
+       "median_score": 57.38581035405588
+      }
+     },
+     "p4": {
+      "B2": {
+       "arm_auc": 0.5263840830449826,
+       "median_score": 42.34583121611895
+      },
+      "A": {
+       "arm_auc": 0.5945069204152249,
+       "median_score": 81.01321068708887
+      },
+      "V1 upper": {
+       "arm_auc": 0.5778546712802768,
+       "median_score": 59.19880713184601
+      }
+     }
+    }
+   }
+  }
+ },
+ "tsne": {
+  "file": "docs/figures/block1_tsne.png",
+  "data": "outputs/pose/protocol/P000?_fixed_seed0.npz: clean and elbow_flare 20 queries",
+  "windows": 1066,
+  "per_player": {
+   "P0001": 406,
+   "P0002": 166,
+   "P0003": 160,
+   "P0004": 158,
+   "P0005": 176
+  },
+  "method": "block 1 pooled features (frozen fit's backbone), standardised, t-SNE perplexity 30, seed 0"
+ },
+ "deviation": {
+  "file": "docs/figures/deviation_heatmap.png",
+  "data": "outputs/pose/protocol/P0002_fixed_seed0.npz: its 10 references and the elbow_flare 20 query of T0017",
+  "score": 11.4,
+  "top": {
+   "phase": "release",
+   "joint": 10,
+   "name": "shooting hand",
+   "direction": "further out",
+   "z": 26.772880857475066
+  },
+  "sentence": "Release: shooting hand further out than your usual shots",
+  "note": "the frozen fits saw all 5 SPL players: an illustration of the card, not a test"
+ },
+ "gallery": {
+  "file": "docs/figures/failure_gallery.png",
+  "data": "dev_scores (old own adaptation shots), frozen V1 upper",
+  "shots": [
+   {
+    "shot_uid": "trajectory_training_batch_v1_020",
+    "group": "01 red",
+    "fault": "clean",
+    "size": 0,
+    "score": 8.3,
+    "reason": "Clean shot scored 8: card flags guide hand lower in release (z 17.4)"
+   },
+   {
+    "shot_uid": "practice_training_extension_v1_012",
+    "group": "02 red",
+    "fault": "clean",
+    "size": 0,
+    "score": 28.0,
+    "reason": "Clean shot scored 28: card flags shooting elbow higher in release (z 22.5)"
+   },
+   {
+    "shot_uid": "practice_training_extension_v1_009",
+    "group": "02 red",
+    "fault": "clean",
+    "size": 0,
+    "score": 32.3,
+    "reason": "Clean shot scored 32: card flags shooting hand higher in release (z 26.4)"
+   },
+   {
+    "shot_uid": "practice_training_extension_v1_002",
+    "group": "02 red",
+    "fault": "elbow_flare",
+    "size": 20,
+    "score": 93.3,
+    "reason": "Flare scored 93: it moves the shooting elbow and wrist by at most 0.30 torso lengths, only 1.3x this player's own shot-to-shot spread there (0.24)"
+   },
+   {
+    "shot_uid": "practice_training_extension_v1_003",
+    "group": "02 red",
+    "fault": "elbow_flare",
+    "size": 20,
+    "score": 91.4,
+    "reason": "Flare scored 91: it moves the shooting elbow and wrist by at most 0.31 torso lengths, only 1.3x this player's own shot-to-shot spread there (0.24)"
+   },
+   {
+    "shot_uid": "trajectory_training_batch_v2_015",
+    "group": "02 red",
+    "fault": "elbow_flare",
+    "size": 20,
+    "score": 91.2,
+    "reason": "Flare scored 91: it moves the shooting elbow and wrist by at most 0.31 torso lengths, only 1.3x this player's own shot-to-shot spread there (0.24)"
+   }
+  ]
+ }
+}

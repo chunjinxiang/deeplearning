@@ -1,0 +1,141 @@
+{
+ "agreement": {
+  "rule": "max feeds the scorers only if the pooled Spearman is at least 0.9 for both scorers",
+  "groups": {
+   "01 navy": {
+    "usable_max": 35,
+    "usable_accurate": 35,
+    "of_shots": 35,
+    "v1-upper": {
+     "shots": 25,
+     "spearman": 0.48,
+     "mean_difference": -11.256622281632117,
+     "mean_absolute_difference": 11.863346600791392
+    },
+    "deep": {
+     "shots": 25,
+     "spearman": 0.49538461538461537,
+     "mean_difference": -8.47133294873462,
+     "mean_absolute_difference": 9.732810202321048
+    }
+   },
+   "01 red": {
+    "usable_max": 25,
+    "usable_accurate": 25,
+    "of_shots": 25,
+    "v1-upper": {
+     "shots": 15,
+     "spearman": 0.8999999999999999,
+     "mean_difference": -1.8738230896778953,
+     "mean_absolute_difference": 3.7262180160748506
+    },
+    "deep": {
+     "shots": 15,
+     "spearman": 0.6321428571428571,
+     "mean_difference": -5.145901825018847,
+     "mean_absolute_difference": 5.322389905169597
+    }
+   },
+   "02 red": {
+    "usable_max": 36,
+    "usable_accurate": 36,
+    "of_shots": 36,
+    "v1-upper": {
+     "shots": 26,
+     "spearman": 0.945982905982906,
+     "mean_difference": -5.980824073309066,
+     "mean_absolute_difference": 6.977401497645412
+    },
+    "deep": {
+     "shots": 26,
+     "spearman": 0.9323076923076923,
+     "mean_difference": -8.645661520443484,
+     "mean_absolute_difference": 9.029556013705534
+    }
+   }
+  },
+  "pooled": {
+   "v1-upper": {
+    "shots": 66,
+    "spearman": 0.8582193925477508,
+    "mean_difference": -7.0458231710910155,
+    "mean_absolute_difference": 8.08923294241952
+   },
+   "deep": {
+    "shots": 66,
+    "spearman": 0.7876630831854714,
+    "mean_difference": -7.784228039775437,
+    "mean_absolute_difference": 8.45340242411991
+   }
+  },
+  "max_feeds_scorers": false
+ },
+ "parity": {
+  "engine": "max-1920-tensorrt",
+  "frames": 200,
+  "mean_difference_box_heights": 0.001620121590319734,
+  "matched_share": 1.0,
+  "people_torch": 293,
+  "extra_people": 0
+ },
+ "speed": {
+  "machine": {
+   "system": "Windows-11-10.0.26300-SP0",
+   "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+   "python": "3.13.7",
+   "torch": "2.14.1+cu130",
+   "gpu": "NVIDIA GeForce RTX 5070 Ti",
+   "device": "cuda:0"
+  },
+  "pose": [
+   {
+    "model": "max",
+    "imgsz": 1920,
+    "backend": "torch",
+    "device": "cuda:0",
+    "clip": "random.MOV",
+    "ms_per_frame": 82.0111813325396,
+    "ms_p95": 90.06632999517024,
+    "fps": 12.193459278987726,
+    "frames": 300
+   },
+   {
+    "model": "max",
+    "imgsz": 1920,
+    "backend": "torch",
+    "device": "cuda:0",
+    "clip": "practice_session_02_first_180s_1080p.mp4",
+    "ms_per_frame": 79.53235866666849,
+    "ms_p95": 88.02265501726652,
+    "fps": 12.573498595598595,
+    "frames": 300
+   },
+   {
+    "model": "max",
+    "imgsz": 1920,
+    "backend": "tensorrt",
+    "device": "cuda:0",
+    "clip": "random.MOV",
+    "ms_per_frame": 33.54313833377091,
+    "ms_p95": 35.37066002609208,
+    "fps": 29.81235655559425,
+    "frames": 300
+   },
+   {
+    "model": "max",
+    "imgsz": 1920,
+    "backend": "tensorrt",
+    "device": "cuda:0",
+    "clip": "practice_session_02_first_180s_1080p.mp4",
+    "ms_per_frame": 33.18477100042704,
+    "ms_p95": 37.06874997878913,
+    "fps": 30.134304678104648,
+    "frames": 300
+   }
+  ],
+  "sizes_mb": {
+   "max-1920-torch": 118.5,
+   "max-1920-tensorrt": 120.6
+  }
+ }
+}

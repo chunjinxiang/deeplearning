@@ -128,6 +128,12 @@
    "matched_share": 1.0,
    "people_torch": 292,
    "extra_people": 1
+  },
+  "max-1920-tensorrt": {
+   "mean_difference_box_heights": 0.001620121590319734,
+   "matched_share": 1.0,
+   "people_torch": 293,
+   "extra_people": 0
   }
  },
  "trackid": {
@@ -911,6 +917,50 @@
      "ms_p95": 9.501799999816285,
      "fps": 116.31638568665201,
      "frames": 300
+    },
+    {
+     "model": "max",
+     "imgsz": 1920,
+     "backend": "torch",
+     "device": "cuda:0",
+     "clip": "random.MOV",
+     "ms_per_frame": 82.0111813325396,
+     "ms_p95": 90.06632999517024,
+     "fps": 12.193459278987726,
+     "frames": 300
+    },
+    {
+     "model": "max",
+     "imgsz": 1920,
+     "backend": "torch",
+     "device": "cuda:0",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 79.53235866666849,
+     "ms_p95": 88.02265501726652,
+     "fps": 12.573498595598595,
+     "frames": 300
+    },
+    {
+     "model": "max",
+     "imgsz": 1920,
+     "backend": "tensorrt",
+     "device": "cuda:0",
+     "clip": "random.MOV",
+     "ms_per_frame": 33.54313833377091,
+     "ms_p95": 35.37066002609208,
+     "fps": 29.81235655559425,
+     "frames": 300
+    },
+    {
+     "model": "max",
+     "imgsz": 1920,
+     "backend": "tensorrt",
+     "device": "cuda:0",
+     "clip": "practice_session_02_first_180s_1080p.mp4",
+     "ms_per_frame": 33.18477100042704,
+     "ms_p95": 37.06874997878913,
+     "fps": 30.134304678104648,
+     "frames": 300
     }
    ],
    "scoring": [
@@ -982,7 +1032,9 @@
     "accurate-1280-onnx": 84.8,
     "accurate-1280-openvino": 84.8,
     "accurate-1280-tensorrt": 43.9,
-    "motionbert-block1-onnx": 13.0
+    "motionbert-block1-onnx": 13.0,
+    "max-1920-torch": 118.5,
+    "max-1920-tensorrt": 120.6
    }
   },
   "cpu": {
