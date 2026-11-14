@@ -1,10 +1,10 @@
 # CourtVision live shooting demo
 
-Use your iPhone as the camera and your MacBook Pro M4 for inference. The laptop browser displays YOLO11 ball, hoop and player detections, the observed ball trail, and the combined GRU's made/missed decisions. Only the laptop's loopback address receives camera frames. Camera sessions are ephemeral.
+Use your iPhone as the camera and your MacBook Pro M4 for inference. The laptop browser displays YOLO11 ball, hoop and player detections, the observed ball trail, and the selected frozen trajectory model's made/missed decisions. Only the laptop's loopback address receives camera frames. Camera sessions are ephemeral.
 
 ## Before going to the court
 
-1. Transfer **CourtVision-live-demo-Mac-recovery-v1.zip** to the Mac and extract it. It contains the model weights, the shared CourtVision code and a silent 20-second sample from an earlier practice visit.
+1. Transfer **CourtVision-live-demo-Mac-model-options-v1.zip** to the Mac and extract it. It contains the model weights, the shared CourtVision code and a silent 20-second sample from an earlier practice visit.
 2. Install a native Apple Silicon-compatible Python (Python 3.12 universal2 is a suitable choice). Open Terminal, type `cd ` with a trailing space, drag the extracted **live-demo** folder onto Terminal, and press Return. [Python for macOS](https://www.python.org/downloads/macos/)
 3. Run `bash start-mac.sh`. The first launch downloads the dependencies. Do this on Wi-Fi before the demonstration. Subsequent launches reuse the local environment. Keep Terminal open while using the demo.
 4. A browser opens at **http://127.0.0.1:8765**. Choose **Play practice sample**. Look for boxes, orange ball positions and a numbered shot result. This checks the model files, playback, and inference on your actual laptop. The speed line reports frames processed per second. On an MPS startup or inference error, stop the server with Ctrl+C and run `bash start-mac.sh --device cpu`.
@@ -71,7 +71,7 @@ The evaluation notebook now includes a complete automatic development replay: **
 
 A separate nearest-measured-sample experiment reached 31/44 and 26/44 at those lower rates while preserving the full-frame decisions. It also lost some previously correct sparse-input predictions and has **not** replaced the demo sampler. See `shot_03_evaluation.ipynb`, sections beginning at cells 90 and 99.
 
-This prototype currently exposes the combined GRU. It is not the planned integrated pose/court dashboard or a finished classifier-selection interface. Miniature-hoop footage still needs detection, tracking and outcome validation.
+This prototype exposes the combined GRU and the trajectory 1D CNN as separate session choices. It is not the planned integrated pose/court dashboard or a finished classifier-selection interface. Miniature-hoop footage still needs detection, tracking and outcome validation.
 
 ### Recovery integration results
 
@@ -80,3 +80,40 @@ The deployed original-sampler GRU exactly reproduces **625 accepted events acros
 At full rate the evaluated recovery candidate improved JX from **66/88 to 68/88** correct and JY from **66/88 to 75/88**, retaining the earlier development result of **33/44**. These are reused development recordings, not an independent test or measured Mac/iPhone live accuracy. Retrieval events and low-frame-rate failures remain. The original sampler is still deployed; the separate nearest-measured sampler has not been enabled.
 
 The Windows HTTP smoke test processed all 600 frames of the packaged 20-second sample through the real detector and GRU. Finalisation closed two pending proposals, produced a final list of two misses and one unknown, and was idempotent. This verifies the application path; browser playback may skip frames and produce different predictions. The Mac M4/iPhone connection still needs the device rehearsal above.
+
+
+## Choose GRU or 1D CNN
+
+Select **Outcome model** before pressing Start camera or Play practice sample. The GRU remains the default. The selector is locked while the session is active or finalising. Press Stop, wait for final totals, choose the other model, and start a new session. Changing the selector after Stop does not relabel existing results: **Results model** identifies the model that produced the displayed history; the description says **Next session**.
+
+- **Combined GRU:** carries learned information through the trajectory sequence; three frozen seeds, 3,558 parameters total.
+- **Trajectory 1D CNN:** applies temporal convolutions to local trajectory patterns, then pools observed positions; three frozen seeds, 3,366 parameters total. This is a learned trajectory classifier, not the earlier image CNN and not a geometric made/missed rule.
+
+Both receive the same 32 × 6 trajectory input, saved training normalisation, original sampler and quality gate. YOLO11, tracking, proposal recovery, duplicate suppression and recording-end handling are shared. Only the selected outcome ensemble runs for each proposal. No fine-tuning, new thresholds or sparse-sampling change is introduced.
+
+Full-rate automatic recovery results on the reused development footage:
+
+| Model | JX camera | JY camera | Earlier development clip |
+|---|---:|---:|---:|
+| Combined GRU | 68/88 | 75/88 | 33/44 |
+| Trajectory 1D CNN | 69/88 | 71/88 | 34/44 |
+
+These are correct labelled attempts, including missed detections/unknowns in the denominator. The CNN is a useful architecture alternative, not uniformly better. They are not miniature-hoop or Mac/iPhone accuracy estimates. At very low processed frame rates, both remain unreliable.
+
+Checks for the new model choice:
+
+```powershell
+.\.venv-video\Scripts\python.exe -m unittest discover -s tests -p test_trajectory_cnn.py -v
+.\.venv-video\Scripts\python.exe -m unittest discover -s tests -p test_live_session.py -v
+node --test tests/test_live_session.js
+.\.venv-video\Scripts\python.exe scripts/validate_live_models.py
+```
+
+The current two-model validation uses a new output folder, `outputs/live_model_options_integration_v1`, preserving the earlier GRU-only report. Do not rerun historical notebook verification cells against changed app source; use the latest model-options section for current integration evidence.
+
+## Final live-demonstration rehearsal
+
+1. On the M4 Mac, play the packaged sample with **each** model. Check the Results model badge, visible shot history, automatic ending, and zero pending proposals. Confirm manual Stop and restart too.
+2. Connect the iPhone and use the actual demonstration hoop, ball, lighting and camera position. Check whether the trained detector recognises the miniature ball and hoop consistently before judging classifier accuracy. Keep the camera fixed, one active ball, the ball arc and space below the net visible. Allow time between attempts for the ending and recovery delay.
+3. Try known makes and misses with both models and note incorrect or unknown results. Watch the processed frame rate; the Windows replay does not establish M4 performance. Use the CPU launcher if MPS errors occur.
+4. Keep a clearly labelled recorded sample as a fallback. The three-page pose/court dashboard is still the separate recorded review app; this live prototype does not provide live pose/court integration.

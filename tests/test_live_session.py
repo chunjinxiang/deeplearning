@@ -94,6 +94,25 @@ class LiveLifecycleTests(unittest.TestCase):
         self.assertTrue(result['closed'])
         with self.assertRaises(ValueError):self.session.update_detections([],1)
 
+    def test_selected_architecture_is_used_for_pending_ending(self):
+        fake=models()
+        calls=[]
+        def score(xy,start,end,hoop,model_name):
+            calls.append((model_name,xy.copy()))
+            return ('made' if model_name=='gru' else 'missed'),32
+        fake.score=score
+        outcomes=[]
+        for model_name in ['gru','cnn']:
+            self.session=LiveSession(fake,1280,model_name)
+            self.pending(70)
+            outcomes.append(self.session.finish()['events'][0]['predicted'])
+        self.assertEqual(outcomes,['made','missed'])
+        np.testing.assert_array_equal(calls[0][1],calls[1][1])
+
+    def test_model_choice_is_validated_and_read_only(self):
+        with self.assertRaises(ValueError):LiveSession(models(),1280,'random')
+        with self.assertRaises(AttributeError):self.session.model_name='cnn'
+
     def test_duplicate_timestamp_and_backwards_time(self):
         one=self.session.update_detections([],1)
         self.assertEqual(one,self.session.update_detections([],1))
@@ -110,9 +129,10 @@ class LiveHTTPTests(unittest.TestCase):
     def tearDown(self):
         self.server.shutdown();self.server.server_close();self.thread.join()
 
-    def post(self,path,token=None,body=b'',time=0):
+    def post(self,path,token=None,body=b'',time=0,model=None):
         headers={'Origin':self.url,'X-Time':str(time)}
         if token:headers['X-Session']=token
+        if model is not None:headers['X-Model']=model
         with urlopen(Request(self.url+path,data=body,headers=headers),timeout=10) as response:
             return json.load(response)
 
@@ -141,6 +161,22 @@ class LiveHTTPTests(unittest.TestCase):
             release.set()
             self.assertFalse(frame.result()['closed'])
             self.assertTrue(stopped.result()['closed'])
+
+    def test_cnn_session_keeps_selected_model_through_stop_and_restart(self):
+        token=self.post('/start',model='cnn')['token']
+        view=self.post('/frame',token,self.jpeg,model='gru')
+        self.assertEqual(view['model'],'cnn')  # frame headers cannot change session architecture
+        stopped=self.post('/stop',token)
+        self.assertEqual(stopped['model_label'],'Trajectory 1D CNN')
+        self.assertEqual(stopped,self.post('/stop',token))
+        other=self.post('/start',model='gru')['token']
+        self.assertEqual(self.post('/frame',other,self.jpeg)['model'],'gru')
+
+    def test_invalid_model_does_not_destroy_active_session(self):
+        token=self.post('/start',model='cnn')['token']
+        with self.assertRaises(HTTPError) as ctx:self.post('/start',model='unknown')
+        self.assertEqual(ctx.exception.code,400)
+        self.assertEqual(self.post('/frame',token,self.jpeg)['model'],'cnn')
 
     def test_static_session_script_is_served(self):
         with urlopen(self.url+'/session.js') as response:

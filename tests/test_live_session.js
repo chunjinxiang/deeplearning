@@ -46,3 +46,17 @@ test('shot history replaces recovered event and displays missing-ending reason',
   assert.equal(body.children[0].children[3].textContent,'Ending not recorded');
   renderShotList(body,{events:[]},document);assert.equal(body.children.length,0);
 });
+
+test('model choice is sent on Start and never changed by later frames',async()=>{
+  const calls=[];
+  const api=createSessionTransport((path,opts)=>{calls.push([path,opts]);return Promise.resolve(path==='/start'?{token:'abc',model:'cnn'}:{closed:true});});
+  assert.equal((await api.begin('cnn')).model,'cnn');
+  await api.frame(1,'jpeg');await api.finish();
+  assert.equal(calls[0][1].headers['X-Model'],'cnn');
+  assert.equal(calls[1][1].headers['X-Model'],undefined);
+  assert.throws(()=>api.begin('gru'),/already started/);
+});
+test('unknown model is rejected before contacting the server',()=>{
+  const api=createSessionTransport(()=>{throw Error('must not send')});
+  assert.throws(()=>api.begin('random'),/Unknown model/);
+});

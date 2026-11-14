@@ -4,9 +4,10 @@
     let token = null, opening = null, pending = null, closing = null;
     let closed = false, finalView = null;
     return {
-      begin() {
+      begin(model = "gru") {
         if (opening || token || closing) throw Error('Session already started');
-        opening = post('/start').then(data => { token = data.token; return data; });
+        if (!['gru', 'cnn'].includes(model)) throw Error('Unknown model');
+        opening = post('/start', {headers:{'X-Model':model}}).then(data => { token = data.token; return data; });
         return opening;
       },
       frame(time, blob) {

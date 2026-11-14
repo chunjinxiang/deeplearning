@@ -15,11 +15,12 @@ os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
 import cv2
 import numpy as np
 import torch
-from engine import LiveSession, Models
+from engine import LiveSession, Models, MODEL_LABELS
 
 
 def make_server(models, port=8765, device="cpu"):
     token, session, shape, stopped, final_view = None, None, None, False, None
+    selected_model = "gru"
     lock = threading.Lock()
     url = f"http://127.0.0.1:{port}"
 
@@ -73,22 +74,26 @@ def make_server(models, port=8765, device="cpu"):
             self.send(200,data,mime)
 
         def do_POST(self):
-            nonlocal token, session, shape, stopped, final_view
+            nonlocal token, session, shape, stopped, final_view, selected_model
             if self.headers.get("Host") != url.split("//")[1] or self.headers.get("Origin",url) != url:
                 return self.send(403, {"error":"Open the local address printed in Terminal."})
             with lock:
                 if self.path == "/start":
+                    requested_model = self.headers.get("X-Model", "gru")
+                    if requested_model not in MODEL_LABELS:
+                        return self.send(400, {"error":"Unknown model. Choose Combined GRU or Trajectory 1D CNN."})
                     if session is not None and not stopped:
                         session.finish()
+                    selected_model = requested_model
                     token, session, shape = secrets.token_hex(16), None, None
                     stopped, final_view = False, None
-                    return self.send(200, {"token":token,"device":device})
+                    return self.send(200, {"token":token,"device":device,"model":selected_model,"model_label":MODEL_LABELS[selected_model]})
                 if self.path not in ("/frame", "/stop") or self.headers.get("X-Session") != token or not token:
                     return self.send(409, {"error":"Session ended. Press Start again."})
                 if self.path == "/stop":
                     if not stopped:
                         # The lock serialises this after any in-flight frame.
-                        final_view = (session if session is not None else LiveSession(models, 1280)).finish()
+                        final_view = (session if session is not None else LiveSession(models, 1280, selected_model)).finish()
                         stopped = True
                     return self.send(200, final_view)
                 if stopped:
@@ -102,7 +107,7 @@ def make_server(models, port=8765, device="cpu"):
                     if frame is None or max(frame.shape[:2])>1920:
                         raise ValueError("Could not decode camera frame")
                     if session is None:
-                        session, shape = LiveSession(models, frame.shape[1]), frame.shape
+                        session, shape = LiveSession(models, frame.shape[1], selected_model), frame.shape
                     if frame.shape != shape:
                         raise ValueError("Camera orientation changed. Stop and restart the session.")
                     self.send(200, session.update(frame,when))
@@ -128,7 +133,7 @@ def main():
         device = "mps" if torch.backends.mps.is_available() else ("cuda" if torch.cuda.is_available() else "cpu")
     if not (HERE / "assets/combined/frozen_manifest.json").exists():
         raise SystemExit("Missing local models. Extract the complete Mac ZIP, or run prepare_from_project.py in the project.")
-    print(f"Loading trained detector ({device}) and combined GRU (CPU)...", flush=True)
+    print(f"Loading trained detector ({device}) and frozen GRU / 1D CNN ensembles (CPU)...", flush=True)
     models = Models(device)
     models.detector.predict(np.zeros((720,1280,3), np.uint8))  # warm up before camera timestamps start
     url = f"http://127.0.0.1:{args.port}"

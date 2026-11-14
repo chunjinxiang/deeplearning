@@ -1,4 +1,4 @@
-"""Online shot proposals from YOLO tracks, followed by the frozen combined GRU."""
+"""Online shot proposals from YOLO tracks, followed by a selected frozen trajectory model."""
 import hashlib
 import importlib.util
 import json
@@ -13,6 +13,9 @@ sys.path.insert(0, str(ASSETS))
 from courtvision.core import YOLODetector
 from courtvision.live_recovery import RecoverySession
 from courtvision.trajectory_classifier import FrozenTrajectoryScorer
+from courtvision.trajectory_cnn import FrozenTrajectoryCNNScorer
+
+MODEL_LABELS = {"gru": "Combined GRU", "cnn": "Trajectory 1D CNN"}
 
 FPS = 30  # training time grid. Camera frames may arrive more or less frequently.
 
@@ -28,7 +31,16 @@ class Models:
         self.detector = YOLODetector(weights, .1, 960, device, required=("ball", "hoop", "player"))
         folder = ASSETS / "combined"
         self.gru = FrozenTrajectoryScorer(folder)
+        self.cnn = FrozenTrajectoryCNNScorer(ASSETS / "cnn")
+        self.classifiers = {"gru": self.gru, "cnn": self.cnn}
         self.manifest = self.gru.manifest
+        for key in ("sampler_sha256", "seconds_before", "seconds_after"):
+            if self.cnn.manifest[key] != self.manifest[key]:
+                raise ValueError("CNN and GRU input contracts differ.")
+        for _, mean, std in self.cnn.members:
+            if not (np.array_equal(mean, self.gru.members[0][1]) and
+                    np.array_equal(std, self.gru.members[0][2])):
+                raise ValueError("CNN training normalisation differs from the evaluated comparison.")
         path = folder / "sampling.py"
         if hashlib.sha256(path.read_bytes()).hexdigest() != self.manifest["sampler_sha256"]:
             raise ValueError("The combined model sampler has changed.")
@@ -36,7 +48,9 @@ class Models:
         self.sampler = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.sampler)
 
-    def score(self, xy, start, end, hoop):
+    def score(self, xy, start, end, hoop, model_name="gru"):
+        if model_name not in MODEL_LABELS:
+            raise ValueError("Choose gru or cnn before starting a recording.")
         frames, anchor, _ = self.sampler.sample_basket_window(
             xy, start, end, hoop, FPS, self.manifest["seconds_before"], self.manifest["seconds_after"])
         raw = self.sampler.trajectory_features(xy, start, frames, hoop)
@@ -45,7 +59,7 @@ class Models:
         minimum = self.config["features"]["minimum_observed_points"]
         if len(np.unique(observed)) < minimum or not (observed < anchor).any() or not (observed > anchor).any():
             return "insufficient track", len(observed)
-        return self.gru.predict(raw[None])[0]["predicted"], len(observed)
+        return self.classifiers[model_name].predict(raw[None])[0]["predicted"], len(observed)
 
 
 class LiveSession:
@@ -55,7 +69,10 @@ class LiveSession:
     A later primary proposal can replace a secondary proposal without double counting.
     The classifier, original sampler and quality gate are unchanged.
     """
-    def __init__(self, models, width):
+    def __init__(self, models, width, model_name="gru"):
+        if model_name not in MODEL_LABELS:
+            raise ValueError("Choose gru or cnn before starting a recording.")
+        self._model_name = model_name
         self.models = models
         self.recovery = RecoverySession(
             models.config, width, self._score, models.sampler,
@@ -66,10 +83,14 @@ class LiveSession:
         self.revision = 0
         self._event_signature = None
 
+    @property
+    def model_name(self):
+        return self._model_name
+
     def _score(self, xy, start, end, hoop):
-        result, observed = self.models.score(xy, start, end, hoop)
+        result, observed = self.models.score(xy, start, end, hoop, self.model_name)
         known = result in ("made", "missed")
-        return {"predictions": {"gru": {
+        return {"predictions": {self.model_name: {
             "predicted": result if known else "unknown",
             "reason": "neural_model" if known else "insufficient_track",
             "observed": int(observed)}}}
@@ -78,7 +99,7 @@ class LiveSession:
         r = self.recovery
         events = []
         for event in sorted(r.events, key=lambda e: (e["start_tick"], e["event_id"])):
-            prediction = event["predictions"]["gru"]
+            prediction = event["predictions"][self.model_name]
             events.append(dict(
                 id=event["event_id"], start_seconds=event["start_tick"]/FPS,
                 end_seconds=event["end_tick"]/FPS, source=event["source"],
@@ -105,6 +126,7 @@ class LiveSession:
             label = last["predicted"] + (f" ({reason})" if reason else "")
             result = f"Shot {len(events)} · {label} · {last['observed']}/32 observed"
         self.last_view = dict(status=status, result=result, counts=counts,
+            model=self.model_name, model_label=MODEL_LABELS[self.model_name],
             events=events, revision=self.revision, closed=r.closed, pending=pending,
             suppressed=len(r.suppressed), hoop=hoop, boxes=self.boxes,
             trail=[list(p) for p in r.primary.history if p[0] >= r.last_tick-30],

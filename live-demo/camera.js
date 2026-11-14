@@ -4,7 +4,7 @@ const snapshot = document.createElement("canvas"), snap = snapshot.getContext("2
 let run = 0, stream = null, transport = null, stopping = null;
 const colors = {ball:"#ffbf47",hoop:"#99f77a",player:"#7dd1ff"};
 function busy(active) {
-  for (const id of ["connect","camera","start","sample"]) el(id).disabled = active;
+  for (const id of ["connect","camera","model","start","sample"]) el(id).disabled = active;
   el("stop").disabled = !active;
 }
 async function stop(message) {
@@ -95,6 +95,7 @@ function draw(data) {
   showResults(data);
 }
 function showResults(data) {
+  el("active-model").textContent = "Results model: " + data.model_label;
   el("status").textContent=data.status;
   el("result").textContent=data.result;
   el("counts").textContent=`Made ${data.counts.made} · Missed ${data.counts.missed} · Unknown ${data.counts.unknown}`;
@@ -128,8 +129,9 @@ async function start(sample) {
     }
     transport = CourtVisionSession.createSessionTransport(post);
     const current = transport;
-    const {device}=await current.begin();
+    const {device,model_label}=await current.begin(el("model").value);
     if(id!==run)return;
+    el("active-model").textContent="Results model: " + model_label;
     el("result").textContent="Waiting for first attempt";
     el("counts").textContent="Made 0 · Missed 0 · Unknown 0";
     el("shots").replaceChildren();
@@ -176,3 +178,11 @@ el("start").onclick=()=>start(false);
 el("sample").onclick=()=>start(true);
 // Best effort on tab close; use Stop and wait for final totals before closing the page.
 window.addEventListener("pagehide",()=>{ void stop("Stopped."); });
+
+function describeModel() {
+  el("model-info").textContent = el("model").value === "cnn"
+    ? "Next session: 1D CNN learns local patterns in the ball trajectory. Frozen 3-seed ensemble, 3,366 parameters."
+    : "Next session: GRU carries information along the ball trajectory. Frozen 3-seed ensemble, 3,558 parameters; default choice.";
+}
+el("model").onchange=describeModel;
+describeModel();
