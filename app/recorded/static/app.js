@@ -24,8 +24,9 @@ function choose(index, jump=true) {
   text('feedback',pose.feedback || 'No pose feedback available.');
   text('pose-reason',pose.reason?.includes('runner-up') ? 'The original pose extraction could not reliably separate the two players. Confirming identity does not repair that extraction.' : (pose.reason || 'Provisional pose reference; review with the recorded action.'));
   const available = court.xy != null;
-  text('location-status', available ? (court.status==='mapped_extrapolated'?'Estimated · outside paint':'Estimated release position') : (court.status==='not_processed'?'Not processed':'Location withheld'));
-  text('coordinates', available ? `u = ${court.xy[0].toFixed(3)}, v = ${court.xy[1].toFixed(3)}${court.status==='mapped_extrapolated'?' · extrapolated beyond calibrated paint':''}` : (court.status==='not_processed'?'Court mapping has not been processed for this attempt.':'A reliable ground-contact position at release is unavailable.'));
+  const preRelease = court.position_basis==='pre_release_stable_estimate';
+  text('location-status', available ? (preRelease?'Estimated pre-release position':court.status==='mapped_extrapolated'?'Estimated · outside paint':'Estimated release position') : (court.status==='not_processed'?'Not processed':'Location withheld'));
+  text('coordinates', available ? `u = ${court.xy[0].toFixed(3)}, v = ${court.xy[1].toFixed(3)}${court.status==='mapped_extrapolated'?' · extrapolated beyond calibrated paint':''}${preRelease?`. Stable position at frame ${court.position_frame}, ${court.evidence.seconds_before_release.toFixed(2)}s before release. Estimated floor contact; not measured.`:''}` : (court.status==='not_processed'?'Court mapping has not been processed for this attempt.':'A reliable ground-contact position at release is unavailable.'));
   $('dot').setAttribute('visibility',available?'visible':'hidden');
   if(available){const [x,y]=paintToCourt(court.xy);$('dot').setAttribute('cx',x);$('dot').setAttribute('cy',y);}
   $('release').disabled = !data.media_available || playback.release_seconds == null;
@@ -44,7 +45,8 @@ function updateMap() {
   for(const item of seen){
     const {row,index,outcome,timeBasis}=item;
     const button=document.createElement('button');button.className='history-shot';
-    button.textContent=`${index+1} · ${outcome}${row.court.xy==null?' · no location':''}`;
+    const basis=row.court.position_basis==='pre_release_stable_estimate'?' · pre-release':'';
+    button.textContent=`${index+1} · ${outcome}${row.court.xy==null?' · no location':basis}`;
     button.title=`Shot ${index+1}: ${timeBasis}. ${row.court.reason || ''}`;
     button.onclick=()=>choose(index);$('timeline-history').append(button);
     if(row.court.xy==null) continue;
@@ -59,7 +61,7 @@ function updateMap() {
     dot.setAttribute('stroke','white');dot.setAttribute('stroke-width','1.5');
     const label=document.createElementNS(ns,'text');label.setAttribute('text-anchor','middle');label.setAttribute('dy','4');
     label.setAttribute('class','dot-label');label.textContent=index+1;
-    const title=document.createElementNS(ns,'title');title.textContent=`Shot ${index+1}: ${outcome} (${row.court.status})`;
+    const title=document.createElementNS(ns,'title');title.textContent=`Shot ${index+1}: ${outcome}${basis} (${row.court.status})`;
     group.append(dot,label,title);group.onclick=()=>choose(index);
     group.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(index);}};
     $('timeline-dots').append(group);

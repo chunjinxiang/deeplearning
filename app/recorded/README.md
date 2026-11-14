@@ -65,7 +65,8 @@ node --test tests/test_recorded_timeline.js
 - `server.py`: read-only local routes and fixed media endpoint.
 - `static/`: browser layout and selection controls.
 - `static/court.js`: shared half-court schematic and paint-to-display transform.
-- `integration/results/combined_recorded_v3.json`: active 44-shot snapshot after the late restart.
+- `integration/results/combined_recorded_v4.json`: active snapshot including the pre-release estimate for shot 44.
+- `integration/results/combined_recorded_v3.json`: preserved 27-location milestone after the late restart.
 - `integration/results/combined_recorded_v2.json`: preserved 25-location milestone.
 - `integration/results/combined_recorded_v1.json`: preserved six-shot milestone.
 - `notebooks/integration/recorded_pipeline_evaluation.ipynb`: evidence and explanation.
@@ -89,7 +90,7 @@ and the already-confirmed frame-300 calibration. Neither stage trains weights.
 Reference shots overlapping the query are excluded from its provisional form
 profile. Details and the full results table are in integration notebook cell 19.
 
-Current coverage: **32 pose cards, 33 matched shooters and 27 location estimates**
+The late-restart milestone had **32 pose cards, 33 matched shooters and 27 location estimates**
 across 44 attempts. The user-selected frame-9120 corners were visually reviewed
 and used to restart tracking after the frame-9004 occlusion stop. The two rejected
 assistant proposals were not used. All 672 restart frames passed registration.
@@ -100,9 +101,8 @@ floor contact. Frames 9004-9119 remain without accepted registration.
 
 Run `python -m integration.restart_recorded` in the integration environment to
 verify/reuse the late replay and reproduce the versioned result. It does not run
-new detection or change weights. Notebook **cell 21** shows the latest evidence.
-Restart the app and refresh the page after updating to this snapshot. Check shots
-42 and 43 with **Jump to release**, then shot 44: the latter must have no map dot.
+new detection or change weights. Notebook **cell 21** preserves that milestone.
+The active snapshot adds the conservative pre-release fallback described below.
 
 ## Basketball court display
 
@@ -113,7 +113,25 @@ provide visual context only. It does not determine distances or two/three-point
 scores. No calibration, model, prediction or saved coordinate changed.
 
 Refresh the browser (Ctrl+F5 if it still shows the old design). Select shot 43
-and Jump to release to see the same position in both maps, then shot 44 to check
-that its location stays withheld. The history still reaches 44 attempts / 27
-markers. The updated preview is embedded in integration notebook cell 21;
-earlier screenshots remain as development history.
+and Jump to release to see the same position in both maps. The original 27-marker
+preview remains in integration notebook cell 21 as development history.
+
+## Stable position before release
+
+The active v4 snapshot has **28 locations across 44 attempts**, with 16 withheld.
+Shot 44 uses an accepted position at frame **9697**, **0.17 seconds before release**.
+The adapter requires a recent stable block with continuous, matching shooter identity
+and valid registration. It cannot cross an occlusion or calibration restart, use a
+later landing, or replace a previously accepted location. The underlying release
+observation stays suppressed. This is a bounding-box-based estimate, not measured
+floor contact or a new learned model.
+
+Run `python -m integration.pre_release_location` in the integration environment to
+reproduce the snapshot from saved evidence. No inference or training runs.
+Notebook **cell 23** runs independently and shows the evidence, audit and comparison.
+
+Stop the app with Ctrl+C, restart `python -m app.main`, then refresh the browser.
+Select shot 44 and **Jump to release**: both maps show the new dot, labelled
+**Estimated pre-release position**. The timeline reaches 44 attempts / 28 markers.
+Seeking back to shot 43 hides shot 44's dot. All shooting outcomes, pose feedback,
+shooter matches and the original 27 coordinates remain unchanged.

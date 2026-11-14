@@ -257,7 +257,7 @@ records the resolution. This is approximate visual calibration, not measured acc
 
 Run `python -m integration.restart_recorded` to reuse the cached 672-frame court
 replay and combine only shots 42-44 into `results/combined_recorded_v3.json`.
-The app now uses that snapshot. Previous snapshots remain intact. The first 41
+That milestone uses the v3 snapshot. Previous snapshots remain intact. The first 41
 records, all shooting outcomes and all pose feedback are exactly preserved.
 The new result records the late court run scope so its track IDs are not treated
 as global identities across restarts. Shared teammate runtimes and weights are unchanged.
@@ -267,7 +267,7 @@ and 43 gained extrapolated locations; shot 44's position remains suppressed for
 `abrupt_footpoint_change` / `possible_airborne_or_box_change`. The raw projection
 is deliberately not substituted for the withheld position estimate.
 
-Current coverage is **44 outcomes, 32 pose cards, 33 matched shooters and 27
+Late-restart coverage was **44 outcomes, 32 pose cards, 33 matched shooters and 27
 locations**. Seventeen locations remain unavailable; 21 accepted estimates are
 outside the calibrated paint. The 9004-9119 registration gap remains. These are
 coverage counts, not new classification accuracy or evidence of automatic recovery.
@@ -276,3 +276,33 @@ Notebook **cell 21** runs independently and shows the before/after table, review
 corners, three release images, latest map and app screenshot. Cell 19 preserves the
 previous milestone. Checks: 192 Python tests (191 passed, one optional-data skip),
 four timeline tests, and browser verification of 44 history entries / 27 markers.
+
+## Pre-release position fallback
+
+`python -m integration.pre_release_location` reuses saved court frames and pose
+boxes to recover contact-related missing locations. The same policy applies to
+all shots: search only the preceding 0.5 seconds within the attempt, require a
+0.17-second consecutive stable block (six frames here), and maintain the same
+verified shooter, source and registration scope through release. Position spread
+must be at most 4% of body height in the image and 0.05 in local paint units.
+The adapter copies an accepted middle observation; it does not interpolate a
+landing or overwrite the backend's suppressed release observation.
+
+Only **shot 44** passes: frame **9697**, **0.17 seconds before release**, local
+coordinates **(0.530, 1.451)**, extrapolated beyond the calibrated paint. The active
+`results/combined_recorded_v4.json` therefore has **28 locations**, leaving 16
+withheld. The 27 existing locations, all 44 shooting outcomes, pose feedback,
+shooter matches, teammate runtimes and model weights are unchanged.
+
+Of the remaining 16, twelve lack eligible pose/release identity evidence, three
+lack a stable continuous block, and one is outside supported mapping rather than
+a contact-related suppression. These remain unavailable rather than guessed.
+This is a conservative integration estimate, not a learned jump detector or
+measured floor-contact accuracy. The app labels it separately and reveals the
+marker at release, not at the earlier position frame.
+
+Notebook **cell 23** runs alone after a kernel restart and contains before/after
+counts, source images, a footpoint trace, an audit table and the app screenshot.
+Cell 21's original evidence is retained. Checks: 201 Python tests (200 passed,
+one optional-data skip), with explicit continuity, identity, causality and
+preservation tests in `tests/test_pre_release_location.py`.
