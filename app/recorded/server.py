@@ -4,6 +4,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from .data import load_review, verified_media
+from .pose_overlay import load_pose_overlay
 
 STATIC = Path(__file__).parent / 'static'
 
@@ -34,5 +35,14 @@ def create_app(review=None, media=None):
         if video is None:
             raise HTTPException(404, 'Prepare playback with python -m app.recorded.prepare_media')
         return FileResponse(Path(video), media_type='video/mp4')
+
+    @api.get('/api/shots/{shot_id}/pose')
+    def pose(shot_id: str):
+        try:
+            return load_pose_overlay(data,shot_id)
+        except KeyError:
+            raise HTTPException(404,'Shot not found.')
+        except (ValueError,OSError):
+            raise HTTPException(409,'Pose evidence could not be verified. Existing results are unchanged.')
 
     return api

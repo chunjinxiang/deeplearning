@@ -18,6 +18,7 @@ def main():
         patterns.append('test_remaining_location_audit.py')
         patterns.append('test_contact_reference.py')
         patterns.append('test_persistent_contact_recovery.py')
+        patterns.append('test_recorded_pose_overlay.py')
     for pattern in patterns:suite.addTests(unittest.defaultTestLoader.discover(str(root/'tests'),pattern=pattern))
     result=unittest.TextTestRunner(verbosity=1).run(suite)
     out=root/'outputs/integration_recorded_v1';out.mkdir(parents=True,exist_ok=True)

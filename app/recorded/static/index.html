@@ -12,18 +12,21 @@
 <main>
 <div class="intro"><div><p class="eyebrow">YOUR GAME. IN FOCUS.</p><h1 id="page-title">Shooting analysis<span class="accent">.</span></h1><p id="page-description">Watch the action. Review the outcome. Find your spots.</p></div><div class="session-meta"><span class="small">CURRENT RECORDING</span><strong id="recording-name">Loading session…</strong><span class="small">Saved predictions · no live inference</span></div></div>
 <div id="error" role="alert" hidden></div>
-<section aria-label="Session shooting statistics"><div id="summary" class="stats"></div><p id="stats-note" class="small stats-note"></p></section>
+<section aria-label="Session shooting statistics" data-pages="shooting court"><div id="summary" class="stats"></div><p id="stats-note" class="small stats-note"></p></section>
 <div class="analysis-grid">
 <section class="panel video-panel" data-pages="shooting pose" aria-label="Shot video review">
 <div class="panel-heading"><div><p class="eyebrow">VIDEO REVIEW</p><h2 id="shot-title">Loading…</h2></div><span id="window" class="tag"></span></div>
-<video id="video" controls preload="metadata" playsinline aria-label="Recorded basketball video"></video><p id="media-message" class="notice" hidden></p>
+<div id="video-stage" class="video-stage"><video id="video" controls preload="metadata" playsinline aria-label="Recorded basketball video" tabindex="0"></video><canvas id="pose-overlay" aria-hidden="true" hidden></canvas><button id="pose-close" class="pose-close" hidden>Close expanded view · Esc</button></div><p id="media-message" class="notice" hidden></p>
 <div class="controls"><button id="play" class="primary" disabled><span aria-hidden="true">▶</span> Replay shot</button><button id="release" disabled>Jump to release</button><button id="play-all" disabled>Play full recording</button><label><input id="stop" type="checkbox" checked> Pause after shot</label></div>
-<p id="playback-status" class="small" aria-live="off"></p><p data-pages="pose" class="notice">This view shows the original footage and saved pose feedback. A synchronised skeleton overlay is not connected yet.</p>
+<p id="playback-status" class="small" aria-live="off"></p><div data-pages="pose" class="pose-tools">
+<div class="pose-controls"><label><input id="pose-toggle" type="checkbox" checked> Show shooter skeleton</label><label for="pose-speed">Playback speed <select id="pose-speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option></select></label><button id="pose-fullscreen" aria-expanded="false" aria-controls="video-stage">Expand pose view</button></div>
+<p id="pose-overlay-status" class="small">Select a shot to review its saved pose.</p><p id="pose-frame" class="small"></p>
+<p class="pose-legend"><span>━</span> Saved body connections <span>●</span> Visible joints</p><p class="small">YOLO11m-pose keypoints from the recorded extraction. Low-confidence joints and missing frames are hidden; no new inference.</p></div>
 </section>
 <aside class="panel insight-panel" data-pages="shooting pose">
 <div data-pages="shooting"><p class="eyebrow">SELECTED SHOT / SAVED PREDICTION</p><h2 id="outcome" class="outcome">—</h2><p id="decision" class="small"></p><hr>
 <label class="eyebrow model-label" for="model-select">SHOOTING MODEL</label><select id="model-select" disabled aria-describedby="model-note"><option>Combined GRU</option></select><p id="model-note" class="small">One verified model is connected to this recording. Switching becomes available when compatible results are added.</p><span class="tag">Learned outcome classifier</span></div>
-<div data-pages="pose"><p class="eyebrow">FORM CONSISTENCY</p><h2 id="score" class="pose-score">—</h2><p id="feedback"></p><p id="pose-reason" class="small"></p><p class="notice">Similarity to provisional reference shots. This is not a form-correctness score or a probability of scoring.</p></div>
+<div data-pages="pose"><p class="eyebrow">POSE CONSULTANT / SAVED FEEDBACK</p><span class="tag">v1-upper · provisional reference</span><p class="eyebrow pose-score-label">FORM CONSISTENCY</p><h2 id="score" class="pose-score">—</h2><p id="feedback"></p><p id="pose-reason" class="small"></p><p class="notice">Similarity to provisional reference shots. This is not a form-correctness score or a probability of scoring.</p></div>
 <hr><p class="eyebrow">SHOOTER AT RELEASE</p><h3 id="shooter">—</h3><p id="identity" class="small"></p>
 </aside>
 </div>
@@ -47,5 +50,5 @@
 <details class="panel provenance"><summary>About these results <span class="small">Coverage, source &amp; limitations</span></summary><p id="coverage-note"></p><ul id="limitations"></ul><p id="source" class="small"></p><p id="snapshot" class="small"></p></details>
 <footer><span>COURTVISION <span class="accent">/</span> SHOOTING · FORM · LOCATION</span><span>Recorded review · predictions are not ground truth</span></footer>
 </main>
-<script src="/static/timeline.js" defer></script><script src="/static/court.js" defer></script><script src="/static/app.js" defer></script>
+<script src="/static/timeline.js" defer></script><script src="/static/court.js" defer></script><script src="/static/pose.js" defer></script><script src="/static/app.js" defer></script>
 </body></html>

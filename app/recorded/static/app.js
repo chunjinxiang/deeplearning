@@ -1,5 +1,25 @@
 const $ = id => document.getElementById(id);
 const video = $('video');
+const poseOverlay=new PoseOverlay(video,$('pose-overlay'),$('pose-overlay-status'),$('pose-frame'),$('pose-toggle'),$('pose-speed'));
+function expandPose(open) {
+  const stage=$('video-stage');stage.classList.toggle('expanded',open);
+  document.body.classList.toggle('pose-expanded',open);
+  $('pose-close').hidden=!open;
+  $('pose-fullscreen').setAttribute('aria-expanded',String(open));
+  if(open) $('pose-close').focus();
+  else $('pose-fullscreen').focus({preventScroll:true});
+}
+$('pose-fullscreen').onclick=()=>expandPose(true);
+$('pose-close').onclick=()=>expandPose(false);
+document.addEventListener('keydown',event=>{
+  if(!$('video-stage').classList.contains('expanded'))return;
+  if(event.key==='Escape'){event.preventDefault();expandPose(false);}
+  if(event.key==='Tab'){
+    // Keep keyboard focus inside the expanded video and its close control.
+    const next=document.activeElement===$('pose-close')?video:$('pose-close');
+    event.preventDefault();next.focus();
+  }
+});
 let data, selected, number, followPlayback=false, activeFilter='all', mapKey='';
 const pages = {
   shooting: ['Shooting analysis', 'Watch the action. Review the outcome. Find your spots.'],
@@ -18,6 +38,8 @@ function navigate() {
   document.title=`CourtVision · ${pages[page][0]}`;
   // Leaving the video page must not let hidden playback keep running.
   if(page==='court') video.pause();
+  if(page!=='pose' && $('video-stage').classList.contains('expanded'))expandPose(false);
+  poseOverlay.setPage(page==='pose');
 }
 window.addEventListener('hashchange',navigate);
 navigate();
@@ -59,6 +81,7 @@ function seek(seconds, play=false) {
 function choose(index, jump=true) {
   if(jump) followPlayback=false;
   selected = data.records[index]; number = index+1;
+  poseOverlay.setShot(selected);
   const {shooting, shooter, pose, court, playback} = selected;
   renderShots();
   text('selection-label',`Shot ${number} selected`);

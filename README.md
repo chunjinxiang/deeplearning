@@ -163,7 +163,9 @@ this notebook; `shot_03_evaluation` now contains a navigation link instead.
 The recorded app now has a dark sports shooting dashboard, filtered shot library,
 playback/all-shot map modes and shared Shooting / Pose / Court navigation. It reuses
 the same saved results; additional model selection and richer secondary pages are
-later milestones. See `app/recorded/README.md` for run and review steps.
+later milestones. The Pose Consultant now includes 33 eligible saved skeleton
+overlays, slow motion and the unchanged feedback cards. See
+`app/recorded/README.md` for run and review steps.
 `integration/combine_results.py` creates one app-facing record per shot, keeping
 shooting, pose and court availability separate. `app/main.py` serves the recorded
 review UI implemented under `app/recorded/`; no models run in this presentation layer.

@@ -1,0 +1,322 @@
+{
+  "schema_version": "courtvision.pose_overlay.v1",
+  "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+  "snapshot_sha256": "0e89f582cd0c87c1caea82d16439bf812bc9973a5841a9fe00f197ee05e572e5",
+  "source_size": [
+    3840,
+    2160
+  ],
+  "selection_sha256": "8765182a3ba89e7175880a9f734d3a43df0ebec9d7cf08b587b78c3bdcaedd35",
+  "protocol_sha256": "bc30463037893766a50205fb679b4aa26a67a826182983d5a37e15d6fc8be75b",
+  "shots": {
+    "all_frames_001": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_001.npz",
+      "sha256": "415864be329d9e6a29777280a7162ec56963ea79519efac4165110c80561aa96",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_002": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_002.npz",
+      "sha256": "f2504c8d83459df069b05a14500cd679369ece5988af16cfc021593fb685895b",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_003": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_003.npz",
+      "sha256": "f023b4ff203d836cb30ea4e8f8746dcea37a258c4aaf664221ddd19f9762b619",
+      "extractor": "yolo11m-pose",
+      "status": "unavailable",
+      "reason": "runner-up within 0.15 box heights"
+    },
+    "all_frames_004": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_004.npz",
+      "sha256": "7f787abb307cb5473f44c2d95c0a4b97daec43209661423262148f381f1f2d4a",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_005": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_005.npz",
+      "sha256": "c4410ea5d1e7ec5438b0dc79a3e8bae33827cb5a1ee82fff3c2ab244bdde0401",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_006": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_006.npz",
+      "sha256": "79aa9388410b411377b134832f055203c9ea589fac4ffc50314448ae023aaef7",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_007": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_007.npz",
+      "sha256": "0d6d496a47d64b80340270e491fbb1721c67593fa94c4c893ac4c2c639763e1f",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_008": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_008.npz",
+      "sha256": "3eb55a2298db8fa5a922daf9ad3dddf6b846fa127413dfb9dda65b56a7f9eac7",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_009": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_009.npz",
+      "sha256": "71d746a84f788872e013cbbe418150c7aa1c5317b9721b62817451f9fa3ffc60",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_010": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_010.npz",
+      "sha256": "c15f75922444958475bd5b4a615efcc2716ab89d5467a1f4312d72eda21fbee8",
+      "extractor": "yolo11m-pose",
+      "status": "unavailable",
+      "reason": "runner-up within 0.15 box heights"
+    },
+    "all_frames_011": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_011.npz",
+      "sha256": "dc62cb291f6391238632f47fcfc3d183b20ae95c33b8e732ee885b775beea313",
+      "extractor": "yolo11m-pose",
+      "status": "unavailable",
+      "reason": "runner-up within 0.15 box heights"
+    },
+    "all_frames_012": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_012.npz",
+      "sha256": "21fcd6c35a8baf201fecc4c6290f579123885d0860f62ddb7625a317e82210b1",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_013": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_013.npz",
+      "sha256": "ab8a4ede4f24715b1af21c00beb355a265ee28be36e5b3cec13742c3d5e0fbec",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_014": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_014.npz",
+      "sha256": "c0c413508ca6d9e45e9ad07d68d6b566ef1ae11ba4968a8d94f90ffb63b20230",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_015": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_015.npz",
+      "sha256": "f922f6e2415310731e01616698e465fd931d148278a6378ff00a4ac3d7861296",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_016": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_016.npz",
+      "sha256": "c1f4e76d415ecfacfe5c662ba34bb532e2b5b24a449644f774321d7a069fdba1",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_017": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_017.npz",
+      "sha256": "dedd297637bafdc35be957a300c8a16bfa07cd42fb8e7e4a3d4ed93384cd4dc1",
+      "extractor": "yolo11m-pose",
+      "status": "unavailable",
+      "reason": "runner-up within 0.15 box heights"
+    },
+    "all_frames_018": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_018.npz",
+      "sha256": "4085c147302127cde9c6556486012fb5eb1805448752a7cc252094d0bba400af",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_019": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_019.npz",
+      "sha256": "459b46dd4887f6cb269aba8a3d534aa783ed9a0591ead8677931d134168ba7de",
+      "extractor": "yolo11m-pose",
+      "status": "unavailable",
+      "reason": "runner-up within 0.15 box heights"
+    },
+    "all_frames_020": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_020.npz",
+      "sha256": "4ea5111bd92b4894a2530fc30294496ea487f4336d42d36528b63c577319a622",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_021": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_021.npz",
+      "sha256": "1587fc3045382a01631c73325e5f44e34b7f47539f4d43bb0d8ca3fc8238b437",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_022": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_022.npz",
+      "sha256": "777f79a71829f40d54cd4481ee68a5e11b0e4e2198685a243171950d2f49b32b",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_023": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_023.npz",
+      "sha256": "e8e731e0d433399934fb7d69c89c857d528f7657eeef7203181831d28ffe72c0",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_024": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_024.npz",
+      "sha256": "18d9b296f04cf697c6f156561a80b67ffd2a5ed27fc40db83b0f338773ff854f",
+      "extractor": "yolo11m-pose",
+      "status": "unavailable",
+      "reason": "runner-up within 0.15 box heights"
+    },
+    "all_frames_025": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_025.npz",
+      "sha256": "3af092de78874625dd318283305382ccf5324e9596fc38e54f8a5b528daf6e45",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_026": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_026.npz",
+      "sha256": "8b2be475b7d0412ee72406e9ee07ccdfae9c6d2b211cb28aa56fc9f54be2ac27",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_027": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_027.npz",
+      "sha256": "cdf33d5aa12bd63fa2973ee9c44581d0c58495dd36275f0045474d14f7b46228",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_028": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_028.npz",
+      "sha256": "8f17ef15c1fe1cae3ee771e887395ef77083817a2b04c08ec3fae590dede63ad",
+      "extractor": "yolo11m-pose",
+      "status": "unavailable",
+      "reason": "shooter found in 48% of frames"
+    },
+    "all_frames_029": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_029.npz",
+      "sha256": "45e237749fdc43a58bdabd08ce522db8bc15f4c634d9312d56b6ff76492b1d2c",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_030": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_030.npz",
+      "sha256": "eeb301dcde479ea5b91cacee503e1408d50d84ba7929bd8a1f7058a2b77063ec",
+      "extractor": "yolo11m-pose",
+      "status": "unavailable",
+      "reason": "runner-up within 0.15 box heights"
+    },
+    "all_frames_031": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_031.npz",
+      "sha256": "ec9b7e6b6c457c64f1062dbd3da5bddaeb665f104e10b84b56fb09c917149372",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_032": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_032.npz",
+      "sha256": "76a1e83620552584fec8541e17c4e340bf0a202226532db5d8ac017e270ed68a",
+      "extractor": "yolo11m-pose",
+      "status": "unavailable",
+      "reason": "runner-up within 0.15 box heights"
+    },
+    "all_frames_033": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_033.npz",
+      "sha256": "8e409e31a976f2fc59ce4aef1acf1f6d2db290fa30539d33f74ffb8cab530738",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_034": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_034.npz",
+      "sha256": "728292af579c6c79eb9baa8ed218302815d5debd1314d2a8998b9a53a2e58b73",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_035": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_035.npz",
+      "sha256": "fe9c25e0e92e740894d45f098e132fe7fa4a6082a8cc61a57f4eab234b1714b6",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_036": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_036.npz",
+      "sha256": "d70040b70d7f1eac9862b6b88bddd3e630259bc6bfe71afb21c52098e2ac3be6",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_037": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_037.npz",
+      "sha256": "4adaaad936d2ab64e3a6929d7886c0905f6de71b1f2e2772ceaa3a7a6b5941ff",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_038": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_038.npz",
+      "sha256": "58e17e6c7f1fdac83b95196d266776d75af5907a61d57753780f8eeee15e2c3a",
+      "extractor": "yolo11m-pose",
+      "status": "unavailable",
+      "reason": "runner-up within 0.15 box heights"
+    },
+    "all_frames_039": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_039.npz",
+      "sha256": "f1a0081331b76a823b6e00c0fe1a0ead3270d324efe8a5cb6f3750c77c354864",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_040": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_040.npz",
+      "sha256": "7e8afe8f41f121c2fdc0614af3a1565bd3720e7bf64e1c0c2c36bc0bef6fbcc9",
+      "extractor": "yolo11m-pose",
+      "status": "unavailable",
+      "reason": "shooter found in 64% of frames"
+    },
+    "all_frames_041": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_041.npz",
+      "sha256": "3ba8b59858799dcfefe7641f3cb2b0760e648a956ff5478fc59401a1bec37fbc",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_042": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_042.npz",
+      "sha256": "d3422fb172cfef97571e22c413b284207c112c1266f1e57ee638dd6af15394d1",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_043": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_043.npz",
+      "sha256": "17bc73b4f8881dde09c15f5fe88f480e3b32dfeb2fd89b0903ea085e73d45002",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    },
+    "all_frames_044": {
+      "cache": "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_044.npz",
+      "sha256": "f8f22c868d96b2384422a536614e9f4e1bcc4afc8918f8c1d8db0c64597607a8",
+      "extractor": "yolo11m-pose",
+      "status": "available",
+      "reason": "Saved shooter pose available."
+    }
+  },
+  "purpose": "Inventory of existing native-pixel pose caches for recorded UI display. No model outputs changed."
+}

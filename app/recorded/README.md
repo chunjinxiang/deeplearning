@@ -16,8 +16,9 @@ Outcome labels/shapes supplement colour. The layout adapts to narrow screens.
 - **Shooting analysis:** session totals use saved GRU predictions. Shooting
   percentage is makes / (makes + misses); unknowns are shown separately. It is
   not model accuracy. Unmapped attempts remain in these totals and the library.
-- **Pose consultant:** reuses the selected shot's existing pose score, feedback
-  and original video. A synchronised skeleton overlay is not connected yet.
+- **Pose consultant:** shows the selected shooter's verified saved skeleton on
+  the original video alongside the existing pose score and feedback. Toggle the
+  overlay, slow playback to 0.5×/0.25×, or expand the viewer.
 - **Court map:** reuses the existing locations at a larger scale. Heatmaps and
   region statistics are deferred; no coordinates or court calibration changed.
 
@@ -221,3 +222,79 @@ works in both map modes, and seeking to zero clears the playback map. No browser
 exceptions or horizontal overflow were observed. Existing API/source-preservation
 checks and the Node timeline/statistics tests also run against the unchanged data.
 No accuracy evaluation or model inference is part of this UI check.
+
+
+## Pose Consultant: saved skeleton overlay
+
+The page now draws the saved YOLO11m-pose keypoints on the original footage,
+with the existing v1-upper feedback alongside it. It does not run YOLO again,
+retrain a model, recompute a score, or infer missing joints. Orange connections
+and cyan joints identify the selected shooter; confidence below 0.5 is hidden
+for display only. The shooting classifier and court mapping are unaffected.
+
+There are **33/44 eligible overlay caches** and **32/44 existing feedback cards**.
+Shot 37 has a usable overlay but no saved form score; these are separate states.
+Ambiguous/failed extractions (including shots 3, 28 and 40) withhold the skeleton,
+even where the user's later identity confirmation is known. Confirming a shooter
+does not repair the original extraction. The other player's runner-up skeleton
+is never substituted. No unavailable pose feedback or court location is filled.
+
+The overlay uses the decoded video's media timestamp where supported, matches
+one nearby source-frame observation, and scales native pixel coordinates into
+the contained video rectangle, including letterboxing. It does not interpolate
+across gaps. Seeking, resizing, switching pages and changing the selected shot
+clear or redraw the overlay. Delayed network responses cannot replace a newer
+shot's pose. Older browsers use the video playback clock as a fallback.
+
+Use **Expand pose view** to enlarge both video and skeleton together; close it
+with its button or Escape. Native video-only fullscreen and picture-in-picture
+are disabled on the Pose page where supported because they omit the overlay
+canvas. Slow-motion speed returns to 1× when leaving the Pose page.
+
+### Run and test
+
+Restart the server for the new pose endpoint, then hard-refresh the browser:
+
+```powershell
+.\.venv-integration\Scripts\python.exe -m app.main
+```
+
+Open `http://127.0.0.1:8766/#pose`. No notebook setup is required.
+
+1. Select shot 1 and **Jump to release**: see the navy shooter's skeleton and
+   the unchanged **36.2 / 100** score with the saved head-position feedback.
+2. Replay at **0.5×**, toggle **Show shooter skeleton**, and expand the viewer.
+   Toggling affects only the drawing; it cannot change the score.
+3. Select shot 3: **Overlay unavailable** and **Score unavailable** must remain.
+4. Select shot 37: an overlay can appear while its saved score remains unavailable.
+5. Switch back to Shooting analysis: selected shot is retained, overlay hidden,
+   speed restored to 1×. Five court locations remain withheld.
+
+`pose_overlay_manifest.json` registers the existing 44 cache hashes, snapshot,
+source dimensions and identity/quality eligibility. It was prepared during this
+milestone. If setting up another checkout with the same local caches, verify it
+without inference using:
+
+```powershell
+.\.venv-integration\Scripts\python.exe -m app.recorded.prepare_pose_overlay
+```
+
+Changed evidence is rejected rather than overwriting the manifest. Raw NPZ files
+remain under ignored `outputs/integration_full_recorded_v1/pose_keypoints/` and
+are required on the machine running the app. This is still a local saved-results
+review, not an arbitrary-upload/live pose service.
+
+Files: `pose_overlay.py` validates and serves points; `prepare_pose_overlay.py`
+registers caches; `static/pose.js` owns synchronisation/drawing. Existing model
+implementations remain in their shared modules.
+
+```powershell
+.\.venv-integration\Scripts\python.exe -m unittest discover -s tests -p test_recorded_pose_overlay.py -v
+node --test tests/test_recorded_pose.js tests/test_recorded_timeline.js
+```
+
+Browser checks cover source-frame alignment, playback/seek, 390px/1440px layout,
+overlay hiding, partial/missing poses, stale responses, expanded view, navigation
+and preserved feedback. These are presentation checks, not new model accuracy.
+
+![Pose Consultant with saved skeleton](../../docs/figures/recorded_pose_consultant.png)
