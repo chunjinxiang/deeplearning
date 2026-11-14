@@ -70,16 +70,23 @@
 <div class="panel-heading"><div><p class="eyebrow">CAMERA TO PREDICTION</p><h2>Live shooting</h2></div><span id="live-source-kind" class="tag">Ready for camera or sample</span></div>
 <canvas id="live-screen" width="1280" height="720" aria-label="Live basketball video with detections and ball trajectories"></canvas>
 <p id="live-status" class="notice" role="status">Choose a model, then try the sample or connect your camera.</p>
-<div class="controls live-controls"><button id="live-connect">Find cameras</button><label for="live-camera">Camera<select id="live-camera" aria-label="Live camera"><option value="">Choose camera</option></select></label><button id="live-start" class="primary">Start camera</button><button id="live-sample">Play practice sample</button><button id="live-stop" disabled>Stop</button></div>
+<div class="controls live-controls"><button id="live-connect">Find cameras</button><label for="live-camera">Camera<select id="live-camera" aria-label="Live camera"><option value="">Choose camera</option></select></label><button id="live-start" class="primary">Start camera</button><label for="live-sample-rate">Sample speed<select id="live-sample-rate"><option value="1">1× real time</option><option value="0.5">0.5× inspect pose</option></select></label><button id="live-sample">Play practice sample</button><button id="live-stop" disabled>Stop</button></div>
 <div class="live-source-row"><figure id="live-source" hidden><video id="live-feed" muted playsinline aria-label="Camera source preview"></video><figcaption id="live-source-label" class="small">Source preview</figcaption></figure><div><p id="live-speed" class="small">Keep the camera fixed and one basket in view. Processing runs on this laptop.</p><p id="live-pending" class="small">0 pending proposals</p></div></div>
 <hr><div class="live-pose-panel">
 <p class="eyebrow">SHOOTER &amp; SKELETON</p>
 <label><input type="checkbox" id="live-pose-enabled"> Enable skeleton preview next session</label>
-<p class="small">Uses the existing YOLO11m-pose weights. Optional extra processing; watch the processed frame rate.</p>
+<p class="small">Uses the existing YOLO11m-pose weights. Form feedback also enables the skeleton and uses higher-resolution inference; watch the processed frame rate.</p>
 <div class="controls"><button id="live-pose-select" disabled>Select shooter</button><button id="live-pose-clear" disabled>Clear selection</button><button id="live-pose-resume" hidden>Resume feed</button></div>
 <p id="live-pose-status" class="small" aria-live="polite">Skeleton preview is off.</p>
 <div id="live-pose-people" class="pose-person-choices" aria-label="Choose the shooter" hidden></div>
-<p class="small">Selection is for this skeleton preview only. Form feedback, shot-to-person matching and live court positions are not enabled yet.</p>
+<p class="small">Select the same player as the form profile, before they shoot. If tracking is lost, select them again. Uncertain shot matches receive no pose score.</p>
+</div>
+<hr><div class="live-form-panel">
+<p class="eyebrow">LIVE FORM CONSISTENCY</p>
+<label><input type="checkbox" id="live-form-enabled"> Match shots and enable pose feedback next session</label>
+<div class="court-selects"><label>Reference profile<select id="live-form-profile"><option value="">New reference profile</option></select></label><label>Player name<input id="live-form-name" maxlength="60" placeholder="Who is shooting?"></label><label>Shooting hand<select id="live-form-hand"><option value="">Choose hand</option><option value="right">Right</option><option value="left">Left</option></select></label></div>
+<p class="small">New profile: record at least 5 usable shots, then Stop and choose your reference attempts. Later sessions compare with those shots. Use the sample-only navy profile with the practice sample.</p>
+<p class="notice">Consistency means similarity to your reference motion, not correct technique or scoring probability. Feedback adds processing; sparse or obscured actions may receive no score. For inspection, try the sample at 0.5×; this does not demonstrate real-time camera performance. Live court mapping is not connected.</p>
 </div>
 </section>
 <aside class="panel live-insight-panel" aria-label="Live model and latest prediction">
@@ -90,16 +97,23 @@
 <hr>
 <p class="eyebrow">LATEST ATTEMPT</p><h2 id="live-result">Waiting for first attempt</h2><p id="live-counts" class="small">Made 0 · Missed 0 · Unknown 0</p>
 <hr><p class="eyebrow">WHAT THIS SESSION SHOWS</p><p class="small">YOLO11 ball, hoop and player detections; orange original track and cyan recovery track; learned made/missed outcomes.</p>
-<p class="notice">Live form scores and court locations are not connected yet. Those pages review saved footage. No live shot locations are inferred here.</p>
+<p class="notice">Optional live pose feedback appears below for matched shots. The Pose consultant and Court map pages still review saved footage.</p>
 </aside></div>
 <section class="panel live-history-panel" aria-label="Live shot results">
 <div class="panel-heading"><div><p class="eyebrow">THIS SESSION</p><h2>Shot results</h2></div><span class="tag">Updates with each accepted attempt</span></div>
 <p id="live-empty-history" class="small">No attempts detected yet.</p><div class="live-table-wrap"><table class="region-table"><thead><tr><th>Shot</th><th>Time</th><th>Prediction</th><th>Evidence</th><th>Tracking</th></tr></thead><tbody id="live-shots"></tbody></table></div>
 <p class="small">Recovery can add about 3 seconds of delay. Duplicate proposals are reconciled automatically. Stop closes pending attempts; missing endings remain unknown. This session does not save raw video or replayable shot clips.</p>
+</section>
+<section class="panel live-history-panel" aria-label="Live shooter and pose feedback">
+<p class="eyebrow">SHOT → SELECTED SHOOTER → FORM</p><h2>Pose feedback</h2>
+<p id="live-form-status" class="small" aria-live="polite">Live form feedback is off.</p>
+<div class="live-table-wrap"><table class="region-table"><thead><tr><th>Shot</th><th>Shooter / association</th><th>Consistency / 100</th><th>Feedback or unavailable reason</th><th>Reference</th></tr></thead><tbody id="live-form-rows"></tbody></table></div>
+<p class="small">A matched release is an estimate supported by the selected skeleton and ball track. Use references from the same player and camera setup. Reference shots are not scored against themselves. This session does not save replay clips; review the action while recording.</p>
+<button id="live-form-save" disabled>Save reviewed reference shots</button><p id="live-form-save-status" class="small" role="status"></p>
 </section></section>
 
 <footer><span>COURTVISION <span class="accent">/</span> SHOOTING · FORM · LOCATION</span><span id="footer-context">Recorded review · predictions are not ground truth</span></footer>
 </main>
 <script src="/static/timeline.js" defer></script><script src="/static/court.js" defer></script><script src="/static/court_analytics.js" defer></script><script src="/static/pose.js" defer></script><script src="/static/app.js" defer></script>
-<script src="/live-assets/session.js" defer></script><script src="/static/live-pose.js" defer></script><script src="/static/dashboard-live.js" defer></script><script src="/live-assets/camera.js" defer></script>
+<script src="/live-assets/session.js" defer></script><script src="/static/live-pose.js" defer></script><script src="/static/live-form.js" defer></script><script src="/static/dashboard-live.js" defer></script><script src="/live-assets/camera.js" defer></script>
 </body></html>

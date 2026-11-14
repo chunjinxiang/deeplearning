@@ -9,9 +9,9 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--output',type=Path,default=ROOT/'live-demo/CourtVision-dashboard-live-pose-preview-Mac-v1.zip')
+    parser.add_argument('--output',type=Path,default=ROOT/'live-demo/CourtVision-dashboard-live-form-Mac-v1.zip')
     args=parser.parse_args()
-    names=['app/__init__.py','app/main.py','app/live/__init__.py','app/live/service.py','app/live/routes.py','app/live/pose.py',
+    names=['app/__init__.py','app/main.py','app/live/__init__.py','app/live/service.py','app/live/routes.py','app/live/pose.py','app/live/form.py','app/live/form_assets.json','app/pose/__init__.py','app/pose/engine.py',
            'app/recorded/__init__.py','app/recorded/server.py','app/recorded/data.py','app/recorded/pose_overlay.py',
            'live-demo/engine.py','live-demo/camera.js','live-demo/session.js','live-demo/requirements.txt',
            'requirements-live-dashboard.txt','start-dashboard-mac.sh','app/live/README.md','.cache/models/yolo11m-pose.pt']
@@ -21,6 +21,15 @@ def main():
     files += sorted((ROOT/'app/recorded/static').glob('*'))
     files += sorted(p for p in (ROOT/'live-demo/assets').rglob('*') if p.is_file()
                     and '__pycache__' not in p.parts and p.suffix!='.pyc')
+    files += sorted((ROOT/'courtvision').glob('*.py'))
+    files += sorted((ROOT/'courtvision/pose').glob('*.py'))
+    files += sorted(p for p in (ROOT/'third_party/motionbert').rglob('*') if p.is_file() and (p.suffix in {'.py','.md','.txt'} or p.name=='LICENSE'))
+    if (ROOT/'third_party/__init__.py').is_file():files.append(ROOT/'third_party/__init__.py')
+    files += sorted((ROOT/'configs').glob('*.json'))
+    files += sorted((ROOT/'data/pose').glob('*.json'))
+    files += [ROOT/n for n in ['outputs/pose/models/frozen/v1-upper.pkl','outputs/pose/models/b2_final.pkl','outputs/pose/models/upper_final_lower.pkl',
+        'outputs/live_form_profiles_v1/sample_navy_v1.json','outputs/live_form_profiles_v1/sample_navy_v1.npz']]
+    files=list(dict.fromkeys(files))
     for relative in ['live_recovery.py','trajectory_classifier.py','trajectory_cnn.py']:
         assert (ROOT/'courtvision'/relative).read_bytes()==(ROOT/'live-demo/assets/courtvision'/relative).read_bytes(), relative
     for relative in ['combined/frozen_manifest.json','cnn/frozen_manifest.json','best_custom_v2.pt','sample.mp4']:

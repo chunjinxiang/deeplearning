@@ -45,7 +45,7 @@
   }
   el('select').onclick=pause;el('resume').onclick=resume;
   el('clear').onclick=async()=>{await pause();await choose(null);};
-  root.CourtVisionPosePreview={draw,
+  root.CourtVisionPosePreview={draw,pause,
     reset(value){pose=value;paused=false;closed=false;selecting=false;render();},
     update(value,ended){if(value)pose=value;closed=!!ended;if(closed)paused=false;render();}
   };

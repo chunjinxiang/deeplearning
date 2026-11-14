@@ -117,7 +117,7 @@ async function start(sample) {
     el("status").textContent="Opening feed…";
     el("source").hidden=false;
     el("source-label").textContent=sample ? "Source preview · practice sample" : "Source preview · opening camera";
-    if(sample) video.src=settings.sampleUrl || "/sample.mp4";
+    if(sample){video.playbackRate=settings.sampleRate?.() || 1;video.src=settings.sampleUrl || "/sample.mp4";}
     else {
       if(!el("camera").value) throw Error("Choose Find cameras, then select the iPhone.");
       const acquired = await navigator.mediaDevices.getUserMedia({audio:false,video:{
@@ -139,11 +139,11 @@ async function start(sample) {
     el("status").textContent="Loading the selected model…";
     transport = CourtVisionSession.createSessionTransport(post);
     const current = transport;
-    const startData=await current.begin(el("model").value,settings.startOptions?.() || {});
+    const startData=await current.begin(el("model").value,settings.startOptions?.(sample) || {});
     const {device,model_label}=startData;
     if(id!==run)return;
     settings.onReset?.(model_label, sample, startData);
-    if(sample) await video.play();
+    if(sample){video.playbackRate=settings.sampleRate?.() || 1;await video.play();}
     if(id!==run)return;
     el("active-model").textContent="Results model: " + model_label;
     el("result").textContent="Waiting for first attempt";

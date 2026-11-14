@@ -7,7 +7,7 @@
       begin(model = "gru", options = {}) {
         if (opening || token || closing) throw Error('Session already started');
         if (!['gru', 'cnn'].includes(model)) throw Error('Unknown model');
-        opening = post('/start', {headers:{'X-Model':model,...(options.pose ? {'X-Pose':'on'} : {})}}).then(data => { token = data.token; return data; });
+        opening = post('/start', {headers:{'X-Model':model,...(options.pose ? {'X-Pose':'on'} : {}),...(options.form ? {'Content-Type':'application/json'} : {})},...(options.form ? {body:JSON.stringify(options.form)} : {})}).then(data => { token = data.token; return data; });
         return opening;
       },
       frame(time, blob) {

@@ -1,0 +1,183 @@
+"""Live shot/selected-person association and existing frozen form feedback.
+
+Outcomes are never modified. Profiles store reviewed references, not fitted weights.
+"""
+from collections import deque
+from pathlib import Path
+import hashlib,json,re,uuid
+import numpy as np
+
+ROOT=Path(__file__).resolve().parents[2]
+MIN_REFERENCES=5
+MAX_REFERENCES=20
+
+
+def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+class ReferenceStore:
+    def __init__(self,folder=None):self.folder=Path(folder or ROOT/'outputs/live_form_profiles_v1')
+    def path(self,key):
+        if not re.fullmatch(r'[a-zA-Z0-9_-]{1,64}',key):raise ValueError('Invalid profile identifier.')
+        return self.folder/key
+    def list(self):
+        if not self.folder.exists():return []
+        items=[]
+        for p in sorted(self.folder.glob('*.json')):
+            info=json.loads(p.read_text(encoding='utf-8'))
+            items.append({k:info[k] for k in ['id','name','hand','count','sample_only']})
+        return items
+    def load(self,key,source):
+        p=self.path(key);info=json.loads(p.with_suffix('.json').read_text(encoding='utf-8'))
+        if info['sample_only'] and source!='sample':raise ValueError('This profile belongs to the practice sample. Enrol your own camera profile.')
+        if sha(p.with_suffix('.npz'))!=info['sha256']:raise ValueError('Profile reference bytes changed.')
+        with np.load(p.with_suffix('.npz'),allow_pickle=False) as z:refs=z['references'].astype(float)
+        if refs.ndim!=4 or refs.shape[1:]!=(48,17,3) or not MIN_REFERENCES<=len(refs)<=MAX_REFERENCES or not np.isfinite(refs).all():
+            raise ValueError('Invalid reference windows.')
+        return info,refs
+    def save(self,name,hand,windows,provenance,sample_only=False,key=None):
+        if hand not in ['left','right'] or not isinstance(name,str) or not 1<=len(name.strip())<=60:raise ValueError('Enter a profile name and shooting hand.')
+        refs=np.asarray(windows,float)
+        if refs.ndim!=4 or refs.shape[1:]!=(48,17,3) or not MIN_REFERENCES<=len(refs)<=MAX_REFERENCES or not np.isfinite(refs).all():raise ValueError('Choose 5–20 usable reference shots.')
+        key=key or 'profile_'+uuid.uuid4().hex
+        p=self.path(key);self.folder.mkdir(parents=True,exist_ok=True)
+        if p.with_suffix('.json').exists() or p.with_suffix('.npz').exists():raise ValueError('A saved profile is immutable; choose a new profile.')
+        with p.with_suffix('.npz').open('xb') as stream:np.savez_compressed(stream,references=refs)
+        info=dict(id=key,name=name.strip(),hand=hand,count=len(refs),sample_only=sample_only,
+                  sha256=sha(p.with_suffix('.npz')),provenance=provenance,
+                  note='User-reviewed reference motion, not a correctness label. No model fitting.')
+        p.with_suffix('.json').write_text(json.dumps(info,indent=2)+'\n',encoding='utf-8')
+        return info
+
+
+class FrozenFormRuntime:
+    def __init__(self,device='cpu'):
+        # Explicit existing files: never call any fit/rebuild/download fallback.
+        for name,expected in json.loads((ROOT/'app/live/form_assets.json').read_text()).items():
+            if not (ROOT/name).is_file() or sha(ROOT/name)!=expected:raise ValueError('Missing or changed frozen form asset: '+name)
+        from app.pose.engine import frozen_scorer
+        from courtvision.pose import live,deploy
+        import pickle
+        self.live=live
+        self.model,self.calibration=frozen_scorer('v1-upper',device=device)
+        if self.model is None:raise ValueError('Frozen V1 upper scorer is unavailable.')
+        with deploy.tensors_on(device):
+            with (ROOT/'outputs/pose/models/b2_final.pkl').open('rb') as f:self.identity=pickle.load(f)
+            with (ROOT/'outputs/pose/models/upper_final_lower.pkl').open('rb') as f:self.legs=pickle.load(f)
+    def build(self,references):
+        scorer=self.live.FormScorer(np.asarray(references),b2=self.model,calibration=self.calibration,
+                                    legs=self.legs,identity=self.identity)
+        if not np.isfinite(scorer.divisor) or scorer.divisor<=0 or not np.isfinite(scorer.typical_distance) or scorer.typical_distance<=0:
+            raise ValueError('Reference shots do not have usable motion variation.')
+        if not np.all(np.isfinite(scorer.loo_phases)) or np.any(np.median(scorer.loo_phases,axis=0)<=0):
+            raise ValueError('Reference phase distances are degenerate; record distinct complete actions.')
+        return scorer
+
+
+def sequence_for_event(history,event,positions,hand):
+    """Release estimate + same-selection coverage + tracked ball near the shooting wrist.
+
+    These association checks do not classify the outcome or move the release to fit a label.
+    """
+    from courtvision.pose import release,live
+    start,end=event['start_seconds'],event['end_seconds']
+    rows=[r for r in history if start-2<=r['time']<=end+.4]
+    segments=sorted({r['selection'] for r in rows if r['selection'] is not None})
+    matches=[];reasons=[]
+    for segment in segments:
+        group=[r for r in rows if r['selection']==segment and r['raw'] is not None]
+        if len(group)<5:continue
+        times=np.array([r['time'] for r in group]);raw=np.array([r['raw'] for r in group],float)
+        frames=np.rint(times*30).astype(int)
+        found=release.own_shot_release(frames,times,raw,round(start*30),round(end*30),side=hand)
+        if not found.found:reasons.append(found.reason);continue
+        at=float(found.time);wrist=9 if hand=='left' else 10
+        contacts=[]
+        for r in group:
+            if abs(r['time']-at)>.25:continue
+            p=np.asarray(r['raw']);shoulder=p[[5,6],:2].mean(axis=0);hip=p[[11,12],:2].mean(axis=0)
+            torso=float(np.linalg.norm(shoulder-hip))
+            if torso<=1 or min(p[wrist,2],p[5,2],p[6,2],p[11,2],p[12,2])<.3:continue
+            nearby=[(abs(t/30-r['time']),x,y,t) for t,x,y in positions if abs(t/30-r['time'])<=.08]
+            if not nearby:continue
+            _,x,y,t=min(nearby)
+            if np.linalg.norm(p[wrist,:2]-[x,y])<=.8*torso:contacts.append(int(t))
+        if len(set(contacts))<2:reasons.append('Tracked ball was not observed near the selected shooting hand.');continue
+        matches.append((segment,at,group,sorted(set(contacts))))
+    if len(matches)!=1:
+        return dict(status='unmatched',reason=('More than one selection matches this shot.' if len(matches)>1 else
+                    reasons[0] if reasons else 'No selected person with usable release evidence.'),window=None)
+    segment,at,group,contacts=matches[0]
+    info=dict(status='associated_estimate',selection_id=segment,release_seconds=at,contact_ticks=contacts,
+              reason='Selected-person release estimate supported by tracked ball near the shooting hand.',window=None)
+    # Keep the exact selection across the full training window. No filling across lost tracks/pauses.
+    full=[r for r in history if at-1.05<=r['time']<=at+.35]
+    if not full or full[0]['time']>at-1 or full[-1]['time']<at+.3:
+        return dict(info,pose_reason='The full 1.0 s before / 0.3 s after release was not recorded.')
+    if any(r['selection']!=segment or r['raw'] is None for r in full) or max(np.diff([r['time'] for r in full]),default=1)>.20+1e-6:
+        return dict(info,pose_reason='Selection changed, pose disappeared, or frames were too sparse across the action.')
+    times=np.array([r['time'] for r in full]);raw=np.array([r['raw'] for r in full],float)
+    window,why=live.shot_window(times,raw,at,hand)
+    if window is None or not np.isfinite(window).all():return dict(info,pose_reason=why or 'Incomplete normalised pose window.')
+    # normalise_2d mirrors left-hand shots and swaps joint indices to right-handed.
+    core=[5,6,8,10,11,12]
+    if np.mean(np.all(window[:,core,2]>=.3,axis=1))<.9:return dict(info,pose_reason='Too few confident upper-body and hip observations.')
+    return dict(info,window=window,pose_reason='')
+
+
+class LiveFormFeedback:
+    def __init__(self,enabled=False,name='Selected player',hand='right',runtime=None,profile=None,references=None,error=None,session_id=None):
+        self.enabled=enabled;self.name=name;self.hand=hand;self.runtime=runtime;self.profile=profile;self.error=error
+        self.saved_profile=None
+        self.session_id=session_id;self.history=deque();self.cache={};self.windows={};self.current=[]
+        self.scorer=runtime.build(references) if runtime is not None and references is not None else None
+    def record(self,seconds,pose):
+        if not self.enabled:return
+        self.history.append(dict(time=float(seconds),selection=pose.selection_id if pose.selected is not None and pose.raw_keypoints is not None else None,
+                                 raw=pose.raw_keypoints))
+        while self.history and self.history[0]['time']<seconds-30:self.history.popleft()
+    def snapshot(self,events,raw_events=(),closed=False):
+        if not self.enabled:return dict(enabled=False,events=[],status='Live form feedback is off.')
+        raw_by_id={e['event_id']:e for e in raw_events};active=[]
+        for event in events:
+            key=(event['id'],event['start_seconds'],event['end_seconds'])
+            if key not in self.cache:
+                result=sequence_for_event(self.history,event,raw_by_id.get(event['id'],{}).get('positions',[]),self.hand)
+                window=result.pop('window');result.update(event_id=event['id'],start_seconds=event['start_seconds'],
+                    shooter=self.name if result['status']=='associated_estimate' else None,profile_id=self.profile['id'] if self.profile else None,
+                    eligible_reference=window is not None and self.profile is None and self.runtime is not None,card=None)
+                if window is not None:
+                    self.windows[key]=window
+                    if self.scorer is not None:
+                        try:
+                            card=self.scorer.score(window);card.pop('map',None)
+                            # Refuse non-finite numbers before returning browser JSON.
+                            card=json.loads(json.dumps(card,allow_nan=False));result['card']=card
+                        except Exception as exc:result['pose_reason']='Frozen form scoring unavailable: '+str(exc)
+                    else:result['pose_reason']=self.error or 'No saved reference profile. Review usable shots after Stop.'
+                self.cache[key]=result
+            active.append(self.cache[key])
+        self.current=active
+        return dict(enabled=True,model='Frozen V1 upper + existing phase/joint feedback',profile=self.profile,
+                    name=self.name,hand=self.hand,events=active,closed=closed,
+                    status=self.error or ('Consistency against '+self.profile['name'] if self.profile else 'Reference enrolment: Stop, review at least 5 usable shots, then save a profile.'))
+    def save_profile(self,store,event_ids):
+        if self.saved_profile is not None:raise ValueError('This enrolment was already saved. Start a new session.')
+        if self.profile is not None:raise ValueError('Choose New reference profile before recording enrolment shots.')
+        if not isinstance(event_ids,list) or any(type(i) is not int for i in event_ids) or len(set(event_ids))!=len(event_ids):raise ValueError('Choose distinct reference shots.')
+        if not MIN_REFERENCES<=len(event_ids)<=MAX_REFERENCES:raise ValueError('Choose 5–20 usable reference shots.')
+        rows={r['event_id']:r for r in self.current};windows=[];release_times=[]
+        for i in event_ids:
+            if i not in rows or not rows[i]['eligible_reference']:raise ValueError('A selected shot is no longer eligible.')
+            matches=[w for key,w in self.windows.items() if key[0]==i and key[1]==rows[i]['start_seconds']]
+            if len(matches)!=1:raise ValueError('Reference event was revised; review the final shot list.')
+            at=rows[i]['release_seconds']
+            if any(abs(at-other)<1.3 for other in release_times):raise ValueError('Reference windows overlap; choose separate shooting actions.')
+            release_times.append(at);windows.append(matches[0])
+        # Building only computes reference distances; fitted model parameters are untouched.
+        if self.runtime is None:raise ValueError(self.error or 'Frozen form scorer unavailable.')
+        self.runtime.build(windows)
+        info=store.save(self.name,self.hand,windows,{'session_id':self.session_id,'event_ids':event_ids,
+            'review':'User selected these final, matched shot windows after Stop.','detector_imgsz':1280})
+        self.saved_profile=info
+        return info

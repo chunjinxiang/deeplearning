@@ -1007,3 +1007,8 @@ body[data-page=court] #timeline-history { max-height: 110px; }
 .live-pose-panel { margin:20px 0; }
 .live-pose-panel label { font-size:13px; line-height:1.6; }
 .pose-person-choices { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+
+.live-form-panel .court-selects { margin:14px 0; grid-template-columns:2fr 1fr 1fr; }
+.live-form-panel label { display:block; font-size:13px; line-height:1.6; }
+.live-form-panel input[type=text], #live-form-name { display:block; box-sizing:border-box; width:100%; background:var(--bg); color:var(--text); padding:12px; border:1px solid var(--border); border-radius:6px; }
+@media(max-width:700px) { .live-form-panel .court-selects { grid-template-columns:1fr; } }

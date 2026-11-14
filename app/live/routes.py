@@ -1,5 +1,6 @@
 """Same-origin camera endpoints. Model loading and inference run off the event loop."""
 from pathlib import Path
+import json
 from fastapi import Request
 from fastapi.responses import FileResponse, JSONResponse
 from starlette.concurrency import run_in_threadpool
@@ -25,6 +26,10 @@ def install_live_routes(api, service=None):
             return JSONResponse({'error':'Practice sample is not packaged.'},status_code=404)
         return FileResponse(path,media_type='video/mp4')
 
+    @api.get('/api/live/profiles')
+    def profiles():
+        return {'profiles':service.reference_store.list()}
+
     @api.post('/api/live/{action}')
     async def live(action: str, request: Request):
         # Preserve the loopback, same-origin boundary of the standalone demo.
@@ -35,9 +40,23 @@ def install_live_routes(api, service=None):
             if action == 'start':
                 pose=request.headers.get('x-pose','off')
                 if pose not in {'on','off'}:raise LiveError(400,'Invalid pose preview option.')
-                result=await run_in_threadpool(service.start,request.headers.get('x-model','gru'),pose=='on')
+                body=bytearray()
+                async for chunk in request.stream():
+                    body.extend(chunk)
+                    if len(body)>4096:raise LiveError(413,'Feedback settings too large.')
+                try:options=json.loads(body) if body else {}
+                except ValueError:raise LiveError(400,'Invalid feedback settings.')
+                result=await run_in_threadpool(service.start,request.headers.get('x-model','gru'),pose=='on',options)
             elif action == 'stop':
                 result=await run_in_threadpool(service.stop,request.headers.get('x-session'))
+            elif action == 'profile':
+                body=bytearray()
+                async for chunk in request.stream():
+                    body.extend(chunk)
+                    if len(body)>4096:raise LiveError(413,'Too many reference selections.')
+                try:ids=json.loads(body)
+                except ValueError:raise LiveError(400,'Invalid reference selection.')
+                result=await run_in_threadpool(service.save_reference_profile,request.headers.get('x-session'),ids)
             elif action == 'shooter':
                 try:
                     frame_id=int(request.headers.get('x-pose-frame',''))

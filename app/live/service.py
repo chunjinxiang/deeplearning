@@ -5,6 +5,8 @@ import os
 from pathlib import Path
 import secrets
 import threading
+import courtvision  # Keep the shared root package available before the portable shooting engine loads.
+from .form import ReferenceStore, FrozenFormRuntime, LiveFormFeedback
 from .pose import FrozenPoseDetector, SelectedPersonPreview
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -19,7 +21,7 @@ class LiveError(Exception):
 
 class DashboardLiveService:
     """One active local camera session, serialized frames and idempotent Stop."""
-    def __init__(self, device='auto', loader=None, pose_loader=None):
+    def __init__(self, device='auto', loader=None, pose_loader=None, form_loader=None, reference_store=None):
         self.device = device
         self.loader = loader or self._load
         self.lock = threading.Lock()
@@ -30,6 +32,10 @@ class DashboardLiveService:
         self.pose_loader = pose_loader or FrozenPoseDetector
         self.pose_detector = None
         self.pose = SelectedPersonPreview()
+        self.form_loader=form_loader or FrozenFormRuntime
+        self.reference_store=reference_store or ReferenceStore()
+        self.form_runtime=None
+        self.feedback=LiveFormFeedback()
 
     def _load(self):
         os.environ.setdefault('PYTORCH_ENABLE_MPS_FALLBACK','1')
@@ -46,9 +52,23 @@ class DashboardLiveService:
         self.device = device
         return models, module.LiveSession
 
-    def start(self, model_name, pose_enabled=False):
+    def start(self, model_name, pose_enabled=False, form_options=None):
         if model_name not in MODEL_LABELS:
             raise LiveError(400,'Choose Combined GRU or Trajectory 1D CNN.')
+        options=form_options or {}
+        if not isinstance(options,dict) or type(options.get('enabled',False)) is not bool:raise LiveError(400,'Invalid feedback options.')
+        enabled=options.get('enabled',False);profile=references=None
+        name=options.get('name','Selected player');hand=options.get('hand','right');source=options.get('source','camera')
+        try:
+            if enabled:
+                if source not in ['sample','camera']:raise ValueError('Invalid input source.')
+                if options.get('profile_id'):
+                    profile,references=self.reference_store.load(options['profile_id'],source)
+                    name,hand=profile['name'],profile['hand']
+                elif hand not in ['left','right'] or not isinstance(name,str) or not 1<=len(name.strip())<=60:
+                    raise ValueError('Enter the player name and shooting hand before enrolment.')
+        except (ValueError,OSError,KeyError) as error:raise LiveError(400,str(error)) from error
+        pose_enabled=pose_enabled or enabled
         with self.lock:
             if self.models is None:
                 try:
@@ -62,12 +82,25 @@ class DashboardLiveService:
             if pose_enabled and self.pose_detector is None:
                 try:self.pose_detector=self.pose_loader(self.device)
                 except Exception as error:pose_error=str(error)
+            if pose_enabled and self.pose_detector is not None and hasattr(self.pose_detector,'imgsz'):
+                import numpy as np
+                wanted=1280 if enabled else 640
+                if self.pose_detector.imgsz!=wanted:
+                    self.pose_detector.imgsz=wanted
+                    try:self.pose_detector.predict(np.zeros((720,1280,3),dtype=np.uint8))
+                    except Exception as error:pose_error=str(error)
             self.pose=SelectedPersonPreview(self.pose_detector,pose_enabled,pose_error)
             self.token = secrets.token_hex(16)
+            form_error=None
+            if enabled and self.form_runtime is None:
+                try:self.form_runtime=self.form_loader(self.device)
+                except Exception as error:form_error='Frozen form feedback unavailable: '+str(error)
+            try:self.feedback=LiveFormFeedback(enabled,name,hand,self.form_runtime,profile,references,form_error,self.token)
+            except Exception as error:self.feedback=LiveFormFeedback(enabled,name,hand,error='Reference scoring unavailable: '+str(error),session_id=self.token)
             self.model_name = model_name
             self.session = self.shape = self.final = None
             self.closed = False
-            return dict(token=self.token,device=self.device,model=model_name,model_label=MODEL_LABELS[model_name],pose=self.pose.snapshot())
+            return dict(token=self.token,device=self.device,model=model_name,model_label=MODEL_LABELS[model_name],pose=self.pose.snapshot(),feedback=self.feedback.snapshot([]))
 
     def _authenticate(self, token):
         if not token or token != self.token:
@@ -93,7 +126,9 @@ class DashboardLiveService:
                 if image.shape != self.shape:
                     raise ValueError('Camera orientation changed. Stop and restart.')
                 view=self.session.update(image,seconds)
-                return {**view,'pose':self.pose.update(image,seconds,view['boxes'])}
+                pose=self.pose.update(image,seconds,view['boxes'])
+                self.feedback.record(seconds,self.pose)
+                return {**view,'pose':pose,'feedback':self._feedback_view(view)}
             except (ValueError,TypeError) as error:
                 raise LiveError(400,str(error)) from error
             except Exception as error:
@@ -110,12 +145,25 @@ class DashboardLiveService:
                 return self.pose.select(frame_id,person)
             except ValueError as error:raise LiveError(409,str(error)) from error
 
+    def _feedback_view(self,view):
+        try:return self.feedback.snapshot(view['events'],getattr(getattr(self.session,'recovery',None),'events',[]),view['closed'])
+        except Exception as error:
+            return dict(enabled=self.feedback.enabled,events=[],status='Pose feedback unavailable; shooting continues. '+str(error))
+
+    def save_reference_profile(self,token,event_ids):
+        with self.lock:
+            self._authenticate(token)
+            if not self.closed:raise LiveError(409,'Stop first, then review the final reference shots.')
+            try:return self.feedback.save_profile(self.reference_store,event_ids)
+            except (ValueError,OSError) as error:raise LiveError(400,str(error)) from error
+
     def stop(self, token):
         with self.lock:
             self._authenticate(token)
             if not self.closed:
                 session = self.session or self.session_factory(self.models,1280,self.model_name)
-                self.final = {**session.finish(),'pose':self.pose.snapshot(closed=True)}
+                view=session.finish()
+                self.final = {**view,'pose':self.pose.snapshot(closed=True),'feedback':self._feedback_view(view)}
                 self.closed = True
             return self.final
 

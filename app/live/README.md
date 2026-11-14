@@ -21,14 +21,14 @@ Starting a session resets its history and totals. Recorded review stays unchange
 
 ## MacBook Pro M4 portable package
 
-Extract **CourtVision-dashboard-live-pose-preview-Mac-v1.zip**. In a native Mac Terminal, `cd`
+Extract **CourtVision-dashboard-live-form-Mac-v1.zip**. In a native Mac Terminal, `cd`
 into the extracted **CourtVision-dashboard** folder, then run:
 
 ```bash
 bash start-dashboard-mac.sh
 ```
 
-Use native Python 3.11–3.13 (the launcher checks it). First launch installs the
+Use native Python 3.12–3.13 (the launcher checks it). First launch installs the
 listed dependencies; do this before class. Open **http://127.0.0.1:8766** manually.
 The launcher selects MPS when available; if an accelerator error occurs, stop the
 server and use `bash start-dashboard-mac.sh --device cpu`.
@@ -68,9 +68,7 @@ to return to shooting-only processing. Time spent selecting is excluded from the
 processed-fps display.
 
 Selection is a conservative geometric track, not verified person re-identification.
-It controls only this preview: it does **not yet** attribute shot results to that
-person or calculate form feedback/court coordinates. The Pose Consultant page
-still reviews saved footage, and navigating there ends the live session.
+Optional **Match shots and enable pose feedback** adds the association checks below. No live court coordinates are produced. The Pose Consultant page still reviews saved footage, and navigating there ends the live session.
 
 An additional pose forward pass can reduce camera throughput. Same-frame replay
 parity cannot guarantee identical camera outcomes when fewer frames are processed.
@@ -83,8 +81,7 @@ sparse. Miniature-hoop and live pose quality still need an on-device rehearsal.
 - Predicted shooting percentage excludes unknown outcomes; it is not accuracy.
 - Recovery can add about three seconds. Incomplete endings remain unknown.
 - Reconciled event lists replace the table, so counters do not accumulate duplicates.
-- Live pose feedback and live court mapping are not connected. They remain saved
-  recorded analysis in the full project. The five unmapped recorded shots stay withheld.
+- Optional live form feedback appears below the live shooting table. Live court mapping remains unconnected. The five unmapped recorded shots stay withheld.
 - Raw live video and replayable shot clips are not saved. Record separately when
   collecting evaluation data. Miniature-hoop performance still needs a rehearsal
   on the actual Mac, phone and hoop; Windows checks cannot establish that result.
@@ -104,3 +101,24 @@ Rebuild a new named archive with `scripts/build_live_dashboard_bundle.py --outpu
 exclusive creation protects existing handoff archives.
 
 The live pose preview has additional checks in `tests/test_live_pose.py` and `tests/test_live_pose.js`. `scripts/validate_live_pose_preview.py` compares both shooting models with preview off/on using the same 600 frames. Its proof and figures are in the final section of `notebooks/integration/recorded_pipeline_evaluation.ipynb`.
+
+## Match live shots and get form feedback
+
+1. Tick **Match shots and enable pose feedback next session**. It also enables the skeleton, using the recorded pose extraction's 1280 inference size.
+2. For the bundled sample, select **Practice sample: navy (provisional)**. Start with **0.5× inspect pose** to inspect the action; **1× real time** is the more demanding throughput check. Slow replay is not proof of real-time camera performance.
+3. Start. The feed pauses at the first visible person boxes. Select the navy-shirted player in the sample, or the person whose profile you chose on camera. Let processing resume before shooting. Re-select after tracking loss.
+4. Review **Pose feedback**, below **Shot results**. A row either shows the estimated matched shooter, consistency score and existing feedback, or explains why the evidence was insufficient. The shooting outcome is independent of this association.
+
+For a real camera, choose **New reference profile**, enter the player name and known shooting hand, and record at least **five usable, separate actions**. Stop, review which actions to keep, select 5–20 eligible rows, then **Save reviewed reference shots**. Start a new session with the saved profile to score later shots. Use the same player and camera setup. This stores motion references, not trained weights; reference actions are not scored against themselves. The sample-only profile is rejected for camera sessions. Reference windows are stored under `outputs/live_form_profiles_v1/`; no raw video/replay clips are saved, so watch the actions or record separately for review.
+
+The joining checks require a release estimate from the selected person's shooting arm, at least two distinct tracked-ball observations near that hand, and one uninterrupted selected-person pose window from 1 s before to 0.3 s after release. Missing pose, a selection change, or gaps over 0.2 s withhold feedback. A later selected person cannot take ownership of an earlier shot. Association is an estimate, not face recognition. In particular, one ball observation repeated across several pose frames is not counted as independent evidence.
+
+The existing **V1 upper** model, calibration, lower-body comparator and phase/joint feedback are loaded from hash-checked files. No fit or download fallback is used. Scores compare with the reference motion, not ideal technique, injury risk or chance of scoring. Missing form assets disable feedback without disabling CNN/GRU shooting.
+
+### Evidence and limits
+
+- `scripts/validate_live_form_feedback.py`: all 600 sample JPEGs through CNN and GRU, feedback off/on. Full shooting states match; one pose score is available, two are withheld. This is an integration check, not an accuracy estimate.
+- `tests/test_live_form.py`: historical selection, left-hand normalisation, missing/sparse evidence, Stop, revised events and reference profile safety.
+- Notebook `notebooks/integration/recorded_pipeline_evaluation.ipynb`, cells **42–44**: tables, coverage chart and actual skeleton/ball examples; cell 43 is standalone after a kernel restart.
+- Both actual 1x and verified 0.5x browser replays withheld all three scores: the first accepted ball track started after hand separation, the second had one near-hand point, and the third lost selection. A visible skeleton does not establish sufficient ball/hand association. On-device Mac/iPhone and miniature-hoop coverage remain unverified. Keep feedback optional until that rehearsal succeeds.
+- The portable bundle includes existing frozen pose assets and the sample profile. Its dependency file matches the integration environment. Windows CPU extraction/startup is checked; macOS installation and MPS performance must still be checked on the Mac.

@@ -45,7 +45,7 @@ def main():
                     if frames%200==0:print(model,'pose',enabled,frames,'frames',flush=True)
                 cap.release();end=client.post('/api/live/stop',headers={'X-Session':token});end.raise_for_status()
                 final=end.json();assert final['pending']==0 and final['pose']['keypoints']==[]
-                finals.append({k:v for k,v in final.items() if k!='pose'})
+                finals.append({k:v for k,v in final.items() if k not in ['pose','feedback']})
                 reports.append(dict(model=model,pose_enabled=enabled,frames=frames,seconds=round(time.monotonic()-begin,2),
                     skeleton_frames=skeleton_frames,selected_frames=selected_frames,first_selection_lost_frame=first_lost,
                     counts=final['counts'],pending_after=final['pending'],samples=samples))

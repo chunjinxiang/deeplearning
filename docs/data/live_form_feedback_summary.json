@@ -1,0 +1,215 @@
+{
+  "same_frame_shooting_parity": true,
+  "weights_and_results_unchanged": true,
+  "device": "cuda",
+  "limitations": "Sequential JPEG API replay on Windows; not live camera accuracy or Mac performance. Selection is geometric, not person re-identification. Association is an estimate; feedback compares with disjoint provisional navy references, not correct technique.",
+  "runs": [
+    {
+      "model": "gru",
+      "pose_enabled": false,
+      "frames": 600,
+      "seconds": 9.55,
+      "counts": {
+        "made": 0,
+        "missed": 2,
+        "unknown": 1
+      },
+      "pending_after": 0,
+      "events": []
+    },
+    {
+      "model": "gru",
+      "pose_enabled": true,
+      "frames": 600,
+      "seconds": 15.61,
+      "counts": {
+        "made": 0,
+        "missed": 2,
+        "unknown": 1
+      },
+      "pending_after": 0,
+      "events": [
+        {
+          "status": "associated_estimate",
+          "selection_id": 1,
+          "release_seconds": 1.6666666666666667,
+          "contact_ticks": [
+            49,
+            50,
+            51
+          ],
+          "reason": "Selected-person release estimate supported by tracked ball near the shooting hand.",
+          "pose_reason": "",
+          "event_id": 1,
+          "start_seconds": 1.1333333333333333,
+          "shooter": "Practice sample: navy (provisional)",
+          "profile_id": "sample_navy_v1",
+          "eligible_reference": false,
+          "card": {
+            "distance": 33.42080307006836,
+            "relative_distance": 1.5648796099850069,
+            "score": 50.09685664541287,
+            "normalised_distance": 1.2380506756826237,
+            "score_norm": "spread",
+            "score_method": "calibrated",
+            "percentile_score": 0.0,
+            "phases": {
+              "load": 2.648915518067343,
+              "set": 39.52397896384496,
+              "release": 12.059171702388111,
+              "follow-through": 0.6218717371963238
+            },
+            "legs": 16.736678320080056,
+            "top": {
+              "phase": "set",
+              "joint": 7,
+              "name": "guide elbow",
+              "direction": "closer in",
+              "z": 7.853907819048682
+            },
+            "sentence": "Set: guide elbow closer in than your usual shots"
+          }
+        },
+        {
+          "status": "unmatched",
+          "reason": "Tracked ball was not observed near the selected shooting hand.",
+          "event_id": 3,
+          "start_seconds": 9.266666666666667,
+          "shooter": null,
+          "profile_id": "sample_navy_v1",
+          "eligible_reference": false,
+          "card": null
+        },
+        {
+          "status": "unmatched",
+          "reason": "No selected person with usable release evidence.",
+          "event_id": 5,
+          "start_seconds": 19.333333333333332,
+          "shooter": null,
+          "profile_id": "sample_navy_v1",
+          "eligible_reference": false,
+          "card": null
+        }
+      ]
+    },
+    {
+      "model": "cnn",
+      "pose_enabled": false,
+      "frames": 600,
+      "seconds": 9.83,
+      "counts": {
+        "made": 0,
+        "missed": 2,
+        "unknown": 1
+      },
+      "pending_after": 0,
+      "events": []
+    },
+    {
+      "model": "cnn",
+      "pose_enabled": true,
+      "frames": 600,
+      "seconds": 15.43,
+      "counts": {
+        "made": 0,
+        "missed": 2,
+        "unknown": 1
+      },
+      "pending_after": 0,
+      "events": [
+        {
+          "status": "associated_estimate",
+          "selection_id": 1,
+          "release_seconds": 1.6666666666666667,
+          "contact_ticks": [
+            49,
+            50,
+            51
+          ],
+          "reason": "Selected-person release estimate supported by tracked ball near the shooting hand.",
+          "pose_reason": "",
+          "event_id": 1,
+          "start_seconds": 1.1333333333333333,
+          "shooter": "Practice sample: navy (provisional)",
+          "profile_id": "sample_navy_v1",
+          "eligible_reference": false,
+          "card": {
+            "distance": 33.42080307006836,
+            "relative_distance": 1.5648796099850069,
+            "score": 50.09685664541287,
+            "normalised_distance": 1.2380506756826237,
+            "score_norm": "spread",
+            "score_method": "calibrated",
+            "percentile_score": 0.0,
+            "phases": {
+              "load": 2.648915518067343,
+              "set": 39.52397896384496,
+              "release": 12.059171702388111,
+              "follow-through": 0.6218717371963238
+            },
+            "legs": 16.736678320080056,
+            "top": {
+              "phase": "set",
+              "joint": 7,
+              "name": "guide elbow",
+              "direction": "closer in",
+              "z": 7.853907819048682
+            },
+            "sentence": "Set: guide elbow closer in than your usual shots"
+          }
+        },
+        {
+          "status": "unmatched",
+          "reason": "Tracked ball was not observed near the selected shooting hand.",
+          "event_id": 3,
+          "start_seconds": 9.266666666666667,
+          "shooter": null,
+          "profile_id": "sample_navy_v1",
+          "eligible_reference": false,
+          "card": null
+        },
+        {
+          "status": "unmatched",
+          "reason": "No selected person with usable release evidence.",
+          "event_id": 5,
+          "start_seconds": 19.333333333333332,
+          "shooter": null,
+          "profile_id": "sample_navy_v1",
+          "eligible_reference": false,
+          "card": null
+        }
+      ]
+    }
+  ],
+  "browser_checks": [
+    {
+      "playback": "1x",
+      "shooting": "2 missed / 1 unknown",
+      "scored_shots": 0,
+      "note": "Actual browser replay skipped frames: insufficient ball-to-hand evidence. Not the same-frame API test."
+    },
+    {
+      "playback": "0.5x (verified playback rate)",
+      "shooting": "2 missed / 1 unknown",
+      "scored_shots": 0,
+      "note": "First accepted ball position at tick 53, after the 1.70 s release estimate. Second shot has only one near-hand tick. Tracking lost before third."
+    }
+  ],
+  "checks": {
+    "unit_and_js_checks": 60,
+    "recorded_locations": 39,
+    "recorded_unmapped": 5
+  },
+  "portable_check": {
+    "package_sha256": "749dd44e6aa2e97b17b36a02a03924fccace7cc6432aa43a587fc53e20d5b293",
+    "files_verified": 192,
+    "cpu_result": {
+      "score": 49.24713274644187,
+      "cpu_form_and_both_shooting_models_load": true,
+      "live_only_boot": true
+    },
+    "mac_not_tested": true,
+    "root_cpu_score": 49.24713274644187,
+    "cuda_score": 50.09685664541287
+  }
+}
