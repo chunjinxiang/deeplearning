@@ -1,0 +1,2393 @@
+{
+  "schema_version": "courtvision.combined_recorded.v1",
+  "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+  "mode": "recorded_development_replay",
+  "fps": 30.00181774115366,
+  "records": [
+    {
+      "shot_id": "all_frames_001",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "missed",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 141,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_d4330937529d4ebe8fc5ecb21545198f:T1",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 50
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 36.21112938878097,
+        "feedback": "Set: head higher than your usual shots",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          -0.04016766694626804,
+          0.3338591359731245
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_002",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "made",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 421,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 330
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 55.421490150008026,
+        "feedback": "Set: head higher than your usual shots",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped",
+        "xy": [
+          0.8803142514499555,
+          0.27316531157548807
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_003",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "made",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 638,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+        "identity_basis": "user_confirmed",
+        "release_frame": 547
+      },
+      "pose": {
+        "status": "unavailable",
+        "model": "v1-upper",
+        "consistency_score": null,
+        "feedback": null,
+        "reason": "runner-up within 0.15 box heights",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "unavailable",
+        "xy": null,
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "release_ground_contact_or_mapping_unavailable",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_004",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "missed",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 785,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "red",
+        "track_id": "c_10b358b682604b2fb72dcab1a728beab:T1",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 695
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 96.74318064045687,
+        "feedback": "Set: close to your usual shots (largest difference: shooting-side knee further out than your usual shots)",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          -0.084189643625202,
+          0.27485391139396925
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_005",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "made",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 976,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 886
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 67.7127584922043,
+        "feedback": "Release: shooting hand closer in than your usual shots",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped",
+        "xy": [
+          0.920775423466325,
+          0.4010641646627866
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_006",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "made",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 1211,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_10b358b682604b2fb72dcab1a728beab:T2",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 1118
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 61.63091432243952,
+        "feedback": "Set: head higher than your usual shots",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped",
+        "xy": [
+          0.969810075260577,
+          0.5754844328780816
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_007",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "missed",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 1431,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T2",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 1342
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 88.01781933258515,
+        "feedback": "Set: close to your usual shots (largest difference: shooting hand closer in than your usual shots)",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped",
+        "xy": [
+          0.986476022881506,
+          0.8023947739758601
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "visually_reviewed_pre_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false,
+        "position_basis": "reviewed_pre_release_estimate",
+        "position_frame": 1330,
+        "evidence": {
+          "status": "recovered",
+          "reason": "visually_reviewed_pre_release_estimate",
+          "xy": [
+            0.986476022881506,
+            0.8023947739758601
+          ],
+          "mapping_status": "mapped",
+          "position_frame": 1330,
+          "seconds_before_release": 0.3999757649197213,
+          "identity_verified_frames": [
+            1330,
+            1342
+          ],
+          "measured_floor_contact": false,
+          "automatic_recovery": false,
+          "association": {
+            "status": "associated_estimate",
+            "reason": "unique_same_frame_box_with_adjacent_support",
+            "release_frame": 1342,
+            "shooter_track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T2",
+            "support": [
+              {
+                "frame": 1340,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T2",
+                "iou": 0.9093979125515157,
+                "margin": 0.9093979125515157
+              },
+              {
+                "frame": 1341,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T2",
+                "iou": 0.7215208390852869,
+                "margin": 0.7215208390852869
+              },
+              {
+                "frame": 1342,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T2",
+                "iou": 0.7379079881236513,
+                "margin": 0.7379079881236513
+              }
+            ],
+            "mapping_status": "unavailable",
+            "location_reason": "release_ground_contact_or_mapping_unavailable"
+          },
+          "release_frame": 1342,
+          "scope": {
+            "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+            "session_id": "s_6a1d96fdd3644601977ad274dc73bcd8",
+            "run_id": "r_608e9988b463445481717bb99d27ac80",
+            "calibration_id": "c_e4c33ad3e99542d49ac46c69224d65d5"
+          },
+          "review_id": "unmapped_batch_v1",
+          "position_reviewer": "assistant_visual_review"
+        }
+      }
+    },
+    {
+      "shot_id": "all_frames_008",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "missed",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 1681,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "red",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T1",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 1591
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 95.84690005416773,
+        "feedback": "Set: close to your usual shots (largest difference: shooting-side foot further out than your usual shots)",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          -0.08080685884148144,
+          0.2545029795474422
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_009",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "missed",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 1896,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T2",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 1807
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 86.12440664580383,
+        "feedback": "Set: close to your usual shots (largest difference: head higher than your usual shots)",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          1.0673635181040506,
+          0.7596030827162271
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_010",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "made",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 2064,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "red",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T3",
+        "identity_basis": "assistant_visual_review",
+        "release_frame": 1974,
+        "review_id": "unmapped_batch_v1"
+      },
+      "pose": {
+        "status": "unavailable",
+        "model": "v1-upper",
+        "consistency_score": null,
+        "feedback": null,
+        "reason": "runner-up within 0.15 box heights",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          -0.05570352782189545,
+          0.2439445953380909
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "visually_reviewed_pre_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false,
+        "position_basis": "reviewed_pre_release_estimate",
+        "position_frame": 1970,
+        "evidence": {
+          "status": "recovered",
+          "reason": "visually_reviewed_pre_release_estimate",
+          "xy": [
+            -0.05570352782189545,
+            0.2439445953380909
+          ],
+          "mapping_status": "mapped_extrapolated",
+          "position_frame": 1970,
+          "seconds_before_release": 0.13332525497324044,
+          "identity_verified_frames": [
+            1970,
+            1974
+          ],
+          "measured_floor_contact": false,
+          "automatic_recovery": false,
+          "association": {
+            "status": "associated_estimate",
+            "reason": "unique_same_frame_box_with_adjacent_support",
+            "release_frame": 1974,
+            "shooter_track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T3",
+            "support": [
+              {
+                "frame": 1972,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T3",
+                "iou": 0.8620188362136239,
+                "margin": 0.8620188362136239
+              },
+              {
+                "frame": 1973,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T3",
+                "iou": 0.842391964323156,
+                "margin": 0.842391964323156
+              },
+              {
+                "frame": 1974,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T3",
+                "iou": 0.8237814174498185,
+                "margin": 0.8237814174498185
+              }
+            ],
+            "mapping_status": "mapped_extrapolated",
+            "location_reason": "accepted_existing_release_estimate"
+          },
+          "release_frame": 1974,
+          "scope": {
+            "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+            "session_id": "s_6a1d96fdd3644601977ad274dc73bcd8",
+            "run_id": "r_608e9988b463445481717bb99d27ac80",
+            "calibration_id": "c_e4c33ad3e99542d49ac46c69224d65d5"
+          },
+          "review_id": "unmapped_batch_v1",
+          "position_reviewer": "assistant_visual_review"
+        }
+      }
+    },
+    {
+      "shot_id": "all_frames_011",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "made",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 2302,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T2",
+        "identity_basis": "assistant_visual_review",
+        "release_frame": 2212,
+        "review_id": "unmapped_batch_v1"
+      },
+      "pose": {
+        "status": "unavailable",
+        "model": "v1-upper",
+        "consistency_score": null,
+        "feedback": null,
+        "reason": "runner-up within 0.15 box heights",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          1.0906770286446459,
+          0.7842675704695309
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "visually_reviewed_pre_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false,
+        "position_basis": "reviewed_pre_release_estimate",
+        "position_frame": 2210,
+        "evidence": {
+          "status": "recovered",
+          "reason": "visually_reviewed_pre_release_estimate",
+          "xy": [
+            1.0906770286446459,
+            0.7842675704695309
+          ],
+          "mapping_status": "mapped_extrapolated",
+          "position_frame": 2210,
+          "seconds_before_release": 0.06666262748662022,
+          "identity_verified_frames": [
+            2210,
+            2212
+          ],
+          "measured_floor_contact": false,
+          "automatic_recovery": false,
+          "association": {
+            "status": "associated_estimate",
+            "reason": "unique_same_frame_box_with_adjacent_support",
+            "release_frame": 2212,
+            "shooter_track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T2",
+            "support": [
+              {
+                "frame": 2210,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T2",
+                "iou": 0.8627743790530658,
+                "margin": 0.8627743790530658
+              },
+              {
+                "frame": 2211,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T2",
+                "iou": 0.8626570672681778,
+                "margin": 0.8626570672681778
+              },
+              {
+                "frame": 2212,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T2",
+                "iou": 0.788701916411674,
+                "margin": 0.788701916411674
+              }
+            ],
+            "mapping_status": "mapped_extrapolated",
+            "location_reason": "accepted_existing_release_estimate"
+          },
+          "release_frame": 2212,
+          "scope": {
+            "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+            "session_id": "s_6a1d96fdd3644601977ad274dc73bcd8",
+            "run_id": "r_608e9988b463445481717bb99d27ac80",
+            "calibration_id": "c_e4c33ad3e99542d49ac46c69224d65d5"
+          },
+          "review_id": "unmapped_batch_v1",
+          "position_reviewer": "assistant_visual_review"
+        }
+      }
+    },
+    {
+      "shot_id": "all_frames_012",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "made",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 2508,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T2",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 2416
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 69.22382826319249,
+        "feedback": "Follow-through: head higher than your usual shots",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          1.1098035671925817,
+          0.9907121618988548
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "visually_reviewed_pre_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false,
+        "position_basis": "reviewed_pre_release_estimate",
+        "position_frame": 2414,
+        "evidence": {
+          "status": "recovered",
+          "reason": "visually_reviewed_pre_release_estimate",
+          "xy": [
+            1.1098035671925817,
+            0.9907121618988548
+          ],
+          "mapping_status": "mapped_extrapolated",
+          "position_frame": 2414,
+          "seconds_before_release": 0.06666262748662022,
+          "identity_verified_frames": [
+            2414,
+            2416
+          ],
+          "measured_floor_contact": false,
+          "automatic_recovery": false,
+          "association": {
+            "status": "associated_estimate",
+            "reason": "unique_same_frame_box_with_adjacent_support",
+            "release_frame": 2416,
+            "shooter_track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T2",
+            "support": [
+              {
+                "frame": 2414,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T2",
+                "iou": 0.9296543562960834,
+                "margin": 0.9296543562960834
+              },
+              {
+                "frame": 2415,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T2",
+                "iou": 0.9228605559471739,
+                "margin": 0.9228605559471739
+              },
+              {
+                "frame": 2416,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T2",
+                "iou": 0.8626820480382931,
+                "margin": 0.8626820480382931
+              }
+            ],
+            "mapping_status": "unavailable",
+            "location_reason": "release_ground_contact_or_mapping_unavailable"
+          },
+          "release_frame": 2416,
+          "scope": {
+            "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+            "session_id": "s_6a1d96fdd3644601977ad274dc73bcd8",
+            "run_id": "r_608e9988b463445481717bb99d27ac80",
+            "calibration_id": "c_e4c33ad3e99542d49ac46c69224d65d5"
+          },
+          "review_id": "unmapped_batch_v1",
+          "position_reviewer": "assistant_visual_review"
+        }
+      }
+    },
+    {
+      "shot_id": "all_frames_013",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "made",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 2697,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T2",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 2607
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 59.733072205812704,
+        "feedback": "Set: shooting shoulder lower than your usual shots",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          0.4765364834649687,
+          1.0351631277570728
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "visually_reviewed_pre_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false,
+        "position_basis": "reviewed_pre_release_estimate",
+        "position_frame": 2600,
+        "evidence": {
+          "status": "recovered",
+          "reason": "visually_reviewed_pre_release_estimate",
+          "xy": [
+            0.4765364834649687,
+            1.0351631277570728
+          ],
+          "mapping_status": "mapped_extrapolated",
+          "position_frame": 2600,
+          "seconds_before_release": 0.23331919620317076,
+          "identity_verified_frames": [
+            2600,
+            2607
+          ],
+          "measured_floor_contact": false,
+          "automatic_recovery": false,
+          "association": {
+            "status": "associated_estimate",
+            "reason": "unique_same_frame_box_with_adjacent_support",
+            "release_frame": 2607,
+            "shooter_track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T2",
+            "support": [
+              {
+                "frame": 2605,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T2",
+                "iou": 0.8885819144873744,
+                "margin": 0.8885819144873744
+              },
+              {
+                "frame": 2606,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T2",
+                "iou": 0.7711485436537712,
+                "margin": 0.7711485436537712
+              },
+              {
+                "frame": 2607,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T2",
+                "iou": 0.9126888717486737,
+                "margin": 0.9126888717486737
+              }
+            ],
+            "mapping_status": "unavailable",
+            "location_reason": "release_ground_contact_or_mapping_unavailable"
+          },
+          "release_frame": 2607,
+          "scope": {
+            "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+            "session_id": "s_6a1d96fdd3644601977ad274dc73bcd8",
+            "run_id": "r_608e9988b463445481717bb99d27ac80",
+            "calibration_id": "c_e4c33ad3e99542d49ac46c69224d65d5"
+          },
+          "review_id": "unmapped_batch_v1",
+          "position_reviewer": "assistant_visual_review"
+        }
+      }
+    },
+    {
+      "shot_id": "all_frames_014",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "missed",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 2883,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T2",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 2795
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 92.61792091364123,
+        "feedback": "Release: close to your usual shots (largest difference: head closer in than your usual shots)",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped",
+        "xy": [
+          0.001152747517252778,
+          0.9777342353709773
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_015",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "missed",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 3071,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "red",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T3",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 2981
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 91.54562310133502,
+        "feedback": "Release: close to your usual shots (largest difference: head further out than your usual shots)",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          -0.09683873050744136,
+          0.24772191666546844
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_016",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "missed",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 3264,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T2",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 3176
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 82.57937372183187,
+        "feedback": "Release: head further out than your usual shots",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          -0.015091832117778682,
+          0.9707611482382598
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_017",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "missed",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 3451,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "red",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T3",
+        "identity_basis": "assistant_visual_review",
+        "release_frame": 3357,
+        "review_id": "unmapped_batch_v1"
+      },
+      "pose": {
+        "status": "unavailable",
+        "model": "v1-upper",
+        "consistency_score": null,
+        "feedback": null,
+        "reason": "runner-up within 0.15 box heights",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          -0.0737038074954827,
+          0.2741547488416293
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "visually_reviewed_pre_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false,
+        "position_basis": "reviewed_pre_release_estimate",
+        "position_frame": 3354,
+        "evidence": {
+          "status": "recovered",
+          "reason": "visually_reviewed_pre_release_estimate",
+          "xy": [
+            -0.0737038074954827,
+            0.2741547488416293
+          ],
+          "mapping_status": "mapped_extrapolated",
+          "position_frame": 3354,
+          "seconds_before_release": 0.09999394122993033,
+          "identity_verified_frames": [
+            3354,
+            3357
+          ],
+          "measured_floor_contact": false,
+          "automatic_recovery": false,
+          "association": {
+            "status": "associated_estimate",
+            "reason": "unique_same_frame_box_with_adjacent_support",
+            "release_frame": 3357,
+            "shooter_track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T3",
+            "support": [
+              {
+                "frame": 3355,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T3",
+                "iou": 0.8300732883383495,
+                "margin": 0.8300732883383495
+              },
+              {
+                "frame": 3356,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T3",
+                "iou": 0.814923507695893,
+                "margin": 0.814923507695893
+              },
+              {
+                "frame": 3357,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T3",
+                "iou": 0.8305708686191519,
+                "margin": 0.8305708686191519
+              }
+            ],
+            "mapping_status": "mapped_extrapolated",
+            "location_reason": "accepted_existing_release_estimate"
+          },
+          "release_frame": 3357,
+          "scope": {
+            "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+            "session_id": "s_6a1d96fdd3644601977ad274dc73bcd8",
+            "run_id": "r_608e9988b463445481717bb99d27ac80",
+            "calibration_id": "c_e4c33ad3e99542d49ac46c69224d65d5"
+          },
+          "review_id": "unmapped_batch_v1",
+          "position_reviewer": "assistant_visual_review"
+        }
+      }
+    },
+    {
+      "shot_id": "all_frames_018",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "missed",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 3650,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T2",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 3554
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 91.87632750280397,
+        "feedback": "Release: close to your usual shots (largest difference: guide-side foot further out than your usual shots)",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped",
+        "xy": [
+          -0.014347152231458726,
+          0.9716734640089735
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_019",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "missed",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 3866,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "red",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T3",
+        "identity_basis": "assistant_visual_review",
+        "release_frame": 3777,
+        "review_id": "unmapped_batch_v1"
+      },
+      "pose": {
+        "status": "unavailable",
+        "model": "v1-upper",
+        "consistency_score": null,
+        "feedback": null,
+        "reason": "runner-up within 0.15 box heights",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          -0.06130396023288883,
+          0.28485371388400554
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "visually_reviewed_pre_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false,
+        "position_basis": "reviewed_pre_release_estimate",
+        "position_frame": 3774,
+        "evidence": {
+          "status": "recovered",
+          "reason": "visually_reviewed_pre_release_estimate",
+          "xy": [
+            -0.06130396023288883,
+            0.28485371388400554
+          ],
+          "mapping_status": "mapped_extrapolated",
+          "position_frame": 3774,
+          "seconds_before_release": 0.09999394122993033,
+          "identity_verified_frames": [
+            3774,
+            3777
+          ],
+          "measured_floor_contact": false,
+          "automatic_recovery": false,
+          "association": {
+            "status": "associated_estimate",
+            "reason": "unique_same_frame_box_with_adjacent_support",
+            "release_frame": 3777,
+            "shooter_track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T3",
+            "support": [
+              {
+                "frame": 3775,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T3",
+                "iou": 0.9145071693120472,
+                "margin": 0.9145071693120472
+              },
+              {
+                "frame": 3776,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T3",
+                "iou": 0.9711307442075802,
+                "margin": 0.9711307442075802
+              },
+              {
+                "frame": 3777,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T3",
+                "iou": 0.9204902791785179,
+                "margin": 0.9204902791785179
+              }
+            ],
+            "mapping_status": "mapped_extrapolated",
+            "location_reason": "accepted_existing_release_estimate"
+          },
+          "release_frame": 3777,
+          "scope": {
+            "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+            "session_id": "s_6a1d96fdd3644601977ad274dc73bcd8",
+            "run_id": "r_608e9988b463445481717bb99d27ac80",
+            "calibration_id": "c_e4c33ad3e99542d49ac46c69224d65d5"
+          },
+          "review_id": "unmapped_batch_v1",
+          "position_reviewer": "assistant_visual_review"
+        }
+      }
+    },
+    {
+      "shot_id": "all_frames_020",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "missed",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 4079,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T6",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 3991
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 86.28425556915816,
+        "feedback": "Set: close to your usual shots (largest difference: shooting-side foot further out than your usual shots)",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          -0.028559022076758676,
+          0.9648073119352332
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_021",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "made",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 4384,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "red",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T3",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 4294
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 95.92631081084124,
+        "feedback": "Release: close to your usual shots (largest difference: guide-side knee further out than your usual shots)",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          -0.0799612137886084,
+          0.27544068949221906
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_022",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "made",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 4616,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T6",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 4527
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 83.76077824767398,
+        "feedback": "Load: guide elbow lower than your usual shots",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          -0.030425563539451653,
+          0.9553043298056487
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_023",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "made",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 4813,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "red",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T7",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 4725
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 93.53015414801393,
+        "feedback": "Follow-through: close to your usual shots (largest difference: head lower than your usual shots)",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          -0.06029649660805914,
+          0.2646255952343844
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_024",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "missed",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 4949,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "red",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T8",
+        "identity_basis": "assistant_visual_review",
+        "release_frame": 4863,
+        "review_id": "unmapped_batch_v1"
+      },
+      "pose": {
+        "status": "unavailable",
+        "model": "v1-upper",
+        "consistency_score": null,
+        "feedback": null,
+        "reason": "runner-up within 0.15 box heights",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "unavailable",
+        "xy": null,
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "pose_release_or_shooter_unavailable",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_025",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "made",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 5183,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T9",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 5094
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 77.43102285876047,
+        "feedback": "Set: close to your usual shots (largest difference: head further out than your usual shots)",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          -0.02551518298911818,
+          0.9641514962932762
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_026",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "missed",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 5360,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T9",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 5271
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 46.86534225752408,
+        "feedback": "Set: head higher than your usual shots",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          -0.05845717200576371,
+          0.7545889366083913
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_027",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "missed",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 5540,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T9",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 5452
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 36.97461314571012,
+        "feedback": "Set: head closer in than your usual shots",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          -0.080663529395092,
+          0.5930366669322951
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_028",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "missed",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 5752,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "red",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T11",
+        "identity_basis": "user_confirmed",
+        "release_frame": 5674,
+        "review_id": "unmapped_batch_v1"
+      },
+      "pose": {
+        "status": "unavailable",
+        "model": "v1-upper",
+        "consistency_score": null,
+        "feedback": null,
+        "reason": "reviewed_player_identity_missing",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "unavailable"
+      },
+      "court": {
+        "status": "unavailable",
+        "xy": null,
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "pose_release_or_shooter_unavailable",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_029",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "missed",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 5967,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T19",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 5878
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 43.58627560029014,
+        "feedback": "Set: head closer in than your usual shots",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          -0.08682278373284937,
+          0.586080291927414
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_030",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "made",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 6200,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "red",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T22",
+        "identity_basis": "assistant_visual_review",
+        "release_frame": 6122,
+        "review_id": "unmapped_batch_v1"
+      },
+      "pose": {
+        "status": "unavailable",
+        "model": "v1-upper",
+        "consistency_score": null,
+        "feedback": null,
+        "reason": "runner-up within 0.15 box heights",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped",
+        "xy": [
+          0.9166737593032236,
+          0.461155054961289
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "visually_reviewed_pre_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false,
+        "position_basis": "reviewed_pre_release_estimate",
+        "position_frame": 6119,
+        "evidence": {
+          "status": "recovered",
+          "reason": "visually_reviewed_pre_release_estimate",
+          "xy": [
+            0.9166737593032236,
+            0.461155054961289
+          ],
+          "mapping_status": "mapped",
+          "position_frame": 6119,
+          "seconds_before_release": 0.09999394122993033,
+          "identity_verified_frames": [
+            6119,
+            6122
+          ],
+          "measured_floor_contact": false,
+          "automatic_recovery": false,
+          "association": {
+            "status": "associated_estimate",
+            "reason": "unique_same_frame_box_with_adjacent_support",
+            "release_frame": 6122,
+            "shooter_track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T22",
+            "support": [
+              {
+                "frame": 6120,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T22",
+                "iou": 0.8903301340439159,
+                "margin": 0.8903301340439159
+              },
+              {
+                "frame": 6121,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T22",
+                "iou": 0.8717572602973129,
+                "margin": 0.8536242013784945
+              },
+              {
+                "frame": 6122,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T22",
+                "iou": 0.8725795102228209,
+                "margin": 0.8668984695501738
+              }
+            ],
+            "mapping_status": "mapped",
+            "location_reason": "accepted_existing_release_estimate"
+          },
+          "release_frame": 6122,
+          "scope": {
+            "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+            "session_id": "s_6a1d96fdd3644601977ad274dc73bcd8",
+            "run_id": "r_608e9988b463445481717bb99d27ac80",
+            "calibration_id": "c_e4c33ad3e99542d49ac46c69224d65d5"
+          },
+          "review_id": "unmapped_batch_v1",
+          "position_reviewer": "assistant_visual_review"
+        }
+      }
+    },
+    {
+      "shot_id": "all_frames_031",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "made",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 6429,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T24",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 6340
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 51.00822604313855,
+        "feedback": "Set: head closer in than your usual shots",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          -0.06854342407768763,
+          0.5949344731117684
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_032",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "missed",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 6667,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T24",
+        "identity_basis": "assistant_visual_review",
+        "release_frame": 6578,
+        "review_id": "unmapped_batch_v1"
+      },
+      "pose": {
+        "status": "unavailable",
+        "model": "v1-upper",
+        "consistency_score": null,
+        "feedback": null,
+        "reason": "runner-up within 0.15 box heights",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          -0.08984513118002364,
+          0.4191878614180527
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "visually_reviewed_pre_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false,
+        "position_basis": "reviewed_pre_release_estimate",
+        "position_frame": 6575,
+        "evidence": {
+          "status": "recovered",
+          "reason": "visually_reviewed_pre_release_estimate",
+          "xy": [
+            -0.08984513118002364,
+            0.4191878614180527
+          ],
+          "mapping_status": "mapped_extrapolated",
+          "position_frame": 6575,
+          "seconds_before_release": 0.09999394122993033,
+          "identity_verified_frames": [
+            6575,
+            6578
+          ],
+          "measured_floor_contact": false,
+          "automatic_recovery": false,
+          "association": {
+            "status": "associated_estimate",
+            "reason": "unique_same_frame_box_with_adjacent_support",
+            "release_frame": 6578,
+            "shooter_track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T24",
+            "support": [
+              {
+                "frame": 6576,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T24",
+                "iou": 0.8896342454771493,
+                "margin": 0.8896342454771493
+              },
+              {
+                "frame": 6577,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T24",
+                "iou": 0.9058944993480944,
+                "margin": 0.9058944993480944
+              },
+              {
+                "frame": 6578,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T24",
+                "iou": 0.8556088494038642,
+                "margin": 0.8556088494038642
+              }
+            ],
+            "mapping_status": "mapped_extrapolated",
+            "location_reason": "accepted_existing_release_estimate"
+          },
+          "release_frame": 6578,
+          "scope": {
+            "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+            "session_id": "s_6a1d96fdd3644601977ad274dc73bcd8",
+            "run_id": "r_608e9988b463445481717bb99d27ac80",
+            "calibration_id": "c_e4c33ad3e99542d49ac46c69224d65d5"
+          },
+          "review_id": "unmapped_batch_v1",
+          "position_reviewer": "assistant_visual_review"
+        }
+      }
+    },
+    {
+      "shot_id": "all_frames_033",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "made",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 6875,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T24",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 6779
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 32.929625779361,
+        "feedback": "Set: head higher than your usual shots",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          -0.07308072241041315,
+          0.27364620232214665
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_034",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "missed",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 7025,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "red",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T26",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 6945
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 71.52922754662426,
+        "feedback": "Load: shooting elbow higher than your usual shots",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped",
+        "xy": [
+          0.9478815925376024,
+          0.4292826797912216
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_035",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "made",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 7211,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T24",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 7116
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 39.30785275716219,
+        "feedback": "Set: head higher than your usual shots",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          -0.07941856271257672,
+          0.2988658440756818
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_036",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "missed",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 7533,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T24",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 7444
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 47.64234304103855,
+        "feedback": "Set: head further out than your usual shots",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "unavailable",
+        "xy": null,
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "release_ground_contact_or_mapping_unavailable",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_037",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "made",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 7806,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "red",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T32",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 7717
+      },
+      "pose": {
+        "status": "unavailable",
+        "model": "v1-upper",
+        "consistency_score": null,
+        "feedback": null,
+        "reason": "27% of window frames incomplete",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped",
+        "xy": [
+          0.9314644328845217,
+          0.43221817098272264
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "valid_release_despite_incomplete_form_window",
+        "units": "unitless",
+        "physical_dimensions_verified": false,
+        "position_basis": "release_with_incomplete_form_window",
+        "position_frame": 7717,
+        "evidence": {
+          "status": "recovered",
+          "reason": "valid_release_despite_incomplete_form_window",
+          "xy": [
+            0.9314644328845217,
+            0.43221817098272264
+          ],
+          "mapping_status": "mapped",
+          "association": {
+            "status": "associated_estimate",
+            "reason": "unique_same_frame_box_with_adjacent_support",
+            "release_frame": 7717,
+            "shooter_track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T32",
+            "support": [
+              {
+                "frame": 7716,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T32",
+                "iou": 0.7844550990985972,
+                "margin": 0.2782133509812301
+              },
+              {
+                "frame": 7717,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T32",
+                "iou": 0.6769029727460857,
+                "margin": 0.5549408530413521
+              }
+            ],
+            "mapping_status": "mapped",
+            "location_reason": "accepted_existing_release_estimate"
+          },
+          "position_frame": 7717,
+          "scope": {
+            "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+            "session_id": "s_6a1d96fdd3644601977ad274dc73bcd8",
+            "run_id": "r_608e9988b463445481717bb99d27ac80",
+            "calibration_id": "c_e4c33ad3e99542d49ac46c69224d65d5"
+          },
+          "pose_status_preserved": true,
+          "measured_floor_contact": false
+        }
+      }
+    },
+    {
+      "shot_id": "all_frames_038",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "missed",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 7996,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "red",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T32",
+        "identity_basis": "assistant_visual_review",
+        "release_frame": 7918,
+        "review_id": "unmapped_batch_v1"
+      },
+      "pose": {
+        "status": "unavailable",
+        "model": "v1-upper",
+        "consistency_score": null,
+        "feedback": null,
+        "reason": "runner-up within 0.15 box heights",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped",
+        "xy": [
+          0.9880343445848894,
+          0.6226562979038156
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "visually_reviewed_pre_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false,
+        "position_basis": "reviewed_pre_release_estimate",
+        "position_frame": 7915,
+        "evidence": {
+          "status": "recovered",
+          "reason": "visually_reviewed_pre_release_estimate",
+          "xy": [
+            0.9880343445848894,
+            0.6226562979038156
+          ],
+          "mapping_status": "mapped",
+          "position_frame": 7915,
+          "seconds_before_release": 0.09999394122993033,
+          "identity_verified_frames": [
+            7915,
+            7918
+          ],
+          "measured_floor_contact": false,
+          "automatic_recovery": false,
+          "association": {
+            "status": "associated_estimate",
+            "reason": "unique_same_frame_box_with_adjacent_support",
+            "release_frame": 7918,
+            "shooter_track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T32",
+            "support": [
+              {
+                "frame": 7916,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T32",
+                "iou": 0.9531600652002191,
+                "margin": 0.9531600652002191
+              },
+              {
+                "frame": 7917,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T32",
+                "iou": 0.9028096969940409,
+                "margin": 0.9028096969940409
+              },
+              {
+                "frame": 7918,
+                "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T32",
+                "iou": 0.9165636698654043,
+                "margin": 0.9165636698654043
+              }
+            ],
+            "mapping_status": "mapped",
+            "location_reason": "accepted_existing_release_estimate"
+          },
+          "release_frame": 7918,
+          "scope": {
+            "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+            "session_id": "s_6a1d96fdd3644601977ad274dc73bcd8",
+            "run_id": "r_608e9988b463445481717bb99d27ac80",
+            "calibration_id": "c_e4c33ad3e99542d49ac46c69224d65d5"
+          },
+          "review_id": "unmapped_batch_v1",
+          "position_reviewer": "assistant_visual_review"
+        }
+      }
+    },
+    {
+      "shot_id": "all_frames_039",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "made",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 8262,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T35",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 8162
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 52.83029749145145,
+        "feedback": "Set: head further out than your usual shots",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          0.8037360721153991,
+          1.7853538695530466
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_040",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "missed",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 8451,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "unassociated",
+        "player": "red",
+        "track_id": null,
+        "identity_basis": "user_confirmed",
+        "release_frame": 8370,
+        "review_id": "unmapped_batch_v1"
+      },
+      "pose": {
+        "status": "unavailable",
+        "model": "v1-upper",
+        "consistency_score": null,
+        "feedback": null,
+        "reason": "reviewed_player_identity_missing",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "unavailable"
+      },
+      "court": {
+        "status": "unavailable",
+        "xy": null,
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "pose_release_or_shooter_unavailable",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_041",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "missed",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 8692,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_e4c33ad3e99542d49ac46c69224d65d5:T39",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 8602
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 40.2827770876853,
+        "feedback": "Set: head further out than your usual shots",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          0.7920336736740714,
+          1.7882632990475662
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_042",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "made",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 9290,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "red",
+        "track_id": "c_50611449cb97459a97d1485827b45efe:T1",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 9208
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 89.96955827989807,
+        "feedback": "Set: close to your usual shots (largest difference: guide hand further out than your usual shots)",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          -0.04927413416841027,
+          0.48268161426322265
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_043",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "missed",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 9475,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "red",
+        "track_id": "c_50611449cb97459a97d1485827b45efe:T3",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 9397
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 84.78336537857692,
+        "feedback": "Release: shooting-side hip closer in than your usual shots",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          -0.07648344876489833,
+          0.6760588250485782
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "accepted_existing_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false
+      }
+    },
+    {
+      "shot_id": "all_frames_044",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "shooting": {
+        "outcome": "missed",
+        "model": "combined_gru_17_29_43_v1",
+        "decision_frame": 9791,
+        "reason": "learned_GRU",
+        "probabilities_calibrated": false
+      },
+      "shooter": {
+        "status": "associated_estimate",
+        "player": "navy",
+        "track_id": "c_50611449cb97459a97d1485827b45efe:T12",
+        "identity_basis": "annotation_assisted",
+        "release_frame": 9702
+      },
+      "pose": {
+        "status": "scored_provisional_profile",
+        "model": "v1-upper",
+        "consistency_score": 45.54016765964407,
+        "feedback": "Set: head lower than your usual shots",
+        "reason": "",
+        "interpretation": "Consistency with provisional reference shots; not correctness or made probability.",
+        "identity_basis": "annotation_assisted"
+      },
+      "court": {
+        "status": "mapped_extrapolated",
+        "xy": [
+          0.5301022698524747,
+          1.4509252239172465
+        ],
+        "coordinate_system": "local_paint_unit_v1",
+        "reason": "recent_stable_pre_release_estimate",
+        "units": "unitless",
+        "physical_dimensions_verified": false,
+        "position_basis": "pre_release_stable_estimate",
+        "position_frame": 9697,
+        "evidence": {
+          "reason": "recent_stable_pre_release_estimate",
+          "position_frame": 9697,
+          "release_frame": 9702,
+          "seconds_before_release": 0.16665656871655055,
+          "stable_frames": [
+            9694,
+            9695,
+            9696,
+            9697,
+            9698,
+            9699
+          ],
+          "identity_verified_frames": [
+            9694,
+            9702
+          ],
+          "footpoint_span_body_heights": 0.0308836710603365,
+          "local_span": 0.04220597560176999,
+          "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+          "session_id": "s_b3ad866f0bdb40e3898e63a9781b9478",
+          "run_id": "r_084fc7738de74797b56571d4b44f0058",
+          "calibration_id": "c_50611449cb97459a97d1485827b45efe",
+          "track_id": "c_50611449cb97459a97d1485827b45efe:T12",
+          "measured_floor_contact": false,
+          "release_observation_replaced": false
+        }
+      }
+    }
+  ],
+  "summary": {
+    "attempts": 44,
+    "made": 19,
+    "missed": 25,
+    "unknown": 0,
+    "shooters_matched": 43,
+    "pose_feedback_available": 32,
+    "court_locations_available": 39
+  },
+  "limitations": [
+    "All 44 attempts checked; unavailable results remain withheld. Coverage is not accuracy.",
+    "Original first-six results and all shooting predictions are preserved.",
+    "Player/hand labels are annotation-assisted; two player labels are missing.",
+    "Provisional form references exclude the query itself; scores do not measure correctness.",
+    "Pose feedback remains separate from the GRU outcome; no new fusion or training.",
+    "Unitless paint coordinates are estimates, not metres or two/three-point labels.",
+    "The existing confirmed calibration begins at frame 300; the earlier unmapped gap remains.",
+    "Cached player detections are absent at frame 8253; the backend records that absence explicitly.",
+    "Manual restart at frame 9120 uses user-selected, visually reviewed paint corners; not automatic recovery.",
+    "Frames 9004-9119 remain without accepted court registration. Earlier shot results were not recomputed.",
+    "Restart ended at frame 9791: completed.",
+    "Court track IDs belong to their own run; a restart does not establish cross-run person identity.",
+    "Missing release-contact locations may use a stable estimate from the preceding half-second; labelled separately.",
+    "Pre-release estimates are bbox-based, not measured take-off points or verified floor contact.",
+    "The original release observations and all previously accepted locations remain unchanged.",
+    "An incomplete form window need not block a valid release identity/location. Pose feedback remains unavailable; release matching is annotation-assisted and floor contact is not measured.",
+    "Batch additions are assistant-visual-review-assisted pre-release estimates, not automatic or live model improvements.",
+    "Justin confirmed red-shirted identity for shots 28 and 40; this does not confirm exact release timing or floor contact.",
+    "Visual position review is separate from the automatic six-frame stability gate. Backend accepted-position, scope and continuous identity checks remain required.",
+    "All previous locations, pose records, shooting outcomes and trained weights are preserved."
+  ],
+  "court_run_scopes": {
+    "all_frames_042": {
+      "session_id": "s_b3ad866f0bdb40e3898e63a9781b9478",
+      "run_id": "r_084fc7738de74797b56571d4b44f0058",
+      "calibration": "integration/calibration_practice_restart_v2.json"
+    },
+    "all_frames_043": {
+      "session_id": "s_b3ad866f0bdb40e3898e63a9781b9478",
+      "run_id": "r_084fc7738de74797b56571d4b44f0058",
+      "calibration": "integration/calibration_practice_restart_v2.json"
+    },
+    "all_frames_044": {
+      "session_id": "s_b3ad866f0bdb40e3898e63a9781b9478",
+      "run_id": "r_084fc7738de74797b56571d4b44f0058",
+      "calibration": "integration/calibration_practice_restart_v2.json"
+    }
+  },
+  "version": "unmapped_batch_review_v1",
+  "input_sha256": {
+    "integration/results/combined_recorded_v5.json": "b20cad7b04dac5323cdb685592bfe52d63e459a54d49a051ee1001aa1ca2abf1",
+    "outputs/integration_full_recorded_v1/pose_selection.json": "8765182a3ba89e7175880a9f734d3a43df0ebec9d7cf08b587b78c3bdcaedd35",
+    "outputs/integration_full_recorded_v1/court/report.json": "3a6ec6ebb63a77fcafd9476cbecb47a762a8eba1430ecdd5dd3bd471298baba5",
+    "outputs/live_development_replay_v1/protocol.json": "bc30463037893766a50205fb679b4aa26a67a826182983d5a37e15d6fc8be75b",
+    "outputs/live_development_replay_v1/all_frames_events.json": "2138e5e911c6bf75fe7d7f52b7b4c714dd523163bb5279bebb72ff6e2d6ff302",
+    "integration/reviews/shot_003_identity_v1.json": "bdbb7405f4dc1d7ee259d029d60a060fd270d74d76e352ec8b5d17ead68a65c0",
+    "outputs/integration_full_recorded_v1/court/backend/sessions/s_6a1d96fdd3644601977ad274dc73bcd8/runs/r_608e9988b463445481717bb99d27ac80/frames.jsonl": "e3866f7c135ebc5e3b9a22aad59b693b78b8383f08b9a2d327a2b02888a3c74f",
+    "outputs/integration_court_release_restart_v1/backend/sessions/s_59ebd92f34a344eda7ca1e5bc59092fb/runs/r_d9b1ac241a504b05aaa92edcd7078d8f/frames.jsonl": "5081cca780807059c3e7c6db7b76f6b2fb470918a0b64c0a69d08f9c6d930bc2",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_003.npz": "f023b4ff203d836cb30ea4e8f8746dcea37a258c4aaf664221ddd19f9762b619",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_007.npz": "0d6d496a47d64b80340270e491fbb1721c67593fa94c4c893ac4c2c639763e1f",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_010.npz": "c15f75922444958475bd5b4a615efcc2716ab89d5467a1f4312d72eda21fbee8",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_011.npz": "dc62cb291f6391238632f47fcfc3d183b20ae95c33b8e732ee885b775beea313",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_012.npz": "21fcd6c35a8baf201fecc4c6290f579123885d0860f62ddb7625a317e82210b1",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_013.npz": "ab8a4ede4f24715b1af21c00beb355a265ee28be36e5b3cec13742c3d5e0fbec",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_017.npz": "dedd297637bafdc35be957a300c8a16bfa07cd42fb8e7e4a3d4ed93384cd4dc1",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_019.npz": "459b46dd4887f6cb269aba8a3d534aa783ed9a0591ead8677931d134168ba7de",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_024.npz": "18d9b296f04cf697c6f156561a80b67ffd2a5ed27fc40db83b0f338773ff854f",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_028.npz": "8f17ef15c1fe1cae3ee771e887395ef77083817a2b04c08ec3fae590dede63ad",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_030.npz": "eeb301dcde479ea5b91cacee503e1408d50d84ba7929bd8a1f7058a2b77063ec",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_032.npz": "76a1e83620552584fec8541e17c4e340bf0a202226532db5d8ac017e270ed68a",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_036.npz": "d70040b70d7f1eac9862b6b88bddd3e630259bc6bfe71afb21c52098e2ac3be6",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_038.npz": "58e17e6c7f1fdac83b95196d266776d75af5907a61d57753780f8eeee15e2c3a",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_040.npz": "7e8afe8f41f121c2fdc0614af3a1565bd3720e7bf64e1c0c2c36bc0bef6fbcc9",
+    "integration/reviews/unmapped_batch_v1.json": "091fbd029e47625016d69f096ddfa6d07bb47dc9d495c1c43e5684489ca11e98"
+  },
+  "position_policy": {
+    "max_age_seconds": 0.5,
+    "stable_seconds": 0.17,
+    "max_footpoint_span_body_heights": 0.04,
+    "max_local_span": 0.05
+  },
+  "coverage_breakdown": {
+    "previous_locations_preserved": 29,
+    "added_visual_review_locations": 10,
+    "automatic_locations_added": 0,
+    "remaining_unmapped": 5
+  }
+}

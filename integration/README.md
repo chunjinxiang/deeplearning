@@ -289,7 +289,7 @@ The adapter copies an accepted middle observation; it does not interpolate a
 landing or overwrite the backend's suppressed release observation.
 
 Only **shot 44** passes: frame **9697**, **0.17 seconds before release**, local
-coordinates **(0.530, 1.451)**, extrapolated beyond the calibrated paint. The active
+coordinates **(0.530, 1.451)**, extrapolated beyond the calibrated paint. The preserved
 `results/combined_recorded_v4.json` therefore has **28 locations**, leaving 16
 withheld. The 27 existing locations, all 44 shooting outcomes, pose feedback,
 shooter matches, teammate runtimes and model weights are unchanged.
@@ -306,3 +306,60 @@ counts, source images, a footpoint trace, an audit table and the app screenshot.
 Cell 21's original evidence is retained. Checks: 201 Python tests (200 passed,
 one optional-data skip), with explicit continuity, identity, causality and
 preservation tests in `tests/test_pre_release_location.py`.
+
+## Independent release eligibility for incomplete form windows
+
+`python -m integration.location_without_form` creates the preserved v5 milestone snapshot.
+The previous adapter blocked court matching whenever form feedback was unavailable.
+A narrow exception now accepts saved release evidence when the only pose failure
+is an incomplete longer form window. Extraction must still be unambiguous and
+valid, with an annotation-assisted identity and an observed, unchanged release
+box. The original release matcher, reliable adjacent track requirement, registration
+scope and accepted-position checks all still apply. No teammate runtime is edited.
+
+Only **shot 37** is recovered: release frame **7717**, local estimate **(0.931, 0.432)**.
+Court track T32 is confirmed on frames 7716 and 7717. The saved pose output remains
+unavailable (27% incomplete), and no feedback or confidence score is manufactured.
+Coverage at this milestone is **29/44 locations**, **34 shooter matches**, **32 pose cards**.
+All 28 existing locations, all shooting predictions and all pose records are exact.
+
+The remaining 15 need different evidence: eight ambiguous extractions, two missing
+reviewed identities, four contact/pre-release cases (including user-confirmed shot
+3), and one outside the supported mapping area. The new adapter does not resolve
+those cases by relaxing thresholds or guessing points.
+
+Notebook **cell 25** runs independently, showing the comparison, release images,
+coverage chart and remaining-case audit. Previous code cells and outputs are kept.
+The app labels the valid release separately from the incomplete form window.
+This is annotation-assisted recorded coverage, not new measured location accuracy.
+
+## Batch review of the remaining 15 (active v6)
+
+`python -m integration.batch_location_review` reproduces the batch from saved
+inputs and `integration/reviews/unmapped_batch_v1.json`. No inference or training
+runs. The review records assistant visual decisions separately from Justin's
+confirmed red-shirted identities for shots 28 and 40. Release frames remain the
+unchanged estimator's outputs; they are not user-confirmed timing labels.
+
+Recovered shots: **7, 10, 11, 12, 13, 17, 19, 30, 32, 38**. Each uses a visually
+reviewed pre-release position, not a newly passed automatic six-frame stability
+gate. The chosen point must already be accepted by the backend, within 0.5 seconds
+before release, and have the same reliable, uniquely matched court track throughout
+the interval, in the same valid registration scope. No suppressed point is forced
+onto the map. These are approximate reviewed positions, not measured floor contact.
+
+Withheld: **3/28** persistent contact suppression; **24** court track changes;
+**36** outside mapping support; **40** overlap prevents reliable association.
+Identity confirmation alone does not create a location or repair pose feedback.
+
+Coverage: **39/44 locations**, **43 matched shooters**, **32 pose cards**. All 29
+old locations and all shooting/pose records remain exact. Added automatic locations:
+**zero**. Do not report this review-assisted coverage as live performance or accuracy.
+
+Notebook **27** contains executed comparison tables, the all-15 audit, coverage
+chart and three source-evidence pages. **29** selects full-action clips using
+`REVIEW_SHOTS`; all 15 clips are saved locally under the ignored
+`outputs/integration_unmapped_batch_v1/clips/`. Earlier notebook history remains.
+Tests in `tests/test_batch_location_review.py` check causality, identity continuity,
+scope, abstention and preservation. The integration suite runs 219 tests: 218 pass
+and one optional-data test is skipped.

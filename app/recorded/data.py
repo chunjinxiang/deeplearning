@@ -17,9 +17,9 @@ def digest(path):
     return h.hexdigest()
 
 
-def load_review(root=ROOT, snapshot_name='combined_recorded_v4.json'):
+def load_review(root=ROOT, snapshot_name='combined_recorded_v6.json'):
     root = Path(root)
-    if snapshot_name not in {'combined_recorded_v1.json','combined_recorded_v2.json','combined_recorded_v3.json','combined_recorded_v4.json'}:
+    if snapshot_name not in {'combined_recorded_v1.json','combined_recorded_v2.json','combined_recorded_v3.json','combined_recorded_v4.json','combined_recorded_v5.json','combined_recorded_v6.json'}:
         raise ValueError('Choose a known recorded snapshot version.')
     snapshot = root / 'integration/results' / snapshot_name
     data = json.loads(snapshot.read_text(encoding='utf-8'))

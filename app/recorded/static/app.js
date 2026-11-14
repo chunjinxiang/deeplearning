@@ -18,15 +18,17 @@ function choose(index, jump=true) {
   text('outcome',shooting.outcome.charAt(0).toUpperCase()+shooting.outcome.slice(1));
   text('decision',`Saved decision at ${playback.decision_seconds.toFixed(2)}s. No calibrated probability is available.`);
   text('shooter',shooter.player ? `${shooter.player} shirt` : (shooter.status==='not_processed'?'Not processed':'Identity unavailable'));
-  const identityLabel = {user_confirmed:'Confirmed by you',annotation_assisted:'Annotation-assisted match'};
+  const identityLabel = {user_confirmed:'Confirmed by you',annotation_assisted:'Annotation-assisted match',assistant_visual_review:'Assistant visual review of saved footage'};
   text('identity',shooter.player ? `${identityLabel[shooter.identity_basis] || 'Estimated identity'}. ${shooter.release_frame==null?'Release unavailable.':`Release frame ${shooter.release_frame}.`}${shooter.track_id==null?' Court track not reliably linked.':''}` : (shooter.status==='not_processed'?'Shooter association has not been processed for this attempt.':'A reviewed player identity or reliable release association is unavailable.'));
   text('score',pose.consistency_score == null ? (pose.status==='not_processed'?'Not processed':'Score unavailable') : `${pose.consistency_score.toFixed(1)} / 100`);
   text('feedback',pose.feedback || 'No pose feedback available.');
   text('pose-reason',pose.reason?.includes('runner-up') ? 'The original pose extraction could not reliably separate the two players. Confirming identity does not repair that extraction.' : (pose.reason || 'Provisional pose reference; review with the recorded action.'));
   const available = court.xy != null;
-  const preRelease = court.position_basis==='pre_release_stable_estimate';
-  text('location-status', available ? (preRelease?'Estimated pre-release position':court.status==='mapped_extrapolated'?'Estimated · outside paint':'Estimated release position') : (court.status==='not_processed'?'Not processed':'Location withheld'));
-  text('coordinates', available ? `u = ${court.xy[0].toFixed(3)}, v = ${court.xy[1].toFixed(3)}${court.status==='mapped_extrapolated'?' · extrapolated beyond calibrated paint':''}${preRelease?`. Stable position at frame ${court.position_frame}, ${court.evidence.seconds_before_release.toFixed(2)}s before release. Estimated floor contact; not measured.`:''}` : (court.status==='not_processed'?'Court mapping has not been processed for this attempt.':'A reliable ground-contact position at release is unavailable.'));
+  const reviewedPosition = court.position_basis==='reviewed_pre_release_estimate';
+  const preRelease = court.position_basis==='pre_release_stable_estimate' || reviewedPosition;
+  const independentRelease = court.position_basis==='release_with_incomplete_form_window';
+  text('location-status', available ? (reviewedPosition?'Reviewed pre-release estimate':preRelease?'Estimated pre-release position':court.status==='mapped_extrapolated'?'Estimated · outside paint':'Estimated release position') : (court.status==='not_processed'?'Not processed':'Location withheld'));
+  text('coordinates', available ? `u = ${court.xy[0].toFixed(3)}, v = ${court.xy[1].toFixed(3)}${court.status==='mapped_extrapolated'?' · extrapolated beyond calibrated paint':''}${preRelease?`. ${reviewedPosition?'Visually reviewed':'Stable'} position at frame ${court.position_frame}, ${court.evidence.seconds_before_release.toFixed(2)}s before release. Estimated floor contact; not measured.`:''}${reviewedPosition?' Recorded review assistance; not an automatic live recovery.':''}${independentRelease?'. Release match verified separately; the longer form window is incomplete.':''}` : (court.status==='not_processed'?'Court mapping has not been processed for this attempt.':'A reliable ground-contact position at release is unavailable.'));
   $('dot').setAttribute('visibility',available?'visible':'hidden');
   if(available){const [x,y]=paintToCourt(court.xy);$('dot').setAttribute('cx',x);$('dot').setAttribute('cy',y);}
   $('release').disabled = !data.media_available || playback.release_seconds == null;
@@ -45,7 +47,7 @@ function updateMap() {
   for(const item of seen){
     const {row,index,outcome,timeBasis}=item;
     const button=document.createElement('button');button.className='history-shot';
-    const basis=row.court.position_basis==='pre_release_stable_estimate'?' · pre-release':'';
+    const basis=row.court.position_basis==='reviewed_pre_release_estimate'?' · reviewed':row.court.position_basis==='pre_release_stable_estimate'?' · pre-release':'';
     button.textContent=`${index+1} · ${outcome}${row.court.xy==null?' · no location':basis}`;
     button.title=`Shot ${index+1}: ${timeBasis}. ${row.court.reason || ''}`;
     button.onclick=()=>choose(index);$('timeline-history').append(button);
@@ -81,6 +83,11 @@ async function start(){
   data=await response.json(); const s=data.summary;
   for(const [value,label] of [[s.attempts,'Saved shooting predictions'],[s.shooters_matched,'Shooters matched'],[s.pose_feedback_available,'Pose feedback cards'],[s.court_locations_available,'Court locations']]){
     const box=document.createElement('div');box.className='stat';const n=document.createElement('b');n.textContent=value;const l=document.createElement('span');l.textContent=label;box.append(n,l);$('summary').append(box);
+  }
+  if(data.coverage_breakdown?.added_visual_review_locations){
+    const note=document.createElement('p');
+    note.textContent=`Court locations include ${data.coverage_breakdown.added_visual_review_locations} added through recorded visual review. This count is not automatic live performance.`;
+    $('summary').append(note);
   }
   text('count',s.attempts);
   data.records.forEach((row,i)=>{const b=document.createElement('button');b.className='shot';b.textContent=`Shot ${i+1}`;const outcome=document.createElement('strong');outcome.textContent=row.shooting.outcome;const note=document.createElement('small');note.textContent=row.pose.status==='not_processed'?'Shooting only':'Pose + court reviewed';b.append(outcome,note);b.onclick=()=>choose(i);$('shots').append(b);});

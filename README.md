@@ -130,18 +130,25 @@ an adapter; it does not replace the shooting model or merge their research
 notebooks. See [the integration guide](integration/README.md) and
 [source provenance](integration/upstream_manifest.json).
 
-The latest recorded check preserves **44 shooting outcomes**, with **33 shooter
-matches, 32 pose cards and 28 estimated court locations** across the recording.
+The latest recorded check preserves **44 shooting outcomes**, with **43 shooter
+matches, 32 pose cards and 39 estimated court locations** across the recording.
 Shot 3 identity is user-confirmed; its form score and location remain withheld.
 The reviewed late restart recovered locations for shots 42 and 43. Shot 44 now
 uses a stable position from frame 9697, 0.17 seconds before release. Its unstable
 release observation remains withheld; the earlier position is labelled as an estimate.
+Shot 37 now has a verified release match and location even though its longer
+form-analysis window is incomplete; its pose score remains unavailable.
 Confirmed paint calibration includes manual restarts and unmapped gaps;
 coordinates are unitless, not distances or three-point labels.
 
-Open `notebooks/integration/recorded_pipeline_evaluation.ipynb`, **cell 23**, for
-the latest table, pre-release/release images, position trace, coverage chart and app screenshot.
-Cells 15, 19 and 21 retain the earlier milestones. Cell 23 runs alone after a kernel
+The all-15 batch added **10 visual-review-assisted locations**, not automatic live
+recoveries. Shots **3, 24, 28, 36 and 40** remain withheld. All 29 previous locations,
+shooting outcomes and pose records are preserved.
+
+Open `notebooks/integration/recorded_pipeline_evaluation.ipynb`, **cell 27**, for
+the latest comparison, all-15 audit and evidence images. **Cell 29** plays full
+action clips; edit `REVIEW_SHOTS` to select cases. Cells 15–25 retain earlier
+milestones. Cells 27 and 29 each run independently after a kernel
 restart in the normal shooting kernel. No training or inference runs. The earlier
 integration history and figures were moved intact from shooting evaluation into
 this notebook; `shot_03_evaluation` now contains a navigation link instead.

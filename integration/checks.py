@@ -10,7 +10,7 @@ def main():
     parser.add_argument('suite',choices=['shooting','integration'])
     args=parser.parse_args()
     root=Path(__file__).resolve().parents[1]
-    patterns=(['test_backend*.py','test_pose*.py','test_integration_recorded.py','test_release_matching.py','test_combined_results.py','test_recorded_app.py','test_recorded_extension.py','test_pre_release_location.py'] if args.suite=='integration' else
+    patterns=(['test_backend*.py','test_pose*.py','test_integration_recorded.py','test_release_matching.py','test_combined_results.py','test_recorded_app.py','test_recorded_extension.py','test_pre_release_location.py','test_location_without_form.py','test_batch_location_review.py'] if args.suite=='integration' else
               ['test_colab_video.py','test_courtvision.py','test_hoop_recovery.py','test_shooting_workflow.py',
                'test_trajectory_classifier.py','test_video_classifier.py'])
     suite=unittest.TestSuite()

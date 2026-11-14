@@ -65,7 +65,9 @@ node --test tests/test_recorded_timeline.js
 - `server.py`: read-only local routes and fixed media endpoint.
 - `static/`: browser layout and selection controls.
 - `static/court.js`: shared half-court schematic and paint-to-display transform.
-- `integration/results/combined_recorded_v4.json`: active snapshot including the pre-release estimate for shot 44.
+- `integration/results/combined_recorded_v5.json`: preserved shot 37 milestone.
+- `integration/results/combined_recorded_v6.json`: active snapshot with all-15 recorded visual review.
+- `integration/results/combined_recorded_v4.json`: preserved 28-location milestone including shot 44's pre-release estimate.
 - `integration/results/combined_recorded_v3.json`: preserved 27-location milestone after the late restart.
 - `integration/results/combined_recorded_v2.json`: preserved 25-location milestone.
 - `integration/results/combined_recorded_v1.json`: preserved six-shot milestone.
@@ -118,7 +120,7 @@ preview remains in integration notebook cell 21 as development history.
 
 ## Stable position before release
 
-The active v4 snapshot has **28 locations across 44 attempts**, with 16 withheld.
+The v4 milestone has **28 locations across 44 attempts**, with 16 withheld.
 Shot 44 uses an accepted position at frame **9697**, **0.17 seconds before release**.
 The adapter requires a recent stable block with continuous, matching shooter identity
 and valid registration. It cannot cross an occlusion or calibration restart, use a
@@ -135,3 +137,41 @@ Select shot 44 and **Jump to release**: both maps show the new dot, labelled
 **Estimated pre-release position**. The timeline reaches 44 attempts / 28 markers.
 Seeking back to shot 43 hides shot 44's dot. All shooting outcomes, pose feedback,
 shooter matches and the original 27 coordinates remain unchanged.
+
+## Release location with incomplete form feedback
+
+The preserved v5 milestone has **29/44 locations**, **34 matched shooters** and
+**32 pose cards**. Shot 37's saved release estimate is usable even though 27% of
+the longer form window is incomplete. The unchanged matcher confirms the same
+reliable court track on frames 7716 and 7717. Its previously accepted release
+position is displayed; its pose feedback remains unavailable.
+
+Reproduce with `python -m integration.location_without_form` in the integration
+environment. No models run. Notebook **cell 25** contains the executed comparison,
+release images, coverage chart and audit of the 15 remaining unmapped shots.
+All 28 previous locations and every shooting/pose prediction are preserved.
+
+From the project root, restart the app using
+`.\.venv-integration\Scripts\python.exe -m app.main`, then refresh the browser.
+Select shot 37 and **Jump to release**: the map shows its location while its pose
+score says unavailable. Shot 44 still uses the labelled pre-release estimate.
+
+## All-15 recorded visual review (active v6)
+
+The app now presents **39/44 estimated locations**, **43 matched shooters** and
+**32 pose cards**. Ten additions use visually reviewed earlier positions, checked
+against the saved backend's accepted position and continuous reliable court track.
+This is review-assisted recorded coverage; it adds **zero automatic recoveries**.
+All previous 29 locations and all shooting/pose results remain unchanged.
+
+The new points say **Reviewed pre-release estimate**, with their source frame and
+time before release. They appear at release, not at the earlier position frame.
+The app summary also identifies manual review assistance. Shots 3, 24, 28, 36
+and 40 remain unmapped; user confirmation of red-shirted shooters 28/40 does not
+override unreliable mapping. No trained models changed.
+
+Notebook cell **27** shows all cases, coverage and three evidence pages; cell
+**29** plays any of the 15 full-action clips. Restart with
+`.\.venv-integration\Scripts\python.exe -m app.main` and refresh. Select shot 10
+to check its reviewed location, shot 24 to check abstention, and shot 44 to check
+the earlier automatic stable-position fallback still displays correctly.
