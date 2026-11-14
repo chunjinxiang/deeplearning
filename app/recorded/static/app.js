@@ -21,10 +21,16 @@ document.addEventListener('keydown',event=>{
   }
 });
 let data, selected, number, followPlayback=false, activeFilter='all', mapKey='';
+let courtView='markers', heatReferencePeak=0;
+const isCourtPage=()=>document.body.dataset.page==='court';
+function courtItems() {
+  return courtFilter(shotsForMap(data.records,video.currentTime,$('court-scope').value==='all'),{
+    outcome:activeFilter,location:$('court-location').value,region:$('court-region').value});
+}
 const pages = {
   shooting: ['Shooting analysis', 'Watch the action. Review the outcome. Find your spots.'],
   pose: ['Pose consultant', 'Review the selected shooter’s saved form feedback.'],
-  court: ['Court mapping', 'Explore recorded shot locations across the half-court.']
+  court: ['Half-court & heatmap', 'Find your shooting spots. Explore patterns in the saved results.']
 };
 function navigate() {
   const page=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'shooting';
@@ -40,6 +46,7 @@ function navigate() {
   if(page==='court') video.pause();
   if(page!=='pose' && $('video-stage').classList.contains('expanded'))expandPose(false);
   poseOverlay.setPage(page==='pose');
+  if(data){mapKey='';renderShots();updateMap();}
 }
 window.addEventListener('hashchange',navigate);
 navigate();
@@ -47,29 +54,30 @@ function renderShots() {
   const scroll=$('shots').scrollTop;
   const focused=document.activeElement?.classList.contains('shot')?document.activeElement.dataset.index:null;
   $('shots').replaceChildren();
-  const rows=filterShots(data.records,activeFilter);
-  for(const {row,index} of rows){
+  const rows=isCourtPage()?courtItems():filterShots(data.records,activeFilter);
+  for(const item of rows){
+    const {row,index}=item, displayOutcome=item.outcome??row.shooting.outcome;
     const b=document.createElement('button');b.className='shot';b.dataset.index=index;
     b.setAttribute('aria-pressed',String(index+1===number));b.classList.toggle('active',index+1===number);
-    b.setAttribute('aria-label',`Shot ${index+1}, predicted ${row.shooting.outcome}, ${row.court.xy==null?'location unavailable':'location available'}`);
+    b.setAttribute('aria-label',`Shot ${index+1}, predicted ${displayOutcome}, ${row.court.xy==null?'location unavailable':'location available'}`);
     const n=document.createElement('span');n.className='shot-number';n.textContent=String(index+1).padStart(2,'0');
     const main=document.createElement('span');main.className='shot-main';
     const name=document.createElement('b');name.textContent=`Shot ${index+1}`;
     const detail=document.createElement('small');detail.textContent=`${time(row.playback.start_seconds)}–${time(row.playback.end_seconds)} · ${row.court.xy==null?'Unmapped':'Located'}`;
     main.append(name,detail);
-    const outcome=document.createElement('span');outcome.className=`outcome-pill ${row.shooting.outcome}`;
-    outcome.textContent=`${row.shooting.outcome==='made'?'✓':row.shooting.outcome==='missed'?'×':'○'} ${row.shooting.outcome}`;
+    const outcome=document.createElement('span');outcome.className=`outcome-pill ${displayOutcome}`;
+    outcome.textContent=`${displayOutcome==='made'?'✓':displayOutcome==='missed'?'×':'○'} ${displayOutcome}`;
     b.append(n,main,outcome);b.onclick=()=>choose(index);$('shots').append(b);
   }
   $('shots').scrollTop=scroll;
   if(focused!=null) [...document.querySelectorAll('.shot')].find(b=>b.dataset.index===focused)?.focus({preventScroll:true});
   $('empty-shots').hidden=rows.length!==0;
-  text('filter-status',`${rows.length} of ${data.records.length} shots · saved predictions${selected && activeFilter!=='all' && selected.shooting.outcome!==activeFilter?' · selected shot is outside this filter':''}`);
+  text('filter-status',`${rows.length} of ${data.records.length} shots · saved predictions${selected && !rows.some(s=>s.index+1===number)?' · selected shot is outside this view':''}`);
 }
 document.querySelectorAll('[data-filter]').forEach(button=>button.onclick=()=>{
   activeFilter=button.dataset.filter;
   document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-  if(data) renderShots();
+  if(data){renderShots();updateMap();}
 });
 const time = seconds => `${Math.floor(seconds/60)}:${String(Math.floor(seconds%60)).padStart(2,'0')}`;
 const text = (id, value) => { $(id).textContent = value; };
@@ -113,14 +121,23 @@ $('play-all').onclick = () => {followPlayback=true;$('stop').checked=false;choos
 function updateMap() {
   if(!data) return;
   if(followPlayback){const elapsed=shotsAtTime(data.records,video.currentTime);const current=elapsed.length?elapsed.at(-1).index:0;if(current+1!==number){choose(current,false);return;}}
-  const showAll=$('show-all').checked;
-  const seen=shotsForMap(data.records,video.currentTime,showAll);
-  const nextKey=JSON.stringify([showAll,number,seen.map(s=>[s.index,s.outcome])]);
+  const courtPage=isCourtPage(),showAll=courtPage?$('court-scope').value==='all':$('show-all').checked;
+  const seen=courtPage?courtItems():shotsForMap(data.records,video.currentTime,showAll);
+  const nextKey=JSON.stringify([courtPage,showAll,courtPage&&!showAll?Math.floor(video.currentTime):null,number,courtView,$('heat-markers').checked,activeFilter,$('court-location').value,$('court-region').value,seen.map(s=>[s.index,s.outcome])]);
   if(nextKey===mapKey) return;
   mapKey=nextKey;
+  const heat=courtPage&&courtView==='heat';
+  drawCourtHeat(seen,heatReferencePeak,heat);
+  $('heat-legend').hidden=!heat;$('heat-marker-label').hidden=!heat;
+  $('timeline-dots').hidden=heat&&!$('heat-markers').checked;
+  // SVG does not consistently honour HTMLElement.hidden across browsers.
+  $('timeline-dots').style.display=heat&&!$('heat-markers').checked?'none':'';
+  text('map-title',courtPage?(heat?'Attempt density':'Half-court shot map'):'Shot map');
+  if(courtPage){renderShots();renderCourtStats(seen,showAll);}
+  else $('court-empty').hidden=true;
   text('map-mode',showAll?'All saved outcomes':'Following playback');
-  const located=seen.filter(s=>s.row.court.xy!=null);
-  text('timeline-count',`${seen.length} attempts · ${located.length} located · ${seen.length-located.length} location unavailable`);
+  const located=seen.filter(s=>hasCourtLocation(s.row)),plotted=seen.filter(s=>onCourtDiagram(s.row));
+  text('timeline-count',`${seen.length} attempts · ${located.length} located · ${seen.length-located.length} location unavailable${plotted.length<located.length?` · ${located.length-plotted.length} outside diagram`:''}`);
   $('timeline-dots').replaceChildren();$('timeline-history').replaceChildren();
   for(const item of seen){
     const {row,index,outcome,timeBasis}=item;
@@ -130,7 +147,7 @@ function updateMap() {
     button.title=`Shot ${index+1}: ${timeBasis}. ${row.court.reason || ''}`;
     button.classList.toggle('active',index+1===number);button.setAttribute('aria-pressed',String(index+1===number));
     button.onclick=()=>choose(index);$('timeline-history').append(button);
-    if(row.court.xy==null) continue;
+    if(!onCourtDiagram(row)) continue;
     const ns='http://www.w3.org/2000/svg';
     const group=document.createElementNS(ns,'g');
     const [x,y]=paintToCourt(row.court.xy);
@@ -149,7 +166,55 @@ function updateMap() {
     group.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(index);}};
     $('timeline-dots').append(group);
   }
+  // Dense clusters retain their exact coordinates. Draw the selected shot last.
+  const dots=$('timeline-dots');
+  const active=[...dots.children].find(g=>g.getAttribute('aria-label').startsWith(`Shot ${number}:`));
+  if(active)dots.append(active);
 }
+
+function renderCourtStats(items,showAll) {
+  const s=courtSummary(items);$('court-summary').replaceChildren();
+  const stats=[
+    [s.attempts,'Filtered attempts',`${s.unresolved} pending / unknown`,'attempts'],
+    [s.mapped,'With a location',`${s.unmapped} unmapped in this view`,'attempts'],
+    [s.made,'Predicted makes',`${s.missed} predicted misses`,'made'],
+    [s.percentage==null?'—':`${s.percentage.toFixed(1)}%`,'Predicted shooting %',`${s.made} / ${s.made+s.missed} resolved attempts`,'percentage']
+  ];
+  for(const [value,label,detail,kind] of stats){
+    const box=document.createElement('div');box.className='stat';box.dataset.kind=kind;
+    const l=document.createElement('span');l.className='stat-label';l.textContent=label;
+    const n=document.createElement('b');n.textContent=value;
+    const d=document.createElement('small');d.textContent=detail;box.append(l,n,d);$('court-summary').append(box);
+  }
+  text('court-summary-note','Current time scope and filters apply to cards, map, region table and shot library. Percentages describe predictions, not model accuracy.');
+  text('court-scope-note',showAll?'Whole recording · all saved outcomes. Use Made / Missed in the shot library to filter.':`Up to paused video time ${time(video.currentTime)} · outcomes stay pending until their decision. Resume or seek on Shooting analysis to advance.`);
+  const empty=s.attempts===0?'No attempts match this view. Reset filters or change the time scope.':s.plotted===0?'No plottable locations in this view. Attempts remain in the library; no positions have been filled in.':null;
+  $('court-empty').hidden=!empty;if(empty)text('court-empty',empty);
+  $('court-regions').replaceChildren();
+  for(const region of courtRegionSummary(items)){
+    const tr=document.createElement('tr');tr.classList.toggle('no-attempts',region.attempts===0);
+    const td=document.createElement('td'),button=document.createElement('button');
+    button.textContent=region.label;button.setAttribute('aria-pressed',String($('court-region').value===region.id));
+    button.onclick=()=>{$('court-region').value=$('court-region').value===region.id?'all':region.id;refreshCourt();};
+    td.append(button);tr.append(td);
+    for(const value of [region.attempts,region.made,region.missed,region.unresolved,region.percentage==null?'—':`${region.percentage.toFixed(1)}%`]){
+      const cell=document.createElement('td');cell.textContent=value;tr.append(cell);
+    }
+    $('court-regions').append(tr);
+  }
+}
+function refreshCourt(){if(data){mapKey='';updateMap();}}
+for(const id of ['court-scope','court-location','court-region','heat-markers'])$(id).addEventListener('change',refreshCourt);
+document.querySelectorAll('[data-court-view]').forEach(b=>b.onclick=()=>{
+  courtView=b.dataset.courtView;
+  document.querySelectorAll('[data-court-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  refreshCourt();
+});
+$('court-reset').onclick=()=>{
+  activeFilter='all';$('court-location').value='all';$('court-region').value='all';$('court-scope').value='all';
+  document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter==='all')));
+  refreshCourt();
+};
 video.addEventListener('timeupdate',()=>{
   if(!selected) return;
   updateMap();
@@ -161,6 +226,7 @@ video.addEventListener('error',()=>{text('media-message','The browser could not 
 async function start(){
   const response=await fetch('/api/review'); if(!response.ok) throw Error('Cannot load saved results. Check the server terminal.');
   data=await response.json();
+  heatReferencePeak=courtDensity(shotsForMap(data.records,0,true)).peak;
   const s=shootingSummary(data.records);
   const stats=[
     [s.attempts,'Total attempts',`${s.unknown} unknown outcomes`,'attempts'],

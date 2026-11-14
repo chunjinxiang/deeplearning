@@ -19,8 +19,8 @@ Outcome labels/shapes supplement colour. The layout adapts to narrow screens.
 - **Pose consultant:** shows the selected shooter's verified saved skeleton on
   the original video alongside the existing pose score and feedback. Toggle the
   overlay, slow playback to 0.5×/0.25×, or expand the viewer.
-- **Court map:** reuses the existing locations at a larger scale. Heatmaps and
-  region statistics are deferred; no coordinates or court calibration changed.
+- **Court map:** larger half-court, attempt-density heatmap, paint-relative region
+  statistics and coordinated filters. No coordinates or court calibration changed.
 
 Navigation keeps the selected shot, filters and video position. Entering the
 court page pauses hidden video. Browser back/forward works through the page links.
@@ -298,3 +298,72 @@ overlay hiding, partial/missing poses, stale responses, expanded view, navigatio
 and preserved feedback. These are presentation checks, not new model accuracy.
 
 ![Pose Consultant with saved skeleton](../../docs/figures/recorded_pose_consultant.png)
+
+## Half-Court Mapping & Heatmap
+
+Open `http://127.0.0.1:8766/#court` after running
+`.\.venv-integration\Scripts\python.exe -m app.main` from the project root.
+Restart an older app process with Ctrl+C, then hard-refresh the browser. No
+notebook cells, model inference, new dependencies or media preparation are needed
+on this existing checkout.
+
+The court page defaults to **Whole recording**, independently of the Shooting
+page's playback map. The cards, map, region table and shot library share the
+court time scope and filters. Session coverage remains labelled **39/44 mapped**.
+**Up to paused video time** shows only attempts that have occurred, with pending
+outcomes until the saved decision time. Visit Shooting analysis to seek/play;
+hidden video pauses when returning to the court page.
+
+**Attempt heatmap** sums smooth kernels at the existing locations. It is a
+relative attempt-density display, not a calibrated probability, accuracy score
+or success heatmap. Its smoothing width is fixed in diagram units; the colour
+scale uses the maximum from all 39 plotted positions in the recording and does
+not rescale when filtering. Toggle **Show shot markers** to inspect the density.
+Overlapping markers remain at their exact saved coordinates, with the selected
+one drawn last. Use the library/history to select overlapping attempts.
+
+Regions partition the saved local-paint coordinates: paint includes its boundary;
+left/right are outside the respective paint sidelines; **Beyond free-throw line**
+is beyond the paint end and between the extended sidelines. Baseline-side and
+out-of-diagram locations, if present, stay in the statistics but are not clamped
+onto the floor or included in heat. Region boundaries are presentation groupings,
+not a learned classifier or a change to court tracking. The surrounding court is
+illustrative; no measured distance or two/three-point attribution is inferred.
+
+The current full-view breakdown is 9 in paint, 23 left, 3 right, 4 beyond the
+free-throw line and 5 unmapped. All 44 predictions remain intact (19 made,
+25 missed). Shooting percentages use made / (made + missed); pending/unknown are
+excluded, empty denominators display a dash. Filtering to makes naturally gives
+100% for populated regions: it describes that filtered subset, not model quality.
+Unmapped shots **3, 24, 28, 36 and 40** stay in the library and aggregate counts,
+never as fabricated court positions or heat contributions.
+
+### Quick review
+
+1. Open Court map: 44 attempts, 39 located, 19 predicted makes, 43.2% predicted
+   shooting percentage. This is not accuracy.
+2. Switch **Shot map → Attempt heatmap**, then hide/show markers.
+3. Select a region (dropdown or table), and Made/Missed in the library. All four
+   views should agree. **Reset filters** restores the complete recording.
+4. Set Location to **Unmapped only**: five attempts, no markers or heat. Select
+   shot 3: its location stays withheld. Follow **Watch shooting footage** or
+   **View pose feedback**; selection remains shot 3.
+5. On Shooting analysis, seek to a release before its decision. Return to Court
+   map and choose the paused-time scope: the attempt remains pending until the
+   saved decision. Seeking backwards removes later attempts.
+
+Implementation is in `static/court_analytics.js` (read-only region/density helpers),
+`court.js` (schematic), and the shared `app.js`, HTML and CSS. No backend, weights,
+notebooks, source labels, predictions, calibrated coordinates or pose caches changed.
+
+```powershell
+node --test tests/test_recorded_court.js tests/test_recorded_timeline.js tests/test_recorded_pose.js
+.\.venv-integration\Scripts\python.exe -m unittest discover -s tests -p test_recorded_app.py -v
+.\.venv-integration\Scripts\python.exe -m integration.verify_preservation
+```
+
+Browser checks cover heat toggles, filter intersections, empty/unmapped views,
+pending outcomes, marker keyboard selection, cross-page selection, 390px/1440px
+layout and unchanged records. These checks test presentation, not model accuracy.
+
+![Court heatmap and filters](../../docs/figures/recorded_court_heatmap.png)

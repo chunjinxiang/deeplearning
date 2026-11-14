@@ -5,8 +5,10 @@ The combined entry point (`app/main.py`) now runs the **recorded-video review** 
 results in a dark shooting dashboard with shared Shooting / Pose / Court navigation,
 video seeking and explicit unavailable states. The model selector currently shows
 the single connected Combined GRU result set; additional choices are not wired yet.
-The Pose Consultant adds synchronised saved skeletons and slow-motion review,
-while preserving the existing feedback and unavailable states. See that
+The Pose Consultant adds synchronised saved skeletons and slow-motion review.
+The Court map adds an attempt-density heatmap, region breakdown and coordinated
+filters using the existing 39 locations; the five withheld positions stay absent.
+Both preserve the existing feedback and unavailable states. See that
 guide for the two run commands and checks. The separate real-time camera
 prototype remains in [`live-demo/`](../live-demo/README.md).
 

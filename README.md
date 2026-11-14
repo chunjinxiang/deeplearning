@@ -162,9 +162,11 @@ integration history and figures were moved intact from shooting evaluation into
 this notebook; `shot_03_evaluation` now contains a navigation link instead.
 The recorded app now has a dark sports shooting dashboard, filtered shot library,
 playback/all-shot map modes and shared Shooting / Pose / Court navigation. It reuses
-the same saved results; additional model selection and richer secondary pages are
-later milestones. The Pose Consultant now includes 33 eligible saved skeleton
-overlays, slow motion and the unchanged feedback cards. See
+the same saved results; additional model selection remains a later milestone.
+The Pose Consultant includes 33 eligible saved skeleton overlays, slow motion
+and unchanged feedback cards. Court map now adds an attempt-density heatmap,
+paint-relative region statistics and coordinated filters using the 39 saved
+locations; the five unmapped attempts remain withheld. See
 `app/recorded/README.md` for run and review steps.
 `integration/combine_results.py` creates one app-facing record per shot, keeping
 shooting, pose and court availability separate. `app/main.py` serves the recorded

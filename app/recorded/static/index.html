@@ -12,7 +12,8 @@
 <main>
 <div class="intro"><div><p class="eyebrow">YOUR GAME. IN FOCUS.</p><h1 id="page-title">Shooting analysis<span class="accent">.</span></h1><p id="page-description">Watch the action. Review the outcome. Find your spots.</p></div><div class="session-meta"><span class="small">CURRENT RECORDING</span><strong id="recording-name">Loading session…</strong><span class="small">Saved predictions · no live inference</span></div></div>
 <div id="error" role="alert" hidden></div>
-<section aria-label="Session shooting statistics" data-pages="shooting court"><div id="summary" class="stats"></div><p id="stats-note" class="small stats-note"></p></section>
+<section aria-label="Session shooting statistics" data-pages="shooting"><div id="summary" class="stats"></div><p id="stats-note" class="small stats-note"></p></section>
+<section data-pages="court" aria-label="Court view statistics"><div id="court-summary" class="stats"></div><p id="court-summary-note" class="small stats-note" aria-live="polite"></p></section>
 <div class="analysis-grid">
 <section class="panel video-panel" data-pages="shooting pose" aria-label="Shot video review">
 <div class="panel-heading"><div><p class="eyebrow">VIDEO REVIEW</p><h2 id="shot-title">Loading…</h2></div><span id="window" class="tag"></span></div>
@@ -35,20 +36,28 @@
 <div class="panel-heading"><div><p class="eyebrow">BREAK DOWN THE SESSION</p><h2>Shot library <span id="count" class="muted-count"></span></h2></div><span id="selection-label" class="tag">Shot 1 selected</span></div>
 <div class="filters" role="group" aria-label="Filter shots by prediction"><button data-filter="all" aria-pressed="true">All shots</button><button data-filter="made" aria-pressed="false">Made</button><button data-filter="missed" aria-pressed="false">Missed</button><button data-filter="unknown" aria-pressed="false">Unknown</button></div>
 <p id="filter-status" class="small" aria-live="polite"></p><div id="shots" aria-label="Shot selection"></div><p id="empty-shots" class="small" hidden>No shots match this filter.</p>
+<div data-pages="court" class="court-review-links"><p class="eyebrow">REVIEW SELECTED SHOT</p><a class="review-link" href="#shooting">Watch shooting footage →</a><a class="review-link" href="#pose">View pose feedback →</a></div>
 </section>
 <section class="panel map-panel" aria-label="Shot location map">
 <div class="panel-heading"><div><p class="eyebrow">WHERE IT HAPPENED</p><h2 id="map-title">Shot map</h2></div><span id="coverage" class="tag"></span></div>
-<div class="map-controls"><label><input id="show-all" type="checkbox"> Show all shots</label><span class="small" id="map-mode">Following playback</span></div>
+<div class="map-controls" data-pages="shooting"><label><input id="show-all" type="checkbox"> Show all shots</label><span class="small" id="map-mode">Following playback</span></div>
+<div data-pages="court" class="court-tools">
+<div class="court-selects"><label>Time scope<select id="court-scope"><option value="all">Whole recording</option><option value="playback">Up to paused video time</option></select></label><label>Location<select id="court-location"><option value="all">All attempts</option><option value="mapped">Mapped only</option><option value="unmapped">Unmapped only</option></select></label><label>Region<select id="court-region"><option value="all">All regions</option><option value="paint">Inside paint</option><option value="left">Left of paint</option><option value="right">Right of paint</option><option value="beyond">Beyond free-throw line</option><option value="baseline">Baseline side</option><option value="outside">Outside diagram</option><option value="unmapped">Unmapped</option></select></label></div>
+<div class="court-view-controls"><div class="filters" role="group" aria-label="Court display"><button data-court-view="markers" aria-pressed="true">Shot map</button><button data-court-view="heat" aria-pressed="false">Attempt heatmap</button></div><label id="heat-marker-label" hidden><input id="heat-markers" type="checkbox" checked> Show shot markers</label><button id="court-reset">Reset filters</button></div>
+<p id="court-scope-note" class="small"></p>
+</div>
 <div class="court-view"><svg id="timeline-court" role="img" aria-label="Basketball half-court with saved shot locations"></svg></div>
 <div class="map-legend"><span class="made">● Made</span><span class="missed">◆ Missed</span><span class="pending">○ Pending / unknown</span></div>
+<div id="heat-legend" hidden><span class="heat-scale" aria-hidden="true"></span><span>Lower → higher attempt density</span><p class="small">Smoothed shot locations, not success probability. Colour scale stays fixed to this recording.</p></div>
+<p id="court-empty" class="notice" hidden></p>
 <p id="timeline-count" class="small" aria-live="polite"></p><div id="timeline-history" aria-label="Shots seen during playback"></div>
 <div class="location-detail"><p class="eyebrow">SELECTED SHOT LOCATION</p><h3 id="location-status">—</h3><p id="coordinates" class="small"></p></div>
 <p class="small">Illustrative half-court aligned to the calibrated paint. Unmapped shots stay in the library and session totals.</p>
-<p data-pages="court" class="notice">Recorded location review. Heatmaps and region statistics will be added in the court-page milestone. No two/three-point classification is inferred from this schematic.</p>
+<div data-pages="court" class="region-section"><p class="eyebrow">PREDICTIONS BY LOCATION</p><h2>Region breakdown</h2><p class="small">Current filters apply. Select a region to narrow the map and shot library. Left / right follow the diagram, with the basket at the top.</p><div class="region-table-wrap"><table class="region-table"><caption class="small">Shooting % = predicted makes ÷ resolved attempts. Pending / unknown are excluded.</caption><thead><tr><th scope="col">Region</th><th scope="col">Attempts</th><th scope="col">Made</th><th scope="col">Missed</th><th scope="col">Pending / unknown</th><th scope="col">Shooting %</th></tr></thead><tbody id="court-regions"></tbody></table></div><p class="notice">Paint-relative regions are estimates. The surrounding half-court is illustrative: no measured distance or two/three-point classification is inferred. Unmapped attempts have no heatmap contribution.</p></div>
 </section>
 </div>
 <details class="panel provenance"><summary>About these results <span class="small">Coverage, source &amp; limitations</span></summary><p id="coverage-note"></p><ul id="limitations"></ul><p id="source" class="small"></p><p id="snapshot" class="small"></p></details>
 <footer><span>COURTVISION <span class="accent">/</span> SHOOTING · FORM · LOCATION</span><span>Recorded review · predictions are not ground truth</span></footer>
 </main>
-<script src="/static/timeline.js" defer></script><script src="/static/court.js" defer></script><script src="/static/pose.js" defer></script><script src="/static/app.js" defer></script>
+<script src="/static/timeline.js" defer></script><script src="/static/court.js" defer></script><script src="/static/court_analytics.js" defer></script><script src="/static/pose.js" defer></script><script src="/static/app.js" defer></script>
 </body></html>

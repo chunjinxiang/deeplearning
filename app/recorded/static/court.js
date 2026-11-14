@@ -17,10 +17,12 @@ function drawHalfCourt(svg, cumulative) {
         <path d="M0 140H30 M30 280H60 M0 420H30" stroke="#737984" stroke-opacity=".17"/>
       </pattern>
       <clipPath id="${prefix}-floor"><rect x="30" y="30" width="600" height="560"/></clipPath>
+      <filter id="${prefix}-heat-soft"><feGaussianBlur stdDeviation="7"/></filter>
     </defs>
     <rect width="660" height="620" rx="20" fill="#17191d"/>
     <rect x="30" y="30" width="600" height="560" fill="url(#${prefix}-wood)"/>
     <rect x="232" y="30" width="196" height="232" fill="#30343b"/>
+    ${cumulative ? `<g clip-path="url(#${prefix}-floor)" pointer-events="none"><g id="court-heat" filter="url(#${prefix}-heat-soft)"></g></g>` : ''}
     <g class="court-lines" fill="none" stroke="#757c88" stroke-width="3">
       <rect x="30" y="30" width="600" height="560"/>
       <rect x="232" y="30" width="196" height="232"/>
