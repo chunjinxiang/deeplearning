@@ -14,7 +14,7 @@ Use the existing `.venv-video` kernel in VS Code for saved notebook results. The
 | [pose_01_data_and_eda](notebooks/pose_01_data_and_eda.ipynb) | Pose data/EDA | Teammate skeleton; untouched by shooting cleanup |
 | [pose_02_modelling](notebooks/pose_02_modelling.ipynb) | Pose modelling | Teammate skeleton |
 | [pose_03_evaluation](notebooks/pose_03_evaluation.ipynb) | Pose evaluation | Teammate skeleton |
-| [recorded_pipeline_evaluation](notebooks/integration/recorded_pipeline_evaluation.ipynb) | Combined shooting + pose + court checks | Latest combined result: **cell 15**, standalone after kernel restart |
+| [recorded_pipeline_evaluation](notebooks/integration/recorded_pipeline_evaluation.ipynb) | Combined shooting + pose + court checks | Combined table: **cell 15**; app screenshot: **cell 17**. Both standalone after kernel restart |
 
 Each shooting notebook starts with contents links. Cell numbers in these guides count **all Markdown and code cells**, not execution counters such as `[5]`. The cleanup preserved cell order and all experiment code cells.
 
@@ -67,7 +67,7 @@ Earlier public benchmark, same-visit visual MLP/CNN, trajectory and fusion-pilot
 
 - [Offline shooting workflow](app/README.md): video input, automatic proposals, SAM tracking, frozen GRU outcomes and an annotated review video. It has a camera-specific practice preset and runs offline.
 - [Live camera prototype](live-demo/README.md): iPhone/Mac setup, YOLO boxes, observed ball trail and combined-GRU outcomes. It uses a different input pipeline from the SAM evaluation.
-- `app/main.py` remains a combined-dashboard placeholder. Recorded component joining and reviewed paint calibration are demonstrated in the integration notebook; finished model selection, full-video pose/court coverage, miniature-hoop validation and continuous live integration remain unfinished.
+- `app/main.py` runs the local recorded-review screen: video, saved shooting outcome, pose feedback and local paint location. See [run instructions](app/recorded/README.md). Finished model selection, full-video pose/court coverage, miniature-hoop validation and continuous live integration remain unfinished.
 
 Next: validate actual demonstration-device timing and miniature-hoop detection/coverage, then integrate with teammates under the agreed application interfaces. Keep the frozen reference results intact. Cleanup itself does not change the model or improve measured accuracy.
 
@@ -143,7 +143,8 @@ restart in the normal shooting kernel. No training or inference runs. The earlie
 integration history and figures were moved intact from shooting evaluation into
 this notebook; `shot_03_evaluation` now contains a navigation link instead.
 `integration/combine_results.py` creates one app-facing record per shot, keeping
-shooting, pose and court availability separate. `app/main.py` is still a placeholder.
+shooting, pose and court availability separate. `app/main.py` serves the recorded
+review UI implemented under `app/recorded/`; no models run in this presentation layer.
 These checks establish data compatibility, not new accuracy or live performance.
 The original pose research notebooks stay on `pose/dev`; this branch's pose
 notebook placeholders were not overwritten. The original court research and

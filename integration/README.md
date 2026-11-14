@@ -196,6 +196,12 @@ or finished dashboard. Pose/card rendering belongs in `app/pose/`, court service
 in `courtvision/backend/`, court registration in `courtvision/court_registration_v2/`,
 and cross-component joins in `integration/`. The combined UI remains `app/main.py`.
 
+The recorded view is now implemented in `app/recorded/`, launched by
+`python -m app.main` in the integration environment. Follow
+[the app guide](../app/recorded/README.md) to prepare playback and test shots
+1, 3 and 7. It verifies the saved inputs and leaves all predictions intact.
+Notebook cells 16–17 show the app milestone and screenshot; no training runs.
+
 Next: extend mapping coverage and test the actual demo view. This recorded test
 does not establish continuous automatic calibration recovery or a combined live
 app. Matching a confirmed shooter does not prove their physical release location.

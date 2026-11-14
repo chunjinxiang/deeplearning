@@ -1,21 +1,25 @@
 # Application workspace
 
-The combined dashboard entry point (`app/main.py`) remains a skeleton. The shooting review and complete offline workflow below are implemented. The separate real-time camera prototype is in [`live-demo/`](../live-demo/README.md).
+The combined entry point (`app/main.py`) now runs the **recorded-video review** in
+[`app/recorded/`](recorded/README.md). It shows saved shooting, pose and court
+results together, with video seeking and explicit unavailable states. See that
+guide for the two run commands and checks. The separate real-time camera
+prototype remains in [`live-demo/`](../live-demo/README.md).
 
-- Run the placeholder from the project root with `python -m app.main` using the video environment.
+- Run `python -m app.main` using the **integration environment**. Prepare browser media once with `python -m app.recorded.prepare_media`.
 - Import visual shooting models from `courtvision.video_classifier` and frozen trajectory GRUs from `courtvision.trajectory_classifier`; do not copy notebook classes into the app.
 - Load a selected checkpoint with its label order, frame sampling, crop policy and normalization. Importing the same architecture alone is not enough for prediction parity.
 - Model selection must show measured limitations. Do not present the weaker CNN as a reliable deployed alternative just because it is selectable.
 - Pose teammate owns future `app/pose/` and `courtvision/pose/`; coordinate edits to `app/main.py` and shared dependencies before merging.
-- Automatic attempt detection, learned outcome inference and pose feedback need separate, explicit interfaces. None is implemented by this placeholder.
+- This combined view reuses verified saved results; arbitrary uploads and live combined inference are not implemented in it.
 
 ## Offline shooting review
 
-The dashboard entry point remains a skeleton. A separate shooting review tool now runs with `python -m app.shooting.review_video --models both` from the project root. Use `--models prior` or `--models expanded` to render one frozen GRU. It reuses the evaluated automatic-window caches and verifies predictions against the notebook; it does not yet analyse arbitrary new uploads.
+A separate shooting review tool runs with `python -m app.shooting.review_video --models both` from the project root. Use `--models prior` or `--models expanded` to render one frozen GRU. It reuses the evaluated automatic-window caches and verifies predictions against the notebook; it does not yet analyse arbitrary new uploads.
 
 The shared scorer has regression checks against 170 saved predictions. Run `python -m unittest discover -s tests -p test_trajectory_classifier.py -v` with the local experiment artifacts available. The renderer dependency is in `app/shooting/requirements.txt`.
 
-The video is labelled offline replay: bidirectional SAM uses future frames. Report cached-trajectory scoring time separately from detection/tracking and rendering. A full real-time benchmark has not been established. Generated videos and track caches stay under ignored `outputs/`. The pose workspace and `app/main.py` are unchanged.
+This separate shooting review video is labelled offline replay: bidirectional SAM uses future frames. Report cached-trajectory scoring time separately from detection/tracking and rendering. A full real-time benchmark has not been established. Generated videos and track caches stay under ignored `outputs/`. The pose workspace remains unchanged.
 
 
 ## Run the complete offline shooting workflow

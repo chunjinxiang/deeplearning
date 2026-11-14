@@ -18,7 +18,10 @@ def main():
     for r in imported:
         assert digest(ROOT/r['path'])==r['sha256'],r['path']
     original=json.loads((out/'original_tracked_hashes.json').read_text())
-    allowed={'.gitignore','README.md','notebooks/shot_03_evaluation.ipynb'}
+    # The recorded-review milestone replaces only the app entry-point skeleton
+    # and its instructions. Shared model/runtime code is still hash-protected.
+    allowed={'.gitignore','README.md','notebooks/shot_03_evaluation.ipynb',
+             'app/main.py','app/README.md'}
     changed=[p for p,h in original.items() if not (ROOT/p).is_file() or digest(ROOT/p)!=h]
     assert set(changed)<=allowed,changed
     old=json.loads((out/'notebook_before_integration.ipynb').read_text(encoding='utf-8'))
