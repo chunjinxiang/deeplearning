@@ -400,3 +400,38 @@ grounded, airborne and occluded examples and checked against all currently mappe
 shots. It is not implemented/promoted by this audit. Six new tests protect causal
 frame selection, track/scope continuity and abstention; no changes to the app/model
 interfaces are required.
+
+## Pose-supported contact experiment (not promoted)
+
+Run `python -m integration.run_pose_contact_probe` in `.venv-integration` to
+reproduce the experiment from saved detections. `integration/pose_contact_probe.py`
+contains the fixed hypothesis: continuous same-run identity, supported registration,
+confident lower-body joints, 12-frame ankle stability with hip rise and knee
+extension, agreement with the box footpoint, and stable court projection. It uses
+only pre-release observations within the shot and the preceding half-second.
+Thresholds were declared before the first run and were not changed to fit 3/28.
+The helper is an experimental integration check, not a new learned model.
+
+All **44 attempts** were inspected. Neither **3 nor 28** produced a qualifying
+candidate. The diagnostic pass without the persistent-warning prerequisite found
+the strict motion signature in only **1/39 already mapped shots**. This is not
+ground-contact accuracy and does not invalidate the other 38 locations: the test
+is too restrictive to act as a replacement mapping system, particularly for
+upright shooters. Ankle joints are above the soles and cannot simply be projected
+onto the court as floor-contact points. Image compensation also has planar-warp
+limitations when depth/parallax changes.
+
+The active v6 snapshot, all **39 existing locations**, shooting/pose outputs and
+trained weights remain unchanged. No candidate was promoted or manually forced.
+The tracked summary is `integration/results/pose_contact_probe_v1.json`; detailed
+window diagnostics are ignored under `outputs/integration_pose_contact_v1/`.
+Notebook **cell 33** displays the executed target tables, pass/fail heatmap, native
+source-image pose overlays and the complete 44-shot diagnostic table. Earlier
+experiment cells and outputs are retained.
+
+`tests/test_pose_contact_probe.py` covers planted extension, stationary apex,
+rising/moving feet, unreliable joints, unstable projection, missing identity and
+future-only evidence. Synthetic checks validate software behaviour, not real-video
+contact accuracy. Before additional threshold changes, build a small separately
+reviewed grounded/airborne/occluded reference set and test contact recovery across
+shots. The current app remains on v6; no restart or model update is needed.

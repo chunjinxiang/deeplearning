@@ -1,0 +1,761 @@
+{
+  "schema_version": "courtvision.pose_contact_probe.v1",
+  "policy": {
+    "history_seconds": 0.5,
+    "support_seconds": 0.35,
+    "joint_confidence": 0.5,
+    "ankle_span_body_heights": 0.04,
+    "maximum_ankle_rise_body_heights": 0.02,
+    "minimum_hip_rise_body_heights": 0.03,
+    "minimum_knee_extension_degrees": 6.0,
+    "bbox_ankle_distance_body_heights": 0.1,
+    "local_span": 0.05
+  },
+  "tested_attempts": 44,
+  "already_mapped_preserved": 39,
+  "missing_candidates": 0,
+  "mapped_shadow_candidates": 1,
+  "promoted_locations": 0,
+  "active_locations": 39,
+  "active_snapshot_unchanged": true,
+  "thresholds_tuned_after_first_run": false,
+  "input_sha256": {
+    "integration/results/combined_recorded_v6.json": "0e89f582cd0c87c1caea82d16439bf812bc9973a5841a9fe00f197ee05e572e5",
+    "outputs/integration_full_recorded_v1/pose_selection.json": "8765182a3ba89e7175880a9f734d3a43df0ebec9d7cf08b587b78c3bdcaedd35",
+    "outputs/integration_court_release_v1/backend/sessions/s_ee524463b36b4ecea35755fc23741dc5/runs/r_15567f0610944578bc865ecc4b74ee73/frames.jsonl": "7198977f1b7d3833f82b35a60aa15dd36b06d58fce07e96ca7b4cdac1425a96a",
+    "outputs/integration_court_release_v1/backend/sessions/s_349c051049b845009f112572d11b9b53/runs/r_82e5bcdebfa64e218767400d7fdd473e/frames.jsonl": "10cea25068f73cd3920a2e131cc666d772fe17004b9b1226cd3a5821b3b27355",
+    "outputs/integration_court_release_restart_v1/backend/sessions/s_59ebd92f34a344eda7ca1e5bc59092fb/runs/r_d9b1ac241a504b05aaa92edcd7078d8f/frames.jsonl": "5081cca780807059c3e7c6db7b76f6b2fb470918a0b64c0a69d08f9c6d930bc2",
+    "outputs/integration_full_recorded_v1/court/backend/sessions/s_6a1d96fdd3644601977ad274dc73bcd8/runs/r_608e9988b463445481717bb99d27ac80/frames.jsonl": "e3866f7c135ebc5e3b9a22aad59b693b78b8383f08b9a2d327a2b02888a3c74f",
+    "outputs/integration_full_recorded_v1/court_restart_9120/backend/sessions/s_b3ad866f0bdb40e3898e63a9781b9478/runs/r_084fc7738de74797b56571d4b44f0058/frames.jsonl": "5e18673451f6aec8b950cc71f9dc9e241c698d95ba88d8412083cbc93d9c00b3",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_001.npz": "415864be329d9e6a29777280a7162ec56963ea79519efac4165110c80561aa96",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_002.npz": "f2504c8d83459df069b05a14500cd679369ece5988af16cfc021593fb685895b",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_003.npz": "f023b4ff203d836cb30ea4e8f8746dcea37a258c4aaf664221ddd19f9762b619",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_004.npz": "7f787abb307cb5473f44c2d95c0a4b97daec43209661423262148f381f1f2d4a",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_005.npz": "c4410ea5d1e7ec5438b0dc79a3e8bae33827cb5a1ee82fff3c2ab244bdde0401",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_006.npz": "79aa9388410b411377b134832f055203c9ea589fac4ffc50314448ae023aaef7",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_007.npz": "0d6d496a47d64b80340270e491fbb1721c67593fa94c4c893ac4c2c639763e1f",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_008.npz": "3eb55a2298db8fa5a922daf9ad3dddf6b846fa127413dfb9dda65b56a7f9eac7",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_009.npz": "71d746a84f788872e013cbbe418150c7aa1c5317b9721b62817451f9fa3ffc60",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_010.npz": "c15f75922444958475bd5b4a615efcc2716ab89d5467a1f4312d72eda21fbee8",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_011.npz": "dc62cb291f6391238632f47fcfc3d183b20ae95c33b8e732ee885b775beea313",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_012.npz": "21fcd6c35a8baf201fecc4c6290f579123885d0860f62ddb7625a317e82210b1",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_013.npz": "ab8a4ede4f24715b1af21c00beb355a265ee28be36e5b3cec13742c3d5e0fbec",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_014.npz": "c0c413508ca6d9e45e9ad07d68d6b566ef1ae11ba4968a8d94f90ffb63b20230",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_015.npz": "f922f6e2415310731e01616698e465fd931d148278a6378ff00a4ac3d7861296",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_016.npz": "c1f4e76d415ecfacfe5c662ba34bb532e2b5b24a449644f774321d7a069fdba1",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_017.npz": "dedd297637bafdc35be957a300c8a16bfa07cd42fb8e7e4a3d4ed93384cd4dc1",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_018.npz": "4085c147302127cde9c6556486012fb5eb1805448752a7cc252094d0bba400af",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_019.npz": "459b46dd4887f6cb269aba8a3d534aa783ed9a0591ead8677931d134168ba7de",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_020.npz": "4ea5111bd92b4894a2530fc30294496ea487f4336d42d36528b63c577319a622",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_021.npz": "1587fc3045382a01631c73325e5f44e34b7f47539f4d43bb0d8ca3fc8238b437",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_022.npz": "777f79a71829f40d54cd4481ee68a5e11b0e4e2198685a243171950d2f49b32b",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_023.npz": "e8e731e0d433399934fb7d69c89c857d528f7657eeef7203181831d28ffe72c0",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_024.npz": "18d9b296f04cf697c6f156561a80b67ffd2a5ed27fc40db83b0f338773ff854f",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_025.npz": "3af092de78874625dd318283305382ccf5324e9596fc38e54f8a5b528daf6e45",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_026.npz": "8b2be475b7d0412ee72406e9ee07ccdfae9c6d2b211cb28aa56fc9f54be2ac27",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_027.npz": "cdf33d5aa12bd63fa2973ee9c44581d0c58495dd36275f0045474d14f7b46228",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_028.npz": "8f17ef15c1fe1cae3ee771e887395ef77083817a2b04c08ec3fae590dede63ad",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_029.npz": "45e237749fdc43a58bdabd08ce522db8bc15f4c634d9312d56b6ff76492b1d2c",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_030.npz": "eeb301dcde479ea5b91cacee503e1408d50d84ba7929bd8a1f7058a2b77063ec",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_031.npz": "ec9b7e6b6c457c64f1062dbd3da5bddaeb665f104e10b84b56fb09c917149372",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_032.npz": "76a1e83620552584fec8541e17c4e340bf0a202226532db5d8ac017e270ed68a",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_033.npz": "8e409e31a976f2fc59ce4aef1acf1f6d2db290fa30539d33f74ffb8cab530738",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_034.npz": "728292af579c6c79eb9baa8ed218302815d5debd1314d2a8998b9a53a2e58b73",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_035.npz": "fe9c25e0e92e740894d45f098e132fe7fa4a6082a8cc61a57f4eab234b1714b6",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_036.npz": "d70040b70d7f1eac9862b6b88bddd3e630259bc6bfe71afb21c52098e2ac3be6",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_037.npz": "4adaaad936d2ab64e3a6929d7886c0905f6de71b1f2e2772ceaa3a7a6b5941ff",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_038.npz": "58e17e6c7f1fdac83b95196d266776d75af5907a61d57753780f8eeee15e2c3a",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_039.npz": "f1a0081331b76a823b6e00c0fe1a0ead3270d324efe8a5cb6f3750c77c354864",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_040.npz": "7e8afe8f41f121c2fdc0614af3a1565bd3720e7bf64e1c0c2c36bc0bef6fbcc9",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_041.npz": "3ba8b59858799dcfefe7641f3cb2b0760e648a956ff5478fc59401a1bec37fbc",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_042.npz": "d3422fb172cfef97571e22c413b284207c112c1266f1e57ee638dd6af15394d1",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_043.npz": "17bc73b4f8881dde09c15f5fe88f480e3b32dfeb2fd89b0903ea085e73d45002",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_044.npz": "f8f22c868d96b2384422a536614e9f4e1bcc4afc8918f8c1d8db0c64597607a8"
+  },
+  "limitations": [
+    "Candidate experiment only: all active records remain unchanged.",
+    "Pose-supported leg extension is a heuristic, not measured or learned ground contact.",
+    "Image warp uses a planar camera approximation; no pose joint is projected as a floor point.",
+    "Shadow positives are not correctness labels or ground-contact accuracy measurements."
+  ],
+  "records": [
+    {
+      "shot_id": "all_frames_001",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "candidate"
+    },
+    {
+      "shot_id": "all_frames_002",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_003",
+      "already_mapped": false,
+      "recovery_status": "withheld",
+      "recovery_reason": "no_qualifying_pose_support",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_004",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_005",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_006",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_007",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_008",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_009",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_010",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_011",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_012",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_013",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_014",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_015",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_016",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_017",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_018",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_019",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_020",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_021",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_022",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_023",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_024",
+      "already_mapped": false,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_025",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_026",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_027",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_028",
+      "already_mapped": false,
+      "recovery_status": "withheld",
+      "recovery_reason": "no_qualifying_pose_support",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_029",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_030",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_031",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_032",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_033",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_034",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_035",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_036",
+      "already_mapped": false,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_037",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_038",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_039",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_040",
+      "already_mapped": false,
+      "recovery_status": "withheld",
+      "recovery_reason": "release_identity_unavailable",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_041",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_042",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_043",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    },
+    {
+      "shot_id": "all_frames_044",
+      "already_mapped": true,
+      "recovery_status": "withheld",
+      "recovery_reason": "not_prolonged_contact_suppression",
+      "shadow_status": "withheld"
+    }
+  ],
+  "target_evidence": [
+    {
+      "shot_id": "all_frames_003",
+      "already_mapped": false,
+      "recovery_probe": {
+        "status": "withheld",
+        "reason": "no_qualifying_pose_support",
+        "windows": [
+          {
+            "frames": [
+              533,
+              534,
+              535,
+              536,
+              537,
+              538,
+              539,
+              540,
+              541,
+              542,
+              543,
+              544
+            ],
+            "passed": false,
+            "reason": "no_leg_extension|footpoint_disagrees_with_ankles",
+            "ankle_span": 0.03284831622500409,
+            "ankle_rise": 0.013357409214485878,
+            "hip_rise": 0.05028799581964556,
+            "knee_extension": 2.3314542483399237,
+            "foot_ankle_distance": 0.11020519280865666,
+            "local_span": 0.0443785992891586
+          },
+          {
+            "frames": [
+              534,
+              535,
+              536,
+              537,
+              538,
+              539,
+              540,
+              541,
+              542,
+              543,
+              544,
+              545
+            ],
+            "passed": false,
+            "reason": "footpoint_disagrees_with_ankles|projection_not_stable",
+            "ankle_span": 0.0331333235551654,
+            "ankle_rise": 0.016772513746720025,
+            "hip_rise": 0.05970306824478874,
+            "knee_extension": 7.981881360057116,
+            "foot_ankle_distance": 0.10821153077932029,
+            "local_span": 0.05147491302652518
+          },
+          {
+            "frames": [
+              535,
+              536,
+              537,
+              538,
+              539,
+              540,
+              541,
+              542,
+              543,
+              544,
+              545,
+              546
+            ],
+            "passed": false,
+            "reason": "ankles_not_stable|footpoint_disagrees_with_ankles",
+            "ankle_span": 0.05370709874338856,
+            "ankle_rise": 0.010914157144807712,
+            "hip_rise": 0.06842035967038214,
+            "knee_extension": 21.541209202371192,
+            "foot_ankle_distance": 0.10673334207489216,
+            "local_span": 0.04121234960860116
+          }
+        ]
+      },
+      "shadow_probe": {
+        "status": "withheld",
+        "reason": "no_qualifying_pose_support",
+        "windows": [
+          {
+            "frames": [
+              533,
+              534,
+              535,
+              536,
+              537,
+              538,
+              539,
+              540,
+              541,
+              542,
+              543,
+              544
+            ],
+            "passed": false,
+            "reason": "no_leg_extension|footpoint_disagrees_with_ankles",
+            "ankle_span": 0.03284831622500409,
+            "ankle_rise": 0.013357409214485878,
+            "hip_rise": 0.05028799581964556,
+            "knee_extension": 2.3314542483399237,
+            "foot_ankle_distance": 0.11020519280865666,
+            "local_span": 0.0443785992891586
+          },
+          {
+            "frames": [
+              534,
+              535,
+              536,
+              537,
+              538,
+              539,
+              540,
+              541,
+              542,
+              543,
+              544,
+              545
+            ],
+            "passed": false,
+            "reason": "footpoint_disagrees_with_ankles|projection_not_stable",
+            "ankle_span": 0.0331333235551654,
+            "ankle_rise": 0.016772513746720025,
+            "hip_rise": 0.05970306824478874,
+            "knee_extension": 7.981881360057116,
+            "foot_ankle_distance": 0.10821153077932029,
+            "local_span": 0.05147491302652518
+          },
+          {
+            "frames": [
+              535,
+              536,
+              537,
+              538,
+              539,
+              540,
+              541,
+              542,
+              543,
+              544,
+              545,
+              546
+            ],
+            "passed": false,
+            "reason": "ankles_not_stable|footpoint_disagrees_with_ankles",
+            "ankle_span": 0.05370709874338856,
+            "ankle_rise": 0.010914157144807712,
+            "hip_rise": 0.06842035967038214,
+            "knee_extension": 21.541209202371192,
+            "foot_ankle_distance": 0.10673334207489216,
+            "local_span": 0.04121234960860116
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "all_frames_028",
+      "already_mapped": false,
+      "recovery_probe": {
+        "status": "withheld",
+        "reason": "no_qualifying_pose_support",
+        "windows": [
+          {
+            "frames": [
+              5659,
+              5660,
+              5661,
+              5662,
+              5663,
+              5664,
+              5665,
+              5666,
+              5667,
+              5668,
+              5669,
+              5670
+            ],
+            "passed": false,
+            "reason": "ankles_not_stable|no_supported_hip_rise|no_leg_extension|footpoint_disagrees_with_ankles",
+            "ankle_span": 0.06277137457494507,
+            "ankle_rise": 0.008437098757872923,
+            "hip_rise": 0.004933019355716337,
+            "knee_extension": 0.03602990851950949,
+            "foot_ankle_distance": 0.10436567477031367,
+            "local_span": 0.04948366503200405
+          },
+          {
+            "frames": [
+              5660,
+              5661,
+              5662,
+              5663,
+              5664,
+              5665,
+              5666,
+              5667,
+              5668,
+              5669,
+              5670,
+              5671
+            ],
+            "passed": false,
+            "reason": "ankles_not_stable|no_supported_hip_rise|no_leg_extension|footpoint_disagrees_with_ankles|projection_not_stable",
+            "ankle_span": 0.05820241023208656,
+            "ankle_rise": 0.0014463154526133256,
+            "hip_rise": 0.022220259585428292,
+            "knee_extension": 0.8797281359702254,
+            "foot_ankle_distance": 0.10844219818219604,
+            "local_span": 0.05065452414497054
+          },
+          {
+            "frames": [
+              5661,
+              5662,
+              5663,
+              5664,
+              5665,
+              5666,
+              5667,
+              5668,
+              5669,
+              5670,
+              5671,
+              5672
+            ],
+            "passed": false,
+            "reason": "ankles_not_stable|no_supported_hip_rise|no_leg_extension|footpoint_disagrees_with_ankles|projection_not_stable",
+            "ankle_span": 0.051670977626714035,
+            "ankle_rise": 0.002037574057380222,
+            "hip_rise": 0.0259261796370929,
+            "knee_extension": 0.009228892755601237,
+            "foot_ankle_distance": 0.11109783119788015,
+            "local_span": 0.05113104431257143
+          },
+          {
+            "frames": [
+              5662,
+              5663,
+              5664,
+              5665,
+              5666,
+              5667,
+              5668,
+              5669,
+              5670,
+              5671,
+              5672,
+              5673
+            ],
+            "passed": false,
+            "reason": "ankles_not_stable|no_supported_hip_rise|no_leg_extension|footpoint_disagrees_with_ankles|projection_not_stable",
+            "ankle_span": 0.04173558083876877,
+            "ankle_rise": 0.005218753280251404,
+            "hip_rise": 0.029417526431923496,
+            "knee_extension": 0.23090997397343926,
+            "foot_ankle_distance": 0.11030504857507205,
+            "local_span": 0.05195636664205812
+          }
+        ]
+      },
+      "shadow_probe": {
+        "status": "withheld",
+        "reason": "no_qualifying_pose_support",
+        "windows": [
+          {
+            "frames": [
+              5659,
+              5660,
+              5661,
+              5662,
+              5663,
+              5664,
+              5665,
+              5666,
+              5667,
+              5668,
+              5669,
+              5670
+            ],
+            "passed": false,
+            "reason": "ankles_not_stable|no_supported_hip_rise|no_leg_extension|footpoint_disagrees_with_ankles",
+            "ankle_span": 0.06277137457494507,
+            "ankle_rise": 0.008437098757872923,
+            "hip_rise": 0.004933019355716337,
+            "knee_extension": 0.03602990851950949,
+            "foot_ankle_distance": 0.10436567477031367,
+            "local_span": 0.04948366503200405
+          },
+          {
+            "frames": [
+              5660,
+              5661,
+              5662,
+              5663,
+              5664,
+              5665,
+              5666,
+              5667,
+              5668,
+              5669,
+              5670,
+              5671
+            ],
+            "passed": false,
+            "reason": "ankles_not_stable|no_supported_hip_rise|no_leg_extension|footpoint_disagrees_with_ankles|projection_not_stable",
+            "ankle_span": 0.05820241023208656,
+            "ankle_rise": 0.0014463154526133256,
+            "hip_rise": 0.022220259585428292,
+            "knee_extension": 0.8797281359702254,
+            "foot_ankle_distance": 0.10844219818219604,
+            "local_span": 0.05065452414497054
+          },
+          {
+            "frames": [
+              5661,
+              5662,
+              5663,
+              5664,
+              5665,
+              5666,
+              5667,
+              5668,
+              5669,
+              5670,
+              5671,
+              5672
+            ],
+            "passed": false,
+            "reason": "ankles_not_stable|no_supported_hip_rise|no_leg_extension|footpoint_disagrees_with_ankles|projection_not_stable",
+            "ankle_span": 0.051670977626714035,
+            "ankle_rise": 0.002037574057380222,
+            "hip_rise": 0.0259261796370929,
+            "knee_extension": 0.009228892755601237,
+            "foot_ankle_distance": 0.11109783119788015,
+            "local_span": 0.05113104431257143
+          },
+          {
+            "frames": [
+              5662,
+              5663,
+              5664,
+              5665,
+              5666,
+              5667,
+              5668,
+              5669,
+              5670,
+              5671,
+              5672,
+              5673
+            ],
+            "passed": false,
+            "reason": "ankles_not_stable|no_supported_hip_rise|no_leg_extension|footpoint_disagrees_with_ankles|projection_not_stable",
+            "ankle_span": 0.04173558083876877,
+            "ankle_rise": 0.005218753280251404,
+            "hip_rise": 0.029417526431923496,
+            "knee_extension": 0.23090997397343926,
+            "foot_ankle_distance": 0.11030504857507205,
+            "local_span": 0.05195636664205812
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -150,7 +150,9 @@ the latest comparison, all-15 audit and evidence images. **Cell 29** plays full
 action clips; edit `REVIEW_SHOTS` to select cases. Cells 15–25 retain earlier
 milestones. **Cell 31** explains the five remaining abstentions with a tracking
 timeline, source images and next steps. It adds no locations or app changes.
-Cells 27, 29 and 31 each run independently after a kernel
+**Cell 33** contains the tested pose-contact hypothesis for shots 3/28, with
+all-44 comparison and source images. It was not promoted; coverage stays 39/44.
+Cells 27, 29, 31 and 33 each run independently after a kernel
 restart in the normal shooting kernel. No training or inference runs. The earlier
 integration history and figures were moved intact from shooting evaluation into
 this notebook; `shot_03_evaluation` now contains a navigation link instead.
