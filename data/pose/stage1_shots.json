@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "purpose": "Stage 1 manually selected pose-extraction pilot; development only",
+  "players": {
+    "red_shirt": "Player wearing a red shirt",
+    "navy_shirt": "Player wearing a navy shirt"
+  },
+  "sources": {
+    "IMG_3110.MOV": {
+      "bytes": 1907796842,
+      "sha256": "9d5cefded6059f305db22fc9f94e9ac706e7778f3e2efd6a6db5fa1c9dde12c2",
+      "width": 3840,
+      "height": 2160
+    },
+    "IMG_3111.MOV": {
+      "bytes": 4715821656,
+      "sha256": "e6536106024e41e950b25d54ad737ac264a6bf1080473926fe9177c72c43647b",
+      "width": 3840,
+      "height": 2160
+    }
+  },
+  "selection_method": "Assistant visual selection of clear shooting sequences, without consulting outcome/model scores. Five per player; not a representative or held-out test set. Player and source video are confounded in this small pilot.",
+  "timing_note": "Start/end are manual review windows. release_hint_seconds is an approximate visual anchor used for review snapshots and exploratory motion-curve alignment, not a ground-truth release label.",
+  "coordinate_note": "roi_xyxy is a manually selected fixed crop in original 3840x2160 image pixels, with exclusive x2/y2. Identity is supplied manually, not inferred by the pose model.",
+  "shots": [
+    {
+      "shot_id": "red_01",
+      "player_id": "red_shirt",
+      "source": "IMG_3110.MOV",
+      "start_seconds": 2.1,
+      "end_seconds": 5.1,
+      "release_hint_seconds": 3.75,
+      "roi_xyxy": [
+        2400,
+        450,
+        3200,
+        1750
+      ]
+    },
+    {
+      "shot_id": "red_02",
+      "player_id": "red_shirt",
+      "source": "IMG_3110.MOV",
+      "start_seconds": 14.1,
+      "end_seconds": 16.5,
+      "release_hint_seconds": 14.93,
+      "roi_xyxy": [
+        2650,
+        250,
+        3840,
+        1950
+      ]
+    },
+    {
+      "shot_id": "red_03",
+      "player_id": "red_shirt",
+      "source": "IMG_3110.MOV",
+      "start_seconds": 44.3,
+      "end_seconds": 47.3,
+      "release_hint_seconds": 45.93,
+      "roi_xyxy": [
+        1900,
+        350,
+        3000,
+        1900
+      ]
+    },
+    {
+      "shot_id": "red_04",
+      "player_id": "red_shirt",
+      "source": "IMG_3110.MOV",
+      "start_seconds": 66.2,
+      "end_seconds": 69.2,
+      "release_hint_seconds": 67.77,
+      "roi_xyxy": [
+        2000,
+        300,
+        3200,
+        1950
+      ]
+    },
+    {
+      "shot_id": "red_05",
+      "player_id": "red_shirt",
+      "source": "IMG_3110.MOV",
+      "start_seconds": 89.1,
+      "end_seconds": 92.1,
+      "release_hint_seconds": 90.73,
+      "roi_xyxy": [
+        2050,
+        350,
+        3050,
+        1850
+      ]
+    },
+    {
+      "shot_id": "navy_01",
+      "player_id": "navy_shirt",
+      "source": "IMG_3111.MOV",
+      "start_seconds": 16.5,
+      "end_seconds": 19.5,
+      "release_hint_seconds": 18.17,
+      "roi_xyxy": [
+        1500,
+        650,
+        2350,
+        1850
+      ]
+    },
+    {
+      "shot_id": "navy_02",
+      "player_id": "navy_shirt",
+      "source": "IMG_3111.MOV",
+      "start_seconds": 28.0,
+      "end_seconds": 31.0,
+      "release_hint_seconds": 29.6,
+      "roi_xyxy": [
+        1550,
+        650,
+        2400,
+        1850
+      ]
+    },
+    {
+      "shot_id": "navy_03",
+      "player_id": "navy_shirt",
+      "source": "IMG_3111.MOV",
+      "start_seconds": 58.6,
+      "end_seconds": 61.6,
+      "release_hint_seconds": 60.2,
+      "roi_xyxy": [
+        2050,
+        650,
+        2750,
+        1800
+      ]
+    },
+    {
+      "shot_id": "navy_04",
+      "player_id": "navy_shirt",
+      "source": "IMG_3111.MOV",
+      "start_seconds": 72.1,
+      "end_seconds": 75.1,
+      "release_hint_seconds": 73.73,
+      "roi_xyxy": [
+        2100,
+        650,
+        2900,
+        1850
+      ]
+    },
+    {
+      "shot_id": "navy_05",
+      "player_id": "navy_shirt",
+      "source": "IMG_3111.MOV",
+      "start_seconds": 79.1,
+      "end_seconds": 82.1,
+      "release_hint_seconds": 80.67,
+      "roi_xyxy": [
+        2100,
+        650,
+        3050,
+        1900
+      ]
+    }
+  ],
+  "shooting_hands": {
+    "red_shirt": "right",
+    "navy_shirt": "left"
+  },
+  "handedness_source": "User-reported shooting handedness; anatomical left/right, not screen direction.",
+  "human_review": {
+    "status": "user_overall_visual_acceptance",
+    "reviewer": "user (chat)",
+    "statement": "everything looks okay",
+    "shot_ids": [
+      "red_01",
+      "red_02",
+      "red_03",
+      "red_04",
+      "red_05",
+      "navy_01",
+      "navy_02",
+      "navy_03",
+      "navy_04",
+      "navy_05"
+    ],
+    "decision": "keep_for_stage1",
+    "scope": "Overall visual acceptance of the ten review clips; individual checklist criteria were not separately recorded. This does not establish numerical pose accuracy or consistency-model validity.",
+    "automatic_flags": "Existing confidence gaps and missing-keypoint masks remain unchanged."
+  }
+}

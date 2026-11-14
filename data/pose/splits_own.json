@@ -1,0 +1,1169 @@
+{
+ "note": "Own test is used only for final own-footage results, never for decisions.",
+ "test": {
+  "clips": [
+   "same_session_holdout_v1",
+   "practice_mlp_test_v1"
+  ],
+  "source_ranges_s": [
+   {
+    "video": "IMG_3111.MOV",
+    "clip": "same_session_holdout_v1",
+    "start_s": 1020.0,
+    "end_s": 1200.0
+   },
+   {
+    "video": "IMG_3110.MOV",
+    "clip": "practice_mlp_test_v1",
+    "start_s": 375.0,
+    "end_s": 555.0
+   }
+  ],
+  "shots": [
+   "practice_mlp_test_v1_001",
+   "practice_mlp_test_v1_002",
+   "practice_mlp_test_v1_003",
+   "practice_mlp_test_v1_004",
+   "practice_mlp_test_v1_005",
+   "practice_mlp_test_v1_006",
+   "practice_mlp_test_v1_007",
+   "practice_mlp_test_v1_008",
+   "practice_mlp_test_v1_009",
+   "practice_mlp_test_v1_010",
+   "practice_mlp_test_v1_011",
+   "practice_mlp_test_v1_012",
+   "practice_mlp_test_v1_013",
+   "practice_mlp_test_v1_014",
+   "practice_mlp_test_v1_015",
+   "practice_mlp_test_v1_016",
+   "practice_mlp_test_v1_017",
+   "practice_mlp_test_v1_018",
+   "practice_mlp_test_v1_019",
+   "practice_mlp_test_v1_020",
+   "practice_mlp_test_v1_021",
+   "same_session_holdout_v1_002",
+   "same_session_holdout_v1_003",
+   "same_session_holdout_v1_004",
+   "same_session_holdout_v1_006",
+   "same_session_holdout_v1_007",
+   "same_session_holdout_v1_008",
+   "same_session_holdout_v1_009",
+   "same_session_holdout_v1_010",
+   "same_session_holdout_v1_011",
+   "same_session_holdout_v1_012",
+   "same_session_holdout_v1_014",
+   "same_session_holdout_v1_015",
+   "same_session_holdout_v1_016",
+   "same_session_holdout_v1_017",
+   "same_session_holdout_v1_018",
+   "same_session_holdout_v1_019",
+   "same_session_holdout_v1_021",
+   "same_session_holdout_v1_022",
+   "same_session_holdout_v1_023"
+  ],
+  "counts": {
+   "navy": 33,
+   "red": 7
+  }
+ },
+ "adaptation": {
+  "labelled": [
+   "independent_test_001",
+   "independent_test_002",
+   "independent_test_003",
+   "independent_test_004",
+   "independent_test_005",
+   "independent_test_006",
+   "independent_test_007",
+   "independent_test_008",
+   "independent_test_009",
+   "independent_test_010",
+   "independent_test_011",
+   "independent_test_012",
+   "independent_test_013",
+   "independent_test_014",
+   "independent_test_015",
+   "independent_test_016",
+   "independent_test_017",
+   "independent_test_018",
+   "independent_test_019",
+   "independent_test_020",
+   "independent_test_021",
+   "independent_test_022",
+   "independent_test_023",
+   "independent_test_024",
+   "independent_test_025",
+   "independent_test_026",
+   "independent_test_027",
+   "independent_test_029",
+   "independent_test_030",
+   "independent_test_031",
+   "independent_test_032",
+   "independent_test_033",
+   "independent_test_034",
+   "independent_test_035",
+   "independent_test_036",
+   "independent_test_037",
+   "independent_test_038",
+   "independent_test_039",
+   "independent_test_041",
+   "independent_test_042",
+   "independent_test_043",
+   "independent_test_044",
+   "practice_training_extension_v1_001",
+   "practice_training_extension_v1_002",
+   "practice_training_extension_v1_003",
+   "practice_training_extension_v1_004",
+   "practice_training_extension_v1_005",
+   "practice_training_extension_v1_006",
+   "practice_training_extension_v1_007",
+   "practice_training_extension_v1_008",
+   "practice_training_extension_v1_009",
+   "practice_training_extension_v1_010",
+   "practice_training_extension_v1_011",
+   "practice_training_extension_v1_012",
+   "practice_training_extension_v1_013",
+   "practice_training_extension_v1_014",
+   "practice_training_extension_v1_015",
+   "practice_training_extension_v1_016",
+   "practice_training_extension_v1_018",
+   "practice_training_extension_v1_019",
+   "practice_training_extension_v1_020",
+   "practice_training_extension_v1_021",
+   "trajectory_training_batch_v1_001",
+   "trajectory_training_batch_v1_002",
+   "trajectory_training_batch_v1_003",
+   "trajectory_training_batch_v1_004",
+   "trajectory_training_batch_v1_005",
+   "trajectory_training_batch_v1_006",
+   "trajectory_training_batch_v1_007",
+   "trajectory_training_batch_v1_008",
+   "trajectory_training_batch_v1_009",
+   "trajectory_training_batch_v1_011",
+   "trajectory_training_batch_v1_012",
+   "trajectory_training_batch_v1_014",
+   "trajectory_training_batch_v1_015",
+   "trajectory_training_batch_v1_016",
+   "trajectory_training_batch_v1_017",
+   "trajectory_training_batch_v1_019",
+   "trajectory_training_batch_v1_020",
+   "trajectory_training_batch_v1_022",
+   "trajectory_training_batch_v1_023",
+   "trajectory_training_batch_v2_001",
+   "trajectory_training_batch_v2_002",
+   "trajectory_training_batch_v2_003",
+   "trajectory_training_batch_v2_004",
+   "trajectory_training_batch_v2_005",
+   "trajectory_training_batch_v2_006",
+   "trajectory_training_batch_v2_007",
+   "trajectory_training_batch_v2_008",
+   "trajectory_training_batch_v2_009",
+   "trajectory_training_batch_v2_010",
+   "trajectory_training_batch_v2_011",
+   "trajectory_training_batch_v2_012",
+   "trajectory_training_batch_v2_013",
+   "trajectory_training_batch_v2_014",
+   "trajectory_training_batch_v2_015",
+   "trajectory_training_batch_v2_016",
+   "trajectory_training_batch_v2_017",
+   "trajectory_training_batch_v2_018",
+   "trajectory_training_batch_v2_019",
+   "trajectory_training_batch_v2_020",
+   "trajectory_training_batch_v2_021"
+  ],
+  "mined": [
+   "unlabelled_IMG_3110_010936",
+   "unlabelled_IMG_3110_010994",
+   "unlabelled_IMG_3110_016722",
+   "unlabelled_IMG_3110_017050",
+   "unlabelled_IMG_3110_017258",
+   "unlabelled_IMG_3110_017896",
+   "unlabelled_IMG_3111_009984",
+   "unlabelled_IMG_3111_010170",
+   "unlabelled_IMG_3111_010340",
+   "unlabelled_IMG_3111_016494",
+   "unlabelled_IMG_3111_016684",
+   "unlabelled_IMG_3111_016788",
+   "unlabelled_IMG_3111_016864",
+   "unlabelled_IMG_3111_017320",
+   "unlabelled_IMG_3111_017414",
+   "unlabelled_IMG_3111_017654",
+   "unlabelled_IMG_3111_017836",
+   "unlabelled_IMG_3111_018208",
+   "unlabelled_IMG_3111_018432",
+   "unlabelled_IMG_3111_018976",
+   "unlabelled_IMG_3111_019404",
+   "unlabelled_IMG_3111_019612",
+   "unlabelled_IMG_3111_019760",
+   "unlabelled_IMG_3111_019970",
+   "unlabelled_IMG_3111_020164",
+   "unlabelled_IMG_3111_020216",
+   "unlabelled_IMG_3111_020360",
+   "unlabelled_IMG_3111_020668",
+   "unlabelled_IMG_3111_020846",
+   "unlabelled_IMG_3111_021052",
+   "unlabelled_IMG_3111_021354",
+   "unlabelled_IMG_3111_021506",
+   "unlabelled_IMG_3111_021748",
+   "unlabelled_IMG_3111_021882",
+   "unlabelled_IMG_3111_021976",
+   "unlabelled_IMG_3111_022410",
+   "unlabelled_IMG_3111_022780",
+   "unlabelled_IMG_3111_023296",
+   "unlabelled_IMG_3111_023454",
+   "unlabelled_IMG_3111_023792",
+   "unlabelled_IMG_3111_024026",
+   "unlabelled_IMG_3111_024238",
+   "unlabelled_IMG_3111_024510",
+   "unlabelled_IMG_3111_024838",
+   "unlabelled_IMG_3111_025036",
+   "unlabelled_IMG_3111_025166",
+   "unlabelled_IMG_3111_025436",
+   "unlabelled_IMG_3111_025494",
+   "unlabelled_IMG_3111_025630",
+   "unlabelled_IMG_3111_025910",
+   "unlabelled_IMG_3111_026146",
+   "unlabelled_IMG_3111_026380",
+   "unlabelled_IMG_3111_026600",
+   "unlabelled_IMG_3111_026730",
+   "unlabelled_IMG_3111_026948",
+   "unlabelled_IMG_3111_027086",
+   "unlabelled_IMG_3111_027406",
+   "unlabelled_IMG_3111_027582",
+   "unlabelled_IMG_3111_027700",
+   "unlabelled_IMG_3111_027928",
+   "unlabelled_IMG_3111_028206",
+   "unlabelled_IMG_3111_028346",
+   "unlabelled_IMG_3111_028662",
+   "unlabelled_IMG_3111_028860",
+   "unlabelled_IMG_3111_029074",
+   "unlabelled_IMG_3111_029324",
+   "unlabelled_IMG_3111_029540",
+   "unlabelled_IMG_3111_029708",
+   "unlabelled_IMG_3111_029780",
+   "unlabelled_IMG_3111_029830",
+   "unlabelled_IMG_3111_029982",
+   "unlabelled_IMG_3111_030206",
+   "unlabelled_IMG_3111_030404",
+   "unlabelled_IMG_3111_030452",
+   "unlabelled_IMG_3111_036316",
+   "unlabelled_IMG_3111_036430",
+   "unlabelled_IMG_3111_036548",
+   "unlabelled_IMG_3111_036832",
+   "unlabelled_IMG_3111_036878",
+   "unlabelled_IMG_3111_037024",
+   "unlabelled_IMG_3111_037082",
+   "unlabelled_IMG_3111_037806",
+   "unlabelled_IMG_3111_037900",
+   "unlabelled_IMG_3111_038244",
+   "unlabelled_IMG_3111_038542",
+   "unlabelled_IMG_3111_038824",
+   "unlabelled_IMG_3111_039278",
+   "unlabelled_IMG_3111_039396",
+   "unlabelled_IMG_3111_039492",
+   "unlabelled_IMG_3111_039962",
+   "unlabelled_IMG_3111_040256",
+   "unlabelled_IMG_3111_040532",
+   "unlabelled_IMG_3111_040662",
+   "unlabelled_IMG_3111_040878",
+   "unlabelled_IMG_3111_041004",
+   "unlabelled_IMG_3111_041240",
+   "unlabelled_IMG_3111_041404",
+   "unlabelled_IMG_3111_041624",
+   "unlabelled_IMG_3111_041750",
+   "unlabelled_IMG_3111_042094",
+   "unlabelled_IMG_3111_042164",
+   "unlabelled_IMG_3111_042248",
+   "unlabelled_IMG_3111_042338",
+   "unlabelled_IMG_3111_042508",
+   "unlabelled_IMG_3111_042652",
+   "unlabelled_IMG_3111_042720",
+   "unlabelled_IMG_3111_042966",
+   "unlabelled_IMG_3111_043030",
+   "unlabelled_IMG_3111_043234",
+   "unlabelled_IMG_3111_043354",
+   "unlabelled_IMG_3111_043454",
+   "unlabelled_IMG_3111_043550",
+   "unlabelled_IMG_3111_043966",
+   "unlabelled_IMG_3111_044126"
+  ],
+  "counts": {
+   "labelled": {
+    "navy": 39,
+    "red": 63
+   },
+   "mined": {
+    "navy": 65,
+    "red": 49
+   }
+  },
+  "source_time": {
+   "independent_test_001": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1.73
+   },
+   "independent_test_002": {
+    "video": "IMG_3111.MOV",
+    "seconds": 11.07
+   },
+   "independent_test_003": {
+    "video": "IMG_3111.MOV",
+    "seconds": 18.4
+   },
+   "independent_test_004": {
+    "video": "IMG_3111.MOV",
+    "seconds": 23.2
+   },
+   "independent_test_005": {
+    "video": "IMG_3111.MOV",
+    "seconds": 29.6
+   },
+   "independent_test_006": {
+    "video": "IMG_3111.MOV",
+    "seconds": 37.5
+   },
+   "independent_test_007": {
+    "video": "IMG_3111.MOV",
+    "seconds": 44.9
+   },
+   "independent_test_008": {
+    "video": "IMG_3111.MOV",
+    "seconds": 53.06
+   },
+   "independent_test_009": {
+    "video": "IMG_3111.MOV",
+    "seconds": 60.36
+   },
+   "independent_test_010": {
+    "video": "IMG_3111.MOV",
+    "seconds": 65.86
+   },
+   "independent_test_011": {
+    "video": "IMG_3111.MOV",
+    "seconds": 73.86
+   },
+   "independent_test_012": {
+    "video": "IMG_3111.MOV",
+    "seconds": 80.73
+   },
+   "independent_test_013": {
+    "video": "IMG_3111.MOV",
+    "seconds": 87.03
+   },
+   "independent_test_014": {
+    "video": "IMG_3111.MOV",
+    "seconds": 93.16
+   },
+   "independent_test_015": {
+    "video": "IMG_3111.MOV",
+    "seconds": 99.39
+   },
+   "independent_test_016": {
+    "video": "IMG_3111.MOV",
+    "seconds": 105.89
+   },
+   "independent_test_017": {
+    "video": "IMG_3111.MOV",
+    "seconds": 111.93
+   },
+   "independent_test_018": {
+    "video": "IMG_3111.MOV",
+    "seconds": 118.56
+   },
+   "independent_test_019": {
+    "video": "IMG_3111.MOV",
+    "seconds": 125.96
+   },
+   "independent_test_020": {
+    "video": "IMG_3111.MOV",
+    "seconds": 133.06
+   },
+   "independent_test_021": {
+    "video": "IMG_3111.MOV",
+    "seconds": 143.16
+   },
+   "independent_test_022": {
+    "video": "IMG_3111.MOV",
+    "seconds": 151.02
+   },
+   "independent_test_023": {
+    "video": "IMG_3111.MOV",
+    "seconds": 157.49
+   },
+   "independent_test_024": {
+    "video": "IMG_3111.MOV",
+    "seconds": 162.16
+   },
+   "independent_test_025": {
+    "video": "IMG_3111.MOV",
+    "seconds": 169.82
+   },
+   "independent_test_026": {
+    "video": "IMG_3111.MOV",
+    "seconds": 175.72
+   },
+   "independent_test_027": {
+    "video": "IMG_3111.MOV",
+    "seconds": 181.72
+   },
+   "independent_test_029": {
+    "video": "IMG_3111.MOV",
+    "seconds": 195.99
+   },
+   "independent_test_030": {
+    "video": "IMG_3111.MOV",
+    "seconds": 204.15
+   },
+   "independent_test_031": {
+    "video": "IMG_3111.MOV",
+    "seconds": 211.35
+   },
+   "independent_test_032": {
+    "video": "IMG_3111.MOV",
+    "seconds": 219.29
+   },
+   "independent_test_033": {
+    "video": "IMG_3111.MOV",
+    "seconds": 226.29
+   },
+   "independent_test_034": {
+    "video": "IMG_3111.MOV",
+    "seconds": 231.52
+   },
+   "independent_test_035": {
+    "video": "IMG_3111.MOV",
+    "seconds": 237.42
+   },
+   "independent_test_036": {
+    "video": "IMG_3111.MOV",
+    "seconds": 248.25
+   },
+   "independent_test_037": {
+    "video": "IMG_3111.MOV",
+    "seconds": 257.32
+   },
+   "independent_test_038": {
+    "video": "IMG_3111.MOV",
+    "seconds": 263.98
+   },
+   "independent_test_039": {
+    "video": "IMG_3111.MOV",
+    "seconds": 272.18
+   },
+   "independent_test_041": {
+    "video": "IMG_3111.MOV",
+    "seconds": 286.82
+   },
+   "independent_test_042": {
+    "video": "IMG_3111.MOV",
+    "seconds": 307.01
+   },
+   "independent_test_043": {
+    "video": "IMG_3111.MOV",
+    "seconds": 313.25
+   },
+   "independent_test_044": {
+    "video": "IMG_3111.MOV",
+    "seconds": 323.48
+   },
+   "trajectory_training_batch_v1_001": {
+    "video": "IMG_3111.MOV",
+    "seconds": 368.0
+   },
+   "trajectory_training_batch_v1_002": {
+    "video": "IMG_3111.MOV",
+    "seconds": 375.4
+   },
+   "trajectory_training_batch_v1_003": {
+    "video": "IMG_3111.MOV",
+    "seconds": 381.6
+   },
+   "trajectory_training_batch_v1_004": {
+    "video": "IMG_3111.MOV",
+    "seconds": 385.8
+   },
+   "trajectory_training_batch_v1_005": {
+    "video": "IMG_3111.MOV",
+    "seconds": 390.8
+   },
+   "trajectory_training_batch_v1_006": {
+    "video": "IMG_3111.MOV",
+    "seconds": 398.2
+   },
+   "trajectory_training_batch_v1_007": {
+    "video": "IMG_3111.MOV",
+    "seconds": 408.6
+   },
+   "trajectory_training_batch_v1_008": {
+    "video": "IMG_3111.MOV",
+    "seconds": 416.0
+   },
+   "trajectory_training_batch_v1_009": {
+    "video": "IMG_3111.MOV",
+    "seconds": 424.8
+   },
+   "trajectory_training_batch_v1_011": {
+    "video": "IMG_3111.MOV",
+    "seconds": 444.8
+   },
+   "trajectory_training_batch_v1_012": {
+    "video": "IMG_3111.MOV",
+    "seconds": 452.4
+   },
+   "trajectory_training_batch_v1_014": {
+    "video": "IMG_3111.MOV",
+    "seconds": 467.4
+   },
+   "trajectory_training_batch_v1_015": {
+    "video": "IMG_3111.MOV",
+    "seconds": 476.6
+   },
+   "trajectory_training_batch_v1_016": {
+    "video": "IMG_3111.MOV",
+    "seconds": 481.8
+   },
+   "trajectory_training_batch_v1_017": {
+    "video": "IMG_3111.MOV",
+    "seconds": 486.8
+   },
+   "trajectory_training_batch_v1_019": {
+    "video": "IMG_3111.MOV",
+    "seconds": 504.2
+   },
+   "trajectory_training_batch_v1_020": {
+    "video": "IMG_3111.MOV",
+    "seconds": 509.2
+   },
+   "trajectory_training_batch_v1_022": {
+    "video": "IMG_3111.MOV",
+    "seconds": 527.6
+   },
+   "trajectory_training_batch_v1_023": {
+    "video": "IMG_3111.MOV",
+    "seconds": 534.4
+   },
+   "trajectory_training_batch_v2_001": {
+    "video": "IMG_3110.MOV",
+    "seconds": 3.6
+   },
+   "trajectory_training_batch_v2_002": {
+    "video": "IMG_3110.MOV",
+    "seconds": 14.8
+   },
+   "trajectory_training_batch_v2_003": {
+    "video": "IMG_3110.MOV",
+    "seconds": 35.8
+   },
+   "trajectory_training_batch_v2_004": {
+    "video": "IMG_3110.MOV",
+    "seconds": 45.6
+   },
+   "trajectory_training_batch_v2_005": {
+    "video": "IMG_3110.MOV",
+    "seconds": 52.8
+   },
+   "trajectory_training_batch_v2_006": {
+    "video": "IMG_3110.MOV",
+    "seconds": 57.8
+   },
+   "trajectory_training_batch_v2_007": {
+    "video": "IMG_3110.MOV",
+    "seconds": 67.6
+   },
+   "trajectory_training_batch_v2_008": {
+    "video": "IMG_3110.MOV",
+    "seconds": 72.0
+   },
+   "trajectory_training_batch_v2_009": {
+    "video": "IMG_3110.MOV",
+    "seconds": 78.4
+   },
+   "trajectory_training_batch_v2_010": {
+    "video": "IMG_3110.MOV",
+    "seconds": 90.6
+   },
+   "trajectory_training_batch_v2_011": {
+    "video": "IMG_3110.MOV",
+    "seconds": 109.8
+   },
+   "trajectory_training_batch_v2_012": {
+    "video": "IMG_3110.MOV",
+    "seconds": 116.6
+   },
+   "trajectory_training_batch_v2_013": {
+    "video": "IMG_3110.MOV",
+    "seconds": 119.8
+   },
+   "trajectory_training_batch_v2_014": {
+    "video": "IMG_3110.MOV",
+    "seconds": 125.8
+   },
+   "trajectory_training_batch_v2_015": {
+    "video": "IMG_3110.MOV",
+    "seconds": 139.0
+   },
+   "trajectory_training_batch_v2_016": {
+    "video": "IMG_3110.MOV",
+    "seconds": 149.2
+   },
+   "trajectory_training_batch_v2_017": {
+    "video": "IMG_3110.MOV",
+    "seconds": 155.8
+   },
+   "trajectory_training_batch_v2_018": {
+    "video": "IMG_3110.MOV",
+    "seconds": 157.8
+   },
+   "trajectory_training_batch_v2_019": {
+    "video": "IMG_3110.MOV",
+    "seconds": 159.0
+   },
+   "trajectory_training_batch_v2_020": {
+    "video": "IMG_3110.MOV",
+    "seconds": 163.2
+   },
+   "trajectory_training_batch_v2_021": {
+    "video": "IMG_3110.MOV",
+    "seconds": 173.8
+   },
+   "practice_training_extension_v1_001": {
+    "video": "IMG_3110.MOV",
+    "seconds": 190.3
+   },
+   "practice_training_extension_v1_002": {
+    "video": "IMG_3110.MOV",
+    "seconds": 210.2
+   },
+   "practice_training_extension_v1_003": {
+    "video": "IMG_3110.MOV",
+    "seconds": 222.2
+   },
+   "practice_training_extension_v1_004": {
+    "video": "IMG_3110.MOV",
+    "seconds": 229.8
+   },
+   "practice_training_extension_v1_005": {
+    "video": "IMG_3110.MOV",
+    "seconds": 233.8
+   },
+   "practice_training_extension_v1_006": {
+    "video": "IMG_3110.MOV",
+    "seconds": 242.7
+   },
+   "practice_training_extension_v1_007": {
+    "video": "IMG_3110.MOV",
+    "seconds": 250.7
+   },
+   "practice_training_extension_v1_008": {
+    "video": "IMG_3110.MOV",
+    "seconds": 258.37
+   },
+   "practice_training_extension_v1_009": {
+    "video": "IMG_3110.MOV",
+    "seconds": 264.4
+   },
+   "practice_training_extension_v1_010": {
+    "video": "IMG_3110.MOV",
+    "seconds": 268.4
+   },
+   "practice_training_extension_v1_011": {
+    "video": "IMG_3110.MOV",
+    "seconds": 272.5
+   },
+   "practice_training_extension_v1_012": {
+    "video": "IMG_3110.MOV",
+    "seconds": 277.0
+   },
+   "practice_training_extension_v1_013": {
+    "video": "IMG_3110.MOV",
+    "seconds": 278.6
+   },
+   "practice_training_extension_v1_014": {
+    "video": "IMG_3110.MOV",
+    "seconds": 279.6
+   },
+   "practice_training_extension_v1_015": {
+    "video": "IMG_3110.MOV",
+    "seconds": 282.1
+   },
+   "practice_training_extension_v1_016": {
+    "video": "IMG_3110.MOV",
+    "seconds": 293.1
+   },
+   "practice_training_extension_v1_018": {
+    "video": "IMG_3110.MOV",
+    "seconds": 318.4
+   },
+   "practice_training_extension_v1_019": {
+    "video": "IMG_3110.MOV",
+    "seconds": 328.8
+   },
+   "practice_training_extension_v1_020": {
+    "video": "IMG_3110.MOV",
+    "seconds": 341.0
+   },
+   "practice_training_extension_v1_021": {
+    "video": "IMG_3110.MOV",
+    "seconds": 349.1
+   },
+   "unlabelled_IMG_3110_010936": {
+    "video": "IMG_3110.MOV",
+    "seconds": 364.54
+   },
+   "unlabelled_IMG_3110_010994": {
+    "video": "IMG_3110.MOV",
+    "seconds": 366.41
+   },
+   "unlabelled_IMG_3110_016722": {
+    "video": "IMG_3110.MOV",
+    "seconds": 557.37
+   },
+   "unlabelled_IMG_3110_017050": {
+    "video": "IMG_3110.MOV",
+    "seconds": 568.33
+   },
+   "unlabelled_IMG_3110_017258": {
+    "video": "IMG_3110.MOV",
+    "seconds": 575.23
+   },
+   "unlabelled_IMG_3110_017896": {
+    "video": "IMG_3110.MOV",
+    "seconds": 596.5
+   },
+   "unlabelled_IMG_3111_009984": {
+    "video": "IMG_3111.MOV",
+    "seconds": 332.75
+   },
+   "unlabelled_IMG_3111_010170": {
+    "video": "IMG_3111.MOV",
+    "seconds": 338.98
+   },
+   "unlabelled_IMG_3111_010340": {
+    "video": "IMG_3111.MOV",
+    "seconds": 344.65
+   },
+   "unlabelled_IMG_3111_016494": {
+    "video": "IMG_3111.MOV",
+    "seconds": 549.67
+   },
+   "unlabelled_IMG_3111_016684": {
+    "video": "IMG_3111.MOV",
+    "seconds": 556.1
+   },
+   "unlabelled_IMG_3111_016788": {
+    "video": "IMG_3111.MOV",
+    "seconds": 559.57
+   },
+   "unlabelled_IMG_3111_016864": {
+    "video": "IMG_3111.MOV",
+    "seconds": 562.1
+   },
+   "unlabelled_IMG_3111_017320": {
+    "video": "IMG_3111.MOV",
+    "seconds": 577.27
+   },
+   "unlabelled_IMG_3111_017414": {
+    "video": "IMG_3111.MOV",
+    "seconds": 580.43
+   },
+   "unlabelled_IMG_3111_017654": {
+    "video": "IMG_3111.MOV",
+    "seconds": 588.43
+   },
+   "unlabelled_IMG_3111_017836": {
+    "video": "IMG_3111.MOV",
+    "seconds": 594.5
+   },
+   "unlabelled_IMG_3111_018208": {
+    "video": "IMG_3111.MOV",
+    "seconds": 606.9
+   },
+   "unlabelled_IMG_3111_018432": {
+    "video": "IMG_3111.MOV",
+    "seconds": 614.36
+   },
+   "unlabelled_IMG_3111_018976": {
+    "video": "IMG_3111.MOV",
+    "seconds": 632.5
+   },
+   "unlabelled_IMG_3111_019404": {
+    "video": "IMG_3111.MOV",
+    "seconds": 646.76
+   },
+   "unlabelled_IMG_3111_019612": {
+    "video": "IMG_3111.MOV",
+    "seconds": 653.23
+   },
+   "unlabelled_IMG_3111_019760": {
+    "video": "IMG_3111.MOV",
+    "seconds": 658.63
+   },
+   "unlabelled_IMG_3111_019970": {
+    "video": "IMG_3111.MOV",
+    "seconds": 665.59
+   },
+   "unlabelled_IMG_3111_020164": {
+    "video": "IMG_3111.MOV",
+    "seconds": 672.09
+   },
+   "unlabelled_IMG_3111_020216": {
+    "video": "IMG_3111.MOV",
+    "seconds": 673.79
+   },
+   "unlabelled_IMG_3111_020360": {
+    "video": "IMG_3111.MOV",
+    "seconds": 678.63
+   },
+   "unlabelled_IMG_3111_020668": {
+    "video": "IMG_3111.MOV",
+    "seconds": 688.83
+   },
+   "unlabelled_IMG_3111_020846": {
+    "video": "IMG_3111.MOV",
+    "seconds": 694.79
+   },
+   "unlabelled_IMG_3111_021052": {
+    "video": "IMG_3111.MOV",
+    "seconds": 701.69
+   },
+   "unlabelled_IMG_3111_021354": {
+    "video": "IMG_3111.MOV",
+    "seconds": 711.72
+   },
+   "unlabelled_IMG_3111_021506": {
+    "video": "IMG_3111.MOV",
+    "seconds": 716.82
+   },
+   "unlabelled_IMG_3111_021748": {
+    "video": "IMG_3111.MOV",
+    "seconds": 724.89
+   },
+   "unlabelled_IMG_3111_021882": {
+    "video": "IMG_3111.MOV",
+    "seconds": 729.36
+   },
+   "unlabelled_IMG_3111_021976": {
+    "video": "IMG_3111.MOV",
+    "seconds": 732.46
+   },
+   "unlabelled_IMG_3111_022410": {
+    "video": "IMG_3111.MOV",
+    "seconds": 746.92
+   },
+   "unlabelled_IMG_3111_022780": {
+    "video": "IMG_3111.MOV",
+    "seconds": 759.25
+   },
+   "unlabelled_IMG_3111_023296": {
+    "video": "IMG_3111.MOV",
+    "seconds": 776.49
+   },
+   "unlabelled_IMG_3111_023454": {
+    "video": "IMG_3111.MOV",
+    "seconds": 781.72
+   },
+   "unlabelled_IMG_3111_023792": {
+    "video": "IMG_3111.MOV",
+    "seconds": 793.02
+   },
+   "unlabelled_IMG_3111_024026": {
+    "video": "IMG_3111.MOV",
+    "seconds": 800.79
+   },
+   "unlabelled_IMG_3111_024238": {
+    "video": "IMG_3111.MOV",
+    "seconds": 807.85
+   },
+   "unlabelled_IMG_3111_024510": {
+    "video": "IMG_3111.MOV",
+    "seconds": 816.95
+   },
+   "unlabelled_IMG_3111_024838": {
+    "video": "IMG_3111.MOV",
+    "seconds": 827.88
+   },
+   "unlabelled_IMG_3111_025036": {
+    "video": "IMG_3111.MOV",
+    "seconds": 834.45
+   },
+   "unlabelled_IMG_3111_025166": {
+    "video": "IMG_3111.MOV",
+    "seconds": 838.82
+   },
+   "unlabelled_IMG_3111_025436": {
+    "video": "IMG_3111.MOV",
+    "seconds": 847.78
+   },
+   "unlabelled_IMG_3111_025494": {
+    "video": "IMG_3111.MOV",
+    "seconds": 849.75
+   },
+   "unlabelled_IMG_3111_025630": {
+    "video": "IMG_3111.MOV",
+    "seconds": 854.28
+   },
+   "unlabelled_IMG_3111_025910": {
+    "video": "IMG_3111.MOV",
+    "seconds": 863.61
+   },
+   "unlabelled_IMG_3111_026146": {
+    "video": "IMG_3111.MOV",
+    "seconds": 871.45
+   },
+   "unlabelled_IMG_3111_026380": {
+    "video": "IMG_3111.MOV",
+    "seconds": 879.25
+   },
+   "unlabelled_IMG_3111_026600": {
+    "video": "IMG_3111.MOV",
+    "seconds": 886.61
+   },
+   "unlabelled_IMG_3111_026730": {
+    "video": "IMG_3111.MOV",
+    "seconds": 890.95
+   },
+   "unlabelled_IMG_3111_026948": {
+    "video": "IMG_3111.MOV",
+    "seconds": 898.21
+   },
+   "unlabelled_IMG_3111_027086": {
+    "video": "IMG_3111.MOV",
+    "seconds": 902.81
+   },
+   "unlabelled_IMG_3111_027406": {
+    "video": "IMG_3111.MOV",
+    "seconds": 913.51
+   },
+   "unlabelled_IMG_3111_027582": {
+    "video": "IMG_3111.MOV",
+    "seconds": 919.34
+   },
+   "unlabelled_IMG_3111_027700": {
+    "video": "IMG_3111.MOV",
+    "seconds": 923.28
+   },
+   "unlabelled_IMG_3111_027928": {
+    "video": "IMG_3111.MOV",
+    "seconds": 930.88
+   },
+   "unlabelled_IMG_3111_028206": {
+    "video": "IMG_3111.MOV",
+    "seconds": 940.11
+   },
+   "unlabelled_IMG_3111_028346": {
+    "video": "IMG_3111.MOV",
+    "seconds": 944.98
+   },
+   "unlabelled_IMG_3111_028662": {
+    "video": "IMG_3111.MOV",
+    "seconds": 955.34
+   },
+   "unlabelled_IMG_3111_028860": {
+    "video": "IMG_3111.MOV",
+    "seconds": 961.84
+   },
+   "unlabelled_IMG_3111_029074": {
+    "video": "IMG_3111.MOV",
+    "seconds": 969.08
+   },
+   "unlabelled_IMG_3111_029324": {
+    "video": "IMG_3111.MOV",
+    "seconds": 977.41
+   },
+   "unlabelled_IMG_3111_029540": {
+    "video": "IMG_3111.MOV",
+    "seconds": 984.57
+   },
+   "unlabelled_IMG_3111_029708": {
+    "video": "IMG_3111.MOV",
+    "seconds": 990.17
+   },
+   "unlabelled_IMG_3111_029780": {
+    "video": "IMG_3111.MOV",
+    "seconds": 992.57
+   },
+   "unlabelled_IMG_3111_029830": {
+    "video": "IMG_3111.MOV",
+    "seconds": 994.27
+   },
+   "unlabelled_IMG_3111_029982": {
+    "video": "IMG_3111.MOV",
+    "seconds": 999.34
+   },
+   "unlabelled_IMG_3111_030206": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1006.77
+   },
+   "unlabelled_IMG_3111_030404": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1013.41
+   },
+   "unlabelled_IMG_3111_030452": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1014.97
+   },
+   "unlabelled_IMG_3111_036316": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1210.46
+   },
+   "unlabelled_IMG_3111_036430": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1214.23
+   },
+   "unlabelled_IMG_3111_036548": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1218.16
+   },
+   "unlabelled_IMG_3111_036832": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1227.63
+   },
+   "unlabelled_IMG_3111_036878": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1229.19
+   },
+   "unlabelled_IMG_3111_037024": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1234.06
+   },
+   "unlabelled_IMG_3111_037082": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1236.03
+   },
+   "unlabelled_IMG_3111_037806": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1260.09
+   },
+   "unlabelled_IMG_3111_037900": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1263.22
+   },
+   "unlabelled_IMG_3111_038244": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1274.72
+   },
+   "unlabelled_IMG_3111_038542": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1284.62
+   },
+   "unlabelled_IMG_3111_038824": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1294.02
+   },
+   "unlabelled_IMG_3111_039278": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1309.15
+   },
+   "unlabelled_IMG_3111_039396": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1313.09
+   },
+   "unlabelled_IMG_3111_039492": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1316.29
+   },
+   "unlabelled_IMG_3111_039962": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1331.95
+   },
+   "unlabelled_IMG_3111_040256": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1341.69
+   },
+   "unlabelled_IMG_3111_040532": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1350.95
+   },
+   "unlabelled_IMG_3111_040662": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1355.32
+   },
+   "unlabelled_IMG_3111_040878": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1362.48
+   },
+   "unlabelled_IMG_3111_041004": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1366.68
+   },
+   "unlabelled_IMG_3111_041240": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1374.55
+   },
+   "unlabelled_IMG_3111_041404": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1380.05
+   },
+   "unlabelled_IMG_3111_041624": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1387.22
+   },
+   "unlabelled_IMG_3111_041750": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1391.55
+   },
+   "unlabelled_IMG_3111_042094": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1403.05
+   },
+   "unlabelled_IMG_3111_042164": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1405.38
+   },
+   "unlabelled_IMG_3111_042248": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1408.15
+   },
+   "unlabelled_IMG_3111_042338": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1411.15
+   },
+   "unlabelled_IMG_3111_042508": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1416.81
+   },
+   "unlabelled_IMG_3111_042652": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1421.61
+   },
+   "unlabelled_IMG_3111_042720": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1423.88
+   },
+   "unlabelled_IMG_3111_042966": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1432.11
+   },
+   "unlabelled_IMG_3111_043030": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1434.25
+   },
+   "unlabelled_IMG_3111_043234": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1441.01
+   },
+   "unlabelled_IMG_3111_043354": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1445.05
+   },
+   "unlabelled_IMG_3111_043454": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1448.35
+   },
+   "unlabelled_IMG_3111_043550": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1451.65
+   },
+   "unlabelled_IMG_3111_043966": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1465.45
+   },
+   "unlabelled_IMG_3111_044126": {
+    "video": "IMG_3111.MOV",
+    "seconds": 1470.75
+   }
+  }
+ },
+ "excluded_near_test_ranges": [],
+ "margin_s": 2.0
+}

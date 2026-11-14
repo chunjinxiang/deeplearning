@@ -1,0 +1,354 @@
+{
+  "report": {
+    "shooting_outcomes_preserved": 44,
+    "shooting_outcomes_changed": 0,
+    "counts": {
+      "total_events": 44,
+      "made": 19,
+      "missed": 25,
+      "classified_attempts": 44,
+      "shooting_percentage": 43.2,
+      "unknown": 0,
+      "unassociated_events": 44,
+      "unlocalized_events": 44,
+      "extrapolated_events": 0,
+      "plotted_events": 0
+    },
+    "pose_queries": 6,
+    "pose_scored": 5,
+    "pose_withheld": 1,
+    "duplicate_import": {
+      "added": 0,
+      "duplicates": 44,
+      "total": 44
+    },
+    "limitations": [
+      "Recorded development smoke test, not new accuracy or real-time performance.",
+      "Pose uses annotation-assisted player identity and disjoint provisional reference shots.",
+      "Court calibration is not confirmed for this video: no positions or heatmap accuracy claimed.",
+      "Only the first six automatic events received pose inference; all 44 shooting events passed through the court event contract."
+    ]
+  },
+  "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+  "fps": 30.00181774115366,
+  "filename": "practice_session_01_camera_a_first_330s.mov",
+  "six_pose_examples": [
+    {
+      "shot_id": "all_frames_001",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "player": "navy",
+      "identity_basis": "annotation_assisted",
+      "model": "v1-upper",
+      "status": "scored_provisional_profile",
+      "reason": "",
+      "release_frame": 50,
+      "release_timestamp": 1.6665656871655055,
+      "shooter_box": [
+        1254.30126953125,
+        1003.8504638671875,
+        1447.648193359375,
+        1732.3663330078125
+      ],
+      "card": {
+        "distance": 40.27654266357422,
+        "relative_distance": 1.8858894636007797,
+        "score": 36.21112938878097,
+        "normalised_distance": 1.4920168361680273,
+        "score_norm": "spread",
+        "score_method": "calibrated",
+        "percentile_score": 0.0,
+        "phases": {
+          "load": 0.005955536268230471,
+          "set": 0.6279292543508362,
+          "release": 0.04270250133118953,
+          "follow-through": 0.015239065864206695
+        },
+        "legs": 0.0,
+        "top": {
+          "phase": "set",
+          "joint": 0,
+          "name": "head",
+          "direction": "higher",
+          "z": 69.05176683201027
+        },
+        "sentence": "Set: head higher than your usual shots"
+      },
+      "scoring_seconds": 0.03637279999747989
+    },
+    {
+      "shot_id": "all_frames_002",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "player": "navy",
+      "identity_basis": "annotation_assisted",
+      "model": "v1-upper",
+      "status": "scored_provisional_profile",
+      "reason": "",
+      "release_frame": 330,
+      "release_timestamp": 10.999333535292337,
+      "shooter_box": [
+        1633.5838623046875,
+        1096.3363037109375,
+        1750.6636962890625,
+        1566.1234130859375
+      ],
+      "card": {
+        "distance": 31.161638259887695,
+        "relative_distance": 1.459097563406551,
+        "score": 55.421490150008026,
+        "normalised_distance": 1.154361468279121,
+        "score_norm": "spread",
+        "score_method": "calibrated",
+        "percentile_score": 2.3972691271845536,
+        "phases": {
+          "load": 0.705717424497226,
+          "set": 0.9255982008927409,
+          "release": 0.050601837594533454,
+          "follow-through": 0.11775254769778004
+        },
+        "legs": 12.859157432909129,
+        "top": {
+          "phase": "set",
+          "joint": 0,
+          "name": "head",
+          "direction": "higher",
+          "z": 50.403406576284006
+        },
+        "sentence": "Set: head higher than your usual shots"
+      },
+      "scoring_seconds": 0.030562399999325862
+    },
+    {
+      "shot_id": "all_frames_003",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "player": "navy",
+      "identity_basis": "annotation_assisted",
+      "model": "v1-upper",
+      "status": "unavailable",
+      "reason": "runner-up within 0.15 box heights"
+    },
+    {
+      "shot_id": "all_frames_004",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "player": "red",
+      "identity_basis": "annotation_assisted",
+      "model": "v1-upper",
+      "status": "scored_provisional_profile",
+      "reason": "",
+      "release_frame": 695,
+      "release_timestamp": 23.165263051600526,
+      "shooter_box": [
+        1054.2344970703125,
+        975.3444213867188,
+        1239.9715576171875,
+        1736.92724609375
+      ],
+      "card": {
+        "distance": 13.078781127929688,
+        "relative_distance": 0.7012580012088102,
+        "score": 96.74318064045687,
+        "normalised_distance": 0.4085351371612387,
+        "score_norm": "spread",
+        "score_method": "calibrated",
+        "percentile_score": 94.47435838160077,
+        "phases": {
+          "load": 94.3394175621822,
+          "set": 88.6551207051525,
+          "release": 99.56368872929062,
+          "follow-through": 99.9090020305203
+        },
+        "legs": 74.83096327612148,
+        "top": {
+          "phase": "set",
+          "joint": 14,
+          "name": "shooting-side knee",
+          "direction": "further out",
+          "z": -0.43206176501009214
+        },
+        "sentence": "Set: close to your usual shots (largest difference: shooting-side knee further out than your usual shots)"
+      },
+      "scoring_seconds": 0.03610130000015488
+    },
+    {
+      "shot_id": "all_frames_005",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "player": "navy",
+      "identity_basis": "annotation_assisted",
+      "model": "v1-upper",
+      "status": "scored_provisional_profile",
+      "reason": "",
+      "release_frame": 886,
+      "release_timestamp": 29.531543976572756,
+      "shooter_box": [
+        1823.09033203125,
+        1078.00341796875,
+        1943.132080078125,
+        1572.627685546875
+      ],
+      "card": {
+        "distance": 26.259967803955078,
+        "relative_distance": 1.2295841033238226,
+        "score": 67.7127584922043,
+        "normalised_distance": 0.9727824557336118,
+        "score_norm": "spread",
+        "score_method": "calibrated",
+        "percentile_score": 11.934720942178467,
+        "phases": {
+          "load": 6.316679234641763,
+          "set": 5.526435860763589,
+          "release": 0.5942027095228352,
+          "follow-through": 1.4625082205032058
+        },
+        "legs": 21.454744486273036,
+        "top": {
+          "phase": "release",
+          "joint": 10,
+          "name": "shooting hand",
+          "direction": "closer in",
+          "z": 23.506727434881654
+        },
+        "sentence": "Release: shooting hand closer in than your usual shots"
+      },
+      "scoring_seconds": 0.020032599997648504
+    },
+    {
+      "shot_id": "all_frames_006",
+      "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+      "player": "navy",
+      "identity_basis": "annotation_assisted",
+      "model": "v1-upper",
+      "status": "scored_provisional_profile",
+      "reason": "",
+      "release_frame": 1118,
+      "release_timestamp": 37.264408765020704,
+      "shooter_box": [
+        2055.3203125,
+        1104.8155517578125,
+        2186.177734375,
+        1575.851806640625
+      ],
+      "card": {
+        "distance": 28.655179977416992,
+        "relative_distance": 1.341736366211704,
+        "score": 61.63091432243952,
+        "normalised_distance": 1.0615114441885174,
+        "score_norm": "spread",
+        "score_method": "calibrated",
+        "percentile_score": 7.070096102767732,
+        "phases": {
+          "load": 0.05123129242742109,
+          "set": 4.1775067265705,
+          "release": 7.8858871745711,
+          "follow-through": 0.07334547904053228
+        },
+        "legs": 24.032782876557945,
+        "top": {
+          "phase": "set",
+          "joint": 1,
+          "name": "head",
+          "direction": "higher",
+          "z": 29.475689881502547
+        },
+        "sentence": "Set: head higher than your usual shots"
+      },
+      "scoring_seconds": 0.01909669999804464
+    }
+  ],
+  "shooting_checks": {
+    "run": 47,
+    "passed": 47,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "success": true,
+    "skip_reasons": []
+  },
+  "integration_checks": {
+    "run": 167,
+    "passed": 166,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 1,
+    "success": true,
+    "skip_reasons": [
+      "needs the frozen fits and SPL sequences (not committed)"
+    ]
+  },
+  "preservation": {
+    "upstream_files_unchanged": 175,
+    "original_files_changed": [
+      ".gitignore",
+      "README.md",
+      "notebooks/shot_03_evaluation.ipynb"
+    ],
+    "original_experiment_cells_unchanged": 107,
+    "pose_assets_unchanged": 9,
+    "branches": {
+      "2.0": "164193ee09e7a5f0858755b5ef83d78416d71057",
+      "origin/pose/dev": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "origin/feature/automatic-court-segmentation": "84fd5a18a916e97147c5c85621b1187e69e737c5"
+    },
+    "pose_assets_sha256": {
+      "outputs/pose/models/frozen/v1-upper.pkl": "f494fd832bc6cad00f01a03257b0fe441125747cc9a9062b10f524b32a75d98d",
+      "outputs/pose/models/frozen/v1-upper-plus-a.pkl": "d92db7553a065f79ab8c4449fc5828112e2c81b0eadce21b22794fcf39706957",
+      "outputs/pose/models/upper_final_a.pkl": "33b62b2be96016c546e772bb02a86a544f47b9f988fe8613e3b3bec56589f623",
+      "outputs/pose/models/upper_final_lower.pkl": "337c4d1c5d1ea75fdd2e7528aac058982ddb948745c2809384e24c4c7a489923",
+      "outputs/pose/models/b2_final.pkl": "3af0f44d74385475f218d05c35402b4173f3843d3f7642dcd2319165e4f0feb5",
+      ".cache/models/distill-own-trackid-960.pt": "2aff9b54a2db6395d6a26c51e9265cd0cb29f23d5b773e0ba7f07237044df856",
+      ".cache/models/yolo11n-pose.pt": "869e83fcdffdc7371fa4e34cd8e51c838cc729571d1635e5141e3075e9319dc0",
+      ".cache/models/yolo11m-pose.pt": "29b17eaf3a3117cbea906090dbedf9159f7c6a49db58ec8b99ed2dfde1cf6eb2",
+      ".cache/models/yolo11x-pose.pt": "013c43543b0751b8918486ba96e01ee44a59040683a07f96cc22bcc2cb7785f8"
+    }
+  },
+  "pose_runtime": {
+    "python": "3.13.7",
+    "core_versions": {
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pandas": "2.3.3",
+      "ultralytics": "8.4.173",
+      "opencv-python": "4.14.0.94"
+    },
+    "differences_from_full_freeze": [
+      "anyio 4.16.0 (pinned 4.15.1)",
+      "certifi 2026.10.23 (pinned 2026.7.22)",
+      "executing 2.3.0 (pinned 2.2.1)",
+      "fastjsonschema missing (pinned 2.22.2)",
+      "filelock 4.2.10 (pinned 4.0.12)",
+      "flatbuffers missing (pinned 25.12.19)",
+      "fonttools 4.68.0 (pinned 4.66.1)",
+      "ipython 9.18.1 (pinned 9.17.1)",
+      "jedi 0.20.1 (pinned 0.20.0)",
+      "ml-dtypes missing (pinned 0.6.0)",
+      "nbclient missing (pinned 0.11.0)",
+      "nbformat missing (pinned 5.11.1)",
+      "nest-asyncio2 1.7.4 (pinned 1.7.3)",
+      "onnx missing (pinned 1.23.2)",
+      "onnxruntime missing (pinned 1.31.1)",
+      "openvino missing (pinned 2026.4.1)",
+      "openvino-telemetry missing (pinned 2025.2.0)",
+      "platformdirs 4.14.5 (pinned 4.12.3)",
+      "polars 2.1.0 (pinned 1.44.2)",
+      "polars-runtime-32 2.1.0 (pinned 1.44.2)",
+      "protobuf missing (pinned 7.36.2)",
+      "python-dateutil 4.0.0 (pinned 2.9.0.post0)",
+      "pytz 2026.6 (pinned 2026.5)",
+      "pyzmq 27.3.0 (pinned 27.2.0)",
+      "setuptools 84.2.1 (pinned 84.0.0)",
+      "six missing (pinned 1.17.0)",
+      "tensorrt-cu13 missing (pinned 10.16.1.11)",
+      "tensorrt-cu13-bindings missing (pinned 10.16.1.11)",
+      "tensorrt-cu13-libs missing (pinned 10.16.1.11)",
+      "threadpoolctl 3.8.0 (pinned 3.7.0)",
+      "torchinfo missing (pinned 1.8.0)",
+      "tornado 6.6.1 (pinned 6.5.10)",
+      "tzdata 2026.6 (pinned 2026.5)",
+      "ultralytics-platform 0.1.111 (pinned 0.1.80)",
+      "ultralytics-thop 2.2.5 (pinned 2.2.2)",
+      "wcwidth 0.9.4 (pinned 0.9.2)"
+    ],
+    "note": "Core inference/numerical pins match; optional exports omitted. Full SPL fingerprint not checked."
+  }
+}

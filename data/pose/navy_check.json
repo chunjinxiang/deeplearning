@@ -1,0 +1,46 @@
+{
+ "navy 01": {
+  "shots": 35,
+  "wrist_above_shoulder_at_release": 0.6425191164016724,
+  "shooting_above_guide_at_release": 0.09147107601165771,
+  "wrist_peak_after_release_s": 0.1063829787234043,
+  "elbow_angle_at_release": 146.0620099678381,
+  "shooting_shoulder_x": 0.18599668145179749,
+  "guide_wrist_above_shoulder": 0.45769786834716797,
+  "share_wrist_above_shoulder": 1.0,
+  "share_shooting_above_guide": 0.8571428571428571
+ },
+ "navy 02": {
+  "shots": 4,
+  "wrist_above_shoulder_at_release": 0.6343756914138794,
+  "shooting_above_guide_at_release": 0.11327046155929565,
+  "wrist_peak_after_release_s": 0.06489361702127672,
+  "elbow_angle_at_release": 150.04008414569046,
+  "shooting_shoulder_x": -0.01340891420841217,
+  "guide_wrist_above_shoulder": 0.5137538313865662,
+  "share_wrist_above_shoulder": 1.0,
+  "share_shooting_above_guide": 1.0
+ },
+ "red 01": {
+  "shots": 25,
+  "wrist_above_shoulder_at_release": 0.6573631763458252,
+  "shooting_above_guide_at_release": -0.0019768476486206055,
+  "wrist_peak_after_release_s": 0.1063829787234043,
+  "elbow_angle_at_release": 155.86605686577246,
+  "shooting_shoulder_x": 0.28396153450012207,
+  "guide_wrist_above_shoulder": 0.401791512966156,
+  "share_wrist_above_shoulder": 1.0,
+  "share_shooting_above_guide": 0.48
+ },
+ "red 02": {
+  "shots": 36,
+  "wrist_above_shoulder_at_release": 0.6122403740882874,
+  "shooting_above_guide_at_release": 0.016809284687042236,
+  "wrist_peak_after_release_s": 0.1063829787234043,
+  "elbow_angle_at_release": 153.11646782365995,
+  "shooting_shoulder_x": -0.05577967315912247,
+  "guide_wrist_above_shoulder": 0.38933297991752625,
+  "share_wrist_above_shoulder": 1.0,
+  "share_shooting_above_guide": 0.5833333333333334
+ }
+}

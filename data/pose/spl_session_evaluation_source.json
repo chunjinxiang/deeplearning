@@ -1,0 +1,641 @@
+{
+  "repository": "Sport-Performance-Lab/SPL-Open-Data",
+  "commit": "a3f9cffbde917b1e1747cedd6ec25dfab18c6051",
+  "session": "2025-12-18",
+  "participant": "P0001",
+  "trials": [
+    {
+      "name": "BB_FT_P0001_T0001.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0001.json",
+      "bytes": 2385805,
+      "git_blob_sha1": "7ca18fac37806137fd3cd559f5c0ecd8339db5aa",
+      "role": "compatibility"
+    },
+    {
+      "name": "BB_FT_P0001_T0002.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0002.json",
+      "bytes": 2386373,
+      "git_blob_sha1": "212de191e3be183409d2a4eeeab6dfe9f3f192ed",
+      "role": "compatibility"
+    },
+    {
+      "name": "BB_FT_P0001_T0003.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0003.json",
+      "bytes": 2342321,
+      "git_blob_sha1": "39447bced7be33c5c1bd18fbbbc64bbaa5d4a76e",
+      "role": "compatibility"
+    },
+    {
+      "name": "BB_FT_P0001_T0004.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0004.json",
+      "bytes": 2386011,
+      "git_blob_sha1": "38c874d7ea8e220bca69bee0f234feb29deffd3a",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0005.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0005.json",
+      "bytes": 2385691,
+      "git_blob_sha1": "e3923401ebb3ec7bfc513bc0931a8ede14a2b43e",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0006.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0006.json",
+      "bytes": 2385862,
+      "git_blob_sha1": "6e79a9575d2030ffbb0ac26d6e5852d7889049a3",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0007.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0007.json",
+      "bytes": 2384918,
+      "git_blob_sha1": "7e9b6ad3db1bcf05e0976614135b00ea484108d6",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0008.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0008.json",
+      "bytes": 2381398,
+      "git_blob_sha1": "e6c89ce531a8f3c7900478a2d1952a95ee828452",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0009.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0009.json",
+      "bytes": 2384147,
+      "git_blob_sha1": "6230da3615454aca9939105698d2a5398231b19b",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0010.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0010.json",
+      "bytes": 2385778,
+      "git_blob_sha1": "16af346531129fb9090530ccdffbb1be4c820ed4",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0011.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0011.json",
+      "bytes": 2384777,
+      "git_blob_sha1": "9d12c5db982f7564de816d8ccbc24a3470f3c051",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0012.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0012.json",
+      "bytes": 2385051,
+      "git_blob_sha1": "c76389b38a7cbaac32a1d33590f87ba9c42edbfd",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0013.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0013.json",
+      "bytes": 2386197,
+      "git_blob_sha1": "fbc4446b95bfb2f2a0c1a5aca0c98688859496b0",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0014.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0014.json",
+      "bytes": 2384248,
+      "git_blob_sha1": "ccb0073a82a991a9784e1e80354e72d85e08fcff",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0015.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0015.json",
+      "bytes": 2385304,
+      "git_blob_sha1": "c5c7323bf3e9fae00ed47fc8964fd356bad7946f",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0016.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0016.json",
+      "bytes": 2384014,
+      "git_blob_sha1": "c8187d54e0c88ba90995bc95749f513dc6c62278",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0017.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0017.json",
+      "bytes": 2383728,
+      "git_blob_sha1": "89c702c5bf266dd77f227a57f3bdb2e786774823",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0018.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0018.json",
+      "bytes": 2382489,
+      "git_blob_sha1": "00454a7f4fc87cfd4fb2497b8f326e23920898b3",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0019.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0019.json",
+      "bytes": 2386468,
+      "git_blob_sha1": "8dd46cf723f7c61eacc649d6ca17e897489e49f9",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0020.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0020.json",
+      "bytes": 2385155,
+      "git_blob_sha1": "802eb995486f213d9a920e3f79af3bc0b429acc2",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0021.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0021.json",
+      "bytes": 2386869,
+      "git_blob_sha1": "29ebdd4235baa7583a6be6f7812e1d3e884f07b7",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0022.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0022.json",
+      "bytes": 2383743,
+      "git_blob_sha1": "0c504c02692c6d67210be7141ae6c45dd1fed484",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0023.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0023.json",
+      "bytes": 2381635,
+      "git_blob_sha1": "a8b2f4ddd8ffb0af842e3d087c7077fa9e030de4",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0024.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0024.json",
+      "bytes": 2340923,
+      "git_blob_sha1": "c50acb18c08ba13ff9c413f943f317b494a47738",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0025.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0025.json",
+      "bytes": 2385476,
+      "git_blob_sha1": "6961585a816e03d9aaa18fb23e2332259de84c65",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0026.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0026.json",
+      "bytes": 2386248,
+      "git_blob_sha1": "bc3d955cc23fd5a32a6102a3d949745c9959c11c",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0027.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0027.json",
+      "bytes": 2384494,
+      "git_blob_sha1": "bd5bcdd351cea42098c72e6e9a9c469bdc38107b",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0028.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0028.json",
+      "bytes": 2385693,
+      "git_blob_sha1": "0400350308c9a7d70c318445b1f88af5c957494a",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0029.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0029.json",
+      "bytes": 2385940,
+      "git_blob_sha1": "dd0f7219492f7456c4a0bc166b0d514a19db1213",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0030.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0030.json",
+      "bytes": 2385712,
+      "git_blob_sha1": "65ee1a5abaae7bd652b26362adff658c45989652",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0031.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0031.json",
+      "bytes": 2384637,
+      "git_blob_sha1": "9872d7cd2b50e235a4c5371a54d69b08b1c523ee",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0032.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0032.json",
+      "bytes": 2348554,
+      "git_blob_sha1": "e8f61ed9f1823394838b3fd2c7f8831d516d7207",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0033.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0033.json",
+      "bytes": 2385170,
+      "git_blob_sha1": "77d636c8612daf4ca71b7cd22213cb4fc5d91be0",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0034.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0034.json",
+      "bytes": 2385383,
+      "git_blob_sha1": "98cafcee1ef3c1e310b2ebb3b7972b892c444b2e",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0035.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0035.json",
+      "bytes": 2385779,
+      "git_blob_sha1": "411c90167912bb5b05795713adc05ddc3b065edf",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0036.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0036.json",
+      "bytes": 2385195,
+      "git_blob_sha1": "18e6d5e0d4235266a58ba7cac7cbcdc515b9427c",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0037.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0037.json",
+      "bytes": 2386838,
+      "git_blob_sha1": "1445c6a01e8aeb0244ca36b8877c6dc69727344f",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0038.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0038.json",
+      "bytes": 2384664,
+      "git_blob_sha1": "dbbd441973702aa9245d3a7c1590a25f007d6b45",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0039.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0039.json",
+      "bytes": 2385315,
+      "git_blob_sha1": "bc04cd3051ad73a74607961a3b56e6adb70fc38d",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0040.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0040.json",
+      "bytes": 2382627,
+      "git_blob_sha1": "7e3cffaed3e5ab6174ae412c6d012e4be6f1dba2",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0041.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0041.json",
+      "bytes": 2382998,
+      "git_blob_sha1": "2ec4a9fc32679dbd041f4de8e7117e30f9c43ffd",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0042.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0042.json",
+      "bytes": 2385876,
+      "git_blob_sha1": "faff44d99047a8edf30db3ad2e86e6b91f4ab2b1",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0043.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0043.json",
+      "bytes": 2383613,
+      "git_blob_sha1": "000a55390f1d3002745223732f9114dcebac9019",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0044.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0044.json",
+      "bytes": 2386175,
+      "git_blob_sha1": "8672be31c32259acbd569f24dc4c81ab844f22ee",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0045.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0045.json",
+      "bytes": 2369859,
+      "git_blob_sha1": "82ad18860ecf6dae21dcde4b81ea25e2d2155b47",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0046.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0046.json",
+      "bytes": 2383092,
+      "git_blob_sha1": "b743005dbae6d89ba58c7350fa4c8e7f7e02383b",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0047.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0047.json",
+      "bytes": 2384375,
+      "git_blob_sha1": "5fa48ebebaa0fee3ab516f6cc709ea4f6f9c964f",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0048.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0048.json",
+      "bytes": 2362027,
+      "git_blob_sha1": "5a04d1fc6f97d525d9e6a2e17e63a45ab9b19b64",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0049.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0049.json",
+      "bytes": 2386172,
+      "git_blob_sha1": "a3b0d5c7acdf0e4e06218505868222223e0d63f7",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0050.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0050.json",
+      "bytes": 2384094,
+      "git_blob_sha1": "30d77d45dc1cb046a3154027f5ae7424963f30c8",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0051.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0051.json",
+      "bytes": 2384523,
+      "git_blob_sha1": "d374a226a4bf2cb8d3f7fe3d05d28386b1c384d8",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0052.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0052.json",
+      "bytes": 2384337,
+      "git_blob_sha1": "e295b480bb22b4465b05b225e01c8a93b87a3cac",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0053.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0053.json",
+      "bytes": 2385068,
+      "git_blob_sha1": "4de49e02c3b88c2d9d762bade5efd3780811ce93",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0054.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0054.json",
+      "bytes": 2384888,
+      "git_blob_sha1": "e10979cfa115c79467e782adeee0e563c63cd4c6",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0055.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0055.json",
+      "bytes": 2383803,
+      "git_blob_sha1": "97425e031db9fc45dfa12364134da4c93c4c742d",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0056.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0056.json",
+      "bytes": 2384179,
+      "git_blob_sha1": "85d327e8cb07a28fb68324a2e91c37e7785a88f2",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0057.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0057.json",
+      "bytes": 2383113,
+      "git_blob_sha1": "0353c461e431f598dbc0f7d0ad8d5df9ef43423c",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0058.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0058.json",
+      "bytes": 2380451,
+      "git_blob_sha1": "75dfc5a6766cfbceba53aad61d992a23c2a46162",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0059.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0059.json",
+      "bytes": 2383876,
+      "git_blob_sha1": "9313e5c25543fbac21f6843bded58afa5041f813",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0060.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0060.json",
+      "bytes": 2384122,
+      "git_blob_sha1": "60115b73d1bce203ad939aef8e149350b7a411ae",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0061.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0061.json",
+      "bytes": 2384705,
+      "git_blob_sha1": "ca0682a6f0e5a7e792efd28bf53e479c78d3b92b",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0062.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0062.json",
+      "bytes": 2385033,
+      "git_blob_sha1": "bb8341abc5dc1308947bbb816345cc4c9aa508ea",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0063.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0063.json",
+      "bytes": 2383596,
+      "git_blob_sha1": "248b9fbb17e05df4f75c6372b8b8d5c955a94004",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0064.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0064.json",
+      "bytes": 2385001,
+      "git_blob_sha1": "a15d6f6ee8e6ea6ec247599c18b19282872ceb9e",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0065.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0065.json",
+      "bytes": 2385224,
+      "git_blob_sha1": "5ab60ba5738ebdad21c17b901ce0fb7d85c32aa0",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0066.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0066.json",
+      "bytes": 2384326,
+      "git_blob_sha1": "bdf93648df4f54cbf5504297ef2a8d56ee777128",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0067.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0067.json",
+      "bytes": 2386757,
+      "git_blob_sha1": "5d139b0fd47a94c4c1bdb1cedfd0ce9ee4e6bd8f",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0068.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0068.json",
+      "bytes": 2381738,
+      "git_blob_sha1": "2e726752748986e55578da90660e54e686d370ee",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0069.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0069.json",
+      "bytes": 2380650,
+      "git_blob_sha1": "325e746fa185f119bfae454d9922e738e7bd578a",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0070.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0070.json",
+      "bytes": 2385483,
+      "git_blob_sha1": "cd7d4960cb34f7d5bd20c131db56fa727e4bb4c4",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0071.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0071.json",
+      "bytes": 2384811,
+      "git_blob_sha1": "913397cc4ad0cbbc2c4b78ecdab60e33bfbdc08c",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0072.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0072.json",
+      "bytes": 2330284,
+      "git_blob_sha1": "296c552c4431e3d178632a19af703b6ec372e8c8",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0073.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0073.json",
+      "bytes": 2385534,
+      "git_blob_sha1": "64a0f0b3eec35cb467c4e229c086aac8b91304ae",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0074.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0074.json",
+      "bytes": 2385727,
+      "git_blob_sha1": "79f642a0e6217c3c849859e0c9ed5a44e6b4dbb7",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0075.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0075.json",
+      "bytes": 2386315,
+      "git_blob_sha1": "7a42384b9f1a44cd2d07da66b9271478df6c1c59",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0076.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0076.json",
+      "bytes": 2383171,
+      "git_blob_sha1": "c60922cdc1cd91a5cb99ccd088b62c74c09beb2e",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0077.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0077.json",
+      "bytes": 2382884,
+      "git_blob_sha1": "de3b02ccf942529453a515e04ba7fb93d9856126",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0078.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0078.json",
+      "bytes": 2385881,
+      "git_blob_sha1": "687882cedf6ae4b84e85b20d54330e3bb363b658",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0079.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0079.json",
+      "bytes": 2384362,
+      "git_blob_sha1": "9f1e78fc8dc7a0c302a1d211a64289c49af40038",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0080.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0080.json",
+      "bytes": 2386136,
+      "git_blob_sha1": "406433c9e0928a69797ec7cdc77dd9966d9ff517",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0081.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0081.json",
+      "bytes": 2385930,
+      "git_blob_sha1": "96f566b06bb821bc4d70bb968a0353b0e5db33c4",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0082.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0082.json",
+      "bytes": 2386991,
+      "git_blob_sha1": "2b6eb16d87f8cf2d87b8e4aafbd018effe07aa5e",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0083.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0083.json",
+      "bytes": 2385607,
+      "git_blob_sha1": "d03724a9c8d70eed1436034353c9ba941204e772",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0084.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0084.json",
+      "bytes": 2382563,
+      "git_blob_sha1": "443f6704739e94cd9ba61d6a498a44003b3d8bf5",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0085.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0085.json",
+      "bytes": 2382273,
+      "git_blob_sha1": "05870de00c96979d12f66a60e4f3e0eaef21cff2",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0086.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0086.json",
+      "bytes": 2384596,
+      "git_blob_sha1": "5df41445a230af4a862f8df413c578355fe406a3",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0087.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0087.json",
+      "bytes": 2384903,
+      "git_blob_sha1": "cffd4e4079f0cc05039385cbf08cdbdf19a26768",
+      "role": "evaluation"
+    },
+    {
+      "name": "BB_FT_P0001_T0088.json",
+      "path": "basketball/freethrow/data/2025-12-18/P0001/BB_FT_P0001_T0088.json",
+      "bytes": 2385690,
+      "git_blob_sha1": "e6c6f0679b745b4d6d0dd5e3d4521741ed373c99",
+      "role": "evaluation"
+    }
+  ],
+  "support_files": [
+    {
+      "name": "LICENSE",
+      "path": "LICENSE",
+      "bytes": 1578,
+      "git_blob_sha1": "cd26a8cda2ab563e75e8161913580103fedeea62",
+      "role": "documentation"
+    },
+    {
+      "name": "README.md",
+      "path": "basketball/freethrow/README.md",
+      "bytes": 10882,
+      "git_blob_sha1": "af3afbfbc5f5568b076fb4cb0776673b6c1d2a1f",
+      "role": "documentation"
+    }
+  ],
+  "plan_sha256": "421b2484dee0ae1b31d3dd40a70dcb047b1490a703e9bdf5d202d404789f54f7"
+}

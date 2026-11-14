@@ -1,0 +1,256 @@
+{
+  "unit": "participant (both P0001 sessions always together)",
+  "validation_rule": "the player after the test player, in ID order, among the training players",
+  "trials_per_participant": {
+    "P0001": 213,
+    "P0002": 93,
+    "P0003": 90,
+    "P0004": 89,
+    "P0005": 98
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "test": [
+        "P0001"
+      ],
+      "validation": [
+        "P0002"
+      ],
+      "train": [
+        "P0003",
+        "P0004",
+        "P0005"
+      ],
+      "trials": {
+        "test": 213,
+        "validation": 93,
+        "train": 277
+      }
+    },
+    {
+      "fold": 1,
+      "test": [
+        "P0002"
+      ],
+      "validation": [
+        "P0003"
+      ],
+      "train": [
+        "P0001",
+        "P0004",
+        "P0005"
+      ],
+      "trials": {
+        "test": 93,
+        "validation": 90,
+        "train": 400
+      }
+    },
+    {
+      "fold": 2,
+      "test": [
+        "P0003"
+      ],
+      "validation": [
+        "P0004"
+      ],
+      "train": [
+        "P0001",
+        "P0002",
+        "P0005"
+      ],
+      "trials": {
+        "test": 90,
+        "validation": 89,
+        "train": 404
+      }
+    },
+    {
+      "fold": 3,
+      "test": [
+        "P0004"
+      ],
+      "validation": [
+        "P0005"
+      ],
+      "train": [
+        "P0001",
+        "P0002",
+        "P0003"
+      ],
+      "trials": {
+        "test": 89,
+        "validation": 98,
+        "train": 396
+      }
+    },
+    {
+      "fold": 4,
+      "test": [
+        "P0005"
+      ],
+      "validation": [
+        "P0001"
+      ],
+      "train": [
+        "P0002",
+        "P0003",
+        "P0004"
+      ],
+      "trials": {
+        "test": 98,
+        "validation": 213,
+        "train": 272
+      }
+    }
+  ],
+  "own": {
+    "note": "own footage is never part of an SPL fold; kept by recording for adaptation and tests",
+    "recordings": {
+      "practice_recording_01": [
+        "independent_test_001",
+        "independent_test_002",
+        "independent_test_003",
+        "independent_test_004",
+        "independent_test_005",
+        "independent_test_006",
+        "independent_test_007",
+        "independent_test_008",
+        "independent_test_009",
+        "independent_test_010",
+        "independent_test_011",
+        "independent_test_012",
+        "independent_test_013",
+        "independent_test_014",
+        "independent_test_015",
+        "independent_test_016",
+        "independent_test_017",
+        "independent_test_018",
+        "independent_test_019",
+        "independent_test_020",
+        "independent_test_021",
+        "independent_test_022",
+        "independent_test_023",
+        "independent_test_024",
+        "independent_test_025",
+        "independent_test_026",
+        "independent_test_027",
+        "independent_test_029",
+        "independent_test_030",
+        "independent_test_031",
+        "independent_test_032",
+        "independent_test_033",
+        "independent_test_034",
+        "independent_test_035",
+        "independent_test_036",
+        "independent_test_038",
+        "independent_test_039",
+        "independent_test_041",
+        "independent_test_042",
+        "independent_test_043",
+        "independent_test_044",
+        "same_session_holdout_v1_002",
+        "same_session_holdout_v1_003",
+        "same_session_holdout_v1_006",
+        "same_session_holdout_v1_007",
+        "same_session_holdout_v1_008",
+        "same_session_holdout_v1_009",
+        "same_session_holdout_v1_010",
+        "same_session_holdout_v1_011",
+        "same_session_holdout_v1_012",
+        "same_session_holdout_v1_014",
+        "same_session_holdout_v1_015",
+        "same_session_holdout_v1_016",
+        "same_session_holdout_v1_017",
+        "same_session_holdout_v1_018",
+        "same_session_holdout_v1_019",
+        "same_session_holdout_v1_021",
+        "same_session_holdout_v1_022",
+        "same_session_holdout_v1_023",
+        "trajectory_training_batch_v1_001",
+        "trajectory_training_batch_v1_002",
+        "trajectory_training_batch_v1_003",
+        "trajectory_training_batch_v1_004",
+        "trajectory_training_batch_v1_005",
+        "trajectory_training_batch_v1_006",
+        "trajectory_training_batch_v1_007",
+        "trajectory_training_batch_v1_008",
+        "trajectory_training_batch_v1_009",
+        "trajectory_training_batch_v1_011",
+        "trajectory_training_batch_v1_012",
+        "trajectory_training_batch_v1_014",
+        "trajectory_training_batch_v1_015",
+        "trajectory_training_batch_v1_016",
+        "trajectory_training_batch_v1_017",
+        "trajectory_training_batch_v1_019",
+        "trajectory_training_batch_v1_020",
+        "trajectory_training_batch_v1_022",
+        "trajectory_training_batch_v1_023"
+      ],
+      "practice_recording_02": [
+        "practice_mlp_test_v1_001",
+        "practice_mlp_test_v1_002",
+        "practice_mlp_test_v1_003",
+        "practice_mlp_test_v1_004",
+        "practice_mlp_test_v1_005",
+        "practice_mlp_test_v1_006",
+        "practice_mlp_test_v1_007",
+        "practice_mlp_test_v1_008",
+        "practice_mlp_test_v1_009",
+        "practice_mlp_test_v1_010",
+        "practice_mlp_test_v1_011",
+        "practice_mlp_test_v1_012",
+        "practice_mlp_test_v1_013",
+        "practice_mlp_test_v1_014",
+        "practice_mlp_test_v1_015",
+        "practice_mlp_test_v1_016",
+        "practice_mlp_test_v1_017",
+        "practice_mlp_test_v1_018",
+        "practice_mlp_test_v1_019",
+        "practice_mlp_test_v1_020",
+        "practice_mlp_test_v1_021",
+        "practice_training_extension_v1_001",
+        "practice_training_extension_v1_002",
+        "practice_training_extension_v1_003",
+        "practice_training_extension_v1_004",
+        "practice_training_extension_v1_005",
+        "practice_training_extension_v1_006",
+        "practice_training_extension_v1_007",
+        "practice_training_extension_v1_008",
+        "practice_training_extension_v1_009",
+        "practice_training_extension_v1_010",
+        "practice_training_extension_v1_011",
+        "practice_training_extension_v1_012",
+        "practice_training_extension_v1_013",
+        "practice_training_extension_v1_014",
+        "practice_training_extension_v1_015",
+        "practice_training_extension_v1_016",
+        "practice_training_extension_v1_018",
+        "practice_training_extension_v1_019",
+        "practice_training_extension_v1_020",
+        "practice_training_extension_v1_021",
+        "trajectory_training_batch_v2_001",
+        "trajectory_training_batch_v2_002",
+        "trajectory_training_batch_v2_003",
+        "trajectory_training_batch_v2_004",
+        "trajectory_training_batch_v2_005",
+        "trajectory_training_batch_v2_006",
+        "trajectory_training_batch_v2_007",
+        "trajectory_training_batch_v2_008",
+        "trajectory_training_batch_v2_009",
+        "trajectory_training_batch_v2_010",
+        "trajectory_training_batch_v2_011",
+        "trajectory_training_batch_v2_012",
+        "trajectory_training_batch_v2_013",
+        "trajectory_training_batch_v2_014",
+        "trajectory_training_batch_v2_015",
+        "trajectory_training_batch_v2_017",
+        "trajectory_training_batch_v2_018",
+        "trajectory_training_batch_v2_019",
+        "trajectory_training_batch_v2_020",
+        "trajectory_training_batch_v2_021"
+      ]
+    }
+  }
+}

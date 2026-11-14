@@ -1,0 +1,1319 @@
+{
+  "base": "164193ee09e7a5f0858755b5ef83d78416d71057",
+  "sources": {
+    "court": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+    "pose": "ea2b573af2db377d7d9a74f5a62116ef1ec623df"
+  },
+  "files": [
+    {
+      "component": "court",
+      "path": "courtvision/__init__.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "existing_kept",
+      "upstream_sha256": "d831a21e077964a5419db40d58694fa6b7a43909d73eee49c14203f9ab8a3999"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/backend/__init__.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "30b7d39429f45a0e8cafc55f8c2da9300b4087a16745c347f99f6df31d11b258"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/backend/contracts.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "8622eacd0a575fdbeb813b620836f3b41a42821a3602b390c1c384ecd7a5596d"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/backend/detection.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "56bd5fd5612a5461143eac0098bf20e9b85fa3a808100e8c0b11382eb5592ec7"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/backend/diagnostics.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "e8d1ebc0b3a2f4481579b569f7fb44bbe250b8d7582ebfa9295d55e91755eb76"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/backend/http_api.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "f7b4019dc40c2d6a384ba9f21891bf128e1b76a35b8e3a8f47aedb917287c5e4"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/backend/playback.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "066fc9ce0d6c0d30f678f580e3a9577975aa6474b52a28360850e2f6de4f2bf8"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/backend/processor.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "8ce2fcea1fb6cd309dce567e6dc21557b1af7d99904deed5d1dfb334ec1778ab"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/backend/rendering.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "d58978937231731afc8722fff8b7ceeef2af2108d1a6c9d2d24457a1da4f5506"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/backend/service.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "4ae3dfee245d41d06f617b9bcac7fe8c55d877de237fd9e2bd8d4edf7603d318"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/backend/shot_chart_rendering.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "3a2dd9361ed4f7a26613cd4cfcc2f63a7a9a81029112803494cca7ccfbdfd3a7"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/backend/shot_events.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "3e18584bc3fc9b63fd18ee33310380de904c02f1c71bb1f28ac6c54a48af4127"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/backend/shots.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "62097993121c87e932907314dd4366c416fcf0a46808a96f32c8ff7b00aa9872"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/backend/temporal.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "566f925015c2f9a55bc504c6c19718c526547df4277acb8c42d6aa7ef56b3efc"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/backend/video_inputs.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "6f2b79f93ddaf405ee416a4b499454ce6b40a7fe8c47e533989083f6e6527a1a"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/basic_detector.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "704a20e20941bf2b89e0afe73069805b5db711771f155824c77ad291408775a9"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/camera_alignment.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "33bc304ac429332f1c6846b8e61a762b0fb623b75459a75cba0124fe190ae80b"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/core.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "existing_kept",
+      "upstream_sha256": "e3a212fd0dcb526ccaa2969239f20f96dc9ed77f40860806558b663d4cf3a826"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/corner_identity.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "719ac488116daa86379a38122db86db001ffde896ff8c10aff1b4a640301f634"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/court_registration_v2/__init__.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "0a046c8a8c5b36d7abe7c684efe059b382d1d08fc1711fd13c7293c4b1d9aee8"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/court_registration_v2/augmentation.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "6e61ca310cb8b67a8ab6a297c487060b8070579d807eb88b8cdbe0223680df4d"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/court_registration_v2/core.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "87f34962b1b591c7fef237057b051d70538aa53bfbc72fb1cd6e06454fc73310"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/court_registration_v2/court_plane_registration.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "c6099be5f88b10581c0af8f267eb3b94938ff8b428cad35107c8a1255f8cb5ab"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/court_registration_v2/examples.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "164d7ab06fe6592d39cba8c01440d04c409424d6af141890917b517ccfd1e5e8"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/court_registration_v2/gui.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "ea2834079ae13e8ea1b135dd3ee14cc6e25fee12560fcb3c598f51754b68a639"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/court_registration_v2/half_court.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "52e5b4a7e21438ce3b2d7a2904d6b5a07a543ab107526833e4e3a417a61dc42c"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/court_registration_v2/learning.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "fe22c2685e5763709023da7395524dbde17edc32aa12b011a965512933618967"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/court_registration_v2/memorization.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "fb31f612abd89599426b53238701714e36091d406a4128dccbbd704da3a6de28"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/court_registration_v2/phase4.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "48f935e0f83ff70cc045b308f8a41459847060e6c7b2ac1a6c140e4b7029f31a"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/court_registration_v2/propagation.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "b4bde65e677847ba83d2d25e7bd82fb22eed19a274129513489835ebb467fe69"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/court_registration_v2/registration_assistance.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "4d93defdae5961504b48c0baa9ac61bf7ee6a73be21809d9bcd83f3434657e52"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/court_registration_v2/suggestions.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "6fc2dc444e230c0a549e01eaf3856e6012ad04d6f911bb552de73b77be5d65f2"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/court_registration_v2/video_tracking.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "b96037917877b7f7cc4a0610460bea70ddfff16c2c99399d374ae8d8c30d6f04"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/court_registration_v2/workflow_policy.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "0d8c4f28e02eb29a50fef19b87f40154350a120bb18b2de58b33f2c184e7fcb6"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/court_utils.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "bcb92114d64832d2ed811c757208aef1dadec0ee07a1e3d0917b72b7f08a718d"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/evaluation.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "existing_kept",
+      "upstream_sha256": "c662eb305112360af857ab8f3f25cd4be5d8442a158dea2ce41728093dfd3713"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/features.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "existing_kept",
+      "upstream_sha256": "64616df626b8c2a292fd5444b3b968f8fa959d9cf3a8bd3fa8ee966450b8237c"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/hoop_recovery.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "existing_identical",
+      "upstream_sha256": "baa943e6f640ccef6e5f41f2320831bafd5e37980afc893bb3f1660d58c68645"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/landmark_annotations.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "14bdf7e6af23b039489522b4bd18c10056b64a15c80b49584083471199b60aa7"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/landmark_augmentation.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "45fc21f7a76b4b11ef140ff4c51f1c84835a851c8ef9f5405003f58b90a0a876"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/landmark_cnn.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "4f7b4381acb4431346d9b1f0d720ae5b14f8053750f362542ab6768c199949f7"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/landmark_transfer.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "f539d9976a47fc3c07d8273a94271960f757afb40ed75e313cf1a0bee5073d4a"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/mask_geometry.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "4de38a9cddb74766f9fcafee460e03d6001140e495a6e27c3bfdbf9603c8511b"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/models.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "existing_kept",
+      "upstream_sha256": "a680a8d4f78ad4aa1504dd817cc294109a0e6c5d44f51551cf043c6c622aa285"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/pipeline.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "existing_kept",
+      "upstream_sha256": "fb2f556abd082a64091c1b320c4499b176455aa19ab687ad090708edfb94db7c"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/player_identity.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "d2f57809b23782b5f95b473dc96881b32fbc0cd988ad74f4e3275f6de375e137"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/player_mapping.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "97bbbe3f6e049c925dea69e69311838b8ff726c2fb2ef04227be9ae85006a837"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/practice_candidate.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "existing_identical",
+      "upstream_sha256": "573755eb8ce2b7bfb3c73e2f7e88d50978df392a16f34ec1f921ddba07640fef"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/retry.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "existing_kept",
+      "upstream_sha256": "01f58ca7c920187104760bdc59807348ac17d9f207bce9b655fbebc5e79d374e"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/review.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "existing_identical",
+      "upstream_sha256": "47a9104fae6c5544b8441592dbdace292e95fe38a25c679dc94c954aecb1cd80"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/scoring.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "existing_kept",
+      "upstream_sha256": "2ac43e014375fe14d30019842c4c1db45cc87a9e394351df1c861a5316a077f1"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/shooter_association.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "43232237597c33409ee4d3bac7e63528db36af64fdbd269fff0f93d17487fab3"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/shot_chart.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "fdfad8e62637754cd9d0f11fd827ef9533a474f6660ec58f8aa3fb61360a8b6c"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/video_classifier.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "existing_identical",
+      "upstream_sha256": "96c8bea08bf26417070c8d499206606bb00688e7d8e9e48399e153031d9a7859"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/video_paths.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "f926d85d04b2d91731aba5fc98f36782ef518cd87ad7ee5d2785502ea73afd7e"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/video_rendering.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "8d1b0b92b05f4bed3139f58af1566442a44e50d896c444edcdd91385a9978a9c"
+    },
+    {
+      "component": "court",
+      "path": "courtvision/video_workflow.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "36caeeef5c154588411a331e3a625cd0de15ae049279d0c2709ad3ed194d5ede"
+    },
+    {
+      "component": "court",
+      "path": "data/court_registration_v2/batches/phase3b_five_videos_20261109/learning_registry.json",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "5fba18db78e753494292dd5afde2d1ab9fe1bb1efb3949d0fb29f1c974ae0c36"
+    },
+    {
+      "component": "court",
+      "path": "data/court_registration_v2/workflow_policy.json",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "14e4116720cc56c9712b8882b51a18c4ee9a28fc8da2fd71608ada89418df6cf"
+    },
+    {
+      "component": "court",
+      "path": "tests/test_backend_calibration_ux.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "bb0445e86804d7d46545e82847687db4082911aeecfd64effb0312aa78445efe"
+    },
+    {
+      "component": "court",
+      "path": "tests/test_backend_experience.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "4ef09af204c6fcd5188649c7c8c89911103c6f6b7072c65333c14ba5f466a99f"
+    },
+    {
+      "component": "court",
+      "path": "tests/test_backend_multi_shots.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "fb216575460b29bf3b25192284cab974e6ad153ad4b81b3ac9eb2ec291cdb85c"
+    },
+    {
+      "component": "court",
+      "path": "tests/test_backend_mvp.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "48ed9c2376ac2d6ca14402fed7947163c309da5b683f3f80294d94de74958dd8"
+    },
+    {
+      "component": "court",
+      "path": "tests/test_backend_range_controls.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "3206fab3cada2d39b1b6d9048d6b3988501f993e37de2d6440304a8723ac3c25"
+    },
+    {
+      "component": "court",
+      "path": "tests/test_backend_shot_integration.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "0f0e85ac2c2cb6201fe275d7874985958ab459dd2b43d3af865f4e61bcf3e15c"
+    },
+    {
+      "component": "court",
+      "path": "tests/test_backend_video_inputs.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "8bded493c5c59b2d6062a8049bdbd2ed9f865dc93eb06ea0102f31ab7a66fa90"
+    },
+    {
+      "component": "court",
+      "path": "tests/test_backend_walkthrough.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "33f5c17d5cd40ff47b3f125df818e980fd39fef7c607e9a1f33ee331ed4968e1"
+    },
+    {
+      "component": "pose",
+      "path": "app/pose/README.md",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "2982b90946e6107750007c1dfc2260cc06df2ef9bbcdabf249203800ec41d12f"
+    },
+    {
+      "component": "pose",
+      "path": "app/pose/__init__.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "855d1b499985a738ad35669aee2a0c3fe0355be51ec0297d3a193bd16aeec606"
+    },
+    {
+      "component": "pose",
+      "path": "app/pose/distill_eval.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "dbd56ba2e877189fc1b2108a4ba95397c75b16c0ab2eaf3a2a11707d1da23ce6"
+    },
+    {
+      "component": "pose",
+      "path": "app/pose/engine.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "1eaec0670171b60e6e7b5cadcc5f6f2fa37ddad1d9da77c0bee44afd9e3face2"
+    },
+    {
+      "component": "pose",
+      "path": "app/pose/environment.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "bc2d3877109664ef1d97e67b094421e95a334594975291c14ed4c9e03f3ba7ee"
+    },
+    {
+      "component": "pose",
+      "path": "app/pose/generality_replay.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "42b2e8e6d2870a7118bd715b864a4f834ef85f3d24a137ee0223d193f98f8541"
+    },
+    {
+      "component": "pose",
+      "path": "app/pose/live_demo.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "8744d6900e3e1399852dec353c7736c0a42566136757100b698672f6c4309fef"
+    },
+    {
+      "component": "pose",
+      "path": "app/pose/max_eval.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "f3883971c8e2006acf872c98391fd27bb628264f7e5324394144846f31ff6fee"
+    },
+    {
+      "component": "pose",
+      "path": "app/pose/replay.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "59f41cdb6c26b73d893bac33f8d7c745956a5f409bfedf88b630b7d36d70ac6b"
+    },
+    {
+      "component": "pose",
+      "path": "app/pose/score_eval.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "88e74b85c0668b662a614bbcbb09e6b54e0929b86e8e9a2821dea6055977afc6"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/__init__.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "62dccda21b6d37ef0b83f8ac8a27122692f0de0589673fb9785443a8dc259e00"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/adapt_data.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "159dc2d16b4d88e6a5c4e875c3ef75e40f3a449790ee80d05e15daee52037cc5"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/adapt_eval.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "9209978da7db498b8eb479485e5ccafb225027a3664e43a4add038dcdb267e27"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/adapt_train.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "06c1dfeec4a94d515e1f99db237e5e6f65b30b62ff59372747640bb0938464a5"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/baselines.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "cb0561daff4293ce111754d276d9d0d15050fed8bf99583ed6c0657a510adb38"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/checks.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "18aadadb64001f349f2d9a005840ecf98808d699e818eda6817b96745bdeedd4"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/combined.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "ba30656c2c6ac1548b817cbac9ced6807aa89a998a6983fa81f0c93a4ab5ee58"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/comparator.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "11066d5eaffaf07deeab9b40d9e50ee7b66733df75bcd42997d4b377732fe98b"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/datasets.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "4f8cc605d173f0564b373ccb5e8ea7a076d140a9f470d05db66a39d11499412e"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/deep_eval.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "5259d1cd392d1b77214ee15316812f63d514360b11fca4e200addfda62ef09fe"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/deep_last.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "827002e759aed2bfc3efdce5e72d99fe311842a3b02a164ea8e340e9aac5e414"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/dense.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "cae4f8bbbbd2f19302e8541a5630c65e1340c5329bc2e6dea613d65b2fa2d341"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/deploy.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "d78bf43587b3174ca8771c6b5a237afa2eacdc1e9b35742cb3df21122fee1aff"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/deploy_eval.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "5c6ae2a41485fa38b4642a9415f11299aba50dee6cf4ca4a181a3b03114905e3"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/distill.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "c766aa4224971ae84b34a3f1f11baad2511777ba6d77eac440a00937dec81daa"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/evaluate.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "8c398a71197119548fb4310b832b56c7c98a956db0c13559929845d641a3248a"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/export.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "867a91cfb7ba21acb3187c141825bfca972034ccfea6e83d89258efa0547800d"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/extract.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "4622b63895000e5707abbfe2e8408250e49fa9150b4c91d94226c029e2c2bac0"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/faults.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "d5451c615a9d02e06e12649b7d95de83234d8ff216832b218f2c62e0eb56e7af"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/final_tests.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "98ee8ef645d714de8a029174419a0f06993733e7f2e42db92a6df09bb140ca9d"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/frozen.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "38bfd44864bb7bf6d1124595715b0278558eab6669c053bd26b8704a9fe6d9f9"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/fusion.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "9445b413864eff0dea4d963513430021856babedcbd00c286ba405b87552ec5a"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/generalisation.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "71a5024a50dd6608df5baf9b4defc1378b3dd47f3d64a923ca33a2d4b4251b8c"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/generality.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "a2424ea2b1fda1bb39091f4896d8c97421bc8691553087c0861adb932648cfd9"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/generality_eval.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "41f2ab031fcb98447900d2557af46727a681df065e8e6ce81a53330df1cda2d5"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/generality_train.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "7775d1c98bfa3d574a4726733f1926b73b34dee5f168fa3bedc546c16b37980f"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/kinematics.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "895177d76f0712b9a414a36992c4dcd8a11e5c04ce054cdb51ccee7beb0ed9c7"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/lifting.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "5deda8f21c2986c66f48b8c9ea83737c8e4c5fcdc5facb10f48ebfa1a336c9aa"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/live.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "815b34051bad8100d5e219e72aefbdf7aaa668d81d820152fc6e78de82160c33"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/models.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "f64a7b71d2cca15464e87ebce5d010031c6dec8dd9181d331756dc64b2922ccd"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/motionbert.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "b10f9cc1c05e68436873034f00c41abdefbdb9cdc4b43069893da3f8967a8e0e"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/online.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "4e3555e4590fa6bd24ca141a79896431d5a41d06eaa7ec8fb99ab6ab818c63cd"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/players.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "a06a30ab6c9e674b759ff887ac859d664f8b03d3be8b78630efd97c31eb68c86"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/pose_eval.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "af0e8bfb0868f86d2b5eb32d67855d540c8c98bc05d3910b1a8bf36598da4605"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/preprocess.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "50cda32e52adcadc00208aa3b72aaf520efebbc0077b632eea7b90735acd0418"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/project.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "2d4ce67b08bd5300bd66d80343e86d019c7113ec88c5c8e5b5cc4e5f8ffb0e9d"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/release.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "5d1aae8f3eca872d74afb7c7d81d291985bb440e817f66c1a69b54a0bde96e89"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/release_check.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "1a50bfc2aa2f06e42608169d406d88813d5c0a26fe90b33aff77b7ab6b48a685"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/score_diagnosis.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "8e95af4b1bb38ea012fbdba998e29fbecce7c62a2f877875ca58ba1a70a67f1d"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/session.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "93502aca14f4bf7118f4c1cf754f3b0d99a8996cdfff8cf420771e276907104b"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/shot_detect.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "e9bacb6463813c1cfd856a2362c85165ba9f20e3798e1ba46b30afbdc3ff55cf"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/shot_index.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "6c1e50d24bea0f4e64498941cf7397c1adc8942654320b7bf7ad82a1a51d4803"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/spl.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "f4967779946030391c84bc1e099ed6c1479d823658eab28d76453bb4885c2faf"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/threads.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "0f442aaa765b5ca3371074019afe85ec2e55adaadb7888462884fe4f46de6e4c"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/trackid.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "dd045629cf7700e19c66e055d7cb74ac1deb09f176d1be221467db259b1102c5"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/train.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "2dd30bb7f4ae12d883d1c7fd108caec8567baa170056d47be7a7f45e99f61848"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/unlabelled.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "ba6cba8ecbe5fa294f989e6d13bd39e5b0868b1ab7d4723bb549435d8279ff49"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/upper.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "d68893481123bcdd12427bd34acfa91ecb89df836681dfdae346adab8356fb60"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/upper_eval.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "3a098dd27d0ba76643958a0e10c1cb7442627710d6c5cc7c20d6842b8c9774f7"
+    },
+    {
+      "component": "pose",
+      "path": "courtvision/pose/viewaug.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "1e17499ee37c364377cbf164585a697aa1ced738594fc47f7156b0be1947b71a"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/combined_models.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "5b89519d966172864afd1eefac6652c69fdd5d38ef3a998fb984a574c6081097"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/deep_adapted.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "4d4c8c9ad41198a77a4f60a70e76bbe3122d81c8e7c53a80a5252c696115d204"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/deep_last.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "e2c21c5691342df532ac6129bbe85f1693e68f25cb0214215e1ccf6147b437b1"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/deploy_exports.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "13797f63df227db0591602387acb87339765c1a5eba2970a3418eeefdd286d28"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/deploy_results.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "e481c5a300bb0139f7ef7097ece117d891cca97d957f278678dd93680d612a63"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/distill_manifest.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "a19e21ef0a068e96e3b664fd6e48a03048e9f19b8295d5495d9c16e7f521299d"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/distill_results.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "b1e657410a3f2e5e96bd38d5e0e1c0fa147188cd8a64c45814857971cff7d692"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/final_tests.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "f08a124c8532c603b297d2619f7627d5ae4c99f614e922537cbeb15db4ea1c4e"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/frozen_models.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "6db0019aca2c9ee7aa0afccd62958c2e3dcbc9b56dea761a73761e4124ebfc0b"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/generality_manifest.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "c93a859ffa539c0f82e41d614bcd2f0c494d1e731b095ea141933de3c5fc95c7"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/generality_results.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "399c5a9ba9849f4c8179dca10e4fd119c5e4d2312611db7f677c17b93df32474"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/identity_threshold.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "59588525cd0c334af725fb71d21372ba0addf534298fc907d615c5aec6440332"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/live_replay.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "e78197b1d4c44696942451b4bbc634292743b6b2b4d8182fe10848a852ec1981"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/live_replay_11b.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "adf87d8db2aae9834baa5dcfb5fcf54e685fa23c2a9fcb97d21cf6f2cf534433"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/live_replay_11c.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "a53e3528ad0fa520fd0140ba3051d1dc5aaa97d743429d8a263b80fe4075b007"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/live_replay_12.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "77ff07c5af135b19be2db740b14fb51586a7a661c9785de690d0330b70406771"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/live_replay_12b.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "9e348190b273f03bbaf3d89e410793beebabf4fd2185178e2d2b41edf1ebe239"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/live_score_eval.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "4a705a5525eb620f7ae0fcc7eca9e9e533f738a0693bffa6775091ce51c59087"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/max_model.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "d52c851ad0d5c464dac0cc473c0762699a6246b34fb26876d95af1968a4b4b16"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/motionbert_fault_retention.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "afbc247adb2ef3d3e1a591cf87cb242ce04c283c572895cf69f72bd32e27d47d"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/motionbert_generalisation.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "6488f053cbd8ca30dde6f0fa3b7041d365b0bf789e3eafed5b892d97d2ac902e"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/motionbert_provenance.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "47b4dd4926f86b714648f7dfc348b503fd3f58ca0d2a760035fae3b973c16807"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/navy_check.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "40928d8101f74b6f883358b7bfa2e45f489ca334653a644d650c079971f3875f"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/own_pose_quality.csv",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "396897e7f914aa9bfc86f454d22795c9281cb4e9876b8a734ff6b31581d7f683"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/player_labels.csv",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "02229bdad1f85d01dcc0fe67c72bc86e60c7d334e84ea81926f3ded44caf6cbe"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/score_calibration.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "20f4a426f98818805101d0f7fb2f70b59c52e165bc73e270b717b4630ff1f61d"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/score_calibration_a-real.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "bc93d68f4477f587fd3382b3d5340de3c23db1d8192ff9b5845107c6759acbea"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/score_calibration_fusion.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "9ef0aee87601f43c8c657d4a2b8f204053bb998501770c75a321a4542d5a0bde"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/score_calibration_upper.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "f0876adf71b571272db2e20c4e38554f8b0283aa28e001e8f7d3dabc5d7da681"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/score_calibration_v1-upper.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "31189dcf7393fdfd952a97a7ff2bc077454446b013629d167f557935f9cdc5f2"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/score_calibration_v3-aug.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "1e35a888af514a82c36419f3732d2a46899f682815e1b1527f2fa4fc492c5a96"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/score_calibration_v3-early-b1-upper.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "0531e4cfac3c36e47d4533d6bd712e543d18af45cca9207c0e82ed026021080f"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/score_diagnosis.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "64d5cd96e191da80514337cf223d4705700c95d1afe7276d0c34c973cb868da0"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/shot_index.csv",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "85510232d35d606c271cd2c2ca667c8f6af73a0b23f60965e57d2a2b7f162efa"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/spl_manifest_v2.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "8e585f53ba1314ecb940fe38277f08a3c35d145f0aee4c0c5c6c43d3673091a3"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/spl_session_evaluation_plan.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "d49a76caa72db221685e969e974202bf83e1599674b735b8b73191c0ebd0d4a6"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/spl_session_evaluation_source.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "932171f46dbc347a1b5324b36c96cb279ff02fa8d2a777f09d83db1a070d510c"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/spl_source_manifest.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "e7b5eb4b6e56d8c3c2157e2e30fa3760560fa97f5f5a2aef4569300a574c8d8b"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/splits_lopo.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "22d8108c237146a18db66129223c5e1c19d215441e9ac06abcb3b449b7662a1a"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/splits_own.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "a4c0cd583fdd3a8c03c2db8b9d29cdb991aa585d1aeb119ff94d4ba9e488cf58"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/stage1_shots.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "031ea13a94b60d44214cb7374415cfa8ec29a5e800e04dfcc0fd480cd56c70d5"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/trackid3x3_provenance.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "bc448314e7dd2db8515aef7728319af60b7062530d4bde6498f40c3965acdc5e"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/trackid3x3_split.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "1bce9654e8a342bb3e170a77fe23940e7bd440edd031c9cf288f74b2a7a970f6"
+    },
+    {
+      "component": "pose",
+      "path": "data/pose/upper_body.json",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "baab02a529a9c252e7850c2546b188cd0132279bfe63867b092f331cc0e0c63b"
+    },
+    {
+      "component": "pose",
+      "path": "tests/test_pose_environment.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "5cb028905d556293a71ae010fabba8f08bc72457140339cc85800fc0723d88f0"
+    },
+    {
+      "component": "pose",
+      "path": "tests/test_pose_extract.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "62c680e70911a2dae4bcec78db247978575799571ba265c127ec049ea50ecf45"
+    },
+    {
+      "component": "pose",
+      "path": "tests/test_pose_kinematics.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "74c03668059e679fecf0d0bd0422e0e9a70a86949e3d2f151067998a0a601555"
+    },
+    {
+      "component": "pose",
+      "path": "tests/test_pose_preprocess.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "2080b6e368f335122a486aa1fcaf88dc06ccb213cdb0f8e54e2f1dc9931b7736"
+    },
+    {
+      "component": "pose",
+      "path": "tests/test_pose_release.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "8ea4bec04d4328013e533df4f304ea3cd7f07e48a7076de53268bb7eb4c903b2"
+    },
+    {
+      "component": "pose",
+      "path": "tests/test_pose_threads.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "b31bafadba0045782c8e68e79dcc62e1ed03e6f7d6095d147574d6877fba854c"
+    },
+    {
+      "component": "pose",
+      "path": "third_party/motionbert/DSTformer.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "da465d9c47f73c87d86569aa702d8a26a9c1d9fae311ffdd05da27e41fb9313c"
+    },
+    {
+      "component": "pose",
+      "path": "third_party/motionbert/LICENSE",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "045ee95b545fb51f5c6e28e1a50644fe618f6278f3c8720852c6fe96f53b472f"
+    },
+    {
+      "component": "pose",
+      "path": "third_party/motionbert/NOTICE.md",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "3e9c2e8635880184b7c12502ec33d55734980a054159817a10c20062976f9e47"
+    },
+    {
+      "component": "pose",
+      "path": "third_party/motionbert/drop.py",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "44b1af7912ae46c62c5b74712dae31697afc697e788c8dd9c5050602a2397173"
+    },
+    {
+      "component": "court",
+      "path": "tools/calibration_picker.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "7c86b388351f4270c270bc57f970de7b8919b6e4fbfed9ec3f0677beed29539b"
+    },
+    {
+      "component": "court",
+      "path": "tools/backend_range_controls.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "0c23c28c7271f28f3e20b6a606baf1c81c7c7e761bd4f0160e3007a2d94ea259"
+    },
+    {
+      "component": "court",
+      "path": "tools/demo_shot_event_integration.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "cbecdd9868d7d88173d2feb130fa0c56f9984f057215f15acc14a95fbb0dd0f4"
+    },
+    {
+      "component": "court",
+      "path": "tools/backend_walkthrough.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "250f013f47a54b56f84189ca0cebcec12120ae26cd429f053480bf54af642217"
+    },
+    {
+      "component": "court",
+      "path": "tools/run_backend_demo.py",
+      "revision": "84fd5a18a916e97147c5c85621b1187e69e737c5",
+      "action": "copied_exact",
+      "sha256": "0242b2ab1622a5404988f669200f2e2fdb15a1ae4d8de6b7b08956d44bcb866f"
+    },
+    {
+      "component": "pose",
+      "path": "requirements-pose.lock.txt",
+      "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
+      "action": "copied_exact",
+      "sha256": "317f7a21fe8641efb5e0f597585c08f4cc41d11aa18937c12112437c7502b49e"
+    }
+  ],
+  "scope": "Runtime and direct contract tests. Research notebooks, datasets, training runs and unrelated research tests stay on source branches."
+}

@@ -1,0 +1,120 @@
+{
+ "note": "Exports aren't committed. TensorRT engines are built per machine, so their hashes are this PC's.",
+ "calibration_frames": 300,
+ "exports": {
+  "lite-general-960-torch": {
+   "bytes": 6255593,
+   "sha256": "cea2c51812e045df0fa98ea53322c58655a60b66d28cd83ed1878142a57d9baf"
+  },
+  "lite-general-960-onnx": {
+   "bytes": 12189593,
+   "sha256": "3bff4572d9771312c8e4cbe33d042f882cf95cc51c75d9565060db6c3f425696"
+  },
+  "lite-general-960-openvino": {
+   "bytes": 12275994,
+   "sha256": "de7d38fdfffe38b9311f4d4cf62e693ad004822da41a5b08abc9f0f44e6eef62"
+  },
+  "lite-general-960-openvino-int8": {
+   "bytes": 4112441,
+   "sha256": "7985ce3ab65a3cc6a3ecd9ca7a19ff733fa92f8c55a1ed73ccfc85a0d9895b4d"
+  },
+  "lite-general-960-tensorrt": {
+   "bytes": 9696010,
+   "sha256": "24d6408ef7147311a2f62a24e60d8eb473037adfd4bea080adf53bf6f1be30e9"
+  },
+  "lite-general-640-torch": {
+   "bytes": 6255593,
+   "sha256": "cea2c51812e045df0fa98ea53322c58655a60b66d28cd83ed1878142a57d9baf"
+  },
+  "lite-general-640-onnx": {
+   "bytes": 11853532,
+   "sha256": "e3dbceced42bd81117526d1ba787687ec727aaab1669251eed6c3233b879b25e"
+  },
+  "lite-general-640-openvino": {
+   "bytes": 12023634,
+   "sha256": "12975cc34031e28eb155ee2e6dc5d60cb2772e512d64fec6277872429eac5fa3"
+  },
+  "lite-general-640-openvino-int8": {
+   "bytes": 3860225,
+   "sha256": "4ef04c1431f830d3331281fda949d0a7344823e1f532f07b53d6932ec0e84236"
+  },
+  "lite-general-640-tensorrt": {
+   "bytes": 8279042,
+   "sha256": "272eb8f047d99fbb9cc2da1f8c5c416214247e9ec79bc9b46f0f63d509e4af4a"
+  },
+  "lite-court-960-torch": {
+   "bytes": 6093640,
+   "sha256": "e931dfcbe4712a29fc7aabbcbc8b76284e8856957bca5475ba44fcfd50b19233"
+  },
+  "lite-court-960-onnx": {
+   "bytes": 12189769,
+   "sha256": "de936d25fbb920f16b7da698a0b54039fdf7743c14b3da19a01c13f632a57a21"
+  },
+  "lite-court-960-openvino": {
+   "bytes": 12276261,
+   "sha256": "824acda8065bf8353c26ae29bca95b54ea1b5164fb943a6589a9dc8e2674bd68"
+  },
+  "lite-court-960-openvino-int8": {
+   "bytes": 4113000,
+   "sha256": "1bc23ea2f52725d3342d969ce4e6d4cec29f28a5528d9f1bcd1cca0f0c45c69e"
+  },
+  "lite-court-960-tensorrt": {
+   "bytes": 9562223,
+   "sha256": "98b0e2005d6af1d6457e3f2257b2df87fd700158bc51928c87506109913f6856"
+  },
+  "lite-court-640-torch": {
+   "bytes": 6093640,
+   "sha256": "e931dfcbe4712a29fc7aabbcbc8b76284e8856957bca5475ba44fcfd50b19233"
+  },
+  "lite-court-640-onnx": {
+   "bytes": 11853708,
+   "sha256": "f362ac30d31c21eee11bc2bf6f4cb103d62f530e49de3245ed719f5199d79eef"
+  },
+  "lite-court-640-openvino": {
+   "bytes": 12023874,
+   "sha256": "84e16906085288d0150d808f3a2f5640a55c848d54fe31a8b01a56b2c16b43c0"
+  },
+  "lite-court-640-openvino-int8": {
+   "bytes": 3860561,
+   "sha256": "d7e611a1dc026c6d727d7acee176fc51c2bf802743e81b035e2b02d68f9f929d"
+  },
+  "lite-court-640-tensorrt": {
+   "bytes": 8257943,
+   "sha256": "b1388db129c859c883330f237b61fd7fda01d2d040d2eb08da38a00935baeba9"
+  },
+  "accurate-1280-torch": {
+   "bytes": 42459307,
+   "sha256": "f0f7119cab79cbaeb723de9719e4378c9055b05707e39119eb7d6e1bb15187af"
+  },
+  "accurate-1280-onnx": {
+   "bytes": 84780968,
+   "sha256": "1004ff09a1ba1f4ac8ba12c5d7e248378586c95c9d55baa1ede68c1194cfc815"
+  },
+  "accurate-1280-openvino": {
+   "bytes": 84798640,
+   "sha256": "8b80acd47ad78b1f3228cabc61fdc0e468613d1978a0e58266b8f69483c15d7c"
+  },
+  "accurate-1280-tensorrt": {
+   "bytes": 43916700,
+   "sha256": "119b71bca4ef27cbdef1c1c209ff793699dbf9e4fbc7a3481a574ab9c2db6069"
+  },
+  "max-1920-torch": {
+   "bytes": 118481010,
+   "sha256": "162bda22f0541f4a4777401fff7e900823a213d2b14bfc258234550c1bb6680e"
+  },
+  "max-1920-tensorrt": {
+   "bytes": 120552532,
+   "sha256": "3a99b0854f25615860138ae127e1d61090b8009647c469b47c19368e0f9f8b61"
+  },
+  "motionbert-block1-onnx": {
+   "bytes": 12969171,
+   "sha256": "7a0099e8cb84a985fafe6c5432ff230afe2db7e2451611b3a0a65264a009b383"
+  }
+ },
+ "motionbert_check": {
+  "windows": 64,
+  "max_abs": 3.0517578125e-05,
+  "mean_abs": 8.464077723147057e-07,
+  "max_abs_relative_to_range": 4.6767249273216294e-07
+ }
+}

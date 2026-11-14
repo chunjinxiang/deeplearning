@@ -99,10 +99,12 @@ For recreating the Windows shooting environment, install the appropriate PyTorch
 
 SAM vendor code/weights are separate local assets; these requirements do not install them. The requirements describe the existing stack, not a newly tested clean-machine installation.
 
-Run existing software checks from the project root:
+Run the original shooting checks from the project root (the integration branch
+also contains pose/court tests with a separate environment):
 
 ```powershell
-& .\.venv-video\Scripts\python.exe -m unittest discover -s tests -v
+& .\.venv-video\Scripts\python.exe -m integration.checks shooting
+& .\.venv-integration\Scripts\python.exe -m integration.checks integration
 ```
 
 Some artifact-dependent tests skip when local caches are absent. These tests check software behavior and prediction compatibility, not new accuracy on footage. Review-mode notebook execution also does not validate every optional training branch.
@@ -114,3 +116,29 @@ Commit the notebooks, source, reviewed annotation CSVs/manifests, useful static 
 Before cleanup, the files being edited were copied into `outputs/cleanup_backup_20261114_144633/originals.zip`, alongside a tracked-file hash record. The previous committed state is `b393e04d31e1ee1201555d82f9471e9e33a10b61`. The backup is local and ignored; existing history remains in Git. No model weights, labels, experiment caches or shared inference code were moved by the cleanup.
 
 See the [assignment brief](misc/ProjectBriefing.pptx). Prioritise reliable detection and learned made/missed classification, honest evaluation, and a working demonstration.
+
+## Recorded integration branch
+
+`integration-shots_pose_court` adds the teammates' pinned runtime sources through
+an adapter; it does not replace the shooting model or merge their research
+notebooks. See [the integration guide](integration/README.md) and
+[source provenance](integration/upstream_manifest.json).
+
+The recorded smoke test reproduces all **44/44** saved automatic GRU outcomes and
+produces **five pose cards from six queries**, withholding an ambiguous shooter.
+All real court locations are currently unavailable because calibration is not
+confirmed for this recording. A generated-video test verifies the calibrated
+mapping connection separately. These checks do not establish new accuracy or
+real-time performance.
+
+Open `notebooks/shot_03_evaluation.ipynb`, **cell 109** (under “Recorded shooting +
+pose + court integration”), for the results and six-shot visual. This cell runs
+alone after a kernel restart in the normal shooting kernel. No training runs.
+The original pose research notebooks stay on `pose/dev`; this branch's pose
+notebook placeholders were not overwritten. The original court research and
+training history stay on `feature/automatic-court-segmentation`.
+
+Use `requirements-integration.txt` only in `.venv-integration`; leave the working
+shooting environment and `requirements-video.txt` intact. Model files, recorded
+videos, pose caches and local runtime results remain ignored. Commit the small
+result snapshot and presentation figure alongside source and tests.

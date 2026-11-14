@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "exclusions": [
+    {
+      "status": "excluded_by_user",
+      "reason": "Grayscale source; excluded by project scope decision",
+      "recording_ids": [
+        "test4.mp4"
+      ],
+      "court_group_ids": [
+        "provisional_pexels_10721054_court"
+      ],
+      "video_sha256": [
+        "ce8e1c139fadade7389ae9c305b3e83aae5eb3628ab36956de69e4d2e2a868e1"
+      ],
+      "image_ids": [
+        "multicourt_test4_f000000",
+        "multicourt_test4_f000113",
+        "multicourt_test4_f000188"
+      ],
+      "image_sha256": [
+        "2109a76f0162003e47b47cf27cacc315d7abeb6a0e022e8e81f37fb5654ae56d",
+        "79d328637f920e8f1b252da926392e9a4fe68e359b8a656c0ff97b355c3d43e5",
+        "341b3084a6e2b8699ac3a4c08c99f0f29134a7d7399af4314c14fe64ca158c0b"
+      ],
+      "image_paths": [
+        "data/court_registration_v2/batches/phase3b_five_videos_20261109/images/test4_f000000.png",
+        "data/court_registration_v2/batches/phase3b_five_videos_20261109/images/test4_f000113.png",
+        "data/court_registration_v2/batches/phase3b_five_videos_20261109/images/test4_f000188.png"
+      ],
+      "scope": [
+        "annotation",
+        "propagation",
+        "training",
+        "validation",
+        "testing",
+        "inference",
+        "preparation"
+      ],
+      "user_evidence": "User confirmed original grayscale video and explicitly excluded it from project scope.",
+      "preserve_original_files": true
+    }
+  ]
+}
