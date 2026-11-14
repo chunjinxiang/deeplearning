@@ -27,7 +27,7 @@ function choose(index, jump=true) {
   text('location-status', available ? (court.status==='mapped_extrapolated'?'Estimated · outside paint':'Estimated release position') : (court.status==='not_processed'?'Not processed':'Location withheld'));
   text('coordinates', available ? `u = ${court.xy[0].toFixed(3)}, v = ${court.xy[1].toFixed(3)}${court.status==='mapped_extrapolated'?' · extrapolated beyond calibrated paint':''}` : (court.status==='not_processed'?'Court mapping has not been processed for this attempt.':'A reliable ground-contact position at release is unavailable.'));
   $('dot').setAttribute('visibility',available?'visible':'hidden');
-  if(available){$('dot').setAttribute('cx',65+190*court.xy[0]);$('dot').setAttribute('cy',30+150*court.xy[1]);}
+  if(available){const [x,y]=paintToCourt(court.xy);$('dot').setAttribute('cx',x);$('dot').setAttribute('cy',y);}
   $('release').disabled = !data.media_available || playback.release_seconds == null;
   if(jump){video.pause();seek(playback.start_seconds);}
   text('playback-status',`Cards refer to shot ${number}.`);
@@ -50,10 +50,11 @@ function updateMap() {
     if(row.court.xy==null) continue;
     const ns='http://www.w3.org/2000/svg';
     const group=document.createElementNS(ns,'g');
-    group.setAttribute('transform',`translate(${110+200*row.court.xy[0]},${35+110*row.court.xy[1]})`);
+    const [x,y]=paintToCourt(row.court.xy);
+    group.setAttribute('transform',`translate(${x},${y})`);
     group.setAttribute('role','button');group.setAttribute('tabindex','0');
     group.setAttribute('aria-label',`Shot ${index+1}: ${outcome}`);
-    const dot=document.createElementNS(ns,'circle');dot.setAttribute('r','10');
+    const dot=document.createElementNS(ns,'circle');dot.setAttribute('r','12');
     dot.setAttribute('fill',outcome==='made'?'#117c63':outcome==='missed'?'#bc5c22':'#687b88');
     dot.setAttribute('stroke','white');dot.setAttribute('stroke-width','1.5');
     const label=document.createElementNS(ns,'text');label.setAttribute('text-anchor','middle');label.setAttribute('dy','4');

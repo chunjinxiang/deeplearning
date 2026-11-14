@@ -38,5 +38,34 @@ class RecordedExtensionTests(unittest.TestCase):
                 reference=refs.loc[uid]
                 self.assertTrue(reference.end_frame < q['start_frame'] or reference.start_frame > q['end_frame'])
 
+    def test_late_restart_preserves_prior_evidence(self):
+        old=read(ROOT/'integration/results/combined_recorded_v2.json')
+        new=read(ROOT/'integration/results/combined_recorded_v3.json')
+        self.assertEqual(new['records'][:41],old['records'][:41])
+        for before,after in zip(old['records'],new['records']):
+            self.assertEqual(before['shooting'],after['shooting'])
+            self.assertEqual(before['pose'],after['pose'])
+        self.assertEqual(set(new['court_run_scopes']),{'all_frames_042','all_frames_043','all_frames_044'})
+
+    def test_restart_does_not_substitute_suppressed_raw_footpoint(self):
+        import json
+        new=read(ROOT/'integration/results/combined_recorded_v3.json')
+        report=read(OUT/'court_restart_9120/report.json')
+        self.assertEqual(report['processing']['status'],'completed')
+        self.assertEqual(report['processing']['registration_accepted_frames'],672)
+        for row in new['records'][41:43]:
+            self.assertEqual(row['court']['status'],'mapped_extrapolated')
+            self.assertIsNotNone(row['court']['xy'])
+        last=new['records'][43]
+        self.assertIsNotNone(last['shooter']['track_id'])
+        with (ROOT/report['frames_path']).open() as stream:
+            frame=next(row for row in map(json.loads,stream) if row['frame_index']==last['shooter']['release_frame'])
+        player=next(p for p in frame['players'] if p['association']['id']==last['shooter']['track_id'])
+        self.assertIsNotNone(player['court_xy'])  # Raw projection exists but is not accepted.
+        self.assertEqual(player['position_estimate']['status'],'suppressed')
+        self.assertIn('abrupt_footpoint_change',player['position_estimate']['reasons'])
+        self.assertIsNone(last['court']['xy'])
+        self.assertEqual(last['court']['status'],'unavailable')
+
 
 if __name__=='__main__':unittest.main()

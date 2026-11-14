@@ -130,15 +130,17 @@ an adapter; it does not replace the shooting model or merge their research
 notebooks. See [the integration guide](integration/README.md) and
 [source provenance](integration/upstream_manifest.json).
 
-The latest recorded check preserves **44 shooting outcomes**, with **six shooter
-matches, five pose cards and five estimated court locations** in the reviewed
-six-attempt subset. Shot 3 identity is user-confirmed; its form score and location
-remain withheld. The other 38 attempts have not received pose/court processing.
-Confirmed paint calibration includes one manual restart and an unmapped gap;
+The latest recorded check preserves **44 shooting outcomes**, with **33 shooter
+matches, 32 pose cards and 27 estimated court locations** across the recording.
+Shot 3 identity is user-confirmed; its form score and location remain withheld.
+The reviewed late restart recovered locations for shots 42 and 43. Shot 44's
+shooter matches, but its unstable release footpoint remains withheld.
+Confirmed paint calibration includes manual restarts and unmapped gaps;
 coordinates are unitless, not distances or three-point labels.
 
-Open `notebooks/integration/recorded_pipeline_evaluation.ipynb`, **cell 15**, for
-the combined table and availability chart. This cell runs alone after a kernel
+Open `notebooks/integration/recorded_pipeline_evaluation.ipynb`, **cell 21**, for
+the latest table, corner/release images, coverage chart and app screenshot.
+Cells 15 and 19 retain the earlier milestones. Cell 21 runs alone after a kernel
 restart in the normal shooting kernel. No training or inference runs. The earlier
 integration history and figures were moved intact from shooting evaluation into
 this notebook; `shot_03_evaluation` now contains a navigation link instead.

@@ -214,7 +214,7 @@ pose/model assets, and replayed cached player detections from the confirmed
 frame-300 court calibration. The first six result records remain byte-equivalent
 as JSON data, including shot 3's withheld form score and location.
 
-The active app snapshot is `results/combined_recorded_v2.json`. All 44 attempts
+The pre-restart milestone snapshot is `results/combined_recorded_v2.json`. All 44 attempts
 were checked: **32 pose cards, 30 matched shooters, 25 accepted location estimates**.
 Twelve pose cards are withheld (nine ambiguities, two missing identities, one
 incomplete window). Nineteen locations are withheld (11 pose/identity limitations,
@@ -225,9 +225,10 @@ these are not measured distances or a full-court shot chart.
 The court run accepted 8,704 frames, then stopped at frame 9004 with
 `reserved_track_check_failed` while a player occluded the view. The missing cache
 entry at frame 8253 remained explicitly unavailable. No detections were invented.
-The proposed frame-9120 restart was rejected twice by Justin and was **not used**.
+The two proposed frame-9120 restarts were rejected by Justin and were **not used**.
 `reviews/court_restart_9120_pending.json` records that pending review. Shots 42-44
-retain their shooting and pose outputs, but their locations remain unavailable.
+retained their shooting and pose outputs, but their locations were unavailable
+at this milestone. The reviewed user-selected restart below supersedes that pending action.
 
 To place exact restart corners, run `python -m integration.extend_recorded pick-restart`
 in the integration environment. This uses the unchanged teammate desktop picker
@@ -245,3 +246,33 @@ screenshot; it runs independently in `.venv-video`. All previous evidence cells
 remain. Checks: `python -m integration.checks integration` (190 tests: 189 pass,
 one optional-data skip), plus `node --test tests/test_recorded_timeline.js` (four
 pass). The original GRU still reproduces 44/44 saved outcomes.
+
+## Reviewed late restart (latest app results)
+
+Justin selected the four paint corners at frame 9120 using the existing picker.
+The preview was checked against the same yellow paint before processing. The
+reviewed calibration is `calibration_practice_restart_v2.json`; the raw draft and
+both rejected proposals remain unchanged. `reviews/court_restart_9120_resolved.json`
+records the resolution. This is approximate visual calibration, not measured accuracy.
+
+Run `python -m integration.restart_recorded` to reuse the cached 672-frame court
+replay and combine only shots 42-44 into `results/combined_recorded_v3.json`.
+The app now uses that snapshot. Previous snapshots remain intact. The first 41
+records, all shooting outcomes and all pose feedback are exactly preserved.
+The new result records the late court run scope so its track IDs are not treated
+as global identities across restarts. Shared teammate runtimes and weights are unchanged.
+
+All 672 frames passed registration. All three late shooters matched. Shots 42
+and 43 gained extrapolated locations; shot 44's position remains suppressed for
+`abrupt_footpoint_change` / `possible_airborne_or_box_change`. The raw projection
+is deliberately not substituted for the withheld position estimate.
+
+Current coverage is **44 outcomes, 32 pose cards, 33 matched shooters and 27
+locations**. Seventeen locations remain unavailable; 21 accepted estimates are
+outside the calibrated paint. The 9004-9119 registration gap remains. These are
+coverage counts, not new classification accuracy or evidence of automatic recovery.
+
+Notebook **cell 21** runs independently and shows the before/after table, reviewed
+corners, three release images, latest map and app screenshot. Cell 19 preserves the
+previous milestone. Checks: 192 Python tests (191 passed, one optional-data skip),
+four timeline tests, and browser verification of 44 history entries / 27 markers.

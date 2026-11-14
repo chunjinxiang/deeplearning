@@ -145,13 +145,14 @@ def pose():
         score=r.get('card',{}).get('score')) for r in results]).to_string(index=False),flush=True)
 
 
-def court():
+def court(calibration_path=None, folder=None):
     """Replay cached detections from the existing confirmed calibration frame."""
     from courtvision.backend.service import CourtVisionService
     from courtvision.backend.detection import UnavailableDetector
     protocol, events, protected = verify_inputs()
-    folder=OUT/'court';folder.mkdir(parents=True,exist_ok=True)
-    calibration_path=ROOT/'integration/calibration_practice_restart_v1.json'
+    folder=Path(folder) if folder is not None else OUT/'court'
+    folder.mkdir(parents=True,exist_ok=True)
+    calibration_path=Path(calibration_path) if calibration_path is not None else ROOT/'integration/calibration_practice_restart_v1.json'
     calibration=read(calibration_path)
     assert calibration['confirmed'] and digest(VIDEO)==calibration['source_sha256']==protocol['video_sha256']
     inputs={p.relative_to(ROOT).as_posix():digest(p) for p in

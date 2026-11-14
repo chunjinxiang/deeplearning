@@ -1,0 +1,25 @@
+{
+  "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+  "reference_frame": 9120,
+  "status": "resolved_user_selected_corners_reviewed_and_applied",
+  "previous_review": "integration/reviews/court_restart_9120_pending.json",
+  "calibration_path": "integration/calibration_practice_restart_v2.json",
+  "calibration_sha256": "e68904c8ffe819769d8ea94baa8fc8a422cdc3f7bf9275c68d8037d54a982380",
+  "review_basis": "Justin placed the corners and requested visual review and processing. Assistant reviewed the preview against frame 9120: A-D follows the visible paint basket baseline, B-C the free-throw line. Approximate visual calibration accepted for recorded mapping.",
+  "raw_draft_preserved": true,
+  "rejected_proposals_used": false,
+  "processing": "outputs/integration_full_recorded_v1/court_restart_9120/report.json",
+  "accepted_frames": 672,
+  "recovered_location_shots": [
+    42,
+    43
+  ],
+  "matched_but_location_withheld": [
+    44
+  ],
+  "withholding_reasons": [
+    "abrupt_footpoint_change",
+    "possible_airborne_or_box_change"
+  ],
+  "models_unchanged": true
+}

@@ -64,7 +64,9 @@ node --test tests/test_recorded_timeline.js
 - `prepare_media.py`: browser-compatible copy, no models.
 - `server.py`: read-only local routes and fixed media endpoint.
 - `static/`: browser layout and selection controls.
-- `integration/results/combined_recorded_v2.json`: active 44-shot snapshot.
+- `static/court.js`: shared half-court schematic and paint-to-display transform.
+- `integration/results/combined_recorded_v3.json`: active 44-shot snapshot after the late restart.
+- `integration/results/combined_recorded_v2.json`: preserved 25-location milestone.
 - `integration/results/combined_recorded_v1.json`: preserved six-shot milestone.
 - `notebooks/integration/recorded_pipeline_evaluation.ipynb`: evidence and explanation.
 
@@ -87,11 +89,31 @@ and the already-confirmed frame-300 calibration. Neither stage trains weights.
 Reference shots overlapping the query are excluded from its provisional form
 profile. Details and the full results table are in integration notebook cell 19.
 
-Current coverage: 32 pose cards, 30 matched shooters and 25 location estimates
-across 44 attempts. Court tracking stopped at frame 9004 after occlusion. The
-proposed restart corners were rejected and not applied; final shots 42-44 have
-no court location yet. Run `python -m integration.extend_recorded pick-restart`
-to place exact corners in the existing guided picker. Use the mouse wheel to
-zoom, click A-B-C-D around the paint, U to undo, Enter to save a draft, or Esc to
-cancel. A draft is not applied automatically. Do not change the original
-calibrations or model assets to bypass this review.
+Current coverage: **32 pose cards, 33 matched shooters and 27 location estimates**
+across 44 attempts. The user-selected frame-9120 corners were visually reviewed
+and used to restart tracking after the frame-9004 occlusion stop. The two rejected
+assistant proposals were not used. All 672 restart frames passed registration.
+Shots 42 and 43 now have extrapolated paint locations. Shot 44 is matched, but its
+position remains withheld because of an abrupt footpoint change at release.
+This remains an approximate manual calibration, not automatic recovery or measured
+floor contact. Frames 9004-9119 remain without accepted registration.
+
+Run `python -m integration.restart_recorded` in the integration environment to
+verify/reuse the late replay and reproduce the versioned result. It does not run
+new detection or change weights. Notebook **cell 21** shows the latest evidence.
+Restart the app and refresh the page after updating to this snapshot. Check shots
+42 and 43 with **Jump to release**, then shot 44: the latter must have no map dot.
+
+## Basketball court display
+
+Both maps now show a wood-floor half-court with a hoop, key, free-throw circle,
+three-point arc/corner lines and half-court line. The SVG is a schematic: the
+paint anchors align the existing unitless coordinates, while surrounding lines
+provide visual context only. It does not determine distances or two/three-point
+scores. No calibration, model, prediction or saved coordinate changed.
+
+Refresh the browser (Ctrl+F5 if it still shows the old design). Select shot 43
+and Jump to release to see the same position in both maps, then shot 44 to check
+that its location stays withheld. The history still reaches 44 attempts / 27
+markers. The updated preview is embedded in integration notebook cell 21;
+earlier screenshots remain as development history.

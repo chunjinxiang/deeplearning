@@ -74,7 +74,7 @@ class RecordedAppTests(unittest.TestCase):
             data = deepcopy(self.review)
             data['input_sha256'] = {'changed.json': 'incorrect-hash'}
             (Path(tmp) / 'changed.json').write_text('{}')
-            (folder / 'combined_recorded_v2.json').write_text(json.dumps(data))
+            (folder / self.review['snapshot_name']).write_text(json.dumps(data))
             with self.assertRaisesRegex(ValueError, 'Saved input changed'):
                 load_review(tmp)
 

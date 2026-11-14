@@ -1,0 +1,43 @@
+{
+  "source_video": "videos/practice_session_01_camera_a_first_330s.mov",
+  "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+  "reference_frame": 9120,
+  "source_size": [
+    3840,
+    2160
+  ],
+  "confirmed": true,
+  "reviewer": "Justin",
+  "points": {
+    "paint_baseline.side_0": {
+      "x": 565.6761316872428,
+      "y": 1694.5988142292492,
+      "visibility": "visible"
+    },
+    "paint_baseline.side_1": {
+      "x": 1236.1046639231827,
+      "y": 1561.5816864295125,
+      "visibility": "visible"
+    },
+    "paint_freethrow.side_0": {
+      "x": 2646.2818930041162,
+      "y": 1745.6133069828722,
+      "visibility": "visible"
+    },
+    "paint_freethrow.side_1": {
+      "x": 2625.383127572017,
+      "y": 1586.874835309618,
+      "visibility": "visible"
+    }
+  },
+  "status": "User-selected draft; verify displayed preview before applying.",
+  "confirmation_date": "2026-11-14",
+  "confirmation": "Justin placed the corners and requested visual review and processing. Assistant reviewed the preview against frame 9120: A-D follows the visible paint basket baseline, B-C the free-throw line. Approximate visual calibration accepted for recorded mapping.",
+  "draft_path": "outputs/integration_full_recorded_v1/calibration_restart_user_draft.json",
+  "draft_sha256": "d11a37798b30e454908de25568dc65f9b7556a91f283d217994dfe2e9af7001a",
+  "limitations": [
+    "Approximate visually reviewed paint corners; no independent pixel or metric accuracy measurement.",
+    "User-selected points are used exactly; rejected assistant proposals are not used.",
+    "Native pixel coordinates; local unitless paint, not full-court or three-point calibration."
+  ]
+}
