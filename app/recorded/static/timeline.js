@@ -10,5 +10,20 @@ function shotsAtTime(records, seconds) {
       outcome: now >= p.decision_seconds ? row.shooting.outcome : 'pending'}];
   });
 }
-// The same function is tested with Node; the browser uses it directly.
-if (typeof module !== 'undefined') module.exports = {shotsAtTime};
+// Presentation helpers preserve the source rows and original shot indices.
+function shotsForMap(records, seconds, showAll=false) {
+  if(!showAll) return shotsAtTime(records,seconds);
+  return records.map((row,index)=>({row,index,outcome:row.shooting.outcome,
+    at:row.playback.release_seconds ?? row.playback.decision_seconds,timeBasis:'all saved outcomes'}));
+}
+function filterShots(records, outcome='all') {
+  return records.flatMap((row,index)=>outcome==='all' || row.shooting.outcome===outcome?[{row,index}]:[]);
+}
+function shootingSummary(records) {
+  const made=records.filter(r=>r.shooting.outcome==='made').length;
+  const missed=records.filter(r=>r.shooting.outcome==='missed').length;
+  const resolved=made+missed;
+  return {attempts:records.length,made,missed,unknown:records.length-resolved,resolved,
+    percentage:resolved?100*made/resolved:null};
+}
+if(typeof module!=='undefined') module.exports={shotsAtTime,shotsForMap,filterShots,shootingSummary};

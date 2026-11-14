@@ -11,17 +11,17 @@ function drawHalfCourt(svg, cumulative) {
   svg.innerHTML = `
     <defs>
       <pattern id="${prefix}-wood" width="60" height="560" patternUnits="userSpaceOnUse">
-        <rect width="60" height="560" fill="#e8c99b"/>
-        <rect width="30" height="560" fill="#edcfaa"/>
-        <path d="M0 0V560 M30 0V560 M60 0V560" stroke="#bd945f" stroke-opacity=".22"/>
-        <path d="M0 140H30 M30 280H60 M0 420H30" stroke="#bd945f" stroke-opacity=".17"/>
+        <rect width="60" height="560" fill="#22252a"/>
+        <rect width="30" height="560" fill="#24272c"/>
+        <path d="M0 0V560 M30 0V560 M60 0V560" stroke="#737984" stroke-opacity=".22"/>
+        <path d="M0 140H30 M30 280H60 M0 420H30" stroke="#737984" stroke-opacity=".17"/>
       </pattern>
       <clipPath id="${prefix}-floor"><rect x="30" y="30" width="600" height="560"/></clipPath>
     </defs>
-    <rect width="660" height="620" rx="20" fill="#183d32"/>
+    <rect width="660" height="620" rx="20" fill="#17191d"/>
     <rect x="30" y="30" width="600" height="560" fill="url(#${prefix}-wood)"/>
-    <rect x="232" y="30" width="196" height="232" fill="#bdd1bf"/>
-    <g class="court-lines" fill="none" stroke="#fff9ec" stroke-width="3">
+    <rect x="232" y="30" width="196" height="232" fill="#30343b"/>
+    <g class="court-lines" fill="none" stroke="#757c88" stroke-width="3">
       <rect x="30" y="30" width="600" height="560"/>
       <rect x="232" y="30" width="196" height="232"/>
       <!-- Corner lines meet the three-point arc; basket remains at the top. -->
@@ -33,9 +33,9 @@ function drawHalfCourt(svg, cumulative) {
       <path d="M222 102H232 M428 102H438 M222 138H232 M428 138H438
                M222 174H232 M428 174H438 M222 210H232 M428 210H438"/>
     </g>
-    <path d="M294 78H366" stroke="#244e40" stroke-width="5" stroke-linecap="round"/>
-    <path d="M330 78V85" stroke="#b65a27" stroke-width="4"/>
-    <circle cx="330" cy="93" r="9" fill="none" stroke="#b65a27" stroke-width="4"/>
+    <path d="M294 78H366" stroke="#c3c8d0" stroke-width="5" stroke-linecap="round"/>
+    <path d="M330 78V85" stroke="#ff802f" stroke-width="4"/>
+    <circle cx="330" cy="93" r="9" fill="none" stroke="#ff802f" stroke-width="4"/>
     <text x="330" y="19" text-anchor="middle" class="court-end-label">BASKET END</text>
     <text x="330" y="611" text-anchor="middle" class="court-end-label">HALF COURT</text>
     <text x="330" y="420" text-anchor="middle" class="court-brand">COURTVISION</text>
@@ -46,6 +46,7 @@ function drawHalfCourt(svg, cumulative) {
 
 if (typeof document !== 'undefined') {
   drawHalfCourt(document.getElementById('timeline-court'), true);
-  drawHalfCourt(document.getElementById('court'), false);
+  const selectedCourt=document.getElementById('court');
+  if(selectedCourt) drawHalfCourt(selectedCourt, false);
 }
 if (typeof module !== 'undefined') module.exports = {paintToCourt};

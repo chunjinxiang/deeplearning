@@ -2,7 +2,9 @@
 
 The combined entry point (`app/main.py`) now runs the **recorded-video review** in
 [`app/recorded/`](recorded/README.md). It shows saved shooting, pose and court
-results together, with video seeking and explicit unavailable states. See that
+results in a dark shooting dashboard with shared Shooting / Pose / Court navigation,
+video seeking and explicit unavailable states. The model selector currently shows
+the single connected Combined GRU result set; additional choices are not wired yet. See that
 guide for the two run commands and checks. The separate real-time camera
 prototype remains in [`live-demo/`](../live-demo/README.md).
 

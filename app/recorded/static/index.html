@@ -1,17 +1,51 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CourtVision · Recorded review</title><link rel="stylesheet" href="/static/style.css"></head>
-<body><header><div class="brand">CV <span>CourtVision</span></div><span class="badge">RECORDED REVIEW · SAVED RESULTS</span></header>
-<main><div class="intro"><div><p class="eyebrow">SHOOTING / POSE / COURT</p><h1>One shot. Three perspectives.</h1><p>Review the recorded action alongside the existing model results.</p></div><div class="models">Shooting: Combined GRU<br>Pose: v1-upper · provisional reference<br>Court: confirmed paint calibration</div></div>
-<div id="error" role="alert" hidden></div><div id="summary" class="stats"></div>
-<div class="workspace"><aside class="panel"><div class="aside-head"><h2>Attempts</h2><span id="count"></span></div><p class="small">Saved predictions, not ground truth.</p><div id="shots" aria-label="Shot selection"></div></aside>
-<section class="review"><div class="panel video-panel"><div class="video-heading"><h2 id="shot-title">Loading…</h2><span id="window" class="small"></span></div>
-<video id="video" controls preload="metadata" playsinline aria-label="Recorded basketball video"></video><p id="media-message" hidden></p>
-<div class="controls"><button id="play" disabled>Replay shot</button><button id="release" disabled>Jump to release</button><button id="play-all" disabled>Play full recording</button><label><input id="stop" type="checkbox" checked> Pause after selected shot</label></div>
-<p id="playback-status" class="small"></p><p class="small">The cards show the selected shot’s saved result throughout playback. This is not live inference.</p></div>
-<div class="panel timeline"><div><p class="eyebrow">SHOT LOCATIONS / PLAYBACK HISTORY</p><h2>Shots so far</h2><p id="timeline-count" aria-live="polite"></p><p class="small">Locations appear at the estimated release. Colour changes when the saved GRU decision becomes available. Seeking backwards removes later shots.</p><p class="small"><span class="legend made">● Made</span> <span class="legend missed">● Missed</span> <span class="legend pending">● Pending / unknown</span></p><p class="small">Numbered dots are clickable. Shots without a reliable location still appear in the history below. The court outline and three-point arc are illustrative. Shot positions use the existing paint calibration; two/three-point scoring is not inferred.</p></div><div class="court-view"><svg id="timeline-court" role="img" aria-label="Basketball half-court schematic with cumulative shot locations"></svg><p class="court-note">Half-court schematic · aligned to the calibrated paint</p></div><div id="timeline-history" aria-label="Shots seen during playback"></div></div>
-<div class="cards"><article class="panel"><p class="eyebrow">01 / SHOOTING</p><h2 id="outcome"></h2><p>Combined GRU prediction</p><p id="decision" class="small"></p><hr><p class="eyebrow">SHOOTER AT RELEASE</p><h3 id="shooter"></h3><p id="identity" class="small"></p></article>
-<article class="panel"><p class="eyebrow">02 / POSE FEEDBACK</p><h2 id="score"></h2><p id="feedback"></p><p id="pose-reason" class="small"></p><p class="notice">Consistency with provisional reference shots. This is not a form-correctness score or the probability of making a basket.</p></article>
-<article class="panel"><p class="eyebrow">03 / COURT LOCATION</p><h3 id="location-status"></h3><svg id="court" role="img" aria-label="Basketball half-court schematic with selected shot location"></svg><p id="coordinates" class="small"></p><p class="small">Schematic court. Estimated positions from paint calibration; no measured distance or two/three-point classification.</p></article></div>
-</section></div><details class="panel provenance"><summary>Coverage and interpretation</summary><ul id="limitations"></ul><p id="source" class="small"></p><p id="snapshot" class="small"></p></details></main>
-<script src="/static/timeline.js" defer></script><script src="/static/court.js" defer></script><script src="/static/app.js" defer></script></body></html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>CourtVision · Shooting analysis</title>
+<link rel="stylesheet" href="/static/style.css"></head>
+<body data-page="shooting">
+<header class="topbar">
+<a class="brand" href="#shooting" aria-label="CourtVision shooting dashboard"><span class="brand-icon" aria-hidden="true">CV</span>Court<span>Vision</span></a>
+<nav aria-label="Main navigation"><a href="#shooting" data-nav="shooting" aria-current="page">Shooting analysis</a><a href="#pose" data-nav="pose">Pose consultant</a><a href="#court" data-nav="court">Court map</a></nav>
+<span class="session-badge"><span aria-hidden="true"></span>Recorded session</span>
+</header>
+<main>
+<div class="intro"><div><p class="eyebrow">YOUR GAME. IN FOCUS.</p><h1 id="page-title">Shooting analysis<span class="accent">.</span></h1><p id="page-description">Watch the action. Review the outcome. Find your spots.</p></div><div class="session-meta"><span class="small">CURRENT RECORDING</span><strong id="recording-name">Loading session…</strong><span class="small">Saved predictions · no live inference</span></div></div>
+<div id="error" role="alert" hidden></div>
+<section aria-label="Session shooting statistics"><div id="summary" class="stats"></div><p id="stats-note" class="small stats-note"></p></section>
+<div class="analysis-grid">
+<section class="panel video-panel" data-pages="shooting pose" aria-label="Shot video review">
+<div class="panel-heading"><div><p class="eyebrow">VIDEO REVIEW</p><h2 id="shot-title">Loading…</h2></div><span id="window" class="tag"></span></div>
+<video id="video" controls preload="metadata" playsinline aria-label="Recorded basketball video"></video><p id="media-message" class="notice" hidden></p>
+<div class="controls"><button id="play" class="primary" disabled><span aria-hidden="true">▶</span> Replay shot</button><button id="release" disabled>Jump to release</button><button id="play-all" disabled>Play full recording</button><label><input id="stop" type="checkbox" checked> Pause after shot</label></div>
+<p id="playback-status" class="small" aria-live="off"></p><p data-pages="pose" class="notice">This view shows the original footage and saved pose feedback. A synchronised skeleton overlay is not connected yet.</p>
+</section>
+<aside class="panel insight-panel" data-pages="shooting pose">
+<div data-pages="shooting"><p class="eyebrow">SELECTED SHOT / SAVED PREDICTION</p><h2 id="outcome" class="outcome">—</h2><p id="decision" class="small"></p><hr>
+<label class="eyebrow model-label" for="model-select">SHOOTING MODEL</label><select id="model-select" disabled aria-describedby="model-note"><option>Combined GRU</option></select><p id="model-note" class="small">One verified model is connected to this recording. Switching becomes available when compatible results are added.</p><span class="tag">Learned outcome classifier</span></div>
+<div data-pages="pose"><p class="eyebrow">FORM CONSISTENCY</p><h2 id="score" class="pose-score">—</h2><p id="feedback"></p><p id="pose-reason" class="small"></p><p class="notice">Similarity to provisional reference shots. This is not a form-correctness score or a probability of scoring.</p></div>
+<hr><p class="eyebrow">SHOOTER AT RELEASE</p><h3 id="shooter">—</h3><p id="identity" class="small"></p>
+</aside>
+</div>
+<div class="detail-grid">
+<section class="panel shot-panel" aria-label="Shot clip selection">
+<div class="panel-heading"><div><p class="eyebrow">BREAK DOWN THE SESSION</p><h2>Shot library <span id="count" class="muted-count"></span></h2></div><span id="selection-label" class="tag">Shot 1 selected</span></div>
+<div class="filters" role="group" aria-label="Filter shots by prediction"><button data-filter="all" aria-pressed="true">All shots</button><button data-filter="made" aria-pressed="false">Made</button><button data-filter="missed" aria-pressed="false">Missed</button><button data-filter="unknown" aria-pressed="false">Unknown</button></div>
+<p id="filter-status" class="small" aria-live="polite"></p><div id="shots" aria-label="Shot selection"></div><p id="empty-shots" class="small" hidden>No shots match this filter.</p>
+</section>
+<section class="panel map-panel" aria-label="Shot location map">
+<div class="panel-heading"><div><p class="eyebrow">WHERE IT HAPPENED</p><h2 id="map-title">Shot map</h2></div><span id="coverage" class="tag"></span></div>
+<div class="map-controls"><label><input id="show-all" type="checkbox"> Show all shots</label><span class="small" id="map-mode">Following playback</span></div>
+<div class="court-view"><svg id="timeline-court" role="img" aria-label="Basketball half-court with saved shot locations"></svg></div>
+<div class="map-legend"><span class="made">● Made</span><span class="missed">◆ Missed</span><span class="pending">○ Pending / unknown</span></div>
+<p id="timeline-count" class="small" aria-live="polite"></p><div id="timeline-history" aria-label="Shots seen during playback"></div>
+<div class="location-detail"><p class="eyebrow">SELECTED SHOT LOCATION</p><h3 id="location-status">—</h3><p id="coordinates" class="small"></p></div>
+<p class="small">Illustrative half-court aligned to the calibrated paint. Unmapped shots stay in the library and session totals.</p>
+<p data-pages="court" class="notice">Recorded location review. Heatmaps and region statistics will be added in the court-page milestone. No two/three-point classification is inferred from this schematic.</p>
+</section>
+</div>
+<details class="panel provenance"><summary>About these results <span class="small">Coverage, source &amp; limitations</span></summary><p id="coverage-note"></p><ul id="limitations"></ul><p id="source" class="small"></p><p id="snapshot" class="small"></p></details>
+<footer><span>COURTVISION <span class="accent">/</span> SHOOTING · FORM · LOCATION</span><span>Recorded review · predictions are not ground truth</span></footer>
+</main>
+<script src="/static/timeline.js" defer></script><script src="/static/court.js" defer></script><script src="/static/app.js" defer></script>
+</body></html>

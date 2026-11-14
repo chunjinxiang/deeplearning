@@ -2,8 +2,43 @@
 
 This is a local, read-only view of the saved combined integration results. It
 does not run inference, accept new uploads, retrain weights or replace the live
-camera prototype. All three cards refer to the selected recorded attempt; the
-outcome is already known to the replay and is not a real-time prediction.
+camera prototype. The selected-shot panels refer to the same recorded attempt
+across the three navigation pages. Outcomes are already known to this replay;
+they are not real-time predictions.
+
+## Dark sports dashboard milestone
+
+The main **Shooting analysis** page uses charcoal panels, orange accents, green
+makes and red misses. It includes a large video player, selected-shot result,
+current model, whole-session statistics, filtered shot library and mini half-court.
+Outcome labels/shapes supplement colour. The layout adapts to narrow screens.
+
+- **Shooting analysis:** session totals use saved GRU predictions. Shooting
+  percentage is makes / (makes + misses); unknowns are shown separately. It is
+  not model accuracy. Unmapped attempts remain in these totals and the library.
+- **Pose consultant:** reuses the selected shot's existing pose score, feedback
+  and original video. A synchronised skeleton overlay is not connected yet.
+- **Court map:** reuses the existing locations at a larger scale. Heatmaps and
+  region statistics are deferred; no coordinates or court calibration changed.
+
+Navigation keeps the selected shot, filters and video position. Entering the
+court page pauses hidden video. Browser back/forward works through the page links.
+**Show all shots** explicitly reveals all saved outcomes. Turn it off to follow
+playback: locations appear at release and colours resolve at decision time.
+Misses use diamond markers, makes use circles; the selected marker has an orange
+outline. Overlapping points are not moved; use the shot library/history to select.
+
+The model selector shows **Combined GRU** and is deliberately disabled: this
+recording currently has one verified, integrated result set. It does not imply
+that other trained models do not exist. Additional choices need compatible
+predictions/inference and provenance, not cosmetic labels.
+
+All five unmapped shots remain withheld; the active snapshot is unchanged at
+39/44 mapped shots, including the previous recorded-review-assisted locations.
+No dependency changes, model downloads, training or new notebook cells are needed.
+
+![Dark shooting dashboard](../../docs/figures/recorded_dashboard_dark.png)
+
 
 ## Run on this Windows project
 
@@ -17,8 +52,9 @@ From the project root in a VS Code PowerShell terminal:
 Open **http://127.0.0.1:8766** in Edge or Chrome. To stop, select the terminal
 running the app and press **Ctrl+C**. Closing the browser tab alone does not stop
 the server. If using a VS Code notebook, do not run the server inside a cell:
-use Terminal > New Terminal. After result/code updates, stop and restart the
-server, then refresh the browser so it loads the new snapshot.
+use Terminal > New Terminal. After saved-result/server updates, stop and restart the server. For this
+presentation-only update, a hard refresh (Ctrl+Shift+R) reloads the styling and
+controls; the saved snapshot remains unchanged.
 If the port is busy, use `-m app.main --port 8767` and open that port instead.
 No notebook setup cells are required. Use the integration environment, not the
 shooting environment; requirements are already in `requirements-integration.txt`.
@@ -42,7 +78,7 @@ for seeking. The server binds only to your own machine (`127.0.0.1`).
    **Not processed** placeholders. Some other shots remain unavailable because
    the underlying evidence is ambiguous; they are not silently filled in.
 5. Click **Play full recording**. It starts at zero, disables the per-shot pause,
-   and follows the current attempt. Every attempt enters **Shots so far**.
+   and follows the current attempt. Every attempt enters the map history when **Show all shots** is off.
    Located shots get a numbered marker at release; missing locations remain in
    the history. Without a release estimate, an attempt enters at decision time.
 6. Map colours remain pending until the saved GRU decision time, then become
@@ -175,3 +211,13 @@ Notebook cell **27** shows all cases, coverage and three evidence pages; cell
 `.\.venv-integration\Scripts\python.exe -m app.main` and refresh. Select shot 10
 to check its reviewed location, shot 24 to check abstention, and shot 44 to check
 the earlier automatic stable-position fallback still displays correctly.
+
+## Dashboard verification for this milestone
+
+Browser-checked at 1440px and 390px: navigation preserves shot selection, missing
+pose/location states remain explicit, filters retain original shot indices,
+all-shot map has 39 markers, playback advances and seeks, full-playback selection
+works in both map modes, and seeking to zero clears the playback map. No browser
+exceptions or horizontal overflow were observed. Existing API/source-preservation
+checks and the Node timeline/statistics tests also run against the unchanged data.
+No accuracy evaluation or model inference is part of this UI check.
