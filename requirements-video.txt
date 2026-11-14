@@ -1,6 +1,6 @@
-# Separate environment: .venv-video. Existing .venv is unchanged.
-# Install torch/torchvision using the official CUDA wheel index first:
-# python -m pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu126
+# Shooting environment: common notebook dependencies plus the tested model stack.
+# Install the appropriate PyTorch platform build first; see README.md.
+-r requirements.txt
 torch==2.14.1
 torchvision==0.29.1
 numpy==2.2.6

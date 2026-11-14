@@ -1,72 +1,116 @@
 # CourtVision
 
-AAI3001 basketball shooting analytics: computer vision for detections/inputs and learned deep models for made/missed classification. Submission: November 29.
+AAI3001 basketball shooting analytics. This branch (`2.0`) contains Justin's made/missed work, its development history, and the shooting demo. Submission: November 29.
 
 ## Start here
 
-There are **six active notebooks** under `notebooks/`: three shooting notebooks for the shooting teammate and three pose skeletons for the pose/form teammate.
+Use the existing `.venv-video` kernel in VS Code. There are **three active shooting notebooks**; pose notebooks remain teammate skeletons on this branch.
 
-| Notebook | Contents | Status |
+| Notebook | Purpose | Latest sections |
 |---|---|---|
-| [shot_01_data_and_eda](notebooks/shot_01_data_and_eda.ipynb) | Sources, mining/labels, class balance, crop examples, feature caches | Current data workflow |
-| [shot_02_modelling](notebooks/shot_02_modelling.ipynb) | Rule baseline, trajectory pilot, shared visual MLP/CNN, adaptation, tuning, planned fusion | Models trained; fusion planned |
-| [shot_03_evaluation](notebooks/shot_03_evaluation.ipynb) | Public test, frozen own-footage test, failure cases, planned Grad-CAM/calibration/cross-camera checks | Saved tests; extensions planned |
-| [pose_01_data_and_eda](notebooks/pose_01_data_and_eda.ipynb) | Data, EDA, preprocessing, fault injection | Teammate skeleton |
-| [pose_02_modelling](notebooks/pose_02_modelling.ipynb) | Baselines, deep model, transformer, pretraining, comparator, tuning | Teammate skeleton |
-| [pose_03_evaluation](notebooks/pose_03_evaluation.ipynb) | Final results, own footage, rehab transfer demo, failures | Teammate skeleton |
+| [shot_01_data_and_eda](notebooks/shot_01_data_and_eda.ipynb) | Source review, annotation, balance, crops and trajectory preparation | Public footage and paired JX/JY visit |
+| [shot_02_modelling](notebooks/shot_02_modelling.ipynb) | Baselines, visual MLP/CNN, trajectory/fusion pilots, GRU training and tuning | Longer endings, reflection and saved combined GRU |
+| [shot_03_evaluation](notebooks/shot_03_evaluation.ipynb) | Frozen comparisons, failure visuals, automatic pipeline evaluation | Paired cameras, live replay and sparse-input comparisons |
+| [pose_01_data_and_eda](notebooks/pose_01_data_and_eda.ipynb) | Pose data/EDA | Teammate skeleton; untouched by shooting cleanup |
+| [pose_02_modelling](notebooks/pose_02_modelling.ipynb) | Pose modelling | Teammate skeleton |
+| [pose_03_evaluation](notebooks/pose_03_evaluation.ipynb) | Pose evaluation | Teammate skeleton |
 
-Use the existing `.venv-video` Jupyter kernel for shooting. Start each notebook with its setup cell; each has its own imports and project-root discovery. Default **Run All is review mode**: displays saved artifacts/plots and a few crop examples, with optional training/extraction/evaluation flags false. Missing generated results are identified rather than fabricated. Data EDA requires the existing curated manifests. No full-video inference or training is required for this reorganisation.
+Each shooting notebook starts with contents links. Cell numbers in these guides count **all Markdown and code cells**, not execution counters such as `[5]`. The cleanup preserved cell order and all experiment code cells.
 
-The visible model layers come from `courtvision/video_classifier.py`, which is also imported by the app skeleton. Training loops and experiment settings remain visible in notebook 02; reusable helpers and the historical Colab route remain available. Read the short evidence notes, run the notebooks, and write your own interpretation for Q&A. Assistant-prepared observations are not a claim that every teammate has independently run an experiment.
+### Review results after a kernel restart
 
-## Current evidence
+1. Run **cell 2 (setup)** in the chosen notebook.
+2. Leave `RUN_EXPERIMENTS = False`. **Run All** then displays the notebook's saved tables, curves and figures. It does not run the historical experiments, retrain models, decode videos or write experiment artifacts.
+3. These displays are **saved evidence**, not newly verified performance. The setup reads the notebook's saved outputs once. Save the notebook before restarting if you have just produced new results.
+4. You can also read the existing outputs without running any cells.
 
-| Experiment | Accuracy | Balanced accuracy | Scope |
-|---|---:|---:|---|
-| Original public-trained MLP | 69.68% | 69.64% | 2,025 reserved public clips |
-| Original public-trained temporal CNN | 73.04% | 73.13% | Same public test, different model |
-| Practice-adapted MLP | 78.26% | 72.32% | 23 same-visit development-validation attempts |
-| Frozen practice MLP | 71.43% | 53.68% | 21 new same-visit test attempts; made recall 25% |
+### Reproduce a selected experiment
 
-These classify known attempt windows, not automatic full-video shot detection. The frozen practice test is weaker than its raw accuracy suggests: always predicting missed scores 80.95% accuracy. The four-bin and fresh CNN experiments did not establish an improvement and remain visible in notebook 02. No learned model replaces the geometric pipeline automatically. Fusion, Grad-CAM, calibration, cross-camera testing, pose and a working app are not completed.
+Set `RUN_EXPERIMENTS = True` in setup, then run the selected section's prerequisite cells in order. Some sections depend on earlier variables and local cached artifacts; this cleanup does not make every historical cell standalone. Existing per-experiment `RUN_*` flags still apply. **Do not Run All in reproduction mode**: some historical cells train, extract features, or write caches without another flag.
 
-Current practice cache: 109 training + 23 development-validation attempts from one practice visit. The completed 21-shot test stays separate. The 31 reviewed public practice attempts (17 made / 14 missed) and their cache remain **unassigned candidates**; training reuse terms are unverified. The public indoor court overlaps with prior geometric development footage. Do not count it as a new-court test.
+Set `PLAY_REVIEW_VIDEOS = True` for optional playback where the section exposes a playback flag. Video-rendering cells still require their local source media and prerequisites. Embedded base64 videos were removed to reduce notebook size; the rendering code, static figures and source media were retained. Some historical video-only cells must be selected explicitly in reproduction mode.
 
-## Folder ownership
+The original loops and experiment settings remain visible directly in the notebooks. Shared model definitions remain in `courtvision/` so the notebooks and applications use compatible architectures. Review the observations and explain them in your own words during Q&A.
 
-| Folder | Purpose / owner |
+### Local paths and assets
+
+The notebooks discover the project from their folder, or from `COURTVISION_ROOT`. Internal paths now use that root. A few historical SAM experiments depend on external assets that have not been moved:
+
+- Copy [configs/notebook_paths.example.json](configs/notebook_paths.example.json) to `.local-notebook-paths.json` and fill in local locations when reproducing on another machine.
+- `sam_assets`: existing SAM pilot directory containing its assets and vendor dependencies.
+- `sam_fusion`: historical SAM fusion comparison directory.
+- `sam_repeat`: historical 21-shot repeat directory.
+- `experiment_workspace`: parent directory containing other historical experiment folders.
+
+This machine's settings have been filled in. The local settings file is ignored by Git. Review mode does not need these assets. Reproduction requires the original videos, weights, caches and hash-verified input records; missing artifacts are not silently regenerated or downloaded.
+
+## Current model and evidence
+
+The **combined GRU** is a learned trajectory classifier. “Combined” means **reflected training plus a longer ending**, not visual CNN/trajectory fusion. Its three frozen checkpoints, normalization and sampler are preserved under `outputs/gru_combined_reflected_long_v1/`. The live prototype uses YOLO detections and tracking to form inputs; geometric logic proposes attempts, but its outcome is discarded before the learned made/missed decision.
+
+| Evaluation | Correct outcomes | Balanced accuracy / scope |
+|---|---:|---|
+| Combined GRU, JX new-visit view | 75/88 (85.23%) | 80.49%; annotated attempts, SAM tracks, one unknown |
+| Combined GRU, paired JY view | 78/88 (88.64%) | 86.00%; same 88 shots, one unknown |
+| Automatic live-pipeline development replay, full frames | 33/44 (75.00%) | 75.00%; automatic proposals and YOLO tracks |
+| Sparse-input candidate, approximately 10 fps | 31/44 (70.45%) | 70.09%; development experiment, seven previously correct misses lost |
+| Sparse-input candidate, approximately 5 fps | 26/44 (59.09%) | Thirteen attempts remain undetected |
+
+The JX/JY views are paired observations, **not 176 independent shots**. They do not measure live miniature-hoop accuracy. The sparse-input candidate preserves full-frame decisions on this replay but has not replaced the demo sampler. Frozen test results are retained; later experiments informed by them are development work.
+
+Earlier public benchmark, same-visit visual MLP/CNN, trajectory and fusion-pilot results remain in the notebooks, including weaker attempts, class recalls and failure plots. Do not mix their percentages with these results or represent synthetic accuracy as real performance. Historical milestone summaries are preserved [here](archive/documentation/shooting_milestones_before_cleanup_20261114.md).
+
+## Applications and remaining work
+
+- [Offline shooting workflow](app/README.md): video input, automatic proposals, SAM tracking, frozen GRU outcomes and an annotated review video. It has a camera-specific practice preset and runs offline.
+- [Live camera prototype](live-demo/README.md): iPhone/Mac setup, YOLO boxes, observed ball trail and combined-GRU outcomes. It uses a different input pipeline from the SAM evaluation.
+- `app/main.py` remains a combined-dashboard placeholder. Pose/court integration, finished model selection, miniature-hoop validation, Grad-CAM and calibration are not completed by this branch's shooting experiments.
+
+Next: validate actual demonstration-device timing and miniature-hoop detection/coverage, then integrate with teammates under the agreed application interfaces. Keep the frozen reference results intact. Cleanup itself does not change the model or improve measured accuracy.
+
+## Folder guide and ownership
+
+| Location | Keep here |
 |---|---|
-| `notebooks/shot_*.ipynb` | Shooting work |
-| `notebooks/pose_*.ipynb` | Pose teammate; skeletons only |
-| `courtvision/video_classifier.py` | Shared shooting model definitions; preserve checkpoint compatibility |
-| `courtvision/` | Existing detection/tracking, evaluation and historical baseline modules; keep for reproducibility |
-| `courtvision/pose/` | Reserved future namespace for pose implementation |
-| `app/` | Dashboard/live-demo/deployment Python code; currently a placeholder |
-| `data/`, `configs/` | Labels, manifests, source provenance and experiment settings |
-| `videos/`, `outputs/`, `.cache/` | Local media, model runs and reusable features; excluded from Git |
-| `scripts/`, `tests/` | Reusable preparation/training helpers and software checks |
-| `archive/` | Original notebooks and earlier documentation, retained without deletion |
-| `misc/` | Assignment brief and project reference material |
+| `notebooks/shot_*.ipynb` | Three shooting workflow notebooks |
+| `notebooks/pose_*.ipynb`, `courtvision/pose/` | Teammate pose workspace |
+| `courtvision/` | Shared models, detection/tracking, evaluation and historical baselines |
+| `app/` | Offline shooting workflow and future combined dashboard |
+| `live-demo/` | Separate real-time camera prototype and portable transfer tooling |
+| `data/`, `configs/` | Reviewed labels, manifests, source/split records and settings |
+| `docs/figures/`, `docs/results/` | Small presentation figures and reviewed result summaries |
+| `videos/`, `outputs/`, `.cache/` | Local media, model runs, reusable caches and backups; generated assets stay out of Git |
+| `scripts/`, `tests/` | Preparation/reproduction tools and software checks |
+| `archive/` | Earlier notebooks and documents; development history, not active entry points |
+| `misc/` | Assignment brief and reference material |
 
-Use separate Git branches for shooting and pose. Pose changes should stay in its notebooks/namespaces; coordinate `app/main.py`, requirements and shared modules before edits. Disjoint ownership reduces conflicts but cannot guarantee conflict-free merges; pull/rebase and test the combined branch before integration.
+Do not delete a helper just because it is not in the main notebook path: historical experiments and frozen manifests can depend on it. Archived notebooks remain unchanged; do not Run All on them. Separate feature branches are useful for parallel pose/court work; coordinate shared dependency and application changes before merging. No teammate branch was merged in this cleanup.
 
-## Historical workflow and reproducibility
+## Environment and checks
 
-The old mixed [Colab/local notebook](archive/notebooks/training/CourtVision_Video_Classifier_Colab.ipynb) is archived byte-for-byte, including comments and outputs. Earlier detection/scoring/trajectory notebooks are also preserved under [archive](archive/README.md). Their old internal path descriptions may refer to the previous layout; use the archive index to locate them. Do not Run All on historical notebooks.
+Use the existing working environment; no reinstall is required for this cleanup. `requirements.txt` lists direct notebook/shared-model dependencies. `requirements-video.txt` includes those dependencies and preserves the tested shooting stack pins. The pandas bound now permits the installed pandas 3.x. The Mac demo keeps its own requirements and setup instructions.
 
-Data files, model weights, configuration files and cached outputs were not moved. Hash-bound training inputs and the shared model source were not changed. Colab bundle creation remains `scripts/build_video_colab_bundle.py`; the original Colab workflow is available as history/reproduction, not a fourth active shooting notebook.
-
-## Development and verification
-
-Run from the project root with the video environment:
+For recreating the Windows shooting environment, install the appropriate PyTorch platform build before the requirements. The recorded NVIDIA environment uses torch 2.14.1 and torchvision 0.29.1 with CUDA 12.6:
 
 ```powershell
-& .\.venv-video\Scripts\python.exe -m unittest discover -s tests -p test_video_classifier.py -v
-& .\.venv-video\Scripts\python.exe -m app.main
+& .\.venv-video\Scripts\python.exe -m pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu126
+& .\.venv-video\Scripts\python.exe -m pip install -r requirements-video.txt
 ```
 
-The app command currently identifies the shared model factory only; it is not inference or deployment. Review-mode notebook execution does not validate optional GPU training branches. Continue new experiments incrementally and save metrics, plots and the reason for accepting/rejecting each change.
+SAM vendor code/weights are separate local assets; these requirements do not install them. The requirements describe the existing stack, not a newly tested clean-machine installation.
 
-Commit source, notebooks, reviewed annotation CSVs, manifests and small documentation. Exclude videos, weights, feature caches, virtual environments, generated output directories and ZIPs. Preserve historic weak results; do not invent improvements or claim synthetic results as real performance.
+Run existing software checks from the project root:
 
-Next: finish the public-data use/split decision, then a justified learned-model training comparison. Follow the professor's priority: reliable detection and made/missed performance first. Pose/form is separately owned; do not expand shooting scope merely to fill planned sections. See the [assignment brief](misc/ProjectBriefing.pptx).
+```powershell
+& .\.venv-video\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Some artifact-dependent tests skip when local caches are absent. These tests check software behavior and prediction compatibility, not new accuracy on footage. Review-mode notebook execution also does not validate every optional training branch.
+
+## Git and recovery
+
+Commit the notebooks, source, reviewed annotation CSVs/manifests, useful static figures and documentation. Keep videos, weights, exports, feature caches, environments, local path settings and generated outputs ignored. Do not blanket-ignore all CSV, JSON or PNG files: they include useful labels, protocols and presentation evidence.
+
+Before cleanup, the files being edited were copied into `outputs/cleanup_backup_20261114_144633/originals.zip`, alongside a tracked-file hash record. The previous committed state is `b393e04d31e1ee1201555d82f9471e9e33a10b61`. The backup is local and ignored; existing history remains in Git. No model weights, labels, experiment caches or shared inference code were moved by the cleanup.
+
+See the [assignment brief](misc/ProjectBriefing.pptx). Prioritise reliable detection and learned made/missed classification, honest evaluation, and a working demonstration.

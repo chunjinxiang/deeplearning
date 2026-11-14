@@ -6,7 +6,7 @@ Use your iPhone as the camera and your MacBook Pro M4 for inference. The laptop 
 
 1. Transfer **CourtVision-live-demo-Mac.zip** to the Mac and extract it. It contains the model weights, the shared CourtVision code and a silent 20-second sample from an earlier practice visit.
 2. Install a native Apple Silicon-compatible Python (Python 3.12 universal2 is a suitable choice). Open Terminal, type `cd ` with a trailing space, drag the extracted **live-demo** folder onto Terminal, and press Return. [Python for macOS](https://www.python.org/downloads/macos/)
-3. Run `bash start-mac.sh`. The first launch downloads the dependencies. Do this on Wi-Fi before tomorrow. Subsequent launches reuse the local environment. Keep Terminal open while using the demo.
+3. Run `bash start-mac.sh`. The first launch downloads the dependencies. Do this on Wi-Fi before the demonstration. Subsequent launches reuse the local environment. Keep Terminal open while using the demo.
 4. A browser opens at **http://127.0.0.1:8765**. Choose **Play practice sample**. Look for boxes, orange ball positions and a numbered shot result. This checks the model files, playback, and inference on your actual laptop. The speed line reports frames processed per second. On an MPS startup or inference error, stop the server with Ctrl+C and run `bash start-mac.sh --device cpu`.
 
 ## Connect the iPhone
@@ -15,7 +15,7 @@ Use your iPhone as the camera and your MacBook Pro M4 for inference. The laptop 
 2. Mount the phone in landscape, lock it, and point its rear camera at the court. Keep the shooter, ball arc, hoop and space below the net in view. Use one basket and one active ball. Disable Center Stage or other framing effects so the camera angle stays fixed.
 3. On the **Mac browser page**, click **Find cameras**, allow camera access, select your iPhone by name, and click **Start camera**. If only the Mac camera appears, try the iPhone in FaceTime's Video menu, quit FaceTime, then click Find cameras again. Check camera access for the browser in **System Settings → Privacy & Security → Camera**, and allow access to this localhost site.
 4. Take a few spaced-out warm-up shots. The white dashed box shows the selected hoop. After an attempt proposal the demo collects its ending before showing the result, usually a few seconds after release. The result shows how many of the GRU's 32 samples had tracked positions. **Insufficient track** means the attempt was detected but the observations were too sparse. If no proposal is detected, the shot count stays still.
-5. **Stop** releases the camera. Starting again resets the counters. Ctrl+C in Terminal stops the server. For tomorrow's formal evaluation, stop the live demo and record a separate uninterrupted clip in the iPhone Camera app. This demo does not save your raw live video.
+5. **Stop** releases the camera. Starting again resets the counters. Ctrl+C in Terminal stops the server. For a separate formal evaluation, stop the live demo and record a separate uninterrupted clip in the iPhone Camera app. This demo does not save your raw live video.
 
 ### If QuickTime shows the iPhone but CourtVision appears stuck
 
@@ -32,3 +32,11 @@ Quit QuickTime and FaceTime, keep the CourtVision tab in the foreground, and sel
 ## Repository and transfer
 
 Commit the launcher, source files, requirements, this guide and the folder's .gitignore. Generated assets, local environments, clips and transfer ZIPs stay outside Git. On the original project machine, run `python prepare_from_project.py` inside this directory with the project video environment to recreate the portable assets from the existing project checkpoints. The Mac ZIP already includes them.
+
+## Current evaluation status
+
+The evaluation notebook now includes a complete automatic development replay: **33/44 correct (75.00%)** with all available frames. The original sampler drops to 27/44 at approximately 10 processed fps and 0/44 at approximately 5 fps. These are controlled replays, not actual Mac/iPhone timing measurements.
+
+A separate nearest-measured-sample experiment reached 31/44 and 26/44 at those lower rates while preserving the full-frame decisions. It also lost some previously correct sparse-input predictions and has **not** replaced the demo sampler. See `shot_03_evaluation.ipynb`, sections beginning at cells 90 and 99.
+
+This prototype currently exposes the combined GRU. It is not the planned integrated pose/court dashboard or a finished classifier-selection interface. Miniature-hoop footage still needs detection, tracking and outcome validation.

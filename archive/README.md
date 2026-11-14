@@ -21,3 +21,7 @@ The six active notebooks live directly under `notebooks/`. The current shooting 
 | `archives/unfinished_phase6_draft.zip` | [unfinished_phase6_draft.zip](unfinished_phase6_draft.zip) |
 
 The README immediately before this change is in [documentation](documentation/README_before_six_notebooks_2026-10-30.md). A full pre-change recovery ZIP and preservation hashes are in the ignored `outputs/project_structure_backup_2026-10-30/` directory. Data, caches, model weights and configurations stayed at their existing paths.
+
+## November 14 notebook housekeeping
+
+The [former shooting milestone summaries](documentation/shooting_milestones_before_cleanup_20261114.md) are retained as historical notes. Active shooting notebooks keep their experiment cells and useful static outputs; their current introductions and summaries now cover the later GRU and live-replay work.

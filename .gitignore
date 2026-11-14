@@ -16,3 +16,18 @@ outputs/**
 *.zip
 *.[mM][oO][vV]
 !archive/unfinished_phase6_draft.zip
+
+# Machine-specific locations for historical SAM assets (see configs example).
+.local-notebook-paths.json
+
+# Portable model exports and local media; keep reviewed CSV/JSON and figures tracked.
+*.pth
+*.onnx
+*.engine
+*.safetensors
+*.[aA][vV][iI]
+*.[mM][kK][vV]
+*.[wW][eE][bB][mM]
+*.[mM]4[vV]
+.DS_Store
+Thumbs.db

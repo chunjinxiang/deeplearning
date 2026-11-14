@@ -1,6 +1,6 @@
 # Application workspace
 
-Dashboard, live-demo and deployment Python code belongs here. This is a skeleton, not a working app.
+The combined dashboard entry point (`app/main.py`) remains a skeleton. The shooting review and complete offline workflow below are implemented. The separate real-time camera prototype is in [`live-demo/`](../live-demo/README.md).
 
 - Run the placeholder from the project root with `python -m app.main` using the video environment.
 - Import visual shooting models from `courtvision.video_classifier` and frozen trajectory GRUs from `courtvision.trajectory_classifier`; do not copy notebook classes into the app.
