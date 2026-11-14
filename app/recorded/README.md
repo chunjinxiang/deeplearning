@@ -1,8 +1,9 @@
 # Recorded-video review
 
-This is a local, read-only view of the saved combined integration results. It
-does not run inference, accept new uploads, retrain weights or replace the live
-camera prototype. The selected-shot panels refer to the same recorded attempt
+The **Recorded review** mode is a local, read-only view of the saved combined
+integration results. This mode does not run inference or retrain weights. The
+same server now offers a separate **Live camera** mode on Shooting; see
+[the live guide](../live/README.md) for CNN/GRU inference and camera controls. The selected-shot panels refer to the same recorded attempt
 across the three navigation pages. Outcomes are already known to this replay;
 they are not real-time predictions.
 
@@ -36,7 +37,7 @@ predictions/inference and provenance, not cosmetic labels.
 
 All five unmapped shots remain withheld; the active snapshot is unchanged at
 39/44 mapped shots, including the previous recorded-review-assisted locations.
-No dependency changes, model downloads, training or new notebook cells are needed.
+No new model downloads or training are needed for recorded review.
 
 ![Dark shooting dashboard](../../docs/figures/recorded_dashboard_dark.png)
 

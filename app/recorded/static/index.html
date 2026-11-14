@@ -7,11 +7,14 @@
 <header class="topbar">
 <a class="brand" href="#shooting" aria-label="CourtVision shooting dashboard"><span class="brand-icon" aria-hidden="true">CV</span>Court<span>Vision</span></a>
 <nav aria-label="Main navigation"><a href="#shooting" data-nav="shooting" aria-current="page">Shooting analysis</a><a href="#pose" data-nav="pose">Pose consultant</a><a href="#court" data-nav="court">Court map</a></nav>
-<span class="session-badge"><span aria-hidden="true"></span>Recorded session</span>
+<span class="session-badge"><span aria-hidden="true"></span><b id="session-kind">Recorded session</b></span>
 </header>
 <main>
-<div class="intro"><div><p class="eyebrow">YOUR GAME. IN FOCUS.</p><h1 id="page-title">Shooting analysis<span class="accent">.</span></h1><p id="page-description">Watch the action. Review the outcome. Find your spots.</p></div><div class="session-meta"><span class="small">CURRENT RECORDING</span><strong id="recording-name">Loading session…</strong><span class="small">Saved predictions · no live inference</span></div></div>
+<div class="intro"><div><p class="eyebrow">YOUR GAME. IN FOCUS.</p><h1 id="page-title">Shooting analysis<span class="accent">.</span></h1><p id="page-description">Watch the action. Review the outcome. Find your spots.</p></div><div class="session-meta" id="recorded-session-meta"><span class="small">CURRENT RECORDING</span><strong id="recording-name">Loading session…</strong><span class="small">Saved predictions · no live inference</span></div><div class="session-meta" id="live-session-meta" hidden><span class="small">LIVE SHOOTING PIPELINE</span><strong id="live-session-name">Choose CNN or GRU</strong><span class="small">Same frozen models · on-device inference</span></div></div>
+<div class="filters mode-switch" data-pages="shooting" role="group" aria-label="Shooting source"><button id="mode-recorded" data-shooting-mode="recorded" aria-pressed="true">Recorded review</button><button id="mode-live" data-shooting-mode="live" aria-pressed="false">Live camera</button></div>
+<p id="live-alert" class="notice" role="alert" hidden></p>
 <div id="error" role="alert" hidden></div>
+<div id="recorded-workspace">
 <section aria-label="Session shooting statistics" data-pages="shooting"><div id="summary" class="stats"></div><p id="stats-note" class="small stats-note"></p></section>
 <section data-pages="court" aria-label="Court view statistics"><div id="court-summary" class="stats"></div><p id="court-summary-note" class="small stats-note" aria-live="polite"></p></section>
 <div class="analysis-grid">
@@ -57,7 +60,36 @@
 </section>
 </div>
 <details class="panel provenance"><summary>About these results <span class="small">Coverage, source &amp; limitations</span></summary><p id="coverage-note"></p><ul id="limitations"></ul><p id="source" class="small"></p><p id="snapshot" class="small"></p></details>
-<footer><span>COURTVISION <span class="accent">/</span> SHOOTING · FORM · LOCATION</span><span>Recorded review · predictions are not ground truth</span></footer>
+</div>
+<section id="live-workspace" hidden aria-label="Live shooting dashboard">
+<div id="live-summary" class="stats" aria-label="Live session statistics"></div>
+<p class="small stats-note">Current session only. Shooting % is predicted makes / resolved attempts, excluding unknowns. It is not model accuracy.</p>
+<p id="live-recorded-note" class="notice" hidden></p>
+<div class="analysis-grid live-grid">
+<section class="panel live-video-panel" aria-label="Live basketball feed">
+<div class="panel-heading"><div><p class="eyebrow">CAMERA TO PREDICTION</p><h2>Live shooting</h2></div><span id="live-source-kind" class="tag">Ready for camera or sample</span></div>
+<canvas id="live-screen" width="1280" height="720" aria-label="Live basketball video with detections and ball trajectories"></canvas>
+<p id="live-status" class="notice" role="status">Choose a model, then try the sample or connect your camera.</p>
+<div class="controls live-controls"><button id="live-connect">Find cameras</button><label for="live-camera">Camera<select id="live-camera" aria-label="Live camera"><option value="">Choose camera</option></select></label><button id="live-start" class="primary">Start camera</button><button id="live-sample">Play practice sample</button><button id="live-stop" disabled>Stop</button></div>
+<div class="live-source-row"><figure id="live-source" hidden><video id="live-feed" muted playsinline aria-label="Camera source preview"></video><figcaption id="live-source-label" class="small">Source preview</figcaption></figure><div><p id="live-speed" class="small">Keep the camera fixed and one basket in view. Processing runs on this laptop.</p><p id="live-pending" class="small">0 pending proposals</p></div></div>
+</section>
+<aside class="panel live-insight-panel" aria-label="Live model and latest prediction">
+<p class="eyebrow">OUTCOME MODEL</p><label for="live-model" class="small">Choose before starting</label>
+<select id="live-model" aria-label="Live outcome model"><option value="gru">Combined GRU (default)</option><option value="cnn">Trajectory 1D CNN</option></select>
+<p id="live-model-info" class="small"></p><p id="live-active-model" class="tag">Results model: Combined GRU</p>
+<p class="small">Stop before changing models. Starting a new session clears its history and statistics.</p>
+<hr><p class="eyebrow">LATEST ATTEMPT</p><h2 id="live-result">Waiting for first attempt</h2><p id="live-counts" class="small">Made 0 · Missed 0 · Unknown 0</p>
+<hr><p class="eyebrow">WHAT THIS SESSION SHOWS</p><p class="small">YOLO11 ball, hoop and player detections; orange original track and cyan recovery track; learned made/missed outcomes.</p>
+<p class="notice">Live pose feedback and court locations are not connected yet. Those pages review saved footage. No live shot locations are inferred here.</p>
+</aside></div>
+<section class="panel live-history-panel" aria-label="Live shot results">
+<div class="panel-heading"><div><p class="eyebrow">THIS SESSION</p><h2>Shot results</h2></div><span class="tag">Updates with each accepted attempt</span></div>
+<p id="live-empty-history" class="small">No attempts detected yet.</p><div class="live-table-wrap"><table class="region-table"><thead><tr><th>Shot</th><th>Time</th><th>Prediction</th><th>Evidence</th><th>Tracking</th></tr></thead><tbody id="live-shots"></tbody></table></div>
+<p class="small">Recovery can add about 3 seconds of delay. Duplicate proposals are reconciled automatically. Stop closes pending attempts; missing endings remain unknown. This session does not save raw video or replayable shot clips.</p>
+</section></section>
+
+<footer><span>COURTVISION <span class="accent">/</span> SHOOTING · FORM · LOCATION</span><span id="footer-context">Recorded review · predictions are not ground truth</span></footer>
 </main>
 <script src="/static/timeline.js" defer></script><script src="/static/court.js" defer></script><script src="/static/court_analytics.js" defer></script><script src="/static/pose.js" defer></script><script src="/static/app.js" defer></script>
+<script src="/live-assets/session.js" defer></script><script src="/static/dashboard-live.js" defer></script><script src="/live-assets/camera.js" defer></script>
 </body></html>

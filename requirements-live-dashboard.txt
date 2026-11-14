@@ -1,0 +1,4 @@
+# Portable live shooting dashboard. Recorded-analysis caches are optional.
+-r live-demo/requirements.txt
+fastapi==0.162.7
+uvicorn==0.54.0

@@ -1,0 +1,56 @@
+"""Same-origin camera endpoints. Model loading and inference run off the event loop."""
+from pathlib import Path
+from fastapi import Request
+from fastapi.responses import FileResponse, JSONResponse
+from starlette.concurrency import run_in_threadpool
+from .service import DashboardLiveService, LiveError
+
+DEMO = Path(__file__).resolve().parents[2] / 'live-demo'
+
+
+def install_live_routes(api, service=None):
+    service = service or DashboardLiveService()
+    api.state.live_service = service
+
+    @api.get('/live-assets/{name}')
+    def asset(name: str):
+        if name not in {'camera.js','session.js'}:
+            return JSONResponse({'error':'Missing resource'},status_code=404)
+        return FileResponse(DEMO/name,media_type='text/javascript',headers={'Cache-Control':'no-store'})
+
+    @api.get('/api/live/sample.mp4')
+    def sample():
+        path=DEMO/'assets/sample.mp4'
+        if not path.is_file():
+            return JSONResponse({'error':'Practice sample is not packaged.'},status_code=404)
+        return FileResponse(path,media_type='video/mp4')
+
+    @api.post('/api/live/{action}')
+    async def live(action: str, request: Request):
+        # Preserve the loopback, same-origin boundary of the standalone demo.
+        expected=f'{request.url.scheme}://{request.headers.get("host","")}'
+        if request.headers.get('origin',expected) != expected:
+            return JSONResponse({'error':'Use the local dashboard address.'},status_code=403)
+        try:
+            if action == 'start':
+                result=await run_in_threadpool(service.start,request.headers.get('x-model','gru'))
+            elif action == 'stop':
+                result=await run_in_threadpool(service.stop,request.headers.get('x-session'))
+            elif action == 'frame':
+                payload=bytearray()
+                async for chunk in request.stream():
+                    payload.extend(chunk)
+                    if len(payload)>3_000_000:
+                        raise LiveError(413,'Camera frame is too large.')
+                result=await run_in_threadpool(service.frame,request.headers.get('x-session'),
+                                              request.headers.get('x-time'),bytes(payload))
+            else:
+                raise LiveError(404,'Unknown live endpoint.')
+            return JSONResponse(result,headers={'Cache-Control':'no-store'})
+        except LiveError as error:
+            return JSONResponse({'error':str(error)},status_code=error.status)
+        except Exception as error:
+            print(f'Live session failed: {error}',flush=True)
+            return JSONResponse({'error':'Could not complete the live request. Check Terminal and retry Stop.'},status_code=500)
+
+    return service

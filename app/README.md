@@ -1,23 +1,22 @@
 # Application workspace
 
-The combined entry point (`app/main.py`) now runs the **recorded-video review** in
-[`app/recorded/`](recorded/README.md). It shows saved shooting, pose and court
-results in a dark shooting dashboard with shared Shooting / Pose / Court navigation,
-video seeking and explicit unavailable states. The model selector currently shows
-the single connected Combined GRU result set; additional choices are not wired yet.
-The Pose Consultant adds synchronised saved skeletons and slow-motion review.
-The Court map adds an attempt-density heatmap, region breakdown and coordinated
-filters using the existing 39 locations; the five withheld positions stay absent.
-Both preserve the existing feedback and unavailable states. See that
-guide for the two run commands and checks. The separate real-time camera
-prototype remains in [`live-demo/`](../live-demo/README.md).
+The entry point (`app/main.py`) serves **recorded review and live shooting** with
+shared Shooting / Pose / Court navigation. On Shooting, choose **Recorded review**
+for the existing 44 saved attempts, or **Live camera** for YOLO11 and selectable
+frozen **Combined GRU / Trajectory 1D CNN** outcomes, video, history and statistics.
 
-- Run `python -m app.main` using the **integration environment**. Prepare browser media once with `python -m app.recorded.prepare_media`.
-- Import visual shooting models from `courtvision.video_classifier` and frozen trajectory GRUs from `courtvision.trajectory_classifier`; do not copy notebook classes into the app.
-- Load a selected checkpoint with its label order, frame sampling, crop policy and normalization. Importing the same architecture alone is not enough for prediction parity.
-- Model selection must show measured limitations. Do not present the weaker CNN as a reliable deployed alternative just because it is selectable.
-- Pose teammate owns future `app/pose/` and `courtvision/pose/`; coordinate edits to `app/main.py` and shared dependencies before merging.
-- This combined view reuses verified saved results; arbitrary uploads and live combined inference are not implemented in it.
+- [Live shooting instructions](live/README.md): Windows/Mac launch, camera setup,
+  model switching, Stop and limitations.
+- [Recorded review instructions](recorded/README.md): saved skeletons, form feedback,
+  half-court map and heatmap. The 39 saved locations and five withheld locations
+  are unchanged. Its selector still shows the one verified saved GRU result set.
+- Run `python -m app.main --device auto` using the integration environment.
+- Live models load only on Start. Inference delegates to the existing shared engine;
+  no training, model replacement or recorded-result rewrite occurs.
+- Live pose/court inference and arbitrary uploads are not implemented. Those pages
+  remain recorded analysis. The standalone port-8765 prototype is still available.
+- Model choice is an architecture comparison, not a promise of equal reliability.
+  Rehearse the actual camera/miniature hoop before the class demonstration.
 
 ## Offline shooting review
 

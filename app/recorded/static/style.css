@@ -983,3 +983,23 @@ body[data-page=court] #timeline-history { max-height: 110px; }
   body[data-page=court] #shots { max-height: 330px; }
   .region-table { min-width: 490px; }
 }
+
+/* Live shooting uses the dashboard theme and its own session state. */
+.mode-switch { margin: 0 0 22px; }
+.session-badge b { font-weight: 500; }
+#live-screen { display:block; width:100%; aspect-ratio:16/9; background:#090a0b; border-radius:7px; object-fit:contain; }
+.live-insight-panel select { width:100%; margin:8px 0; }
+.live-insight-panel h2 { font-size:24px; line-height:1.4; }
+.live-controls { flex-wrap:wrap; }
+.live-controls label { display:grid; gap:5px; min-width:180px; flex:1; }
+.live-controls select { width:100%; max-width:100%; }
+.live-source-row { display:flex; align-items:center; gap:18px; margin-top:12px; }
+#live-source { margin:0; width:180px; flex-shrink:0; }
+#live-feed { width:100%; height:auto; max-height:110px; object-fit:contain; }
+.live-history-panel { margin-top:22px; }
+.live-table-wrap { overflow:auto; max-height:380px; }
+.live-table-wrap .made { color:var(--green); }
+.live-table-wrap .missed { color:var(--red); }
+.live-table-wrap .unknown { color:#ffc175; }
+[aria-disabled=true] { opacity:.5; cursor:not-allowed; }
+@media(max-width:700px) { .live-source-row { flex-wrap:wrap; } .live-insight-panel h2 { font-size:21px; } }

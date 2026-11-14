@@ -1,5 +1,7 @@
-"""Local read-only interface. Never imports model modules."""
+"""Recorded review plus opt-in live sessions; models load only on Live Start."""
 from pathlib import Path
+from contextlib import asynccontextmanager
+from starlette.concurrency import run_in_threadpool
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -9,10 +11,22 @@ from .pose_overlay import load_pose_overlay
 STATIC = Path(__file__).parent / 'static'
 
 
-def create_app(review=None, media=None):
-    data = load_review() if review is None else review
-    video = verified_media(data) if review is None else media
-    api = FastAPI(title='CourtVision recorded review', docs_url=None, redoc_url=None)
+def create_app(review=None, media=None, live_service=None, device='auto'):
+    from app.live.routes import install_live_routes
+    from app.live.service import DashboardLiveService
+    try:
+        data = load_review() if review is None else review
+        video = verified_media(data) if review is None else media
+    except FileNotFoundError:
+        # A portable live bundle need not carry private recorded-analysis caches.
+        data, video = None, None
+    service = live_service or DashboardLiveService(device)
+    @asynccontextmanager
+    async def lifespan(api):
+        yield
+        await run_in_threadpool(service.shutdown)
+    api = FastAPI(title='CourtVision shooting dashboard', docs_url=None, redoc_url=None, lifespan=lifespan)
+    install_live_routes(api, service)
     api.mount('/static', StaticFiles(directory=STATIC), name='static')
 
     @api.get('/')
@@ -21,10 +35,14 @@ def create_app(review=None, media=None):
 
     @api.get('/api/review')
     def results():
+        if data is None:
+            raise HTTPException(503,'Recorded review assets are unavailable in this copy. Live shooting is available.')
         return {**data, 'media_available': video is not None}
 
     @api.get('/api/shots/{shot_id}')
     def shot(shot_id: str):
+        if data is None:
+            raise HTTPException(503,'Recorded review assets are unavailable.')
         for row in data['records']:
             if row['shot_id'] == shot_id:
                 return row
@@ -38,6 +56,8 @@ def create_app(review=None, media=None):
 
     @api.get('/api/shots/{shot_id}/pose')
     def pose(shot_id: str):
+        if data is None:
+            raise HTTPException(503,'Recorded pose assets are unavailable.')
         try:
             return load_pose_overlay(data,shot_id)
         except KeyError:

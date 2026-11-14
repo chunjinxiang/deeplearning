@@ -1,11 +1,15 @@
-const el = id => document.getElementById(id);
+(function() {
+const settings = window.CourtVisionLiveConfig || {};
+const el = id => document.getElementById((settings.idPrefix || "") + id);
 const video = el("feed"), screen = el("screen"), ctx = screen.getContext("2d");
 const snapshot = document.createElement("canvas"), snap = snapshot.getContext("2d");
-let run = 0, stream = null, transport = null, stopping = null;
+let run = 0, stream = null, transport = null, stopping = null, active = false;
 const colors = {ball:"#ffbf47",hoop:"#99f77a",player:"#7dd1ff"};
-function busy(active) {
+function busy(value) {
+  active = value;
   for (const id of ["connect","camera","model","start","sample"]) el(id).disabled = active;
   el("stop").disabled = !active;
+  settings.onBusy?.(active);
 }
 async function stop(message) {
   if (stopping) return stopping;
@@ -30,6 +34,7 @@ async function stop(message) {
       busy(true); el("stop").disabled = false;
       el("stop").textContent = "Retry finalising";
       el("status").textContent = "Could not finalise results. Keep the server running and retry. " + err.message;
+      settings.onError?.(el("status").textContent);
     }
   })().finally(() => { stopping = null; });
   return stopping;
@@ -48,7 +53,7 @@ el("connect").onclick = async () => {
   finally { if(permission) permission.getTracks().forEach(t=>t.stop()); }
 };
 async function post(path, options={}) {
-  const response = await fetch(path,{method:"POST",...options});
+  const response = await fetch((settings.apiPrefix || "") + path,{method:"POST",...options});
   const data=await response.json();
   if(!response.ok) throw Error(data.error || response.statusText);
   return data;
@@ -101,6 +106,7 @@ function showResults(data) {
   el("counts").textContent=`Made ${data.counts.made} · Missed ${data.counts.missed} · Unknown ${data.counts.unknown}`;
   el("pending").textContent = `${data.pending} pending proposals · ${data.closed ? 'Final results' : 'Live results; duplicate entries may be reconciled'}`;
   CourtVisionSession.renderShotList(el("shots"), data, document);
+  settings.onResults?.(data);
 }
 async function start(sample) {
   if (stopping || transport) return;
@@ -109,7 +115,7 @@ async function start(sample) {
     el("status").textContent="Opening feed…";
     el("source").hidden=false;
     el("source-label").textContent=sample ? "Source preview · practice sample" : "Source preview · opening camera";
-    if(sample) video.src="/sample.mp4";
+    if(sample) video.src=settings.sampleUrl || "/sample.mp4";
     else {
       if(!el("camera").value) throw Error("Choose Find cameras, then select the iPhone.");
       const acquired = await navigator.mediaDevices.getUserMedia({audio:false,video:{
@@ -127,9 +133,14 @@ async function start(sample) {
       await new Promise(resolve=>setTimeout(resolve,100));
       if(id!==run)return;
     }
+    if(sample){video.pause();video.currentTime=0;}
+    el("status").textContent="Loading the selected model…";
     transport = CourtVisionSession.createSessionTransport(post);
     const current = transport;
     const {device,model_label}=await current.begin(el("model").value);
+    if(id!==run)return;
+    settings.onReset?.(model_label, sample);
+    if(sample) await video.play();
     if(id!==run)return;
     el("active-model").textContent="Results model: " + model_label;
     el("result").textContent="Waiting for first attempt";
@@ -186,3 +197,6 @@ function describeModel() {
 }
 el("model").onchange=describeModel;
 describeModel();
+
+window.CourtVisionLive = {stop, isActive: () => active};
+})();

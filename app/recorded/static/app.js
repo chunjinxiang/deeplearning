@@ -46,6 +46,7 @@ function navigate() {
   if(page==='court') video.pause();
   if(page!=='pose' && $('video-stage').classList.contains('expanded'))expandPose(false);
   poseOverlay.setPage(page==='pose');
+  window.CourtVisionDashboardLive?.navigate(page);
   if(data){mapKey='';renderShots();updateMap();}
 }
 window.addEventListener('hashchange',navigate);
@@ -224,7 +225,7 @@ video.addEventListener('timeupdate',()=>{
 });
 video.addEventListener('error',()=>{text('media-message','The browser could not play the review copy. Check the server terminal and try Edge or Chrome.');$('media-message').hidden=false;});
 async function start(){
-  const response=await fetch('/api/review'); if(!response.ok) throw Error('Cannot load saved results. Check the server terminal.');
+  const response=await fetch('/api/review'); if(!response.ok){const failure=await response.json();throw Error(failure.detail || 'Cannot load saved results. Check Terminal.');}
   data=await response.json();
   heatReferencePeak=courtDensity(shotsForMap(data.records,0,true)).peak;
   const s=shootingSummary(data.records);
@@ -254,4 +255,4 @@ async function start(){
 }
 $('show-all').addEventListener('change',()=>updateMap());
 video.addEventListener('seeked',updateMap);
-start().catch(error=>{text('error',error.message);$('error').hidden=false;});
+start().catch(error=>{text('error',error.message);$('error').hidden=false;window.CourtVisionDashboardLive?.recordedUnavailable(error.message);});
