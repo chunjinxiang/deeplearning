@@ -18,7 +18,7 @@ for name in ["frozen_manifest.json","sampling.py"]+[c["path"] for c in manifest[
     copy(gru/name,assets/"combined"/name)
 copy(root/"outputs/detector_adaptation_audit_v1/best_custom_v2.pt",assets/"best_custom_v2.pt")
 copy(root/"app/shooting/practice_camera_a.json",assets/"practice_camera_a.json")
-for name in ["__init__","core","trajectory_classifier","pipeline","practice_candidate","scoring","retry","hoop_recovery"]:
+for name in ["__init__","core","trajectory_classifier","pipeline","practice_candidate","scoring","retry","hoop_recovery","live_recovery"]:
     copy(root/"courtvision"/f"{name}.py",assets/"courtvision"/f"{name}.py")
 # The sample is optional for camera use; encode a small silent copy for the Mac handoff.
 sample = root/"outputs/shooting_workflow_smoke_v1/input_first_20s.mp4"

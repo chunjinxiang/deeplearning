@@ -1,19 +1,38 @@
 const el = id => document.getElementById(id);
 const video = el("feed"), screen = el("screen"), ctx = screen.getContext("2d");
 const snapshot = document.createElement("canvas"), snap = snapshot.getContext("2d");
-let run = 0, stream = null;
+let run = 0, stream = null, transport = null, stopping = null;
 const colors = {ball:"#ffbf47",hoop:"#99f77a",player:"#7dd1ff"};
 function busy(active) {
   for (const id of ["connect","camera","start","sample"]) el(id).disabled = active;
   el("stop").disabled = !active;
 }
-function stop(message) {
+async function stop(message) {
+  if (stopping) return stopping;
   run++;
   if (stream) stream.getTracks().forEach(track=>track.stop());
   stream = null;
   video.pause(); video.srcObject = null; video.removeAttribute("src"); video.load();
   el("source").hidden = true;
-  busy(false); el("status").textContent = message;
+  busy(true); el("stop").disabled = true;
+  el("status").textContent = "Finishing pending attempts…";
+  const current = transport;
+  stopping = (async () => {
+    try {
+      const data = current ? await current.finish() : null;
+      if (data) showResults(data);
+      transport = null;
+      busy(false);
+      el("stop").textContent = "Stop";
+      el("status").textContent = message + (data ? " Pending attempts closed; final totals shown." : "");
+    } catch (err) {
+      // Do not claim final totals or allow a new session until this is acknowledged.
+      busy(true); el("stop").disabled = false;
+      el("stop").textContent = "Retry finalising";
+      el("status").textContent = "Could not finalise results. Keep the server running and retry. " + err.message;
+    }
+  })().finally(() => { stopping = null; });
+  return stopping;
 }
 el("stop").onclick = () => stop("Stopped. Start again for a new session.");
 el("connect").onclick = async () => {
@@ -68,14 +87,22 @@ function draw(data) {
     ctx.strokeStyle=ctx.fillStyle=colors[label] || "white"; ctx.strokeRect(x,y,r-x,b-y);
     ctx.fillText(label,x,Math.max(16,y-4));
   }
+  ctx.fillStyle="#62d5e8";
+  for(const [,x,y] of data.recovery_trail || []){ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill();}
   ctx.fillStyle="#ffb449";
   for(const [,x,y] of data.trail){ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill();}
   if(data.hoop){const [x,y,r,b]=data.hoop;ctx.strokeStyle="#fff";ctx.setLineDash([6,4]);ctx.strokeRect(x,y,r-x,b-y);ctx.setLineDash([]);}
+  showResults(data);
+}
+function showResults(data) {
   el("status").textContent=data.status;
   el("result").textContent=data.result;
-  el("counts").textContent=`Made ${data.counts.made} · Missed ${data.counts.missed} · Insufficient ${data.counts.unknown}`;
+  el("counts").textContent=`Made ${data.counts.made} · Missed ${data.counts.missed} · Unknown ${data.counts.unknown}`;
+  el("pending").textContent = `${data.pending} pending proposals · ${data.closed ? 'Final results' : 'Live results; duplicate entries may be reconciled'}`;
+  CourtVisionSession.renderShotList(el("shots"), data, document);
 }
 async function start(sample) {
+  if (stopping || transport) return;
   const id=++run; busy(true);
   try {
     el("status").textContent="Opening feed…";
@@ -99,10 +126,14 @@ async function start(sample) {
       await new Promise(resolve=>setTimeout(resolve,100));
       if(id!==run)return;
     }
-    const {token,device}=await post("/start");
+    transport = CourtVisionSession.createSessionTransport(post);
+    const current = transport;
+    const {device}=await current.begin();
     if(id!==run)return;
     el("result").textContent="Waiting for first attempt";
-    el("counts").textContent="Made 0 · Missed 0 · Insufficient 0";
+    el("counts").textContent="Made 0 · Missed 0 · Unknown 0";
+    el("shots").replaceChildren();
+    el("pending").textContent="0 pending proposals";
     const sourceWidth=video.videoWidth, sourceHeight=video.videoHeight;
     const scale=Math.min(1,1280/Math.max(video.videoWidth,video.videoHeight));
     screen.width=snapshot.width=Math.round(video.videoWidth*scale);
@@ -129,19 +160,19 @@ async function start(sample) {
       const slow=setTimeout(()=>{if(id===run)el("status").textContent="Camera frame received. Waiting for model inference on the laptop…";},1800);
       let data;
       try {
-        data=await post("/frame",{headers:{"X-Session":token,"X-Time":String(time)},body:blob,
-          signal:AbortSignal.timeout(30000)});
+        data=await current.frame(time, blob);
       } catch(err) {
         if(err.name==="TimeoutError")throw Error("Camera frame received, but the model timed out. Check Terminal, or relaunch with --device cpu.");
         throw err;
       } finally {clearTimeout(slow);}
       if(id!==run)return;
       draw(data);processed++;
-      el("speed").textContent=`${device.toUpperCase()} · ${(processed*1000/(performance.now()-startTime)).toFixed(1)} processed fps · Orange dots show measured ball positions`;
+      el("speed").textContent=`${device.toUpperCase()} · ${(processed*1000/(performance.now()-startTime)).toFixed(1)} processed fps · Orange: original track · Cyan: recovery track`;
     }
-    if(id===run) stop("Sample finished. Totals count completed attempt windows.");
-  } catch(err) {if(id===run)stop(err.message);}
+    if(id===run) await stop("Sample finished.");
+  } catch(err) {if(id===run)await stop(err.message);}
 }
 el("start").onclick=()=>start(false);
 el("sample").onclick=()=>start(true);
-window.addEventListener("pagehide",()=>stop("Stopped."));
+// Best effort on tab close; use Stop and wait for final totals before closing the page.
+window.addEventListener("pagehide",()=>{ void stop("Stopped."); });

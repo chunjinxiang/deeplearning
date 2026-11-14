@@ -4,10 +4,14 @@
 <style>
 :root{color-scheme:dark;font:16px/1.4 system-ui,sans-serif;background:#101614;color:#f0f5f1}*{box-sizing:border-box}body{margin:0}main{max-width:1140px;margin:auto;padding:20px}header,.controls,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:14px}h1{font-size:26px;margin:0}header span,small{color:#bac8c0}.controls{margin:12px 0}button,select{padding:9px 14px;border-radius:7px;border:1px solid #53665b;font:inherit;background:#202c25;color:inherit}button{cursor:pointer}button.primary{background:#b6f27c;color:#152114;font-weight:650}button:disabled{opacity:.43;cursor:default}canvas{display:block;width:100%;max-height:66vh;object-fit:contain;background:#090c0a;border:1px solid #3b493f;border-radius:8px}footer{justify-content:space-between;margin:12px 0}#result{font-size:20px}#status{min-height:1.4em;color:#c0d3c6}video{position:absolute;width:1px;height:1px;opacity:.01;pointer-events:none}small{display:block;margin:8px 0}
 figure{margin:0 0 12px}figure video{position:static;width:min(300px,100%);height:auto;max-height:20vh;opacity:1;border-radius:5px;background:#090c0a}figcaption{font-size:14px;color:#bac8c0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px;border-bottom:1px solid #3b493f}.history{max-height:260px;overflow:auto}.made{color:#9eea78}.missed{color:#ff8585}.unknown{color:#ffce80}h2{font-size:19px}.hint{color:#bac8c0}
 </style></head><body><main><header><h1>CourtVision · Live shooting</h1><span>YOLO11 + combined GRU</span></header>
 <div class="controls"><button id="connect">Find cameras</button><label>Camera <select id="camera" aria-label="Camera"><option value="">Choose camera</option></select></label><button class="primary" id="start">Start camera</button><button id="sample">Play practice sample</button><button id="stop" disabled>Stop</button></div>
 <p id="status" role="status">Try the practice sample, or find cameras and select your iPhone.</p>
 <figure id="source" hidden><figcaption id="source-label">Source preview</figcaption><video id="feed" autoplay muted playsinline></video></figure><canvas id="screen" width="1280" height="720" aria-label="Camera view with object boxes and ball trajectory"></canvas>
-<footer><strong id="result">Waiting for first attempt</strong><span id="counts">Made 0 · Missed 0 · Insufficient 0</span></footer>
+<footer><strong id="result">Waiting for first attempt</strong><span id="counts">Made 0 · Missed 0 · Unknown 0</span></footer>
 <small id="speed">Keep one basket in view and the camera fixed. Frames are processed on this laptop.</small>
-</main><script src="/camera.js"></script></body></html>
+<p id="pending" class="hint">0 pending proposals</p>
+<h2>Shot history</h2><div class="history"><table aria-label="Live shot results"><thead><tr><th>Shot</th><th>Time</th><th>Outcome</th><th>Evidence</th><th>Tracking</th></tr></thead><tbody id="shots"></tbody></table></div>
+<small>Recovered attempts can appear about 3 seconds later. Press Stop and wait for final totals before closing the page. Missing endings remain unknown. This demo processes the camera feed without saving the raw video.</small>
+</main><script src="/session.js"></script><script src="/camera.js"></script></body></html>

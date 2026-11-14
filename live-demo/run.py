@@ -12,29 +12,16 @@ import webbrowser
 
 HERE = Path(__file__).resolve().parent
 os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
-if not (HERE / "assets/combined/frozen_manifest.json").exists():
-    raise SystemExit("Missing local models. Extract the complete Mac ZIP, or run prepare_from_project.py in the project.")
 import cv2
 import numpy as np
 import torch
 from engine import LiveSession, Models
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--device", choices=["auto","cpu","mps","cuda"], default="auto")
-    parser.add_argument("--port", type=int, default=8765)
-    parser.add_argument("--no-browser", action="store_true")
-    args = parser.parse_args()
-    device = args.device
-    if device == "auto":
-        device = "mps" if torch.backends.mps.is_available() else ("cuda" if torch.cuda.is_available() else "cpu")
-    print(f"Loading trained detector ({device}) and combined GRU (CPU)...", flush=True)
-    models = Models(device)
-    models.detector.predict(np.zeros((720,1280,3), np.uint8))  # warm up before camera timestamps start
-    token, session, shape = None, None, None
+def make_server(models, port=8765, device="cpu"):
+    token, session, shape, stopped, final_view = None, None, None, False, None
     lock = threading.Lock()
-    url = f"http://127.0.0.1:{args.port}"
+    url = f"http://127.0.0.1:{port}"
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
@@ -55,6 +42,7 @@ def main():
 
         def do_GET(self):
             files = {"/":("index.html","text/html; charset=utf-8"), "/camera.js":("camera.js","text/javascript"),
+                     "/session.js":("session.js","text/javascript"),
                      "/sample.mp4":("assets/sample.mp4","video/mp4")}
             if self.path not in files:
                 return self.send(404, {"error":"Missing resource"})
@@ -85,15 +73,26 @@ def main():
             self.send(200,data,mime)
 
         def do_POST(self):
-            nonlocal token, session, shape
+            nonlocal token, session, shape, stopped, final_view
             if self.headers.get("Host") != url.split("//")[1] or self.headers.get("Origin",url) != url:
                 return self.send(403, {"error":"Open the local address printed in Terminal."})
             with lock:
                 if self.path == "/start":
+                    if session is not None and not stopped:
+                        session.finish()
                     token, session, shape = secrets.token_hex(16), None, None
+                    stopped, final_view = False, None
                     return self.send(200, {"token":token,"device":device})
-                if self.path != "/frame" or self.headers.get("X-Session") != token or not token:
+                if self.path not in ("/frame", "/stop") or self.headers.get("X-Session") != token or not token:
                     return self.send(409, {"error":"Session ended. Press Start again."})
+                if self.path == "/stop":
+                    if not stopped:
+                        # The lock serialises this after any in-flight frame.
+                        final_view = (session if session is not None else LiveSession(models, 1280)).finish()
+                        stopped = True
+                    return self.send(200, final_view)
+                if stopped:
+                    return self.send(409, {"error":"Recording has finished. Press Start again."})
                 try:
                     n = int(self.headers.get("Content-Length","0"))
                     when = float(self.headers["X-Time"])
@@ -113,8 +112,28 @@ def main():
                     print(f"Inference failed: {err}",flush=True)
                     self.send(500, {"error":"Inference failed. Check Terminal. For an MPS error, restart with --device cpu."})
 
-    with ThreadingHTTPServer(("127.0.0.1",args.port),Handler) as server:
-        print(f"Open {url} on this laptop. Ctrl+C quits.", flush=True)
+    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    url = f"http://127.0.0.1:{server.server_port}"
+    return server
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--device", choices=["auto","cpu","mps","cuda"], default="auto")
+    parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--no-browser", action="store_true")
+    args = parser.parse_args()
+    device = args.device
+    if device == "auto":
+        device = "mps" if torch.backends.mps.is_available() else ("cuda" if torch.cuda.is_available() else "cpu")
+    if not (HERE / "assets/combined/frozen_manifest.json").exists():
+        raise SystemExit("Missing local models. Extract the complete Mac ZIP, or run prepare_from_project.py in the project.")
+    print(f"Loading trained detector ({device}) and combined GRU (CPU)...", flush=True)
+    models = Models(device)
+    models.detector.predict(np.zeros((720,1280,3), np.uint8))  # warm up before camera timestamps start
+    url = f"http://127.0.0.1:{args.port}"
+    with make_server(models, args.port, device) as server:
+        print(f"Open {url} on this laptop. Ctrl+C quits. Press Stop in the page first to finalise shots.", flush=True)
         if not args.no_browser:
             webbrowser.open(url)
         try:
