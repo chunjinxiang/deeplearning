@@ -1,0 +1,2824 @@
+{
+  "schema_version": "courtvision.contact_reference_evaluation.v1",
+  "reference_sha256": "9d182a1a4eea236318968e6ef6f4099e3d220317ff3a3ad8565d8062acd56673",
+  "frame_count": 180,
+  "window_count": 15,
+  "shot_count": 5,
+  "visibility_counts": {
+    "clear": 158,
+    "partly_obscured": 22
+  },
+  "backend_by_contact": [
+    {
+      "visual_contact": "grounded",
+      "n": 154,
+      "backend_accepted": 56,
+      "backend_withheld": 98
+    },
+    {
+      "visual_contact": "airborne",
+      "n": 18,
+      "backend_accepted": 0,
+      "backend_withheld": 18
+    },
+    {
+      "visual_contact": "uncertain",
+      "n": 8,
+      "backend_accepted": 3,
+      "backend_withheld": 5
+    }
+  ],
+  "pose_by_window": [
+    {
+      "reference_window": "grounded_clear",
+      "n": 8,
+      "accepted": 0,
+      "rejected": 8,
+      "unavailable": 0
+    },
+    {
+      "reference_window": "grounded_partly_obscured",
+      "n": 3,
+      "accepted": 0,
+      "rejected": 0,
+      "unavailable": 3
+    },
+    {
+      "reference_window": "contains_airborne",
+      "n": 4,
+      "accepted": 0,
+      "rejected": 4,
+      "unavailable": 0
+    },
+    {
+      "reference_window": "uncertain_contact",
+      "n": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "unavailable": 0
+    }
+  ],
+  "windows": [
+    {
+      "window_id": "shot_003_pre",
+      "shot_id": "all_frames_003",
+      "frames": [
+        526,
+        527,
+        528,
+        529,
+        530,
+        531,
+        532,
+        533,
+        534,
+        535,
+        536,
+        537
+      ],
+      "reference": "grounded_clear",
+      "ends_after_release": false,
+      "backend_accepted_frames": 0,
+      "pose_check": {
+        "status": "rejected_signature",
+        "passed": false,
+        "reason": "no_supported_hip_rise|no_leg_extension|footpoint_disagrees_with_ankles",
+        "ankle_span": 0.03527165650555642,
+        "ankle_rise": 0.006119985230976869,
+        "hip_rise": -0.026001233738735117,
+        "knee_extension": -20.79744033761486,
+        "foot_ankle_distance": 0.1293397871047485,
+        "local_span": 0.04784699132935451
+      }
+    },
+    {
+      "window_id": "shot_003_release",
+      "shot_id": "all_frames_003",
+      "frames": [
+        540,
+        541,
+        542,
+        543,
+        544,
+        545,
+        546,
+        547,
+        548,
+        549,
+        550,
+        551
+      ],
+      "reference": "grounded_clear",
+      "ends_after_release": true,
+      "backend_accepted_frames": 0,
+      "pose_check": {
+        "status": "rejected_signature",
+        "passed": false,
+        "reason": "ankles_not_stable|ankles_rising",
+        "ankle_span": 0.04696021757345612,
+        "ankle_rise": 0.020091845011810897,
+        "hip_rise": 0.08000009861486232,
+        "knee_extension": 47.58453491848934,
+        "foot_ankle_distance": 0.0902164171562036,
+        "local_span": 0.04454500470243563
+      }
+    },
+    {
+      "window_id": "shot_003_post",
+      "shot_id": "all_frames_003",
+      "frames": [
+        552,
+        553,
+        554,
+        555,
+        556,
+        557,
+        558,
+        559,
+        560,
+        561,
+        562,
+        563
+      ],
+      "reference": "grounded_clear",
+      "ends_after_release": true,
+      "backend_accepted_frames": 0,
+      "pose_check": {
+        "status": "rejected_signature",
+        "passed": false,
+        "reason": "no_supported_hip_rise|no_leg_extension",
+        "ankle_span": 0.036860454092890065,
+        "ankle_rise": -0.002551191430848401,
+        "hip_rise": -0.04032377074618551,
+        "knee_extension": 1.2311002244767622,
+        "foot_ankle_distance": 0.0993602750614516,
+        "local_span": 0.03113660284571203
+      }
+    },
+    {
+      "window_id": "shot_013_pre",
+      "shot_id": "all_frames_013",
+      "frames": [
+        2586,
+        2587,
+        2588,
+        2589,
+        2590,
+        2591,
+        2592,
+        2593,
+        2594,
+        2595,
+        2596,
+        2597
+      ],
+      "reference": "grounded_clear",
+      "ends_after_release": false,
+      "backend_accepted_frames": 12,
+      "pose_check": {
+        "status": "rejected_signature",
+        "passed": false,
+        "reason": "ankles_not_stable|no_supported_hip_rise|no_leg_extension|footpoint_disagrees_with_ankles|projection_not_stable",
+        "ankle_span": 0.04486093276042888,
+        "ankle_rise": 0.0032882014829591745,
+        "hip_rise": -0.11218647165752131,
+        "knee_extension": -35.468502996992,
+        "foot_ankle_distance": 0.1509071728435753,
+        "local_span": 0.0905538620796449
+      }
+    },
+    {
+      "window_id": "shot_013_release",
+      "shot_id": "all_frames_013",
+      "frames": [
+        2600,
+        2601,
+        2602,
+        2603,
+        2604,
+        2605,
+        2606,
+        2607,
+        2608,
+        2609,
+        2610,
+        2611
+      ],
+      "reference": "contains_airborne",
+      "ends_after_release": true,
+      "backend_accepted_frames": 6,
+      "pose_check": {
+        "status": "rejected_signature",
+        "passed": false,
+        "reason": "ankles_not_stable|ankles_rising|footpoint_disagrees_with_ankles|projection_not_stable",
+        "ankle_span": 0.1482617455410335,
+        "ankle_rise": 0.06705877865603935,
+        "hip_rise": 0.12325127145786678,
+        "knee_extension": 50.4682731217481,
+        "foot_ankle_distance": 0.13931035794427793,
+        "local_span": 0.373564144525873
+      }
+    },
+    {
+      "window_id": "shot_013_post",
+      "shot_id": "all_frames_013",
+      "frames": [
+        2612,
+        2613,
+        2614,
+        2615,
+        2616,
+        2617,
+        2618,
+        2619,
+        2620,
+        2621,
+        2622,
+        2623
+      ],
+      "reference": "contains_airborne",
+      "ends_after_release": true,
+      "backend_accepted_frames": 7,
+      "pose_check": {
+        "status": "rejected_signature",
+        "passed": false,
+        "reason": "ankles_not_stable|ankles_rising|no_supported_hip_rise|no_leg_extension|footpoint_disagrees_with_ankles|projection_not_stable",
+        "ankle_span": 0.138291485299275,
+        "ankle_rise": 0.020402991786097724,
+        "hip_rise": -0.07154706158415305,
+        "knee_extension": 1.3290872708199117,
+        "foot_ankle_distance": 0.10371306822678268,
+        "local_span": 0.09626794489812111
+      }
+    },
+    {
+      "window_id": "shot_028_pre",
+      "shot_id": "all_frames_028",
+      "frames": [
+        5653,
+        5654,
+        5655,
+        5656,
+        5657,
+        5658,
+        5659,
+        5660,
+        5661,
+        5662,
+        5663,
+        5664
+      ],
+      "reference": "grounded_clear",
+      "ends_after_release": false,
+      "backend_accepted_frames": 0,
+      "pose_check": {
+        "status": "rejected_signature",
+        "passed": false,
+        "reason": "ankles_not_stable|no_supported_hip_rise|no_leg_extension",
+        "ankle_span": 0.04403341094715301,
+        "ankle_rise": 0.015205174465353539,
+        "hip_rise": -0.01130618677055663,
+        "knee_extension": -1.3688913312417412,
+        "foot_ankle_distance": 0.09476192093961593,
+        "local_span": 0.025220216244542258
+      }
+    },
+    {
+      "window_id": "shot_028_release",
+      "shot_id": "all_frames_028",
+      "frames": [
+        5667,
+        5668,
+        5669,
+        5670,
+        5671,
+        5672,
+        5673,
+        5674,
+        5675,
+        5676,
+        5677,
+        5678
+      ],
+      "reference": "grounded_clear",
+      "ends_after_release": true,
+      "backend_accepted_frames": 0,
+      "pose_check": {
+        "status": "rejected_signature",
+        "passed": false,
+        "reason": "no_leg_extension|footpoint_disagrees_with_ankles",
+        "ankle_span": 0.028845662852048887,
+        "ankle_rise": 0.011376457381444232,
+        "hip_rise": 0.056791653520461616,
+        "knee_extension": 5.8850398745537404,
+        "foot_ankle_distance": 0.10020947231069088,
+        "local_span": 0.0448765435700628
+      }
+    },
+    {
+      "window_id": "shot_028_post",
+      "shot_id": "all_frames_028",
+      "frames": [
+        5679,
+        5680,
+        5681,
+        5682,
+        5683,
+        5684,
+        5685,
+        5686,
+        5687,
+        5688,
+        5689,
+        5690
+      ],
+      "reference": "grounded_partly_obscured",
+      "ends_after_release": true,
+      "backend_accepted_frames": 0,
+      "pose_check": {
+        "status": "unavailable",
+        "reason": "identity_or_registration_unavailable"
+      }
+    },
+    {
+      "window_id": "shot_040_pre",
+      "shot_id": "all_frames_040",
+      "frames": [
+        8349,
+        8350,
+        8351,
+        8352,
+        8353,
+        8354,
+        8355,
+        8356,
+        8357,
+        8358,
+        8359,
+        8360
+      ],
+      "reference": "grounded_partly_obscured",
+      "ends_after_release": false,
+      "backend_accepted_frames": 0,
+      "pose_check": {
+        "status": "unavailable",
+        "reason": "identity_or_registration_unavailable"
+      }
+    },
+    {
+      "window_id": "shot_040_release",
+      "shot_id": "all_frames_040",
+      "frames": [
+        8363,
+        8364,
+        8365,
+        8366,
+        8367,
+        8368,
+        8369,
+        8370,
+        8371,
+        8372,
+        8373,
+        8374
+      ],
+      "reference": "grounded_partly_obscured",
+      "ends_after_release": true,
+      "backend_accepted_frames": 0,
+      "pose_check": {
+        "status": "unavailable",
+        "reason": "identity_or_registration_unavailable"
+      }
+    },
+    {
+      "window_id": "shot_040_post",
+      "shot_id": "all_frames_040",
+      "frames": [
+        8375,
+        8376,
+        8377,
+        8378,
+        8379,
+        8380,
+        8381,
+        8382,
+        8383,
+        8384,
+        8385,
+        8386
+      ],
+      "reference": "grounded_clear",
+      "ends_after_release": true,
+      "backend_accepted_frames": 12,
+      "pose_check": {
+        "status": "rejected_signature",
+        "passed": false,
+        "reason": "no_supported_hip_rise|no_leg_extension|footpoint_disagrees_with_ankles",
+        "ankle_span": 0.03163849978553081,
+        "ankle_rise": 0.0016024954567294227,
+        "hip_rise": -0.027644736999654803,
+        "knee_extension": 3.0827688182040447,
+        "foot_ankle_distance": 0.1027685045732205,
+        "local_span": 0.047009165808784746
+      }
+    },
+    {
+      "window_id": "shot_044_pre",
+      "shot_id": "all_frames_044",
+      "frames": [
+        9681,
+        9682,
+        9683,
+        9684,
+        9685,
+        9686,
+        9687,
+        9688,
+        9689,
+        9690,
+        9691,
+        9692
+      ],
+      "reference": "grounded_clear",
+      "ends_after_release": false,
+      "backend_accepted_frames": 12,
+      "pose_check": {
+        "status": "rejected_signature",
+        "passed": false,
+        "reason": "ankles_not_stable|no_supported_hip_rise|no_leg_extension|footpoint_disagrees_with_ankles|projection_not_stable",
+        "ankle_span": 0.15073921878849866,
+        "ankle_rise": -0.0270653174760698,
+        "hip_rise": -0.08682168609490072,
+        "knee_extension": -37.986808193995415,
+        "foot_ankle_distance": 0.18158495814254824,
+        "local_span": 0.07457034533999408
+      }
+    },
+    {
+      "window_id": "shot_044_release",
+      "shot_id": "all_frames_044",
+      "frames": [
+        9695,
+        9696,
+        9697,
+        9698,
+        9699,
+        9700,
+        9701,
+        9702,
+        9703,
+        9704,
+        9705,
+        9706
+      ],
+      "reference": "contains_airborne",
+      "ends_after_release": true,
+      "backend_accepted_frames": 7,
+      "pose_check": {
+        "status": "rejected_signature",
+        "passed": false,
+        "reason": "ankles_not_stable|ankles_rising|footpoint_disagrees_with_ankles|projection_not_stable",
+        "ankle_span": 0.20110213986543388,
+        "ankle_rise": 0.1439033348918129,
+        "hip_rise": 0.14895763190991035,
+        "knee_extension": 75.01061524866527,
+        "foot_ankle_distance": 0.17657211699431333,
+        "local_span": 0.6032359295947783
+      }
+    },
+    {
+      "window_id": "shot_044_post",
+      "shot_id": "all_frames_044",
+      "frames": [
+        9707,
+        9708,
+        9709,
+        9710,
+        9711,
+        9712,
+        9713,
+        9714,
+        9715,
+        9716,
+        9717,
+        9718
+      ],
+      "reference": "contains_airborne",
+      "ends_after_release": true,
+      "backend_accepted_frames": 3,
+      "pose_check": {
+        "status": "rejected_signature",
+        "passed": false,
+        "reason": "ankles_not_stable|no_supported_hip_rise|no_leg_extension|footpoint_disagrees_with_ankles|projection_not_stable",
+        "ankle_span": 0.26227945651767476,
+        "ankle_rise": -0.15747149552261583,
+        "hip_rise": -0.05243209036832523,
+        "knee_extension": -26.418945612461414,
+        "foot_ankle_distance": 0.1504826982947842,
+        "local_span": 0.6017496302097299
+      }
+    }
+  ],
+  "frames": [
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_pre",
+      "frame": 526,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_pre",
+      "frame": 527,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_pre",
+      "frame": 528,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_pre",
+      "frame": 529,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_pre",
+      "frame": 530,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_pre",
+      "frame": 531,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_pre",
+      "frame": 532,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_pre",
+      "frame": 533,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_pre",
+      "frame": 534,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_pre",
+      "frame": 535,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_pre",
+      "frame": 536,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_pre",
+      "frame": 537,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_release",
+      "frame": 540,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_release",
+      "frame": 541,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_release",
+      "frame": 542,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_release",
+      "frame": 543,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_release",
+      "frame": 544,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_release",
+      "frame": 545,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_release",
+      "frame": 546,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_release",
+      "frame": 547,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_release",
+      "frame": 548,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_release",
+      "frame": 549,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_release",
+      "frame": 550,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_release",
+      "frame": 551,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_post",
+      "frame": 552,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_post",
+      "frame": 553,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_post",
+      "frame": 554,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_post",
+      "frame": 555,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_post",
+      "frame": 556,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_post",
+      "frame": 557,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_post",
+      "frame": 558,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_post",
+      "frame": 559,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_post",
+      "frame": 560,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_post",
+      "frame": 561,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_post",
+      "frame": 562,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_003",
+      "window_id": "shot_003_post",
+      "frame": 563,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_pre",
+      "frame": 2586,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_pre",
+      "frame": 2587,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_pre",
+      "frame": 2588,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_pre",
+      "frame": 2589,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_pre",
+      "frame": 2590,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_pre",
+      "frame": 2591,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_pre",
+      "frame": 2592,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_pre",
+      "frame": 2593,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_pre",
+      "frame": 2594,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_pre",
+      "frame": 2595,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_pre",
+      "frame": 2596,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_pre",
+      "frame": 2597,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_release",
+      "frame": 2600,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_release",
+      "frame": 2601,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_release",
+      "frame": 2602,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_release",
+      "frame": 2603,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_release",
+      "frame": 2604,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_release",
+      "frame": 2605,
+      "contact": "uncertain",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_release",
+      "frame": 2606,
+      "contact": "uncertain",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "abrupt_footpoint_change",
+        "possible_airborne_or_box_change"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_release",
+      "frame": 2607,
+      "contact": "airborne",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_release",
+      "frame": 2608,
+      "contact": "airborne",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_release",
+      "frame": 2609,
+      "contact": "airborne",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_release",
+      "frame": 2610,
+      "contact": "airborne",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_release",
+      "frame": 2611,
+      "contact": "airborne",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_post",
+      "frame": 2612,
+      "contact": "airborne",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_post",
+      "frame": 2613,
+      "contact": "uncertain",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_post",
+      "frame": 2614,
+      "contact": "uncertain",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_post",
+      "frame": 2615,
+      "contact": "uncertain",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_post",
+      "frame": 2616,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_post",
+      "frame": 2617,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_post",
+      "frame": 2618,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_post",
+      "frame": 2619,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_post",
+      "frame": 2620,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_post",
+      "frame": 2621,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_post",
+      "frame": 2622,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_013",
+      "window_id": "shot_013_post",
+      "frame": 2623,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_pre",
+      "frame": 5653,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_pre",
+      "frame": 5654,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_pre",
+      "frame": 5655,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_pre",
+      "frame": 5656,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_pre",
+      "frame": 5657,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_pre",
+      "frame": 5658,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_pre",
+      "frame": 5659,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_pre",
+      "frame": 5660,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_pre",
+      "frame": 5661,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_pre",
+      "frame": 5662,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_pre",
+      "frame": 5663,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_pre",
+      "frame": 5664,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_release",
+      "frame": 5667,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_release",
+      "frame": 5668,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_release",
+      "frame": 5669,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_release",
+      "frame": 5670,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_release",
+      "frame": 5671,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_release",
+      "frame": 5672,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_release",
+      "frame": 5673,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_release",
+      "frame": 5674,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_release",
+      "frame": 5675,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_release",
+      "frame": 5676,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_release",
+      "frame": 5677,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_release",
+      "frame": 5678,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_post",
+      "frame": 5679,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_post",
+      "frame": 5680,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_post",
+      "frame": 5681,
+      "contact": "grounded",
+      "visibility": "partly_obscured",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_post",
+      "frame": 5682,
+      "contact": "grounded",
+      "visibility": "partly_obscured",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain",
+        "prolonged_contact_uncertainty"
+      ]
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_post",
+      "frame": 5683,
+      "contact": "grounded",
+      "visibility": "partly_obscured",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_post",
+      "frame": 5684,
+      "contact": "grounded",
+      "visibility": "partly_obscured",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_post",
+      "frame": 5685,
+      "contact": "grounded",
+      "visibility": "partly_obscured",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_post",
+      "frame": 5686,
+      "contact": "grounded",
+      "visibility": "partly_obscured",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_post",
+      "frame": 5687,
+      "contact": "grounded",
+      "visibility": "partly_obscured",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_post",
+      "frame": 5688,
+      "contact": "grounded",
+      "visibility": "partly_obscured",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_post",
+      "frame": 5689,
+      "contact": "grounded",
+      "visibility": "partly_obscured",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_028",
+      "window_id": "shot_028_post",
+      "frame": 5690,
+      "contact": "grounded",
+      "visibility": "partly_obscured",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_pre",
+      "frame": 8349,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_pre",
+      "frame": 8350,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_pre",
+      "frame": 8351,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_pre",
+      "frame": 8352,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_pre",
+      "frame": 8353,
+      "contact": "grounded",
+      "visibility": "partly_obscured",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_pre",
+      "frame": 8354,
+      "contact": "grounded",
+      "visibility": "partly_obscured",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_pre",
+      "frame": 8355,
+      "contact": "grounded",
+      "visibility": "partly_obscured",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_pre",
+      "frame": 8356,
+      "contact": "grounded",
+      "visibility": "partly_obscured",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_pre",
+      "frame": 8357,
+      "contact": "grounded",
+      "visibility": "partly_obscured",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_pre",
+      "frame": 8358,
+      "contact": "grounded",
+      "visibility": "partly_obscured",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_pre",
+      "frame": 8359,
+      "contact": "grounded",
+      "visibility": "partly_obscured",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_pre",
+      "frame": 8360,
+      "contact": "grounded",
+      "visibility": "partly_obscured",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_release",
+      "frame": 8363,
+      "contact": "grounded",
+      "visibility": "partly_obscured",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_release",
+      "frame": 8364,
+      "contact": "grounded",
+      "visibility": "partly_obscured",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_release",
+      "frame": 8365,
+      "contact": "grounded",
+      "visibility": "partly_obscured",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_release",
+      "frame": 8366,
+      "contact": "grounded",
+      "visibility": "partly_obscured",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_release",
+      "frame": 8367,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_release",
+      "frame": 8368,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_release",
+      "frame": 8369,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_release",
+      "frame": 8370,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "no_unique_box_match",
+      "backend_accepted": false,
+      "backend_reasons": []
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_release",
+      "frame": 8371,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "identity_unreliable",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "association_ambiguous"
+      ]
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_release",
+      "frame": 8372,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "identity_unreliable",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "association_ambiguous"
+      ]
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_release",
+      "frame": 8373,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "identity_unreliable",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "association_warming_up"
+      ]
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_release",
+      "frame": 8374,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "identity_unreliable",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "association_warming_up"
+      ]
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_post",
+      "frame": 8375,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified"
+      ]
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_post",
+      "frame": 8376,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified"
+      ]
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_post",
+      "frame": 8377,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified"
+      ]
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_post",
+      "frame": 8378,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified"
+      ]
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_post",
+      "frame": 8379,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified"
+      ]
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_post",
+      "frame": 8380,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified"
+      ]
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_post",
+      "frame": 8381,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified"
+      ]
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_post",
+      "frame": 8382,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified"
+      ]
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_post",
+      "frame": 8383,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified"
+      ]
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_post",
+      "frame": 8384,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified"
+      ]
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_post",
+      "frame": 8385,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified"
+      ]
+    },
+    {
+      "shot_id": "all_frames_040",
+      "window_id": "shot_040_post",
+      "frame": 8386,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_pre",
+      "frame": 9681,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_pre",
+      "frame": 9682,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_pre",
+      "frame": 9683,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_pre",
+      "frame": 9684,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_pre",
+      "frame": 9685,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_pre",
+      "frame": 9686,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_pre",
+      "frame": 9687,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_pre",
+      "frame": 9688,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_pre",
+      "frame": 9689,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_pre",
+      "frame": 9690,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_pre",
+      "frame": 9691,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_pre",
+      "frame": 9692,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_release",
+      "frame": 9695,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_release",
+      "frame": 9696,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_release",
+      "frame": 9697,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_release",
+      "frame": 9698,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_release",
+      "frame": 9699,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_release",
+      "frame": 9700,
+      "contact": "uncertain",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_release",
+      "frame": 9701,
+      "contact": "uncertain",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_release",
+      "frame": 9702,
+      "contact": "airborne",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "abrupt_footpoint_change",
+        "possible_airborne_or_box_change"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_release",
+      "frame": 9703,
+      "contact": "airborne",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_release",
+      "frame": 9704,
+      "contact": "airborne",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_release",
+      "frame": 9705,
+      "contact": "airborne",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_release",
+      "frame": 9706,
+      "contact": "airborne",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_post",
+      "frame": 9707,
+      "contact": "airborne",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_post",
+      "frame": 9708,
+      "contact": "airborne",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_post",
+      "frame": 9709,
+      "contact": "airborne",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_post",
+      "frame": 9710,
+      "contact": "airborne",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_post",
+      "frame": 9711,
+      "contact": "airborne",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_post",
+      "frame": 9712,
+      "contact": "airborne",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_post",
+      "frame": 9713,
+      "contact": "airborne",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_post",
+      "frame": 9714,
+      "contact": "uncertain",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_post",
+      "frame": 9715,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "contact_suppressed",
+      "backend_accepted": false,
+      "backend_reasons": [
+        "floor_contact_uncertain"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_post",
+      "frame": 9716,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_post",
+      "frame": 9717,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    },
+    {
+      "shot_id": "all_frames_044",
+      "window_id": "shot_044_post",
+      "frame": 9718,
+      "contact": "grounded",
+      "visibility": "clear",
+      "backend_state": "accepted",
+      "backend_accepted": true,
+      "backend_reasons": [
+        "bbox_floor_contact_unverified",
+        "extrapolated"
+      ]
+    }
+  ],
+  "policy": {
+    "history_seconds": 0.5,
+    "support_seconds": 0.35,
+    "joint_confidence": 0.5,
+    "ankle_span_body_heights": 0.04,
+    "maximum_ankle_rise_body_heights": 0.02,
+    "minimum_hip_rise_body_heights": 0.03,
+    "minimum_knee_extension_degrees": 6.0,
+    "bbox_ankle_distance_body_heights": 0.1,
+    "local_span": 0.05
+  },
+  "thresholds_changed": false,
+  "active_snapshot_changed": false,
+  "new_locations": 0,
+  "active_location_count": 39,
+  "input_sha256": {
+    "integration/results/combined_recorded_v6.json": "0e89f582cd0c87c1caea82d16439bf812bc9973a5841a9fe00f197ee05e572e5",
+    "outputs/integration_full_recorded_v1/pose_selection.json": "8765182a3ba89e7175880a9f734d3a43df0ebec9d7cf08b587b78c3bdcaedd35",
+    "outputs/integration_court_release_v1/backend/sessions/s_ee524463b36b4ecea35755fc23741dc5/runs/r_15567f0610944578bc865ecc4b74ee73/frames.jsonl": "7198977f1b7d3833f82b35a60aa15dd36b06d58fce07e96ca7b4cdac1425a96a",
+    "outputs/integration_court_release_v1/backend/sessions/s_349c051049b845009f112572d11b9b53/runs/r_82e5bcdebfa64e218767400d7fdd473e/frames.jsonl": "10cea25068f73cd3920a2e131cc666d772fe17004b9b1226cd3a5821b3b27355",
+    "outputs/integration_court_release_restart_v1/backend/sessions/s_59ebd92f34a344eda7ca1e5bc59092fb/runs/r_d9b1ac241a504b05aaa92edcd7078d8f/frames.jsonl": "5081cca780807059c3e7c6db7b76f6b2fb470918a0b64c0a69d08f9c6d930bc2",
+    "outputs/integration_full_recorded_v1/court/backend/sessions/s_6a1d96fdd3644601977ad274dc73bcd8/runs/r_608e9988b463445481717bb99d27ac80/frames.jsonl": "e3866f7c135ebc5e3b9a22aad59b693b78b8383f08b9a2d327a2b02888a3c74f",
+    "outputs/integration_full_recorded_v1/court_restart_9120/backend/sessions/s_b3ad866f0bdb40e3898e63a9781b9478/runs/r_084fc7738de74797b56571d4b44f0058/frames.jsonl": "5e18673451f6aec8b950cc71f9dc9e241c698d95ba88d8412083cbc93d9c00b3",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_001.npz": "415864be329d9e6a29777280a7162ec56963ea79519efac4165110c80561aa96",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_002.npz": "f2504c8d83459df069b05a14500cd679369ece5988af16cfc021593fb685895b",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_003.npz": "f023b4ff203d836cb30ea4e8f8746dcea37a258c4aaf664221ddd19f9762b619",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_004.npz": "7f787abb307cb5473f44c2d95c0a4b97daec43209661423262148f381f1f2d4a",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_005.npz": "c4410ea5d1e7ec5438b0dc79a3e8bae33827cb5a1ee82fff3c2ab244bdde0401",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_006.npz": "79aa9388410b411377b134832f055203c9ea589fac4ffc50314448ae023aaef7",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_007.npz": "0d6d496a47d64b80340270e491fbb1721c67593fa94c4c893ac4c2c639763e1f",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_008.npz": "3eb55a2298db8fa5a922daf9ad3dddf6b846fa127413dfb9dda65b56a7f9eac7",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_009.npz": "71d746a84f788872e013cbbe418150c7aa1c5317b9721b62817451f9fa3ffc60",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_010.npz": "c15f75922444958475bd5b4a615efcc2716ab89d5467a1f4312d72eda21fbee8",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_011.npz": "dc62cb291f6391238632f47fcfc3d183b20ae95c33b8e732ee885b775beea313",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_012.npz": "21fcd6c35a8baf201fecc4c6290f579123885d0860f62ddb7625a317e82210b1",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_013.npz": "ab8a4ede4f24715b1af21c00beb355a265ee28be36e5b3cec13742c3d5e0fbec",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_014.npz": "c0c413508ca6d9e45e9ad07d68d6b566ef1ae11ba4968a8d94f90ffb63b20230",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_015.npz": "f922f6e2415310731e01616698e465fd931d148278a6378ff00a4ac3d7861296",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_016.npz": "c1f4e76d415ecfacfe5c662ba34bb532e2b5b24a449644f774321d7a069fdba1",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_017.npz": "dedd297637bafdc35be957a300c8a16bfa07cd42fb8e7e4a3d4ed93384cd4dc1",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_018.npz": "4085c147302127cde9c6556486012fb5eb1805448752a7cc252094d0bba400af",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_019.npz": "459b46dd4887f6cb269aba8a3d534aa783ed9a0591ead8677931d134168ba7de",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_020.npz": "4ea5111bd92b4894a2530fc30294496ea487f4336d42d36528b63c577319a622",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_021.npz": "1587fc3045382a01631c73325e5f44e34b7f47539f4d43bb0d8ca3fc8238b437",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_022.npz": "777f79a71829f40d54cd4481ee68a5e11b0e4e2198685a243171950d2f49b32b",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_023.npz": "e8e731e0d433399934fb7d69c89c857d528f7657eeef7203181831d28ffe72c0",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_024.npz": "18d9b296f04cf697c6f156561a80b67ffd2a5ed27fc40db83b0f338773ff854f",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_025.npz": "3af092de78874625dd318283305382ccf5324e9596fc38e54f8a5b528daf6e45",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_026.npz": "8b2be475b7d0412ee72406e9ee07ccdfae9c6d2b211cb28aa56fc9f54be2ac27",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_027.npz": "cdf33d5aa12bd63fa2973ee9c44581d0c58495dd36275f0045474d14f7b46228",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_028.npz": "8f17ef15c1fe1cae3ee771e887395ef77083817a2b04c08ec3fae590dede63ad",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_029.npz": "45e237749fdc43a58bdabd08ce522db8bc15f4c634d9312d56b6ff76492b1d2c",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_030.npz": "eeb301dcde479ea5b91cacee503e1408d50d84ba7929bd8a1f7058a2b77063ec",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_031.npz": "ec9b7e6b6c457c64f1062dbd3da5bddaeb665f104e10b84b56fb09c917149372",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_032.npz": "76a1e83620552584fec8541e17c4e340bf0a202226532db5d8ac017e270ed68a",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_033.npz": "8e409e31a976f2fc59ce4aef1acf1f6d2db290fa30539d33f74ffb8cab530738",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_034.npz": "728292af579c6c79eb9baa8ed218302815d5debd1314d2a8998b9a53a2e58b73",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_035.npz": "fe9c25e0e92e740894d45f098e132fe7fa4a6082a8cc61a57f4eab234b1714b6",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_036.npz": "d70040b70d7f1eac9862b6b88bddd3e630259bc6bfe71afb21c52098e2ac3be6",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_037.npz": "4adaaad936d2ab64e3a6929d7886c0905f6de71b1f2e2772ceaa3a7a6b5941ff",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_038.npz": "58e17e6c7f1fdac83b95196d266776d75af5907a61d57753780f8eeee15e2c3a",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_039.npz": "f1a0081331b76a823b6e00c0fe1a0ead3270d324efe8a5cb6f3750c77c354864",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_040.npz": "7e8afe8f41f121c2fdc0614af3a1565bd3720e7bf64e1c0c2c36bc0bef6fbcc9",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_041.npz": "3ba8b59858799dcfefe7641f3cb2b0760e648a956ff5478fc59401a1bec37fbc",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_042.npz": "d3422fb172cfef97571e22c413b284207c112c1266f1e57ee638dd6af15394d1",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_043.npz": "17bc73b4f8881dde09c15f5fe88f480e3b32dfeb2fd89b0903ea085e73d45002",
+    "outputs/integration_full_recorded_v1/pose_keypoints/all_frames_044.npz": "f8f22c868d96b2384422a536614e9f4e1bcc4afc8918f8c1d8db0c64597607a8",
+    "integration/reviews/contact_reference_v1.json": "9d182a1a4eea236318968e6ef6f4099e3d220317ff3a3ad8565d8062acd56673",
+    "integration/pose_contact_probe.py": "49d46fc3dda91fe47cc46e60cccd91ebcaee22e9bf7b06c10ba44be1007ac888",
+    "courtvision/backend/temporal.py": "566f925015c2f9a55bc504c6c19718c526547df4277acb8c42d6aa7ef56b3efc",
+    "courtvision/backend/processor.py": "8ce2fcea1fb6cd309dce567e6dc21557b1af7d99904deed5d1dfb334ec1778ab",
+    "integration/remaining_location_audit.py": "04cd4a0cbabcdbdaca1992610b536b7c1caf59523d6801e43cba171126098144"
+  },
+  "limitations": [
+    "Five purposively selected shots from one development recording, not 180 independent samples.",
+    "Partial occlusion is represented; no confidently fully obscured interval was found in this selection.",
+    "Visual grounded labels do not validate the numerical court coordinate.",
+    "Labels are frozen before comparing frozen checks; no threshold training or tuning in this milestone.",
+    "Backend acceptance is availability of a position estimate, not a calibrated contact prediction.",
+    "Rejecting a grounded frame is an availability limitation; accepting airborne frames would be a contact-safety failure.",
+    "Pose-check counts use complete 12-frame intervals. Mixed intervals contain at least one labelled airborne frame.",
+    "Windows after release are stress tests only; no later landing point is substituted for a shot location."
+  ]
+}

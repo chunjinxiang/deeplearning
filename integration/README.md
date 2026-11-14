@@ -435,3 +435,40 @@ future-only evidence. Synthetic checks validate software behaviour, not real-vid
 contact accuracy. Before additional threshold changes, build a small separately
 reviewed grounded/airborne/occluded reference set and test contact recovery across
 shots. The current app remains on v6; no restart or model update is needed.
+
+
+## Reviewed foot-contact reference (frozen checks)
+
+Notebook **cell 35** displays 180 unique frames from 15 twelve-frame intervals
+across shots 3, 13, 28, 40 and 44. It runs independently after a kernel restart.
+The selected raw-sheet viewer uses `REVIEW_WINDOW`; choose a window ID from its
+results table to inspect all 12 frames and their provisional labels.
+
+`integration/reviews/contact_reference_v1.json` records assistant visual review
+of source pixels before this evaluation: **154 grounded, 18 airborne and 8
+uncertain** frames. Visibility is separate from contact: **22 frames are partly
+obscured**, but at least one supporting foot remains visible. This set does not
+establish performance on fully hidden feet. Labels are provisional, not user
+confirmed or instrumented physical ground truth. The five development shots were
+purposefully selected, and adjacent frames are correlated, so these counts are
+not an independent accuracy estimate.
+
+Run `python -m integration.evaluate_contact_reference` in `.venv-integration`.
+The frozen backend accepts position estimates on 56/154 grounded frames, 0/18
+airborne frames and 3/8 uncertain frames. Withholding 98 grounded frames suggests
+an availability limitation; accepting a position does not establish coordinate
+accuracy. The frozen pose hypothesis rejects all eight clear-grounded intervals
+and all four intervals containing airborne frames. Three partly obscured grounded
+intervals lack reliable identity/data. No threshold was changed or recovery
+promoted. Post-release windows are offline stress checks, not replacement release
+positions.
+
+The reproducible evaluation is `integration/results/contact_reference_evaluation_v1.json`.
+The notebook includes comparison plots and labelled image examples from
+`docs/figures/integration_contact_reference_*`. Full review sheets remain ignored
+under `outputs/integration_contact_reference_v1/`. The active v6 snapshot, all
+39 existing court locations, shooting/pose results and model weights are unchanged.
+No app restart is needed. Next, test recovery from persistent warnings with
+identity and registration safeguards; additional examples would be needed to
+validate any revised check rather than reporting tuning on this reference as a
+fresh test.

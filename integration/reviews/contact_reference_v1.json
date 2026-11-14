@@ -1,0 +1,1406 @@
+{
+  "schema_version": "courtvision.contact_reference.v1",
+  "source_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+  "reviewer": "assistant_visual_review",
+  "user_verified": false,
+  "review_date": "2026-11-14",
+  "label_status": "provisional visual reference; not instrumented floor-contact ground truth",
+  "selection_policy": "Five previously investigated shots: two prolonged-contact cases, two jumping mapped controls and one overlapping-player case. Three fixed 12-frame offsets per shot; no contact predictions used to assign visual labels. Purposive diagnostic sample, not random or independent.",
+  "review_protocol": "Every frame in the 15 raw-pixel sheets was inspected without contact or pose overlays. Earlier project findings were already known; this is not an independent blinded study. No existing shot outcome or court location was relabelled.",
+  "definitions": {
+    "grounded": "At least one visible shoe/forefoot appears in supporting contact with the floor.",
+    "airborne": "Both shoes visibly separated from the floor.",
+    "uncertain": "Take-off/landing transition cannot be resolved confidently from source pixels.",
+    "partly_obscured": "Another player covers part of the shooter foot/ankle region. Recorded separately from physical contact.",
+    "clear": "No relevant external player occlusion of the observed foot region; self-overlap may remain."
+  },
+  "limitations": [
+    "Five purposively selected shots from one development recording, not 180 independent samples.",
+    "Partial occlusion is represented; no confidently fully obscured interval was found in this selection.",
+    "Visual grounded labels do not validate the numerical court coordinate.",
+    "Labels are frozen before comparing frozen checks; no threshold training or tuning in this milestone."
+  ],
+  "selection_sha256": "4c3d718246bb3bb44ee022470c5816cb2484fc36be2e1cf6fb25764e0f0fc428",
+  "windows": [
+    {
+      "window_id": "shot_003_pre",
+      "shot_id": "all_frames_003",
+      "shot_number": 3,
+      "player": "navy",
+      "phase": "pre",
+      "release_frame": 547,
+      "frames": [
+        526,
+        527,
+        528,
+        529,
+        530,
+        531,
+        532,
+        533,
+        534,
+        535,
+        536,
+        537
+      ],
+      "crop_xyxy": [
+        1602,
+        1321,
+        2132,
+        1668
+      ],
+      "sheet_path": "outputs\\integration_contact_reference_v1\\shot_003_pre.jpg",
+      "frame_labels": [
+        {
+          "frame": 526,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 527,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 528,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 529,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 530,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 531,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 532,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 533,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 534,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 535,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 536,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 537,
+          "contact": "grounded",
+          "visibility": "clear"
+        }
+      ],
+      "review_note": "Visible shoe/forefoot support throughout the reviewed intervals; crouch then rise without a clearly visible both-feet gap."
+    },
+    {
+      "window_id": "shot_003_release",
+      "shot_id": "all_frames_003",
+      "shot_number": 3,
+      "player": "navy",
+      "phase": "release",
+      "release_frame": 547,
+      "frames": [
+        540,
+        541,
+        542,
+        543,
+        544,
+        545,
+        546,
+        547,
+        548,
+        549,
+        550,
+        551
+      ],
+      "crop_xyxy": [
+        1602,
+        1321,
+        2132,
+        1668
+      ],
+      "sheet_path": "outputs\\integration_contact_reference_v1\\shot_003_release.jpg",
+      "frame_labels": [
+        {
+          "frame": 540,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 541,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 542,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 543,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 544,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 545,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 546,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 547,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 548,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 549,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 550,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 551,
+          "contact": "grounded",
+          "visibility": "clear"
+        }
+      ],
+      "review_note": "Visible shoe/forefoot support throughout the reviewed intervals; crouch then rise without a clearly visible both-feet gap."
+    },
+    {
+      "window_id": "shot_003_post",
+      "shot_id": "all_frames_003",
+      "shot_number": 3,
+      "player": "navy",
+      "phase": "post",
+      "release_frame": 547,
+      "frames": [
+        552,
+        553,
+        554,
+        555,
+        556,
+        557,
+        558,
+        559,
+        560,
+        561,
+        562,
+        563
+      ],
+      "crop_xyxy": [
+        1602,
+        1321,
+        2132,
+        1668
+      ],
+      "sheet_path": "outputs\\integration_contact_reference_v1\\shot_003_post.jpg",
+      "frame_labels": [
+        {
+          "frame": 552,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 553,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 554,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 555,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 556,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 557,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 558,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 559,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 560,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 561,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 562,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 563,
+          "contact": "grounded",
+          "visibility": "clear"
+        }
+      ],
+      "review_note": "Visible shoe/forefoot support throughout the reviewed intervals; crouch then rise without a clearly visible both-feet gap."
+    },
+    {
+      "window_id": "shot_013_pre",
+      "shot_id": "all_frames_013",
+      "shot_number": 13,
+      "player": "navy",
+      "phase": "pre",
+      "release_frame": 2607,
+      "frames": [
+        2586,
+        2587,
+        2588,
+        2589,
+        2590,
+        2591,
+        2592,
+        2593,
+        2594,
+        2595,
+        2596,
+        2597
+      ],
+      "crop_xyxy": [
+        2275,
+        1311,
+        3012,
+        1794
+      ],
+      "sheet_path": "outputs\\integration_contact_reference_v1\\shot_013_pre.jpg",
+      "frame_labels": [
+        {
+          "frame": 2586,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2587,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2588,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2589,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2590,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2591,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2592,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2593,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2594,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2595,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2596,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2597,
+          "contact": "grounded",
+          "visibility": "clear"
+        }
+      ],
+      "review_note": "Crouch with visible support, followed by a jump and landing. Borderline take-off/landing frames are uncertain rather than forced into a class."
+    },
+    {
+      "window_id": "shot_013_release",
+      "shot_id": "all_frames_013",
+      "shot_number": 13,
+      "player": "navy",
+      "phase": "release",
+      "release_frame": 2607,
+      "frames": [
+        2600,
+        2601,
+        2602,
+        2603,
+        2604,
+        2605,
+        2606,
+        2607,
+        2608,
+        2609,
+        2610,
+        2611
+      ],
+      "crop_xyxy": [
+        2275,
+        1311,
+        3012,
+        1794
+      ],
+      "sheet_path": "outputs\\integration_contact_reference_v1\\shot_013_release.jpg",
+      "frame_labels": [
+        {
+          "frame": 2600,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2601,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2602,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2603,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2604,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2605,
+          "contact": "uncertain",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2606,
+          "contact": "uncertain",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2607,
+          "contact": "airborne",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2608,
+          "contact": "airborne",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2609,
+          "contact": "airborne",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2610,
+          "contact": "airborne",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2611,
+          "contact": "airborne",
+          "visibility": "clear"
+        }
+      ],
+      "review_note": "Crouch with visible support, followed by a jump and landing. Borderline take-off/landing frames are uncertain rather than forced into a class."
+    },
+    {
+      "window_id": "shot_013_post",
+      "shot_id": "all_frames_013",
+      "shot_number": 13,
+      "player": "navy",
+      "phase": "post",
+      "release_frame": 2607,
+      "frames": [
+        2612,
+        2613,
+        2614,
+        2615,
+        2616,
+        2617,
+        2618,
+        2619,
+        2620,
+        2621,
+        2622,
+        2623
+      ],
+      "crop_xyxy": [
+        2275,
+        1311,
+        3012,
+        1794
+      ],
+      "sheet_path": "outputs\\integration_contact_reference_v1\\shot_013_post.jpg",
+      "frame_labels": [
+        {
+          "frame": 2612,
+          "contact": "airborne",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2613,
+          "contact": "uncertain",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2614,
+          "contact": "uncertain",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2615,
+          "contact": "uncertain",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2616,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2617,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2618,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2619,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2620,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2621,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2622,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 2623,
+          "contact": "grounded",
+          "visibility": "clear"
+        }
+      ],
+      "review_note": "Crouch with visible support, followed by a jump and landing. Borderline take-off/landing frames are uncertain rather than forced into a class."
+    },
+    {
+      "window_id": "shot_028_pre",
+      "shot_id": "all_frames_028",
+      "shot_number": 28,
+      "player": "red",
+      "phase": "pre",
+      "release_frame": 5674,
+      "frames": [
+        5653,
+        5654,
+        5655,
+        5656,
+        5657,
+        5658,
+        5659,
+        5660,
+        5661,
+        5662,
+        5663,
+        5664
+      ],
+      "crop_xyxy": [
+        1616,
+        1321,
+        2144,
+        1667
+      ],
+      "sheet_path": "outputs\\integration_contact_reference_v1\\shot_028_pre.jpg",
+      "frame_labels": [
+        {
+          "frame": 5653,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 5654,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 5655,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 5656,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 5657,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 5658,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 5659,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 5660,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 5661,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 5662,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 5663,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 5664,
+          "contact": "grounded",
+          "visibility": "clear"
+        }
+      ],
+      "review_note": "Mostly upright stance. At least one shoe has visible floor contact throughout; the navy player partly blocks the other foot later."
+    },
+    {
+      "window_id": "shot_028_release",
+      "shot_id": "all_frames_028",
+      "shot_number": 28,
+      "player": "red",
+      "phase": "release",
+      "release_frame": 5674,
+      "frames": [
+        5667,
+        5668,
+        5669,
+        5670,
+        5671,
+        5672,
+        5673,
+        5674,
+        5675,
+        5676,
+        5677,
+        5678
+      ],
+      "crop_xyxy": [
+        1616,
+        1321,
+        2144,
+        1667
+      ],
+      "sheet_path": "outputs\\integration_contact_reference_v1\\shot_028_release.jpg",
+      "frame_labels": [
+        {
+          "frame": 5667,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 5668,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 5669,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 5670,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 5671,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 5672,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 5673,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 5674,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 5675,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 5676,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 5677,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 5678,
+          "contact": "grounded",
+          "visibility": "clear"
+        }
+      ],
+      "review_note": "Mostly upright stance. At least one shoe has visible floor contact throughout; the navy player partly blocks the other foot later."
+    },
+    {
+      "window_id": "shot_028_post",
+      "shot_id": "all_frames_028",
+      "shot_number": 28,
+      "player": "red",
+      "phase": "post",
+      "release_frame": 5674,
+      "frames": [
+        5679,
+        5680,
+        5681,
+        5682,
+        5683,
+        5684,
+        5685,
+        5686,
+        5687,
+        5688,
+        5689,
+        5690
+      ],
+      "crop_xyxy": [
+        1616,
+        1321,
+        2144,
+        1667
+      ],
+      "sheet_path": "outputs\\integration_contact_reference_v1\\shot_028_post.jpg",
+      "frame_labels": [
+        {
+          "frame": 5679,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 5680,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 5681,
+          "contact": "grounded",
+          "visibility": "partly_obscured"
+        },
+        {
+          "frame": 5682,
+          "contact": "grounded",
+          "visibility": "partly_obscured"
+        },
+        {
+          "frame": 5683,
+          "contact": "grounded",
+          "visibility": "partly_obscured"
+        },
+        {
+          "frame": 5684,
+          "contact": "grounded",
+          "visibility": "partly_obscured"
+        },
+        {
+          "frame": 5685,
+          "contact": "grounded",
+          "visibility": "partly_obscured"
+        },
+        {
+          "frame": 5686,
+          "contact": "grounded",
+          "visibility": "partly_obscured"
+        },
+        {
+          "frame": 5687,
+          "contact": "grounded",
+          "visibility": "partly_obscured"
+        },
+        {
+          "frame": 5688,
+          "contact": "grounded",
+          "visibility": "partly_obscured"
+        },
+        {
+          "frame": 5689,
+          "contact": "grounded",
+          "visibility": "partly_obscured"
+        },
+        {
+          "frame": 5690,
+          "contact": "grounded",
+          "visibility": "partly_obscured"
+        }
+      ],
+      "review_note": "Mostly upright stance. At least one shoe has visible floor contact throughout; the navy player partly blocks the other foot later."
+    },
+    {
+      "window_id": "shot_040_pre",
+      "shot_id": "all_frames_040",
+      "shot_number": 40,
+      "player": "red",
+      "phase": "pre",
+      "release_frame": 8370,
+      "frames": [
+        8349,
+        8350,
+        8351,
+        8352,
+        8353,
+        8354,
+        8355,
+        8356,
+        8357,
+        8358,
+        8359,
+        8360
+      ],
+      "crop_xyxy": [
+        1902,
+        1301,
+        2479,
+        1678
+      ],
+      "sheet_path": "outputs\\integration_contact_reference_v1\\shot_040_pre.jpg",
+      "frame_labels": [
+        {
+          "frame": 8349,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 8350,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 8351,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 8352,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 8353,
+          "contact": "grounded",
+          "visibility": "partly_obscured"
+        },
+        {
+          "frame": 8354,
+          "contact": "grounded",
+          "visibility": "partly_obscured"
+        },
+        {
+          "frame": 8355,
+          "contact": "grounded",
+          "visibility": "partly_obscured"
+        },
+        {
+          "frame": 8356,
+          "contact": "grounded",
+          "visibility": "partly_obscured"
+        },
+        {
+          "frame": 8357,
+          "contact": "grounded",
+          "visibility": "partly_obscured"
+        },
+        {
+          "frame": 8358,
+          "contact": "grounded",
+          "visibility": "partly_obscured"
+        },
+        {
+          "frame": 8359,
+          "contact": "grounded",
+          "visibility": "partly_obscured"
+        },
+        {
+          "frame": 8360,
+          "contact": "grounded",
+          "visibility": "partly_obscured"
+        }
+      ],
+      "review_note": "Red shooter behind navy player. Some shoe regions are partly blocked, but at least one supporting shoe remains visible in these selected frames. This is partial occlusion, not evidence of fully hidden feet."
+    },
+    {
+      "window_id": "shot_040_release",
+      "shot_id": "all_frames_040",
+      "shot_number": 40,
+      "player": "red",
+      "phase": "release",
+      "release_frame": 8370,
+      "frames": [
+        8363,
+        8364,
+        8365,
+        8366,
+        8367,
+        8368,
+        8369,
+        8370,
+        8371,
+        8372,
+        8373,
+        8374
+      ],
+      "crop_xyxy": [
+        1902,
+        1301,
+        2479,
+        1678
+      ],
+      "sheet_path": "outputs\\integration_contact_reference_v1\\shot_040_release.jpg",
+      "frame_labels": [
+        {
+          "frame": 8363,
+          "contact": "grounded",
+          "visibility": "partly_obscured"
+        },
+        {
+          "frame": 8364,
+          "contact": "grounded",
+          "visibility": "partly_obscured"
+        },
+        {
+          "frame": 8365,
+          "contact": "grounded",
+          "visibility": "partly_obscured"
+        },
+        {
+          "frame": 8366,
+          "contact": "grounded",
+          "visibility": "partly_obscured"
+        },
+        {
+          "frame": 8367,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 8368,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 8369,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 8370,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 8371,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 8372,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 8373,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 8374,
+          "contact": "grounded",
+          "visibility": "clear"
+        }
+      ],
+      "review_note": "Red shooter behind navy player. Some shoe regions are partly blocked, but at least one supporting shoe remains visible in these selected frames. This is partial occlusion, not evidence of fully hidden feet."
+    },
+    {
+      "window_id": "shot_040_post",
+      "shot_id": "all_frames_040",
+      "shot_number": 40,
+      "player": "red",
+      "phase": "post",
+      "release_frame": 8370,
+      "frames": [
+        8375,
+        8376,
+        8377,
+        8378,
+        8379,
+        8380,
+        8381,
+        8382,
+        8383,
+        8384,
+        8385,
+        8386
+      ],
+      "crop_xyxy": [
+        1902,
+        1301,
+        2479,
+        1678
+      ],
+      "sheet_path": "outputs\\integration_contact_reference_v1\\shot_040_post.jpg",
+      "frame_labels": [
+        {
+          "frame": 8375,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 8376,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 8377,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 8378,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 8379,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 8380,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 8381,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 8382,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 8383,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 8384,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 8385,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 8386,
+          "contact": "grounded",
+          "visibility": "clear"
+        }
+      ],
+      "review_note": "Red shooter behind navy player. Some shoe regions are partly blocked, but at least one supporting shoe remains visible in these selected frames. This is partial occlusion, not evidence of fully hidden feet."
+    },
+    {
+      "window_id": "shot_044_pre",
+      "shot_id": "all_frames_044",
+      "shot_number": 44,
+      "player": "navy",
+      "phase": "pre",
+      "release_frame": 9702,
+      "frames": [
+        9681,
+        9682,
+        9683,
+        9684,
+        9685,
+        9686,
+        9687,
+        9688,
+        9689,
+        9690,
+        9691,
+        9692
+      ],
+      "crop_xyxy": [
+        3022,
+        1292,
+        3743,
+        1765
+      ],
+      "sheet_path": "outputs\\integration_contact_reference_v1\\shot_044_pre.jpg",
+      "frame_labels": [
+        {
+          "frame": 9681,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9682,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9683,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9684,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9685,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9686,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9687,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9688,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9689,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9690,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9691,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9692,
+          "contact": "grounded",
+          "visibility": "clear"
+        }
+      ],
+      "review_note": "Visible support in the preparation, clear separation of both shoes during the jump, then landing. Transition frames are marked uncertain."
+    },
+    {
+      "window_id": "shot_044_release",
+      "shot_id": "all_frames_044",
+      "shot_number": 44,
+      "player": "navy",
+      "phase": "release",
+      "release_frame": 9702,
+      "frames": [
+        9695,
+        9696,
+        9697,
+        9698,
+        9699,
+        9700,
+        9701,
+        9702,
+        9703,
+        9704,
+        9705,
+        9706
+      ],
+      "crop_xyxy": [
+        3022,
+        1292,
+        3743,
+        1765
+      ],
+      "sheet_path": "outputs\\integration_contact_reference_v1\\shot_044_release.jpg",
+      "frame_labels": [
+        {
+          "frame": 9695,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9696,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9697,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9698,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9699,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9700,
+          "contact": "uncertain",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9701,
+          "contact": "uncertain",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9702,
+          "contact": "airborne",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9703,
+          "contact": "airborne",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9704,
+          "contact": "airborne",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9705,
+          "contact": "airborne",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9706,
+          "contact": "airborne",
+          "visibility": "clear"
+        }
+      ],
+      "review_note": "Visible support in the preparation, clear separation of both shoes during the jump, then landing. Transition frames are marked uncertain."
+    },
+    {
+      "window_id": "shot_044_post",
+      "shot_id": "all_frames_044",
+      "shot_number": 44,
+      "player": "navy",
+      "phase": "post",
+      "release_frame": 9702,
+      "frames": [
+        9707,
+        9708,
+        9709,
+        9710,
+        9711,
+        9712,
+        9713,
+        9714,
+        9715,
+        9716,
+        9717,
+        9718
+      ],
+      "crop_xyxy": [
+        3022,
+        1292,
+        3743,
+        1765
+      ],
+      "sheet_path": "outputs\\integration_contact_reference_v1\\shot_044_post.jpg",
+      "frame_labels": [
+        {
+          "frame": 9707,
+          "contact": "airborne",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9708,
+          "contact": "airborne",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9709,
+          "contact": "airborne",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9710,
+          "contact": "airborne",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9711,
+          "contact": "airborne",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9712,
+          "contact": "airborne",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9713,
+          "contact": "airborne",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9714,
+          "contact": "uncertain",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9715,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9716,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9717,
+          "contact": "grounded",
+          "visibility": "clear"
+        },
+        {
+          "frame": 9718,
+          "contact": "grounded",
+          "visibility": "clear"
+        }
+      ],
+      "review_note": "Visible support in the preparation, clear separation of both shoes during the jump, then landing. Transition frames are marked uncertain."
+    }
+  ]
+}

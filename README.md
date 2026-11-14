@@ -152,7 +152,9 @@ milestones. **Cell 31** explains the five remaining abstentions with a tracking
 timeline, source images and next steps. It adds no locations or app changes.
 **Cell 33** contains the tested pose-contact hypothesis for shots 3/28, with
 all-44 comparison and source images. It was not promoted; coverage stays 39/44.
-Cells 27, 29, 31 and 33 each run independently after a kernel
+**Cell 35** shows the reviewed 180-frame contact reference, image examples and
+frozen-check results. This small provisional review adds no court locations.
+Cells 27, 29, 31, 33 and 35 each run independently after a kernel
 restart in the normal shooting kernel. No training or inference runs. The earlier
 integration history and figures were moved intact from shooting evaluation into
 this notebook; `shot_03_evaluation` now contains a navigation link instead.
