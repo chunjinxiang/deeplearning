@@ -148,7 +148,9 @@ shooting outcomes and pose records are preserved.
 Open `notebooks/integration/recorded_pipeline_evaluation.ipynb`, **cell 27**, for
 the latest comparison, all-15 audit and evidence images. **Cell 29** plays full
 action clips; edit `REVIEW_SHOTS` to select cases. Cells 15–25 retain earlier
-milestones. Cells 27 and 29 each run independently after a kernel
+milestones. **Cell 31** explains the five remaining abstentions with a tracking
+timeline, source images and next steps. It adds no locations or app changes.
+Cells 27, 29 and 31 each run independently after a kernel
 restart in the normal shooting kernel. No training or inference runs. The earlier
 integration history and figures were moved intact from shooting evaluation into
 this notebook; `shot_03_evaluation` now contains a navigation link instead.

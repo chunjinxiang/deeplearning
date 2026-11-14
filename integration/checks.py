@@ -14,6 +14,8 @@ def main():
               ['test_colab_video.py','test_courtvision.py','test_hoop_recovery.py','test_shooting_workflow.py',
                'test_trajectory_classifier.py','test_video_classifier.py'])
     suite=unittest.TestSuite()
+    if args.suite == 'integration':
+        patterns.append('test_remaining_location_audit.py')
     for pattern in patterns:suite.addTests(unittest.defaultTestLoader.discover(str(root/'tests'),pattern=pattern))
     result=unittest.TextTestRunner(verbosity=1).run(suite)
     out=root/'outputs/integration_recorded_v1';out.mkdir(parents=True,exist_ok=True)

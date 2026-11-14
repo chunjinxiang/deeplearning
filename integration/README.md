@@ -363,3 +363,40 @@ chart and three source-evidence pages. **29** selects full-action clips using
 Tests in `tests/test_batch_location_review.py` check causality, identity continuity,
 scope, abstention and preservation. The integration suite runs 219 tests: 218 pass
 and one optional-data test is skipped.
+
+## Evidence audit of the remaining five (no snapshot change)
+
+`python -m integration.remaining_location_audit` reads the frozen v6 snapshot,
+cached pose boxes/keypoints and court observations. It writes a small tracked
+summary to `integration/results/remaining_location_audit_v1.json` and per-frame
+diagnostics to ignored `outputs/integration_remaining5_v1/frame_evidence.json`.
+Re-running verifies input hashes and the unchanged active snapshot. It does not
+run models, choose new coordinates, modify tracking or alter acceptance thresholds.
+
+Notebook **cell 31** runs independently in the shooting kernel. It contains the
+executed five-shot table, a state timeline across release and 15 source-frame views
+with saved pose boxes and confident ankle detections. Earlier cells remain intact.
+The existing six-frame / half-second stability checks yield **zero supported
+continuous pre-release blocks** for these five. Coverage remains **39/44**.
+
+- **3/28:** contact suppression predates release by **3.37/6.00 seconds**. Both
+  ankle keypoints are visible throughout the recent window. Investigate persistent
+  contact-state recovery using pose evidence, but validate actual grounded/airborne
+  examples before clearing suppression. Visibility or a timer alone is insufficient.
+- **24:** the release track becomes reliable at **4860**, three frames before
+  release **4863**. Eleven accepted recent observations straddle different tracks;
+  they cannot form a single stable history. New accepted points after a reset do
+  not independently establish grounded feet.
+- **36:** the first later accepted point is **0.40 seconds after release**.
+  Additional court landmarks and a validated wider calibration are needed; do not
+  simply expand projection limits or reuse a later landing location.
+- **40:** the first reliable accepted point is **0.17 seconds after release**.
+  Overlap prevents a release match. Use better association evidence or another view
+  of the exact same shot if available, not an unrelated or later position.
+
+No further shooter identity confirmation is needed for this audit. The most useful
+next experiment is pose-assisted contact-state recovery for 3/28, evaluated on
+grounded, airborne and occluded examples and checked against all currently mapped
+shots. It is not implemented/promoted by this audit. Six new tests protect causal
+frame selection, track/scope continuity and abstention; no changes to the app/model
+interfaces are required.
