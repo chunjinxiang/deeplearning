@@ -7,9 +7,14 @@ import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
 
+def package_bytes(path):
+    data = path.read_bytes()
+    return data.replace(b'\r\n', b'\n') if path.suffix == '.sh' else data
+
+
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--output',type=Path,default=ROOT/'live-demo/CourtVision-dashboard-live-court-Mac-v1.zip')
+    parser.add_argument('--output',type=Path,default=ROOT/'live-demo/CourtVision-dashboard-live-court-Mac-v1.1.zip')
     args=parser.parse_args()
     names=['app/__init__.py','app/main.py','app/live/__init__.py','app/live/service.py','app/live/routes.py','app/live/pose.py','app/live/court.py','app/live/sample_court.json','app/live/matching.py','app/live/form.py','app/live/form_assets.json','app/pose/__init__.py','app/pose/engine.py',
            'app/recorded/__init__.py','app/recorded/server.py','app/recorded/data.py','app/recorded/pose_overlay.py',
@@ -36,9 +41,9 @@ def main():
         assert (ROOT/'courtvision'/relative).read_bytes()==(ROOT/'live-demo/assets/courtvision'/relative).read_bytes(), relative
     for relative in ['combined/frozen_manifest.json','cnn/frozen_manifest.json','best_custom_v2.pt','sample.mp4']:
         assert (ROOT/'live-demo/assets'/relative).is_file(), relative
-    manifest={p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+    manifest={p.relative_to(ROOT).as_posix():hashlib.sha256(package_bytes(p)).hexdigest() for p in files}
     with zipfile.ZipFile(args.output,'x',zipfile.ZIP_DEFLATED) as archive:
-        for p in files:archive.write(p,Path('CourtVision-dashboard')/p.relative_to(ROOT))
+        for p in files:archive.writestr((Path('CourtVision-dashboard')/p.relative_to(ROOT)).as_posix(),package_bytes(p))
         archive.writestr('CourtVision-dashboard/README.md',(ROOT/'app/live/README.md').read_text(encoding='utf-8'))
         archive.writestr('CourtVision-dashboard/bundle_manifest.json',json.dumps(manifest,indent=2)+'\n')
     print('Created:',args.output)

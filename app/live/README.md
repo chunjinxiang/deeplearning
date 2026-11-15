@@ -21,7 +21,7 @@ Starting a session resets its history and totals. Recorded review stays unchange
 
 ## MacBook Pro M4 portable package
 
-Extract **CourtVision-dashboard-live-court-Mac-v1.zip**. In a native Mac Terminal, `cd`
+Extract **CourtVision-dashboard-live-court-Mac-v1.1.zip**. In a native Mac Terminal, `cd`
 into the extracted **CourtVision-dashboard** folder, then run:
 
 ```bash
@@ -161,3 +161,15 @@ A calibration pause may exceed 0.2 s. Its first resumed image must pass the exis
 Notebook cells **48–50** contain the room/court checks; code cell **49** runs independently after a kernel restart. The Windows browser room-mode sample completed three shooting events (two missed, one unknown), produced two pose scores, and displayed no court map or calibration prompt. This verifies the workflow, not miniature-hoop accuracy.
 
 The cached court replay retained valid floor registration for 545/545 observations but accepted **0/3 shot locations**: contact warnings, insufficient stable support, or unmatched release withheld them. A separate browser court diagnostic also withheld all locations after frame gaps. Court mode is connected but is not yet a reliable live showcase on this sample. Keep it off for the room demonstration. Identical retained detections/timestamps gave unchanged CNN/GRU shooting states; 61 protected model, result and shared court-code files matched their original hashes.
+
+
+### Repairing the original v1 Mac launcher
+
+The original v1 ZIP contained Windows CRLF line endings in `start-dashboard-mac.sh`, causing `set: invalid option` and syntax errors before Python started. In the extracted folder, repair it without reinstalling:
+
+```bash
+sed -i '' $'s/\r$//' start-dashboard-mac.sh
+bash start-dashboard-mac.sh
+```
+
+Version v1.1 packages shell scripts with LF endings, and the manifest hashes those exact packaged bytes. Git also keeps `.sh` checkouts in LF format. Model files are unchanged.
