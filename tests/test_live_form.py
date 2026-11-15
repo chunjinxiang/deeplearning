@@ -25,6 +25,12 @@ class AssociationTests(unittest.TestCase):
     def run_match(self):return sequence_for_event(self.rows,self.event,self.positions,'left')
     def test_left_hand_is_checked_after_right_hand_normalisation(self):
         result=self.run_match();self.assertIsNotNone(result['window']);self.assertEqual(result['selection_id'],1)
+    def test_microsecond_timestamp_rounding_does_not_discard_complete_window(self):
+        for row in self.rows:row['time']=round(row['time'],6)
+        self.rows=[r for r in self.rows if r['time']!=.633333]
+        self.positions=[[49,50,15],[50,50,15],[51,50,15]]
+        with patch('courtvision.pose.release.own_shot_release',return_value=SimpleNamespace(found=True,time=1.666667,reason='')):
+            self.assertIsNotNone(self.run_match()['window'])
     def test_later_selected_person_does_not_take_earlier_shot(self):
         for row in self.rows:
             if row['time']>2.5:row['selection']=2

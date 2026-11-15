@@ -11,7 +11,7 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--output',type=Path,default=HERE/'CourtVision-live-demo-Mac-model-options-v1.zip')
     args=parser.parse_args()
-    source=['run.py','engine.py','camera.js','session.js','index.html','README.md',
+    source=['run.py','engine.py','camera.js','session.js','frame-buffer.js','index.html','README.md',
             'requirements.txt','start-mac.sh']
     assets=HERE/'assets'
     if not (assets/'combined/frozen_manifest.json').is_file():

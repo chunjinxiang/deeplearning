@@ -21,7 +21,7 @@ Starting a session resets its history and totals. Recorded review stays unchange
 
 ## MacBook Pro M4 portable package
 
-Extract **CourtVision-dashboard-live-form-Mac-v1.zip**. In a native Mac Terminal, `cd`
+Extract **CourtVision-dashboard-live-form-Mac-v2.zip**. In a native Mac Terminal, `cd`
 into the extracted **CourtVision-dashboard** folder, then run:
 
 ```bash
@@ -105,13 +105,13 @@ The live pose preview has additional checks in `tests/test_live_pose.py` and `te
 ## Match live shots and get form feedback
 
 1. Tick **Match shots and enable pose feedback next session**. It also enables the skeleton, using the recorded pose extraction's 1280 inference size.
-2. For the bundled sample, select **Practice sample: navy (provisional)**. Start with **0.5× inspect pose** to inspect the action; **1× real time** is the more demanding throughput check. Slow replay is not proof of real-time camera performance.
+2. For the bundled sample, select **Practice sample: navy (provisional)**. Use **1× real time** for the normal playback check. **0.5× inspect pose** remains available for inspecting the action. Slow replay is not proof of real-time camera performance.
 3. Start. The feed pauses at the first visible person boxes. Select the navy-shirted player in the sample, or the person whose profile you chose on camera. Let processing resume before shooting. Re-select after tracking loss.
 4. Review **Pose feedback**, below **Shot results**. A row either shows the estimated matched shooter, consistency score and existing feedback, or explains why the evidence was insufficient. The shooting outcome is independent of this association.
 
 For a real camera, choose **New reference profile**, enter the player name and known shooting hand, and record at least **five usable, separate actions**. Stop, review which actions to keep, select 5–20 eligible rows, then **Save reviewed reference shots**. Start a new session with the saved profile to score later shots. Use the same player and camera setup. This stores motion references, not trained weights; reference actions are not scored against themselves. The sample-only profile is rejected for camera sessions. Reference windows are stored under `outputs/live_form_profiles_v1/`; no raw video/replay clips are saved, so watch the actions or record separately for review.
 
-The joining checks require a release estimate from the selected person's shooting arm, at least two distinct tracked-ball observations near that hand, and one uninterrupted selected-person pose window from 1 s before to 0.3 s after release. Missing pose, a selection change, or gaps over 0.2 s withhold feedback. A later selected person cannot take ownership of an earlier shot. Association is an estimate, not face recognition. In particular, one ball observation repeated across several pose frames is not counted as independent evidence.
+The joining checks require a release estimate from the selected person's shooting arm, at least two distinct observed ball detections near that hand, linked by a unique short chain to two accepted flight points at least one torso length from the hand, and one uninterrupted selected-person pose window from 1 s before to 0.3 s after release. Missing pose, a selection change, or gaps over 0.2 s withhold feedback. A later selected person cannot take ownership of an earlier shot. Association is an estimate, not face recognition. In particular, one ball observation repeated across several pose frames is not counted as independent evidence.
 
 The existing **V1 upper** model, calibration, lower-body comparator and phase/joint feedback are loaded from hash-checked files. No fit or download fallback is used. Scores compare with the reference motion, not ideal technique, injury risk or chance of scoring. Missing form assets disable feedback without disabling CNN/GRU shooting.
 
@@ -122,3 +122,16 @@ The existing **V1 upper** model, calibration, lower-body comparator and phase/jo
 - Notebook `notebooks/integration/recorded_pipeline_evaluation.ipynb`, cells **42–44**: tables, coverage chart and actual skeleton/ball examples; cell 43 is standalone after a kernel restart.
 - Both actual 1x and verified 0.5x browser replays withheld all three scores: the first accepted ball track started after hand separation, the second had one near-hand point, and the third lost selection. A visible skeleton does not establish sufficient ball/hand association. On-device Mac/iPhone and miniature-hoop coverage remain unverified. Keep feedback optional until that rehearsal succeeds.
 - The portable bundle includes existing frozen pose assets and the sample profile. Its dependency file matches the integration environment. Windows CPU extraction/startup is checked; macOS installation and MPS performance must still be checked on the Mac.
+
+
+### Normal-playback matching update
+
+`matching.py` retains original YOLO ball boxes for association only. The shooting tracker still applies its existing head filter. Two clearly separated flight observations anchor a short backwards chain to two distinct near-hand detections. Every path point is measured; motion extrapolation only gates candidates. Competing plausible detections, an observation gap over 0.17 s, or missing selected-person coverage withhold feedback. No made/missed label is used for matching.
+
+`live-demo/frame-buffer.js` keeps only the latest decoded image and its timestamp while the server processes the preceding request. It removes the extra wait for another compositor frame after each response. It never queues old frames, and the submitted image stays fixed while its result is drawn. The decoded-frame-count fallback remains for Continuity Camera; a moving clock alone never counts as a new image.
+
+The notebook's **Normal browser playback: recovering observed release evidence** section (cells 45–47) includes the before/after table, weaker intermediate attempts, identical-input matcher comparison, measured ball/hand examples and final browser screenshot. `scripts/audit_live_matching_browser.py --label UNIQUE_NAME` captures observations on a separate local port; it is an opt-in development audit, not the normal app. `scripts/validate_live_shooter_matching.py` replays retained detections through frozen CNN/GRU with feedback off/on and checks protected model/result hashes. Local raw captures stay in `outputs/live_shooter_matching_v2`; the compact notebook proof is committed in `integration/results/live_shooter_matching_v2.json`.
+
+Coverage can still vary with frame timing and occlusion. The same short practice clip is development evidence, not an independent matching-accuracy test. A correct outcome is not evidence of a correct shooter identity. Do a Mac/iPhone rehearsal before promising feedback on every live attempt.
+
+Final Windows 1× checks: GRU and CNN each matched/scored 2 of 3 attempts; the third remained unmatched. The wrong-player check scored 0 of 2 detected attempts. Normal playback observed 27.3 fps (GRU) and 26.4 fps (CNN), versus 18.6 fps in the baseline. These rates are frames per video second, excluding the deliberate selection pause. A one-microsecond equality correction prevents rounded browser timestamps from falsely rejecting an exactly recorded pose-window endpoint; genuine missing endings remain withheld.

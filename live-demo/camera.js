@@ -2,7 +2,8 @@
 const settings = window.CourtVisionLiveConfig || {};
 const el = id => document.getElementById((settings.idPrefix || "") + id);
 const video = el("feed"), screen = el("screen"), ctx = screen.getContext("2d");
-const snapshot = document.createElement("canvas"), snap = snapshot.getContext("2d");
+const snapshot = document.createElement("canvas");
+let frameSource = null;
 let run = 0, stream = null, transport = null, stopping = null, active = false, selectionPaused = false, sampleSource = false, pausedMs = 0, pauseStarted = null;
 const colors = {ball:"#ffbf47",hoop:"#99f77a",player:"#7dd1ff"};
 function busy(value) {
@@ -14,6 +15,7 @@ function busy(value) {
 async function stop(message) {
   if (stopping) return stopping;
   run++;
+  frameSource?.close();frameSource=null;
   selectionPaused=false;
   if (stream) stream.getTracks().forEach(track=>track.stop());
   stream = null;
@@ -58,33 +60,6 @@ async function post(path, options={}) {
   const data=await response.json();
   if(!response.ok) throw Error(data.error || response.statusText);
   return data;
-}
-// Some camera/browser combinations deliver decoded frames without reliable compositor callbacks.
-// Use monotonic frame counts as a second signal. A ticking clock alone cannot prove a new camera frame.
-function frameReader(isSample) {
-  const started=performance.now();
-  let lastCount=0, lastPresented=-1, lastMediaTime=-1, lastPlayTime=-1;
-  return async function read() {
-    let frame=null;
-    if(video.requestVideoFrameCallback) {
-      frame=await new Promise(resolve=>{
-        const timer=setTimeout(()=>{video.cancelVideoFrameCallback(handle);resolve(null);},65);
-        const handle=video.requestVideoFrameCallback((now,metadata)=>{clearTimeout(timer);resolve(metadata);});
-      });
-    } else {
-      await new Promise(resolve=>setTimeout(resolve,32));
-    }
-    const quality=video.getVideoPlaybackQuality?.();
-    const count=Math.max(video.webkitDecodedFrameCount || 0,
-      quality ? (quality.totalVideoFrames || 0)-(quality.droppedVideoFrames || 0) : 0);
-    const callbackAdvanced=frame && (frame.presentedFrames>lastPresented || frame.mediaTime>lastMediaTime);
-    const fresh=count>lastCount || callbackAdvanced || (isSample && video.currentTime>lastPlayTime);
-    lastCount=count;
-    lastPlayTime=video.currentTime;
-    if(frame){lastPresented=frame.presentedFrames;lastMediaTime=frame.mediaTime;}
-    if(!fresh)return null;
-    return isSample ? (frame?.mediaTime ?? video.currentTime) : (performance.now()-started)/1000;
-  };
 }
 function draw(data) {
   ctx.drawImage(snapshot,0,0);
@@ -155,7 +130,7 @@ async function start(sample) {
     screen.width=snapshot.width=Math.round(video.videoWidth*scale);
     screen.height=snapshot.height=Math.round(video.videoHeight*scale);
     let last=-1, startTime=performance.now(), processed=0, waitingSince=null;
-    const nextTime=frameReader(sample);
+    const nextTime=frameSource=CourtVisionFrameBuffer.createFrameReader(video,snapshot,{isSample:sample});
     while(id===run && !video.ended) {
       if(selectionPaused){await new Promise(resolve=>setTimeout(resolve,30));continue;}
       const time=await nextTime();
@@ -172,7 +147,6 @@ async function start(sample) {
       if(Math.round(time*30)===last)continue;
       if(!sourceWidth || !sourceHeight || video.videoWidth!==sourceWidth || video.videoHeight!==sourceHeight)throw Error("Camera format changed. Restart the feed.");
       last=Math.round(time*30);
-      snap.drawImage(video,0,0,snapshot.width,snapshot.height);
       const blob=await new Promise(resolve=>snapshot.toBlob(resolve,"image/jpeg",.90));
       if(id!==run)return;
       const slow=setTimeout(()=>{if(id===run)el("status").textContent="Camera frame received. Waiting for model inference on the laptop…";},1800);

@@ -15,7 +15,7 @@ def install_live_routes(api, service=None):
 
     @api.get('/live-assets/{name}')
     def asset(name: str):
-        if name not in {'camera.js','session.js'}:
+        if name not in {'camera.js','session.js','frame-buffer.js'}:
             return JSONResponse({'error':'Missing resource'},status_code=404)
         return FileResponse(DEMO/name,media_type='text/javascript',headers={'Cache-Control':'no-store'})
 

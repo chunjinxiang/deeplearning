@@ -127,7 +127,7 @@ class DashboardLiveService:
                     raise ValueError('Camera orientation changed. Stop and restart.')
                 view=self.session.update(image,seconds)
                 pose=self.pose.update(image,seconds,view['boxes'])
-                self.feedback.record(seconds,self.pose)
+                self.feedback.record(seconds,self.pose,view['boxes'])
                 return {**view,'pose':pose,'feedback':self._feedback_view(view)}
             except (ValueError,TypeError) as error:
                 raise LiveError(400,str(error)) from error

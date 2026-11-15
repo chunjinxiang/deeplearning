@@ -83,7 +83,7 @@ def sequence_for_event(history,event,positions,hand):
     start,end=event['start_seconds'],event['end_seconds']
     rows=[r for r in history if start-2<=r['time']<=end+.4]
     segments=sorted({r['selection'] for r in rows if r['selection'] is not None})
-    matches=[];reasons=[]
+    matches=[];reasons=[];evidence_by_segment={}
     for segment in segments:
         group=[r for r in rows if r['selection']==segment and r['raw'] is not None]
         if len(group)<5:continue
@@ -92,31 +92,43 @@ def sequence_for_event(history,event,positions,hand):
         found=release.own_shot_release(frames,times,raw,round(start*30),round(end*30),side=hand)
         if not found.found:reasons.append(found.reason);continue
         at=float(found.time);wrist=9 if hand=='left' else 10
-        contacts=[]
-        for r in group:
-            if abs(r['time']-at)>.25:continue
-            p=np.asarray(r['raw']);shoulder=p[[5,6],:2].mean(axis=0);hip=p[[11,12],:2].mean(axis=0)
-            torso=float(np.linalg.norm(shoulder-hip))
-            if torso<=1 or min(p[wrist,2],p[5,2],p[6,2],p[11,2],p[12,2])<.3:continue
-            nearby=[(abs(t/30-r['time']),x,y,t) for t,x,y in positions if abs(t/30-r['time'])<=.08]
-            if not nearby:continue
-            _,x,y,t=min(nearby)
-            if np.linalg.norm(p[wrist,:2]-[x,y])<=.8*torso:contacts.append(int(t))
-        if len(set(contacts))<2:reasons.append('Tracked ball was not observed near the selected shooting hand.');continue
-        matches.append((segment,at,group,sorted(set(contacts))))
+        if any('boxes' in row for row in group):
+            from .matching import release_chain
+            evidence=release_chain(group,positions,at,hand)
+            if not evidence['ok']:reasons.append(evidence['reason']);continue
+            contacts=evidence['contact_ticks'];evidence_by_segment[segment]=evidence
+            matches.append((segment,at,group,contacts))
+        else:
+            contacts=[]
+            for r in group:
+                if abs(r['time']-at)>.25:continue
+                p=np.asarray(r['raw']);shoulder=p[[5,6],:2].mean(axis=0);hip=p[[11,12],:2].mean(axis=0)
+                torso=float(np.linalg.norm(shoulder-hip))
+                if torso<=1 or min(p[wrist,2],p[5,2],p[6,2],p[11,2],p[12,2])<.3:continue
+                nearby=[(abs(t/30-r['time']),x,y,t) for t,x,y in positions if abs(t/30-r['time'])<=.08]
+                if not nearby:continue
+                _,x,y,t=min(nearby)
+                if np.linalg.norm(p[wrist,:2]-[x,y])<=.8*torso:contacts.append(int(t))
+            if len(set(contacts))<2:reasons.append('Tracked ball was not observed near the selected shooting hand.');continue
+            matches.append((segment,at,group,sorted(set(contacts))))
     if len(matches)!=1:
         return dict(status='unmatched',reason=('More than one selection matches this shot.' if len(matches)>1 else
                     reasons[0] if reasons else 'No selected person with usable release evidence.'),window=None)
     segment,at,group,contacts=matches[0]
     info=dict(status='associated_estimate',selection_id=segment,release_seconds=at,contact_ticks=contacts,
               reason='Selected-person release estimate supported by tracked ball near the shooting hand.',window=None)
+    if segment in evidence_by_segment:
+        info.update({k:v for k,v in evidence_by_segment[segment].items() if k!='ok'})
     # Keep the exact selection across the full training window. No filling across lost tracks/pauses.
     full=[r for r in history if at-1.05<=r['time']<=at+.35]
-    if not full or full[0]['time']>at-1 or full[-1]['time']<at+.3:
+    if not full or full[0]['time']>at-1+1e-6 or full[-1]['time']<at+.3-1e-6:
         return dict(info,pose_reason='The full 1.0 s before / 0.3 s after release was not recorded.')
     if any(r['selection']!=segment or r['raw'] is None for r in full) or max(np.diff([r['time'] for r in full]),default=1)>.20+1e-6:
         return dict(info,pose_reason='Selection changed, pose disappeared, or frames were too sparse across the action.')
     times=np.array([r['time'] for r in full]);raw=np.array([r['raw'] for r in full],float)
+    # Browser mediaTime is rounded to microseconds. Snap only already-validated
+    # boundary equality so the shared interpolator does not produce a NaN endpoint.
+    times[0]=min(times[0],at-1);times[-1]=max(times[-1],at+.3)
     window,why=live.shot_window(times,raw,at,hand)
     if window is None or not np.isfinite(window).all():return dict(info,pose_reason=why or 'Incomplete normalised pose window.')
     # normalise_2d mirrors left-hand shots and swaps joint indices to right-handed.
@@ -131,10 +143,10 @@ class LiveFormFeedback:
         self.saved_profile=None
         self.session_id=session_id;self.history=deque();self.cache={};self.windows={};self.current=[]
         self.scorer=runtime.build(references) if runtime is not None and references is not None else None
-    def record(self,seconds,pose):
+    def record(self,seconds,pose,boxes=None):
         if not self.enabled:return
         self.history.append(dict(time=float(seconds),selection=pose.selection_id if pose.selected is not None and pose.raw_keypoints is not None else None,
-                                 raw=pose.raw_keypoints))
+                                 raw=pose.raw_keypoints,boxes=list(boxes or []),box=pose.selected))
         while self.history and self.history[0]['time']<seconds-30:self.history.popleft()
     def snapshot(self,events,raw_events=(),closed=False):
         if not self.enabled:return dict(enabled=False,events=[],status='Live form feedback is off.')

@@ -1,0 +1,1017 @@
+{
+  "browser_runs": [
+    {
+      "run": "before_normal",
+      "model": "gru",
+      "frames": 372,
+      "observed_fps": 18.6,
+      "shots": 3,
+      "associated": 0,
+      "scored": 0,
+      "withheld": 3
+    },
+    {
+      "run": "after_normal_1",
+      "model": "gru",
+      "frames": 386,
+      "observed_fps": 19.3,
+      "shots": 3,
+      "associated": 0,
+      "scored": 0,
+      "withheld": 3
+    },
+    {
+      "run": "after_buffer_normal_2",
+      "model": "gru",
+      "frames": 528,
+      "observed_fps": 26.4,
+      "shots": 3,
+      "associated": 2,
+      "scored": 2,
+      "withheld": 1
+    },
+    {
+      "run": "after_buffer_cnn",
+      "model": "cnn",
+      "frames": 552,
+      "observed_fps": 27.7,
+      "shots": 3,
+      "associated": 0,
+      "scored": 0,
+      "withheld": 3
+    },
+    {
+      "run": "final_cnn",
+      "model": "cnn",
+      "frames": 527,
+      "observed_fps": 26.4,
+      "shots": 3,
+      "associated": 2,
+      "scored": 2,
+      "withheld": 1
+    },
+    {
+      "run": "final_gru",
+      "model": "gru",
+      "frames": 515,
+      "observed_fps": 25.8,
+      "shots": 3,
+      "associated": 2,
+      "scored": 1,
+      "withheld": 2
+    },
+    {
+      "run": "final_gru_checked",
+      "model": "gru",
+      "frames": 545,
+      "observed_fps": 27.3,
+      "shots": 3,
+      "associated": 2,
+      "scored": 2,
+      "withheld": 1
+    },
+    {
+      "run": "wrong_player",
+      "model": "gru",
+      "frames": 494,
+      "observed_fps": 24.8,
+      "shots": 2,
+      "associated": 0,
+      "scored": 0,
+      "withheld": 2
+    }
+  ],
+  "same_input_matcher_comparison": [
+    {
+      "run": "before_normal",
+      "matcher": "Previous matcher",
+      "usable_windows": 0,
+      "associated": 0
+    },
+    {
+      "run": "before_normal",
+      "matcher": "Observed release chain",
+      "usable_windows": 2,
+      "associated": 2
+    },
+    {
+      "run": "after_normal_1",
+      "matcher": "Previous matcher",
+      "usable_windows": 0,
+      "associated": 0
+    },
+    {
+      "run": "after_normal_1",
+      "matcher": "Observed release chain",
+      "usable_windows": 1,
+      "associated": 1
+    },
+    {
+      "run": "after_buffer_normal_2",
+      "matcher": "Previous matcher",
+      "usable_windows": 0,
+      "associated": 0
+    },
+    {
+      "run": "after_buffer_normal_2",
+      "matcher": "Observed release chain",
+      "usable_windows": 2,
+      "associated": 2
+    },
+    {
+      "run": "after_buffer_cnn",
+      "matcher": "Previous matcher",
+      "usable_windows": 0,
+      "associated": 0
+    },
+    {
+      "run": "after_buffer_cnn",
+      "matcher": "Observed release chain",
+      "usable_windows": 2,
+      "associated": 2
+    },
+    {
+      "run": "final_cnn",
+      "matcher": "Previous matcher",
+      "usable_windows": 0,
+      "associated": 0
+    },
+    {
+      "run": "final_cnn",
+      "matcher": "Observed release chain",
+      "usable_windows": 2,
+      "associated": 2
+    },
+    {
+      "run": "final_gru",
+      "matcher": "Previous matcher",
+      "usable_windows": 1,
+      "associated": 1
+    },
+    {
+      "run": "final_gru",
+      "matcher": "Observed release chain",
+      "usable_windows": 2,
+      "associated": 2
+    },
+    {
+      "run": "final_gru_checked",
+      "matcher": "Previous matcher",
+      "usable_windows": 0,
+      "associated": 0
+    },
+    {
+      "run": "final_gru_checked",
+      "matcher": "Observed release chain",
+      "usable_windows": 2,
+      "associated": 2
+    },
+    {
+      "run": "wrong_player",
+      "matcher": "Previous matcher",
+      "usable_windows": 0,
+      "associated": 0
+    },
+    {
+      "run": "wrong_player",
+      "matcher": "Observed release chain",
+      "usable_windows": 0,
+      "associated": 0
+    }
+  ],
+  "details": [
+    {
+      "run": "before_normal",
+      "shot": 1,
+      "event_id": 1,
+      "status": "unmatched",
+      "score": null,
+      "card": {},
+      "release_seconds": null,
+      "contact_ticks": [],
+      "anchor_ticks": [],
+      "release_chain": [],
+      "reason": "Tracked ball was not observed near the selected shooting hand."
+    },
+    {
+      "run": "before_normal",
+      "shot": 2,
+      "event_id": 3,
+      "status": "unmatched",
+      "score": null,
+      "card": {},
+      "release_seconds": null,
+      "contact_ticks": [],
+      "anchor_ticks": [],
+      "release_chain": [],
+      "reason": "Tracked ball was not observed near the selected shooting hand."
+    },
+    {
+      "run": "before_normal",
+      "shot": 3,
+      "event_id": 5,
+      "status": "unmatched",
+      "score": null,
+      "card": {},
+      "release_seconds": null,
+      "contact_ticks": [],
+      "anchor_ticks": [],
+      "release_chain": [],
+      "reason": "No selected person with usable release evidence."
+    },
+    {
+      "run": "after_normal_1",
+      "shot": 1,
+      "event_id": 1,
+      "status": "unmatched",
+      "score": null,
+      "card": {},
+      "release_seconds": null,
+      "contact_ticks": [],
+      "anchor_ticks": [],
+      "release_chain": [],
+      "reason": "No observed release chain across the gap to the accepted flight."
+    },
+    {
+      "run": "after_normal_1",
+      "shot": 2,
+      "event_id": 3,
+      "status": "unmatched",
+      "score": null,
+      "card": {},
+      "release_seconds": null,
+      "contact_ticks": [],
+      "anchor_ticks": [],
+      "release_chain": [],
+      "reason": "No observed release chain across the gap to the accepted flight."
+    },
+    {
+      "run": "after_normal_1",
+      "shot": 3,
+      "event_id": 5,
+      "status": "unmatched",
+      "score": null,
+      "card": {},
+      "release_seconds": null,
+      "contact_ticks": [],
+      "anchor_ticks": [],
+      "release_chain": [],
+      "reason": "No selected person with usable release evidence."
+    },
+    {
+      "run": "after_buffer_normal_2",
+      "shot": 1,
+      "event_id": 1,
+      "status": "associated_estimate",
+      "score": 54.207989153060126,
+      "card": {
+        "distance": 31.6653995513916,
+        "relative_distance": 1.4826854398475036,
+        "score": 54.207989153060126,
+        "normalised_distance": 1.1730229590285077,
+        "score_norm": "spread",
+        "score_method": "calibrated",
+        "percentile_score": 1.4580995552602727,
+        "phases": {
+          "load": 3.128256946068156,
+          "set": 42.47797051380789,
+          "release": 15.829722296498378,
+          "follow-through": 1.1961176613567077
+        },
+        "legs": 20.317917230686444,
+        "top": {
+          "phase": "set",
+          "joint": 7,
+          "name": "guide elbow",
+          "direction": "closer in",
+          "z": 6.957801073224945
+        },
+        "sentence": "Set: guide elbow closer in than your usual shots"
+      },
+      "release_seconds": 1.666667,
+      "contact_ticks": [
+        49,
+        50
+      ],
+      "anchor_ticks": [
+        50,
+        52
+      ],
+      "release_chain": [
+        {
+          "tick": 49,
+          "time": 1.633333,
+          "xy": [
+            763.1714172363281,
+            305.33837890625
+          ],
+          "hand_distance": 0.35579803458302744
+        },
+        {
+          "tick": 50,
+          "time": 1.666667,
+          "xy": [
+            752.2345581054688,
+            282.81861877441406
+          ],
+          "hand_distance": 0.47299037659084686
+        }
+      ],
+      "reason": "Two observed near-hand detections connect uniquely to the accepted departing ball track."
+    },
+    {
+      "run": "after_buffer_normal_2",
+      "shot": 2,
+      "event_id": 3,
+      "status": "associated_estimate",
+      "score": 69.07989709591922,
+      "card": {
+        "distance": 25.721885681152344,
+        "relative_distance": 1.2043892047839495,
+        "score": 69.07989709591922,
+        "normalised_distance": 0.9528495733815031,
+        "score_norm": "spread",
+        "score_method": "calibrated",
+        "percentile_score": 13.88142254196405,
+        "phases": {
+          "load": 3.0689807041711004,
+          "set": 24.886513751712446,
+          "release": 71.17772514673236,
+          "follow-through": 0.18069139427520117
+        },
+        "legs": 27.286373004013463,
+        "top": {
+          "phase": "set",
+          "joint": 4,
+          "name": "head",
+          "direction": "lower",
+          "z": 6.934304812490739
+        },
+        "sentence": "Set: head lower than your usual shots"
+      },
+      "release_seconds": 9.833333,
+      "contact_ticks": [
+        291,
+        292
+      ],
+      "anchor_ticks": [
+        295,
+        296
+      ],
+      "release_chain": [
+        {
+          "tick": 291,
+          "time": 9.7,
+          "xy": [
+            806.7640380859375,
+            392.0286560058594
+          ],
+          "hand_distance": 0.2998890339727243
+        },
+        {
+          "tick": 292,
+          "time": 9.733333,
+          "xy": [
+            801.1419372558594,
+            362.6969451904297
+          ],
+          "hand_distance": 0.31392102199687866
+        },
+        {
+          "tick": 294,
+          "time": 9.8,
+          "xy": [
+            783.9489135742188,
+            330.23419189453125
+          ],
+          "hand_distance": 0.846409716705076
+        },
+        {
+          "tick": 295,
+          "time": 9.833333,
+          "xy": [
+            776.2947082519531,
+            316.4391784667969
+          ],
+          "hand_distance": 1.1571147114751181
+        }
+      ],
+      "reason": "Two observed near-hand detections connect uniquely to the accepted departing ball track."
+    },
+    {
+      "run": "after_buffer_normal_2",
+      "shot": 3,
+      "event_id": 5,
+      "status": "unmatched",
+      "score": null,
+      "card": {},
+      "release_seconds": null,
+      "contact_ticks": [],
+      "anchor_ticks": [],
+      "release_chain": [],
+      "reason": "No selected person with usable release evidence."
+    },
+    {
+      "run": "after_buffer_cnn",
+      "shot": 1,
+      "event_id": 1,
+      "status": "unmatched",
+      "score": null,
+      "card": {},
+      "release_seconds": null,
+      "contact_ticks": [],
+      "anchor_ticks": [],
+      "release_chain": [],
+      "reason": "The accepted ball track does not clearly separate from the shooting hand."
+    },
+    {
+      "run": "after_buffer_cnn",
+      "shot": 2,
+      "event_id": 3,
+      "status": "unmatched",
+      "score": null,
+      "card": {},
+      "release_seconds": null,
+      "contact_ticks": [],
+      "anchor_ticks": [],
+      "release_chain": [],
+      "reason": "No observed release chain across the gap to the accepted flight."
+    },
+    {
+      "run": "after_buffer_cnn",
+      "shot": 3,
+      "event_id": 5,
+      "status": "unmatched",
+      "score": null,
+      "card": {},
+      "release_seconds": null,
+      "contact_ticks": [],
+      "anchor_ticks": [],
+      "release_chain": [],
+      "reason": "No selected person with usable release evidence."
+    },
+    {
+      "run": "final_cnn",
+      "shot": 1,
+      "event_id": 1,
+      "status": "associated_estimate",
+      "score": 50.49559299622526,
+      "card": {
+        "distance": 33.24678421020508,
+        "relative_distance": 1.5567314345811436,
+        "score": 50.49559299622526,
+        "normalised_distance": 1.2316042666426146,
+        "score_norm": "spread",
+        "score_method": "calibrated",
+        "percentile_score": 0.0,
+        "phases": {
+          "load": 0.39873036718904337,
+          "set": 23.847582718070154,
+          "release": 11.003836908538725,
+          "follow-through": 0.0033385729007106278
+        },
+        "legs": 1.2304579837481677,
+        "top": {
+          "phase": "follow-through",
+          "joint": 5,
+          "name": "guide shoulder",
+          "direction": "higher",
+          "z": 11.708854967613451
+        },
+        "sentence": "Follow-through: guide shoulder higher than your usual shots"
+      },
+      "release_seconds": 1.633333,
+      "contact_ticks": [
+        45,
+        49
+      ],
+      "anchor_ticks": [
+        52,
+        53
+      ],
+      "release_chain": [
+        {
+          "tick": 45,
+          "time": 1.5,
+          "xy": [
+            778.9742431640625,
+            365.58888244628906
+          ],
+          "hand_distance": 0.32647113022893426
+        },
+        {
+          "tick": 49,
+          "time": 1.633333,
+          "xy": [
+            763.1714172363281,
+            305.33837890625
+          ],
+          "hand_distance": 0.35579803458302744
+        },
+        {
+          "tick": 51,
+          "time": 1.7,
+          "xy": [
+            738.2837219238281,
+            261.0023422241211
+          ],
+          "hand_distance": 0.829094229787234
+        },
+        {
+          "tick": 52,
+          "time": 1.733333,
+          "xy": [
+            724.8183898925781,
+            240.31958770751953
+          ],
+          "hand_distance": 1.135304784576431
+        }
+      ],
+      "reason": "Two observed near-hand detections connect uniquely to the accepted departing ball track."
+    },
+    {
+      "run": "final_cnn",
+      "shot": 2,
+      "event_id": 3,
+      "status": "associated_estimate",
+      "score": 69.72812443144497,
+      "card": {
+        "distance": 25.46615982055664,
+        "relative_distance": 1.1924152200728975,
+        "score": 69.72812443144497,
+        "normalised_distance": 0.9433763846661912,
+        "score_norm": "spread",
+        "score_method": "calibrated",
+        "percentile_score": 14.806600913130097,
+        "phases": {
+          "load": 87.49690444465894,
+          "set": 61.82205747302085,
+          "release": 92.26654614108786,
+          "follow-through": 15.858038440940495
+        },
+        "legs": 39.18127911485102,
+        "top": {
+          "phase": "set",
+          "joint": 1,
+          "name": "head",
+          "direction": "further out",
+          "z": 4.011808610365976
+        },
+        "sentence": "Set: head further out than your usual shots"
+      },
+      "release_seconds": 9.766667,
+      "contact_ticks": [
+        292,
+        293
+      ],
+      "anchor_ticks": [
+        297,
+        299
+      ],
+      "release_chain": [
+        {
+          "tick": 292,
+          "time": 9.733333,
+          "xy": [
+            801.1419372558594,
+            362.6969451904297
+          ],
+          "hand_distance": 0.31392102199687866
+        },
+        {
+          "tick": 293,
+          "time": 9.766667,
+          "xy": [
+            793.4196166992188,
+            348.47474670410156
+          ],
+          "hand_distance": 0.4713151109281088
+        },
+        {
+          "tick": 294,
+          "time": 9.8,
+          "xy": [
+            783.9489135742188,
+            330.23419189453125
+          ],
+          "hand_distance": 0.846409716705076
+        },
+        {
+          "tick": 295,
+          "time": 9.833333,
+          "xy": [
+            776.2947082519531,
+            316.4391784667969
+          ],
+          "hand_distance": 1.1571147114751181
+        },
+        {
+          "tick": 296,
+          "time": 9.866667,
+          "xy": [
+            767.7703552246094,
+            301.6033020019531
+          ],
+          "hand_distance": 1.5663779927919812
+        },
+        {
+          "tick": 297,
+          "time": 9.9,
+          "xy": [
+            760.5617980957031,
+            288.5467834472656
+          ],
+          "hand_distance": 1.9149400071484157
+        }
+      ],
+      "reason": "Two observed near-hand detections connect uniquely to the accepted departing ball track."
+    },
+    {
+      "run": "final_cnn",
+      "shot": 3,
+      "event_id": 5,
+      "status": "unmatched",
+      "score": null,
+      "card": {},
+      "release_seconds": null,
+      "contact_ticks": [],
+      "anchor_ticks": [],
+      "release_chain": [],
+      "reason": "No selected person with usable release evidence."
+    },
+    {
+      "run": "final_gru",
+      "shot": 1,
+      "event_id": 1,
+      "status": "associated_estimate",
+      "score": null,
+      "card": {},
+      "release_seconds": 1.666667,
+      "contact_ticks": [
+        49,
+        50
+      ],
+      "anchor_ticks": [
+        52,
+        53
+      ],
+      "release_chain": [
+        {
+          "tick": 49,
+          "time": 1.633333,
+          "xy": [
+            763.1714172363281,
+            305.33837890625
+          ],
+          "hand_distance": 0.35579803458302744
+        },
+        {
+          "tick": 50,
+          "time": 1.666667,
+          "xy": [
+            752.2345581054688,
+            282.81861877441406
+          ],
+          "hand_distance": 0.47299037659084686
+        },
+        {
+          "tick": 52,
+          "time": 1.733333,
+          "xy": [
+            724.8186950683594,
+            240.31938934326172
+          ],
+          "hand_distance": 1.1352258517097817
+        }
+      ],
+      "reason": "The full 1.0 s before / 0.3 s after release was not recorded."
+    },
+    {
+      "run": "final_gru",
+      "shot": 2,
+      "event_id": 3,
+      "status": "associated_estimate",
+      "score": 58.508823281715,
+      "card": {
+        "distance": 29.902851104736328,
+        "relative_distance": 1.4001567190385231,
+        "score": 58.508823281715,
+        "normalised_distance": 1.107730563428977,
+        "score_norm": "spread",
+        "score_method": "calibrated",
+        "percentile_score": 4.744044501921985,
+        "phases": {
+          "load": 0.03113847929735932,
+          "set": 24.897181821496876,
+          "release": 21.889518459079525,
+          "follow-through": 0.39526673313858235
+        },
+        "legs": 14.894507595938366,
+        "top": {
+          "phase": "set",
+          "joint": 1,
+          "name": "head",
+          "direction": "further out",
+          "z": 12.208979575021079
+        },
+        "sentence": "Set: head further out than your usual shots"
+      },
+      "release_seconds": 9.7,
+      "contact_ticks": [
+        292,
+        293
+      ],
+      "anchor_ticks": [
+        297,
+        298
+      ],
+      "release_chain": [
+        {
+          "tick": 292,
+          "time": 9.733333,
+          "xy": [
+            801.1419372558594,
+            362.6969451904297
+          ],
+          "hand_distance": 0.31392102199687866
+        },
+        {
+          "tick": 293,
+          "time": 9.766667,
+          "xy": [
+            793.4196166992188,
+            348.47474670410156
+          ],
+          "hand_distance": 0.4713151109281088
+        },
+        {
+          "tick": 294,
+          "time": 9.8,
+          "xy": [
+            783.9489135742188,
+            330.23419189453125
+          ],
+          "hand_distance": 0.846409716705076
+        },
+        {
+          "tick": 296,
+          "time": 9.866667,
+          "xy": [
+            767.7703552246094,
+            301.6033020019531
+          ],
+          "hand_distance": 1.5663779927919812
+        },
+        {
+          "tick": 297,
+          "time": 9.9,
+          "xy": [
+            760.5617980957031,
+            288.5467834472656
+          ],
+          "hand_distance": 1.9149400071484157
+        }
+      ],
+      "reason": "Two observed near-hand detections connect uniquely to the accepted departing ball track."
+    },
+    {
+      "run": "final_gru",
+      "shot": 3,
+      "event_id": 5,
+      "status": "unmatched",
+      "score": null,
+      "card": {},
+      "release_seconds": null,
+      "contact_ticks": [],
+      "anchor_ticks": [],
+      "release_chain": [],
+      "reason": "No selected person with usable release evidence."
+    },
+    {
+      "run": "final_gru_checked",
+      "shot": 1,
+      "event_id": 1,
+      "status": "associated_estimate",
+      "score": 54.09444950437634,
+      "card": {
+        "distance": 31.712831497192383,
+        "relative_distance": 1.484906370466374,
+        "score": 54.09444950437634,
+        "normalised_distance": 1.1747800428551436,
+        "score_norm": "spread",
+        "score_method": "calibrated",
+        "percentile_score": 1.3696714823127287,
+        "phases": {
+          "load": 3.112751314010202,
+          "set": 43.37016151119222,
+          "release": 14.524297457717466,
+          "follow-through": 1.2851016489364704
+        },
+        "legs": 20.246649296128695,
+        "top": {
+          "phase": "set",
+          "joint": 1,
+          "name": "head",
+          "direction": "closer in",
+          "z": 6.859481769931247
+        },
+        "sentence": "Set: head closer in than your usual shots"
+      },
+      "release_seconds": 1.666667,
+      "contact_ticks": [
+        45,
+        50
+      ],
+      "anchor_ticks": [
+        52,
+        53
+      ],
+      "release_chain": [
+        {
+          "tick": 45,
+          "time": 1.5,
+          "xy": [
+            778.9742431640625,
+            365.58888244628906
+          ],
+          "hand_distance": 0.32647113022893426
+        },
+        {
+          "tick": 50,
+          "time": 1.666667,
+          "xy": [
+            752.2345581054688,
+            282.8185272216797
+          ],
+          "hand_distance": 0.47291985773334816
+        },
+        {
+          "tick": 51,
+          "time": 1.7,
+          "xy": [
+            738.2837219238281,
+            261.0023422241211
+          ],
+          "hand_distance": 0.829094229787234
+        },
+        {
+          "tick": 52,
+          "time": 1.733333,
+          "xy": [
+            724.8183898925781,
+            240.31958770751953
+          ],
+          "hand_distance": 1.135304784576431
+        }
+      ],
+      "reason": "Two observed near-hand detections connect uniquely to the accepted departing ball track."
+    },
+    {
+      "run": "final_gru_checked",
+      "shot": 2,
+      "event_id": 3,
+      "status": "associated_estimate",
+      "score": 68.16041713925995,
+      "card": {
+        "distance": 26.08392333984375,
+        "relative_distance": 1.2213410820008166,
+        "score": 68.16041713925995,
+        "normalised_distance": 0.9662610095766697,
+        "score_norm": "spread",
+        "score_method": "calibrated",
+        "percentile_score": 12.571623796586351,
+        "phases": {
+          "load": 3.0459301956085207,
+          "set": 24.418753070577196,
+          "release": 71.12270032504598,
+          "follow-through": 0.18019378303386127
+        },
+        "legs": 27.198345235985133,
+        "top": {
+          "phase": "set",
+          "joint": 4,
+          "name": "head",
+          "direction": "lower",
+          "z": 6.934367796841497
+        },
+        "sentence": "Set: head lower than your usual shots"
+      },
+      "release_seconds": 9.833333,
+      "contact_ticks": [
+        291,
+        292
+      ],
+      "anchor_ticks": [
+        295,
+        296
+      ],
+      "release_chain": [
+        {
+          "tick": 291,
+          "time": 9.7,
+          "xy": [
+            806.7640380859375,
+            392.0286560058594
+          ],
+          "hand_distance": 0.2998890339727243
+        },
+        {
+          "tick": 292,
+          "time": 9.733333,
+          "xy": [
+            801.1419372558594,
+            362.6969451904297
+          ],
+          "hand_distance": 0.31392102199687866
+        },
+        {
+          "tick": 294,
+          "time": 9.8,
+          "xy": [
+            783.9489135742188,
+            330.23419189453125
+          ],
+          "hand_distance": 0.846409716705076
+        },
+        {
+          "tick": 295,
+          "time": 9.833333,
+          "xy": [
+            776.2947082519531,
+            316.4391784667969
+          ],
+          "hand_distance": 1.1571147114751181
+        }
+      ],
+      "reason": "Two observed near-hand detections connect uniquely to the accepted departing ball track."
+    },
+    {
+      "run": "final_gru_checked",
+      "shot": 3,
+      "event_id": 5,
+      "status": "unmatched",
+      "score": null,
+      "card": {},
+      "release_seconds": null,
+      "contact_ticks": [],
+      "anchor_ticks": [],
+      "release_chain": [],
+      "reason": "No selected person with usable release evidence."
+    },
+    {
+      "run": "wrong_player",
+      "shot": 1,
+      "event_id": 1,
+      "status": "unmatched",
+      "score": null,
+      "card": {},
+      "release_seconds": null,
+      "contact_ticks": [],
+      "anchor_ticks": [],
+      "release_chain": [],
+      "reason": "No selected person with usable release evidence."
+    },
+    {
+      "run": "wrong_player",
+      "shot": 2,
+      "event_id": 3,
+      "status": "unmatched",
+      "score": null,
+      "card": {},
+      "release_seconds": null,
+      "contact_ticks": [],
+      "anchor_ticks": [],
+      "release_chain": [],
+      "reason": "No selected person with usable release evidence."
+    }
+  ],
+  "shooting_parity": [
+    {
+      "model": "gru",
+      "frames": 528,
+      "all_snapshots_identical": true,
+      "counts": {
+        "made": 0,
+        "missed": 2,
+        "unknown": 1
+      },
+      "pending_after_stop": 0
+    },
+    {
+      "model": "cnn",
+      "frames": 528,
+      "all_snapshots_identical": true,
+      "counts": {
+        "made": 0,
+        "missed": 2,
+        "unknown": 1
+      },
+      "pending_after_stop": 0
+    }
+  ],
+  "protected_files": 32,
+  "protected_unchanged": true,
+  "matcher_sha256": "46c483e1b14484cdee8553947d1548757700bd312ca5e644046bf62efca24ef3",
+  "frame_buffer_sha256": "9c102bf8fce448fc38dadce8b9377ebee00b62628d9bde61fad9a18fc49bfa56",
+  "limits": "Same 20-second development sample, explicit single selection; not independent accuracy. Windows RTX 4070 Ti SUPER. Mac/iPhone and miniature hoop still require rehearsal. Browser scheduling changes observed frames; shooting parity applies to identical cached detections, not different live runs."
+}

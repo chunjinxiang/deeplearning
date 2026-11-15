@@ -43,6 +43,7 @@ def make_server(models, port=8765, device="cpu"):
 
         def do_GET(self):
             files = {"/":("index.html","text/html; charset=utf-8"), "/camera.js":("camera.js","text/javascript"),
+                     "/frame-buffer.js":("frame-buffer.js","text/javascript"),
                      "/session.js":("session.js","text/javascript"),
                      "/sample.mp4":("assets/sample.mp4","video/mp4")}
             if self.path not in files:
