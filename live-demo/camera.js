@@ -187,6 +187,10 @@ window.CourtVisionLive = {
     if(sampleSource){if(value)video.pause();else await video.play();}
     if(value)await transport.waitForFrame();
   },
+  async selectRegions(body){
+    if(!transport || stopping)throw Error('Start the feed first.');
+    return transport.selectRegions(body);
+  },
   async calibrateCourt(body){
     if(!transport || stopping)throw Error('Start the feed first.');
     return transport.calibrateCourt(body);

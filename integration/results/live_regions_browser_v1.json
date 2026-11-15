@@ -1,0 +1,22 @@
+{
+  "platform": "Windows CUDA browser, bundled practice sample at 1x",
+  "runs": [
+    {
+      "model": "GRU",
+      "made": 0,
+      "missed": 2,
+      "unknown": 1,
+      "pending": 0
+    },
+    {
+      "model": "CNN",
+      "made": 0,
+      "missed": 2,
+      "unknown": 1,
+      "pending": 0
+    }
+  ],
+  "cancelled_setup_attempts": 0,
+  "console_errors": 0,
+  "mac_miniature_accuracy_not_tested": true
+}

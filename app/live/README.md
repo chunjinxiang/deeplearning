@@ -21,7 +21,7 @@ Starting a session resets its history and totals. Recorded review stays unchange
 
 ## MacBook Pro M4 portable package
 
-Extract **CourtVision-dashboard-live-court-Mac-v1.1.zip**. In a native Mac Terminal, `cd`
+Extract **CourtVision-dashboard-live-regions-Mac-v1.zip**. In a native Mac Terminal, `cd`
 into the extracted **CourtVision-dashboard** folder, then run:
 
 ```bash
@@ -173,3 +173,24 @@ bash start-dashboard-mac.sh
 ```
 
 Version v1.1 packages shell scripts with LF endings, and the manifest hashes those exact packaged bytes. Git also keeps `.sh` checkouts in LF format. Model files are unchanged.
+
+
+## Select the active basket and shooting area
+
+For the room demo, position and fix the camera first, keep court mapping off, and tick **Select active basket and shooting area next session** before Start. This is optional; leaving it unchecked preserves the original full-image path. The first image pauses before any shooting detections or histories are processed. Do not shoot during setup.
+
+1. Click two opposite corners around the active rim and net with a small margin. Exclude support poles and other hoops. The orange rectangle selects eligible YOLO hoop boxes; it is not used as a fabricated hoop detection.
+2. Click two opposite corners around the larger shooting area. Include release, the entire arc, the basket and the ending below/beside it, with margin for misses. The cyan rectangle must contain the orange rectangle.
+3. Review both outlines, redraw if necessary, then **Confirm regions and resume**. Numeric fields under **Edit rectangle coordinates** are available for precise adjustments.
+4. Shoot only after the feed resumes. The region status reports how many ball, hoop and player detections were filtered from the latest frame.
+5. **Stop** and restart to change selections, camera position/zoom, orientation or basket location. Selections never carry into another session. **Cancel setup and stop** ends an unconfirmed setup with zero attempts.
+
+The filter runs after the same frozen detector and before both shooting trackers and classifier sampling. Eligible balls must have their centre and at least half their box inside the shooting area. Player boxes with no overlap are excluded from the shooting input. Among eligible hoop boxes centred within the basket rectangle, one actual box is retained by best overlap, with confidence as a tie-breaker. No pixels are cropped or resized differently, no coordinates are moved, no outcome is forced, and all classifier/sampler/weight files stay unchanged. Pose detection remains independent; keep skeleton preview off for the initial shooting-only rehearsal.
+
+**Limitations:** false balls inside the shooting area, including the nearby door handle in the user's room recording, can still pass. Too small an area can discard real shot evidence and increase unknowns; too large an area admits more distractions. Moving the camera without changing image dimensions cannot automatically invalidate these selections. Keep it fixed and restart after moving it. The miniature hoop's appearance and scale still need an actual rehearsal.
+
+### Verification
+
+Notebook cells **51–53**, code cell **52**, preserve the room-recording diagnosis, selection screenshot, filtering counts and before/after model table. In 545 cached practice frames, selection excluded 20 ball, 1 hoop and 547 player detection instances; these are region exclusions, not verified false positives. Both frozen CNN and GRU retained exactly the same events at every update and Stop. Separately, 1,635 deliberately injected outside-area distractors were rejected; this is a synthetic boundary test, not an accuracy score. Actual browser runs of each model finished with two missed predictions, one unknown ending, and zero pending proposals. Cancel/setup, bad/stale selections, locking, orientation changes, token isolation and session reset are tested.
+
+The user's MOV is a screen recording with overlays, not the raw camera stream; we did not treat re-running a detector on those overlays as valid model evaluation. The next check is a fresh miniature-hoop session on the Mac/iPhone.

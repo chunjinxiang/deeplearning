@@ -64,14 +64,15 @@ def install_live_routes(api, service=None):
                 try:ids=json.loads(body)
                 except ValueError:raise LiveError(400,'Invalid reference selection.')
                 result=await run_in_threadpool(service.save_reference_profile,request.headers.get('x-session'),ids)
-            elif action == 'court':
+            elif action in {'court','regions'}:
                 body=bytearray()
                 async for chunk in request.stream():
                     body.extend(chunk)
                     if len(body)>4096:raise LiveError(413,'Calibration request too large.')
                 try:options=json.loads(body)
                 except ValueError:raise LiveError(400,'Invalid calibration request.')
-                result=await run_in_threadpool(service.calibrate_court,request.headers.get('x-session'),options)
+                handler=service.calibrate_court if action=='court' else service.select_regions
+                result=await run_in_threadpool(handler,request.headers.get('x-session'),options)
             elif action == 'shooter':
                 try:
                     frame_id=int(request.headers.get('x-pose-frame',''))

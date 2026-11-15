@@ -9,6 +9,7 @@ import courtvision  # Keep the shared root package available before the portable
 from .form import ReferenceStore, FrozenFormRuntime, LiveFormFeedback
 from .pose import FrozenPoseDetector, SelectedPersonPreview
 from .court import LiveCourt
+from .regions import ShootingRegions
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL_LABELS = {'gru':'Combined GRU', 'cnn':'Trajectory 1D CNN'}
@@ -37,7 +38,7 @@ class DashboardLiveService:
         self.reference_store=reference_store or ReferenceStore()
         self.form_runtime=None
         self.feedback=LiveFormFeedback()
-        self.court=LiveCourt();self.court_association=LiveFormFeedback()
+        self.court=LiveCourt();self.court_association=LiveFormFeedback();self.regions=ShootingRegions()
 
     def _load(self):
         os.environ.setdefault('PYTORCH_ENABLE_MPS_FALLBACK','1')
@@ -60,6 +61,8 @@ class DashboardLiveService:
         options=form_options or {}
         if not isinstance(options,dict) or type(options.get('enabled',False)) is not bool:raise LiveError(400,'Invalid feedback options.')
         enabled=options.get('enabled',False);profile=references=None
+        region_enabled=options.get('regions_enabled',False)
+        if type(region_enabled) is not bool:raise LiveError(400,'Invalid shooting region option.')
         court_enabled=options.get('court_enabled',False)
         if type(court_enabled) is not bool:raise LiveError(400,'Invalid court mapping option.')
         name=options.get('name','Selected player');hand=options.get('hand','right');source=options.get('source','camera')
@@ -102,12 +105,13 @@ class DashboardLiveService:
                 except Exception as error:form_error='Frozen form feedback unavailable: '+str(error)
             try:self.feedback=LiveFormFeedback(enabled,name,hand,self.form_runtime,profile,references,form_error,self.token)
             except Exception as error:self.feedback=LiveFormFeedback(enabled,name,hand,error='Reference scoring unavailable: '+str(error),session_id=self.token)
+            self.regions=ShootingRegions(region_enabled)
             self.court=LiveCourt(court_enabled)
             self.court_association=LiveFormFeedback(enabled=court_enabled and not enabled,hand=hand if enabled else options.get('court_hand','right'))
             self.model_name = model_name
             self.session = self.shape = self.final = None
             self.closed = False
-            return dict(token=self.token,device=self.device,model=model_name,model_label=MODEL_LABELS[model_name],pose=self.pose.snapshot(),feedback=self.feedback.snapshot([]),court=self.court.snapshot([],[]))
+            return dict(token=self.token,device=self.device,model=model_name,model_label=MODEL_LABELS[model_name],pose=self.pose.snapshot(),feedback=self.feedback.snapshot([]),court=self.court.snapshot([],[]),regions=self.regions.snapshot())
 
     def _authenticate(self, token):
         if not token or token != self.token:
@@ -132,22 +136,35 @@ class DashboardLiveService:
                     self.shape = image.shape
                 if image.shape != self.shape:
                     raise ValueError('Camera orientation changed. Stop and restart.')
+                self.regions.observe(image)
+                if self.regions.pending:
+                    # Preview is not a shooting frame: no detector/tracker/pose histories advance.
+                    view=self.session.snapshot();view['status']='Setup paused — mark both regions before shooting.'
+                    return {**view,'pose':self.pose.snapshot(),'feedback':self._feedback_view(view),
+                            'court':self.court.snapshot([],[]),'regions':self.regions.snapshot()}
                 detections=[]
-                if self.court.enabled:
+                if self.court.enabled or self.regions.enabled:
                     detections=self.models.detector.predict(image)
-                    view=self.session.update_detections(detections,seconds)
+                    view=self.session.update_detections(self.regions.filter(detections),seconds)
                 else:view=self.session.update(image,seconds)
                 pose=self.pose.update(image,seconds,view['boxes'])
                 self.feedback.record(seconds,self.pose,view['boxes'])
                 self.court_association.record(seconds,self.pose,view['boxes'])
                 self.court.record(image,seconds,self.pose,detections)
                 feedback=self._feedback_view(view)
-                return {**view,'pose':pose,'feedback':feedback,'court':self._court_view(view,feedback)}
+                return {**view,'pose':pose,'feedback':feedback,'court':self._court_view(view,feedback),'regions':self.regions.snapshot()}
             except (ValueError,TypeError) as error:
                 raise LiveError(400,str(error)) from error
             except Exception as error:
                 print(f'Live inference failed: {error}',flush=True)
                 raise LiveError(500,'Inference failed. Check Terminal; try --device cpu for an accelerator error.') from error
+
+    def select_regions(self,token,body):
+        with self.lock:
+            self._authenticate(token)
+            if self.closed:raise LiveError(409,'Start a session before selecting regions.')
+            try:return self.regions.configure(body)
+            except ValueError as error:raise LiveError(400,str(error)) from error
 
     def select_shooter(self, token, frame_id, person):
         with self.lock:
@@ -196,7 +213,7 @@ class DashboardLiveService:
                 session = self.session or self.session_factory(self.models,1280,self.model_name)
                 view=session.finish()
                 feedback=self._feedback_view(view)
-                self.final = {**view,'pose':self.pose.snapshot(closed=True),'feedback':feedback,'court':self._court_view(view,feedback)}
+                self.final = {**view,'pose':self.pose.snapshot(closed=True),'feedback':feedback,'court':self._court_view(view,feedback),'regions':self.regions.snapshot()}
                 self.closed = True
             return self.final
 

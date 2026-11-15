@@ -14,9 +14,9 @@ def package_bytes(path):
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--output',type=Path,default=ROOT/'live-demo/CourtVision-dashboard-live-court-Mac-v1.1.zip')
+    parser.add_argument('--output',type=Path,default=ROOT/'live-demo/CourtVision-dashboard-live-regions-Mac-v1.zip')
     args=parser.parse_args()
-    names=['app/__init__.py','app/main.py','app/live/__init__.py','app/live/service.py','app/live/routes.py','app/live/pose.py','app/live/court.py','app/live/sample_court.json','app/live/matching.py','app/live/form.py','app/live/form_assets.json','app/pose/__init__.py','app/pose/engine.py',
+    names=['app/__init__.py','app/main.py','app/live/__init__.py','app/live/service.py','app/live/routes.py','app/live/pose.py','app/live/court.py','app/live/regions.py','app/live/sample_court.json','app/live/matching.py','app/live/form.py','app/live/form_assets.json','app/pose/__init__.py','app/pose/engine.py',
            'app/recorded/__init__.py','app/recorded/server.py','app/recorded/data.py','app/recorded/pose_overlay.py',
            'live-demo/engine.py','live-demo/frame-buffer.js','live-demo/camera.js','live-demo/session.js','live-demo/requirements.txt',
            'requirements-live-dashboard.txt','start-dashboard-mac.sh','app/live/README.md','.cache/models/yolo11m-pose.pt']

@@ -1,0 +1,128 @@
+{
+  "frames": 545,
+  "basket": [
+    410,
+    230,
+    505,
+    320
+  ],
+  "shooting": [
+    100,
+    80,
+    950,
+    700
+  ],
+  "actual_rejected": {
+    "ball": 20,
+    "hoop": 1,
+    "player": 547
+  },
+  "synthetic_rejected": 1635,
+  "synthetic_filtered_stream_identical": true,
+  "full_frame_changed_frames": 1,
+  "comparisons": [
+    {
+      "model": "gru",
+      "baseline": {
+        "made": 0,
+        "missed": 2,
+        "unknown": 1
+      },
+      "selected": {
+        "made": 0,
+        "missed": 2,
+        "unknown": 1
+      },
+      "same_events_all_frames": true,
+      "pending_after_stop": 0,
+      "selected_events": [
+        {
+          "id": 1,
+          "start_seconds": 1.1666666666666667,
+          "end_seconds": 4.666666666666667,
+          "source": "primary",
+          "terminal": false,
+          "ending_complete": true,
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 29
+        },
+        {
+          "id": 3,
+          "start_seconds": 9.333333333333334,
+          "end_seconds": 12.833333333333334,
+          "source": "primary",
+          "terminal": false,
+          "ending_complete": true,
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 28
+        },
+        {
+          "id": 5,
+          "start_seconds": 19.333333333333332,
+          "end_seconds": 19.966666666666665,
+          "source": "primary",
+          "terminal": true,
+          "ending_complete": false,
+          "predicted": "unknown",
+          "reason": "incomplete_recording_end",
+          "observed": 7
+        }
+      ]
+    },
+    {
+      "model": "cnn",
+      "baseline": {
+        "made": 0,
+        "missed": 2,
+        "unknown": 1
+      },
+      "selected": {
+        "made": 0,
+        "missed": 2,
+        "unknown": 1
+      },
+      "same_events_all_frames": true,
+      "pending_after_stop": 0,
+      "selected_events": [
+        {
+          "id": 1,
+          "start_seconds": 1.1666666666666667,
+          "end_seconds": 4.666666666666667,
+          "source": "primary",
+          "terminal": false,
+          "ending_complete": true,
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 29
+        },
+        {
+          "id": 3,
+          "start_seconds": 9.333333333333334,
+          "end_seconds": 12.833333333333334,
+          "source": "primary",
+          "terminal": false,
+          "ending_complete": true,
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 28
+        },
+        {
+          "id": 5,
+          "start_seconds": 19.333333333333332,
+          "end_seconds": 19.966666666666665,
+          "source": "primary",
+          "terminal": true,
+          "ending_complete": false,
+          "predicted": "unknown",
+          "reason": "incomplete_recording_end",
+          "observed": 7
+        }
+      ]
+    }
+  ],
+  "protected_files": 32,
+  "protected_unchanged": true,
+  "limits": "Retained detections from the practice sample, not independent miniature-hoop accuracy. Synthetic distractors are deliberately outside the selected area. False detections inside it remain possible; no new outcome labels or retraining."
+}

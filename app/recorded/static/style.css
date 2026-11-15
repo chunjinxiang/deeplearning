@@ -1019,3 +1019,5 @@ body[data-page=court] #timeline-history { max-height: 110px; }
 #live-court-map { width:100%; }
 #live-court-pixels input { width:100%; background:var(--bg); color:var(--text); border:1px solid var(--border); padding:8px; }
 @media(max-width:700px){.live-court-grid { grid-template-columns:1fr; }}
+
+#live-regions-canvas{width:100%;height:auto;display:block;cursor:crosshair;border:1px solid #56606b;border-radius:8px;touch-action:manipulation}.region-pixel-inputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.region-pixel-inputs input{width:100%;box-sizing:border-box}.live-regions-settings .controls{flex-wrap:wrap}@media(max-width:700px){.region-pixel-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}}

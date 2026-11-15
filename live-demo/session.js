@@ -25,6 +25,13 @@
         return post('/shooter',{headers:{'X-Session':token,'X-Pose-Frame':String(frame),
           'X-Person':person===null?'clear':String(person)}});
       },
+      async selectRegions(body) {
+        if(pending)await pending;
+        if(!token || closed || closing)throw Error('Session is finishing');
+        const request=post('/regions',{headers:{'X-Session':token,'Content-Type':'application/json'},body:JSON.stringify(body)});
+        pending=request;
+        try{return await request;}finally{if(pending===request)pending=null;}
+      },
       async calibrateCourt(body) {
         if(pending)await pending;
         if(!token || closed || closing)throw Error('Session is finishing');

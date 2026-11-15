@@ -72,6 +72,19 @@
 <p id="live-status" class="notice" role="status">Choose a model, then try the sample or connect your camera.</p>
 <div class="controls live-controls"><button id="live-connect">Find cameras</button><label for="live-camera">Camera<select id="live-camera" aria-label="Live camera"><option value="">Choose camera</option></select></label><button id="live-start" class="primary">Start camera</button><label for="live-sample-rate">Sample speed<select id="live-sample-rate"><option value="1">1× real time</option><option value="0.5">0.5× inspect pose</option></select></label><button id="live-sample">Play practice sample</button><button id="live-stop" disabled>Stop</button></div>
 <div class="live-source-row"><figure id="live-source" hidden><video id="live-feed" muted playsinline aria-label="Camera source preview"></video><figcaption id="live-source-label" class="small">Source preview</figcaption></figure><div><p id="live-speed" class="small">Keep the camera fixed and one basket in view. Processing runs on this laptop.</p><p id="live-pending" class="small">0 pending proposals</p></div></div>
+<hr><div class="live-regions-settings">
+<p class="eyebrow">BASKET &amp; SHOOTING AREA</p>
+<label><input type="checkbox" id="live-regions-enabled"> Select active basket and shooting area next session</label>
+<p class="small">Recommended for the room demo. Position the camera before Start. The feed pauses for two rectangles; shooting begins only after confirmation. Include the entire ball path. False objects inside the area can still be detected.</p>
+<p class="notice" id="live-regions-status" aria-live="polite">Using the full camera image.</p>
+<div id="live-regions-editor" hidden>
+<p id="live-regions-step" class="notice"></p>
+<canvas id="live-regions-canvas" width="1280" height="720" aria-label="Select basket and shooting area on paused camera image"></canvas>
+<div class="controls"><button id="live-regions-basket">Redraw basket</button><button id="live-regions-shooting">Redraw shooting area</button><button id="live-regions-reset">Reset rectangles</button></div>
+<details><summary>Edit rectangle coordinates</summary><div class="region-pixel-inputs"><label>Basket left<input type="number" step="1" id="live-regions-basket-0" aria-label="Basket left"></label><label>Basket top<input type="number" step="1" id="live-regions-basket-1" aria-label="Basket top"></label><label>Basket right<input type="number" step="1" id="live-regions-basket-2" aria-label="Basket right"></label><label>Basket bottom<input type="number" step="1" id="live-regions-basket-3" aria-label="Basket bottom"></label><label>Shooting left<input type="number" step="1" id="live-regions-shooting-0" aria-label="Shooting left"></label><label>Shooting top<input type="number" step="1" id="live-regions-shooting-1" aria-label="Shooting top"></label><label>Shooting right<input type="number" step="1" id="live-regions-shooting-2" aria-label="Shooting right"></label><label>Shooting bottom<input type="number" step="1" id="live-regions-shooting-3" aria-label="Shooting bottom"></label></div></details>
+<div class="controls"><button id="live-regions-confirm" class="primary" disabled>Confirm regions and resume</button><button id="live-regions-cancel">Cancel setup and stop</button></div>
+<p class="small">Selections are locked for this session. Stop and restart if you move the camera, change zoom or reposition the hoop. This selects detection regions, not court coordinates.</p>
+</div></div>
 <hr><div class="live-pose-panel">
 <p class="eyebrow">SHOOTER &amp; SKELETON</p>
 <label><input type="checkbox" id="live-pose-enabled"> Enable skeleton preview next session</label>
@@ -132,5 +145,5 @@
 <footer><span>COURTVISION <span class="accent">/</span> SHOOTING · FORM · LOCATION</span><span id="footer-context">Recorded review · predictions are not ground truth</span></footer>
 </main>
 <script src="/static/timeline.js" defer></script><script src="/static/court.js" defer></script><script src="/static/court_analytics.js" defer></script><script src="/static/pose.js" defer></script><script src="/static/app.js" defer></script>
-<script src="/live-assets/frame-buffer.js" defer></script><script src="/live-assets/session.js" defer></script><script src="/static/live-pose.js" defer></script><script src="/static/live-form.js" defer></script><script src="/static/live-court.js" defer></script><script src="/static/dashboard-live.js" defer></script><script src="/live-assets/camera.js" defer></script>
+<script src="/live-assets/frame-buffer.js" defer></script><script src="/live-assets/session.js" defer></script><script src="/static/live-pose.js" defer></script><script src="/static/live-form.js" defer></script><script src="/static/live-court.js" defer></script><script src="/static/live-regions.js" defer></script><script src="/static/dashboard-live.js" defer></script><script src="/live-assets/camera.js" defer></script>
 </body></html>
