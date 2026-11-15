@@ -81,12 +81,17 @@
 <div id="live-pose-people" class="pose-person-choices" aria-label="Choose the shooter" hidden></div>
 <p class="small">Select the same player as the form profile, before they shoot. If tracking is lost, select them again. Uncertain shot matches receive no pose score.</p>
 </div>
+<hr><div class="live-court-settings">
+<p class="eyebrow">ROOM OR COURT</p><label><input type="checkbox" id="live-court-enabled"> Enable court mapping next session (real court only)</label>
+<p class="small">Leave this off for the miniature hoop in a room. Shooting and pose feedback still work; no court markings or calibration are needed.</p>
+<label id="live-court-hand-label" hidden>Shooting hand for location matching<select id="live-court-hand"><option value="">Choose hand</option><option value="right">Right</option><option value="left">Left</option></select></label>
+<p class="small" id="live-court-mode">Room demo · court mapping off</p></div>
 <hr><div class="live-form-panel">
 <p class="eyebrow">LIVE FORM CONSISTENCY</p>
 <label><input type="checkbox" id="live-form-enabled"> Match shots and enable pose feedback next session</label>
 <div class="court-selects"><label>Reference profile<select id="live-form-profile"><option value="">New reference profile</option></select></label><label>Player name<input id="live-form-name" maxlength="60" placeholder="Who is shooting?"></label><label>Shooting hand<select id="live-form-hand"><option value="">Choose hand</option><option value="right">Right</option><option value="left">Left</option></select></label></div>
 <p class="small">New profile: record at least 5 usable shots, then Stop and choose your reference attempts. Later sessions compare with those shots. Use the sample-only navy profile with the practice sample.</p>
-<p class="notice">Consistency means similarity to your reference motion, not correct technique or scoring probability. Feedback adds processing; sparse or obscured actions may receive no score. For inspection, try the sample at 0.5×; this does not demonstrate real-time camera performance. Live court mapping is not connected.</p>
+<p class="notice">Consistency means similarity to your reference motion, not correct technique or scoring probability. Feedback adds processing; sparse or obscured actions may receive no score. For inspection, try the sample at 0.5×; this does not demonstrate real-time camera performance. Court mapping is optional and off by default for room demonstrations.</p>
 </div>
 </section>
 <aside class="panel live-insight-panel" aria-label="Live model and latest prediction">
@@ -99,6 +104,18 @@
 <hr><p class="eyebrow">WHAT THIS SESSION SHOWS</p><p class="small">YOLO11 ball, hoop and player detections; orange original track and cyan recovery track; learned made/missed outcomes.</p>
 <p class="notice">Optional live pose feedback appears below for matched shots. The Pose consultant and Court map pages still review saved footage.</p>
 </aside></div>
+<section id="live-court-panel" class="panel live-history-panel" aria-label="Live court mapping" hidden>
+<p class="eyebrow">OPTIONAL COURT ANALYSIS</p><h2>Live shot locations</h2><p id="live-court-status" class="notice" role="status">Court mapping off — room demo ready.</p>
+<div class="controls"><button id="live-court-calibrate" disabled>Calibrate / recalibrate court</button></div>
+<div id="live-court-editor" hidden>
+<p class="small">Pause before shooting. Mark the four <strong>visible paint corners</strong> in order: A at the basket baseline → B along that side to the free-throw line → C across the free-throw line → D back to the other baseline corner. These are not the three-point line. Do not guess hidden corners.</p>
+<canvas id="live-court-canvas" width="1280" height="720" aria-label="Paused court calibration image"></canvas>
+<p id="live-court-step" class="small"></p>
+<details><summary>Fine-tune corner pixels</summary><div id="live-court-pixels" class="court-selects"></div></details>
+<div class="controls"><button id="live-court-sample" hidden>Load sample corner draft</button><button id="live-court-undo">Undo corner</button><button id="live-court-preview">Preview corners</button><button id="live-court-confirm" disabled>Confirm visible paint corners</button><button id="live-court-cancel">Cancel and resume</button></div>
+</div>
+<div class="live-court-grid"><svg id="live-court-map" role="img" aria-label="Live half-court shot map"></svg><div><p id="live-court-coverage" class="small"></p><div class="live-table-wrap"><table class="region-table"><thead><tr><th>Shot</th><th>Prediction</th><th>Location evidence</th></tr></thead><tbody id="live-court-rows"></tbody></table></div></div></div>
+<p class="small">Green: predicted made · Red: predicted missed · Orange: unknown. Locations are ground-contact estimates relative to the paint. The surrounding half-court is illustrative, not measured distance or two/three-point classification. Unmapped attempts remain in shooting totals.</p></section>
 <section class="panel live-history-panel" aria-label="Live shot results">
 <div class="panel-heading"><div><p class="eyebrow">THIS SESSION</p><h2>Shot results</h2></div><span class="tag">Updates with each accepted attempt</span></div>
 <p id="live-empty-history" class="small">No attempts detected yet.</p><div class="live-table-wrap"><table class="region-table"><thead><tr><th>Shot</th><th>Time</th><th>Prediction</th><th>Evidence</th><th>Tracking</th></tr></thead><tbody id="live-shots"></tbody></table></div>
@@ -115,5 +132,5 @@
 <footer><span>COURTVISION <span class="accent">/</span> SHOOTING · FORM · LOCATION</span><span id="footer-context">Recorded review · predictions are not ground truth</span></footer>
 </main>
 <script src="/static/timeline.js" defer></script><script src="/static/court.js" defer></script><script src="/static/court_analytics.js" defer></script><script src="/static/pose.js" defer></script><script src="/static/app.js" defer></script>
-<script src="/live-assets/frame-buffer.js" defer></script><script src="/live-assets/session.js" defer></script><script src="/static/live-pose.js" defer></script><script src="/static/live-form.js" defer></script><script src="/static/dashboard-live.js" defer></script><script src="/live-assets/camera.js" defer></script>
+<script src="/live-assets/frame-buffer.js" defer></script><script src="/live-assets/session.js" defer></script><script src="/static/live-pose.js" defer></script><script src="/static/live-form.js" defer></script><script src="/static/live-court.js" defer></script><script src="/static/dashboard-live.js" defer></script><script src="/live-assets/camera.js" defer></script>
 </body></html>

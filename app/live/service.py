@@ -8,6 +8,7 @@ import threading
 import courtvision  # Keep the shared root package available before the portable shooting engine loads.
 from .form import ReferenceStore, FrozenFormRuntime, LiveFormFeedback
 from .pose import FrozenPoseDetector, SelectedPersonPreview
+from .court import LiveCourt
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL_LABELS = {'gru':'Combined GRU', 'cnn':'Trajectory 1D CNN'}
@@ -36,6 +37,7 @@ class DashboardLiveService:
         self.reference_store=reference_store or ReferenceStore()
         self.form_runtime=None
         self.feedback=LiveFormFeedback()
+        self.court=LiveCourt();self.court_association=LiveFormFeedback()
 
     def _load(self):
         os.environ.setdefault('PYTORCH_ENABLE_MPS_FALLBACK','1')
@@ -58,6 +60,8 @@ class DashboardLiveService:
         options=form_options or {}
         if not isinstance(options,dict) or type(options.get('enabled',False)) is not bool:raise LiveError(400,'Invalid feedback options.')
         enabled=options.get('enabled',False);profile=references=None
+        court_enabled=options.get('court_enabled',False)
+        if type(court_enabled) is not bool:raise LiveError(400,'Invalid court mapping option.')
         name=options.get('name','Selected player');hand=options.get('hand','right');source=options.get('source','camera')
         try:
             if enabled:
@@ -68,7 +72,8 @@ class DashboardLiveService:
                 elif hand not in ['left','right'] or not isinstance(name,str) or not 1<=len(name.strip())<=60:
                     raise ValueError('Enter the player name and shooting hand before enrolment.')
         except (ValueError,OSError,KeyError) as error:raise LiveError(400,str(error)) from error
-        pose_enabled=pose_enabled or enabled
+        if court_enabled and not enabled and options.get('court_hand') not in ['left','right']:raise LiveError(400,'Choose the shooter hand for court matching.')
+        pose_enabled=pose_enabled or enabled or court_enabled
         with self.lock:
             if self.models is None:
                 try:
@@ -84,7 +89,7 @@ class DashboardLiveService:
                 except Exception as error:pose_error=str(error)
             if pose_enabled and self.pose_detector is not None and hasattr(self.pose_detector,'imgsz'):
                 import numpy as np
-                wanted=1280 if enabled else 640
+                wanted=1280 if enabled or court_enabled else 640
                 if self.pose_detector.imgsz!=wanted:
                     self.pose_detector.imgsz=wanted
                     try:self.pose_detector.predict(np.zeros((720,1280,3),dtype=np.uint8))
@@ -97,10 +102,12 @@ class DashboardLiveService:
                 except Exception as error:form_error='Frozen form feedback unavailable: '+str(error)
             try:self.feedback=LiveFormFeedback(enabled,name,hand,self.form_runtime,profile,references,form_error,self.token)
             except Exception as error:self.feedback=LiveFormFeedback(enabled,name,hand,error='Reference scoring unavailable: '+str(error),session_id=self.token)
+            self.court=LiveCourt(court_enabled)
+            self.court_association=LiveFormFeedback(enabled=court_enabled and not enabled,hand=hand if enabled else options.get('court_hand','right'))
             self.model_name = model_name
             self.session = self.shape = self.final = None
             self.closed = False
-            return dict(token=self.token,device=self.device,model=model_name,model_label=MODEL_LABELS[model_name],pose=self.pose.snapshot(),feedback=self.feedback.snapshot([]))
+            return dict(token=self.token,device=self.device,model=model_name,model_label=MODEL_LABELS[model_name],pose=self.pose.snapshot(),feedback=self.feedback.snapshot([]),court=self.court.snapshot([],[]))
 
     def _authenticate(self, token):
         if not token or token != self.token:
@@ -125,10 +132,17 @@ class DashboardLiveService:
                     self.shape = image.shape
                 if image.shape != self.shape:
                     raise ValueError('Camera orientation changed. Stop and restart.')
-                view=self.session.update(image,seconds)
+                detections=[]
+                if self.court.enabled:
+                    detections=self.models.detector.predict(image)
+                    view=self.session.update_detections(detections,seconds)
+                else:view=self.session.update(image,seconds)
                 pose=self.pose.update(image,seconds,view['boxes'])
                 self.feedback.record(seconds,self.pose,view['boxes'])
-                return {**view,'pose':pose,'feedback':self._feedback_view(view)}
+                self.court_association.record(seconds,self.pose,view['boxes'])
+                self.court.record(image,seconds,self.pose,detections)
+                feedback=self._feedback_view(view)
+                return {**view,'pose':pose,'feedback':feedback,'court':self._court_view(view,feedback)}
             except (ValueError,TypeError) as error:
                 raise LiveError(400,str(error)) from error
             except Exception as error:
@@ -150,6 +164,24 @@ class DashboardLiveService:
         except Exception as error:
             return dict(enabled=self.feedback.enabled,events=[],status='Pose feedback unavailable; shooting continues. '+str(error))
 
+    def _court_view(self,view,feedback):
+        try:
+            association=feedback if self.feedback.enabled else self.court_association.snapshot(view['events'],getattr(getattr(self.session,'recovery',None),'events',[]),view['closed'])
+            return self.court.snapshot(view['events'],association.get('events',[]),view['closed'])
+        except Exception as error:
+            return dict(enabled=self.court.enabled,status='Court mapping unavailable; shooting continues. '+str(error),events=[],mapped=0,total=len(view['events']))
+
+    def calibrate_court(self,token,body):
+        with self.lock:
+            self._authenticate(token)
+            if self.closed:raise LiveError(409,'Start a live session before calibrating.')
+            try:
+                if not isinstance(body,dict):raise ValueError('Invalid calibration request.')
+                if body.get('action')=='preview':return self.court.preview(body.get('frame_id'),body.get('points'))
+                if body.get('action')=='confirm':return self.court.confirm(body.get('preview_id'),body.get('confirmed'))
+                raise ValueError('Unknown calibration action.')
+            except ValueError as error:raise LiveError(400,str(error)) from error
+
     def save_reference_profile(self,token,event_ids):
         with self.lock:
             self._authenticate(token)
@@ -163,7 +195,8 @@ class DashboardLiveService:
             if not self.closed:
                 session = self.session or self.session_factory(self.models,1280,self.model_name)
                 view=session.finish()
-                self.final = {**view,'pose':self.pose.snapshot(closed=True),'feedback':self._feedback_view(view)}
+                feedback=self._feedback_view(view)
+                self.final = {**view,'pose':self.pose.snapshot(closed=True),'feedback':feedback,'court':self._court_view(view,feedback)}
                 self.closed = True
             return self.final
 

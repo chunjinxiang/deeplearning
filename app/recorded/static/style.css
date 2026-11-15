@@ -1012,3 +1012,10 @@ body[data-page=court] #timeline-history { max-height: 110px; }
 .live-form-panel label { display:block; font-size:13px; line-height:1.6; }
 .live-form-panel input[type=text], #live-form-name { display:block; box-sizing:border-box; width:100%; background:var(--bg); color:var(--text); padding:12px; border:1px solid var(--border); border-radius:6px; }
 @media(max-width:700px) { .live-form-panel .court-selects { grid-template-columns:1fr; } }
+
+.live-court-settings label { font-size:13px; line-height:1.7; }
+#live-court-canvas { width:100%; height:auto; cursor:crosshair; border:1px solid var(--border); border-radius:10px; }
+.live-court-grid { display:grid; grid-template-columns:minmax(240px,380px) 1fr; gap:24px; align-items:start; }
+#live-court-map { width:100%; }
+#live-court-pixels input { width:100%; background:var(--bg); color:var(--text); border:1px solid var(--border); padding:8px; }
+@media(max-width:700px){.live-court-grid { grid-template-columns:1fr; }}

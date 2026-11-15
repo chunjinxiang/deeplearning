@@ -1,0 +1,129 @@
+"""Optional live adapter over the unchanged court teammate's guarded backend.
+
+Off by default. Calibration belongs to the current submitted image/session.
+Processed-frame indices are consecutive; source timestamps retain actual gaps.
+"""
+from collections import deque
+from copy import deepcopy
+import uuid
+import numpy as np
+from .pose import overlap
+
+
+def selected_player(row):
+    box=row.get('box');players=row.get('result',{}).get('players',[])
+    if box is None:return None
+    ranked=sorted([(overlap(box,p['xyxy']),i) for i,p in enumerate(players) if p.get('xyxy')],reverse=True)
+    if not ranked or ranked[0][0]<.5 or (len(ranked)>1 and ranked[0][0]-ranked[1][0]<.15):return None
+    p=players[ranked[0][1]]
+    return p if p.get('association',{}).get('reliable') else None
+
+
+def locate_shot(history,association):
+    no=lambda reason:dict(status='unmapped',xy=None,reason=reason)
+    if association.get('status')!='associated_estimate':return no('Shooter release is not reliably matched.')
+    at=association['release_seconds'];sid=association['selection_id']
+    rows=list(history);release=next((r for r in rows if abs(r['time']-at)<1e-6),None)
+    if release is None or not release['result']['registration']['valid']:return no('No valid court calibration at release.')
+    person=selected_player(release)
+    if person is None:return no('Court identity is ambiguous at release.')
+    track=person['association']['id'];cal=release['result']['calibration_id']
+    # Walk backwards without jumping across identity, calibration or observation gaps.
+    continuous=[];last=at
+    for row in reversed([r for r in rows if at-.5<=r['time']<=at+1e-6]):
+        p=selected_player(row)
+        if (last-row['time']>.2+1e-6 or row['selection']!=sid or p is None or
+            p['association']['id']!=track or row['result']['calibration_id']!=cal or
+            not row['result']['registration']['valid']):break
+        continuous.append((row,p));last=row['time']
+    continuous.reverse()
+    # Same conservative stable-block policy as recorded integration, in seconds.
+    # Require visible ankles as extra live evidence; no recovery from suppressed contacts.
+    for end in range(len(continuous)-1,1,-1):
+        finish=continuous[end][0]['time'];block=[v for v in continuous[:end+1] if finish-.22<=v[0]['time']<=finish]
+        if len(block)<3 or finish-block[0][0]['time']<.17-1e-6:continue
+        if any(p.get('position_estimate',{}).get('status')!='estimated' or p.get('court_xy') is None for _,p in block):continue
+        heights=np.array([p['xyxy'][3]-p['xyxy'][1] for _,p in block]);foot=np.array([p['footpoint'] for _,p in block]);xy=np.array([p['court_xy'] for _,p in block])
+        raw=[row.get('raw') for row,_ in block]
+        if any(x is None for x in raw):continue
+        ankles=np.array(raw)[:,[15,16],:]
+        if not np.isfinite(ankles).all() or np.min(ankles[:,:,2])<.5:continue
+        if np.any(np.linalg.norm(ankles[:,:,:2].mean(1)-foot,axis=1)>.1*heights):continue
+        height=float(np.median(heights))
+        if np.linalg.norm(np.ptp(foot,axis=0))/height>.04 or np.linalg.norm(np.ptp(xy,axis=0))>.05:continue
+        if np.linalg.norm(np.ptp(ankles[:,:,:2],axis=0),axis=1).max()/height>.04:continue
+        chosen,p=block[len(block)//2];value=p['position_estimate']['court_xy']
+        if value is None or not np.isfinite(value).all():continue
+        return dict(status='estimated',xy=deepcopy(value),reason='Stable observed ground-contact estimate near release.',
+            position_seconds=chosen['time'],release_seconds=at,selection_id=sid,track_id=track,
+            calibration_id=cal,support_seconds=[block[0][0]['time'],finish],
+            extrapolated=p['mapping_status']=='mapped_extrapolated',measured_floor_contact=False)
+    return no('No stable, visible ground-contact block near release; location withheld.')
+
+
+class LiveCourt:
+    def __init__(self,enabled=False):
+        self.enabled=enabled;self.processor=None;self.temporal=None;self.history=deque();self.cache={}
+        self.image=None;self.frame_id=None;self.time=None;self.detections=[];self.result=None
+        self.pending=None;self.error=None;self.sequence=0;self.last_time=None
+
+    def record(self,image,seconds,pose,detections):
+        if not self.enabled:return
+        self.image=image.copy();self.frame_id=pose.frame_id;self.time=seconds
+        self.detections=[dict(xyxy=list(d.xyxy),confidence=float(d.confidence)) for d in detections if d.label=='player']
+        self.pending=None
+        if self.processor is None:return
+        # One explicit calibration pause may be long. The first resumed image
+        # must still pass unchanged floor tracking; later gaps latch invalidity.
+        if self.sequence>0 and self.last_time is not None and not 0<seconds-self.last_time<=.2+1e-6:
+            self.processor.tracker.active=False;self.error='Frame gap: recalibrate before mapping new shots.'
+        self.sequence+=1
+        try:
+            result=self.processor.process_frame(self.sequence,seconds,image,detections=self.detections,detection_source='live_frozen_yolo')
+            result=self.temporal.update(result,image);self.result=result;self.last_time=seconds
+            self.history.append(dict(time=seconds,selection=pose.selection_id if pose.selected is not None else None,
+                raw=deepcopy(pose.raw_keypoints),box=deepcopy(pose.selected),result=result))
+            while self.history and self.history[0]['time']<seconds-30:self.history.popleft()
+        except Exception as exc:
+            self.processor.tracker.active=False;self.error='Court tracking unavailable; recalibrate. '+str(exc)
+
+    def preview(self,frame_id,points):
+        from courtvision.backend.contracts import named_calibration
+        from courtvision.court_registration_v2.video_tracking import NAMES
+        if not self.enabled or self.image is None:raise ValueError('Enable court mapping and start the feed first.')
+        if type(frame_id)!=int or frame_id!=self.frame_id:raise ValueError('Calibration image changed. Pause and mark the current image.')
+        if not isinstance(points,list) or len(points)!=4:raise ValueError('Mark all four visible paint corners.')
+        if any(not isinstance(p,list) or len(p)!=2 or any(type(v) not in (int,float) or not np.isfinite(v) for v in p) for p in points):raise ValueError('Invalid corner pixels.')
+        h,w=self.image.shape[:2]
+        if any(not 0<=x<w or not 0<=y<h for x,y in points):raise ValueError('Corners must be inside the image.')
+        named={name:dict(x=points[i][0],y=points[i][1],visibility='visible') for name,i in zip(NAMES,[0,3,1,2])}
+        fit=named_calibration(named,None,w,h)
+        self.pending=dict(id=uuid.uuid4().hex,frame_id=frame_id,fit=fit)
+        return dict(preview_id=self.pending['id'],points=points,status='Review A-D, then confirm. A-D is the basket baseline; B-C is the free-throw line.')
+
+    def confirm(self,preview_id,confirmed):
+        from courtvision.backend.processor import FrameProcessor,frame_digest
+        from courtvision.backend.temporal import TemporalPositions
+        if confirmed is not True or not self.pending or preview_id!=self.pending['id'] or self.frame_id!=self.pending['frame_id']:
+            raise ValueError('Confirm the current paused calibration preview first.')
+        cal=dict(self.pending['fit'],confirmed=True,calibration_id='live_'+uuid.uuid4().hex,
+            source=dict(width=self.image.shape[1],height=self.image.shape[0]),reference_frame=0,reference_frame_sha256=frame_digest(self.image))
+        self.processor=FrameProcessor(cal);self.temporal=TemporalPositions();self.sequence=0;self.last_time=self.time
+        self.result=self.temporal.update(self.processor.process_frame(0,self.time,self.image,detections=self.detections,detection_source='live_frozen_yolo'),self.image)
+        self.pending=None;self.error=None
+        # Previous event records remain immutable; this calibration applies forward only.
+        return self.snapshot([],[])
+
+    def snapshot(self,events,associations,closed=False):
+        if not self.enabled:return dict(enabled=False,status='Court mapping off — room demo ready.',events=[],mapped=0,total=len(events))
+        by_id={e['event_id']:e for e in associations};items=[]
+        for e in events:
+            key=(e['id'],e['start_seconds'],e['end_seconds'])
+            if key not in self.cache:self.cache[key]=locate_shot(self.history,by_id.get(e['id'],{}))
+            items.append(dict(self.cache[key],event_id=e['id'],predicted=e['predicted']))
+        reg=self.result['registration'] if self.result else {}
+        valid=bool(reg.get('valid')) and not self.error
+        status=self.error or ('Tracking calibrated paint.' if valid else 'Calibrate the four visible paint corners.' if self.processor is None else 'Court tracking lost; recalibrate. New locations stay unavailable.')
+        return dict(enabled=True,status=status,valid=valid,frame_id=self.frame_id,events=items,mapped=sum(x['xy'] is not None for x in items),total=len(events),closed=closed,
+            corners=reg.get('paint_corners') if valid else None,calibration_id=self.result.get('calibration_id') if self.result else None,
+            coordinate_system='local_paint_unit_v1',metric=False)

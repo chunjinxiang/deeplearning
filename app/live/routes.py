@@ -1,6 +1,6 @@
 """Same-origin camera endpoints. Model loading and inference run off the event loop."""
 from pathlib import Path
-import json
+import json,hashlib
 from fastapi import Request
 from fastapi.responses import FileResponse, JSONResponse
 from starlette.concurrency import run_in_threadpool
@@ -25,6 +25,13 @@ def install_live_routes(api, service=None):
         if not path.is_file():
             return JSONResponse({'error':'Practice sample is not packaged.'},status_code=404)
         return FileResponse(path,media_type='video/mp4')
+
+    @api.get('/api/live/court-sample')
+    def court_sample():
+        draft=json.loads((Path(__file__).with_name('sample_court.json')).read_text())
+        if hashlib.sha256((DEMO/'assets/sample.mp4').read_bytes()).hexdigest()!=draft['sample_sha256']:
+            return JSONResponse({'error':'Sample changed; mark the current corners yourself.'},status_code=409)
+        return draft
 
     @api.get('/api/live/profiles')
     def profiles():
@@ -57,6 +64,14 @@ def install_live_routes(api, service=None):
                 try:ids=json.loads(body)
                 except ValueError:raise LiveError(400,'Invalid reference selection.')
                 result=await run_in_threadpool(service.save_reference_profile,request.headers.get('x-session'),ids)
+            elif action == 'court':
+                body=bytearray()
+                async for chunk in request.stream():
+                    body.extend(chunk)
+                    if len(body)>4096:raise LiveError(413,'Calibration request too large.')
+                try:options=json.loads(body)
+                except ValueError:raise LiveError(400,'Invalid calibration request.')
+                result=await run_in_threadpool(service.calibrate_court,request.headers.get('x-session'),options)
             elif action == 'shooter':
                 try:
                     frame_id=int(request.headers.get('x-pose-frame',''))

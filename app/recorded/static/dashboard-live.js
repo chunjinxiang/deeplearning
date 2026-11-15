@@ -9,7 +9,7 @@
   if(typeof document==='undefined')return;
   const el=id=>document.getElementById(id);
   let mode=new URLSearchParams(location.search).get('mode')==='live'?'live':'recorded';
-  let recordedAvailable=true, sample=false, started=false, initialSelection=false;
+  let recordedAvailable=true, sample=false, started=false, initialSelection=false, initialCalibration=false;
 
   function renderStatistics(counts) {
     const s=liveStatistics(counts), parent=el('live-summary');parent.replaceChildren();
@@ -66,12 +66,12 @@
   });
   root.CourtVisionLiveConfig={
     idPrefix:'live-',apiPrefix:'/api/live',sampleUrl:'/api/live/sample.mp4',sampleRate(){return Number(el('live-sample-rate').value);},
-    startOptions(sample){return {pose:el('live-pose-enabled').checked,form:root.CourtVisionLiveForm.options(sample)};},
-    onBusy(active){el('live-sample-rate').disabled=active;el('live-pose-enabled').disabled=active;root.CourtVisionLiveForm.busy(active);},
+    startOptions(sample){return {pose:el('live-pose-enabled').checked,form:{...root.CourtVisionLiveForm.options(sample),...root.CourtVisionLiveCourt.options()}};},
+    onBusy(active){el('live-sample-rate').disabled=active;el('live-pose-enabled').disabled=active;root.CourtVisionLiveForm.busy(active);root.CourtVisionLiveCourt.busy(active);},
     drawOverlay(ctx,data){root.CourtVisionPosePreview.draw(ctx,data.pose);},
-    onResults(data){root.CourtVisionLiveForm.update(data.feedback);root.CourtVisionPosePreview.update(data.pose,data.closed);if(initialSelection&&!data.closed&&data.pose?.people?.length){initialSelection=false;void root.CourtVisionPosePreview.pause();}renderStatistics(data.counts);el('live-empty-history').hidden=data.events.length!==0;},
+    onResults(data){root.CourtVisionLiveForm.update(data.feedback);root.CourtVisionLiveCourt.update(data.court,data.closed);root.CourtVisionPosePreview.update(data.pose,data.closed);if(initialCalibration&&!data.closed&&data.court?.frame_id!=null){initialCalibration=false;initialSelection=false;void root.CourtVisionLiveCourt.begin();}if(initialSelection&&!data.closed&&data.pose?.people?.length){initialSelection=false;void root.CourtVisionPosePreview.pause();}renderStatistics(data.counts);el('live-empty-history').hidden=data.events.length!==0;},
     onReset(label,isSample,startData){
-      initialSelection=!!startData.feedback?.enabled&&!!startData.pose?.available;root.CourtVisionPosePreview.reset(startData.pose);root.CourtVisionLiveForm.reset(startData);
+      initialCalibration=!!startData.court?.enabled;root.CourtVisionLiveCourt.reset(startData,isSample);initialSelection=!!startData.feedback?.enabled&&!!startData.pose?.available;root.CourtVisionPosePreview.reset(startData.pose);root.CourtVisionLiveForm.reset(startData);
       started=true;sample=isSample;
       renderStatistics({made:0,missed:0,unknown:0});el('live-empty-history').hidden=false;
       el('live-source-kind').textContent=isSample?`Sample replay ${el('live-sample-rate').value}× · inference`:'Live camera · live inference';

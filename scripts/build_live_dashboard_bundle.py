@@ -9,9 +9,9 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--output',type=Path,default=ROOT/'live-demo/CourtVision-dashboard-live-form-Mac-v2.zip')
+    parser.add_argument('--output',type=Path,default=ROOT/'live-demo/CourtVision-dashboard-live-court-Mac-v1.zip')
     args=parser.parse_args()
-    names=['app/__init__.py','app/main.py','app/live/__init__.py','app/live/service.py','app/live/routes.py','app/live/pose.py','app/live/matching.py','app/live/form.py','app/live/form_assets.json','app/pose/__init__.py','app/pose/engine.py',
+    names=['app/__init__.py','app/main.py','app/live/__init__.py','app/live/service.py','app/live/routes.py','app/live/pose.py','app/live/court.py','app/live/sample_court.json','app/live/matching.py','app/live/form.py','app/live/form_assets.json','app/pose/__init__.py','app/pose/engine.py',
            'app/recorded/__init__.py','app/recorded/server.py','app/recorded/data.py','app/recorded/pose_overlay.py',
            'live-demo/engine.py','live-demo/frame-buffer.js','live-demo/camera.js','live-demo/session.js','live-demo/requirements.txt',
            'requirements-live-dashboard.txt','start-dashboard-mac.sh','app/live/README.md','.cache/models/yolo11m-pose.pt']
@@ -23,6 +23,8 @@ def main():
                     and '__pycache__' not in p.parts and p.suffix!='.pyc')
     files += sorted((ROOT/'courtvision').glob('*.py'))
     files += sorted((ROOT/'courtvision/pose').glob('*.py'))
+    files += sorted((ROOT/'courtvision/backend').glob('*.py'))
+    files += sorted((ROOT/'courtvision/court_registration_v2').glob('*.py'))
     files += sorted(p for p in (ROOT/'third_party/motionbert').rglob('*') if p.is_file() and (p.suffix in {'.py','.md','.txt'} or p.name=='LICENSE'))
     if (ROOT/'third_party/__init__.py').is_file():files.append(ROOT/'third_party/__init__.py')
     files += sorted((ROOT/'configs').glob('*.json'))

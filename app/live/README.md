@@ -21,7 +21,7 @@ Starting a session resets its history and totals. Recorded review stays unchange
 
 ## MacBook Pro M4 portable package
 
-Extract **CourtVision-dashboard-live-form-Mac-v2.zip**. In a native Mac Terminal, `cd`
+Extract **CourtVision-dashboard-live-court-Mac-v1.zip**. In a native Mac Terminal, `cd`
 into the extracted **CourtVision-dashboard** folder, then run:
 
 ```bash
@@ -81,7 +81,7 @@ sparse. Miniature-hoop and live pose quality still need an on-device rehearsal.
 - Predicted shooting percentage excludes unknown outcomes; it is not accuracy.
 - Recovery can add about three seconds. Incomplete endings remain unknown.
 - Reconciled event lists replace the table, so counters do not accumulate duplicates.
-- Optional live form feedback appears below the live shooting table. Live court mapping remains unconnected. The five unmapped recorded shots stay withheld.
+- Optional live form feedback appears below the live shooting table. Live court mapping is optional and off by default. The five unmapped recorded shots stay withheld.
 - Raw live video and replayable shot clips are not saved. Record separately when
   collecting evaluation data. Miniature-hoop performance still needs a rehearsal
   on the actual Mac, phone and hoop; Windows checks cannot establish that result.
@@ -135,3 +135,29 @@ The notebook's **Normal browser playback: recovering observed release evidence**
 Coverage can still vary with frame timing and occlusion. The same short practice clip is development evidence, not an independent matching-accuracy test. A correct outcome is not evidence of a correct shooter identity. Do a Mac/iPhone rehearsal before promising feedback on every live attempt.
 
 Final Windows 1× checks: GRU and CNN each matched/scored 2 of 3 attempts; the third remained unmatched. The wrong-player check scored 0 of 2 detected attempts. Normal playback observed 27.3 fps (GRU) and 26.4 fps (CNN), versus 18.6 fps in the baseline. These rates are frames per video second, excluding the deliberate selection pause. A one-microsecond equality correction prevents rounded browser timestamps from falsely rejecting an exactly recorded pose-window endpoint; genuine missing endings remain withheld.
+
+
+## Room demo and optional live court mapping
+
+For a miniature hoop **in a room**, leave **Enable court mapping next session (real court only)** unchecked. This is the default on page load. The map and calibration controls stay hidden, and no court tracker or court calibration is loaded. CNN/GRU shooting and optional pose feedback work independently. A room does not need invented court lines. Miniature-ball/hoop detection and prediction still need rehearsal on the actual setup; the practice-sample profile belongs only to its navy player.
+
+For a real marked court, tick the court option before Start. With form feedback off, choose the shooting hand in the court controls; with form feedback on, matching uses the form profile's hand. Court mode enables the existing pose detector for matching but does not require a saved form profile.
+
+1. Start the feed. It pauses on the first submitted image for calibration.
+2. Mark four visible **paint** corners on the paused image: A at either basket-baseline corner; B along the same lane boundary to the free-throw line; C across that line; D back at the other baseline corner. Undo or edit corner pixels if needed. These are not three-point-line points. If corners are hidden or this is a room, cancel, Stop, and leave court mode off.
+3. Choose **Preview corners**, inspect A–D, then **Confirm visible paint corners**. The optional sample draft is tied to the bundled clip by SHA256 and still needs review; it is never automatically applied to a new camera.
+4. Select the shooter. The feed resumes. Live shot locations update as accepted shooting events arrive. Locations without reliable release identity, accepted court tracking and a stable visible ground-contact block remain unavailable.
+5. If court tracking fails or ongoing camera observations have a gap over 0.2 s, the map stops adding unsupported positions. Shooting continues. Pause with **Calibrate / recalibrate court**, review the current corners, and select the shooter again. Recalibration applies forward only; old unmapped attempts are not filled retrospectively. Stop closes pending shots and retains final accepted locations.
+
+The adapter in `app/live/court.py` calls the teammate's unchanged `FrameProcessor`, `RegistrationTracker` and `TemporalPositions`. Consecutive indices describe **processed observations**, while original timestamps retain browser gaps. Calibration binds the current frame bytes, dimensions and session. The stable-block policy requires at least 0.17 s and three observations within the preceding 0.5 s, no identity/calibration breaks, accepted contact estimates, visible ankles and limited position variation. This remains a ground-contact estimate, not a trained contact detector or proof of floor contact.
+
+The half-court drawing is schematic around unitless paint coordinates. It does not infer metres, distances or two/three-point scores. Court mode adds processing and can withhold locations on difficult footage. All five previously unmapped recorded shots stay unchanged. `scripts/validate_live_court.py`, `tests/test_live_court.py` and `tests/test_live_court.js` check the adapter; the integration notebook's optional-live-court section records actual results and limitations.
+
+A calibration pause may exceed 0.2 s. Its first resumed image must pass the existing floor tracker against the confirmed image before mapping becomes usable; it does not reuse the old matrix blindly. Identity tracking warms up again across that pause. Subsequent observation gaps still invalidate tracking.
+
+
+### Checked room mode and court limits
+
+Notebook cells **48–50** contain the room/court checks; code cell **49** runs independently after a kernel restart. The Windows browser room-mode sample completed three shooting events (two missed, one unknown), produced two pose scores, and displayed no court map or calibration prompt. This verifies the workflow, not miniature-hoop accuracy.
+
+The cached court replay retained valid floor registration for 545/545 observations but accepted **0/3 shot locations**: contact warnings, insufficient stable support, or unmatched release withheld them. A separate browser court diagnostic also withheld all locations after frame gaps. Court mode is connected but is not yet a reliable live showcase on this sample. Keep it off for the room demonstration. Identical retained detections/timestamps gave unchanged CNN/GRU shooting states; 61 protected model, result and shared court-code files matched their original hashes.

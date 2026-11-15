@@ -1,0 +1,22 @@
+{
+  "points": [
+    [
+      179.0,
+      576.0
+    ],
+    [
+      879.0,
+      592.0
+    ],
+    [
+      872.0,
+      541.0
+    ],
+    [
+      446.0,
+      522.0
+    ]
+  ],
+  "sample_sha256": "3b2cfb148960d088529579d1d35a661f468ab725b14803527336023f8fd149ae",
+  "note": "Draft from the previously confirmed source frame, scaled to 1280x720; review on the current paused frame before confirming."
+}
