@@ -8,3 +8,5 @@ data/pose/score_calibration*.json -text
 data/pose/frozen_models.json -text
 # Frozen fits and checkpoints (git-ignored; binary in case they are ever added)
 outputs/pose/models/frozen/*.pkl binary
+# Patches for other branches: kept byte-exact (LF) so git apply works on Windows checkouts.
+tools/*.patch -text
