@@ -594,6 +594,34 @@ versions, with the same counting. It is labelled as **the clip the fix was desig
 - how many scored shots, and how many enrolment references, came from the fallback, with the eye-check verdict for each;
 - every pick the scripted user made that wasn't a person.
 
+- **Result, 16 Nov (run once): FAIL.** The sample passes, but the primary clip's enrolment fails in both versions.
+
+  | Run | Fallback on | Helpers only |
+  |---|---|---|
+  | Sample: scored / detected | 2 / 3 (passes) | 2 / 3 (passes) |
+  | Primary, session 1: navy eligible / needed | **3** / 10 | **4** / 10 |
+  | Primary, session 1: detected (navy), matched (pose-only) | 44 (26), 19 (12) | 44 (26), 9 (0) |
+  | Primary, session 1: eligible shots that are red's | 5 | 2 |
+  | Round 1's clip (the fix was designed on it), session 1: eligible | 10, profile saved | 4 |
+  | Round 1's clip, session 2: remaining red shots scored | 1 / 7 | not run |
+  | Selection lost: primary, round 1's clip | 9, 32 | 9, 32 |
+  | Processed fps: sample, primary, round 1's clip | 22.7, 22.4, 23.1 | 23.6, 21.4, 22.1 |
+
+  - The primary clip's session 2 was not run in either version: there was no 10-shot profile.
+  - **Picks, checked by eye:** all 26 accepted picks were people, and the red-line box was never selected. Pose-less picks refused: 3
+    and 4 on the primary clip, 30 and 27 on round 1's clip. Two picks were the wrong person, red instead of navy, at about 301 s on the
+    primary clip in both versions, when navy walked past next to the camera and wasn't offered.
+  - **Pose-only matches, checked by eye:** 25 in all.
+    - Round 1's clip: all 13 are the red shooter, shooting. Its 7 pose-only scores (session 2) are all right.
+    - Primary clip: 12 matches, **4 right (navy), 8 wrong**. The selection was on red while red shot.
+    - None of the primary clip's pose-only matches was scored, because session 2 didn't run.
+  - **Cause:** the selection swapped from navy to red at least twice (between 2 s and 65 s, and between 180 s and 204 s) without
+    any loss. While the two players pass each other, the box-overlap step hands the selection over, and colour is only checked when
+    re-finding after a loss. On round 1's clip the same shots associate in both sessions, so the 7 remaining are the hard ones.
+  - **Counting:** with shots assigned by release time instead of event start, the eligible counts move by at most 2 and no
+    conclusion changes. On round 1's clip, 3 shots start more than 1.5 s before their labelled window.
+  - **Next fix, for a new pre-registration:** check the shirt colour on the box-overlap step too, and treat a colour mismatch as a loss.
+
 ## Post-freeze task A: the teacher as a "max" pose model (pre-registered 13 Nov, before any result; `data/pose/max_model.json`)
 
 No frozen test result, model or setting changes: the defaults stay, and max is a new option. Max is yolo11x-pose, task 12's teacher, at
