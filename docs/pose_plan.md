@@ -370,6 +370,17 @@ Secondary: block 1 and B2 on the lower-body movements, same rule. Everything els
 descriptive lower-body row. Limitations reported whatever the result: healthy subjects acting the errors, Kinect noise and the lower-body
 conversion, front view only, each repetition (2-5 s) compressed into our 1.3 s window, small n (10 subjects; 5 vs 10 repetitions per AUC).
 
+- **Result, 16 Nov (run once; `pose_03` section 7).**
+  - Primary: frozen V1 upper on the upper-limb movements, AUC 0.940, CI 0.890 to 0.977: **the rule passes**.
+  - Secondary: block 1 0.946 (0.927 to 0.964) and B2 0.956 (0.939 to 0.973) on the lower-body movements: both pass.
+  - A: 0.795 upper-limb and 0.818 lower-body.
+  - But the upper-body scorers also did well on lower-body movements (V1 upper 0.906), against the design's expectation.
+  - **Post-hoc check (not pre-registered, added after the run):** static body proportions alone (Kinect bone lengths over the trunk, no
+    motion), same design, separate correct from incorrect repetitions with AUC 0.972 (upper-limb) and 0.976 (lower-body). The correct and
+    incorrect recordings differ in the Kinect skeleton fit itself, so every scorer can use that.
+  - **So this test can't show that the scoring transfers**, although its rule passes as written. A fair test needs both classes on the same
+    skeleton fit, for example retargeted to fixed bone lengths; that would be a new pre-registration.
+
 ## Outcome-from-pose test (pre-registered 16 Nov, before any feature or result; `data/pose/outcome_results.json`)
 
 A separate question from the consistency score: does the pose up to the moment of release carry information about make or miss? No frozen
