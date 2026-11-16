@@ -482,6 +482,52 @@ about a quarter of shots made; a pooled AUC can partly reflect differences betwe
 
   The base-rate baseline came out at 0.429. Permuting any feature group dropped the main model's AUC by 0.012 or less.
 
+## Live association test (pre-registered 16 Nov, before any run of the patched dashboard)
+
+The audit of the integration team's live dashboard (`feature/live-pose-court` at 52cb2f7) found it scored almost nothing. On the old clip,
+4 of 18 detected shots were eligible as enrolment references. The selection was dropped 66 times in 180 s, false "people" were offered for
+selection, the release search assumed 30 fps, and 7 of 13 unmatched shots failed the ball-to-hand chain. `courtvision/pose/live_assoc.py`
+provides the fixes, and `tools/live_assoc_dashboard.patch` makes the dashboard call them: it replaces 21 of the dashboard's lines (code and tests) with 61, and
+is never committed to that branch. The pose-only fallback is labelled on every row it produces. No frozen file, fit, mapping or score changes.
+
+**Setup.**
+- **Dashboard:** the audit worktree (52cb2f7, with the LF bytes of the two frozen mapping files restored, as in the audit), with the patch
+  applied and `live_assoc.py` copied in.
+- **User:** the same scripted user as the audit:
+  - headless Chrome, served sample at 1×, the dashboard's default shooting model;
+  - pose and form feedback ticked;
+  - the shooter is chosen by shirt colour in the paused frame whenever the page asks, and re-selected when it asks again;
+  - "People overlap" is answered by resuming.
+- **Runs:** one run each, with nothing else on the GPU.
+
+**Two versions.** Each version is run in full and enrols its own profile, as a user would:
+- **With the fallback** (`LIVE_ASSOC_FALLBACK=1`). This version decides pass or fail.
+- **Helpers only** (`LIVE_ASSOC_FALLBACK=0`). Reported alongside, so each change's effect is visible.
+
+**Pass requires both of these** (with the fallback):
+1. **Old clip**, `practice_session_02_camera_a_first_180s` (own footage, not reserved, 1280×720, all 21 labelled shots by the red shooter).
+   - **Session 1, enrolment:** the dashboard must offer at least 10 eligible reference shots, and the first 10 are saved.
+   - **Session 2, scoring:** the same clip with that profile. Of the detected shots, excluding the 10 enrolled ones (a release time within
+     0.5 s of an enrolled release), at least 2/3 get a form score.
+2. **The integration team's practice sample**, with the sample navy profile: both shots get a form score. If more than 2 shots are
+   detected: at least 2, and at least 2/3.
+
+**Pose-only matches.** For every match made by the fallback, the driver saves snapshots of the dashboard's view from about 0.5 s before
+to about 0.5 s after the estimated release, with faces blurred. Each is checked by eye: the selected box must be on the red shooter (or
+navy, on the sample) while they shoot. A pose-only score judged to be the wrong person or no shot doesn't count towards the pass. Reported
+for both sessions and the sample:
+- how many scored shots, and how many enrolment references, came from the fallback;
+- the eye-check verdict for each.
+
+**Also reported for every run:** processed fps from the dashboard's own readout, detected shots, matched shots, the unmatched reasons, and
+how often the selection was lost.
+
+**Limits, whatever the result:**
+- one clip, one shooter and one sample;
+- the scripted user isn't a person;
+- the same clip enrols and is scored, so session 2 measures association and coverage, not a fair consistency score;
+- a pose-only match is weaker evidence than the ball chain.
+
 ## Post-freeze task A: the teacher as a "max" pose model (pre-registered 13 Nov, before any result; `data/pose/max_model.json`)
 
 No frozen test result, model or setting changes: the defaults stay, and max is a new option. Max is yolo11x-pose, task 12's teacher, at
