@@ -6,7 +6,8 @@ which only needs to call them). Nothing here scores a shot or touches a frozen f
   It refuses when two candidates are too close in colour.
 - ``pose_release_in_window``: the ball-free release (``release.own_shot_release``) inside a shot's time window, at the stream's real frame
   rate, returning the release time or a plain-language reason.
-- ``plausible_person``: drops "people" that can't be a player (court lines, lights): too small, the wrong shape, or too few confident
+- ``plausible_person``: drops "people" that can't be a player (court lines, lights): too small, the wrong shape, no body pose where pose
+  ran, or too few confident
   joints. Thresholds from 16,169 frames of real shooters in old own footage (reserved clips excluded), each about half of the 0.5th
   percentile: box height 0.148 of the frame, height/width 1.35 (99.5th: 5.03), 12 joints at confidence 0.3, mean confidence 0.65.
 - ``plain_reason``: every known failure as plain language with a hint for the user.
@@ -20,6 +21,7 @@ from app.pose import engine
 from courtvision.pose import extract, release
 
 REFIND_S = 1.0                  # a lost shooter is searched for by colour this long, then the selection is dropped
+POSE_MISSING_S = 1.0            # a tracked box with no body pose this long is not trusted as the shooter: the selection is dropped
 AMBIGUITY_MARGIN = 0.15         # Bhattacharyya distance: two candidates closer than this to each other's match are refused
 TRACK_IOU = 0.3                 # frame-to-frame match of the selected box (as the dashboard's own tracking)
 PAIR_IOU = 0.2                  # a tracked box overlapping another person this much isn't trusted that frame (as the dashboard)
@@ -60,6 +62,8 @@ REASONS = {   # raw reason -> plain language with a hint
     "too few pose frames": "Too few pose frames around the shot: keep the shooter selected and in view.",
     "another person released at the same time": "Another person moved like a shot at the same moment: select the shooter and shoot one at a time.",
     "no unbroken selection around the release": "The shooter was lost during the shot: keep them in view from the load to the follow-through.",
+    "no body pose": "No body pose found in that box (a court line or light?): choose a person.",
+    "pose missing": "Shooter lost: select again.",
 }
 
 
@@ -68,8 +72,9 @@ def plain_reason(raw):
     return REASONS.get(raw, raw)
 
 
-def plausible_person(box, keypoints, frame_height):
-    """(ok, reason). Box checks always; joint checks when ``keypoints`` [17, 3] is given (reason "unverified" if ok without them)."""
+def plausible_person(box, keypoints, frame_height, pose_checked=False):
+    """(ok, reason). Box checks always; joint checks when ``keypoints`` [17, 3] is given. Without keypoints: rejected ("no body pose") if
+    pose ran on this frame (``pose_checked``) and found none for the box, else accepted as "unverified"."""
     x1, y1, x2, y2 = (float(v) for v in box)
     high, wide = y2 - y1, x2 - x1
     if high <= 0 or wide <= 0 or high / frame_height < MIN_HEIGHT_SHARE:
@@ -77,7 +82,7 @@ def plausible_person(box, keypoints, frame_height):
     if not SHAPE[0] <= high / wide <= SHAPE[1]:
         return False, "not person-shaped"
     if keypoints is None:
-        return True, "unverified"
+        return (False, "no body pose") if pose_checked else (True, "unverified")
     confidence = np.asarray(keypoints, float)[:, 2]
     if int((confidence >= JOINT_LEVEL).sum()) < MIN_JOINTS:
         return False, "too few body joints visible"
@@ -104,7 +109,8 @@ def pose_release_in_window(times, keypoints, start_s, end_s, hand):
 
 class ShooterTracker:
     """Follows one selected person through per-frame people [(box [4], keypoints [17, 3] or None)]. ``update`` returns a dict with
-    ``state`` ("tracking", "re-finding", "re-found", "ambiguous", "lost" or "idle"), ``box``, ``keypoints`` and ``gap``."""
+    ``state`` ("tracking", "re-finding", "re-found", "ambiguous", "lost" or "idle"), ``box``, ``keypoints``, ``gap`` and ``reason`` (for "lost":
+    "pose missing" when the tracked box had no body pose for more than ``POSE_MISSING_S``, else "not seen")."""
 
     def __init__(self, refind_s=REFIND_S, margin=AMBIGUITY_MARGIN):
         self.refind_s, self.margin = refind_s, margin
@@ -114,6 +120,7 @@ class ShooterTracker:
     def clear(self):
         self.box = self.keypoints = self.signature = None
         self.reference_height, self.lost_since, self.pending, self.streak = None, None, None, 0
+        self.pose_missing_since = None
 
     def select(self, box, keypoints=None, frame=None, t=0.0):
         self.clear()
@@ -123,8 +130,9 @@ class ShooterTracker:
             self.signature = engine.torso_signature(frame, np.asarray(keypoints, float), self.box)
         return self.view("tracking", 0.0)
 
-    def view(self, state, gap):
-        return {"state": state, "box": None if self.box is None else self.box.tolist(), "keypoints": self.keypoints, "gap": float(gap)}
+    def view(self, state, gap, reason=""):
+        return {"state": state, "box": None if self.box is None else self.box.tolist(), "keypoints": self.keypoints, "gap": float(gap),
+                "reason": reason}
 
     def learn(self, frame, box, keypoints, others):
         """The pose app's running torso colour, from clear frames where no one else overlaps the shooter."""
@@ -151,6 +159,14 @@ class ShooterTracker:
             if refound:
                 self.refinds.append({"time": float(t), "gap_s": float(t - self.lost_since), "method": "overlap"})
             self.box, self.keypoints = boxes[k], people[k][1]
+            if self.keypoints is not None:
+                self.pose_missing_since = None
+            elif self.pose_missing_since is None:
+                self.pose_missing_since = t
+            elif t - self.pose_missing_since > POSE_MISSING_S:
+                missing = t - self.pose_missing_since
+                self.clear()
+                return self.view("lost", missing, "pose missing")
             self.learn(frame, self.box, self.keypoints, [b for i, b in enumerate(boxes) if i != k])
             self.lost_since, self.pending, self.streak = None, None, 0
             return self.view("re-found" if refound else "tracking", 0.0)
@@ -160,7 +176,7 @@ class ShooterTracker:
         if gap > self.refind_s or self.signature is None or frame is None:
             if gap > self.refind_s:
                 self.clear()
-                return self.view("lost", gap)
+                return self.view("lost", gap, "not seen")
             return self.view("re-finding", gap)
         last, allowed = engine.centre(self.box), (engine.REACQUIRE_HEIGHTS + engine.REACQUIRE_SPEED * gap) * self.reference_height
         candidates = []
@@ -191,6 +207,7 @@ class ShooterTracker:
             return self.view("re-finding", gap)
         self.refinds.append({"time": float(t), "gap_s": float(gap), "method": "colour", "colour_distance": float(distance)})
         self.box, self.keypoints, self.lost_since, self.pending, self.streak = box, keypoints, None, None, 0
+        self.pose_missing_since = None
         return self.view("re-found", gap)
 
 

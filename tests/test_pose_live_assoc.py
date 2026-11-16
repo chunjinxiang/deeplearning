@@ -71,6 +71,10 @@ class PlausiblePersonTests(unittest.TestCase):
         self.assertFalse(live_assoc.plausible_person([600, 100, 620, 130], None, 720)[0])          # a light: 30 px high
         self.assertFalse(live_assoc.plausible_person([600, 100, 610, 400], None, 720)[0])          # a court line: 30x taller than wide
         self.assertFalse(live_assoc.plausible_person(box, person(640, 400, conf=0.1)[1], 720)[0])  # no confident joints
+        line = [740, 445, 770, 585]                                                                # the red court line's false box
+        self.assertEqual(live_assoc.plausible_person(line, None, 720), (True, "unverified"))       # box checks alone pass it
+        self.assertEqual(live_assoc.plausible_person(line, None, 720, pose_checked=True), (False, "no body pose"))
+        self.assertIn("choose a person", live_assoc.plain_reason("no body pose"))
 
 
 class TrackerTests(unittest.TestCase):
@@ -116,6 +120,25 @@ class TrackerTests(unittest.TestCase):
         self.assertEqual(state["state"], "re-finding")
         state = tracker.update(0.2, [(box, k), person(800, 400)], frame_with(((400, 400), self.RED), ((800, 400), self.BLUE)))
         self.assertEqual(state["state"], "re-found")
+
+    def test_a_box_without_a_pose_for_over_one_second_is_dropped(self):
+        tracker = live_assoc.ShooterTracker()
+        line = np.array([740.0, 445.0, 770.0, 585.0])
+        tracker.select(line, None, frame_with(), 10.0)
+        states = [tracker.update(10.0 + i / 30, [(line, None)], frame_with()) for i in range(1, 40)]
+        names = [s["state"] for s in states]
+        self.assertEqual(names.count("lost"), 1)
+        lost = states[names.index("lost")]
+        self.assertEqual(lost["reason"], "pose missing")
+        self.assertGreater(lost["gap"], live_assoc.POSE_MISSING_S)
+        self.assertEqual(live_assoc.plain_reason(lost["reason"]), "Shooter lost: select again.")
+
+    def test_short_pose_dropouts_keep_the_selection(self):
+        tracker = live_assoc.ShooterTracker()
+        box, k = person(400, 400)
+        tracker.select(box, k, frame_with(((400, 400), self.RED)), 0.0)
+        states = [tracker.update(i / 30, [(box, k if i % 20 < 15 else None)], frame_with(((400, 400), self.RED))) for i in range(1, 120)]
+        self.assertTrue(all(s["state"] == "tracking" for s in states))     # 5-frame gaps in the pose, every 20 frames
 
     def test_does_not_take_a_differently_coloured_person(self):
         tracker = live_assoc.ShooterTracker()

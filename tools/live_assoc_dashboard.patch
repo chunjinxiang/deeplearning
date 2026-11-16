@@ -2,10 +2,13 @@ Live association patch for the live dashboard (feature/live-pose-court at 52cb2f
 Needs courtvision/pose/live_assoc.py (branch pose/live-assoc, via pose/dev). The pose-only fallback is off unless LIVE_ASSOC_FALLBACK=1.
 - app/live/pose.py: follow the selected shooter with live_assoc.ShooterTracker (re-found by shirt colour after a loss of up to 1 s;
   two similar candidates refused), hide the selection while re-finding, keep the 0.5 s frame-gap revoke, and drop implausible
-  "people" (court lines, lights) with live_assoc.plausible_person. Pose still runs only while a shooter is selected.
+  "people" (court lines, lights) with live_assoc.plausible_person. Pose still runs only while a shooter is selected, plus once when the
+  user picks a box: a pick with no body pose is refused. While selected, boxes with no body pose are dropped, and a shooter whose pose
+  is missing for more than 1 s is dropped with "Shooter lost: select again."
 - app/live/form.py: release at the stream's real frame rate (live_assoc.pose_release_in_window), the labelled pose-only fallback
   (live_assoc.pose_only_association) when the ball chain fails, others' poses kept in the history for it, plain-language reasons.
-- tests: one preview test now expects a short loss to be re-found (then dropped after 1 s); one new test for the opt-in fallback.
+- tests: one preview test now expects a short loss to be re-found (then dropped after 1 s); new tests for a refused pose-less pick and
+  the opt-in fallback.
 
 diff --git a/app/live/form.py b/app/live/form.py
 index 4803ba82..33569fe7 100644
@@ -86,7 +89,7 @@ index 4803ba82..33569fe7 100644
              active.append(self.cache[key])
          self.current=active
 diff --git a/app/live/pose.py b/app/live/pose.py
-index cbf67086..15bad47d 100644
+index cbf67086..07f84be6 100644
 --- a/app/live/pose.py
 +++ b/app/live/pose.py
 @@ -47,13 +47,14 @@ class SelectedPersonPreview:
@@ -105,12 +108,18 @@ index cbf67086..15bad47d 100644
          else:
              match=next((p for p in self.people if p['id']==person),None)
              if match is None:raise ValueError('That person is no longer in this frame.')
-@@ -61,30 +62,50 @@ class SelectedPersonPreview:
+@@ -61,30 +62,54 @@ class SelectedPersonPreview:
              if any(p['id']!=person and overlap(p['box'],match['box'])>.2 for p in self.people):
                  raise ValueError('People overlap here. Resume until they separate, then select again.')
              self.selected=match['box'][:];self.keypoints=[];self.raw_keypoints=None;self.last_time=None;self.selection_id+=1
 +            from courtvision.pose import live_assoc
-+            self.tracker=live_assoc.ShooterTracker();self.tracker.select(match['box'],self.people_poses.get(person),self.image)
++            points=self.people_poses.get(person)
++            if points is None:
++                # Pose runs once for the pick (never automatically), so a court line or light can't be selected.
++                points=self.pose_of(match['box'],self.detector.predict(self.image))
++                if points is None or not live_assoc.plausible_person(match['box'],points,self.height)[0]:
++                    self.selected=None;raise ValueError(live_assoc.plain_reason('no body pose'))
++            self.tracker=live_assoc.ShooterTracker();self.tracker.select(match['box'],points,self.image)
              self.status='Person selected. Waiting for the next frame.'
          return self.snapshot()
  
@@ -133,12 +142,9 @@ index cbf67086..15bad47d 100644
 +            except Exception as error:
 +                # Disable only the preview. Shooting inference and Stop remain available.
 +                self.error='Pose preview unavailable; shooting continues. '+str(error);self.keypoints=[];return self.snapshot()
-+        def pose_of(box):
-+            m=sorted([(overlap(box,p['box']),p) for p in poses],key=lambda x:x[0],reverse=True)
-+            return None if not m or m[0][0]<.3 or (len(m)>1 and m[0][0]-m[1][0]<.15) else np.asarray(m[0][1]['keypoints'],float)
-+        # Drop court lines, lights and other implausible "people": box size and shape always, joints once pose runs.
-+        kept=[(p['box'],pose_of(p['box'])) for p in self.people]
-+        kept=[(b,k) for b,k in kept if live_assoc.plausible_person(b,k,self.height)[0]]
++        # Drop court lines, lights and other implausible "people": box size and shape always; once pose runs, boxes with no body pose too.
++        kept=[(p['box'],self.pose_of(p['box'],poses)) for p in self.people]
++        kept=[(b,k) for b,k in kept if live_assoc.plausible_person(b,k,self.height,pose_checked=following)[0]]
 +        self.people=[{'id':i+1,'box':b} for i,(b,_) in enumerate(kept)];self.people_poses={i+1:k for i,(_,k) in enumerate(kept)}
 +        if following:
 +            # A short loss (up to 1 s) is re-found by shirt colour; two similar candidates are refused.
@@ -148,7 +154,8 @@ index cbf67086..15bad47d 100644
 +            state={'box':None} if gap else self.tracker.update(seconds,kept,image)
 +            self.selected=None
 +            if state['box'] is None:
-+                self.tracker=None;self.status='Selection lost or ambiguous. Select the shooter again.'
++                self.tracker=None
++                self.status='Selection lost or ambiguous. Select the shooter again.' if gap else live_assoc.plain_reason('pose missing')
 +            elif state['state'] not in ('tracking','re-found'):
 +                self.status='Shooter hidden or overlapped; re-finding by shirt colour for up to 1 s.'
              else:
@@ -167,6 +174,18 @@ index cbf67086..15bad47d 100644
                          if len(points)==17 and all(len(p)==3 and all(math.isfinite(v) for v in p) for p in points):
                              self.raw_keypoints=[list(map(float,p)) for p in points]
                          self.keypoints=[([float(x),float(y),float(c)] if all(math.isfinite(v) for v in (x,y,c)) and c>=.5 and x>0 and y>0
+@@ -97,6 +122,11 @@ class SelectedPersonPreview:
+         self.last_time=seconds
+         return self.snapshot()
+ 
++    def pose_of(self,box,poses):
++        import numpy as np
++        m=sorted([(overlap(box,p['box']),p) for p in poses],key=lambda x:x[0],reverse=True)
++        return None if not m or m[0][0]<.3 or (len(m)>1 and m[0][0]-m[1][0]<.15) else np.asarray(m[0][1]['keypoints'],float)
++
+     def snapshot(self,closed=False):
+         return dict(enabled=self.enabled,available=self.enabled and not self.error,
+                     model='Frozen YOLO11m-pose',preview_imgsz=getattr(self.detector,'imgsz',POSE_IMGSZ),frame_id=self.frame_id,selection_id=self.selection_id,
 diff --git a/tests/test_live_form.py b/tests/test_live_form.py
 index c8b5ad33..26d563c0 100644
 --- a/tests/test_live_form.py
@@ -185,7 +204,7 @@ index c8b5ad33..26d563c0 100644
          self.rows[30]['selection']=2;self.assertIsNone(self.run_match()['window'])
          self.rows[30]['selection']=1;self.rows[30]['raw']=None;self.assertIsNone(self.run_match()['window'])
 diff --git a/tests/test_live_pose.py b/tests/test_live_pose.py
-index 33afa013..4e90c084 100644
+index 33afa013..91b4514c 100644
 --- a/tests/test_live_pose.py
 +++ b/tests/test_live_pose.py
 @@ -21,7 +21,9 @@ class PreviewTests(unittest.TestCase):
@@ -199,3 +218,16 @@ index 33afa013..4e90c084 100644
      def test_overlap_and_gap_require_reselection(self):
          self.select();v=self.preview.update(None,.1,people(BOX,[15,10,65,110]));self.assertIsNone(v['selected_box'])
          self.select();v=self.preview.update(None,.1,people(BOX));v=self.preview.update(None,1,people(BOX));self.assertIsNone(v['selected_box'])
+@@ -43,6 +45,12 @@ class PreviewTests(unittest.TestCase):
+         v=self.preview.update(None,.1,people(BOX));self.assertFalse(v['available']);self.assertEqual(v['keypoints'],[])
+         self.assertEqual(self.preview.snapshot(closed=True)['people'],[])
+ 
++    def test_a_box_without_a_body_pose_cannot_be_selected(self):
++        self.preview.detector.predict=lambda _: []  # e.g. a court line detected as a player
++        view=self.preview.update(None,0,people(BOX))
++        with self.assertRaisesRegex(ValueError,'No body pose'):self.preview.select(view['frame_id'],1)
++        self.assertIsNone(self.preview.selected)
++
+ class PoseApiTests(DashboardLiveTests):
+     # Reuse the engine fixtures, with only additional pose-specific tests collected below.
+     def test_pose_api_opt_in_selection_clear_and_new_session(self):
