@@ -367,6 +367,16 @@ importance by feature group.
 lower bound is above 0.5. Every other row is descriptive. Caveats reported whatever the result: 4 people; distance and spot not controlled;
 about a quarter of shots made; a pooled AUC can partly reflect differences between people's make rates (hence the base-rate row).
 
+- **Result, 16 Nov (run once; `pose_03` section 10):** 270 shots, 64 made. Main model: leave-one-person-out AUC 0.519, 95% CI 0.438 to
+  0.593; within person 0.454. **Pose doesn't help** by the pre-registered rule. No other row's CI lower bound was above 0.5 either:
+  - kinematics alone 0.525 (0.449 to 0.602);
+  - consistency alone 0.511;
+  - block 1 alone 0.455;
+  - gradient boosting 0.524;
+  - full window 0.484.
+
+  The base-rate baseline came out at 0.429. Permuting any feature group dropped the main model's AUC by 0.012 or less.
+
 ## Post-freeze task A: the teacher as a "max" pose model (pre-registered 13 Nov, before any result; `data/pose/max_model.json`)
 
 No frozen test result, model or setting changes: the defaults stay, and max is a new option. Max is yolo11x-pose, task 12's teacher, at

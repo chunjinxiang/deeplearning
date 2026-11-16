@@ -1,0 +1,368 @@
+{
+ "preregistered": "docs/pose_plan.md, Outcome-from-pose test (16 Nov)",
+ "shots": 270,
+ "made": 64,
+ "per_person": {
+  "p1": {
+   "shots": 113,
+   "made": 33
+  },
+  "p2": {
+   "shots": 76,
+   "made": 15
+  },
+  "p3": {
+   "shots": 44,
+   "made": 11
+  },
+  "p4": {
+   "shots": 37,
+   "made": 5
+  }
+ },
+ "per_group": {
+  "01 navy": {
+   "shots": 25,
+   "made": 7
+  },
+  "01 red": {
+   "shots": 15,
+   "made": 6
+  },
+  "02 red": {
+   "shots": 26,
+   "made": 6
+  },
+  "p1": {
+   "shots": 88,
+   "made": 26
+  },
+  "p2": {
+   "shots": 35,
+   "made": 3
+  },
+  "p3": {
+   "shots": 44,
+   "made": 11
+  },
+  "p4": {
+   "shots": 37,
+   "made": 5
+  }
+ },
+ "enrolment_left_out": {
+  "p1": [
+   "individual_1-000222-0",
+   "individual_1-000484-0",
+   "individual_1-000752-0",
+   "individual_1-002116-0",
+   "individual_1-003058-0",
+   "individual_1-003192-0",
+   "individual_1-003402-0",
+   "individual_1-003614-0",
+   "individual_1-003828-0",
+   "individual_1-004000-0"
+  ],
+  "p2": [
+   "individual_1-001802-0",
+   "individual_1-013426-0",
+   "individual_1-013602-0",
+   "individual_1-013742-0",
+   "individual_1-013898-0",
+   "individual_1-014096-0",
+   "individual_1-014314-0",
+   "individual_1-014488-0",
+   "individual_1-014766-0",
+   "individual_1-015078-0"
+  ],
+  "p3": [
+   "individual_1-002240-0",
+   "individual_1-002600-0",
+   "individual_2-010228-0",
+   "individual_2-010372-0",
+   "individual_2-010514-0",
+   "individual_2-010710-0",
+   "individual_2-010888-0",
+   "individual_2-011084-0",
+   "individual_2-011314-0",
+   "individual_2-011618-0"
+  ],
+  "p4": [
+   "individual_2-022028-0",
+   "individual_2-022310-0",
+   "individual_2-022506-0",
+   "individual_2-022810-0",
+   "individual_2-023042-0",
+   "individual_2-023216-0",
+   "individual_2-023408-0",
+   "individual_2-023674-0",
+   "individual_2-024044-0",
+   "individual_2-024190-0"
+  ],
+  "01 navy": [
+   "independent_test_001",
+   "independent_test_002",
+   "independent_test_003",
+   "independent_test_005",
+   "independent_test_006",
+   "independent_test_007",
+   "independent_test_009",
+   "independent_test_011",
+   "independent_test_012",
+   "independent_test_013"
+  ],
+  "01 red": [
+   "independent_test_004",
+   "independent_test_008",
+   "independent_test_010",
+   "independent_test_015",
+   "independent_test_017",
+   "independent_test_019",
+   "independent_test_021",
+   "independent_test_023",
+   "independent_test_024",
+   "independent_test_030"
+  ],
+  "02 red": [
+   "trajectory_training_batch_v2_001",
+   "trajectory_training_batch_v2_002",
+   "trajectory_training_batch_v2_003",
+   "trajectory_training_batch_v2_004",
+   "trajectory_training_batch_v2_005",
+   "trajectory_training_batch_v2_006",
+   "trajectory_training_batch_v2_007",
+   "trajectory_training_batch_v2_008",
+   "trajectory_training_batch_v2_009",
+   "trajectory_training_batch_v2_010"
+  ]
+ },
+ "rows": [
+  {
+   "row": "main: logistic, a+b+c, masked",
+   "model": "logistic",
+   "features": "abc",
+   "window": "masked",
+   "leave_one_person_out": {
+    "pooled_auc": 0.5188106796116505,
+    "ci": [
+     0.4380813506524428,
+     0.592931586268864
+    ],
+    "per_person_auc": {
+     "p1": 0.5450757575757575,
+     "p2": 0.571584699453552,
+     "p3": 0.5344352617079889,
+     "p4": 0.44375
+    }
+   },
+   "within_person": {
+    "per_person": {
+     "p1": 0.4878787878787879,
+     "p2": 0.6340983606557378,
+     "p3": 0.48484848484848475,
+     "p4": 0.20875000000000005
+    },
+    "mean": 0.45389390834575266
+   },
+   "permutation_auc_drop": {
+    "a kinematics": 0.012139714805825208,
+    "b consistency": 0.0017862560679611228,
+    "c block 1": 0.008654429611650527
+   }
+  },
+  {
+   "row": "logistic, a only",
+   "model": "logistic",
+   "features": "a",
+   "window": "masked",
+   "leave_one_person_out": {
+    "pooled_auc": 0.5250303398058253,
+    "ci": [
+     0.4494528253019181,
+     0.6022224950782428
+    ],
+    "per_person_auc": {
+     "p1": 0.5121212121212121,
+     "p2": 0.4765027322404371,
+     "p3": 0.5426997245179064,
+     "p4": 0.5125000000000001
+    }
+   },
+   "within_person": {
+    "per_person": {
+     "p1": 0.554469696969697,
+     "p2": 0.6297267759562841,
+     "p3": 0.5862258953168044,
+     "p4": 0.43125
+    },
+    "mean": 0.5504180920606964
+   }
+  },
+  {
+   "row": "logistic, b only, masked",
+   "model": "logistic",
+   "features": "b",
+   "window": "masked",
+   "leave_one_person_out": {
+    "pooled_auc": 0.5109981796116505,
+    "ci": [
+     0.4301376248392194,
+     0.5906422408590933
+    ],
+    "per_person_auc": {
+     "p1": 0.4886363636363636,
+     "p2": 0.4896174863387978,
+     "p3": 0.5426997245179064,
+     "p4": 0.54375
+    }
+   },
+   "within_person": {
+    "per_person": {
+     "p1": 0.4469696969696969,
+     "p2": 0.5173770491803278,
+     "p3": 0.3790633608815427,
+     "p4": 0.40249999999999997
+    },
+    "mean": 0.43647752675789186
+   }
+  },
+  {
+   "row": "logistic, c only, masked",
+   "model": "logistic",
+   "features": "c",
+   "window": "masked",
+   "leave_one_person_out": {
+    "pooled_auc": 0.4554763349514563,
+    "ci": [
+     0.37085709828166724,
+     0.5342099112450609
+    ],
+    "per_person_auc": {
+     "p1": 0.48219696969696973,
+     "p2": 0.5202185792349727,
+     "p3": 0.4352617079889808,
+     "p4": 0.37500000000000006
+    }
+   },
+   "within_person": {
+    "per_person": {
+     "p1": 0.48545454545454547,
+     "p2": 0.586448087431694,
+     "p3": 0.43691460055096415,
+     "p4": 0.33999999999999997
+    },
+    "mean": 0.46220430835930093
+   }
+  },
+  {
+   "row": "gradient boosting, a+b+c, masked",
+   "model": "boosting",
+   "features": "abc",
+   "window": "masked",
+   "leave_one_person_out": {
+    "pooled_auc": 0.524120145631068,
+    "ci": [
+     0.43234043301437003,
+     0.6107487737965493
+    ],
+    "per_person_auc": {
+     "p1": 0.5378787878787878,
+     "p2": 0.6437158469945355,
+     "p3": 0.5234159779614325,
+     "p4": 0.5375
+    }
+   },
+   "within_person": {
+    "per_person": {
+     "p1": 0.5489393939393941,
+     "p2": 0.5849180327868853,
+     "p3": 0.49393939393939396,
+     "p4": 0.48500000000000004
+    },
+    "mean": 0.5281992051664183
+   }
+  },
+  {
+   "row": "secondary: logistic, a+b+c, full window",
+   "model": "logistic",
+   "features": "abc",
+   "window": "full",
+   "leave_one_person_out": {
+    "pooled_auc": 0.4836165048543689,
+    "ci": [
+     0.40498299683287514,
+     0.5603533329620156
+    ],
+    "per_person_auc": {
+     "p1": 0.5386363636363636,
+     "p2": 0.44371584699453553,
+     "p3": 0.559228650137741,
+     "p4": 0.325
+    }
+   },
+   "within_person": {
+    "per_person": {
+     "p1": 0.5062878787878788,
+     "p2": 0.566775956284153,
+     "p3": 0.5548209366391184,
+     "p4": 0.395
+    },
+    "mean": 0.5057211929277876
+   }
+  },
+  {
+   "row": "secondary: logistic, b only, full window",
+   "model": "logistic",
+   "features": "b",
+   "window": "full",
+   "leave_one_person_out": {
+    "pooled_auc": 0.48938106796116504,
+    "ci": [
+     0.4117041629759267,
+     0.565441479285067
+    ],
+    "per_person_auc": {
+     "p1": 0.49242424242424243,
+     "p2": 0.44153005464480877,
+     "p3": 0.5454545454545455,
+     "p4": 0.5375
+    }
+   },
+   "within_person": {
+    "per_person": {
+     "p1": 0.5081818181818182,
+     "p2": 0.4452459016393443,
+     "p3": 0.19944903581267215,
+     "p4": 0.42000000000000004
+    },
+    "mean": 0.39321918890845864
+   }
+  }
+ ],
+ "baselines": {
+  "chance": 0.5,
+  "base_rate": {
+   "pooled_auc": 0.4293841019417476,
+   "ci": [
+    0.35887035160458153,
+    0.5050759292486265
+   ],
+   "note": "each shot gets its person's make rate from that person's other shots"
+  }
+ },
+ "main_coefficients_ab": {
+  "set_ratio": 0.5520255836783213,
+  "wrist_speed_before_release": -0.45573026670114136,
+  "release_ratio": -0.42784432507685627,
+  "elbow_angle_at_release": 0.26539478140891065,
+  "load_ratio": -0.16924484092320938,
+  "smallest_knee_angle": -0.12779490027504065,
+  "wrist_above_shoulder_at_release": 0.09017974610253693,
+  "distance_ratio": -0.06980185280198745
+ },
+ "decision": {
+  "rule": "pose helps only if the main row's leave-one-person-out pooled AUC has a 95% CI lower bound above 0.5",
+  "ci_lower": 0.4380813506524428,
+  "pose_helps": false
+ }
+}
