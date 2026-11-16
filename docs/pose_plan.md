@@ -324,6 +324,44 @@ All four are drawn once per shot, and both phones of a pair get the same draw, s
 
 **Rule.** V3-aug joins the online test if its SPL random-camera AUC over non-knee faults is not more than 0.03 below block 1's on the same 2 players. A 2-player mean against the 5-player bar of 0.745 would mostly show which players were picked, so that bar is reported and doesn't decide. If V3-aug joins, it is a fifth candidate under "One rule for all candidates", and the report states how many were compared, 4 or 5. Its 0-100 mapping then rests on 2 players, as only 2 fold models exist, and is reported as such.
 
+## Task 12c: pre-registration, M3 (17 Nov, before any training or result; `data/pose/generality_results.json`, `data/pose/m3_agreement.json`)
+
+**Question.** M2 passed TrackID Outdoor but failed COCO val AP (0.348 at 1280 px, where 0.354 was needed). Do more COCO replay and a gentler
+learning rate keep general pose skill while keeping the court gain? **M3 is the third pose fine-tune attempt, after L2 and M2, and there will be
+no fourth, whatever the result.** No frozen scorer, rule threshold or M2 result changes.
+
+**Recipe: M2's, with exactly two changes.** M2's settings are read from its run (`args.yaml`, Ultralytics 8.4.173): yolo11m-pose from its COCO
+weights, 960 px, batch 12, at most 50 epochs with patience 15, seed 0, deterministic, the task 12b data lists (`generality.yaml`), Ultralytics
+defaults otherwise. M2 had `optimizer: auto`, which chose MuSGD with lr0 0.01 and warmup bias lr 0 (the head's class layers at 3x).
+It built the optimizer with momentum 0.9, but warmup sets momentum from the first step, ending at the default 0.937, which M2 trained with.
+1. **COCO replay 60%:** every epoch is all 20,428 scene images plus a fresh draw of 30,642 COCO images, shuffled, so each batch of 12 is 60% COCO
+   on average (M2: 13,619, 40%). Epochs are 1.5 times M2's (4,256 batches), so training takes about 15-16 h.
+2. **Half the learning rate:** MuSGD, lr0 0.005, warmup bias lr 0, set explicitly, as `auto` ignores lr0; momentum stays at the
+   default, as for M2. The 3x groups halve too.
+
+The only other code difference: M3's COCO draw is keyed to the epoch number, so a run resumed from `last.pt` after a restart draws the same
+images as an uninterrupted one. M2's sampler is unchanged.
+
+**Data.** The same lists as task 12b: never the TrackID3x3 test videos, the 6 Nov session, the online test videos or the reserved own clips
+(`generality.check_lists` refuses them).
+
+**Primary rule, M2's, unchanged.** M3 qualifies as "Accurate (fine-tuned)" only if both hold, at 1280 px against stock Accurate at 1280 px:
+- COCO val2017 pose AP (Ultralytics' COCO-style metric, as for M2) at least 0.354, which is stock's 0.384 minus 0.03;
+- TrackID3x3 Outdoor (`IMG_0104`) PCK at 0.1 above stock's, with the 95% paired bootstrap CI (2-second blocks) above 0.
+
+**Secondary rule, score agreement, the method of post-freeze task A ("max") unchanged.** The 102 labelled old own adaptation shots (01 navy,
+01 red, 02 red); the app's scoring path (`live.FormScorer`, frozen fits and mappings, PyTorch on the GPU); each group enrols its first 10
+usable shots per pose model and scores every later shot. M3 at 1280 px may feed the scorers only if the Spearman between its scores and stock
+Accurate's (the stored keypoints), pooled over the later shots both made usable, is at least 0.9 for both V1 upper and V1 upper + A. Otherwise
+M3 is for pose display and player finding only: no enrolment and no score. The secondary rule only matters if the primary one passes; if the
+primary fails, M3 isn't offered at all. Both are reported either way.
+
+**Reported, not deciding:** the 960 px rows, COCO keypoints-only AP, Indoor and Drone PCK, agreement with the teacher on the validation scenes,
+jitter, per-group Spearman, the mean score difference, and Spearman on the shots in own validation blocks only.
+
+**Limits, stated now.** One seed. Unlike max, M3 trained on teacher labels of frames from some of the agreement shots (own training blocks), so
+the validation-block subset is reported beside the pooled number. Wiring a qualifying M3 into the app is a separate task.
+
 ## UI-PRMD transfer test (pre-registered 16 Nov, before any score; `data/pose/uiprmd_results.json`)
 
 A separate experiment: does our personalised consistency scoring, exactly as frozen, separate correct from incorrect rehab exercise
@@ -663,6 +701,8 @@ Remaining pose tasks (after the final modelling decision):
 12b. (Pose estimators.) Fine-tune Lite and Accurate for generality, with COCO replay, see "Task 12b: pre-registration" above. This shares its number with the
     online test videos line. Done: neither qualifies, so the task 12 Lite and stock Accurate stay, see "Task 12b result, M2" and "Task 12b result, L2"
     below.
+12c. (Pose estimators.) M3: Accurate fine-tuned with 60% COCO replay and half M2's learning rate, the third and last pose fine-tune, see
+    "Task 12c: pre-registration, M3" above.
 13. (Optional) temporal keypoint refiner.
 14. `pose_03` final evaluation. Models frozen 10 Nov; the final tests are done, see "Final test results, 10 Nov 2026" above. After the online
     re-run (11 Nov, corrected hands), V1 upper is the default, A the classical scorer and V1 upper + A the Deep option.
