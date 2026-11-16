@@ -324,6 +324,52 @@ All four are drawn once per shot, and both phones of a pair get the same draw, s
 
 **Rule.** V3-aug joins the online test if its SPL random-camera AUC over non-knee faults is not more than 0.03 below block 1's on the same 2 players. A 2-player mean against the 5-player bar of 0.745 would mostly show which players were picked, so that bar is reported and doesn't decide. If V3-aug joins, it is a fifth candidate under "One rule for all candidates", and the report states how many were compared, 4 or 5. Its 0-100 mapping then rests on 2 players, as only 2 fold models exist, and is reported as such.
 
+## UI-PRMD transfer test (pre-registered 16 Nov, before any score; `data/pose/uiprmd_results.json`)
+
+A separate experiment: does our personalised consistency scoring, exactly as frozen, separate correct from incorrect rehab exercise
+repetitions when each subject enrols on their own correct repetitions? Scalability evidence only, with no medical claim. No frozen scorer,
+mapping, setting or result changes: the fits come through `frozen.load`. Results go in `pose_03` section 7.
+
+**Data and licence.** UI-PRMD (Vakanski, Jun, Paul, Baker, "A Data Set of Human Body Movements for Physical Rehabilitation Exercises",
+Data 3(1):2, 2018, doi 10.3390/data3010002), Open Data Commons PDDL-1.0, from the authors' Zenodo record (doi 10.5281/zenodo.23104965; the
+old university page now returns 404). The segmented correct and incorrect Kinect v2 recordings, the README and the authors' Visualize code
+were downloaded into `data/raw/uiprmd/` (git-ignored, never committed), each checked against its Zenodo MD5 (`data/pose/uiprmd_manifest.json`).
+10 healthy subjects, 10 movements, 10 correct and 10 incorrect repetitions each (the incorrect ones acted "in a suboptimal manner"): 2000
+repetitions, all converted, none skipped. Before this was written, only the data were checked (anatomy and drawn skeletons); no score.
+
+**Conversion** (`courtvision/pose/uiprmd.py`). Kinect positions are relative to the parent joint in the parent's frame; they are made absolute
+exactly as the authors' `UI-PRMD Visualize/Animation.m` does (offsets rotated by the chain of ancestors' Z*Y*X Euler angles), without the
+smoothing that file applies for display. Units are centimetres (the paper says millimetres; bone lengths of 20-40 show centimetres). Then a
+pinhole projection from the Kinect's own viewpoint (front view; the subjects face the camera), COCO-17 mapping (head to nose; upper arm,
+forearm, hand to shoulder, elbow, wrist; upper leg, lower leg, foot to hip, knee, ankle), eyes and ears at confidence 0 as V1 already does for
+the legs, every mapped joint at confidence 1, each repetition resampled linearly to the 48-frame window, and our 2D normalisation
+(`preprocess.normalise_2d`). No mirroring: every enrolment and score is within one subject and one movement.
+
+**Known data limit, found in the check before any score.** The authors write that their conversion "is correct for the upper body joints,
+but it is not entirely correct for all lower body joints", naming m03, m04 and m05. Our drawn skeletons agree: the arms are plausible in every
+movement, while legs cross or collapse in parts of m01, m04 and m05. So the lower-body results rest on an unreliable reconstruction, whatever
+they show.
+
+**Design.** Per subject and movement: enrol 5 correct repetitions chosen at random (seed from movement and subject, base seed 0), score the
+other 5 correct and all 10 incorrect. AUC = correct vs incorrect on the scorer's distance (V1 upper + A: its z-score sum). Inside one
+enrolment the raw distance ratio is the distance over a constant, so its AUC is the same; the 0-100 mappings were calibrated on basketball
+shots and are not used. Scorers exactly as frozen: V1 upper, V1 upper + A, block 1 (full body), A, B2. Labelled extra: A and B2 with their
+whitened PCA refitted on UI-PRMD, leave one subject out (the other 9 subjects' correct repetitions of all 10 movements), same class and
+component count as frozen (B2 160, A 240).
+
+**Groups.** Upper-limb: m07-m10 (shoulder abduction, extension, internal-external rotation, scaption). Lower-body: m01-m06 (deep squat,
+hurdle step, inline lunge, side lunge, sit to stand, standing active straight leg raise). **Expected by design:** the upper-body scorers
+(V1 upper, V1 upper + A, A) don't look at the legs, so they should fail on the lower-body movements. Descriptive row: lower-body without
+the authors' flagged m03-m05 (m01, m02, m06).
+
+**Statistics.** Each subject's group AUC is the mean over the group's movements; the group result is the mean over the 10 subjects with a
+95% bootstrap CI (2000 resamples of subjects, seed 0). Each scorer against A: the paired difference of subject means, with the same bootstrap.
+
+**Rules, fixed now.** Primary, "transfers": frozen V1 upper's mean AUC over the upper-limb movements has a CI lower bound above 0.6.
+Secondary: block 1 and B2 on the lower-body movements, same rule. Everything else is descriptive, including the refit extra and the
+descriptive lower-body row. Limitations reported whatever the result: healthy subjects acting the errors, Kinect noise and the lower-body
+conversion, front view only, each repetition (2-5 s) compressed into our 1.3 s window, small n (10 subjects; 5 vs 10 repetitions per AUC).
+
 ## Outcome-from-pose test (pre-registered 16 Nov, before any feature or result; `data/pose/outcome_results.json`)
 
 A separate question from the consistency score: does the pose up to the moment of release carry information about make or miss? No frozen

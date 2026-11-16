@@ -1,0 +1,33 @@
+{
+ "dataset": "UI-PRMD: University of Idaho Physical Rehabilitation Movements Data Set",
+ "licence": "Open Data Commons Public Domain Dedication and License v1.0 (PDDL-1.0)",
+ "licence_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+ "citation": "A. Vakanski, H.-p. Jun, D. Paul and R. Baker, A Data Set of Human Body Movements for Physical Rehabilitation Exercises, Data 3(1):2, 2018. doi:10.3390/data3010002",
+ "source": "https://doi.org/10.5281/zenodo.23104965 (the authors' Zenodo record; the old university page returns 404)",
+ "local_folder": "data/raw/uiprmd (git-ignored; never committed)",
+ "files_md5": {
+  "Segmented Movements.zip": "7626dfdd0ceb3a7cebf9e1e0d0cb173f",
+  "Incorrect Segmented Movements.zip": "edce6554a6a295729a23f8209f50dea4",
+  "README.md": "e0e598d5f0a9e1276705ca63e944c349",
+  "UI-PRMD Visualize.zip": "384ce6d58afabfc39524f76ab9419eef"
+ },
+ "used": "Kinect v2, segmented repetitions, positions and angles; correct and incorrect",
+ "counts": {
+  "correct_position_files": 1000,
+  "incorrect_position_files": 1000,
+  "movements": 10,
+  "subjects": 10
+ },
+ "movements": {
+  "m01": "deep squat",
+  "m02": "hurdle step",
+  "m03": "inline lunge",
+  "m04": "side lunge",
+  "m05": "sit to stand",
+  "m06": "standing active straight leg raise",
+  "m07": "standing shoulder abduction",
+  "m08": "standing shoulder extension",
+  "m09": "standing shoulder internal-external rotation",
+  "m10": "standing shoulder scaption"
+ }
+}
