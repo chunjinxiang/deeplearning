@@ -82,5 +82,56 @@ class DesignTests(unittest.TestCase):
         self.assertEqual((uiprmd.PRIMARY, uiprmd.BAR), (("V1 upper", "upper-limb"), 0.6))
 
 
+class RetestTests(unittest.TestCase):
+    def test_gate_rule(self):
+        self.assertTrue(uiprmd.gate_passes([0.45, 0.58]))        # includes 0.5
+        self.assertTrue(uiprmd.gate_passes([0.51, 0.59]))        # upper bound below 0.6
+        self.assertFalse(uiprmd.gate_passes([0.52, 0.65]))
+        self.assertFalse(uiprmd.gate_passes([0.95, 0.99]))
+
+    def test_canonical_bones_keep_direction_and_take_the_given_length(self):
+        rng = np.random.default_rng(0)
+        joints = rng.normal(size=(5, 22, 3)) * 10
+        lengths = np.r_[0.0, np.arange(1, 22)].astype(float)
+        out = uiprmd.canonical(joints, lengths)
+        np.testing.assert_allclose(out[:, 0], 0.0)                                   # root at the origin
+        got = uiprmd.bone_lengths(out)
+        np.testing.assert_allclose(got[:, 1:], np.tile(lengths[1:], (5, 1)), atol=1e-9)
+        for joint in (3, 9, 14, 21):
+            parent = uiprmd.PARENT[joint]
+            a = joints[:, joint - 1] - joints[:, parent - 1]
+            b = out[:, joint - 1] - out[:, parent - 1]
+            cosine = np.sum(a * b, -1) / (np.linalg.norm(a, axis=-1) * np.linalg.norm(b, axis=-1))
+            np.testing.assert_allclose(cosine, 1.0, atol=1e-9)
+
+    def test_vicon_camera_sees_a_facing_subject_the_right_way_round(self):
+        points = np.zeros((4, 39, 3))
+        def put(name, xyz):
+            points[:, uiprmd.VICON.index(name)] = xyz
+        # a subject at the origin facing +y: their left is -x, head 1.6 m up, pelvis 1 m up
+        for name, xyz in {"LFHD": (-50, 80, 1650), "RFHD": (50, 80, 1650), "LBHD": (-50, -80, 1650), "RBHD": (50, -80, 1650),
+                          "LSHO": (-200, 0, 1400), "RSHO": (200, 0, 1400), "LASI": (-120, 60, 1000), "RASI": (120, 60, 1000),
+                          "LPSI": (-60, -80, 1000), "RPSI": (60, -80, 1000)}.items():
+            put(name, xyz)
+        centre, right, up, forward = uiprmd.vicon_camera({(7, 1, 1, True): points})
+        np.testing.assert_allclose(forward, [0, -1, 0], atol=1e-9)                   # the camera stands in front, looking back at them
+        left_x = ((points[0, uiprmd.VICON.index("LSHO")] - centre) @ right)
+        right_x = ((points[0, uiprmd.VICON.index("RSHO")] - centre) @ right)
+        self.assertGreater(left_x, right_x)                                          # their left shoulder on the image's right
+
+    def test_the_scorers_refuse_to_run_when_the_gate_failed(self):
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "retest.json"
+            path.write_text(json.dumps({"gate": {"passes": False}}), encoding="utf-8")
+            original, uiprmd.RETEST_JSON = uiprmd.RETEST_JSON, path
+            try:
+                with self.assertRaises(RuntimeError):
+                    uiprmd.retest()
+            finally:
+                uiprmd.RETEST_JSON = original
+
+
 if __name__ == "__main__":
     unittest.main()

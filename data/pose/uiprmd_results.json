@@ -1,4 +1,5 @@
 {
+ "status": "invalid: confounded by skeleton fit (post_hoc_body_proportions; re-test in uiprmd_retest_results.json)",
  "preregistered": "docs/pose_plan.md, UI-PRMD transfer test (16 Nov)",
  "repetitions": 2000,
  "skipped": [],

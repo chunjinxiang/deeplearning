@@ -419,6 +419,16 @@ above 0.6. **Secondary:** block 1 and B2 on lower-body m01-m06, same rule. Every
 healthy subjects acting the errors, the data source's own noise and the marker-to-joint approximation (Vicon) or remaining recording
 differences (Kinect), one virtual front view, time compression into our window, small n.
 
+- **Result, 16 Nov: inconclusive due to a recording confound** (`pose_03` section 7).
+  - Data choice: the Vicon control was 0.965 (CI 0.946 to 0.979), so canonical Kinect was used.
+  - Gate: the canonical Kinect control was 0.911 (CI 0.883 to 0.937), so the gate failed. No scorer was run and no scorer result is
+    claimed.
+  - **Correction to this pre-registration:** it said the control would be 0.5 by construction on canonical Kinect. That was wrong. 8 of the
+    12 distances are single bones and are constant there, but shoulder width and hip width span two joints and change with the collar and
+    hip bone directions, so the control partly measures posture. The gate was applied as written anyway.
+  - On Vicon, marker distances also change with posture. Neither control isolates the recording from the movement, so UI-PRMD can't test
+    the transfer claim with this design.
+
 ## Outcome-from-pose test (pre-registered 16 Nov, before any feature or result; `data/pose/outcome_results.json`)
 
 A separate question from the consistency score: does the pose up to the moment of release carry information about make or miss? No frozen

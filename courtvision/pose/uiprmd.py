@@ -208,6 +208,8 @@ def subject_aucs(score_fn, data, rows):
         for subject in SUBJECTS:
             mine = (rows[:, 0] == movement) & (rows[:, 1] == subject)
             correct = mine & (rows[:, 3] == 1)
+            if not correct.any():                           # Vicon has no m03 for subject 3; Kinect has every combination
+                continue
             enrolled = enrolment(movement, subject, rows[correct, 2])
             refs = mine & (rows[:, 3] == 1) & np.isin(rows[:, 2], enrolled)
             queries = mine & ~refs
@@ -298,9 +300,212 @@ def session_check():
     log("post-hoc body proportions: " + ", ".join(f"{g} {v['mean_auc']:.3f}" for g, v in summary["groups"].items()))
 
 
+# ---------------------------------------------------------------- re-test with a confound gate (pre-registered 16 Nov, docs/pose_plan.md)
+
+RETEST_JSON = ROOT / "data/pose/uiprmd_retest_results.json"
+RETEST_CACHE = ROOT / "outputs/pose/uiprmd/retest_windows.npz"
+VICON = ["LFHD", "RFHD", "LBHD", "RBHD", "C7", "T10", "CLAV", "STRN", "RBAK", "LSHO", "LUPA", "LELB", "LFRM", "LWRA", "LWRB", "LFIN",
+         "RSHO", "RUPA", "RELB", "RFRM", "RWRA", "RWRB", "RFIN", "LASI", "RASI", "LPSI", "RPSI", "LTHI", "LKNE", "LTIB", "LANK", "LHEE",
+         "LTOE", "RTHI", "RKNE", "RTIB", "RANK", "RHEE", "RTOE"]                   # paper Table 2 order
+COCO_FROM_VICON = {0: ("LFHD", "RFHD"), 5: ("LSHO",), 6: ("RSHO",), 7: ("LELB",), 8: ("RELB",), 9: ("LWRA", "LWRB"), 10: ("RWRA", "RWRB"),
+                   11: ("LASI", "LPSI"), 12: ("RASI", "RPSI"), 13: ("LKNE",), 14: ("RKNE",), 15: ("LANK",), 16: ("RANK",)}
+CAMERA_DISTANCE_MM, CAMERA_HEIGHT_MM = 3000.0, 1300.0
+KINECT_CAMERA_CM, KINECT_CAMERA_HEIGHT = 300.0, "chest"
+
+
+def marker(points, *names):
+    """Mean of the named markers, [..., 3]."""
+    return np.mean([points[..., VICON.index(name), :] for name in names], axis=0)
+
+
+def vicon_segments(points):
+    """[T, 39, 3] markers -> the pre-registered segment lengths over the trunk, averaged over the repetition."""
+    def length(a, b):
+        return np.linalg.norm(a - b, axis=-1).mean()
+    wrist = {side: marker(points, f"{side}WRA", f"{side}WRB") for side in "LR"}
+    segments = [length(marker(points, f"{s}SHO"), marker(points, f"{s}ELB")) for s in "LR"]
+    segments += [length(marker(points, f"{s}ELB"), wrist[s]) for s in "LR"]
+    segments += [length(marker(points, f"{s}ASI"), marker(points, f"{s}KNE")) for s in "LR"]
+    segments += [length(marker(points, f"{s}KNE"), marker(points, f"{s}ANK")) for s in "LR"]
+    segments += [length(marker(points, "LSHO"), marker(points, "RSHO")), length(marker(points, "LASI"), marker(points, "RASI"))]
+    trunk = length(marker(points, "C7"), marker(points, "T10")) + length(marker(points, "CLAV"), marker(points, "LASI", "RASI"))
+    return np.array(segments) / trunk
+
+
+def read_vicon(movement, subject, episode, correct):
+    folder = EXTRACTED / ("Segmented Movements" if correct else "Incorrect Segmented Movements") / "Vicon" / "Positions"
+    stem = f"m{movement:02d}_s{subject:02d}_e{episode:02d}_positions{'' if correct else '_inc'}.txt"
+    return np.loadtxt(folder / stem, delimiter=",").reshape(-1, 39, 3)
+
+
+def each_repetition():
+    for movement in MOVEMENTS:
+        for subject in SUBJECTS:
+            for correct in (True, False):
+                for episode in range(1, 11):
+                    yield movement, subject, episode, correct
+
+
+def canonical(joints, lengths):
+    """Kinect joints [T, 22, 3] with every bone's direction kept and its length set to ``lengths`` [22] (per subject), root at the origin."""
+    out = np.zeros_like(joints)
+    for joint in range(2, 23):
+        parent = PARENT[joint]
+        bone = joints[:, joint - 1] - joints[:, parent - 1]
+        direction = bone / np.maximum(np.linalg.norm(bone, axis=-1, keepdims=True), 1e-9)
+        out[:, joint - 1] = out[:, parent - 1] + direction * lengths[joint - 1]
+    return out
+
+
+def bone_lengths(joints):
+    return np.array([np.zeros(len(joints))] + [np.linalg.norm(joints[:, j - 1] - joints[:, PARENT[j] - 1], axis=-1) for j in range(2, 23)]).T
+
+
+def kinect_canonical_joints():
+    """{repetition key: canonical joints}: per subject, each bone's median length across ALL that subject's repetitions, correct and incorrect."""
+    raw = {}
+    for movement, subject, episode, correct in each_repetition():
+        _, joints, _ = repetition(movement, subject, episode, correct)
+        raw[(movement, subject, episode, correct)] = joints
+    medians = {s: np.median(np.concatenate([bone_lengths(j) for k, j in raw.items() if k[1] == s]), axis=0) for s in SUBJECTS}
+    return {key: canonical(joints, medians[key[1]]) for key, joints in raw.items()}
+
+
+def gate_passes(ci):
+    """The pre-registered condition: the CI includes 0.5, or its upper bound is below 0.6."""
+    return bool(ci[0] <= 0.5 <= ci[1] or ci[1] < BAR)
+
+
+def control(features, rows):
+    """The static-proportions control: the scorers' design on per-repetition proportions; all-movement subject means with a bootstrap CI."""
+    def score(queries, refs, subject):
+        return np.linalg.norm((queries - refs.mean(axis=0)) / (refs.std(axis=0) + 1e-6), axis=1)
+    per_movement = subject_aucs(score, features, rows)
+    per_subject = [float(np.nanmean([per_movement[m][s] for m in MOVEMENTS if s in per_movement.get(m, {})])) for s in SUBJECTS]
+    return {"mean_auc": float(np.mean(per_subject)), "ci": bootstrap(per_subject), "per_subject": per_subject,
+            "per_movement": {MOVEMENTS[m]: float(np.nanmean(list(v.values()))) for m, v in per_movement.items()}}
+
+
+def vicon_window(points, camera):
+    """[T, 39, 3] markers -> a normalised COCO window through the fixed virtual camera."""
+    centre, right, up, forward = camera
+    coco = np.zeros((len(points), 17, 3))
+    for index, names in COCO_FROM_VICON.items():
+        p = marker(points, *names) - centre
+        depth = p @ forward
+        coco[:, index, 0], coco[:, index, 1], coco[:, index, 2] = (p @ right) / depth, -(p @ up) / depth, 1.0
+    window, torso = preprocess.normalise_2d(resample(coco), "right")
+    return window, torso
+
+
+def vicon_camera(points_by_key):
+    """One fixed camera for every repetition: horizontal, looking at the mean pelvis position, from 3 m along the mean facing direction."""
+    pelvis = np.mean([marker(p, "LASI", "RASI", "LPSI", "RPSI").mean(axis=0) for p in points_by_key.values()], axis=0)
+    facing = np.mean([(marker(p, "LFHD", "RFHD") - marker(p, "LBHD", "RBHD")).mean(axis=0) for p in points_by_key.values()], axis=0)
+    facing = np.array([facing[0], facing[1], 0.0]) / np.linalg.norm(facing[:2])
+    position = np.array([pelvis[0], pelvis[1], CAMERA_HEIGHT_MM]) + CAMERA_DISTANCE_MM * facing
+    forward = -facing
+    up = np.array([0.0, 0.0, 1.0])
+    right = np.cross(forward, up)
+    return position, right, up, forward
+
+
+def retest_control():
+    """Data choice and gate, as pre-registered: the Vicon control decides the data; the control on the chosen data decides the gate."""
+    rows, features, points = [], [], {}
+    for key in each_repetition():
+        try:
+            p = read_vicon(*key)
+        except FileNotFoundError:
+            continue
+        points[key] = p
+        rows.append((key[0], key[1], key[2], int(key[3])))
+        features.append(vicon_segments(p))
+    vicon = control(np.array(features), np.array(rows))
+    results = {"preregistered": "docs/pose_plan.md, UI-PRMD re-test with a confound gate (16 Nov)",
+               "control_vicon": {"repetitions": len(rows), **vicon}}
+    if gate_passes(vicon["ci"]):
+        results["data"], chosen = "vicon", vicon
+    else:
+        joints = kinect_canonical_joints()
+        keys = list(joints)
+        chosen = control(np.array([proportions(joints[k]) for k in keys]), np.array([(k[0], k[1], k[2], int(k[3])) for k in keys]))
+        results["data"], results["control_kinect_canonical"] = "kinect-canonical", {"repetitions": len(keys), **chosen}
+    results["gate"] = {"rule": "the static-proportions control on the chosen data has a CI including 0.5 or an upper bound below 0.6",
+                       "ci": chosen["ci"], "passes": gate_passes(chosen["ci"])}
+    if not results["gate"]["passes"]:
+        results["verdict"] = "inconclusive due to a recording confound: no scorer result is computed or claimed"
+    RETEST_JSON.write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8", newline="\n")
+    log(f"Vicon control {vicon['mean_auc']:.3f} {[round(c, 3) for c in vicon['ci']]} -> data {results['data']}; gate passes {results['gate']['passes']}")
+    if results["gate"]["passes"]:
+        build_retest_windows(results["data"], points)
+    return results
+
+
+def build_retest_windows(data, points):
+    windows, rows = [], []
+    if data == "vicon":
+        camera = vicon_camera(points)
+        for key, p in points.items():
+            window, torso = vicon_window(p, camera)
+            if np.isfinite(torso):
+                windows.append(window), rows.append((key[0], key[1], key[2], int(key[3])))
+    else:
+        for key, joints in kinect_canonical_joints().items():
+            chest = np.median(joints[:, 2, 1])
+            window, torso = preprocess.normalise_2d(resample(to_coco(project(joints - [0.0, chest, KINECT_CAMERA_CM]))), "right")
+            if np.isfinite(torso):
+                windows.append(window), rows.append((key[0], key[1], key[2], int(key[3])))
+    RETEST_CACHE.parent.mkdir(parents=True, exist_ok=True)
+    np.savez(RETEST_CACHE, windows=np.array(windows), rows=np.array(rows))
+    log(f"re-test windows ({data}): {len(windows)}")
+
+
+def retest():
+    """The scorers, once, on the chosen data; refuses to run unless the gate has passed."""
+    from courtvision.pose import frozen, threads
+    results = json.loads(RETEST_JSON.read_text(encoding="utf-8"))
+    if not results["gate"]["passes"]:
+        raise RuntimeError("the confound gate failed: UI-PRMD is inconclusive and no scorer result is computed")
+    fits = frozen.load(list(FROZEN))
+    data = np.load(RETEST_CACHE)
+    windows, rows = data["windows"], data["rows"]
+    results["repetitions_scored"] = int(len(rows))
+    results["scorers"] = {}
+    with threads.freeze_threads():
+        for name in FROZEN:
+            results["scorers"][name] = summarise_available(subject_aucs(lambda q, r, s, fit=fits[name]: fit.score(q, r), windows, rows))
+        for label, kind in REFIT.items():
+            models = {s: refit(kind, windows[(rows[:, 1] != s) & (rows[:, 3] == 1)]) for s in SUBJECTS}
+            results["scorers"][label] = summarise_available(subject_aucs(lambda q, r, s: models[s].score(q, r), windows, rows))
+    a = results["scorers"]["A"]["groups"]
+    for row in results["scorers"].values():
+        for group, value in row["groups"].items():
+            difference = np.array(value["per_subject"]) - np.array(a[group]["per_subject"])
+            value["vs_A"] = {"mean_difference": float(difference.mean()), "ci": bootstrap(difference)}
+    primary = results["scorers"][PRIMARY[0]]["groups"][PRIMARY[1]]
+    results["decision"] = {"primary": {"scorer": PRIMARY[0], "group": PRIMARY[1], "ci_lower": primary["ci"][0], "transfers": bool(primary["ci"][0] > BAR)},
+                           "secondary": [{"scorer": s, "group": g, "ci_lower": results["scorers"][s]["groups"][g]["ci"][0],
+                                          "passes": bool(results["scorers"][s]["groups"][g]["ci"][0] > BAR)} for s, g in SECONDARY]}
+    RETEST_JSON.write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8", newline="\n")
+    for name, row in results["scorers"].items():
+        log(f"{name}: " + ", ".join(f"{g} {v['mean_auc']:.3f} {[round(c, 3) for c in v['ci']]}" for g, v in row["groups"].items()))
+    log(f"decision: transfers = {results['decision']['primary']['transfers']} (CI lower {primary['ci'][0]:.3f})")
+    return results
+
+
+def summarise_available(per_movement):
+    """As ``summarise``, with each subject's group mean over the movements that subject has (Vicon lacks m03 for subject 3)."""
+    groups = {}
+    for group, movements in GROUPS.items():
+        per_subject = [float(np.mean([per_movement[m][s] for m in movements if s in per_movement.get(m, {})])) for s in SUBJECTS]
+        groups[group] = {"mean_auc": float(np.mean(per_subject)), "ci": bootstrap(per_subject), "per_subject": per_subject}
+    return {"groups": groups, "per_movement": {MOVEMENTS[m]: float(np.mean(list(v.values()))) for m, v in per_movement.items()}}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("step", choices=["download", "windows", "evaluate", "session-check", "all"])
+    parser.add_argument("step", choices=["download", "windows", "evaluate", "session-check", "retest-control", "retest", "all"])
     args = parser.parse_args()
     if args.step in ("download", "all"):
         download()
@@ -310,6 +515,10 @@ def main():
         evaluate()
     if args.step in ("session-check", "all"):
         session_check()
+    if args.step == "retest-control":                       # the re-test: data choice and gate first, then (only if it passes) the scorers
+        retest_control()
+    if args.step == "retest":
+        retest()
 
 
 if __name__ == "__main__":
