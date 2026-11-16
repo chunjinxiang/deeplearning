@@ -1,0 +1,635 @@
+{
+ "note": "Made with the code before the 'feedback sentence agrees with phases' change: development shots (old own adaptation shots, each group enrolled on its first 10, clean and with final_tests.faulted arm faults), frozen V1 upper as the app runs it. Numbers and text only.",
+ "cards": [
+  {
+   "group": "01 navy",
+   "shot": "independent_test_032",
+   "variant": "clean",
+   "size": 0,
+   "score": 85.85158422228349,
+   "phases": {
+    "load": 6.43220179703851,
+    "set": 58.22898343757254,
+    "release": 77.68481803189985,
+    "follow-through": 95.59958253884996
+   },
+   "top": {
+    "phase": "load",
+    "joint": 3,
+    "name": "head",
+    "direction": "higher",
+    "z": 1.6235207702200045
+   },
+   "sentence_before": "Load: close to your usual shots (largest difference: head higher than your usual shots)"
+  },
+  {
+   "group": "02 red",
+   "shot": "trajectory_training_batch_v2_014",
+   "variant": "clean",
+   "size": 0,
+   "score": 86.98774907094042,
+   "phases": {
+    "load": 7.061009068171825,
+    "set": 84.35001626365731,
+    "release": 85.73704964245194,
+    "follow-through": 45.472049985846795
+   },
+   "top": {
+    "phase": "load",
+    "joint": 8,
+    "name": "shooting elbow",
+    "direction": "further out",
+    "z": 5.50883927422691
+   },
+   "sentence_before": "Load: close to your usual shots (largest difference: shooting elbow further out than your usual shots)"
+  },
+  {
+   "group": "02 red",
+   "shot": "trajectory_training_batch_v2_015",
+   "variant": "clean",
+   "size": 0,
+   "score": 93.23521244972675,
+   "phases": {
+    "load": 98.6536148679917,
+    "set": 91.88289637216303,
+    "release": 79.20820905234085,
+    "follow-through": 20.94178002772833
+   },
+   "top": {
+    "phase": "release",
+    "joint": 9,
+    "name": "guide hand",
+    "direction": "closer in",
+    "z": 1.0799771330761097
+   },
+   "sentence_before": "Release: close to your usual shots (largest difference: guide hand closer in than your usual shots)"
+  },
+  {
+   "group": "02 red",
+   "shot": "trajectory_training_batch_v2_021",
+   "variant": "clean",
+   "size": 0,
+   "score": 85.50151268358354,
+   "phases": {
+    "load": 0.1403493953408946,
+    "set": 87.2133103195764,
+    "release": 72.78333460673751,
+    "follow-through": 16.685453411874978
+   },
+   "top": {
+    "phase": "load",
+    "joint": 7,
+    "name": "guide elbow",
+    "direction": "higher",
+    "z": 11.064808383064236
+   },
+   "sentence_before": "Load: close to your usual shots (largest difference: guide elbow higher than your usual shots)"
+  },
+  {
+   "group": "02 red",
+   "shot": "practice_training_extension_v1_006",
+   "variant": "clean",
+   "size": 0,
+   "score": 91.1516665986926,
+   "phases": {
+    "load": 84.21985317515917,
+    "set": 93.48885005971367,
+    "release": 72.61233339746903,
+    "follow-through": 34.901408161896995
+   },
+   "top": {
+    "phase": "release",
+    "joint": 9,
+    "name": "guide hand",
+    "direction": "closer in",
+    "z": 1.1120387391864066
+   },
+   "sentence_before": "Release: close to your usual shots (largest difference: guide hand closer in than your usual shots)"
+  },
+  {
+   "group": "02 red",
+   "shot": "practice_training_extension_v1_007",
+   "variant": "clean",
+   "size": 0,
+   "score": 91.66482178017013,
+   "phases": {
+    "load": 1.8057078203404286,
+    "set": 78.64619608878974,
+    "release": 91.68580970037615,
+    "follow-through": 91.86466555544249
+   },
+   "top": {
+    "phase": "load",
+    "joint": 8,
+    "name": "shooting elbow",
+    "direction": "further out",
+    "z": 6.337299962925622
+   },
+   "sentence_before": "Load: close to your usual shots (largest difference: shooting elbow further out than your usual shots)"
+  },
+  {
+   "group": "02 red",
+   "shot": "trajectory_training_batch_v2_014",
+   "variant": "elbow_flare",
+   "size": 15,
+   "score": 86.23706127459805,
+   "phases": {
+    "load": 7.061009068171825,
+    "set": 81.8985567038181,
+    "release": 82.83864219286451,
+    "follow-through": 45.472049985846795
+   },
+   "top": {
+    "phase": "load",
+    "joint": 8,
+    "name": "shooting elbow",
+    "direction": "further out",
+    "z": 5.50883927422691
+   },
+   "sentence_before": "Load: close to your usual shots (largest difference: shooting elbow further out than your usual shots)"
+  },
+  {
+   "group": "02 red",
+   "shot": "trajectory_training_batch_v2_015",
+   "variant": "elbow_flare",
+   "size": 15,
+   "score": 92.25481817938956,
+   "phases": {
+    "load": 98.6536148679917,
+    "set": 91.25932681712024,
+    "release": 82.7137634699741,
+    "follow-through": 20.94178002772833
+   },
+   "top": {
+    "phase": "release",
+    "joint": 9,
+    "name": "guide hand",
+    "direction": "closer in",
+    "z": 1.0799771330761097
+   },
+   "sentence_before": "Release: close to your usual shots (largest difference: guide hand closer in than your usual shots)"
+  },
+  {
+   "group": "02 red",
+   "shot": "trajectory_training_batch_v2_021",
+   "variant": "elbow_flare",
+   "size": 15,
+   "score": 85.49661973014237,
+   "phases": {
+    "load": 0.1403493953408946,
+    "set": 85.68576338268325,
+    "release": 70.68597685231465,
+    "follow-through": 16.685453411874978
+   },
+   "top": {
+    "phase": "load",
+    "joint": 7,
+    "name": "guide elbow",
+    "direction": "higher",
+    "z": 11.064808383064236
+   },
+   "sentence_before": "Load: close to your usual shots (largest difference: guide elbow higher than your usual shots)"
+  },
+  {
+   "group": "02 red",
+   "shot": "practice_training_extension_v1_006",
+   "variant": "elbow_flare",
+   "size": 15,
+   "score": 91.8150003325556,
+   "phases": {
+    "load": 84.21985317515917,
+    "set": 93.39284583522554,
+    "release": 79.68811057660994,
+    "follow-through": 34.901408161896995
+   },
+   "top": {
+    "phase": "release",
+    "joint": 9,
+    "name": "guide hand",
+    "direction": "closer in",
+    "z": 1.1120387391864066
+   },
+   "sentence_before": "Release: close to your usual shots (largest difference: guide hand closer in than your usual shots)"
+  },
+  {
+   "group": "02 red",
+   "shot": "practice_training_extension_v1_007",
+   "variant": "elbow_flare",
+   "size": 15,
+   "score": 91.24344000132925,
+   "phases": {
+    "load": 1.8057078203404286,
+    "set": 78.212875140291,
+    "release": 89.02485050930501,
+    "follow-through": 91.86466555544249
+   },
+   "top": {
+    "phase": "load",
+    "joint": 8,
+    "name": "shooting elbow",
+    "direction": "further out",
+    "z": 6.337299962925622
+   },
+   "sentence_before": "Load: close to your usual shots (largest difference: shooting elbow further out than your usual shots)"
+  },
+  {
+   "group": "02 red",
+   "shot": "trajectory_training_batch_v2_014",
+   "variant": "elbow_flare",
+   "size": 20,
+   "score": 85.24098444432362,
+   "phases": {
+    "load": 7.061009068171825,
+    "set": 81.0890381648004,
+    "release": 84.15308448866006,
+    "follow-through": 45.472049985846795
+   },
+   "top": {
+    "phase": "load",
+    "joint": 8,
+    "name": "shooting elbow",
+    "direction": "further out",
+    "z": 5.50883927422691
+   },
+   "sentence_before": "Load: close to your usual shots (largest difference: shooting elbow further out than your usual shots)"
+  },
+  {
+   "group": "02 red",
+   "shot": "trajectory_training_batch_v2_015",
+   "variant": "elbow_flare",
+   "size": 20,
+   "score": 91.18303699552129,
+   "phases": {
+    "load": 98.6536148679917,
+    "set": 90.89399696634548,
+    "release": 84.39069427415403,
+    "follow-through": 20.94178002772833
+   },
+   "top": {
+    "phase": "release",
+    "joint": 9,
+    "name": "guide hand",
+    "direction": "closer in",
+    "z": 1.0799771330761097
+   },
+   "sentence_before": "Release: close to your usual shots (largest difference: guide hand closer in than your usual shots)"
+  },
+  {
+   "group": "02 red",
+   "shot": "practice_training_extension_v1_006",
+   "variant": "elbow_flare",
+   "size": 20,
+   "score": 91.1446013776716,
+   "phases": {
+    "load": 84.21985317515917,
+    "set": 93.19172628074324,
+    "release": 79.57642226617544,
+    "follow-through": 34.901408161896995
+   },
+   "top": {
+    "phase": "release",
+    "joint": 9,
+    "name": "guide hand",
+    "direction": "closer in",
+    "z": 1.1120387391864066
+   },
+   "sentence_before": "Release: close to your usual shots (largest difference: guide hand closer in than your usual shots)"
+  },
+  {
+   "group": "02 red",
+   "shot": "practice_training_extension_v1_007",
+   "variant": "elbow_flare",
+   "size": 20,
+   "score": 90.42972639673629,
+   "phases": {
+    "load": 1.8057078203404286,
+    "set": 77.87067442973067,
+    "release": 86.65764271209663,
+    "follow-through": 91.86466555544249
+   },
+   "top": {
+    "phase": "load",
+    "joint": 8,
+    "name": "shooting elbow",
+    "direction": "further out",
+    "z": 6.337299962925622
+   },
+   "sentence_before": "Load: close to your usual shots (largest difference: shooting elbow further out than your usual shots)"
+  },
+  {
+   "group": "02 red",
+   "shot": "trajectory_training_batch_v2_015",
+   "variant": "short_follow_through",
+   "size": 0.6,
+   "score": 91.02468301742944,
+   "phases": {
+    "load": 98.6536148679917,
+    "set": 91.88289637216303,
+    "release": 79.43892598986905,
+    "follow-through": 21.87611527546363
+   },
+   "top": {
+    "phase": "release",
+    "joint": 9,
+    "name": "guide hand",
+    "direction": "closer in",
+    "z": 1.0799771330761097
+   },
+   "sentence_before": "Release: close to your usual shots (largest difference: guide hand closer in than your usual shots)"
+  },
+  {
+   "group": "02 red",
+   "shot": "practice_training_extension_v1_006",
+   "variant": "short_follow_through",
+   "size": 0.6,
+   "score": 88.17981045955412,
+   "phases": {
+    "load": 84.21985317515917,
+    "set": 93.48885005971367,
+    "release": 74.06738179741954,
+    "follow-through": 35.12062510564123
+   },
+   "top": {
+    "phase": "release",
+    "joint": 9,
+    "name": "guide hand",
+    "direction": "closer in",
+    "z": 1.1120387391864066
+   },
+   "sentence_before": "Release: close to your usual shots (largest difference: guide hand closer in than your usual shots)"
+  },
+  {
+   "group": "02 red",
+   "shot": "practice_training_extension_v1_007",
+   "variant": "short_follow_through",
+   "size": 0.6,
+   "score": 88.52752418281717,
+   "phases": {
+    "load": 1.8057078203404286,
+    "set": 78.64619608878974,
+    "release": 90.53272024828583,
+    "follow-through": 74.65113157095958
+   },
+   "top": {
+    "phase": "load",
+    "joint": 8,
+    "name": "shooting elbow",
+    "direction": "further out",
+    "z": 6.337299962925622
+   },
+   "sentence_before": "Load: close to your usual shots (largest difference: shooting elbow further out than your usual shots)"
+  },
+  {
+   "group": "02 red",
+   "shot": "trajectory_training_batch_v2_015",
+   "variant": "short_follow_through",
+   "size": 0.8,
+   "score": 90.00917949818522,
+   "phases": {
+    "load": 98.6536148679917,
+    "set": 91.88289637216303,
+    "release": 79.30115354324398,
+    "follow-through": 19.88715723962588
+   },
+   "top": {
+    "phase": "release",
+    "joint": 9,
+    "name": "guide hand",
+    "direction": "closer in",
+    "z": 1.0799771330761097
+   },
+   "sentence_before": "Release: close to your usual shots (largest difference: guide hand closer in than your usual shots)"
+  },
+  {
+   "group": "02 red",
+   "shot": "practice_training_extension_v1_006",
+   "variant": "short_follow_through",
+   "size": 0.8,
+   "score": 87.07717492906514,
+   "phases": {
+    "load": 84.21985317515917,
+    "set": 93.48885005971367,
+    "release": 74.1378189465284,
+    "follow-through": 30.77618675320426
+   },
+   "top": {
+    "phase": "release",
+    "joint": 9,
+    "name": "guide hand",
+    "direction": "closer in",
+    "z": 1.1120387391864066
+   },
+   "sentence_before": "Release: close to your usual shots (largest difference: guide hand closer in than your usual shots)"
+  },
+  {
+   "group": "02 red",
+   "shot": "practice_training_extension_v1_007",
+   "variant": "short_follow_through",
+   "size": 0.8,
+   "score": 85.23964432588501,
+   "phases": {
+    "load": 1.8057078203404286,
+    "set": 78.64619608878974,
+    "release": 89.81519373152392,
+    "follow-through": 58.87492161819208
+   },
+   "top": {
+    "phase": "load",
+    "joint": 8,
+    "name": "shooting elbow",
+    "direction": "further out",
+    "z": 6.337299962925622
+   },
+   "sentence_before": "Load: close to your usual shots (largest difference: shooting elbow further out than your usual shots)"
+  },
+  {
+   "group": "01 navy",
+   "shot": "independent_test_014",
+   "variant": "clean",
+   "size": 0,
+   "score": 79.15594154347308,
+   "phases": {
+    "load": 6.709820402373593,
+    "set": 24.211791312145678,
+    "release": 6.017092714411216,
+    "follow-through": 4.125930157942375
+   },
+   "top": {
+    "phase": "set",
+    "joint": 15,
+    "name": "guide-side foot",
+    "direction": "lower",
+    "z": 3.465937393446401
+   },
+   "sentence_before": "Set: guide-side foot lower than your usual shots"
+  },
+  {
+   "group": "01 navy",
+   "shot": "independent_test_016",
+   "variant": "clean",
+   "size": 0,
+   "score": 77.2574045879103,
+   "phases": {
+    "load": 16.80761764515017,
+    "set": 26.349390568577086,
+    "release": 6.406524620739962,
+    "follow-through": 4.64904718637441
+   },
+   "top": {
+    "phase": "release",
+    "joint": 2,
+    "name": "head",
+    "direction": "further out",
+    "z": 4.375277404587332
+   },
+   "sentence_before": "Release: head further out than your usual shots"
+  },
+  {
+   "group": "01 navy",
+   "shot": "independent_test_018",
+   "variant": "clean",
+   "size": 0,
+   "score": 72.19579326074668,
+   "phases": {
+    "load": 3.084340974775972,
+    "set": 16.36310822329582,
+    "release": 5.630498146844357,
+    "follow-through": 2.2043111052987787
+   },
+   "top": {
+    "phase": "load",
+    "joint": 7,
+    "name": "guide elbow",
+    "direction": "lower",
+    "z": 2.973460075879672
+   },
+   "sentence_before": "Load: guide elbow lower than your usual shots"
+  },
+  {
+   "group": "01 navy",
+   "shot": "independent_test_020",
+   "variant": "clean",
+   "size": 0,
+   "score": 76.56846002130183,
+   "phases": {
+    "load": 3.7395078628486744,
+    "set": 23.803098959839296,
+    "release": 6.556812508146835,
+    "follow-through": 1.5803375710635728
+   },
+   "top": {
+    "phase": "load",
+    "joint": 7,
+    "name": "guide elbow",
+    "direction": "lower",
+    "z": 1.9216536104647357
+   },
+   "sentence_before": "Load: guide elbow lower than your usual shots"
+  },
+  {
+   "group": "01 navy",
+   "shot": "independent_test_022",
+   "variant": "clean",
+   "size": 0,
+   "score": 75.72800574373319,
+   "phases": {
+    "load": 0.22842775106331978,
+    "set": 16.431559834713166,
+    "release": 3.6467159035587935,
+    "follow-through": 0.741932131834073
+   },
+   "top": {
+    "phase": "load",
+    "joint": 2,
+    "name": "head",
+    "direction": "lower",
+    "z": 5.59466584968955
+   },
+   "sentence_before": "Load: head lower than your usual shots"
+  },
+  {
+   "group": "01 navy",
+   "shot": "independent_test_025",
+   "variant": "clean",
+   "size": 0,
+   "score": 75.53775646760675,
+   "phases": {
+    "load": 5.149644699038875,
+    "set": 23.615813426541575,
+    "release": 3.8071835775408354,
+    "follow-through": 1.494305552139079
+   },
+   "top": {
+    "phase": "release",
+    "joint": 2,
+    "name": "head",
+    "direction": "further out",
+    "z": 3.271746999864787
+   },
+   "sentence_before": "Release: head further out than your usual shots"
+  },
+  {
+   "group": "01 navy",
+   "shot": "independent_test_026",
+   "variant": "clean",
+   "size": 0,
+   "score": 71.00969891975673,
+   "phases": {
+    "load": 1.9212423495989457,
+    "set": 18.802319936760696,
+    "release": 4.79694634094696,
+    "follow-through": 5.1932179233330515
+   },
+   "top": {
+    "phase": "load",
+    "joint": 7,
+    "name": "guide elbow",
+    "direction": "further out",
+    "z": 2.2473567910230243
+   },
+   "sentence_before": "Load: guide elbow further out than your usual shots"
+  },
+  {
+   "group": "01 navy",
+   "shot": "independent_test_027",
+   "variant": "clean",
+   "size": 0,
+   "score": 66.26997009394677,
+   "phases": {
+    "load": 2.1323822623212845,
+    "set": 23.57918238947409,
+    "release": 5.078814674754813,
+    "follow-through": 7.214415260349084
+   },
+   "top": {
+    "phase": "load",
+    "joint": 7,
+    "name": "guide elbow",
+    "direction": "further out",
+    "z": 2.566407555278775
+   },
+   "sentence_before": "Load: guide elbow further out than your usual shots"
+  },
+  {
+   "group": "01 navy",
+   "shot": "independent_test_029",
+   "variant": "clean",
+   "size": 0,
+   "score": 73.07961800166527,
+   "phases": {
+    "load": 2.9682344100679723,
+    "set": 23.13484144868748,
+    "release": 7.833033605628172,
+    "follow-through": 12.564220278885692
+   },
+   "top": {
+    "phase": "load",
+    "joint": 7,
+    "name": "guide elbow",
+    "direction": "further out",
+    "z": 2.166964171282839
+   },
+   "sentence_before": "Load: guide elbow further out than your usual shots"
+  }
+ ]
+}

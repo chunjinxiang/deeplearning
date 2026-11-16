@@ -261,7 +261,10 @@ class NormalisationTests(unittest.TestCase):
             cards[name] = live.FormScorer(self.references, self.b2, calibration=calibration).score(query)
         self.assertGreaterEqual(cards["high"]["top"]["z"], live.QUIET_Z)
         self.assertNotIn("close to your usual shots", cards["low"]["sentence"])
-        self.assertIn("close to your usual shots (largest difference: ", cards["high"]["sentence"])
+        # A high score never reads as a deviation. Here the six near-identical synthetic references make the load phase score about 0
+        # under this calibration, so the sentence names that phase instead of saying "close" (live.feedback_sentence).
+        self.assertLess(cards["high"]["phases"]["load"], live.PHASE_LOW)
+        self.assertTrue(cards["high"]["sentence"].startswith("Load: further from your usual shots than the other phases ("))
         self.assertEqual(cards["low"]["top"], cards["high"]["top"])
 
     def test_an_unknown_norm_is_refused(self):
