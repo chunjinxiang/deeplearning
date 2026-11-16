@@ -381,6 +381,44 @@ conversion, front view only, each repetition (2-5 s) compressed into our 1.3 s w
   - **So this test can't show that the scoring transfers**, although its rule passes as written. A fair test needs both classes on the same
     skeleton fit, for example retargeted to fixed bone lengths; that would be a new pre-registration.
 
+## UI-PRMD re-test with a confound gate (pre-registered 16 Nov, before any control or score; `data/pose/uiprmd_retest_results.json`)
+
+The first UI-PRMD run is **invalid: confounded by skeleton fit** (above). This re-test picks data without that confound, gates the scorer test on
+a control fixed here, and only then runs the same protocol once. No frozen file changes. Nothing below was computed before this was written:
+not even the Vicon control.
+
+**Static-proportions control** (a data check, not a result; recorded either way). The scorers' design (per subject and movement, enrol 5
+correct, score the other 5 correct and the 10 incorrect, same seeds), but the score is the distance of a repetition's mean segment lengths over
+its trunk length from the enrolment mean, in units of the enrolment's spread. AUC correct vs incorrect, subject means, 95% bootstrap CI over
+subjects (2000 resamples, seed 0), over all 10 movements. Vicon segments (markers, paper Table 2): upper arms LSHO-LELB and RSHO-RELB, forearms
+elbow to wrist (wrist = mean of WRA and WRB), thighs ASI-KNE, shins KNE-ANK, shoulder width LSHO-RSHO, pelvis width LASI-RASI; trunk C7-T10
+plus CLAV-mid(LASI, RASI). Markers sit on skin and bony landmarks, not joint centres, so some of these distances change with posture: a Vicon
+AUC above 0.5 can come partly from the movement itself, and it is treated as confound anyway, the conservative choice.
+
+**1. Data choice.** Compute the control on the Vicon positions. **Use Vicon** if its CI includes 0.5 or its upper bound is below 0.6;
+otherwise **use Kinect, canonicalised**: absolute joints as in the first run, then for each subject every bone keeps its direction and gets
+that subject's median length across all repetitions, correct and incorrect together; root-centred (waist at the origin in every frame);
+projected with one fixed virtual front camera (3 m in front of the root, at chest height) for every repetition. On canonical Kinect the
+control is 0.5 by construction, so the gate then only rules out bone-length differences; other recording differences (Kinect noise, placement)
+remain possible and are reported as limits.
+
+**2. Gate.** On the chosen data the control's CI must include 0.5 or have an upper bound below 0.6. **If it fails, stop:** UI-PRMD is
+reported as "inconclusive due to a recording confound", and no scorer result is computed or claimed.
+
+**Vicon conversion, if chosen.** 39 Plug-in Gait markers, absolute, millimetres, Z up, 100 Hz. COCO-17: nose = mean(LFHD, RFHD); eyes and
+ears at confidence 0; shoulders LSHO, RSHO; elbows LELB, RELB; wrists mean(WRA, WRB); hips mean(ASI, PSI) on each side (an approximation of
+the hip joint); knees LKNE, RKNE; ankles LANK, RANK. One fixed virtual pinhole camera for every repetition of every subject: looking
+horizontally at the mean pelvis position over all repetitions (correct and incorrect together), from 3 m along the mean facing direction (mean
+of front-head minus back-head markers over all repetitions), at 1.3 m height. Then each repetition resampled to the 48-frame window and our 2D
+normalisation, as in the first run. Vicon has no m03 for subject 3, so that subject's lower-body mean uses their other movements.
+
+**3. If the gate passes,** the first run's protocol and rules, run once: enrol 5 correct (same seeds), score 5 correct and 10 incorrect, AUC
+on the distance (equal to the raw distance ratio's inside one enrolment). Scorers V1 upper, V1 upper + A, block 1, A, B2 exactly as frozen;
+A and B2 refitted on the chosen data (leave one subject out) as a labelled extra. **Primary:** V1 upper on upper-limb m07-m10, CI lower bound
+above 0.6. **Secondary:** block 1 and B2 on lower-body m01-m06, same rule. Everything else descriptive. Limits reported whatever the result:
+healthy subjects acting the errors, the data source's own noise and the marker-to-joint approximation (Vicon) or remaining recording
+differences (Kinect), one virtual front view, time compression into our window, small n.
+
 ## Outcome-from-pose test (pre-registered 16 Nov, before any feature or result; `data/pose/outcome_results.json`)
 
 A separate question from the consistency score: does the pose up to the moment of release carry information about make or miss? No frozen
