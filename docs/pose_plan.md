@@ -528,6 +528,29 @@ how often the selection was lost.
 - the same clip enrols and is scored, so session 2 measures association and coverage, not a fair consistency score;
 - a pose-only match is weaker evidence than the ball chain.
 
+- **Result, 16 Nov (run once): FAIL.** The sample passes, but the clip's enrolment doesn't reach 10 eligible shots.
+
+  | Run | Fallback on | Helpers only | Unpatched (audit) |
+  |---|---|---|---|
+  | Sample: scored / detected | 2 / 3 (passes) | 2 / 3 | 1 / 2 |
+  | Clip session 1: eligible references | **5** / 18 (needs 10) | 2 / 19 | 4 / 18 |
+  | Clip session 1: matched | 7 (4 pose-only) | 4 | 5 |
+  | Selection lost and re-selected | 10 | 10 | 66 |
+  | Processed fps (sample, clip) | 21.7, 23.2 | 23.2, 22.5 | 21.7, 24.0 |
+
+  - Session 2 was not run in either version: there was no 10-shot profile to score against.
+  - **Pose-only matches:** 4, all in session 1, none scored (no session 2). 3 of them were among the 5 eligible references. All 4 were
+    checked by eye on the blurred snapshots: the red shooter, while shooting.
+  - **The main loss:** the last 7 shots of session 1 with the fallback on, and 8 with helpers only, were unmatched with "no release
+    seen". From about 110 s the selection followed a box the pose model never matched ("pose is not clear in this frame") for about
+    70 s.
+  - **Why the helpers missed it:** a false "player" box on the red court line appears in most frames, about 30×140 px. With no matching
+    pose, `plausible_person` applies only its box checks and passes it as "unverified", and `ShooterTracker` follows a box without a pose
+    by overlap alone. It is likely, though not shown by a snapshot, that the scripted user picked that red line when it was the only
+    "person" offered.
+  - **Fix for a new pre-registration, not applied here:** once pose runs, reject a box with no matching pose, and drop a selection whose
+    pose is missing for more than 1 s.
+
 ## Post-freeze task A: the teacher as a "max" pose model (pre-registered 13 Nov, before any result; `data/pose/max_model.json`)
 
 No frozen test result, model or setting changes: the defaults stay, and max is a new option. Max is yolo11x-pose, task 12's teacher, at
