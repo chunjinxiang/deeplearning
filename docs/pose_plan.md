@@ -324,6 +324,59 @@ All four are drawn once per shot, and both phones of a pair get the same draw, s
 
 **Rule.** V3-aug joins the online test if its SPL random-camera AUC over non-knee faults is not more than 0.03 below block 1's on the same 2 players. A 2-player mean against the 5-player bar of 0.745 would mostly show which players were picked, so that bar is reported and doesn't decide. If V3-aug joins, it is a fifth candidate under "One rule for all candidates", and the report states how many were compared, 4 or 5. Its 0-100 mapping then rests on 2 players, as only 2 fold models exist, and is reported as such.
 
+## Outcome-from-pose test (pre-registered 16 Nov, before any feature or result; `data/pose/outcome_results.json`)
+
+A separate question from the consistency score: does the pose up to the moment of release carry information about make or miss? No frozen
+scorer, mapping or result changes: the frozen fits are read through `frozen.load`, and `final_tests.json` is untouched. The 6 Nov session was the
+frozen scorers' test data; this experiment reads it again for a new question and recomputes no frozen test result. A score is still never a
+make/miss probability; this test asks only whether pose features predict the outcome at all.
+
+**Data.** Only label counts were looked at before this was written (no feature, no model).
+- 6 Nov solo videos, phone A: labelled real shots with made or missed (10 "unknown" dropped). p1 27 made / 71 missed, p2 5 / 41, p3 15 / 39,
+  p4 6 / 42. Windows from `final_tests.session_shots()`: stock Accurate poses, the known hand, the tests' release search.
+- Old own footage: the labelled adaptation shots only (`splits_own.json`); both reserved own clips are excluded, which covers every other own shot.
+  navy 15 / 24, red 16 / 47. Windows from the stored Accurate keypoints (`distill_eval.usable_windows`).
+- No online video is read. The window ends at release: no ball flight is used anywhere.
+- **People:** p1 is old "navy" and p2 is old "red" (`session_20261106_players.csv`), so there are 4 people: p1, p2, p3, p4. Every split is by person.
+- **Enrolment:** each of the 7 recording groups (01 navy, 01 red, 02 red, p1-p4) enrols its first 10 usable windows. Those shots are left out of
+  the whole experiment, so every feature set has the same rows.
+
+**Features** (normalised windows: torso units, y up, mirrored to right-handed).
+- (a) Kinematics: shooting elbow angle at release; shooting wrist height above the shoulder at release; knee bend (smallest knee angle from
+  -1.0 to -0.1 s); shooting wrist speed over the last 0.1 s before release.
+- (b) Consistency against the group's 10 enrolment shots, frozen V1 upper through `live.FormScorer`. **Main, masked:** frames after release get
+  confidence 0 and zero coordinates in references and shots alike (as V1 already does for the legs); features are the distance over the
+  enrolment's leave-one-out median, and the load, set and release phase deviations over the enrolment's (the 0-100 mapping was fitted on full
+  windows, so it isn't used). **Secondary, full window:** the frozen scorer as it is (-1.0 to +0.3 s): the 0-100 score and the four calibrated
+  phase scores.
+- (c) Frozen block 1 upper-body tokens, mean-pooled over the frames up to release (all frames in the secondary run); PCA inside each training
+  fold, 10 components.
+
+**Models,** fixed now, no tuning and no deep training: logistic regression (main; L2, C = 1, balanced class weights, features standardised
+inside each fold) and `HistGradientBoostingClassifier` (max_depth 3, learning_rate 0.05, max_iter 200, balanced weights, seed 0).
+**Baselines:** chance (0.5), and each person's base make rate (each test shot gets its person's rate from that person's other shots, leave one
+shot out; this baseline knows the held-out person's rate, which the models don't).
+
+**Evaluation.** Leave one person out (4 folds): out-of-fold probabilities pooled, AUC with a 95% bootstrap CI (2000 shot resamples stratified by
+person, seed 0). Within person: stratified 5-fold CV inside each person, repeated 5 times (fewer folds if a person has fewer made shots), AUC per
+person and their unweighted mean. Reported rows: the main model on a+b+c (masked); each feature set alone; the small model; the full-window
+secondary; the baselines. Most useful features: the main model's standardised coefficients on a+b refitted on all rows, and permutation
+importance by feature group.
+
+**"Pose helps" only if** the main model, logistic regression on a+b+c (masked, up to release), has a leave-one-person-out pooled AUC whose 95% CI
+lower bound is above 0.5. Every other row is descriptive. Caveats reported whatever the result: 4 people; distance and spot not controlled;
+about a quarter of shots made; a pooled AUC can partly reflect differences between people's make rates (hence the base-rate row).
+
+- **Result, 16 Nov (run once; `pose_03` section 10):** 270 shots, 64 made. Main model: leave-one-person-out AUC 0.519, 95% CI 0.438 to
+  0.593; within person 0.454. **Pose doesn't help** by the pre-registered rule. No other row's CI lower bound was above 0.5 either:
+  - kinematics alone 0.525 (0.449 to 0.602);
+  - consistency alone 0.511;
+  - block 1 alone 0.455;
+  - gradient boosting 0.524;
+  - full window 0.484.
+
+  The base-rate baseline came out at 0.429. Permuting any feature group dropped the main model's AUC by 0.012 or less.
+
 ## Post-freeze task A: the teacher as a "max" pose model (pre-registered 13 Nov, before any result; `data/pose/max_model.json`)
 
 No frozen test result, model or setting changes: the defaults stay, and max is a new option. Max is yolo11x-pose, task 12's teacher, at
