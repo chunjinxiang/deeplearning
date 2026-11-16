@@ -551,6 +551,49 @@ how often the selection was lost.
   - **Fix for a new pre-registration, not applied here:** once pose runs, reject a box with no matching pose, and drop a selection whose
     pose is missing for more than 1 s.
 
+## Live association test, round 2 (pre-registered 16 Nov, before the fix is written or any round 2 run)
+
+Round 1 failed on enrolment. Its likely cause is a false "player" box with no pose: the tracker followed it for about 70 s. Round 2 tests
+the fix below on a clip no audit has used, run once per version. Setup, scripted user, the two versions, the fallback switch and the
+reporting are as in round 1, except where stated. No frozen file, fit, mapping or score changes.
+
+**The fix.**
+- **When the user picks a box:** pose runs once on the paused frame, triggered by the pick, so the dashboard's rule of no automatic pose
+  inference before a selection still holds. A box with no matching body pose is refused with a plain message, and the user picks again.
+- **While a shooter is selected:** pose already runs on every frame. "Person" boxes with no matching pose are dropped from the people
+  offered and from the tracker's candidates.
+- **Missing pose:** if the selected shooter's pose is missing for more than 1 s, the selection is dropped with "Shooter lost: select
+  again."
+- **Driver:** the scripted user re-selects on that message, as for the dashboard's own "select the shooter again". If a pick is refused,
+  it tries the next candidate by shirt colour. It also saves a snapshot at every pick (faces blurred), so each pick can be checked by eye
+  for whether it was a person.
+
+**Primary clip:** `practice_session_01_camera_a_first_330s`.
+- Old own footage, not used in any audit, not the 6 Nov session, not an online video, not reserved.
+- Converted to 1280×720 at 30 fps for the dashboard's served sample (scratch only, never committed).
+- Two shooters. The selected shooter is **navy** (left-handed): 27 labelled shots. Red has 15, and 2 are unlabelled.
+- **Shot counting.** Each detected shot (an event in the dashboard's final list) is assigned to the labelled shot whose window, widened
+  by 1.5 s on each side, contains the event's start time (the nearest, if more than one). Labelled shots are at least 4 s apart.
+- **Session 1, enrolment:** at least 10 eligible reference shots that belong to labelled navy shots, and the first 10 eligible are saved.
+- **Session 2, scoring:** the same clip with that profile. Only detected shots assigned to labelled navy shots count, excluding the
+  enrolled ones (same labelled shot). At least 2/3 of them must get a form score.
+- **Wrong associations:** a score on a red or unlabelled shot, and an eligible reference that isn't navy's, are reported. They never
+  count towards the pass.
+
+**Pass requires all of these (with the fallback):**
+1. the primary clip passes enrolment and scoring as above;
+2. the integration team's practice sample passes round 1's rule: both shots scored; if more than 2 are detected, at least 2 and at
+   least 2/3;
+3. a pose-only score judged by eye to be the wrong person or no shot doesn't count, as in round 1.
+
+**Also reported, not deciding:** round 1's clip (`practice_session_02_camera_a_first_180s`, all 21 shots red), sessions 1 and 2 in both
+versions, with the same counting. It is labelled as **the clip the fix was designed on**.
+
+**Reported for every run:**
+- processed fps, detected shots, matched shots, the unmatched reasons, and how often the selection was lost;
+- how many scored shots, and how many enrolment references, came from the fallback, with the eye-check verdict for each;
+- every pick the scripted user made that wasn't a person.
+
 ## Post-freeze task A: the teacher as a "max" pose model (pre-registered 13 Nov, before any result; `data/pose/max_model.json`)
 
 No frozen test result, model or setting changes: the defaults stay, and max is a new option. Max is yolo11x-pose, task 12's teacher, at
