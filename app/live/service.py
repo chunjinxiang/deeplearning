@@ -99,12 +99,16 @@ class DashboardLiveService:
                     except Exception as error:pose_error=str(error)
             self.pose=SelectedPersonPreview(self.pose_detector,pose_enabled,pose_error)
             self.token = secrets.token_hex(16)
-            form_error=None
+            form_error=None;environment_warning=None
+            if enabled:
+                from app.pose.environment import warning
+                environment_warning=warning()
+                if environment_warning:print(environment_warning,flush=True)
             if enabled and self.form_runtime is None:
                 try:self.form_runtime=self.form_loader(self.device)
                 except Exception as error:form_error='Frozen form feedback unavailable: '+str(error)
-            try:self.feedback=LiveFormFeedback(enabled,name,hand,self.form_runtime,profile,references,form_error,self.token)
-            except Exception as error:self.feedback=LiveFormFeedback(enabled,name,hand,error='Reference scoring unavailable: '+str(error),session_id=self.token)
+            try:self.feedback=LiveFormFeedback(enabled,name,hand,self.form_runtime,profile,references,form_error,self.token,environment_warning=environment_warning)
+            except Exception as error:self.feedback=LiveFormFeedback(enabled,name,hand,error='Reference scoring unavailable: '+str(error),session_id=self.token,environment_warning=environment_warning)
             self.regions=ShootingRegions(region_enabled)
             self.court=LiveCourt(court_enabled)
             self.court_association=LiveFormFeedback(enabled=court_enabled and not enabled,hand=hand if enabled else options.get('court_hand','right'))

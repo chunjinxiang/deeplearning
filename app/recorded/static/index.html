@@ -137,8 +137,11 @@
 <section class="panel live-history-panel" aria-label="Live shooter and pose feedback">
 <p class="eyebrow">SHOT → SELECTED SHOOTER → FORM</p><h2>Pose feedback</h2>
 <p id="live-form-status" class="small" aria-live="polite">Live form feedback is off.</p>
-<div class="live-table-wrap"><table class="region-table"><thead><tr><th>Shot</th><th>Shooter / association</th><th>Consistency / 100</th><th>Feedback or unavailable reason</th><th>Reference</th></tr></thead><tbody id="live-form-rows"></tbody></table></div>
+<p id="live-form-model" class="small"></p>
+<details id="live-form-environment-panel" hidden><summary>Pose environment differs from the tested setup</summary><p id="live-form-environment" class="small" role="status"></p></details>
+<div class="live-table-wrap"><table class="region-table"><thead><tr><th>Shot</th><th>Shooter / association</th><th>Consistency</th><th>Feedback or unavailable reason</th><th>Reference</th></tr></thead><tbody id="live-form-rows"></tbody></table></div>
 <p class="small">A matched release is an estimate supported by the selected skeleton and ball track. Use references from the same player and camera setup. Reference shots are not scored against themselves. This session does not save replay clips; review the action while recording.</p>
+<p id="live-form-count" class="small" aria-live="polite">0 usable / 10 needed</p>
 <button id="live-form-save" disabled>Save reviewed reference shots</button><p id="live-form-save-status" class="small" role="status"></p>
 </section></section>
 

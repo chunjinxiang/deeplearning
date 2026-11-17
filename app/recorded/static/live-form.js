@@ -13,17 +13,33 @@
   function controls(){
     for(const id of ['enabled','profile','name','hand'])el(id).disabled=active;
     el('name').disabled=el('hand').disabled=active||!!el('profile').value;
-    el('save').disabled=active||!view?.closed||saved||document.querySelectorAll('[data-form-reference]:checked').length<5;
+    const selected=document.querySelectorAll('[data-form-reference]:checked').length;
+    const minimum=view?.min_references||10,maximum=view?.max_references||20;
+    const usable=view?.usable_references??(view?.events||[]).filter(row=>row.eligible_reference).length;
+    el('count').hidden=!view?.enabled||!!view?.profile;
+    el('count').textContent=`${usable} usable / ${minimum} needed · ${selected} selected${active?' · Review after Stop':` · Select ${minimum}–${maximum} separate shots`}`;
+    el('save').disabled=active||!view?.closed||!!view?.profile||saved||selected<minimum||selected>maximum;
   }
   function update(value){
     view=value;el('status').textContent=value?.status||'Live form feedback is off.';
+    el('model').textContent=value?.enabled?`${value.model_label||'Accurate'}, ${value.pose_imgsz||1280} px · Consistency with your reference motion, not a make probability.`:'';
+    el('environment').textContent=value?.environment_warning||'';
+    el('environment-panel').hidden=!value?.environment_warning;
     const checked=new Set([...document.querySelectorAll('[data-form-reference]:checked')].map(x=>x.value));
     el('rows').replaceChildren();
     for(const [index,row] of (value?.events||[]).entries()){
       const tr=document.createElement('tr');tr.dataset.eventId=row.event_id;
-      const details=row.card ? [row.card.sentence,...Object.entries(row.card.phases||{}).map(([k,v])=>`${k}: ${Number(v).toFixed(0)}/100`)].join(' · ') : row.pose_reason||row.reason;
-      const texts=[index+1,row.shooter?`${row.shooter} · estimated release ${row.release_seconds.toFixed(2)} s`: 'Unmatched',row.card?Number(row.card.score).toFixed(1):'—',details];
+      const texts=[index+1,row.shooter?`${row.shooter} · estimated release ${row.release_seconds.toFixed(2)} s`: 'Unmatched',row.card?`${Number(row.card.score).toFixed(0)}/100`:'—'];
       for(const text of texts){const td=document.createElement('td');td.textContent=text;tr.append(td);}
+      const details=document.createElement('td');
+      if(row.card){
+        const sentence=document.createElement('div');sentence.textContent=row.card.sentence;details.append(sentence);
+        const phases=document.createElement('div');phases.className='small';
+        phases.textContent=Object.entries(row.card.phases||{}).map(([k,v])=>`${k}: ${Number(v).toFixed(0)}/100`).join(' · ');details.append(phases);
+        if(row.card.top?.name){const joint=document.createElement('div');joint.className='small';
+          joint.textContent=`Largest joint difference: ${row.card.top.name} · ${row.card.top.phase}`;details.append(joint);}
+      }else details.textContent=row.pose_reason||row.reason;
+      tr.append(details);
       const td=document.createElement('td');
       if(row.eligible_reference&&value.closed){const input=document.createElement('input');input.type='checkbox';input.dataset.formReference='';input.value=row.event_id;input.checked=checked.has(String(row.event_id));input.disabled=saved;input.setAttribute('aria-label','Use shot '+row.event_id+' as a reference');input.onchange=controls;td.append(input);}
       else td.textContent=row.eligible_reference?'Review after Stop':'—';

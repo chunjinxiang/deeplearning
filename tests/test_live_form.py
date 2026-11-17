@@ -57,10 +57,10 @@ class AssociationTests(unittest.TestCase):
 class ReferenceTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
-        self.store=ReferenceStore(self.tmp.name);self.refs=np.ones((5,48,17,3))
+        self.store=ReferenceStore(self.tmp.name);self.refs=np.ones((10,48,17,3))
     def test_saved_profile_is_immutable_and_sample_cannot_be_used_on_camera(self):
         info=self.store.save('Navy','left',self.refs,{},sample_only=True,key='sample')
-        self.assertEqual(self.store.load('sample','sample')[0]['count'],5)
+        self.assertEqual(self.store.load('sample','sample')[0]['count'],10)
         with self.assertRaises(ValueError):self.store.load('sample','camera')
         with self.assertRaises(ValueError):self.store.save('Navy','left',self.refs,{},key='sample')
         with self.assertRaises(ValueError):self.store.path('../outside')
@@ -75,13 +75,13 @@ class ReferenceTests(unittest.TestCase):
         for i,w in enumerate(self.refs):
             f.current.append(dict(event_id=i,start_seconds=i*4,release_seconds=i*4+1,eligible_reference=True))
             f.windows[(i,i*4,i*4+3)]=w
-        info=f.save_profile(self.store,list(range(5)));self.assertEqual(info['count'],5)
-        with self.assertRaises(ValueError):f.save_profile(self.store,list(range(5)))
+        info=f.save_profile(self.store,list(range(10)));self.assertEqual(info['count'],10)
+        with self.assertRaises(ValueError):f.save_profile(self.store,list(range(10)))
     def test_overlapping_reference_actions_rejected(self):
         f=LiveFormFeedback(True,runtime=SimpleNamespace(build=lambda refs:object()))
         for i,w in enumerate(self.refs):
             f.current.append(dict(event_id=i,start_seconds=i,release_seconds=1,eligible_reference=True));f.windows[(i,i,i+3)]=w
-        with self.assertRaises(ValueError):f.save_profile(self.store,list(range(5)))
+        with self.assertRaises(ValueError):f.save_profile(self.store,list(range(10)))
 
 class FormApiTests(DashboardLiveTests):
     def test_feedback_failure_leaves_shooting_and_stop_working(self):

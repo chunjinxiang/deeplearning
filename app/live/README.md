@@ -21,7 +21,7 @@ Starting a session resets its history and totals. Recorded review stays unchange
 
 ## MacBook Pro M4 portable package
 
-Extract **CourtVision-dashboard-live-regions-Mac-v1.zip**. In a native Mac Terminal, `cd`
+Extract **CourtVision-dashboard-pose-panel-v2.zip**. In a native Mac Terminal, `cd`
 into the extracted **CourtVision-dashboard** folder, then run:
 
 ```bash
@@ -109,7 +109,7 @@ The live pose preview has additional checks in `tests/test_live_pose.py` and `te
 3. Start. The feed pauses at the first visible person boxes. Select the navy-shirted player in the sample, or the person whose profile you chose on camera. Let processing resume before shooting. Re-select after tracking loss.
 4. Review **Pose feedback**, below **Shot results**. A row either shows the estimated matched shooter, consistency score and existing feedback, or explains why the evidence was insufficient. The shooting outcome is independent of this association.
 
-For a real camera, choose **New reference profile**, enter the player name and known shooting hand, and record at least **five usable, separate actions**. Stop, review which actions to keep, select 5–20 eligible rows, then **Save reviewed reference shots**. Start a new session with the saved profile to score later shots. Use the same player and camera setup. This stores motion references, not trained weights; reference actions are not scored against themselves. The sample-only profile is rejected for camera sessions. Reference windows are stored under `outputs/live_form_profiles_v1/`; no raw video/replay clips are saved, so watch the actions or record separately for review.
+For a real camera, choose **New reference profile**, enter the player name and known shooting hand, and record at least **ten usable, separate actions**. Stop, review which actions to keep, select 10–20 eligible rows, then **Save reviewed reference shots**. Start a new session with the saved profile to score later shots. Use the same player and camera setup. This stores motion references, not trained weights; reference actions are not scored against themselves. The sample-only profile is rejected for camera sessions. Reference windows are stored under `outputs/live_form_profiles_v1/`; no raw video/replay clips are saved, so watch the actions or record separately for review.
 
 The joining checks require a release estimate from the selected person's shooting arm, at least two distinct observed ball detections near that hand, linked by a unique short chain to two accepted flight points at least one torso length from the hand, and one uninterrupted selected-person pose window from 1 s before to 0.3 s after release. Missing pose, a selection change, or gaps over 0.2 s withhold feedback. A later selected person cannot take ownership of an earlier shot. Association is an estimate, not face recognition. In particular, one ball observation repeated across several pose frames is not counted as independent evidence.
 
@@ -194,3 +194,53 @@ The filter runs after the same frozen detector and before both shooting trackers
 Notebook cells **51–53**, code cell **52**, preserve the room-recording diagnosis, selection screenshot, filtering counts and before/after model table. In 545 cached practice frames, selection excluded 20 ball, 1 hoop and 547 player detection instances; these are region exclusions, not verified false positives. Both frozen CNN and GRU retained exactly the same events at every update and Stop. Separately, 1,635 deliberately injected outside-area distractors were rejected; this is a synthetic boundary test, not an accuracy score. Actual browser runs of each model finished with two missed predictions, one unknown ending, and zero pending proposals. Cancel/setup, bad/stale selections, locking, orientation changes, token isolation and session reset are tested.
 
 The user's MOV is a screen recording with overlays, not the raw camera stream; we did not treat re-running a detector on those overlays as valid model evaluation. The next check is a fresh miniature-hoop session on the Mac/iPhone.
+
+
+## Pose integration and enrolment update (17 November 2026)
+
+`pose/dev` was merged normally, preserving both the Mac shell LF rule and the
+pose metadata `-text` rules. Frozen JSON must keep its original bytes: do not
+reformat it or change the expected hashes to bypass an asset error. Model weights,
+shooting decisions, recorded snapshots and the five withheld court locations are unchanged.
+The teammate's feedback sentence now agrees with phase scores; numerical scoring
+is unchanged. Experimental `pose/live-assoc` and its pose-only fallback are not enabled.
+
+The live panel displays a rounded whole-number consistency score `/100`, phases
+on a separate line, the largest joint difference and `Accurate, 1280 px`. This is
+consistency with the player's references, not form correctness or make probability.
+The environment check appears on each feedback-enabled session start; its details
+are expandable and are also printed in Terminal. A warning can include missing
+optional tools from the full lock file, not only libraries used for scoring.
+
+Enrolment requires **at least 10** usable, separate shots (maximum 20). The panel
+shows usable and selected counts. Stop, review and select at least 10 before saving.
+A matched enrolment row is a usable reference candidate, not a scoring error.
+Older 5–9-shot profiles remain on disk but are refused for scoring; record a new
+profile rather than duplicating shots. The existing 10-shot sample profile still works.
+
+For a new Windows demo environment, follow `tools/setup_demo_machine.md`. Install
+runtime requirements with the pose lock as constraints (constraints do not install
+all optional packages):
+
+```powershell
+.\.venv-integration\Scripts\python.exe -m pip install -r requirements-live-dashboard.txt -c requirements-pose.lock.txt
+.\.venv-integration\Scripts\python.exe -m app.main --device cuda
+```
+
+Restart the server and refresh the browser after updating. To check the panel,
+choose Live camera, enable pose feedback, select the practice-sample profile and
+play the sample. For a new camera profile, verify the count stays below the saving
+threshold until 10 usable shots have been reviewed. Stop ends pending shooting
+attempts even when pose feedback is unavailable.
+
+Verification: 257 Python tests ran (256 passed; one teammate saved-data test skipped
+because its own-keypoint fixture was unavailable), and all 39 JavaScript tests passed.
+A real-browser check covered saved score rendering, the 9/10-selection boundary and
+active-session save protection. Real frozen CNN and GRU each loaded with pose enabled,
+processed a sample frame and stopped with zero pending shots. Three saved navy shot
+windows had exactly unchanged overall scores, phase scores and flagged joints compared
+with pre-merge code in the same environment. All 88 protected files matched their
+pre-merge hashes. Recorded playback retains 44 shots, 33 available skeleton overlays
+and 39 mapped court locations. A Windows `core.autocrlf=true` checkout preserved the
+pinned JSON hashes and the Mac launcher LF bytes. These are regression/smoke checks,
+not a full camera rehearsal or a new accuracy evaluation.

@@ -2,7 +2,7 @@
 
 **Main dashboard option:** the same engine and CNN/GRU models now also run inside
 the main Shooting dashboard on port 8766. See [the live dashboard guide](../app/live/README.md)
-and use `CourtVision-dashboard-live-form-Mac-v1.zip` for that interface with optional shooter selection, skeleton preview and evidence-gated pose feedback. See the guide for the current live coverage limits. This guide below
+and use `CourtVision-dashboard-pose-panel-v2.zip` for that interface with optional shooter selection, skeleton preview and evidence-gated pose feedback. See the guide for the current live coverage limits. This guide below
 describes the standalone port-8765 interface. Both remain supported.
 
 Use your iPhone as the camera and your MacBook Pro M4 for inference. The laptop browser displays YOLO11 ball, hoop and player detections, the observed ball trail, and the selected frozen trajectory model's made/missed decisions. Only the laptop's loopback address receives camera frames. Camera sessions are ephemeral.

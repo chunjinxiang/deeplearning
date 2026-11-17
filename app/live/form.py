@@ -8,7 +8,7 @@ import hashlib,json,re,uuid
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[2]
-MIN_REFERENCES=5
+MIN_REFERENCES=10
 MAX_REFERENCES=20
 
 
@@ -30,15 +30,15 @@ class ReferenceStore:
     def load(self,key,source):
         p=self.path(key);info=json.loads(p.with_suffix('.json').read_text(encoding='utf-8'))
         if info['sample_only'] and source!='sample':raise ValueError('This profile belongs to the practice sample. Enrol your own camera profile.')
-        if sha(p.with_suffix('.npz'))!=info['sha256']:raise ValueError('Profile reference bytes changed.')
+        if sha(p.with_suffix('.npz'))!=info['sha256']:raise ValueError(f'{p.with_suffix(".npz").name}: reference checksum mismatch; restore the matching JSON/NPZ pair from the original profile.')
         with np.load(p.with_suffix('.npz'),allow_pickle=False) as z:refs=z['references'].astype(float)
         if refs.ndim!=4 or refs.shape[1:]!=(48,17,3) or not MIN_REFERENCES<=len(refs)<=MAX_REFERENCES or not np.isfinite(refs).all():
-            raise ValueError('Invalid reference windows.')
+            raise ValueError(f'{p.name}: profile needs 10–20 complete usable reference shots; record a new profile. Existing files are unchanged.')
         return info,refs
     def save(self,name,hand,windows,provenance,sample_only=False,key=None):
         if hand not in ['left','right'] or not isinstance(name,str) or not 1<=len(name.strip())<=60:raise ValueError('Enter a profile name and shooting hand.')
         refs=np.asarray(windows,float)
-        if refs.ndim!=4 or refs.shape[1:]!=(48,17,3) or not MIN_REFERENCES<=len(refs)<=MAX_REFERENCES or not np.isfinite(refs).all():raise ValueError('Choose 5–20 usable reference shots.')
+        if refs.ndim!=4 or refs.shape[1:]!=(48,17,3) or not MIN_REFERENCES<=len(refs)<=MAX_REFERENCES or not np.isfinite(refs).all():raise ValueError('Choose 10–20 usable reference shots.')
         key=key or 'profile_'+uuid.uuid4().hex
         p=self.path(key);self.folder.mkdir(parents=True,exist_ok=True)
         if p.with_suffix('.json').exists() or p.with_suffix('.npz').exists():raise ValueError('A saved profile is immutable; choose a new profile.')
@@ -54,7 +54,10 @@ class FrozenFormRuntime:
     def __init__(self,device='cpu'):
         # Explicit existing files: never call any fit/rebuild/download fallback.
         for name,expected in json.loads((ROOT/'app/live/form_assets.json').read_text()).items():
-            if not (ROOT/name).is_file() or sha(ROOT/name)!=expected:raise ValueError('Missing or changed frozen form asset: '+name)
+            if not (ROOT/name).is_file():
+                raise ValueError(f'Missing frozen form asset: {name}. Extract the matching model assets into the project root.')
+            if sha(ROOT/name)!=expected:
+                raise ValueError(f'Changed frozen form asset: {name}. Check for a mixed asset version or JSON line-ending conversion; restore the exact frozen file. Do not edit its checksum.')
         from app.pose.engine import frozen_scorer
         from courtvision.pose import live,deploy
         import pickle
@@ -138,9 +141,10 @@ def sequence_for_event(history,event,positions,hand):
 
 
 class LiveFormFeedback:
-    def __init__(self,enabled=False,name='Selected player',hand='right',runtime=None,profile=None,references=None,error=None,session_id=None):
+    def __init__(self,enabled=False,name='Selected player',hand='right',runtime=None,profile=None,references=None,error=None,session_id=None,environment_warning=None):
         self.enabled=enabled;self.name=name;self.hand=hand;self.runtime=runtime;self.profile=profile;self.error=error
         self.saved_profile=None
+        self.environment_warning=environment_warning
         self.session_id=session_id;self.history=deque();self.cache={};self.windows={};self.current=[]
         self.scorer=runtime.build(references) if runtime is not None and references is not None else None
     def record(self,seconds,pose,boxes=None):
@@ -166,18 +170,21 @@ class LiveFormFeedback:
                             # Refuse non-finite numbers before returning browser JSON.
                             card=json.loads(json.dumps(card,allow_nan=False));result['card']=card
                         except Exception as exc:result['pose_reason']='Frozen form scoring unavailable: '+str(exc)
-                    else:result['pose_reason']=self.error or 'No saved reference profile. Review usable shots after Stop.'
+                    else:result['pose_reason']=self.error or 'Usable reference candidate. After Stop, review and select this shot to build your profile; it is not scored against itself.'
                 self.cache[key]=result
             active.append(self.cache[key])
         self.current=active
         return dict(enabled=True,model='Frozen V1 upper + existing phase/joint feedback',profile=self.profile,
                     name=self.name,hand=self.hand,events=active,closed=closed,
-                    status=self.error or ('Consistency against '+self.profile['name'] if self.profile else 'Reference enrolment: Stop, review at least 5 usable shots, then save a profile.'))
+                    min_references=MIN_REFERENCES,max_references=MAX_REFERENCES,
+                    usable_references=sum(bool(row['eligible_reference']) for row in active),
+                    environment_warning=self.environment_warning,model_label='Accurate',pose_imgsz=1280,
+                    status=self.error or ('Consistency against '+self.profile['name'] if self.profile else 'Reference enrolment: Stop, review at least 10 usable shots, then save a profile.'))
     def save_profile(self,store,event_ids):
         if self.saved_profile is not None:raise ValueError('This enrolment was already saved. Start a new session.')
         if self.profile is not None:raise ValueError('Choose New reference profile before recording enrolment shots.')
         if not isinstance(event_ids,list) or any(type(i) is not int for i in event_ids) or len(set(event_ids))!=len(event_ids):raise ValueError('Choose distinct reference shots.')
-        if not MIN_REFERENCES<=len(event_ids)<=MAX_REFERENCES:raise ValueError('Choose 5–20 usable reference shots.')
+        if not MIN_REFERENCES<=len(event_ids)<=MAX_REFERENCES:raise ValueError('Choose 10–20 usable reference shots.')
         rows={r['event_id']:r for r in self.current};windows=[];release_times=[]
         for i in event_ids:
             if i not in rows or not rows[i]['eligible_reference']:raise ValueError('A selected shot is no longer eligible.')
