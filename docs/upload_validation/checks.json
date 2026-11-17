@@ -1,0 +1,131 @@
+{
+  "python": [
+    {
+      "suite": "test_upload_workflow",
+      "tests": 14,
+      "passed": true,
+      "log": "outputs\\upload_validation\\test_upload_workflow.log"
+    },
+    {
+      "suite": "test_upload_evaluation",
+      "tests": 3,
+      "passed": true,
+      "log": "outputs\\upload_validation\\test_upload_evaluation.log"
+    },
+    {
+      "suite": "test_recorded_app",
+      "tests": 6,
+      "passed": false,
+      "log": "outputs\\upload_validation\\test_recorded_app.log"
+    },
+    {
+      "suite": "test_recorded_pose_overlay",
+      "tests": 8,
+      "passed": true,
+      "log": "outputs\\upload_validation\\test_recorded_pose_overlay.log"
+    },
+    {
+      "suite": "test_dashboard_live",
+      "tests": 8,
+      "passed": true,
+      "log": "outputs\\upload_validation\\test_dashboard_live.log"
+    },
+    {
+      "suite": "test_live_session",
+      "tests": 16,
+      "passed": true,
+      "log": "outputs\\upload_validation\\test_live_session.log"
+    },
+    {
+      "suite": "test_live_matching",
+      "tests": 13,
+      "passed": true,
+      "log": "outputs\\upload_validation\\test_live_matching.log"
+    },
+    {
+      "suite": "test_live_pose",
+      "tests": 8,
+      "passed": true,
+      "log": "outputs\\upload_validation\\test_live_pose.log"
+    },
+    {
+      "suite": "test_live_form",
+      "tests": 14,
+      "passed": true,
+      "log": "outputs\\upload_validation\\test_live_form.log"
+    },
+    {
+      "suite": "test_live_court",
+      "tests": 19,
+      "passed": true,
+      "log": "outputs\\upload_validation\\test_live_court.log"
+    },
+    {
+      "suite": "test_live_regions",
+      "tests": 17,
+      "passed": true,
+      "log": "outputs\\upload_validation\\test_live_regions.log"
+    },
+    {
+      "suite": "test_live_form_panel",
+      "tests": 4,
+      "passed": true,
+      "log": "outputs\\upload_validation\\test_live_form_panel.log"
+    }
+  ],
+  "javascript_passed": true,
+  "javascript_log": "outputs/upload_validation/javascript.log",
+  "python_tests_run": 130,
+  "python_passed": 129,
+  "python_asset_blocked": 1,
+  "asset_blocked_reason": "Archived v1 recorded test requires missing outputs/integration_recorded_v1/pose_sidecar.json.",
+  "javascript_tests_passed": 47,
+  "browser": {
+    "browser": "Headless Microsoft Edge",
+    "errors": [],
+    "empty_run_url": "http://127.0.0.1:8767/?run=277785686eaa44f393ae56758ee009a5#shooting",
+    "checks": [
+      "44-shot recorded review/navigation",
+      "MP4/MOV upload and prepared VFR preview",
+      "pixel setup controls",
+      "real CNN room-mode job",
+      "empty result display",
+      "reopen without inference",
+      "three-page navigation",
+      "390px no overflow",
+      "live sample starts, decodes and stops"
+    ]
+  },
+  "combined_browser": {
+    "errors": [],
+    "run_id": "936cc27d2f264a9fb255498dbd85b951",
+    "stable_shot_id": "936cc27d2f264a9fb255498dbd85b951_00001",
+    "skeleton_alignment": "Source frame 49 \u00b7 -0.000s alignment offset",
+    "checks": [
+      "combined run reopened",
+      "release seek + skeleton visible",
+      "phase scores and largest joint",
+      "selection shared across three pages",
+      "speed resets leaving pose",
+      "uncertain shot hides skeleton/score",
+      "seek back restores correct skeleton",
+      "real queued/running job cancellation",
+      "cancelled results withheld",
+      "original playback retained"
+    ]
+  },
+  "preservation": {
+    "original_files": 1544,
+    "byte_identical_original_files": 1540,
+    "user_supplied_text_equivalent_asset_files": [
+      "data\\independent_test\\shot_ground_truth_v2.csv",
+      "data\\independent_test\\shot_label_review_v2.csv",
+      "data\\pose\\frozen_models.json",
+      "data\\pose\\score_calibration_v1-upper.json"
+    ],
+    "unexpected_original_changes": [],
+    "supplied_assets": 28,
+    "changed_supplied_assets": [],
+    "shared_models_tracking_and_saved_results_unchanged": true
+  }
+}

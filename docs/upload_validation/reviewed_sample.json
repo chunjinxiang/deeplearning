@@ -1,0 +1,780 @@
+{
+  "source": "live-demo\\assets\\sample.mp4",
+  "source_sha256": "3b2cfb148960d088529579d1d35a661f468ab725b14803527336023f8fd149ae",
+  "scope": "20-second development sample; three manually reviewed attempts; not an independent accuracy estimate",
+  "runs": [
+    {
+      "run_id": "936cc27d2f264a9fb255498dbd85b951",
+      "model": "gru",
+      "mapping": true,
+      "elapsed_seconds": 270.29571639999995,
+      "summary": {
+        "shooters_matched": 2,
+        "pose_feedback_available": 2,
+        "court_locations_available": 0
+      },
+      "outcomes": [
+        {
+          "outcome": "missed",
+          "model": "Combined GRU",
+          "reason": "neural_model",
+          "attempt_start_seconds": 1.1666666666666667,
+          "attempt_end_seconds": 4.666666666666667,
+          "ending_complete": true,
+          "probabilities_calibrated": false
+        },
+        {
+          "outcome": "missed",
+          "model": "Combined GRU",
+          "reason": "neural_model",
+          "attempt_start_seconds": 9.266666666666667,
+          "attempt_end_seconds": 12.766666666666667,
+          "ending_complete": true,
+          "probabilities_calibrated": false
+        },
+        {
+          "outcome": "unknown",
+          "model": "Combined GRU",
+          "reason": "incomplete_recording_end",
+          "attempt_start_seconds": 19.333333333333332,
+          "attempt_end_seconds": 19.966666666666665,
+          "ending_complete": false,
+          "probabilities_calibrated": false
+        }
+      ],
+      "records": [
+        {
+          "shot_id": "936cc27d2f264a9fb255498dbd85b951_00001",
+          "source_sha256": "3b2cfb148960d088529579d1d35a661f468ab725b14803527336023f8fd149ae",
+          "shooting": {
+            "outcome": "missed",
+            "model": "Combined GRU",
+            "reason": "neural_model",
+            "attempt_start_seconds": 1.1666666666666667,
+            "attempt_end_seconds": 4.666666666666667,
+            "ending_complete": true,
+            "probabilities_calibrated": false
+          },
+          "shooter": {
+            "status": "associated_estimate",
+            "player": "navy",
+            "track_id": null,
+            "identity_basis": "selected_person_ball_release",
+            "release_frame": 50,
+            "reason": "Two observed near-hand detections connect uniquely to the accepted departing ball track."
+          },
+          "pose": {
+            "status": "scored",
+            "model": "Frozen V1 upper",
+            "consistency_score": 29.464490094212856,
+            "feedback": "Set: guide elbow closer in than your usual shots",
+            "phases": {
+              "load": 2.400324566095326,
+              "set": 26.89505502410352,
+              "release": 9.324104540251577,
+              "follow-through": 0.498920253057436
+            },
+            "largest_joint_difference": {
+              "phase": "set",
+              "joint": 7,
+              "name": "guide elbow",
+              "direction": "closer in",
+              "z": 13.706024477266153
+            },
+            "reason": "",
+            "eligible_reference": false,
+            "profile_id": "bundled_sample_navy_v1"
+          },
+          "court": {
+            "status": "unmapped",
+            "xy": null,
+            "reason": "No stable, visible ground-contact block near release; location withheld.",
+            "coordinate_system": "local_paint_unit_v1",
+            "units": "unitless",
+            "physical_dimensions_verified": false
+          },
+          "playback": {
+            "start_seconds": 0,
+            "end_seconds": 5.666666666666667,
+            "release_seconds": 1.6666666666666667,
+            "decision_seconds": 4.666666666666667
+          },
+          "association": {
+            "status": "associated_estimate",
+            "selection_id": 1,
+            "release_seconds": 1.6666666666666667,
+            "contact_ticks": [
+              49,
+              50
+            ],
+            "reason": "Two observed near-hand detections connect uniquely to the accepted departing ball track.",
+            "anchor_ticks": [
+              52,
+              53
+            ],
+            "method": "observed_release_chain",
+            "release_chain": [
+              {
+                "tick": 49,
+                "time": 1.6333333333333333,
+                "xy": [
+                  763.5543518066406,
+                  306.5687255859375
+                ],
+                "hand_distance": 0.32856369833104254
+              },
+              {
+                "tick": 50,
+                "time": 1.6666666666666667,
+                "xy": [
+                  751.6983337402344,
+                  282.8309783935547
+                ],
+                "hand_distance": 0.4780980622310033
+              },
+              {
+                "tick": 51,
+                "time": 1.7,
+                "xy": [
+                  738.43505859375,
+                  261.03670501708984
+                ],
+                "hand_distance": 0.8056313467188573
+              },
+              {
+                "tick": 52,
+                "time": 1.7333333333333334,
+                "xy": [
+                  724.9867248535156,
+                  240.75684356689453
+                ],
+                "hand_distance": 1.132191896684322
+              }
+            ],
+            "pose_reason": ""
+          }
+        },
+        {
+          "shot_id": "936cc27d2f264a9fb255498dbd85b951_00003",
+          "source_sha256": "3b2cfb148960d088529579d1d35a661f468ab725b14803527336023f8fd149ae",
+          "shooting": {
+            "outcome": "missed",
+            "model": "Combined GRU",
+            "reason": "neural_model",
+            "attempt_start_seconds": 9.266666666666667,
+            "attempt_end_seconds": 12.766666666666667,
+            "ending_complete": true,
+            "probabilities_calibrated": false
+          },
+          "shooter": {
+            "status": "associated_estimate",
+            "player": "navy",
+            "track_id": null,
+            "identity_basis": "selected_person_ball_release",
+            "release_frame": 293,
+            "reason": "Two observed near-hand detections connect uniquely to the accepted departing ball track."
+          },
+          "pose": {
+            "status": "scored",
+            "model": "Frozen V1 upper",
+            "consistency_score": 78.76337789152923,
+            "feedback": "Set: head closer in than your usual shots",
+            "phases": {
+              "load": 87.82163775606868,
+              "set": 74.08246388098274,
+              "release": 92.7585320580543,
+              "follow-through": 35.90057360610442
+            },
+            "largest_joint_difference": {
+              "phase": "set",
+              "joint": 4,
+              "name": "head",
+              "direction": "closer in",
+              "z": 1.8557159799345457
+            },
+            "reason": "",
+            "eligible_reference": false,
+            "profile_id": "bundled_sample_navy_v1"
+          },
+          "court": {
+            "status": "unmapped",
+            "xy": null,
+            "reason": "No stable, visible ground-contact block near release; location withheld.",
+            "coordinate_system": "local_paint_unit_v1",
+            "units": "unitless",
+            "physical_dimensions_verified": false
+          },
+          "playback": {
+            "start_seconds": 7.2666666666666675,
+            "end_seconds": 13.766666666666667,
+            "release_seconds": 9.766666666666667,
+            "decision_seconds": 12.766666666666667
+          },
+          "association": {
+            "status": "associated_estimate",
+            "selection_id": 1,
+            "release_seconds": 9.766666666666667,
+            "contact_ticks": [
+              292,
+              293
+            ],
+            "reason": "Two observed near-hand detections connect uniquely to the accepted departing ball track.",
+            "anchor_ticks": [
+              297,
+              298
+            ],
+            "method": "observed_release_chain",
+            "release_chain": [
+              {
+                "tick": 292,
+                "time": 9.733333333333333,
+                "xy": [
+                  801.115478515625,
+                  362.8278045654297
+                ],
+                "hand_distance": 0.29433922836124143
+              },
+              {
+                "tick": 293,
+                "time": 9.766666666666667,
+                "xy": [
+                  794.0595703125,
+                  348.0652770996094
+                ],
+                "hand_distance": 0.49339148174999203
+              },
+              {
+                "tick": 294,
+                "time": 9.8,
+                "xy": [
+                  784.0341796875,
+                  330.034423828125
+                ],
+                "hand_distance": 0.8740724004824518
+              },
+              {
+                "tick": 295,
+                "time": 9.833333333333334,
+                "xy": [
+                  776.59765625,
+                  316.069091796875
+                ],
+                "hand_distance": 1.1169661921864726
+              },
+              {
+                "tick": 296,
+                "time": 9.866666666666667,
+                "xy": [
+                  767.8113403320312,
+                  301.4917297363281
+                ],
+                "hand_distance": 1.476812939835354
+              },
+              {
+                "tick": 297,
+                "time": 9.9,
+                "xy": [
+                  760.560791015625,
+                  288.9100799560547
+                ],
+                "hand_distance": 1.8683737233335764
+              }
+            ],
+            "pose_reason": ""
+          }
+        },
+        {
+          "shot_id": "936cc27d2f264a9fb255498dbd85b951_00005",
+          "source_sha256": "3b2cfb148960d088529579d1d35a661f468ab725b14803527336023f8fd149ae",
+          "shooting": {
+            "outcome": "unknown",
+            "model": "Combined GRU",
+            "reason": "incomplete_recording_end",
+            "attempt_start_seconds": 19.333333333333332,
+            "attempt_end_seconds": 19.966666666666665,
+            "ending_complete": false,
+            "probabilities_calibrated": false
+          },
+          "shooter": {
+            "status": "unmatched",
+            "player": null,
+            "track_id": null,
+            "identity_basis": "selected_person_ball_release",
+            "release_frame": null,
+            "reason": "No selected person with usable release evidence."
+          },
+          "pose": {
+            "status": "unavailable",
+            "model": "Frozen V1 upper",
+            "consistency_score": null,
+            "feedback": "",
+            "phases": {},
+            "largest_joint_difference": null,
+            "reason": "No selected person with usable release evidence.",
+            "eligible_reference": false,
+            "profile_id": "bundled_sample_navy_v1"
+          },
+          "court": {
+            "status": "unmapped",
+            "xy": null,
+            "reason": "Shooter release is not reliably matched.",
+            "coordinate_system": "local_paint_unit_v1",
+            "units": "unitless",
+            "physical_dimensions_verified": false
+          },
+          "playback": {
+            "start_seconds": 17.333333333333332,
+            "end_seconds": 20.0,
+            "release_seconds": null,
+            "decision_seconds": 19.966666666666665
+          },
+          "association": {
+            "status": "unmatched",
+            "reason": "No selected person with usable release evidence."
+          }
+        }
+      ],
+      "metrics": {
+        "labelled_attempts": 3,
+        "detected_attempts": 3,
+        "matched_attempts": 3,
+        "missed_attempts": 0,
+        "extra_attempts": 0,
+        "detection_precision": 1.0,
+        "detection_recall": 1.0,
+        "resolved_classifications": 2,
+        "correct_classifications": 0,
+        "classification_accuracy": 0.0,
+        "unknown_matched": 1,
+        "pose_feedback_available": 2,
+        "pose_coverage": 0.6666666666666666,
+        "court_locations_available": 0,
+        "court_coverage": 0.0,
+        "matches": [
+          {
+            "label_id": "1",
+            "shot_id": "936cc27d2f264a9fb255498dbd85b951_00001",
+            "actual": "made",
+            "predicted": "missed"
+          },
+          {
+            "label_id": "2",
+            "shot_id": "936cc27d2f264a9fb255498dbd85b951_00003",
+            "actual": "made",
+            "predicted": "missed"
+          },
+          {
+            "label_id": "3",
+            "shot_id": "936cc27d2f264a9fb255498dbd85b951_00005",
+            "actual": "missed",
+            "predicted": "unknown"
+          }
+        ],
+        "matching": "one-to-one maximum-cardinality positive interval overlap; outcome-blind",
+        "interval_basis": "detector attempt intervals"
+      }
+    },
+    {
+      "run_id": "c8884eec5d394b6fb6fd28ac1ac34998",
+      "model": "cnn",
+      "mapping": false,
+      "elapsed_seconds": 249.3984569000022,
+      "summary": {
+        "shooters_matched": 2,
+        "pose_feedback_available": 2,
+        "court_locations_available": 0
+      },
+      "outcomes": [
+        {
+          "outcome": "missed",
+          "model": "Trajectory 1D CNN",
+          "reason": "neural_model",
+          "attempt_start_seconds": 1.1666666666666667,
+          "attempt_end_seconds": 4.666666666666667,
+          "ending_complete": true,
+          "probabilities_calibrated": false
+        },
+        {
+          "outcome": "missed",
+          "model": "Trajectory 1D CNN",
+          "reason": "neural_model",
+          "attempt_start_seconds": 9.266666666666667,
+          "attempt_end_seconds": 12.766666666666667,
+          "ending_complete": true,
+          "probabilities_calibrated": false
+        },
+        {
+          "outcome": "unknown",
+          "model": "Trajectory 1D CNN",
+          "reason": "incomplete_recording_end",
+          "attempt_start_seconds": 19.333333333333332,
+          "attempt_end_seconds": 19.966666666666665,
+          "ending_complete": false,
+          "probabilities_calibrated": false
+        }
+      ],
+      "records": [
+        {
+          "shot_id": "c8884eec5d394b6fb6fd28ac1ac34998_00001",
+          "source_sha256": "3b2cfb148960d088529579d1d35a661f468ab725b14803527336023f8fd149ae",
+          "shooting": {
+            "outcome": "missed",
+            "model": "Trajectory 1D CNN",
+            "reason": "neural_model",
+            "attempt_start_seconds": 1.1666666666666667,
+            "attempt_end_seconds": 4.666666666666667,
+            "ending_complete": true,
+            "probabilities_calibrated": false
+          },
+          "shooter": {
+            "status": "associated_estimate",
+            "player": "navy",
+            "track_id": null,
+            "identity_basis": "selected_person_ball_release",
+            "release_frame": 50,
+            "reason": "Two observed near-hand detections connect uniquely to the accepted departing ball track."
+          },
+          "pose": {
+            "status": "scored",
+            "model": "Frozen V1 upper",
+            "consistency_score": 29.464490094212856,
+            "feedback": "Set: guide elbow closer in than your usual shots",
+            "phases": {
+              "load": 2.400324566095326,
+              "set": 26.89505502410352,
+              "release": 9.324104540251577,
+              "follow-through": 0.498920253057436
+            },
+            "largest_joint_difference": {
+              "phase": "set",
+              "joint": 7,
+              "name": "guide elbow",
+              "direction": "closer in",
+              "z": 13.706024477266153
+            },
+            "reason": "",
+            "eligible_reference": false,
+            "profile_id": "bundled_sample_navy_v1"
+          },
+          "court": {
+            "status": "unmapped",
+            "xy": null,
+            "reason": "Court mapping disabled (room mode).",
+            "coordinate_system": "local_paint_unit_v1",
+            "units": "unitless",
+            "physical_dimensions_verified": false
+          },
+          "playback": {
+            "start_seconds": 0,
+            "end_seconds": 5.666666666666667,
+            "release_seconds": 1.6666666666666667,
+            "decision_seconds": 4.666666666666667
+          },
+          "association": {
+            "status": "associated_estimate",
+            "selection_id": 1,
+            "release_seconds": 1.6666666666666667,
+            "contact_ticks": [
+              49,
+              50
+            ],
+            "reason": "Two observed near-hand detections connect uniquely to the accepted departing ball track.",
+            "anchor_ticks": [
+              52,
+              53
+            ],
+            "method": "observed_release_chain",
+            "release_chain": [
+              {
+                "tick": 49,
+                "time": 1.6333333333333333,
+                "xy": [
+                  763.5543518066406,
+                  306.5687255859375
+                ],
+                "hand_distance": 0.32856369833104254
+              },
+              {
+                "tick": 50,
+                "time": 1.6666666666666667,
+                "xy": [
+                  751.6983337402344,
+                  282.8309783935547
+                ],
+                "hand_distance": 0.4780980622310033
+              },
+              {
+                "tick": 51,
+                "time": 1.7,
+                "xy": [
+                  738.43505859375,
+                  261.03670501708984
+                ],
+                "hand_distance": 0.8056313467188573
+              },
+              {
+                "tick": 52,
+                "time": 1.7333333333333334,
+                "xy": [
+                  724.9867248535156,
+                  240.75684356689453
+                ],
+                "hand_distance": 1.132191896684322
+              }
+            ],
+            "pose_reason": ""
+          }
+        },
+        {
+          "shot_id": "c8884eec5d394b6fb6fd28ac1ac34998_00003",
+          "source_sha256": "3b2cfb148960d088529579d1d35a661f468ab725b14803527336023f8fd149ae",
+          "shooting": {
+            "outcome": "missed",
+            "model": "Trajectory 1D CNN",
+            "reason": "neural_model",
+            "attempt_start_seconds": 9.266666666666667,
+            "attempt_end_seconds": 12.766666666666667,
+            "ending_complete": true,
+            "probabilities_calibrated": false
+          },
+          "shooter": {
+            "status": "associated_estimate",
+            "player": "navy",
+            "track_id": null,
+            "identity_basis": "selected_person_ball_release",
+            "release_frame": 293,
+            "reason": "Two observed near-hand detections connect uniquely to the accepted departing ball track."
+          },
+          "pose": {
+            "status": "scored",
+            "model": "Frozen V1 upper",
+            "consistency_score": 78.76337789152923,
+            "feedback": "Set: head closer in than your usual shots",
+            "phases": {
+              "load": 87.82163775606868,
+              "set": 74.08246388098274,
+              "release": 92.7585320580543,
+              "follow-through": 35.90057360610442
+            },
+            "largest_joint_difference": {
+              "phase": "set",
+              "joint": 4,
+              "name": "head",
+              "direction": "closer in",
+              "z": 1.8557159799345457
+            },
+            "reason": "",
+            "eligible_reference": false,
+            "profile_id": "bundled_sample_navy_v1"
+          },
+          "court": {
+            "status": "unmapped",
+            "xy": null,
+            "reason": "Court mapping disabled (room mode).",
+            "coordinate_system": "local_paint_unit_v1",
+            "units": "unitless",
+            "physical_dimensions_verified": false
+          },
+          "playback": {
+            "start_seconds": 7.2666666666666675,
+            "end_seconds": 13.766666666666667,
+            "release_seconds": 9.766666666666667,
+            "decision_seconds": 12.766666666666667
+          },
+          "association": {
+            "status": "associated_estimate",
+            "selection_id": 1,
+            "release_seconds": 9.766666666666667,
+            "contact_ticks": [
+              292,
+              293
+            ],
+            "reason": "Two observed near-hand detections connect uniquely to the accepted departing ball track.",
+            "anchor_ticks": [
+              297,
+              298
+            ],
+            "method": "observed_release_chain",
+            "release_chain": [
+              {
+                "tick": 292,
+                "time": 9.733333333333333,
+                "xy": [
+                  801.115478515625,
+                  362.8278045654297
+                ],
+                "hand_distance": 0.29433922836124143
+              },
+              {
+                "tick": 293,
+                "time": 9.766666666666667,
+                "xy": [
+                  794.0595703125,
+                  348.0652770996094
+                ],
+                "hand_distance": 0.49339148174999203
+              },
+              {
+                "tick": 294,
+                "time": 9.8,
+                "xy": [
+                  784.0341796875,
+                  330.034423828125
+                ],
+                "hand_distance": 0.8740724004824518
+              },
+              {
+                "tick": 295,
+                "time": 9.833333333333334,
+                "xy": [
+                  776.59765625,
+                  316.069091796875
+                ],
+                "hand_distance": 1.1169661921864726
+              },
+              {
+                "tick": 296,
+                "time": 9.866666666666667,
+                "xy": [
+                  767.8113403320312,
+                  301.4917297363281
+                ],
+                "hand_distance": 1.476812939835354
+              },
+              {
+                "tick": 297,
+                "time": 9.9,
+                "xy": [
+                  760.560791015625,
+                  288.9100799560547
+                ],
+                "hand_distance": 1.8683737233335764
+              }
+            ],
+            "pose_reason": ""
+          }
+        },
+        {
+          "shot_id": "c8884eec5d394b6fb6fd28ac1ac34998_00005",
+          "source_sha256": "3b2cfb148960d088529579d1d35a661f468ab725b14803527336023f8fd149ae",
+          "shooting": {
+            "outcome": "unknown",
+            "model": "Trajectory 1D CNN",
+            "reason": "incomplete_recording_end",
+            "attempt_start_seconds": 19.333333333333332,
+            "attempt_end_seconds": 19.966666666666665,
+            "ending_complete": false,
+            "probabilities_calibrated": false
+          },
+          "shooter": {
+            "status": "unmatched",
+            "player": null,
+            "track_id": null,
+            "identity_basis": "selected_person_ball_release",
+            "release_frame": null,
+            "reason": "No selected person with usable release evidence."
+          },
+          "pose": {
+            "status": "unavailable",
+            "model": "Frozen V1 upper",
+            "consistency_score": null,
+            "feedback": "",
+            "phases": {},
+            "largest_joint_difference": null,
+            "reason": "No selected person with usable release evidence.",
+            "eligible_reference": false,
+            "profile_id": "bundled_sample_navy_v1"
+          },
+          "court": {
+            "status": "unmapped",
+            "xy": null,
+            "reason": "Court mapping disabled (room mode).",
+            "coordinate_system": "local_paint_unit_v1",
+            "units": "unitless",
+            "physical_dimensions_verified": false
+          },
+          "playback": {
+            "start_seconds": 17.333333333333332,
+            "end_seconds": 20.0,
+            "release_seconds": null,
+            "decision_seconds": 19.966666666666665
+          },
+          "association": {
+            "status": "unmatched",
+            "reason": "No selected person with usable release evidence."
+          }
+        }
+      ],
+      "metrics": {
+        "labelled_attempts": 3,
+        "detected_attempts": 3,
+        "matched_attempts": 3,
+        "missed_attempts": 0,
+        "extra_attempts": 0,
+        "detection_precision": 1.0,
+        "detection_recall": 1.0,
+        "resolved_classifications": 2,
+        "correct_classifications": 0,
+        "classification_accuracy": 0.0,
+        "unknown_matched": 1,
+        "pose_feedback_available": 2,
+        "pose_coverage": 0.6666666666666666,
+        "court_locations_available": 0,
+        "court_coverage": 0.0,
+        "matches": [
+          {
+            "label_id": "1",
+            "shot_id": "c8884eec5d394b6fb6fd28ac1ac34998_00001",
+            "actual": "made",
+            "predicted": "missed"
+          },
+          {
+            "label_id": "2",
+            "shot_id": "c8884eec5d394b6fb6fd28ac1ac34998_00003",
+            "actual": "made",
+            "predicted": "missed"
+          },
+          {
+            "label_id": "3",
+            "shot_id": "c8884eec5d394b6fb6fd28ac1ac34998_00005",
+            "actual": "missed",
+            "predicted": "unknown"
+          }
+        ],
+        "matching": "one-to-one maximum-cardinality positive interval overlap; outcome-blind",
+        "interval_basis": "detector attempt intervals"
+      }
+    }
+  ],
+  "upload_id": "b6af7f8b6db147aa8d991e34de2c920f",
+  "labels": [
+    {
+      "id": "1",
+      "start_seconds": 1.7332283146521257,
+      "end_seconds": 2.6998364132081187,
+      "outcome": "made"
+    },
+    {
+      "id": "2",
+      "start_seconds": 11.065996162778957,
+      "end_seconds": 12.13259820256488,
+      "outcome": "made"
+    },
+    {
+      "id": "3",
+      "start_seconds": 18.39888518630718,
+      "end_seconds": 19.598812481066343,
+      "outcome": "missed"
+    }
+  ],
+  "label_source": "data/independent_test/shot_ground_truth_v2.csv",
+  "label_sha256": "c9bf647f71442137bccd0995c4795fff516e057985438a24ce17e209fc144875",
+  "label_timebase": "Original source frame / 30.00181774115366; portable sample is re-encoded at 30 fps.",
+  "caveats": [
+    "Three previously used development attempts; not an independent test or accuracy guarantee.",
+    "The final action lacks complete ball-flight ending context and remains unknown.",
+    "Court coverage is evaluated for the GRU run with mapping enabled; the CNN run deliberately uses room mode.",
+    "Ground-contact and identity guards were not relaxed to increase coverage.",
+    "Full-resolution original, hardware webcam, physical miniature-hoop footage and macOS/MPS are not available here."
+  ]
+}
