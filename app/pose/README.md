@@ -149,7 +149,7 @@ A profile is `outputs/pose/profiles/<name>.npz` (the reference shots) plus `<nam
 - **Score card (bottom right, after each scored shot):**
   - **consistency 0-100**;
   - **phase bars** for load (−1.0 to −0.45 s before release), set (−0.45 to −0.1 s), release (−0.1 to +0.05 s) and follow-through (+0.05 to +0.3 s);
-  - **one sentence** naming the joint and phase that differed most from your usual shots, and how. For example: "Release: shooting elbow further out than your usual shots". Small differences read "close to your usual shots".
+  - **one sentence** naming the joint and phase that differed most from your usual shots, and how. For example: "Release: shooting elbow further out than your usual shots". Small differences read "close to your usual shots", unless a phase score is below 40 or at least 40 below the other phases; then the sentence names that phase, so it never contradicts the bars.
   - The **red circle** marks that joint on your skeleton for 2 s.
 
 ## What the score means

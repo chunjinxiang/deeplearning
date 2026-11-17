@@ -1,0 +1,15 @@
+run,number,time_s,gap_s,old_track,new_track,method,colour_distance,size_ratio,moved_heights,correct (owner)
+accurate-1280-click,1,13.97,5.2,0,3,colour,0.36,0.55,0.11,Y
+accurate-1280-click,2,96.23,0.57,3,5,colour,0.333,0.8,0.75,Y
+accurate-1280-click,3,102.07,1.8,5,6,colour,0.19,1.72,0.24,Y
+accurate-1280-click,4,149.4,6.2,6,10,colour,0.217,1.18,0.38,Y
+lite-640-click,1,13.97,5.2,0,2,colour,0.323,0.54,0.14,Y
+lite-640-click,2,29.67,7.63,2,4,colour,0.137,0.91,2.18,Y
+lite-960-click,1,13.97,5.2,0,1,colour,0.36,0.55,0.1,Y
+lite-960-click,2,24.73,0.87,1,3,colour,0.346,0.9,0.46,Y
+lite-960-click,3,26.2,1.43,3,4,colour,0.278,1.03,0.87,Y
+accurate-1280-click-two-players,1,80.13,4.93,1,12,colour,0.306,1.54,0.4,Y
+accurate-1280-click-two-players,2,106.1,1.43,12,17,colour,0.187,1.06,0.6,Y
+accurate-1280-click-two-players,3,124,0.87,17,20,colour,0.22,0.98,0.52,Y
+accurate-1280-click-two-players,4,128.43,2.27,20,22,colour,0.127,1,0.26,Y
+accurate-1280-click-two-players,5,131.13,0.63,22,23,colour,0.257,1,0.42,Y

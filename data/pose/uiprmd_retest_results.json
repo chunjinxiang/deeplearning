@@ -1,0 +1,78 @@
+{
+ "preregistered": "docs/pose_plan.md, UI-PRMD re-test with a confound gate (16 Nov)",
+ "control_vicon": {
+  "repetitions": 1980,
+  "mean_auc": 0.9652666666666667,
+  "ci": [
+   0.9461949999999999,
+   0.9788
+  ],
+  "per_subject": [
+   0.97,
+   0.966,
+   0.8866666666666666,
+   0.986,
+   0.968,
+   0.952,
+   0.974,
+   0.992,
+   0.9780000000000001,
+   0.9800000000000001
+  ],
+  "per_movement": {
+   "deep squat": 0.978,
+   "hurdle step": 0.984,
+   "inline lunge": 0.9666666666666666,
+   "side lunge": 0.9800000000000001,
+   "sit to stand": 0.958,
+   "standing active straight leg raise": 0.9280000000000002,
+   "standing shoulder abduction": 0.99,
+   "standing shoulder extension": 0.9639999999999999,
+   "standing shoulder internal-external rotation": 0.9760000000000002,
+   "standing shoulder scaption": 0.9359999999999999
+  }
+ },
+ "data": "kinect-canonical",
+ "control_kinect_canonical": {
+  "repetitions": 2000,
+  "mean_auc": 0.9106,
+  "ci": [
+   0.8831950000000001,
+   0.9366
+  ],
+  "per_subject": [
+   0.8960000000000001,
+   0.97,
+   0.95,
+   0.866,
+   0.89,
+   0.834,
+   0.9020000000000001,
+   0.9400000000000001,
+   0.974,
+   0.884
+  ],
+  "per_movement": {
+   "deep squat": 0.9020000000000001,
+   "hurdle step": 0.9199999999999999,
+   "inline lunge": 0.898,
+   "side lunge": 0.7819999999999999,
+   "sit to stand": 0.9559999999999998,
+   "standing active straight leg raise": 0.9119999999999999,
+   "standing shoulder abduction": 0.9960000000000001,
+   "standing shoulder extension": 0.9179999999999999,
+   "standing shoulder internal-external rotation": 0.916,
+   "standing shoulder scaption": 0.906
+  }
+ },
+ "gate": {
+  "rule": "the static-proportions control on the chosen data has a CI including 0.5 or an upper bound below 0.6",
+  "ci": [
+   0.8831950000000001,
+   0.9366
+  ],
+  "passes": false
+ },
+ "verdict": "inconclusive due to a recording confound: no scorer result is computed or claimed",
+ "note_on_the_canonical_control": "The pre-registration said the control would be 0.5 by construction on canonical Kinect. That was wrong: 8 of its 12 distances are single bones and are constant there, but shoulder width and hip width span two joints and change with the collar and hip bone directions, i.e. with posture. The gate is applied as pre-registered all the same."
+}

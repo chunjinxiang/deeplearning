@@ -3,3 +3,10 @@
 
 # Shell launchers must remain executable by macOS/Linux Bash after Windows checkout.
 *.sh text eol=lf
+# Files hashed by courtvision/pose/frozen.py (data/pose/frozen_models.json): never converted, so their bytes on disk are the
+# bytes that were hashed at the freeze. B2's mapping was frozen with CRLF line endings, the others with LF.
+data/pose/score_calibration*.json -text
+# The freeze record itself: the live dashboard (app/live/form_assets.json) checks its hash too.
+data/pose/frozen_models.json -text
+# Frozen fits and checkpoints (git-ignored; binary in case they are ever added)
+outputs/pose/models/frozen/*.pkl binary

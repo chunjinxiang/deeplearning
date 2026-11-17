@@ -1,0 +1,8 @@
+video_id,labelled,detected,matched,recall,precision,missed
+practice_session_01_camera_a_first_330s.mov,44,52,44,1.0,0.8461538461538461,
+practice_session_01_camera_a_holdout_1020_1200_cfr30.mp4,23,29,23,1.0,0.7931034482758621,
+practice_session_01_camera_a_training_360_540_cfr30.mp4,23,29,23,1.0,0.7931034482758621,
+practice_session_02_camera_a_first_180s_cfr30.mp4,21,20,19,0.9047619047619048,0.95,trajectory_training_batch_v2_017 trajectory_training_batch_v2_019
+practice_session_02_camera_a_test_375_555_cfr30.mp4,21,24,20,0.9523809523809523,0.8333333333333334,practice_mlp_test_v1_010
+practice_session_02_camera_a_training_180_360_cfr30.mp4,21,21,19,0.9047619047619048,0.9047619047619048,practice_training_extension_v1_012 practice_training_extension_v1_013
+all,153,175,148,0.9673202614379085,0.8457142857142858,

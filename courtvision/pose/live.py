@@ -64,6 +64,10 @@ JOINT_NAMES = ["head"] * 5 + ["guide shoulder", "shooting shoulder", "guide elbo
                              "shooting-side knee", "guide-side foot", "shooting-side foot"]
 QUIET_Z = 1.5                       # largest deviation below this many reference SDs: "close to your usual shots"
 QUIET_SCORE = 85.0                  # from this score on, the sentence says the same whatever the largest deviation
+# A "close to your usual shots" sentence names a phase instead when the phase scores disagree with it: the lowest phase is below a
+# typical medium fault (each phase's mapping puts that at ANCHOR_FAULT), or at least the clean-to-fault gap below the other phases' median.
+PHASE_LOW = ANCHOR_FAULT
+PHASE_GAP = ANCHOR_CLEAN - ANCHOR_FAULT
 
 
 def final_b2(path=None, rebuild=False):
@@ -162,6 +166,20 @@ def percentile_score(value, references):
     return float(100.0 * (1.0 - np.interp(value, ordered, np.linspace(0.0, 1.0, len(ordered)))))
 
 
+def feedback_sentence(phase, label, deviates, phases):
+    """The card's one sentence. ``phase`` and ``label`` describe the largest joint deviation; ``deviates`` is whether it counts. A shot
+    that would read "close to your usual shots" names its lowest phase instead when that phase score is below ``PHASE_LOW`` or at least
+    ``PHASE_GAP`` below the other phases' median, so the sentence never contradicts the phase scores. Text only."""
+    if deviates:
+        return f"{phase.capitalize()}: {label}"
+    lowest, value = min(phases.items(), key=lambda item: item[1])
+    others = float(np.median([v for name, v in phases.items() if name != lowest]))
+    if value < PHASE_LOW or value <= others - PHASE_GAP:
+        return (f"{lowest.capitalize()}: further from your usual shots than the other phases ({value:.0f}/100). "
+                f"Largest joint difference: {label}, in {phase}.")
+    return f"{phase.capitalize()}: close to your usual shots (largest difference: {label})"
+
+
 def top_cell(z, upper_focus=False):
     """(phase, joint) of the largest deviation [phases, 17]. With ``upper_focus``, a leg joint must be ``LEG_DISCOUNT`` times larger."""
     ranked = np.array(z, float)
@@ -256,8 +274,7 @@ class FormScorer:
         direction = self.direction(query, phase, int(joint))
         label = f"{JOINT_NAMES[joint]} {direction} than your usual shots"
         deviates = z[phase_index, joint] >= QUIET_Z and score < QUIET_SCORE
-        sentence = (f"{phase.capitalize()}: {label}" if deviates
-                    else f"{phase.capitalize()}: close to your usual shots (largest difference: {label})")
+        sentence = feedback_sentence(phase, label, deviates, phases)
         return {"distance": distance, "relative_distance": relative, "score": score,
                 "normalised_distance": distance / self.divisor, "score_norm": self.norm,
                 "score_method": "calibrated" if self.calibration else "percentile", "percentile_score": percentile,
