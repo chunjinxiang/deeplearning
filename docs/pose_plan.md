@@ -702,7 +702,8 @@ Remaining pose tasks (after the final modelling decision):
     online test videos line. Done: neither qualifies, so the task 12 Lite and stock Accurate stay, see "Task 12b result, M2" and "Task 12b result, L2"
     below.
 12c. (Pose estimators.) M3: Accurate fine-tuned with 60% COCO replay and half M2's learning rate, the third and last pose fine-tune, see
-    "Task 12c: pre-registration, M3" above.
+    "Task 12c: pre-registration, M3" above. Done: M3 passes the primary rule and fails score agreement, so it is for pose display and player
+    finding only, see "Task 12c result, M3" below.
 13. (Optional) temporal keypoint refiner.
 14. `pose_03` final evaluation. Models frozen 10 Nov; the final tests are done, see "Final test results, 10 Nov 2026" above. After the online
     re-run (11 Nov, corrected hands), V1 upper is the default, A the classical scorer and V1 upper + A the Deep option.
@@ -890,6 +891,69 @@ Scorings not chosen, and not eligible: V3-early block 1 all tokens 0.712, block 
 - Fine-tuning lost ground on SPL, as in task 10d: V3-early is 0.043 below the same scoring frozen, and it isn't better across views. Passing the bar only shows it hasn't badly forgotten mocap. The online test is the first evidence on whether real footage helped.
 - Part of that drop may come from the PCA and not the weights: A-real changes only its PCA and normal-variation model, and it falls from 0.938 to 0.831 on clean SPL. V3 used the same mix, and the two effects weren't separated. A's 0.938 is inflated (task 10g), and under noise 0.01 the two are close: A-real 0.751, A 0.762.
 - One seed, 3 online shooters, synthetic faults, and unlabelled group pairs whose shooting hand is unconfirmed, as stated in the pre-registration.
+
+## Task 12c result, M3 (`pose_03` section 8, `data/pose/generality_results.json`, `data/pose/m3_agreement.json`)
+
+**Decision:** M3 qualifies as "Accurate (fine-tuned)" under the primary rule: it passes COCO AP and Outdoor. It fails the secondary rule, so it
+may be used for pose display and player finding only, with no enrolment and no score. The frozen scorers keep stock Accurate poses. Offering M3
+in the app is a separate task, as pre-registered. This was the last pose fine-tune. M3's weights aren't committed: `generality-m3-960.pt`, sha256
+`0e2023b92c579165dae99732629719eeb3f6797492dca9c74ded7fc6420c0155`.
+
+| Check, fixed before any training | Stock Accurate, 1280 px | M2, 1280 px | M3, 1280 px | Needed | M3 passes |
+|---|---|---|---|---|---|
+| COCO val AP | 0.384 | 0.348 | 0.381 | at least 0.354 | Yes |
+| Outdoor PCK at 0.1 | 0.792 | 0.936 | 0.940 | CI of difference above 0: +0.118 to +0.177 | Yes |
+| Score agreement with stock Accurate, pooled Spearman, V1 upper (66 shots) | | | 0.793 | at least 0.9 | **No** |
+| The same, V1 upper + A (66 shots) | | | 0.762 | at least 0.9 | **No** |
+
+Other results, reported, not deciding. Stock Accurate, M2 and M3 at 1280 px:
+- **TrackID:**
+  - PCK at 0.1: Indoor 0.586, 0.910 and 0.910; Drone 0.608, 0.914 and 0.935.
+  - M3's paired differences against stock have CIs above 0 on every subset, for PCK and found rate.
+- **COCO:**
+  - Keypoints only: 0.565, 0.511 and 0.560.
+  - Box AP: 0.484, 0.602 and 0.627.
+  - At 960 px, M3 reaches 0.411, against stock's 0.435 and M2's 0.376.
+- **Agreement with the teacher:**
+  - Own validation: 0.981, 0.982 and 0.985.
+  - Indoor: 0.646, 0.793 and 0.787.
+  - Outdoor: 0.890, 0.957 and 0.957.
+  - Basketball-51's unseen games: 0.346, 0.564 and 0.571.
+- **Jitter, on 16 still windows:** 0.0035, 0.0029 and 0.0031.
+- **Score agreement per group, V1 upper / V1 upper + A:**
+  - 01 navy: 0.714 / 0.552;
+  - 01 red: 0.829 / 0.668;
+  - 02 red: 0.968 / 0.951.
+- **Score levels:** M3's scores sit below stock Accurate's, by 17.3 points on average for V1 upper and 12.3 for V1 upper + A. For 01 navy the
+  gap is 31 points on average.
+- **Shots in own validation blocks only (29):** pooled Spearman 0.834 and 0.825.
+- **Max, for comparison (post-freeze task A):** 0.858 and 0.788.
+
+**What to keep in mind:**
+- **More replay and a lower learning rate removed M2's COCO loss and kept the court gain.** COCO AP is 0.381, against M2's 0.348 and 0.003 below
+  stock. On TrackID, M3 is level with M2 on Indoor (0.910) and above it on Outdoor and Drone.
+- **Better poses don't give the same scores.** The frozen fits and mappings were made on stock Accurate's keypoints. M3 places joints slightly
+  differently, which lowers the scores and reorders the shots of two of the three groups. The secondary rule exists for exactly this.
+  Scoring with M3 would need the scorers refitted on its keypoints, which the freeze doesn't allow.
+- **Limits:**
+  - One seed.
+  - The agreement shots partly overlap M3's training frames (teacher labels). The validation-block subset gives the same answer.
+  - Validation was still rising slowly at epoch 50: 0.687 at epoch 33 and 0.695 at epoch 50, pose mAP 50-95 on the 12b validation set.
+
+**Runs.**
+- **Training resumed once.** Training hung at epoch 34 while Windows' desktop compositor (dwm.exe) held about 10 GB of GPU memory. It was
+  stopped, the PC restarted, and it resumed from `last.pt` at epoch 34 with the same settings. The epoch-keyed COCO draws give the resumed run
+  the same images as an uninterrupted one.
+- **Evaluation interrupted by a PC crash on 17 Nov, twice; re-run from the start, no results had been reported.**
+  - The cause was PyTorch's cached GPU memory growing past the card's 16 GB in COCO validation at 1280 px.
+  - The completed run made only speed and memory changes, which don't change results:
+    - PyTorch capped at 13 GB of GPU memory, with memory freed between steps;
+    - one model per process;
+    - 2 data loader workers instead of 4;
+    - video frames in batches of 4 instead of 16.
+  - Validation kept batch 8 at 1280 px and 16 at 960 px, as stock and M2 were measured. Ultralytics pads each validation batch to its largest
+    image, so a smaller batch would change the padding of 84 COCO images.
+  - Every earlier entry in the results files is unchanged.
 
 ## Task 12b result, M2 (`pose_02` section 7.1, `data/pose/generality_results.json`)
 

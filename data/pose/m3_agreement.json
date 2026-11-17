@@ -1,0 +1,87 @@
+{
+ "agreement": {
+  "rule": "m3 feeds the scorers only if the pooled Spearman is at least 0.9 for both scorers",
+  "groups": {
+   "01 navy": {
+    "usable_m3": 35,
+    "usable_accurate": 35,
+    "of_shots": 35,
+    "v1-upper": {
+     "shots": 25,
+     "spearman": 0.7138461538461538,
+     "mean_difference": -31.083158284118152,
+     "mean_absolute_difference": 31.083158284118152
+    },
+    "deep": {
+     "shots": 25,
+     "spearman": 0.5523076923076923,
+     "mean_difference": -21.71859229767265,
+     "mean_absolute_difference": 21.71859229767265
+    }
+   },
+   "01 red": {
+    "usable_m3": 25,
+    "usable_accurate": 25,
+    "of_shots": 25,
+    "v1-upper": {
+     "shots": 15,
+     "spearman": 0.8285714285714284,
+     "mean_difference": -20.64423204790322,
+     "mean_absolute_difference": 20.64423204790322
+    },
+    "deep": {
+     "shots": 15,
+     "spearman": 0.6678571428571428,
+     "mean_difference": -9.610004278212502,
+     "mean_absolute_difference": 9.610004278212502
+    }
+   },
+   "02 red": {
+    "usable_m3": 36,
+    "usable_accurate": 36,
+    "of_shots": 36,
+    "v1-upper": {
+     "shots": 26,
+     "spearman": 0.9678632478632478,
+     "mean_difference": -2.035412900637789,
+     "mean_absolute_difference": 4.070614351313622
+    },
+    "deep": {
+     "shots": 26,
+     "spearman": 0.9507692307692307,
+     "mean_difference": -4.845009341500013,
+     "mean_absolute_difference": 5.383444701939532
+    }
+   }
+  },
+  "pooled": {
+   "v1-upper": {
+    "shots": 66,
+    "spearman": 0.793257488779877,
+    "mean_difference": -17.26762383694068,
+    "mean_absolute_difference": 18.06936986296449
+   },
+   "deep": {
+    "shots": 66,
+    "spearman": 0.7619455171693978,
+    "mean_difference": -12.319471431727333,
+    "mean_absolute_difference": 12.531582331294416
+   }
+  },
+  "pooled_validation_blocks": {
+   "v1-upper": {
+    "shots": 29,
+    "spearman": 0.8344827586206895,
+    "mean_difference": -17.08342195123599,
+    "mean_absolute_difference": 18.021287443147784
+   },
+   "deep": {
+    "shots": 29,
+    "spearman": 0.8251231527093594,
+    "mean_difference": -12.040690843094866,
+    "mean_absolute_difference": 12.34895583919555
+   }
+  },
+  "m3_feeds_scorers": false
+ }
+}

@@ -7,7 +7,10 @@ and a re-run skips what is done.
 - scenes: agreement with the teacher on the validation videos and games.
 - jitter: as in task 12, on still players.
 - replay (app/pose/generality_replay.py): click and automatic recall on the 1080p clip.
-- decide: the rule.
+- decide: the rule (task 12b's for L2 and M2; task 12c's for M3, saved apart as ``decision_m3``).
+
+Task 12c adds M3 (``m3-1280``, ``m3-960``). Earlier entries are kept as they are: TrackID rows and pairs are merged, and jitter is
+recomputed from the cached detections, which gives the earlier models' numbers again.
 
 Usage: python -m courtvision.pose.generality_eval coco | coco-keypoints | trackid | scenes | jitter | decide [--models name ...]
 """
@@ -24,13 +27,13 @@ from courtvision.pose.shot_index import ROOT
 RESULTS_JSON = ROOT / "data/pose/generality_results.json"
 REPLAY_JSON = ROOT / "data/pose/live_replay_12b.json"
 LITE, ACCURATE = "own+trackid-960", "stock-m-1280"
-L2, M2 = "l2-960", "m2-1280"
+L2, M2, M3 = "l2-960", "m2-1280", "m3-1280"
 ADDED = {"l2-960": ("generality-l2-960", 960), "l2-640": ("generality-l2-960", 640), "m2-1280": ("generality-m2-960", 1280), "m2-960": ("generality-m2-960", 960),
-         "stock-m-960": ("yolo11m-pose", 960)}
-COCO_MODELS = ("stock-n-960", "stock-n-640", LITE, "own+trackid-at-640", L2, "l2-640", ACCURATE, "stock-m-960", M2, "m2-960")
-TRACKID_MODELS = (L2, "l2-640", M2, "m2-960", "stock-m-960")
-SCENE_MODELS = ("stock-n-960", LITE, L2, ACCURATE, M2)
-JITTER_MODELS = (ACCURATE, "stock-n-960", LITE, L2, M2)
+         "stock-m-960": ("yolo11m-pose", 960), "m3-1280": ("generality-m3-960", 1280), "m3-960": ("generality-m3-960", 960)}
+COCO_MODELS = ("stock-n-960", "stock-n-640", LITE, "own+trackid-at-640", L2, "l2-640", ACCURATE, "stock-m-960", M2, "m2-960", M3, "m3-960")
+TRACKID_MODELS = (L2, "l2-640", M2, "m2-960", "stock-m-960", M3, "m3-960")
+SCENE_MODELS = ("stock-n-960", LITE, L2, ACCURATE, M2, M3)
+JITTER_MODELS = (ACCURATE, "stock-n-960", LITE, L2, M2, M3)
 SCENES = ("own", "indoor", "outdoor", "basketball51")
 MAX_AP_LOSS, MIN_FPS = 0.03, 25.0
 for added, row in ADDED.items():
@@ -110,13 +113,12 @@ def run_trackid(names=None):
         pose_eval.run_model(name, log)
     results = load()
     table = {name: {source: subset_row(part) for source, part in subsets(name).items()} for name in ("stock-n-960", LITE, ACCURATE, *chosen)}
-    results["trackid"] = table
-    pairs = {f"{L2} vs {LITE}": (L2, LITE), f"{M2} vs {ACCURATE}": (M2, ACCURATE)}
-    results["trackid_paired"] = {}
+    results.setdefault("trackid", {}).update(table)
+    pairs = {f"{L2} vs {LITE}": (L2, LITE), f"{M2} vs {ACCURATE}": (M2, ACCURATE), f"{M3} vs {ACCURATE}": (M3, ACCURATE)}
     for label, (mine, other) in pairs.items():
         if mine in chosen:
             a, b = subsets(mine), subsets(other)
-            results["trackid_paired"][label] = {source: {key: difference(a[source], b[source], key) for key in ("pck_0.1", "found")} for source in a}
+            results.setdefault("trackid_paired", {})[label] = {source: {key: difference(a[source], b[source], key) for key in ("pck_0.1", "found")} for source in a}
     save(results)
     log(json.dumps({name: {source: [round(row["pck_0.1"], 3), round(row["found"], 3)] for source, row in rows.items()} for name, rows in table.items()}))
 
@@ -148,7 +150,7 @@ def lite_rule(coco, stock_coco, outdoor, drone_pck, drone_found, recall, lite_re
 
 
 def accurate_rule(coco, stock_coco, outdoor):
-    """M2 is offered as "Accurate (fine-tuned)" if both of these hold."""
+    """M2 (or M3, task 12c) is offered as "Accurate (fine-tuned)" if both of these hold."""
     checks = {"coco_ap": coco, "stock_coco_ap": stock_coco, "coco_passes": bool(coco >= stock_coco - MAX_AP_LOSS),
               "outdoor_difference": outdoor["difference"], "outdoor_ci": outdoor["ci_blocks"], "outdoor_passes": bool(outdoor["ci_blocks"][0] > 0)}
     checks["qualifies"] = checks["coco_passes"] and checks["outdoor_passes"]
@@ -173,8 +175,11 @@ def decide():
     if M2 in coco:
         decision["m2"] = accurate_rule(coco[M2]["pose_ap"], coco[ACCURATE]["pose_ap"], paired[f"{M2} vs {ACCURATE}"]["outdoor"]["pck_0.1"])
     results["decision"] = decision
+    if M3 in coco:
+        results["decision_m3"] = {"rule": "docs/pose_plan.md, Task 12c: pre-registration, M3 (M2's rule, unchanged)",
+                                  "m3": accurate_rule(coco[M3]["pose_ap"], coco[ACCURATE]["pose_ap"], paired[f"{M3} vs {ACCURATE}"]["outdoor"]["pck_0.1"])}
     save(results)
-    log(json.dumps(decision, indent=1))
+    log(json.dumps({key: results[key] for key in ("decision", "decision_m3") if key in results}, indent=1))
 
 
 def main():
