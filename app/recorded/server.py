@@ -11,7 +11,7 @@ from .pose_overlay import load_pose_overlay
 STATIC = Path(__file__).parent / 'static'
 
 
-def create_app(review=None, media=None, live_service=None, device='auto'):
+def create_app(review=None, media=None, live_service=None, device='auto', upload_store=None, upload_jobs=None):
     from app.live.routes import install_live_routes
     from app.live.service import DashboardLiveService
     try:
@@ -24,9 +24,13 @@ def create_app(review=None, media=None, live_service=None, device='auto'):
     @asynccontextmanager
     async def lifespan(api):
         yield
+        if api.state.upload_jobs is not None:
+            await run_in_threadpool(api.state.upload_jobs.shutdown)
         await run_in_threadpool(service.shutdown)
     api = FastAPI(title='CourtVision shooting dashboard', docs_url=None, redoc_url=None, lifespan=lifespan)
     install_live_routes(api, service)
+    from app.uploads.routes import install_upload_routes
+    install_upload_routes(api, device, upload_store, upload_jobs)
     api.mount('/static', StaticFiles(directory=STATIC), name='static')
 
     @api.get('/')

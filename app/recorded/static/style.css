@@ -1024,3 +1024,10 @@ body[data-page=court] #timeline-history { max-height: 110px; }
 
 /* Pose descriptions read left-to-right; numeric consistency stays separate. */
 #live-form-rows td:nth-child(2), #live-form-rows td:nth-child(4) { text-align:left; }
+/* Upload setup shares the existing dark dashboard palette. */
+#upload-workspace { margin-bottom: 24px; }
+#upload-preview, #upload-canvas { display: block; width: 100%; max-height: 65vh; object-fit: contain; background: #080a0d; margin: 16px 0; }
+#upload-canvas { touch-action: none; width: auto; max-width: 100%; height: auto; cursor: crosshair; }
+#upload-progress { width: 100%; accent-color: #ff963f; }
+#upload-candidates { flex-wrap: wrap; }
+#upload-enrolment { margin: 16px 0; }

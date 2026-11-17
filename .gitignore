@@ -36,3 +36,4 @@ Thumbs.db
 
 # Isolated recorded-video integration runtime (do not replace shooting env).
 .venv-integration/
+.venv-upload/

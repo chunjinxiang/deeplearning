@@ -8,7 +8,7 @@
   if(typeof module!=='undefined' && module.exports) module.exports={liveStatistics};
   if(typeof document==='undefined')return;
   const el=id=>document.getElementById(id);
-  let mode=new URLSearchParams(location.search).get('mode')==='live'?'live':'recorded';
+  let mode=new URLSearchParams(location.search).has('run')?'upload':new URLSearchParams(location.search).get('mode')==='live'?'live':'recorded';
   let recordedAvailable=true, sample=false, started=false, initialSelection=false, initialCalibration=false;
 
   function renderStatistics(counts) {
@@ -30,6 +30,7 @@
     const live=mode==='live' && document.body.dataset.page==='shooting';
     document.body.dataset.shootingMode=mode;
     el('live-workspace').hidden=!live;el('recorded-workspace').hidden=live;
+    el('upload-workspace').hidden=mode!=='upload' || document.body.dataset.page!=='shooting';
     el('recorded-session-meta').hidden=live;el('live-session-meta').hidden=!live;
     el('session-kind').textContent=live?(started?(sample?'Sample replay · inference':'Live camera session'):'Live shooting · ready'):'Recorded session';
     el('footer-context').textContent=live?'Live pipeline · predictions are not ground truth':'Recorded review · predictions are not ground truth';
@@ -41,6 +42,7 @@
     if(root.CourtVisionLive?.isActive())void root.CourtVisionLive.stop('Stopped when leaving live shooting.');
   }
   root.CourtVisionDashboardLive={
+    recordedAvailable(){recordedAvailable=true;sync();},
     navigate(page){
       if(!recordedAvailable && page!=='shooting'){location.hash='shooting';return;}
       if(page!=='shooting')finishHiddenSession();
@@ -53,13 +55,14 @@
       el('live-recorded-note').hidden=false;
       document.querySelectorAll('[data-nav="pose"],[data-nav="court"]').forEach(link=>{
         link.setAttribute('aria-disabled','true');link.title='Recorded analysis assets are not included in this copy.';
-        link.addEventListener('click',event=>event.preventDefault());
+        link.addEventListener('click',event=>{if(!recordedAvailable)event.preventDefault();});
       });
       if(document.body.dataset.page!=='shooting')location.hash='shooting';
       sync();
     }
   };
   document.querySelectorAll('[data-shooting-mode]').forEach(button=>button.onclick=()=>{
+    if(button.dataset.shootingMode==='recorded' && new URLSearchParams(location.search).has('run')){location.href='/#shooting';return;}
     mode=button.dataset.shootingMode;
     if(mode==='live')el('video').pause();else finishHiddenSession();
     sync();

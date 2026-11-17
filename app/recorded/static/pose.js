@@ -2,6 +2,13 @@
 function poseFrameAt(payload, seconds) {
   if(!payload || payload.status!=='available' || !payload.frames.length) return null;
   const frames=payload.frames;let lo=0,hi=frames.length;
+  if(payload.timestamp_basis==='source_pts') {
+    // VFR frames are displayed until the next PTS, never by average FPS.
+    // Browsers round mediaTime to microseconds; only snap boundary equality.
+    while(lo<hi){const mid=(lo+hi)>>1;if(frames[mid].time<=seconds+1e-6)lo=mid+1;else hi=mid;}
+    const frame=frames[lo-1];
+    return frame && seconds<frame.end_time-1e-6 ? frame:null;
+  }
   while(lo<hi){const mid=(lo+hi)>>1;if(frames[mid].time<seconds)lo=mid+1;else hi=mid;}
   const options=[frames[lo-1],frames[lo]].filter(Boolean);
   const nearest=options.reduce((a,b)=>Math.abs(a.time-seconds)<=Math.abs(b.time-seconds)?a:b);
@@ -54,7 +61,7 @@ class PoseOverlay {
     try{
       let payload=this.cache.get(id);
       if(!payload){
-        const response=await fetch(`/api/shots/${encodeURIComponent(id)}/pose`,{signal:this.request.signal});
+        const response=await fetch(this.shot.pose_url || `/api/shots/${encodeURIComponent(id)}/pose`,{signal:this.request.signal});
         if(!response.ok)throw Error('Pose overlay unavailable: saved evidence could not be verified.');
         payload=await response.json();
         if(payload.shot_id!==id)throw Error('Pose overlay withheld: shot identity mismatch.');

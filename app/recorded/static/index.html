@@ -11,8 +11,31 @@
 </header>
 <main>
 <div class="intro"><div><p class="eyebrow">YOUR GAME. IN FOCUS.</p><h1 id="page-title">Shooting analysis<span class="accent">.</span></h1><p id="page-description">Watch the action. Review the outcome. Find your spots.</p></div><div class="session-meta" id="recorded-session-meta"><span class="small">CURRENT RECORDING</span><strong id="recording-name">Loading session…</strong><span class="small">Saved predictions · no live inference</span></div><div class="session-meta" id="live-session-meta" hidden><span class="small">LIVE SHOOTING PIPELINE</span><strong id="live-session-name">Choose CNN or GRU</strong><span class="small">Same frozen models · on-device inference</span></div></div>
-<div class="filters mode-switch" data-pages="shooting" role="group" aria-label="Shooting source"><button id="mode-recorded" data-shooting-mode="recorded" aria-pressed="true">Recorded review</button><button id="mode-live" data-shooting-mode="live" aria-pressed="false">Live camera</button></div>
+<div class="filters mode-switch" data-pages="shooting" role="group" aria-label="Shooting source"><button id="mode-recorded" data-shooting-mode="recorded" aria-pressed="true">Recorded review</button><button id="mode-upload" data-shooting-mode="upload" aria-pressed="false">Upload video</button><button id="mode-live" data-shooting-mode="live" aria-pressed="false">Live camera</button></div>
 <p id="live-alert" class="notice" role="alert" hidden></p>
+<section id="upload-workspace" class="panel" data-pages="shooting" aria-label="Upload and analyse basketball video" hidden>
+<p class="eyebrow">ANALYSE YOUR RECORDING</p><h2>Upload a basketball video</h2>
+<p class="small">Original frames are processed locally. Each upload and analysis is saved separately. Processing can take longer than playback.</p>
+<div class="controls"><label>MP4 or MOV (up to 4 GiB)<input id="upload-file" type="file" accept=".mp4,.mov,video/mp4,video/quicktime"></label><button id="upload-send" class="primary">Upload video</button><button id="upload-cancel" disabled>Cancel job</button></div>
+<progress id="upload-progress" max="1" value="0" aria-label="Upload and analysis progress"></progress><p id="upload-status" class="notice" role="status">Choose a video or reopen a saved upload below.</p>
+<div class="court-selects"><label>Saved upload<select id="upload-library"><option value="">Choose a prepared upload</option></select></label><label>Saved analysis<select id="upload-runs"><option value="">Choose a completed run</option></select></label><button id="upload-refresh">Refresh saved work</button></div>
+<div id="upload-setup" hidden>
+<video id="upload-preview" controls playsinline preload="metadata" aria-label="Uploaded video preview"></video>
+<p class="small">Pause before the first shot, with the shooter visible and people separated. Use that frame to mark the basket, full ball-flight area and shooter. Selection loss later in the video withholds feedback; a new run can select a later clear frame.</p>
+<button id="upload-frame">Use paused frame for setup</button><p id="upload-frame-time" class="small"></p>
+<div class="controls"><label>Mark on frame<select id="upload-mark"><option value="basket">Active basket rectangle</option><option value="shooting">Shooting area rectangle</option><option value="shooter_box">Shooter rectangle</option><option value="corners">Visible paint corners A–B–C–D</option></select></label><button id="upload-clear">Clear selected marking</button></div>
+<canvas id="upload-canvas" width="1280" height="720" tabindex="0" aria-label="Setup frame: drag rectangles or click paint corners"></canvas>
+<details><summary>Enter native-pixel coordinates instead of drawing</summary><p class="small">Rectangle: left, top, right, bottom. Corners: x,y; x,y; x,y; x,y.</p><label>Coordinates<input id="upload-coordinates" placeholder="100, 100, 300, 300"></label><button id="upload-apply-coordinates">Apply to selected marking</button></details>
+<div class="court-selects"><label>Outcome model<select id="upload-model"><option value="gru">Combined GRU</option><option value="cnn">Trajectory 1D CNN</option></select></label><label><input id="upload-pose" type="checkbox" checked> Enable pose analysis</label><label><input id="upload-court" type="checkbox"> Enable court mapping</label></div>
+<p class="small">Room / miniature hoop: leave court mapping off. Shooting and pose work without court coordinates.</p>
+<div class="court-selects"><label>Player name<input id="upload-player" maxlength="80" placeholder="Selected player"></label><label>Camera setup name<input id="upload-camera" maxlength="80" placeholder="e.g. Room tripod A"></label><label>Shooting hand<select id="upload-hand"><option value="right">Right</option><option value="left">Left</option></select></label><label>Reference profile<select id="upload-profile"><option value="">Enrol from this recording</option></select></label></div>
+<label><input id="upload-compatible" type="checkbox"> This is the same player, shooting hand and camera setup as the selected reference</label>
+<p class="small">Enrolment needs 10–20 reviewed, usable shots. They are kept separate from assessed shots. Use later, disjoint actions or a later recording with the saved profile.</p>
+<div id="upload-calibration" hidden><p class="notice">Mark only visible paint corners: A at one baseline corner → B along that side to the free-throw line → C across the free-throw line → D at the other baseline corner. A–D is the baseline. Keep the camera fixed; tracking loss withholds later locations.</p><button id="upload-calibration-preview">Preview paint calibration</button><label><input id="upload-calibration-confirm" type="checkbox" disabled> I confirm these four visible paint corners</label><p class="small">Unitless paint coordinates only. No physical distance or two/three-point classification.</p></div>
+<button id="upload-analyse" class="primary">Analyse video</button>
+</div>
+</section>
+<section id="upload-enrolment" class="panel" data-pages="pose" hidden><h2>Review reference shots</h2><p class="small">Play each candidate and confirm the same shooter and complete usable motion. Choose 10–20 separate actions. These shots will not score themselves.</p><div id="upload-candidates" class="controls"></div><label><input id="upload-reviewed" type="checkbox"> I reviewed the selected actions, shooter identity and fixed camera setup</label><button id="upload-save-profile">Save reviewed reference profile</button><p id="upload-profile-status" role="status"></p></section>
 <div id="error" role="alert" hidden></div>
 <div id="recorded-workspace">
 <section aria-label="Session shooting statistics" data-pages="shooting"><div id="summary" class="stats"></div><p id="stats-note" class="small stats-note"></p></section>
@@ -31,6 +54,7 @@
 <div data-pages="shooting"><p class="eyebrow">SELECTED SHOT / SAVED PREDICTION</p><h2 id="outcome" class="outcome">—</h2><p id="decision" class="small"></p><hr>
 <label class="eyebrow model-label" for="model-select">SHOOTING MODEL</label><select id="model-select" disabled aria-describedby="model-note"><option>Combined GRU</option></select><p id="model-note" class="small">One verified model is connected to this recording. Switching becomes available when compatible results are added.</p><span class="tag">Learned outcome classifier</span></div>
 <div data-pages="pose"><p class="eyebrow">POSE CONSULTANT / SAVED FEEDBACK</p><span class="tag">v1-upper · provisional reference</span><p class="eyebrow pose-score-label">FORM CONSISTENCY</p><h2 id="score" class="pose-score">—</h2><p id="feedback"></p><p id="pose-reason" class="small"></p><p class="notice">Similarity to provisional reference shots. This is not a form-correctness score or a probability of scoring.</p></div>
+<div data-pages="pose"><p id="pose-phases" class="small"></p><p id="pose-joint" class="small"></p></div>
 <hr><p class="eyebrow">SHOOTER AT RELEASE</p><h3 id="shooter">—</h3><p id="identity" class="small"></p>
 </aside>
 </div>
@@ -103,7 +127,7 @@
 <p class="eyebrow">LIVE FORM CONSISTENCY</p>
 <label><input type="checkbox" id="live-form-enabled"> Match shots and enable pose feedback next session</label>
 <div class="court-selects"><label>Reference profile<select id="live-form-profile"><option value="">New reference profile</option></select></label><label>Player name<input id="live-form-name" maxlength="60" placeholder="Who is shooting?"></label><label>Shooting hand<select id="live-form-hand"><option value="">Choose hand</option><option value="right">Right</option><option value="left">Left</option></select></label></div>
-<p class="small">New profile: record at least 5 usable shots, then Stop and choose your reference attempts. Later sessions compare with those shots. Use the sample-only navy profile with the practice sample.</p>
+<p class="small">New profile: record at least 10 usable shots, then Stop and choose your reference attempts. Later sessions compare with those shots. Use the sample-only navy profile with the practice sample.</p>
 <p class="notice">Consistency means similarity to your reference motion, not correct technique or scoring probability. Feedback adds processing; sparse or obscured actions may receive no score. For inspection, try the sample at 0.5×; this does not demonstrate real-time camera performance. Court mapping is optional and off by default for room demonstrations.</p>
 </div>
 </section>
@@ -149,4 +173,5 @@
 </main>
 <script src="/static/timeline.js" defer></script><script src="/static/court.js" defer></script><script src="/static/court_analytics.js" defer></script><script src="/static/pose.js" defer></script><script src="/static/app.js" defer></script>
 <script src="/live-assets/frame-buffer.js" defer></script><script src="/live-assets/session.js" defer></script><script src="/static/live-pose.js" defer></script><script src="/static/live-form.js" defer></script><script src="/static/live-court.js" defer></script><script src="/static/live-regions.js" defer></script><script src="/static/dashboard-live.js" defer></script><script src="/live-assets/camera.js" defer></script>
+<script src="/static/upload.js" defer></script>
 </body></html>

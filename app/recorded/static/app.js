@@ -88,6 +88,7 @@ function seek(seconds, play=false) {
   if(video.readyState >= 1) apply(); else video.addEventListener('loadedmetadata',apply,{once:true});
 }
 function choose(index, jump=true) {
+  if(!data?.records[index])return;
   if(jump) followPlayback=false;
   selected = data.records[index]; number = index+1;
   poseOverlay.setShot(selected);
@@ -104,6 +105,9 @@ function choose(index, jump=true) {
   text('identity',shooter.player ? `${identityLabel[shooter.identity_basis] || 'Estimated identity'}. ${shooter.release_frame==null?'Release unavailable.':`Release frame ${shooter.release_frame}.`}${shooter.track_id==null?' Court track not reliably linked.':''}` : (shooter.status==='not_processed'?'Shooter association has not been processed for this attempt.':'A reviewed player identity or reliable release association is unavailable.'));
   text('score',pose.consistency_score == null ? (pose.status==='not_processed'?'Not processed':'Score unavailable') : `${pose.consistency_score.toFixed(1)} / 100`);
   text('feedback',pose.feedback || 'No pose feedback available.');
+  text('pose-phases',Object.entries(pose.phases || {}).map(([name,value])=>`${name}: ${value.toFixed(1)} / 100`).join(' · '));
+  const joint=pose.largest_joint_difference;
+  text('pose-joint',joint?`Largest joint difference: ${joint.name} ${joint.direction}, during ${joint.phase}.`:'');
   text('pose-reason',pose.reason?.includes('runner-up') ? 'The original pose extraction could not reliably separate the two players. Confirming identity does not repair that extraction.' : (pose.reason || 'Provisional pose reference; review with the recorded action.'));
   const available = court.xy != null;
   const reviewedPosition = court.position_basis==='reviewed_pre_release_estimate';
@@ -112,6 +116,13 @@ function choose(index, jump=true) {
   text('location-status', available ? (reviewedPosition?'Reviewed pre-release estimate':preRelease?'Estimated pre-release position':court.status==='mapped_extrapolated'?'Estimated · outside paint':'Estimated release position') : (court.status==='not_processed'?'Not processed':'Location withheld'));
   text('coordinates', available ? `u = ${court.xy[0].toFixed(3)}, v = ${court.xy[1].toFixed(3)}${court.status==='mapped_extrapolated'?' · extrapolated beyond calibrated paint':''}${preRelease?`. ${reviewedPosition?'Visually reviewed':'Stable'} position at frame ${court.position_frame}, ${court.evidence.seconds_before_release.toFixed(2)}s before release. Estimated floor contact; not measured.`:''}${reviewedPosition?' Recorded review assistance; not an automatic live recovery.':''}${independentRelease?'. Release match verified separately; the longer form window is incomplete.':''}` : (court.status==='not_processed'?'Court mapping has not been processed for this attempt.':'A reliable ground-contact position at release is unavailable.'));
   $('release').disabled = !data.media_available || playback.release_seconds == null;
+  if(data.run_id){
+    text('shooter',shooter.player || 'Identity unavailable');
+    text('identity',shooter.reason || 'No reliable shooter association.');
+    if(!available)text('coordinates',court.reason);
+    else text('coordinates',`u = ${court.xy[0].toFixed(3)}, v = ${court.xy[1].toFixed(3)}. ${court.reason}`);
+    text('decision',`${shooting.reason}. Decision at ${playback.decision_seconds.toFixed(2)}s; no calibrated probability.`);
+  }
   if(jump){video.pause();seek(playback.start_seconds);}
   text('playback-status',`Saved result for shot ${number} · not a live prediction.`);
   updateMap();
@@ -188,6 +199,7 @@ function renderCourtStats(items,showAll) {
     const d=document.createElement('small');d.textContent=detail;box.append(l,n,d);$('court-summary').append(box);
   }
   text('court-summary-note','Current time scope and filters apply to cards, map, region table and shot library. Percentages describe predictions, not model accuracy.');
+  if(data.settings?.court_enabled===false)text('court-summary-note','Court mapping is disabled for this run. Attempts remain in shooting totals; no locations are inferred.');
   text('court-scope-note',showAll?'Whole recording · all saved outcomes. Use Made / Missed in the shot library to filter.':`Up to paused video time ${time(video.currentTime)} · outcomes stay pending until their decision. Resume or seek on Shooting analysis to advance.`);
   const empty=s.attempts===0?'No attempts match this view. Reset filters or change the time scope.':s.plotted===0?'No plottable locations in this view. Attempts remain in the library; no positions have been filled in.':null;
   $('court-empty').hidden=!empty;if(empty)text('court-empty',empty);
@@ -225,14 +237,19 @@ video.addEventListener('timeupdate',()=>{
 });
 video.addEventListener('error',()=>{text('media-message','The browser could not play the review copy. Check the server terminal and try Edge or Chrome.');$('media-message').hidden=false;});
 async function start(){
-  const response=await fetch('/api/review'); if(!response.ok){const failure=await response.json();throw Error(failure.detail || 'Cannot load saved results. Check Terminal.');}
+  const run=new URLSearchParams(location.search).get('run');
+  const response=await fetch(run?`/api/upload-runs/${encodeURIComponent(run)}/results`:'/api/review'); if(!response.ok){const failure=await response.json();throw Error(failure.detail || 'Cannot load saved results. Check Terminal.');}
   data=await response.json();
+  if(run) data.records.forEach(row=>{row.pose_url=`/api/upload-runs/${encodeURIComponent(run)}/pose/${encodeURIComponent(row.shot_id)}`;});
+  const label=data.model_label || 'Combined GRU';
+  $('model-select').options[0].textContent=label;
+  if(run)text('model-note','Model used for this saved run. Choose another model in upload setup to create a separate run.');
   heatReferencePeak=courtDensity(shotsForMap(data.records,0,true)).peak;
   const s=shootingSummary(data.records);
   const stats=[
     [s.attempts,'Total attempts',`${s.unknown} unknown outcomes`,'attempts'],
-    [s.made,'Predicted makes','Combined GRU · saved results','made'],
-    [s.missed,'Predicted misses','Combined GRU · saved results','missed'],
+    [s.made,'Predicted makes',`${label} · saved results`,'made'],
+    [s.missed,'Predicted misses',`${label} · saved results`,'missed'],
     [s.percentage==null?'—':`${s.percentage.toFixed(1)}%`,'Predicted shooting %',`${s.made} makes / ${s.resolved} resolved attempts`,'percentage']
   ];
   for(const [value,label,detail,kind] of stats){
@@ -249,9 +266,16 @@ async function start(){
   data.limitations.forEach(line=>{const li=document.createElement('li');li.textContent=line;$('limitations').append(li);});
   text('source',`Source: ${data.source_name} · SHA256 ${data.source_sha256}`);
   text('snapshot',`Saved combined results: ${data.snapshot_name} · ${data.snapshot_sha256}. Coverage counts above are not accuracy.`);
-  if(data.media_available){video.src='/media/review.mp4';$('play').disabled=false;$('play-all').disabled=false;}
+  if(data.media_available){video.src=data.media_url || '/media/review.mp4';$('play').disabled=!data.records.length;$('play-all').disabled=!data.records.length;}
   else{text('media-message','Playback copy missing. Run python -m app.recorded.prepare_media, then restart the app. Saved results remain viewable.');$('media-message').hidden=false;}
   choose(0);updateMap();
+  if(!data.records.length){text('shot-title','No attempts detected');text('selection-label','No attempt selected');renderShots();}
+  if(run){
+    text('coverage-note',`${data.summary.shooters_matched} shooters matched · ${data.summary.pose_feedback_available} pose cards · ${data.summary.court_locations_available}/${s.attempts} locations. Coverage is not accuracy.`);
+    window.CourtVisionDashboardLive?.recordedAvailable();
+  }
+  window.CourtVisionReview={data,choose};
+  window.dispatchEvent(new Event('courtvision-review-ready'));
 }
 $('show-all').addEventListener('change',()=>updateMap());
 video.addEventListener('seeked',updateMap);

@@ -4,6 +4,11 @@ AAI3001 basketball shooting analytics. The `integration-shots_pose_court` branch
 
 ## Start here
 
+**New uploaded-video workflow:** see [setup and run instructions](app/uploads/README.md),
+[validation and handoff](docs/upload_workflow_handoff.md), and the separate
+[upload evaluation notebook](notebooks/integration/upload_workflow_evaluation.ipynb).
+Recorded review and live camera remain available in the existing three-page dashboard.
+
 Use the existing `.venv-video` kernel in VS Code for saved notebook results. There are **three shooting notebooks and one separate integration notebook**; pose notebooks remain teammate skeletons on this branch.
 
 | Notebook | Purpose | Latest sections |
