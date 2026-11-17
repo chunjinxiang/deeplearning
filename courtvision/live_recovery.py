@@ -1,8 +1,8 @@
 """Evaluated online proposal lifecycle; no training and no geometric outcome rule.
 
 Two independent streams consume the SAME detector results. The optional secondary
-stream restricts ball association to a broad basket-relative region. Primary
-events always retain their original inputs and classifier decision.
+stream restricts ball association to a broad basket-relative region. Already-complete
+candidates retain their original inputs and classifier decision.
 """
 from collections import deque
 import copy
@@ -90,9 +90,9 @@ class RecoverySession:
         details=self.score(xy,a,b,hoop)
         self.counter+=1
         enough_tail=anchor>=0 and b-anchor>=round(self.seconds_after*30)
-        if terminal and not enough_tail:
+        if not enough_tail:
             details=dict(details)
-            details['predictions']={name:dict(item,predicted='unknown',reason='incomplete_recording_end')
+            details['predictions']={name:dict(item,predicted='unknown',reason='incomplete_recording_end' if terminal else 'insufficient_ending_context')
                                     for name,item in details['predictions'].items()}
         return dict(event_id=self.counter,start_tick=a,end_tick=b,requested_end_tick=requested_end or b,
                     anchor_tick=int(anchor),hoop=list(map(float,hoop)),positions=positions,
@@ -133,10 +133,40 @@ class RecoverySession:
         event['emitted_tick']=self.last_tick
         self.events.append(event)
 
+    def _completion_end(self,stream,a,requested_b,hoop,terminal=False):
+        """Keep complete inputs exact; wait only for missing real ending context.
+
+        A candidate may extend by at most one post-anchor duration. Recompute the
+        outcome-independent anchor after extension; never pad or advance time.
+        None means still pending. The bounded cap prevents following a new shot
+        or keeping a no-track candidate alive indefinitely.
+        """
+        tail=round(self.seconds_after*30)
+        end=min(requested_b,self.last_tick)
+        limit=requested_b+tail
+        while True:
+            xy,_=stream.extract(a,end,hoop)
+            _,anchor,_=self.sampler.sample_basket_window(xy,a,end,hoop,30,.75,self.seconds_after)
+            if anchor>=0 and end-anchor>=tail:return end
+            if end>=limit:return end
+            if terminal and end>=self.last_tick:return end
+            wanted=min(limit,anchor+tail if anchor>=0 else limit)
+            if wanted>self.last_tick:
+                if not terminal:return None
+                wanted=self.last_tick
+            if wanted<=end:return end
+            end=wanted
+
     def _drain(self,stream):
-        while stream.pending and stream.pending[0][1]<=self.last_tick:
-            a,b,h=stream.pending.popleft()
-            candidate=self._candidate(stream,a,b,h)
+        # An unresolved first candidate must not block another ready candidate.
+        for _ in range(len(stream.pending)):
+            a,requested_b,h=stream.pending.popleft()
+            if requested_b>self.last_tick:
+                stream.pending.append((a,requested_b,h));continue
+            end=self._completion_end(stream,a,requested_b,h)
+            if end is None:
+                stream.pending.append((a,requested_b,h));continue
+            candidate=self._candidate(stream,a,end,h,requested_end=requested_b)
             if stream.secondary:self.rescue_buffer.append(candidate)
             else:self._accept(candidate)
 
@@ -163,7 +193,8 @@ class RecoverySession:
                 while stream.pending:
                     a,requested_b,h=stream.pending.popleft()
                     if a>self.last_tick:continue
-                    candidate=self._candidate(stream,a,self.last_tick,h,terminal=True,requested_end=requested_b)
+                    end=self._completion_end(stream,a,requested_b,h,terminal=True)
+                    candidate=self._candidate(stream,a,end,h,terminal=True,requested_end=requested_b)
                     if stream.secondary:self.rescue_buffer.append(candidate)
                     else:self._accept(candidate)
             for event in self.rescue_buffer:self._accept(event)

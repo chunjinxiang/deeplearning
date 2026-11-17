@@ -44,6 +44,8 @@ test('shot history replaces recovered event and displays missing-ending reason',
   renderShotList(body,{events:[{...row,id:2,source:'primary',predicted:'unknown',reason:'incomplete_recording_end'}]},document);
   assert.equal(body.children.length,1);assert.equal(body.children[0].dataset.eventId,'2');
   assert.equal(body.children[0].children[3].textContent,'Ending not recorded');
+  renderShotList(body,{events:[{...row,predicted:'unknown',reason:'insufficient_ending_context'}]},document);
+  assert.equal(body.children[0].children[3].textContent,'Ending context unavailable');
   renderShotList(body,{events:[]},document);assert.equal(body.children.length,0);
 });
 

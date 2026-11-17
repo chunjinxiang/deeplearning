@@ -1,0 +1,39 @@
+{
+  "python": [
+    {
+      "suite": "test_candidate_window_completion",
+      "passed": true,
+      "count": 8
+    },
+    {
+      "suite": "test_live_session",
+      "passed": true,
+      "count": 16
+    },
+    {
+      "suite": "test_upload_workflow",
+      "passed": true,
+      "count": 14
+    },
+    {
+      "suite": "test_dashboard_live",
+      "passed": true,
+      "count": 8
+    },
+    {
+      "suite": "test_live_regions",
+      "passed": true,
+      "count": 17
+    },
+    {
+      "suite": "test_upload_evaluation",
+      "passed": true,
+      "count": 3
+    }
+  ],
+  "javascript_passed": true,
+  "javascript_output": "\u2714 live percentage excludes unknowns and includes them in attempts (0.8026ms)\n\u2714 authoritative replacement changes statistics instead of accumulating another shot (0.0792ms)\n\u2714 leaving during source startup cancels standalone before model loading (1.244ms)\n\u2714 leaving during source startup cancels dashboard before model loading (0.99ms)\n\u2714 Stop waits for start and in-flight frame, finalises once (1.2441ms)\n\u2714 Stop during startup obtains the right token before closing (0.1281ms)\n\u2714 failed finalisation can be retried and is never shown as success (0.2142ms)\n\u2714 failed frame still permits finalising accepted server observations (0.2023ms)\n\u2714 failed startup can release browser controls (0.1457ms)\n\u2714 shot history replaces recovered event and displays missing-ending reason (0.22ms)\n\u2714 model choice is sent on Start and never changed by later frames (0.1644ms)\n\u2714 unknown model is rejected before contacting the server (0.1023ms)\n\u2714 VFR skeleton uses source presentation intervals across seek and gaps (0.4693ms)\n\u2714 microsecond mediaTime rounding selects the displayed source frame (0.091ms)\n\u2139 tests 14\n\u2139 suites 0\n\u2139 pass 14\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 57.4885\n",
+  "frozen_files_unchanged": 16,
+  "changed_frozen_files": [],
+  "portable_runtime_matches": true
+}

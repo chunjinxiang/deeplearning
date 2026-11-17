@@ -94,8 +94,8 @@
     },
     {
       "path": "live-demo/assets/courtvision/live_recovery.py",
-      "bytes": 9416,
-      "sha256": "0ca498a2e0714099fa524cfac4b7c058a43909eb8baf28dda1d0baa523fff1a9"
+      "bytes": 11063,
+      "sha256": "79651617906f77dcf651d64edfab7db4486f11bc0bd214f731aa7064655f0079"
     },
     {
       "path": "live-demo/assets/courtvision/pipeline.py",

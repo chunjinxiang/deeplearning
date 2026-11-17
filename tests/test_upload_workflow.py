@@ -120,7 +120,7 @@ class UploadTests(unittest.TestCase):
 
     def test_both_model_routes_observe_every_original_frame_and_keep_eof_unknown(self):
         source,media=self.source()
-        for model in ('cnn','gru'):
+        for model,terminal in [('cnn',False),('cnn',True),('gru',False),('gru',True)]:
             seen, ticks = [], []
             detector=SimpleNamespace(predict=lambda im:(seen.append(im.shape) or []))
             raw=dict(event_id=9,emitted_tick=6,positions=[])
@@ -129,7 +129,7 @@ class UploadTests(unittest.TestCase):
                     self.recovery=SimpleNamespace(events=[raw]);self.model_name=model_name
                 def update_detections(self,detections,seconds):ticks.append(seconds)
                 def finish(self):
-                    return dict(events=[dict(id=9,start_seconds=0,end_seconds=.2,predicted='made',reason='neural_model',ending_complete=False)])
+                    return dict(events=[dict(id=9,start_seconds=0,end_seconds=.2,predicted='made',reason='neural_model',ending_complete=False,terminal=terminal)])
             run=self.store.create('runs',state='queued',upload_id=source.name,settings=settings(model),device='cpu')
             result=run_analysis(self.store,run,lambda **kw:None,lambda:None,
                                 loader=lambda:(SimpleNamespace(detector=detector),Session))
@@ -138,6 +138,7 @@ class UploadTests(unittest.TestCase):
             self.assertEqual(len(ticks),5)
             shot=result['records'][0]
             self.assertEqual(shot['shooting']['outcome'],'unknown')
+            self.assertEqual(shot['shooting']['reason'],'incomplete_recording_end' if terminal else 'insufficient_ending_context')
             self.assertIsNone(shot['court']['xy'])
             self.assertIsNone(shot['pose']['consistency_score'])
             self.assertIn(model.upper(),result['model_label'])

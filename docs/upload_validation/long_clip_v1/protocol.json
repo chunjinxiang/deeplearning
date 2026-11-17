@@ -1,0 +1,36 @@
+{
+  "source": "videos/practice_session_02_camera_a_test_375_555_cfr30.mp4",
+  "source_sha256": "8e0ec5af55fc6638e83d2178d2ae1eec0618f22033cccded1177610feb2ec2bf",
+  "label_file": "data/practice_mlp_test_v1/shot_ground_truth_assistant_v1.csv",
+  "label_sha256": "ce3d042c09201b0b5282d793957a7aa7ae84dd347d8bc16e5271ea06066dc621",
+  "width": 3840,
+  "height": 2160,
+  "fps": 30.0,
+  "frames": 5400,
+  "seconds": 180.0,
+  "reviewed_made": 4,
+  "reviewed_missed": 17,
+  "label_source_counts": {
+    "assistant_visual_review": 18,
+    "assistant_review_user_confirmed": 3
+  },
+  "sample_parent_lineage": "data/shooting_workflow_smoke_v1/source_lineage_v1.json",
+  "detector_device": "cpu",
+  "detector_image_size": 960,
+  "detector_confidence": 0.1,
+  "basket": [
+    1230,
+    690,
+    1485,
+    870
+  ],
+  "shooting": [
+    0,
+    0,
+    3840,
+    2160
+  ],
+  "geometry": "Same sample basket rectangle scaled by 3 to native 4K pixels, no label-based tuning.",
+  "sampling": "Every decoded source frame; unchanged nearest real observation per 30 Hz bin.",
+  "scope": "Previously evaluated same-visit development replay, not new independent test. Shooting only; pose/court disabled."
+}

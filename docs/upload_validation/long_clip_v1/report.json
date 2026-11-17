@@ -1,0 +1,2673 @@
+{
+  "protocol": {
+    "source": "videos/practice_session_02_camera_a_test_375_555_cfr30.mp4",
+    "source_sha256": "8e0ec5af55fc6638e83d2178d2ae1eec0618f22033cccded1177610feb2ec2bf",
+    "label_file": "data/practice_mlp_test_v1/shot_ground_truth_assistant_v1.csv",
+    "label_sha256": "ce3d042c09201b0b5282d793957a7aa7ae84dd347d8bc16e5271ea06066dc621",
+    "width": 3840,
+    "height": 2160,
+    "fps": 30.0,
+    "frames": 5400,
+    "seconds": 180.0,
+    "reviewed_made": 4,
+    "reviewed_missed": 17,
+    "label_source_counts": {
+      "assistant_visual_review": 18,
+      "assistant_review_user_confirmed": 3
+    },
+    "sample_parent_lineage": "data/shooting_workflow_smoke_v1/source_lineage_v1.json",
+    "detector_device": "cpu",
+    "detector_image_size": 960,
+    "detector_confidence": 0.1,
+    "basket": [
+      1230,
+      690,
+      1485,
+      870
+    ],
+    "shooting": [
+      0,
+      0,
+      3840,
+      2160
+    ],
+    "geometry": "Same sample basket rectangle scaled by 3 to native 4K pixels, no label-based tuning.",
+    "sampling": "Every decoded source frame; unchanged nearest real observation per 30 Hz bin.",
+    "scope": "Previously evaluated same-visit development replay, not new independent test. Shooting only; pose/court disabled."
+  },
+  "labels": [
+    {
+      "shot_id": "1",
+      "start_frame": "36",
+      "end_frame": "114",
+      "outcome": "missed",
+      "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+      "session_id": "practice_session_01",
+      "recording_id": "practice_recording_02",
+      "split": "test",
+      "label_source": "assistant_visual_review",
+      "needs_review": "False"
+    },
+    {
+      "shot_id": "2",
+      "start_frame": "276",
+      "end_frame": "333",
+      "outcome": "missed",
+      "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+      "session_id": "practice_session_01",
+      "recording_id": "practice_recording_02",
+      "split": "test",
+      "label_source": "assistant_visual_review",
+      "needs_review": "False"
+    },
+    {
+      "shot_id": "3",
+      "start_frame": "579",
+      "end_frame": "639",
+      "outcome": "missed",
+      "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+      "session_id": "practice_session_01",
+      "recording_id": "practice_recording_02",
+      "split": "test",
+      "label_source": "assistant_review_user_confirmed",
+      "needs_review": "False"
+    },
+    {
+      "shot_id": "4",
+      "start_frame": "837",
+      "end_frame": "918",
+      "outcome": "missed",
+      "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+      "session_id": "practice_session_01",
+      "recording_id": "practice_recording_02",
+      "split": "test",
+      "label_source": "assistant_visual_review",
+      "needs_review": "False"
+    },
+    {
+      "shot_id": "5",
+      "start_frame": "1125",
+      "end_frame": "1182",
+      "outcome": "missed",
+      "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+      "session_id": "practice_session_01",
+      "recording_id": "practice_recording_02",
+      "split": "test",
+      "label_source": "assistant_review_user_confirmed",
+      "needs_review": "False"
+    },
+    {
+      "shot_id": "6",
+      "start_frame": "1497",
+      "end_frame": "1554",
+      "outcome": "missed",
+      "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+      "session_id": "practice_session_01",
+      "recording_id": "practice_recording_02",
+      "split": "test",
+      "label_source": "assistant_visual_review",
+      "needs_review": "False"
+    },
+    {
+      "shot_id": "7",
+      "start_frame": "1845",
+      "end_frame": "1896",
+      "outcome": "missed",
+      "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+      "session_id": "practice_session_01",
+      "recording_id": "practice_recording_02",
+      "split": "test",
+      "label_source": "assistant_visual_review",
+      "needs_review": "False"
+    },
+    {
+      "shot_id": "8",
+      "start_frame": "1968",
+      "end_frame": "2043",
+      "outcome": "missed",
+      "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+      "session_id": "practice_session_01",
+      "recording_id": "practice_recording_02",
+      "split": "test",
+      "label_source": "assistant_visual_review",
+      "needs_review": "False"
+    },
+    {
+      "shot_id": "9",
+      "start_frame": "2280",
+      "end_frame": "2337",
+      "outcome": "missed",
+      "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+      "session_id": "practice_session_01",
+      "recording_id": "practice_recording_02",
+      "split": "test",
+      "label_source": "assistant_visual_review",
+      "needs_review": "False"
+    },
+    {
+      "shot_id": "10",
+      "start_frame": "2400",
+      "end_frame": "2454",
+      "outcome": "missed",
+      "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+      "session_id": "practice_session_01",
+      "recording_id": "practice_recording_02",
+      "split": "test",
+      "label_source": "assistant_visual_review",
+      "needs_review": "False"
+    },
+    {
+      "shot_id": "11",
+      "start_frame": "2697",
+      "end_frame": "2778",
+      "outcome": "made",
+      "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+      "session_id": "practice_session_01",
+      "recording_id": "practice_recording_02",
+      "split": "test",
+      "label_source": "assistant_visual_review",
+      "needs_review": "False"
+    },
+    {
+      "shot_id": "12",
+      "start_frame": "2955",
+      "end_frame": "3033",
+      "outcome": "made",
+      "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+      "session_id": "practice_session_01",
+      "recording_id": "practice_recording_02",
+      "split": "test",
+      "label_source": "assistant_visual_review",
+      "needs_review": "False"
+    },
+    {
+      "shot_id": "13",
+      "start_frame": "3240",
+      "end_frame": "3306",
+      "outcome": "missed",
+      "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+      "session_id": "practice_session_01",
+      "recording_id": "practice_recording_02",
+      "split": "test",
+      "label_source": "assistant_visual_review",
+      "needs_review": "False"
+    },
+    {
+      "shot_id": "14",
+      "start_frame": "3606",
+      "end_frame": "3684",
+      "outcome": "missed",
+      "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+      "session_id": "practice_session_01",
+      "recording_id": "practice_recording_02",
+      "split": "test",
+      "label_source": "assistant_visual_review",
+      "needs_review": "False"
+    },
+    {
+      "shot_id": "15",
+      "start_frame": "3774",
+      "end_frame": "3843",
+      "outcome": "made",
+      "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+      "session_id": "practice_session_01",
+      "recording_id": "practice_recording_02",
+      "split": "test",
+      "label_source": "assistant_visual_review",
+      "needs_review": "False"
+    },
+    {
+      "shot_id": "16",
+      "start_frame": "4035",
+      "end_frame": "4100",
+      "outcome": "missed",
+      "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+      "session_id": "practice_session_01",
+      "recording_id": "practice_recording_02",
+      "split": "test",
+      "label_source": "assistant_review_user_confirmed",
+      "needs_review": "False"
+    },
+    {
+      "shot_id": "17",
+      "start_frame": "4266",
+      "end_frame": "4344",
+      "outcome": "missed",
+      "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+      "session_id": "practice_session_01",
+      "recording_id": "practice_recording_02",
+      "split": "test",
+      "label_source": "assistant_visual_review",
+      "needs_review": "False"
+    },
+    {
+      "shot_id": "18",
+      "start_frame": "4419",
+      "end_frame": "4518",
+      "outcome": "missed",
+      "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+      "session_id": "practice_session_01",
+      "recording_id": "practice_recording_02",
+      "split": "test",
+      "label_source": "assistant_visual_review",
+      "needs_review": "False"
+    },
+    {
+      "shot_id": "19",
+      "start_frame": "4710",
+      "end_frame": "4770",
+      "outcome": "made",
+      "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+      "session_id": "practice_session_01",
+      "recording_id": "practice_recording_02",
+      "split": "test",
+      "label_source": "assistant_visual_review",
+      "needs_review": "False"
+    },
+    {
+      "shot_id": "20",
+      "start_frame": "4830",
+      "end_frame": "4902",
+      "outcome": "missed",
+      "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+      "session_id": "practice_session_01",
+      "recording_id": "practice_recording_02",
+      "split": "test",
+      "label_source": "assistant_visual_review",
+      "needs_review": "False"
+    },
+    {
+      "shot_id": "21",
+      "start_frame": "5040",
+      "end_frame": "5130",
+      "outcome": "missed",
+      "video_id": "practice_session_02_camera_a_test_375_555_cfr30.mp4",
+      "session_id": "practice_session_01",
+      "recording_id": "practice_recording_02",
+      "split": "test",
+      "label_source": "assistant_visual_review",
+      "needs_review": "False"
+    }
+  ],
+  "metrics": {
+    "gru": {
+      "labelled_attempts": 21,
+      "detected_attempts": 21,
+      "matched_attempts": 21,
+      "missed_attempts": 0,
+      "extra_attempts": 0,
+      "detection_precision": 1.0,
+      "detection_recall": 1.0,
+      "resolved_classifications": 20,
+      "correct_classifications": 17,
+      "classification_accuracy": 0.85,
+      "unknown_matched": 1,
+      "pose_feedback_available": 0,
+      "pose_coverage": 0.0,
+      "court_locations_available": 0,
+      "court_coverage": 0.0,
+      "matches": [
+        {
+          "label_id": "1",
+          "shot_id": "1",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "2",
+          "shot_id": "3",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "3",
+          "shot_id": "5",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "4",
+          "shot_id": "7",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "5",
+          "shot_id": "9",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "6",
+          "shot_id": "11",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "7",
+          "shot_id": "13",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "8",
+          "shot_id": "15",
+          "actual": "missed",
+          "predicted": "made"
+        },
+        {
+          "label_id": "9",
+          "shot_id": "17",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "10",
+          "shot_id": "19",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "11",
+          "shot_id": "21",
+          "actual": "made",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "12",
+          "shot_id": "24",
+          "actual": "made",
+          "predicted": "made"
+        },
+        {
+          "label_id": "13",
+          "shot_id": "25",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "14",
+          "shot_id": "27",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "15",
+          "shot_id": "29",
+          "actual": "made",
+          "predicted": "made"
+        },
+        {
+          "label_id": "16",
+          "shot_id": "31",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "17",
+          "shot_id": "33",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "18",
+          "shot_id": "35",
+          "actual": "missed",
+          "predicted": "unknown"
+        },
+        {
+          "label_id": "19",
+          "shot_id": "37",
+          "actual": "made",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "20",
+          "shot_id": "39",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "21",
+          "shot_id": "41",
+          "actual": "missed",
+          "predicted": "missed"
+        }
+      ],
+      "matching": "one-to-one maximum-cardinality positive interval overlap; outcome-blind",
+      "interval_basis": "detector attempt intervals",
+      "all_label_accuracy": 0.8095238095238095,
+      "all_label_balanced_accuracy": 0.6911764705882353,
+      "made_recall": 0.5,
+      "missed_recall": 0.8823529411764706,
+      "conditional_recalls": {
+        "made": 0.5,
+        "missed": 0.9375
+      },
+      "conditional_balanced_accuracy": 0.71875,
+      "correct_makes": 2,
+      "correct_misses": 15,
+      "extras": [],
+      "records": [
+        {
+          "shot_id": "1",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 1.1666666666666667,
+            "attempt_end_seconds": 4.666666666666667
+          },
+          "playback": {
+            "start_seconds": 1.1666666666666667,
+            "end_seconds": 4.666666666666667
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 2.7,
+          "reason": "neural_model",
+          "observed": 32,
+          "made_score": 0.1917349100112915,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.1917349100112915,
+          "terminal": false,
+          "post_anchor_ticks": 59,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "3",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 9.233333333333333,
+            "attempt_end_seconds": 12.733333333333333
+          },
+          "playback": {
+            "start_seconds": 9.233333333333333,
+            "end_seconds": 12.733333333333333
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 10.833333333333334,
+          "reason": "neural_model",
+          "observed": 31,
+          "made_score": 0.10913123935461044,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.10913123935461044,
+          "terminal": false,
+          "post_anchor_ticks": 57,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "5",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 19.333333333333332,
+            "attempt_end_seconds": 22.833333333333332
+          },
+          "playback": {
+            "start_seconds": 19.333333333333332,
+            "end_seconds": 22.833333333333332
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 20.9,
+          "reason": "neural_model",
+          "observed": 24,
+          "made_score": 0.18876735866069794,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.18876735866069794,
+          "terminal": false,
+          "post_anchor_ticks": 58,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "7",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 27.7,
+            "attempt_end_seconds": 31.2
+          },
+          "playback": {
+            "start_seconds": 27.7,
+            "end_seconds": 31.2
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 29.266666666666666,
+          "reason": "neural_model",
+          "observed": 30,
+          "made_score": 0.2682480812072754,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.2682480812072754,
+          "terminal": false,
+          "post_anchor_ticks": 58,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "9",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 37.6,
+            "attempt_end_seconds": 41.1
+          },
+          "playback": {
+            "start_seconds": 37.6,
+            "end_seconds": 41.1
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 39.1,
+          "reason": "neural_model",
+          "observed": 31,
+          "made_score": 0.1462833136320114,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.1462833136320114,
+          "terminal": false,
+          "post_anchor_ticks": 60,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "11",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 49.9,
+            "attempt_end_seconds": 53.4
+          },
+          "playback": {
+            "start_seconds": 49.9,
+            "end_seconds": 53.4
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 51.4,
+          "reason": "neural_model",
+          "observed": 32,
+          "made_score": 0.1208861693739891,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.1208861693739891,
+          "terminal": false,
+          "post_anchor_ticks": 60,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "13",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 61.5,
+            "attempt_end_seconds": 65.0
+          },
+          "playback": {
+            "start_seconds": 61.5,
+            "end_seconds": 65.0
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 62.86666666666667,
+          "reason": "neural_model",
+          "observed": 23,
+          "made_score": 0.20372594892978668,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.20372594892978668,
+          "terminal": false,
+          "post_anchor_ticks": 64,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "15",
+          "shooting": {
+            "outcome": "made",
+            "attempt_start_seconds": 65.53333333333333,
+            "attempt_end_seconds": 69.03333333333333
+          },
+          "playback": {
+            "start_seconds": 65.53333333333333,
+            "end_seconds": 69.03333333333333
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 67.0,
+          "reason": "neural_model",
+          "observed": 32,
+          "made_score": 0.6289737820625305,
+          "ending_complete": true,
+          "pre_upload_outcome": "made",
+          "pre_upload_made_score": 0.6289737820625305,
+          "terminal": false,
+          "post_anchor_ticks": 61,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "17",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 76.0,
+            "attempt_end_seconds": 79.5
+          },
+          "playback": {
+            "start_seconds": 76.0,
+            "end_seconds": 79.5
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 77.56666666666666,
+          "reason": "neural_model",
+          "observed": 31,
+          "made_score": 0.15346039831638336,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.15346039831638336,
+          "terminal": false,
+          "post_anchor_ticks": 58,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "19",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 80.0,
+            "attempt_end_seconds": 83.5
+          },
+          "playback": {
+            "start_seconds": 80.0,
+            "end_seconds": 83.5
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 81.53333333333333,
+          "reason": "neural_model",
+          "observed": 30,
+          "made_score": 0.15483832359313965,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.15483832359313965,
+          "terminal": false,
+          "post_anchor_ticks": 59,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "21",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 89.8,
+            "attempt_end_seconds": 93.3
+          },
+          "playback": {
+            "start_seconds": 89.8,
+            "end_seconds": 93.3
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 91.96666666666667,
+          "reason": "neural_model",
+          "observed": 28,
+          "made_score": 0.494814395904541,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.494814395904541,
+          "terminal": false,
+          "post_anchor_ticks": 40,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "24",
+          "shooting": {
+            "outcome": "made",
+            "attempt_start_seconds": 98.7,
+            "attempt_end_seconds": 102.2
+          },
+          "playback": {
+            "start_seconds": 98.7,
+            "end_seconds": 102.2
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 100.2,
+          "reason": "neural_model",
+          "observed": 22,
+          "made_score": 0.6734619736671448,
+          "ending_complete": true,
+          "pre_upload_outcome": "made",
+          "pre_upload_made_score": 0.6734619736671448,
+          "terminal": false,
+          "post_anchor_ticks": 60,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "25",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 108.1,
+            "attempt_end_seconds": 111.6
+          },
+          "playback": {
+            "start_seconds": 108.1,
+            "end_seconds": 111.6
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 109.7,
+          "reason": "neural_model",
+          "observed": 30,
+          "made_score": 0.11021486669778824,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.11021486669778824,
+          "terminal": false,
+          "post_anchor_ticks": 57,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "27",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 120.06666666666666,
+            "attempt_end_seconds": 123.56666666666666
+          },
+          "playback": {
+            "start_seconds": 120.06666666666666,
+            "end_seconds": 123.56666666666666
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 121.6,
+          "reason": "neural_model",
+          "observed": 32,
+          "made_score": 0.34452545642852783,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.34452545642852783,
+          "terminal": false,
+          "post_anchor_ticks": 59,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "29",
+          "shooting": {
+            "outcome": "made",
+            "attempt_start_seconds": 125.83333333333333,
+            "attempt_end_seconds": 129.33333333333334
+          },
+          "playback": {
+            "start_seconds": 125.83333333333333,
+            "end_seconds": 129.33333333333334
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 127.36666666666666,
+          "reason": "neural_model",
+          "observed": 24,
+          "made_score": 0.6946455836296082,
+          "ending_complete": true,
+          "pre_upload_outcome": "made",
+          "pre_upload_made_score": 0.6946455836296082,
+          "terminal": false,
+          "post_anchor_ticks": 59,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "31",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 134.13333333333333,
+            "attempt_end_seconds": 137.63333333333333
+          },
+          "playback": {
+            "start_seconds": 134.13333333333333,
+            "end_seconds": 137.63333333333333
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 136.2,
+          "reason": "neural_model",
+          "observed": 30,
+          "made_score": 0.4284916818141937,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.4284916818141937,
+          "terminal": false,
+          "post_anchor_ticks": 43,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "33",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 142.0,
+            "attempt_end_seconds": 145.5
+          },
+          "playback": {
+            "start_seconds": 142.0,
+            "end_seconds": 145.5
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 143.76666666666668,
+          "reason": "neural_model",
+          "observed": 32,
+          "made_score": 0.1775044947862625,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.1775044947862625,
+          "terminal": false,
+          "post_anchor_ticks": 52,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "35",
+          "shooting": {
+            "outcome": "unknown",
+            "attempt_start_seconds": 147.4,
+            "attempt_end_seconds": 150.9
+          },
+          "playback": {
+            "start_seconds": 147.4,
+            "end_seconds": 150.9
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 149.66666666666666,
+          "reason": "incomplete_recording_end",
+          "observed": 32,
+          "made_score": null,
+          "ending_complete": false,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.4031757116317749,
+          "terminal": false,
+          "post_anchor_ticks": 37,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "37",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 157.06666666666666,
+            "attempt_end_seconds": 160.56666666666666
+          },
+          "playback": {
+            "start_seconds": 157.06666666666666,
+            "end_seconds": 160.56666666666666
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 158.53333333333333,
+          "reason": "neural_model",
+          "observed": 31,
+          "made_score": 0.14386850595474243,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.14386850595474243,
+          "terminal": false,
+          "post_anchor_ticks": 61,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "39",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 161.06666666666666,
+            "attempt_end_seconds": 164.56666666666666
+          },
+          "playback": {
+            "start_seconds": 161.06666666666666,
+            "end_seconds": 164.56666666666666
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 162.66666666666666,
+          "reason": "neural_model",
+          "observed": 32,
+          "made_score": 0.2498503178358078,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.2498503178358078,
+          "terminal": false,
+          "post_anchor_ticks": 57,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "41",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 168.03333333333333,
+            "attempt_end_seconds": 171.53333333333333
+          },
+          "playback": {
+            "start_seconds": 168.03333333333333,
+            "end_seconds": 171.53333333333333
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 169.53333333333333,
+          "reason": "neural_model",
+          "observed": 32,
+          "made_score": 0.14680881798267365,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.14680881798267365,
+          "terminal": false,
+          "post_anchor_ticks": 60,
+          "required_post_anchor_ticks": 38
+        }
+      ],
+      "anchor_outside_review_ids": [],
+      "boundary_guarded_correct": 17,
+      "pre_upload_correct": 18,
+      "upload_changed_outcome_ids": [
+        18
+      ]
+    },
+    "cnn": {
+      "labelled_attempts": 21,
+      "detected_attempts": 21,
+      "matched_attempts": 21,
+      "missed_attempts": 0,
+      "extra_attempts": 0,
+      "detection_precision": 1.0,
+      "detection_recall": 1.0,
+      "resolved_classifications": 20,
+      "correct_classifications": 17,
+      "classification_accuracy": 0.85,
+      "unknown_matched": 1,
+      "pose_feedback_available": 0,
+      "pose_coverage": 0.0,
+      "court_locations_available": 0,
+      "court_coverage": 0.0,
+      "matches": [
+        {
+          "label_id": "1",
+          "shot_id": "1",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "2",
+          "shot_id": "3",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "3",
+          "shot_id": "5",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "4",
+          "shot_id": "7",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "5",
+          "shot_id": "9",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "6",
+          "shot_id": "11",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "7",
+          "shot_id": "13",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "8",
+          "shot_id": "15",
+          "actual": "missed",
+          "predicted": "made"
+        },
+        {
+          "label_id": "9",
+          "shot_id": "17",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "10",
+          "shot_id": "19",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "11",
+          "shot_id": "21",
+          "actual": "made",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "12",
+          "shot_id": "24",
+          "actual": "made",
+          "predicted": "made"
+        },
+        {
+          "label_id": "13",
+          "shot_id": "25",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "14",
+          "shot_id": "27",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "15",
+          "shot_id": "29",
+          "actual": "made",
+          "predicted": "made"
+        },
+        {
+          "label_id": "16",
+          "shot_id": "31",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "17",
+          "shot_id": "33",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "18",
+          "shot_id": "35",
+          "actual": "missed",
+          "predicted": "unknown"
+        },
+        {
+          "label_id": "19",
+          "shot_id": "37",
+          "actual": "made",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "20",
+          "shot_id": "39",
+          "actual": "missed",
+          "predicted": "missed"
+        },
+        {
+          "label_id": "21",
+          "shot_id": "41",
+          "actual": "missed",
+          "predicted": "missed"
+        }
+      ],
+      "matching": "one-to-one maximum-cardinality positive interval overlap; outcome-blind",
+      "interval_basis": "detector attempt intervals",
+      "all_label_accuracy": 0.8095238095238095,
+      "all_label_balanced_accuracy": 0.6911764705882353,
+      "made_recall": 0.5,
+      "missed_recall": 0.8823529411764706,
+      "conditional_recalls": {
+        "made": 0.5,
+        "missed": 0.9375
+      },
+      "conditional_balanced_accuracy": 0.71875,
+      "correct_makes": 2,
+      "correct_misses": 15,
+      "extras": [],
+      "records": [
+        {
+          "shot_id": "1",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 1.1666666666666667,
+            "attempt_end_seconds": 4.666666666666667
+          },
+          "playback": {
+            "start_seconds": 1.1666666666666667,
+            "end_seconds": 4.666666666666667
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 2.7,
+          "reason": "neural_model",
+          "observed": 32,
+          "made_score": 0.2658432126045227,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.2658432126045227,
+          "terminal": false,
+          "post_anchor_ticks": 59,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "3",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 9.233333333333333,
+            "attempt_end_seconds": 12.733333333333333
+          },
+          "playback": {
+            "start_seconds": 9.233333333333333,
+            "end_seconds": 12.733333333333333
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 10.833333333333334,
+          "reason": "neural_model",
+          "observed": 31,
+          "made_score": 0.07147744297981262,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.07147744297981262,
+          "terminal": false,
+          "post_anchor_ticks": 57,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "5",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 19.333333333333332,
+            "attempt_end_seconds": 22.833333333333332
+          },
+          "playback": {
+            "start_seconds": 19.333333333333332,
+            "end_seconds": 22.833333333333332
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 20.9,
+          "reason": "neural_model",
+          "observed": 24,
+          "made_score": 0.4264542758464813,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.4264542758464813,
+          "terminal": false,
+          "post_anchor_ticks": 58,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "7",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 27.7,
+            "attempt_end_seconds": 31.2
+          },
+          "playback": {
+            "start_seconds": 27.7,
+            "end_seconds": 31.2
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 29.266666666666666,
+          "reason": "neural_model",
+          "observed": 30,
+          "made_score": 0.4534427225589752,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.4534427225589752,
+          "terminal": false,
+          "post_anchor_ticks": 58,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "9",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 37.6,
+            "attempt_end_seconds": 41.1
+          },
+          "playback": {
+            "start_seconds": 37.6,
+            "end_seconds": 41.1
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 39.1,
+          "reason": "neural_model",
+          "observed": 31,
+          "made_score": 0.21378405392169952,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.21378405392169952,
+          "terminal": false,
+          "post_anchor_ticks": 60,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "11",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 49.9,
+            "attempt_end_seconds": 53.4
+          },
+          "playback": {
+            "start_seconds": 49.9,
+            "end_seconds": 53.4
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 51.4,
+          "reason": "neural_model",
+          "observed": 32,
+          "made_score": 0.07753059267997742,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.07753059267997742,
+          "terminal": false,
+          "post_anchor_ticks": 60,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "13",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 61.5,
+            "attempt_end_seconds": 65.0
+          },
+          "playback": {
+            "start_seconds": 61.5,
+            "end_seconds": 65.0
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 62.86666666666667,
+          "reason": "neural_model",
+          "observed": 23,
+          "made_score": 0.39950108528137207,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.39950108528137207,
+          "terminal": false,
+          "post_anchor_ticks": 64,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "15",
+          "shooting": {
+            "outcome": "made",
+            "attempt_start_seconds": 65.53333333333333,
+            "attempt_end_seconds": 69.03333333333333
+          },
+          "playback": {
+            "start_seconds": 65.53333333333333,
+            "end_seconds": 69.03333333333333
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 67.0,
+          "reason": "neural_model",
+          "observed": 32,
+          "made_score": 0.5706150531768799,
+          "ending_complete": true,
+          "pre_upload_outcome": "made",
+          "pre_upload_made_score": 0.5706150531768799,
+          "terminal": false,
+          "post_anchor_ticks": 61,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "17",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 76.0,
+            "attempt_end_seconds": 79.5
+          },
+          "playback": {
+            "start_seconds": 76.0,
+            "end_seconds": 79.5
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 77.56666666666666,
+          "reason": "neural_model",
+          "observed": 31,
+          "made_score": 0.032502431422472,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.032502431422472,
+          "terminal": false,
+          "post_anchor_ticks": 58,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "19",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 80.0,
+            "attempt_end_seconds": 83.5
+          },
+          "playback": {
+            "start_seconds": 80.0,
+            "end_seconds": 83.5
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 81.53333333333333,
+          "reason": "neural_model",
+          "observed": 30,
+          "made_score": 0.11047645658254623,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.11047645658254623,
+          "terminal": false,
+          "post_anchor_ticks": 59,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "21",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 89.8,
+            "attempt_end_seconds": 93.3
+          },
+          "playback": {
+            "start_seconds": 89.8,
+            "end_seconds": 93.3
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 91.96666666666667,
+          "reason": "neural_model",
+          "observed": 28,
+          "made_score": 0.49163922667503357,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.49163922667503357,
+          "terminal": false,
+          "post_anchor_ticks": 40,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "24",
+          "shooting": {
+            "outcome": "made",
+            "attempt_start_seconds": 98.7,
+            "attempt_end_seconds": 102.2
+          },
+          "playback": {
+            "start_seconds": 98.7,
+            "end_seconds": 102.2
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 100.2,
+          "reason": "neural_model",
+          "observed": 22,
+          "made_score": 0.7704529762268066,
+          "ending_complete": true,
+          "pre_upload_outcome": "made",
+          "pre_upload_made_score": 0.7704529762268066,
+          "terminal": false,
+          "post_anchor_ticks": 60,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "25",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 108.1,
+            "attempt_end_seconds": 111.6
+          },
+          "playback": {
+            "start_seconds": 108.1,
+            "end_seconds": 111.6
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 109.7,
+          "reason": "neural_model",
+          "observed": 30,
+          "made_score": 0.0754612609744072,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.0754612609744072,
+          "terminal": false,
+          "post_anchor_ticks": 57,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "27",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 120.06666666666666,
+            "attempt_end_seconds": 123.56666666666666
+          },
+          "playback": {
+            "start_seconds": 120.06666666666666,
+            "end_seconds": 123.56666666666666
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 121.6,
+          "reason": "neural_model",
+          "observed": 32,
+          "made_score": 0.4014934003353119,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.4014934003353119,
+          "terminal": false,
+          "post_anchor_ticks": 59,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "29",
+          "shooting": {
+            "outcome": "made",
+            "attempt_start_seconds": 125.83333333333333,
+            "attempt_end_seconds": 129.33333333333334
+          },
+          "playback": {
+            "start_seconds": 125.83333333333333,
+            "end_seconds": 129.33333333333334
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 127.36666666666666,
+          "reason": "neural_model",
+          "observed": 24,
+          "made_score": 0.6673291325569153,
+          "ending_complete": true,
+          "pre_upload_outcome": "made",
+          "pre_upload_made_score": 0.6673291325569153,
+          "terminal": false,
+          "post_anchor_ticks": 59,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "31",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 134.13333333333333,
+            "attempt_end_seconds": 137.63333333333333
+          },
+          "playback": {
+            "start_seconds": 134.13333333333333,
+            "end_seconds": 137.63333333333333
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 136.2,
+          "reason": "neural_model",
+          "observed": 30,
+          "made_score": 0.3316287100315094,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.3316287100315094,
+          "terminal": false,
+          "post_anchor_ticks": 43,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "33",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 142.0,
+            "attempt_end_seconds": 145.5
+          },
+          "playback": {
+            "start_seconds": 142.0,
+            "end_seconds": 145.5
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 143.76666666666668,
+          "reason": "neural_model",
+          "observed": 32,
+          "made_score": 0.07460387796163559,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.07460387796163559,
+          "terminal": false,
+          "post_anchor_ticks": 52,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "35",
+          "shooting": {
+            "outcome": "unknown",
+            "attempt_start_seconds": 147.4,
+            "attempt_end_seconds": 150.9
+          },
+          "playback": {
+            "start_seconds": 147.4,
+            "end_seconds": 150.9
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 149.66666666666666,
+          "reason": "incomplete_recording_end",
+          "observed": 32,
+          "made_score": null,
+          "ending_complete": false,
+          "pre_upload_outcome": "made",
+          "pre_upload_made_score": 0.530807375907898,
+          "terminal": false,
+          "post_anchor_ticks": 37,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "37",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 157.06666666666666,
+            "attempt_end_seconds": 160.56666666666666
+          },
+          "playback": {
+            "start_seconds": 157.06666666666666,
+            "end_seconds": 160.56666666666666
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 158.53333333333333,
+          "reason": "neural_model",
+          "observed": 31,
+          "made_score": 0.015229251235723495,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.015229251235723495,
+          "terminal": false,
+          "post_anchor_ticks": 61,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "39",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 161.06666666666666,
+            "attempt_end_seconds": 164.56666666666666
+          },
+          "playback": {
+            "start_seconds": 161.06666666666666,
+            "end_seconds": 164.56666666666666
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 162.66666666666666,
+          "reason": "neural_model",
+          "observed": 32,
+          "made_score": 0.2926553785800934,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.2926553785800934,
+          "terminal": false,
+          "post_anchor_ticks": 57,
+          "required_post_anchor_ticks": 38
+        },
+        {
+          "shot_id": "41",
+          "shooting": {
+            "outcome": "missed",
+            "attempt_start_seconds": 168.03333333333333,
+            "attempt_end_seconds": 171.53333333333333
+          },
+          "playback": {
+            "start_seconds": 168.03333333333333,
+            "end_seconds": 171.53333333333333
+          },
+          "pose": {
+            "consistency_score": null
+          },
+          "court": {
+            "xy": null
+          },
+          "anchor_seconds": 169.53333333333333,
+          "reason": "neural_model",
+          "observed": 32,
+          "made_score": 0.24657011032104492,
+          "ending_complete": true,
+          "pre_upload_outcome": "missed",
+          "pre_upload_made_score": 0.24657011032104492,
+          "terminal": false,
+          "post_anchor_ticks": 60,
+          "required_post_anchor_ticks": 38
+        }
+      ],
+      "anchor_outside_review_ids": [],
+      "boundary_guarded_correct": 17,
+      "pre_upload_correct": 17,
+      "upload_changed_outcome_ids": [
+        18
+      ]
+    }
+  },
+  "per_shot": [
+    {
+      "model": "gru",
+      "label_id": 1,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 1,
+      "start_seconds": 1.2,
+      "end_seconds": 3.8,
+      "anchor_seconds": 2.7,
+      "anchor_in_review": true,
+      "observed": 32,
+      "made_score": 0.1917349100112915,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.1917349100112915,
+      "terminal": false,
+      "post_anchor_ticks": 59,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "gru",
+      "label_id": 2,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 3,
+      "start_seconds": 9.2,
+      "end_seconds": 11.1,
+      "anchor_seconds": 10.833333333333334,
+      "anchor_in_review": true,
+      "observed": 31,
+      "made_score": 0.10913123935461044,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.10913123935461044,
+      "terminal": false,
+      "post_anchor_ticks": 57,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "gru",
+      "label_id": 3,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 5,
+      "start_seconds": 19.3,
+      "end_seconds": 21.3,
+      "anchor_seconds": 20.9,
+      "anchor_in_review": true,
+      "observed": 24,
+      "made_score": 0.18876735866069794,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.18876735866069794,
+      "terminal": false,
+      "post_anchor_ticks": 58,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "gru",
+      "label_id": 4,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 7,
+      "start_seconds": 27.9,
+      "end_seconds": 30.6,
+      "anchor_seconds": 29.266666666666666,
+      "anchor_in_review": true,
+      "observed": 30,
+      "made_score": 0.2682480812072754,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.2682480812072754,
+      "terminal": false,
+      "post_anchor_ticks": 58,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "gru",
+      "label_id": 5,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 9,
+      "start_seconds": 37.5,
+      "end_seconds": 39.4,
+      "anchor_seconds": 39.1,
+      "anchor_in_review": true,
+      "observed": 31,
+      "made_score": 0.1462833136320114,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.1462833136320114,
+      "terminal": false,
+      "post_anchor_ticks": 60,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "gru",
+      "label_id": 6,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 11,
+      "start_seconds": 49.9,
+      "end_seconds": 51.8,
+      "anchor_seconds": 51.4,
+      "anchor_in_review": true,
+      "observed": 32,
+      "made_score": 0.1208861693739891,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.1208861693739891,
+      "terminal": false,
+      "post_anchor_ticks": 60,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "gru",
+      "label_id": 7,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 13,
+      "start_seconds": 61.5,
+      "end_seconds": 63.2,
+      "anchor_seconds": 62.86666666666667,
+      "anchor_in_review": true,
+      "observed": 23,
+      "made_score": 0.20372594892978668,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.20372594892978668,
+      "terminal": false,
+      "post_anchor_ticks": 64,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "gru",
+      "label_id": 8,
+      "actual": "missed",
+      "predicted": "made",
+      "correct": false,
+      "event_id": 15,
+      "start_seconds": 65.6,
+      "end_seconds": 68.1,
+      "anchor_seconds": 67.0,
+      "anchor_in_review": true,
+      "observed": 32,
+      "made_score": 0.6289737820625305,
+      "reason": "neural_model",
+      "pre_upload_outcome": "made",
+      "pre_upload_made_score": 0.6289737820625305,
+      "terminal": false,
+      "post_anchor_ticks": 61,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "gru",
+      "label_id": 9,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 17,
+      "start_seconds": 76.0,
+      "end_seconds": 77.9,
+      "anchor_seconds": 77.56666666666666,
+      "anchor_in_review": true,
+      "observed": 31,
+      "made_score": 0.15346039831638336,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.15346039831638336,
+      "terminal": false,
+      "post_anchor_ticks": 58,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "gru",
+      "label_id": 10,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 19,
+      "start_seconds": 80.0,
+      "end_seconds": 81.8,
+      "anchor_seconds": 81.53333333333333,
+      "anchor_in_review": true,
+      "observed": 30,
+      "made_score": 0.15483832359313965,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.15483832359313965,
+      "terminal": false,
+      "post_anchor_ticks": 59,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "gru",
+      "label_id": 11,
+      "actual": "made",
+      "predicted": "missed",
+      "correct": false,
+      "event_id": 21,
+      "start_seconds": 89.9,
+      "end_seconds": 92.6,
+      "anchor_seconds": 91.96666666666667,
+      "anchor_in_review": true,
+      "observed": 28,
+      "made_score": 0.494814395904541,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.494814395904541,
+      "terminal": false,
+      "post_anchor_ticks": 40,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "gru",
+      "label_id": 12,
+      "actual": "made",
+      "predicted": "made",
+      "correct": true,
+      "event_id": 24,
+      "start_seconds": 98.5,
+      "end_seconds": 101.1,
+      "anchor_seconds": 100.2,
+      "anchor_in_review": true,
+      "observed": 22,
+      "made_score": 0.6734619736671448,
+      "reason": "neural_model",
+      "pre_upload_outcome": "made",
+      "pre_upload_made_score": 0.6734619736671448,
+      "terminal": false,
+      "post_anchor_ticks": 60,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "gru",
+      "label_id": 13,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 25,
+      "start_seconds": 108.0,
+      "end_seconds": 110.2,
+      "anchor_seconds": 109.7,
+      "anchor_in_review": true,
+      "observed": 30,
+      "made_score": 0.11021486669778824,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.11021486669778824,
+      "terminal": false,
+      "post_anchor_ticks": 57,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "gru",
+      "label_id": 14,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 27,
+      "start_seconds": 120.2,
+      "end_seconds": 122.8,
+      "anchor_seconds": 121.6,
+      "anchor_in_review": true,
+      "observed": 32,
+      "made_score": 0.34452545642852783,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.34452545642852783,
+      "terminal": false,
+      "post_anchor_ticks": 59,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "gru",
+      "label_id": 15,
+      "actual": "made",
+      "predicted": "made",
+      "correct": true,
+      "event_id": 29,
+      "start_seconds": 125.8,
+      "end_seconds": 128.1,
+      "anchor_seconds": 127.36666666666666,
+      "anchor_in_review": true,
+      "observed": 24,
+      "made_score": 0.6946455836296082,
+      "reason": "neural_model",
+      "pre_upload_outcome": "made",
+      "pre_upload_made_score": 0.6946455836296082,
+      "terminal": false,
+      "post_anchor_ticks": 59,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "gru",
+      "label_id": 16,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 31,
+      "start_seconds": 134.5,
+      "end_seconds": 136.66666666666666,
+      "anchor_seconds": 136.2,
+      "anchor_in_review": true,
+      "observed": 30,
+      "made_score": 0.4284916818141937,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.4284916818141937,
+      "terminal": false,
+      "post_anchor_ticks": 43,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "gru",
+      "label_id": 17,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 33,
+      "start_seconds": 142.2,
+      "end_seconds": 144.8,
+      "anchor_seconds": 143.76666666666668,
+      "anchor_in_review": true,
+      "observed": 32,
+      "made_score": 0.1775044947862625,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.1775044947862625,
+      "terminal": false,
+      "post_anchor_ticks": 52,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "gru",
+      "label_id": 18,
+      "actual": "missed",
+      "predicted": "unknown",
+      "correct": false,
+      "event_id": 35,
+      "start_seconds": 147.3,
+      "end_seconds": 150.6,
+      "anchor_seconds": 149.66666666666666,
+      "anchor_in_review": true,
+      "observed": 32,
+      "made_score": null,
+      "reason": "incomplete_recording_end",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.4031757116317749,
+      "terminal": false,
+      "post_anchor_ticks": 37,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "gru",
+      "label_id": 19,
+      "actual": "made",
+      "predicted": "missed",
+      "correct": false,
+      "event_id": 37,
+      "start_seconds": 157.0,
+      "end_seconds": 159.0,
+      "anchor_seconds": 158.53333333333333,
+      "anchor_in_review": true,
+      "observed": 31,
+      "made_score": 0.14386850595474243,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.14386850595474243,
+      "terminal": false,
+      "post_anchor_ticks": 61,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "gru",
+      "label_id": 20,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 39,
+      "start_seconds": 161.0,
+      "end_seconds": 163.4,
+      "anchor_seconds": 162.66666666666666,
+      "anchor_in_review": true,
+      "observed": 32,
+      "made_score": 0.2498503178358078,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.2498503178358078,
+      "terminal": false,
+      "post_anchor_ticks": 57,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "gru",
+      "label_id": 21,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 41,
+      "start_seconds": 168.0,
+      "end_seconds": 171.0,
+      "anchor_seconds": 169.53333333333333,
+      "anchor_in_review": true,
+      "observed": 32,
+      "made_score": 0.14680881798267365,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.14680881798267365,
+      "terminal": false,
+      "post_anchor_ticks": 60,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "cnn",
+      "label_id": 1,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 1,
+      "start_seconds": 1.2,
+      "end_seconds": 3.8,
+      "anchor_seconds": 2.7,
+      "anchor_in_review": true,
+      "observed": 32,
+      "made_score": 0.2658432126045227,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.2658432126045227,
+      "terminal": false,
+      "post_anchor_ticks": 59,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "cnn",
+      "label_id": 2,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 3,
+      "start_seconds": 9.2,
+      "end_seconds": 11.1,
+      "anchor_seconds": 10.833333333333334,
+      "anchor_in_review": true,
+      "observed": 31,
+      "made_score": 0.07147744297981262,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.07147744297981262,
+      "terminal": false,
+      "post_anchor_ticks": 57,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "cnn",
+      "label_id": 3,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 5,
+      "start_seconds": 19.3,
+      "end_seconds": 21.3,
+      "anchor_seconds": 20.9,
+      "anchor_in_review": true,
+      "observed": 24,
+      "made_score": 0.4264542758464813,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.4264542758464813,
+      "terminal": false,
+      "post_anchor_ticks": 58,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "cnn",
+      "label_id": 4,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 7,
+      "start_seconds": 27.9,
+      "end_seconds": 30.6,
+      "anchor_seconds": 29.266666666666666,
+      "anchor_in_review": true,
+      "observed": 30,
+      "made_score": 0.4534427225589752,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.4534427225589752,
+      "terminal": false,
+      "post_anchor_ticks": 58,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "cnn",
+      "label_id": 5,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 9,
+      "start_seconds": 37.5,
+      "end_seconds": 39.4,
+      "anchor_seconds": 39.1,
+      "anchor_in_review": true,
+      "observed": 31,
+      "made_score": 0.21378405392169952,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.21378405392169952,
+      "terminal": false,
+      "post_anchor_ticks": 60,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "cnn",
+      "label_id": 6,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 11,
+      "start_seconds": 49.9,
+      "end_seconds": 51.8,
+      "anchor_seconds": 51.4,
+      "anchor_in_review": true,
+      "observed": 32,
+      "made_score": 0.07753059267997742,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.07753059267997742,
+      "terminal": false,
+      "post_anchor_ticks": 60,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "cnn",
+      "label_id": 7,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 13,
+      "start_seconds": 61.5,
+      "end_seconds": 63.2,
+      "anchor_seconds": 62.86666666666667,
+      "anchor_in_review": true,
+      "observed": 23,
+      "made_score": 0.39950108528137207,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.39950108528137207,
+      "terminal": false,
+      "post_anchor_ticks": 64,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "cnn",
+      "label_id": 8,
+      "actual": "missed",
+      "predicted": "made",
+      "correct": false,
+      "event_id": 15,
+      "start_seconds": 65.6,
+      "end_seconds": 68.1,
+      "anchor_seconds": 67.0,
+      "anchor_in_review": true,
+      "observed": 32,
+      "made_score": 0.5706150531768799,
+      "reason": "neural_model",
+      "pre_upload_outcome": "made",
+      "pre_upload_made_score": 0.5706150531768799,
+      "terminal": false,
+      "post_anchor_ticks": 61,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "cnn",
+      "label_id": 9,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 17,
+      "start_seconds": 76.0,
+      "end_seconds": 77.9,
+      "anchor_seconds": 77.56666666666666,
+      "anchor_in_review": true,
+      "observed": 31,
+      "made_score": 0.032502431422472,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.032502431422472,
+      "terminal": false,
+      "post_anchor_ticks": 58,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "cnn",
+      "label_id": 10,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 19,
+      "start_seconds": 80.0,
+      "end_seconds": 81.8,
+      "anchor_seconds": 81.53333333333333,
+      "anchor_in_review": true,
+      "observed": 30,
+      "made_score": 0.11047645658254623,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.11047645658254623,
+      "terminal": false,
+      "post_anchor_ticks": 59,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "cnn",
+      "label_id": 11,
+      "actual": "made",
+      "predicted": "missed",
+      "correct": false,
+      "event_id": 21,
+      "start_seconds": 89.9,
+      "end_seconds": 92.6,
+      "anchor_seconds": 91.96666666666667,
+      "anchor_in_review": true,
+      "observed": 28,
+      "made_score": 0.49163922667503357,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.49163922667503357,
+      "terminal": false,
+      "post_anchor_ticks": 40,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "cnn",
+      "label_id": 12,
+      "actual": "made",
+      "predicted": "made",
+      "correct": true,
+      "event_id": 24,
+      "start_seconds": 98.5,
+      "end_seconds": 101.1,
+      "anchor_seconds": 100.2,
+      "anchor_in_review": true,
+      "observed": 22,
+      "made_score": 0.7704529762268066,
+      "reason": "neural_model",
+      "pre_upload_outcome": "made",
+      "pre_upload_made_score": 0.7704529762268066,
+      "terminal": false,
+      "post_anchor_ticks": 60,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "cnn",
+      "label_id": 13,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 25,
+      "start_seconds": 108.0,
+      "end_seconds": 110.2,
+      "anchor_seconds": 109.7,
+      "anchor_in_review": true,
+      "observed": 30,
+      "made_score": 0.0754612609744072,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.0754612609744072,
+      "terminal": false,
+      "post_anchor_ticks": 57,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "cnn",
+      "label_id": 14,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 27,
+      "start_seconds": 120.2,
+      "end_seconds": 122.8,
+      "anchor_seconds": 121.6,
+      "anchor_in_review": true,
+      "observed": 32,
+      "made_score": 0.4014934003353119,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.4014934003353119,
+      "terminal": false,
+      "post_anchor_ticks": 59,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "cnn",
+      "label_id": 15,
+      "actual": "made",
+      "predicted": "made",
+      "correct": true,
+      "event_id": 29,
+      "start_seconds": 125.8,
+      "end_seconds": 128.1,
+      "anchor_seconds": 127.36666666666666,
+      "anchor_in_review": true,
+      "observed": 24,
+      "made_score": 0.6673291325569153,
+      "reason": "neural_model",
+      "pre_upload_outcome": "made",
+      "pre_upload_made_score": 0.6673291325569153,
+      "terminal": false,
+      "post_anchor_ticks": 59,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "cnn",
+      "label_id": 16,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 31,
+      "start_seconds": 134.5,
+      "end_seconds": 136.66666666666666,
+      "anchor_seconds": 136.2,
+      "anchor_in_review": true,
+      "observed": 30,
+      "made_score": 0.3316287100315094,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.3316287100315094,
+      "terminal": false,
+      "post_anchor_ticks": 43,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "cnn",
+      "label_id": 17,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 33,
+      "start_seconds": 142.2,
+      "end_seconds": 144.8,
+      "anchor_seconds": 143.76666666666668,
+      "anchor_in_review": true,
+      "observed": 32,
+      "made_score": 0.07460387796163559,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.07460387796163559,
+      "terminal": false,
+      "post_anchor_ticks": 52,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "cnn",
+      "label_id": 18,
+      "actual": "missed",
+      "predicted": "unknown",
+      "correct": false,
+      "event_id": 35,
+      "start_seconds": 147.3,
+      "end_seconds": 150.6,
+      "anchor_seconds": 149.66666666666666,
+      "anchor_in_review": true,
+      "observed": 32,
+      "made_score": null,
+      "reason": "incomplete_recording_end",
+      "pre_upload_outcome": "made",
+      "pre_upload_made_score": 0.530807375907898,
+      "terminal": false,
+      "post_anchor_ticks": 37,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "cnn",
+      "label_id": 19,
+      "actual": "made",
+      "predicted": "missed",
+      "correct": false,
+      "event_id": 37,
+      "start_seconds": 157.0,
+      "end_seconds": 159.0,
+      "anchor_seconds": 158.53333333333333,
+      "anchor_in_review": true,
+      "observed": 31,
+      "made_score": 0.015229251235723495,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.015229251235723495,
+      "terminal": false,
+      "post_anchor_ticks": 61,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "cnn",
+      "label_id": 20,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 39,
+      "start_seconds": 161.0,
+      "end_seconds": 163.4,
+      "anchor_seconds": 162.66666666666666,
+      "anchor_in_review": true,
+      "observed": 32,
+      "made_score": 0.2926553785800934,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.2926553785800934,
+      "terminal": false,
+      "post_anchor_ticks": 57,
+      "required_post_anchor_ticks": 38
+    },
+    {
+      "model": "cnn",
+      "label_id": 21,
+      "actual": "missed",
+      "predicted": "missed",
+      "correct": true,
+      "event_id": 41,
+      "start_seconds": 168.0,
+      "end_seconds": 171.0,
+      "anchor_seconds": 169.53333333333333,
+      "anchor_in_review": true,
+      "observed": 32,
+      "made_score": 0.24657011032104492,
+      "reason": "neural_model",
+      "pre_upload_outcome": "missed",
+      "pre_upload_made_score": 0.24657011032104492,
+      "terminal": false,
+      "post_anchor_ticks": 60,
+      "required_post_anchor_ticks": 38
+    }
+  ],
+  "detector_seconds": 220.17613680000068,
+  "replay_seconds": 1.6912580999996862,
+  "region_rejections": {
+    "ball": 0,
+    "hoop": 32,
+    "player": 0
+  },
+  "shared_proposals_and_raw_inputs_exact": true,
+  "upload_direct_gru_events_exact": true,
+  "protected_files": 38,
+  "changed_protected_files": [],
+  "baseline": {
+    "name": "Always missed (assumes all reviewed attempts known)",
+    "correct": 17,
+    "n": 21,
+    "accuracy": 0.8095238095238095,
+    "balanced_accuracy": 0.5,
+    "made_recall": 0,
+    "missed_recall": 1
+  },
+  "limitations": [
+    "Previously seen same-visit footage; not independent or miniature-hoop validation.",
+    "Four makes only: one outcome changes made recall by 25 percentage points.",
+    "Labels are prior assisted reviews with three user-confirmed misses, not a new blind dual-annotator audit.",
+    "Measured CPU detector/replay times are not end-to-end app, pose, court, Mac or browser timings.",
+    "Positive-overlap matching is outcome-blind. Boundary sensitivity and unmatched predictions are reported separately."
+  ]
+}

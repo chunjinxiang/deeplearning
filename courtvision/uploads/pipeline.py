@@ -198,7 +198,11 @@ def run_analysis(store, folder, progress, check, loader=None):
             if settings['court_enabled']:
                 location = locate_shot([r for r in rows if r['result'] is not None], association)
             outcome = event['predicted'] if event['ending_complete'] else 'unknown'
-            outcome_reason = event['reason'] if event['ending_complete'] else 'incomplete_recording_end'
+            outcome_reason = event['reason']
+            if not event['ending_complete']:
+                # A bounded candidate can lack context even in a continuing video.
+                outcome_reason = ('incomplete_recording_end' if event.get('terminal', False)
+                                  else 'insufficient_ending_context')
             release_frame = next((r['frame'] for r in rows if r['time'] == at), None)
             location.update(coordinate_system='local_paint_unit_v1', units='unitless', physical_dimensions_verified=False)
             if location['xy'] is not None:

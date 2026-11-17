@@ -122,7 +122,8 @@ class LiveSession:
         if events:
             last = events[-1]
             reason = {"incomplete_recording_end": "ending not recorded",
-                      "insufficient_track": "insufficient track"}.get(last["reason"])
+                      "insufficient_track": "insufficient track",
+                      "insufficient_ending_context": "ending context unavailable"}.get(last["reason"])
             label = last["predicted"] + (f" ({reason})" if reason else "")
             result = f"Shot {len(events)} · {label} · {last['observed']}/32 observed"
         self.last_view = dict(status=status, result=result, counts=counts,

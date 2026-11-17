@@ -1,0 +1,8 @@
+{
+  "source_sha256": "3b2cfb148960d088529579d1d35a661f468ab725b14803527336023f8fd149ae",
+  "detector_sha256": "fba790611f7059e0fe047efe73d37fe7e1f658c9e866c0d96aba47f1440e8e2f",
+  "device": "cpu",
+  "confidence": 0.1,
+  "image_size": 960,
+  "jpeg_quality": 90
+}

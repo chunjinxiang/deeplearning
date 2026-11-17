@@ -1,5 +1,7 @@
 # Upload workflow handoff — 17 November 2026
 
+> **Evaluation correction (17 November 2026):** the sample was paired with labels from the wrong recording. The historical 0/2 outcome result below is invalid. See [the correction](upload_validation/source_label_correction.md) and the updated evaluation notebook. The saved predictions are unchanged; the two complete shots are reviewed misses.
+
 Implemented on **`feature/upload-video-analysis`**, created from the fetched
 `origin/feature/live-pose-court` at **`37b4b9f`**. The dark dashboard retains its
 Shooting analysis, Pose consultant and Court map pages, with a new Upload video

@@ -1,0 +1,54 @@
+{
+  "schema": "courtvision.sample_lineage.v1",
+  "sample": "live-demo/assets/sample.mp4",
+  "sample_sha256": "3b2cfb148960d088529579d1d35a661f468ab725b14803527336023f8fd149ae",
+  "immediate_parent": "outputs/shooting_workflow_smoke_v1/input_first_20s.mp4",
+  "immediate_parent_sha256": "ed953d706b377f109200c843eac55cd4bb018c505138aa82b75f695418eb07a4",
+  "reviewed_source": "videos/practice_session_02_camera_a_test_375_555_cfr30.mp4",
+  "reviewed_source_sha256": "8e0ec5af55fc6638e83d2178d2ae1eec0618f22033cccded1177610feb2ec2bf",
+  "reviewed_source_parent": "videos/practice_session_02_camera_A.MOV",
+  "reviewed_source_parent_segment_seconds": [
+    375,
+    555
+  ],
+  "trim_start_seconds": 0,
+  "trim_end_seconds": 20,
+  "sample_fps": 30,
+  "sample_frame_count": 600,
+  "label_file": "data/practice_mlp_test_v1/shot_ground_truth_assistant_v1.csv",
+  "label_sha256": "ce3d042c09201b0b5282d793957a7aa7ae84dd347d8bc16e5271ea06066dc621",
+  "label_source_fps": 30,
+  "matched_shots": [
+    {
+      "shot_id": 1,
+      "outcome": "missed",
+      "start_frame": 36,
+      "end_frame": 114,
+      "fully_visible": true,
+      "label_source": "assistant_visual_review"
+    },
+    {
+      "shot_id": 2,
+      "outcome": "missed",
+      "start_frame": 276,
+      "end_frame": 333,
+      "fully_visible": true,
+      "label_source": "assistant_visual_review"
+    },
+    {
+      "shot_id": 3,
+      "outcome": "missed",
+      "start_frame": 579,
+      "end_frame": 639,
+      "fully_visible": false,
+      "label_source": "assistant_review_user_confirmed"
+    }
+  ],
+  "evidence": [
+    "docs/upload_validation/input_diagnosis_v1/original_clip_creation.py",
+    "live-demo/prepare_from_project.py",
+    "docs/upload_validation/input_diagnosis_v1/source_identity.png"
+  ],
+  "superseded_label_file": "data/independent_test/shot_ground_truth_v2.csv",
+  "correction": "Wrong video association, not relabelled actions. Original label files and predictions preserved."
+}

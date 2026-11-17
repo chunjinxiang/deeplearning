@@ -63,6 +63,7 @@
       row.dataset.eventId = String(event.id);
       const details = event.reason === 'incomplete_recording_end' ? 'Ending not recorded' :
         event.reason === 'insufficient_track' ? 'Insufficient ball track' :
+        event.reason === 'insufficient_ending_context' ? 'Ending context unavailable' :
         event.terminal ? 'Completed on Stop' : 'Model prediction';
       const cells = [String(index+1), event.start_seconds.toFixed(1)+' s', event.predicted,
         details, event.source === 'secondary' ? 'Recovered track' : 'Original track'];

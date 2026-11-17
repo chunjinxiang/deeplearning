@@ -1,0 +1,51 @@
+{
+  "label_ids": [
+    8,
+    11,
+    18,
+    19
+  ],
+  "selection": "All errors and abstentions from either model; no omitted failed reviewed attempt.",
+  "figures": [
+    "failure_endings.png",
+    "failure_tracks.png"
+  ],
+  "clips": [
+    {
+      "label_id": 8,
+      "actual": "missed",
+      "gru": "made",
+      "cnn": "made",
+      "path": "outputs/upload_long_clip_v1/shot_08_full_action.mp4",
+      "source_start_seconds": 64.8,
+      "source_end_seconds": 69.39999999999999
+    },
+    {
+      "label_id": 11,
+      "actual": "made",
+      "gru": "missed",
+      "cnn": "missed",
+      "path": "outputs/upload_long_clip_v1/shot_11_full_action.mp4",
+      "source_start_seconds": 89.10000000000001,
+      "source_end_seconds": 93.89999999999999
+    },
+    {
+      "label_id": 18,
+      "actual": "missed",
+      "gru": "unknown",
+      "cnn": "unknown",
+      "path": "outputs/upload_long_clip_v1/shot_18_full_action.mp4",
+      "source_start_seconds": 146.5,
+      "source_end_seconds": 151.9
+    },
+    {
+      "label_id": 19,
+      "actual": "made",
+      "gru": "missed",
+      "cnn": "missed",
+      "path": "outputs/upload_long_clip_v1/shot_19_full_action.mp4",
+      "source_start_seconds": 156.2,
+      "source_end_seconds": 160.3
+    }
+  ]
+}
