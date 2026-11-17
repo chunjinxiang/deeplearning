@@ -1,0 +1,166 @@
+{
+  "package": "CourtVision frozen assets",
+  "created_date": "2026-11-17",
+  "files": [
+    {
+      "path": ".cache/models/yolo11m-pose.pt",
+      "bytes": 42459307,
+      "sha256": "29b17eaf3a3117cbea906090dbedf9159f7c6a49db58ec8b99ed2dfde1cf6eb2"
+    },
+    {
+      "path": "data/independent_test/shot_ground_truth_v2.csv",
+      "bytes": 4588,
+      "sha256": "c9bf647f71442137bccd0995c4795fff516e057985438a24ce17e209fc144875"
+    },
+    {
+      "path": "data/independent_test/shot_label_review_v2.csv",
+      "bytes": 1487,
+      "sha256": "10ac95e479a96239a52a3e247e539949c595d724764f6acef23face77be32c40"
+    },
+    {
+      "path": "data/pose/frozen_models.json",
+      "bytes": 4937,
+      "sha256": "6db0019aca2c9ee7aa0afccd62958c2e3dcbc9b56dea761a73761e4124ebfc0b"
+    },
+    {
+      "path": "data/pose/score_calibration_v1-upper.json",
+      "bytes": 22221,
+      "sha256": "31189dcf7393fdfd952a97a7ff2bc077454446b013629d167f557935f9cdc5f2"
+    },
+    {
+      "path": "live-demo/assets/best_custom_v2.pt",
+      "bytes": 5485658,
+      "sha256": "fba790611f7059e0fe047efe73d37fe7e1f658c9e866c0d96aba47f1440e8e2f"
+    },
+    {
+      "path": "live-demo/assets/cnn/1d_cnn_seed_17.pt",
+      "bytes": 9065,
+      "sha256": "2a0b1c0feec61da401bd7235f36459896b61120728d3e8ab444b911cdf341391"
+    },
+    {
+      "path": "live-demo/assets/cnn/1d_cnn_seed_29.pt",
+      "bytes": 9065,
+      "sha256": "d23ff79a056ecc5fe01a4ed1d19f5213ac69e61391ad29d9dbe7fa5c5fd4a42e"
+    },
+    {
+      "path": "live-demo/assets/cnn/1d_cnn_seed_43.pt",
+      "bytes": 9065,
+      "sha256": "3d981b9647f9daea3426f7dd4d5962f641828ef73d89f3c9965366ea5f8248ad"
+    },
+    {
+      "path": "live-demo/assets/cnn/frozen_manifest.json",
+      "bytes": 1798,
+      "sha256": "a3ac8ba90d305bb1bef3732560b9b340724c3bb308abd06f27df4221854e35c4"
+    },
+    {
+      "path": "live-demo/assets/combined/combined_seed_17.pt",
+      "bytes": 8129,
+      "sha256": "d1236b174549a565e925c4742ef1ab00862285c7bedb1e833dd20add602874ce"
+    },
+    {
+      "path": "live-demo/assets/combined/combined_seed_29.pt",
+      "bytes": 8129,
+      "sha256": "9a5cfb23748dcc6e7ba08cb7f2413d17d1d22481c51ac92a3000a5772bcfa883"
+    },
+    {
+      "path": "live-demo/assets/combined/combined_seed_43.pt",
+      "bytes": 8129,
+      "sha256": "d9eccf491e209be85bdcc98d800d18752dc12fa266d0afd8bbb5fb4a5202c67f"
+    },
+    {
+      "path": "live-demo/assets/combined/frozen_manifest.json",
+      "bytes": 1065,
+      "sha256": "07ae187bb6f56d605ddccdd7503400b31a1dd8a9f3990687c4a5e2fd1df767b7"
+    },
+    {
+      "path": "live-demo/assets/combined/sampling.py",
+      "bytes": 1945,
+      "sha256": "dd083b921326d19ea69b3ef6d803d569763a9b1daacd8353502f109018f28dc2"
+    },
+    {
+      "path": "live-demo/assets/courtvision/__init__.py",
+      "bytes": 54,
+      "sha256": "2de6e3292974625dc2913b44224ab820b065a86a659543c20954767cff459e8d"
+    },
+    {
+      "path": "live-demo/assets/courtvision/core.py",
+      "bytes": 12527,
+      "sha256": "ec9ada06386325dfe40ae71b20285fab9b16739d39f2044124f32de830b3503e"
+    },
+    {
+      "path": "live-demo/assets/courtvision/hoop_recovery.py",
+      "bytes": 4244,
+      "sha256": "baa943e6f640ccef6e5f41f2320831bafd5e37980afc893bb3f1660d58c68645"
+    },
+    {
+      "path": "live-demo/assets/courtvision/live_recovery.py",
+      "bytes": 9416,
+      "sha256": "0ca498a2e0714099fa524cfac4b7c058a43909eb8baf28dda1d0baa523fff1a9"
+    },
+    {
+      "path": "live-demo/assets/courtvision/pipeline.py",
+      "bytes": 14462,
+      "sha256": "868f0f5c515162160847155780ad41fb782a1d701cbb08631189eac80213c6cf"
+    },
+    {
+      "path": "live-demo/assets/courtvision/practice_candidate.py",
+      "bytes": 8771,
+      "sha256": "573755eb8ce2b7bfb3c73e2f7e88d50978df392a16f34ec1f921ddba07640fef"
+    },
+    {
+      "path": "live-demo/assets/courtvision/retry.py",
+      "bytes": 3158,
+      "sha256": "4afa54df5a7cd5f027998cd728008c94b51949c0a392f0326c749f19ef629678"
+    },
+    {
+      "path": "live-demo/assets/courtvision/scoring.py",
+      "bytes": 5712,
+      "sha256": "0a8136f3d49cb2ead3371a7387d0e15eb592fe622b3b7fc5379fea315475e49c"
+    },
+    {
+      "path": "live-demo/assets/courtvision/trajectory_classifier.py",
+      "bytes": 5502,
+      "sha256": "a2f10ff831bb42f2dec0b5a0e390e3e34910caf7848ff8cd6a060aa18c746f3f"
+    },
+    {
+      "path": "live-demo/assets/courtvision/trajectory_cnn.py",
+      "bytes": 3803,
+      "sha256": "1092a30f3a831f0aa9b425e7ce81874036a677eab9c7d6081341aae26d446f77"
+    },
+    {
+      "path": "live-demo/assets/practice_camera_a.json",
+      "bytes": 1098,
+      "sha256": "b0e50da4a28bbc8f39d7935752f35307cec60a4e5bb5f5f72c488589b9db6f25"
+    },
+    {
+      "path": "live-demo/assets/sample.mp4",
+      "bytes": 2589781,
+      "sha256": "3b2cfb148960d088529579d1d35a661f468ab725b14803527336023f8fd149ae"
+    },
+    {
+      "path": "outputs/live_form_profiles_v1/sample_navy_v1.json",
+      "bytes": 2326,
+      "sha256": "bee93e993e23caced62fcb6467af7db7988873bee42c430693eea05a2d9437d9"
+    },
+    {
+      "path": "outputs/live_form_profiles_v1/sample_navy_v1.npz",
+      "bytes": 186741,
+      "sha256": "f1d8f2478c09b85613b18612d673ea858312d8bc554c5dbec1d921264431a733"
+    },
+    {
+      "path": "outputs/pose/models/b2_final.pkl",
+      "bytes": 2106766,
+      "sha256": "3af0f44d74385475f218d05c35402b4173f3843d3f7642dcd2319165e4f0feb5"
+    },
+    {
+      "path": "outputs/pose/models/frozen/v1-upper.pkl",
+      "bytes": 71616739,
+      "sha256": "f494fd832bc6cad00f01a03257b0fe441125747cc9a9062b10f524b32a75d98d"
+    },
+    {
+      "path": "outputs/pose/models/upper_final_lower.pkl",
+      "bytes": 51876,
+      "sha256": "337c4d1c5d1ea75fdd2e7528aac058982ddb948745c2809384e24c4c7a489923"
+    }
+  ]
+}
