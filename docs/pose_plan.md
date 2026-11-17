@@ -937,6 +937,35 @@ Scorings not chosen, and not eligible: V3-early block 1 all tokens 0.712, block 
 - Part of that drop may come from the PCA and not the weights: A-real changes only its PCA and normal-variation model, and it falls from 0.938 to 0.831 on clean SPL. V3 used the same mix, and the two effects weren't separated. A's 0.938 is inflated (task 10g), and under noise 0.01 the two are close: A-real 0.751, A 0.762.
 - One seed, 3 online shooters, synthetic faults, and unlabelled group pairs whose shooting hand is unconfirmed, as stated in the pre-registration.
 
+## Post-M3 task result: M3 in the V1 upper chain (`pose_03` section 8, `data/pose/m3_chain.json`)
+
+**Result: no evidence that M3 helps.** On the old own development shots, V1 upper's arm-fault AUC is 0.570 on M3's poses and 0.583 on stock
+Accurate's. The difference, M3 minus stock, is -0.012, with a 95% paired CI of -0.034 to +0.008, so its lower bound isn't above 0. Scoring stays
+stock Accurate, then V1 upper, as it would whatever the result. This is development data, not an independent test.
+
+| Frozen scorer, raw distance | Stock Accurate chain | M3 chain | M3 minus stock (95% CI) | Role |
+|---|---|---|---|---|
+| **V1 upper** | 0.583 | 0.570 | -0.012 (-0.034 to +0.008) | **The rule: M3 doesn't help** |
+| A | 0.612 | 0.626 | +0.014 (-0.015 to +0.041) | Reference |
+
+**Shots.**
+- Each pose model made 100 of the 102 labelled shots usable, the same 100, so no shot was dropped from either chain.
+- Enrolment, after B2's outlier flags on the stock chain: 8, 9 and 9 shots for 01 navy, 01 red and 02 red.
+- Later shots scored: 25, 15 and 26 (66 in all).
+
+**Reported, not deciding:**
+- V1 upper per group, stock against M3: 01 navy 0.605 and 0.572, 01 red 0.614 and 0.590, 02 red 0.530 and 0.549.
+- V1 upper per fault: elbow flare 0.570 and 0.565, short follow-through 0.595 and 0.575.
+- A per fault: elbow flare 0.569 and 0.610, short follow-through 0.655 and 0.641.
+- **Reproduction:** the stock chain reproduces the recorded own-footage AUCs exactly, 0.583 for V1 upper and 0.612 for A. The stock windows
+  rebuilt by the path M3's windows take differ from the stored ones by at most 1.2e-7.
+
+**What to keep in mind:**
+- M3's better court poses don't carry over to V1 upper's arm-fault detection on these shots. Why wasn't tested. Task 12c found that M3
+  also shifts the scores.
+- A's small gain on M3 has a CI that includes 0, and A isn't part of the rule.
+- One run on development data with synthetic 2D faults. M3 trained on teacher labels of frames from some of these shots.
+
 ## Task 12c result, M3 (`pose_03` section 8, `data/pose/generality_results.json`, `data/pose/m3_agreement.json`)
 
 **Decision:** M3 qualifies as "Accurate (fine-tuned)" under the primary rule: it passes COCO AP and Outdoor. It fails the secondary rule, so it
