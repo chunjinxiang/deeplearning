@@ -87,8 +87,26 @@ class Jobs:
             (folder / 'cancel').touch()
             process = self.processes.get((kind, key))
             if process and process.poll() is None:
+                # Windows venv launchers may own a second Python process. Stop
+                # the complete job tree, including a model call in that child.
+                import psutil
+                try:
+                    children = psutil.Process(process.pid).children(recursive=True)
+                except psutil.NoSuchProcess:
+                    children = []
+                for child in reversed(children):
+                    try:
+                        child.terminate()
+                    except psutil.NoSuchProcess:
+                        pass
                 process.terminate()
                 process.wait(timeout=10)
+                _, alive = psutil.wait_procs(children, timeout=3)
+                for child in alive:
+                    try:
+                        child.kill()
+                    except psutil.NoSuchProcess:
+                        pass
             return self.store.status(folder, 'cancelled', stage='Cancelled; original upload retained')
 
     def shutdown(self):

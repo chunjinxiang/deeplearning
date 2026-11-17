@@ -209,12 +209,29 @@ class UploadTests(unittest.TestCase):
         self.addCleanup(jobs.shutdown)
         self.assertEqual(read(folder/'manifest.json')['state'],'interrupted')
         self.store.status(folder,'running')
-        process=SimpleNamespace(poll=lambda:None,terminate=lambda:None,wait=lambda timeout:None)
-        with patch.object(process,'terminate') as terminate:
+        process=SimpleNamespace(pid=1234,poll=lambda:None,terminate=lambda:None,wait=lambda timeout:None)
+        with patch.object(process,'terminate') as terminate, patch('psutil.Process',return_value=SimpleNamespace(children=lambda recursive:[])):
             jobs.processes[('runs',folder.name)]=process
             self.assertEqual(jobs.cancel('runs',folder.name)['state'],'cancelled')
             terminate.assert_called_once()
         self.assertTrue((folder/'cancel').exists())
+
+    def test_cancelling_a_running_job_stops_its_child_processes(self):
+        import psutil
+        folder=self.store.create('runs',state='created')
+        jobs=Jobs(self.store)
+        self.addCleanup(jobs.shutdown)
+        child=subprocess.Popen([sys.executable,'-c',
+            'import subprocess,sys,time; p=subprocess.Popen([sys.executable,"-c","import time; time.sleep(60)"]); print(p.pid,flush=True); time.sleep(60)'],
+            stdout=subprocess.PIPE,text=True)
+        descendant=int(child.stdout.readline().strip())
+        jobs.processes[('runs',folder.name)]=child
+        self.store.status(folder,'running')
+        self.addCleanup(lambda:jobs.cancel('runs',folder.name))
+        self.assertEqual(jobs.cancel('runs',folder.name)['state'],'cancelled')
+        child.stdout.close()
+        self.assertIsNotNone(child.poll())
+        self.assertFalse(psutil.pid_exists(descendant))
 
 
 if __name__=='__main__':unittest.main()
