@@ -1,0 +1,18 @@
+{
+  "replayed_frames": 4795,
+  "matched_all_original_frame_views": true,
+  "matched_all_original_stop_results": true,
+  "all_seven_experiments_reproduced_exactly": true,
+  "original_notebook_cells_preserved": 57,
+  "new_cells": [
+    58,
+    59,
+    60
+  ],
+  "frozen_assets_verified": 16,
+  "production_changes": false,
+  "outcome_accuracy_evaluated": false,
+  "reason": "No user-confirmed made/missed labels for this room recording.",
+  "reproduction_script": "scripts/experiments/replay_room_diagnostics.py",
+  "script_sha256": "0a132f2c4e30b74722a9aaad69b6977f3ae7a320e3529b7d89a2a1eb05c1d829"
+}

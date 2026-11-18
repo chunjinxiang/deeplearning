@@ -1,0 +1,1612 @@
+{
+  "sessions": [
+    {
+      "file": "20261118T162153Z-4155a0e7.jsonl",
+      "sha256": "cf34884d1ca47a718e5cb912baad4d56b6c1bb102076784ce5a755e396ccdfb7",
+      "frames": 424,
+      "duration_seconds": 14.839,
+      "processed_fps": 28.505964013747555,
+      "frame_mismatches": 0,
+      "finish_equal": true,
+      "asset_and_source_hash_mismatches": [],
+      "counts": {
+        "made": 0,
+        "missed": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "file": "20261118T162213Z-40d57188.jsonl",
+      "sha256": "9e69e7d142a3c4529d9c1478050e0b5aebee4f10d69d776bf2d339083ee240e7",
+      "frames": 507,
+      "duration_seconds": 16.866,
+      "processed_fps": 30.001185817621252,
+      "frame_mismatches": 0,
+      "finish_equal": true,
+      "asset_and_source_hash_mismatches": [],
+      "counts": {
+        "made": 0,
+        "missed": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "file": "20261118T162258Z-1b5b7ff9.jsonl",
+      "sha256": "d0f4fbf4cdf34716c65a44e1ad0039fa859b0fdb2c18fe61a15a9f8d8a467cab",
+      "frames": 3864,
+      "duration_seconds": 129.904,
+      "processed_fps": 29.737344500554258,
+      "frame_mismatches": 0,
+      "finish_equal": true,
+      "asset_and_source_hash_mismatches": [],
+      "counts": {
+        "made": 2,
+        "missed": 6,
+        "unknown": 2
+      }
+    }
+  ],
+  "occurrences": [
+    {
+      "id": 1,
+      "screen_basket_seconds": 17.7,
+      "log_basket_seconds": 38.7,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    },
+    {
+      "id": 2,
+      "screen_basket_seconds": 23.6,
+      "log_basket_seconds": 44.6,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    },
+    {
+      "id": 3,
+      "screen_basket_seconds": 31.3,
+      "log_basket_seconds": 52.3,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    },
+    {
+      "id": 4,
+      "screen_basket_seconds": 45.6,
+      "log_basket_seconds": 66.6,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    },
+    {
+      "id": 5,
+      "screen_basket_seconds": 51.5,
+      "log_basket_seconds": 72.5,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    },
+    {
+      "id": 6,
+      "screen_basket_seconds": 60.3,
+      "log_basket_seconds": 81.3,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    },
+    {
+      "id": 7,
+      "screen_basket_seconds": 67.8,
+      "log_basket_seconds": 88.8,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    },
+    {
+      "id": 8,
+      "screen_basket_seconds": 74.5,
+      "log_basket_seconds": 95.5,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    },
+    {
+      "id": 9,
+      "screen_basket_seconds": 80.1,
+      "log_basket_seconds": 101.1,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    },
+    {
+      "id": 10,
+      "screen_basket_seconds": 84.2,
+      "log_basket_seconds": 105.2,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    },
+    {
+      "id": 11,
+      "screen_basket_seconds": 93.6,
+      "log_basket_seconds": 114.6,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    },
+    {
+      "id": 12,
+      "screen_basket_seconds": 102.7,
+      "log_basket_seconds": 123.7,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    },
+    {
+      "id": 13,
+      "screen_basket_seconds": 110.3,
+      "log_basket_seconds": 131.3,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    }
+  ],
+  "summary": [
+    {
+      "variant": "baseline",
+      "total_events": 10,
+      "visible_actions_matched": 8,
+      "not_matched": 5,
+      "unmatched_proposals": 2,
+      "recovered_visible_ids": [],
+      "lost_visible_ids": [],
+      "changed_existing_predictions": [],
+      "note": "Occurrence coverage, not made/missed accuracy. No outcome labels used."
+    },
+    {
+      "variant": "static",
+      "total_events": 10,
+      "visible_actions_matched": 8,
+      "not_matched": 5,
+      "unmatched_proposals": 2,
+      "recovered_visible_ids": [],
+      "lost_visible_ids": [],
+      "changed_existing_predictions": [],
+      "note": "Occurrence coverage, not made/missed accuracy. No outcome labels used."
+    },
+    {
+      "variant": "narrow",
+      "total_events": 13,
+      "visible_actions_matched": 11,
+      "not_matched": 2,
+      "unmatched_proposals": 2,
+      "recovered_visible_ids": [
+        4,
+        10,
+        11
+      ],
+      "lost_visible_ids": [],
+      "changed_existing_predictions": [],
+      "note": "Occurrence coverage, not made/missed accuracy. No outcome labels used."
+    },
+    {
+      "variant": "narrow_static",
+      "total_events": 13,
+      "visible_actions_matched": 11,
+      "not_matched": 2,
+      "unmatched_proposals": 2,
+      "recovered_visible_ids": [
+        4,
+        10,
+        11
+      ],
+      "lost_visible_ids": [],
+      "changed_existing_predictions": [],
+      "note": "Occurrence coverage, not made/missed accuracy. No outcome labels used."
+    },
+    {
+      "variant": "confident_hoop",
+      "total_events": 10,
+      "visible_actions_matched": 8,
+      "not_matched": 5,
+      "unmatched_proposals": 2,
+      "recovered_visible_ids": [],
+      "lost_visible_ids": [],
+      "changed_existing_predictions": [],
+      "note": "Occurrence coverage, not made/missed accuracy. No outcome labels used."
+    },
+    {
+      "variant": "larger_stationary_secondary",
+      "total_events": 10,
+      "visible_actions_matched": 8,
+      "not_matched": 5,
+      "unmatched_proposals": 2,
+      "recovered_visible_ids": [],
+      "lost_visible_ids": [],
+      "changed_existing_predictions": [],
+      "note": "Occurrence coverage, not made/missed accuracy. No outcome labels used."
+    },
+    {
+      "variant": "larger_stationary_both",
+      "total_events": 10,
+      "visible_actions_matched": 8,
+      "not_matched": 5,
+      "unmatched_proposals": 2,
+      "recovered_visible_ids": [],
+      "lost_visible_ids": [],
+      "changed_existing_predictions": [],
+      "note": "Occurrence coverage, not made/missed accuracy. No outcome labels used."
+    }
+  ],
+  "assignments": [
+    {
+      "variant": "baseline",
+      "event_id": 1,
+      "visible_attempt": null,
+      "screen_anchor_seconds": 5.067,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "unknown",
+          "reason": "insufficient_ending_context",
+          "observed": 11
+        },
+        "cnn": {
+          "predicted": "unknown",
+          "reason": "insufficient_ending_context",
+          "observed": 11
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "event_id": 3,
+      "visible_attempt": 1,
+      "screen_anchor_seconds": 17.733,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 22
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 22
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "event_id": 5,
+      "visible_attempt": 2,
+      "screen_anchor_seconds": 23.633,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 19
+        },
+        "cnn": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 19
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "event_id": 7,
+      "visible_attempt": 3,
+      "screen_anchor_seconds": 31.133,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 17
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 17
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "event_id": 9,
+      "visible_attempt": 5,
+      "screen_anchor_seconds": 51.5,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 21
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 21
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "event_id": 11,
+      "visible_attempt": 6,
+      "screen_anchor_seconds": 60.367,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 23
+        },
+        "cnn": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 23
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "event_id": 13,
+      "visible_attempt": 7,
+      "screen_anchor_seconds": 67.933,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 18
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 18
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "event_id": 15,
+      "visible_attempt": 8,
+      "screen_anchor_seconds": 74.667,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 23
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 23
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "event_id": 17,
+      "visible_attempt": null,
+      "screen_anchor_seconds": 87.233,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "unknown",
+          "reason": "insufficient_track",
+          "observed": 9
+        },
+        "cnn": {
+          "predicted": "unknown",
+          "reason": "insufficient_track",
+          "observed": 9
+        }
+      }
+    },
+    {
+      "variant": "baseline",
+      "event_id": 19,
+      "visible_attempt": 12,
+      "screen_anchor_seconds": 102.7,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 24
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 24
+        }
+      }
+    },
+    {
+      "variant": "static",
+      "event_id": 1,
+      "visible_attempt": null,
+      "screen_anchor_seconds": 5.067,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "unknown",
+          "reason": "insufficient_ending_context",
+          "observed": 11
+        },
+        "cnn": {
+          "predicted": "unknown",
+          "reason": "insufficient_ending_context",
+          "observed": 11
+        }
+      }
+    },
+    {
+      "variant": "static",
+      "event_id": 3,
+      "visible_attempt": 1,
+      "screen_anchor_seconds": 17.733,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 22
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 22
+        }
+      }
+    },
+    {
+      "variant": "static",
+      "event_id": 5,
+      "visible_attempt": 2,
+      "screen_anchor_seconds": 23.633,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 19
+        },
+        "cnn": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 19
+        }
+      }
+    },
+    {
+      "variant": "static",
+      "event_id": 7,
+      "visible_attempt": 3,
+      "screen_anchor_seconds": 31.133,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 17
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 17
+        }
+      }
+    },
+    {
+      "variant": "static",
+      "event_id": 9,
+      "visible_attempt": 5,
+      "screen_anchor_seconds": 51.5,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 21
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 21
+        }
+      }
+    },
+    {
+      "variant": "static",
+      "event_id": 11,
+      "visible_attempt": 6,
+      "screen_anchor_seconds": 60.367,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 23
+        },
+        "cnn": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 23
+        }
+      }
+    },
+    {
+      "variant": "static",
+      "event_id": 13,
+      "visible_attempt": 7,
+      "screen_anchor_seconds": 67.933,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 18
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 18
+        }
+      }
+    },
+    {
+      "variant": "static",
+      "event_id": 15,
+      "visible_attempt": 8,
+      "screen_anchor_seconds": 74.667,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 23
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 23
+        }
+      }
+    },
+    {
+      "variant": "static",
+      "event_id": 17,
+      "visible_attempt": null,
+      "screen_anchor_seconds": 87.233,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "unknown",
+          "reason": "insufficient_track",
+          "observed": 9
+        },
+        "cnn": {
+          "predicted": "unknown",
+          "reason": "insufficient_track",
+          "observed": 9
+        }
+      }
+    },
+    {
+      "variant": "static",
+      "event_id": 19,
+      "visible_attempt": 12,
+      "screen_anchor_seconds": 102.7,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 24
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 24
+        }
+      }
+    },
+    {
+      "variant": "narrow",
+      "event_id": 1,
+      "visible_attempt": null,
+      "screen_anchor_seconds": 5.067,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "unknown",
+          "reason": "insufficient_ending_context",
+          "observed": 11
+        },
+        "cnn": {
+          "predicted": "unknown",
+          "reason": "insufficient_ending_context",
+          "observed": 11
+        }
+      }
+    },
+    {
+      "variant": "narrow",
+      "event_id": 3,
+      "visible_attempt": 1,
+      "screen_anchor_seconds": 17.733,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 22
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 22
+        }
+      }
+    },
+    {
+      "variant": "narrow",
+      "event_id": 5,
+      "visible_attempt": 2,
+      "screen_anchor_seconds": 23.633,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 19
+        },
+        "cnn": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 19
+        }
+      }
+    },
+    {
+      "variant": "narrow",
+      "event_id": 7,
+      "visible_attempt": 3,
+      "screen_anchor_seconds": 31.133,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 17
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 17
+        }
+      }
+    },
+    {
+      "variant": "narrow",
+      "event_id": 9,
+      "visible_attempt": 4,
+      "screen_anchor_seconds": 45.633,
+      "source": "secondary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 14
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 14
+        }
+      }
+    },
+    {
+      "variant": "narrow",
+      "event_id": 10,
+      "visible_attempt": 5,
+      "screen_anchor_seconds": 51.5,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 21
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 21
+        }
+      }
+    },
+    {
+      "variant": "narrow",
+      "event_id": 12,
+      "visible_attempt": 6,
+      "screen_anchor_seconds": 60.367,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 23
+        },
+        "cnn": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 23
+        }
+      }
+    },
+    {
+      "variant": "narrow",
+      "event_id": 14,
+      "visible_attempt": 7,
+      "screen_anchor_seconds": 67.933,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 18
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 18
+        }
+      }
+    },
+    {
+      "variant": "narrow",
+      "event_id": 16,
+      "visible_attempt": 8,
+      "screen_anchor_seconds": 74.667,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 23
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 23
+        }
+      }
+    },
+    {
+      "variant": "narrow",
+      "event_id": 19,
+      "visible_attempt": null,
+      "screen_anchor_seconds": 87.233,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "unknown",
+          "reason": "insufficient_track",
+          "observed": 9
+        },
+        "cnn": {
+          "predicted": "unknown",
+          "reason": "insufficient_track",
+          "observed": 9
+        }
+      }
+    },
+    {
+      "variant": "narrow",
+      "event_id": 18,
+      "visible_attempt": 10,
+      "screen_anchor_seconds": 84.2,
+      "source": "secondary",
+      "predictions": {
+        "gru": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 16
+        },
+        "cnn": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 16
+        }
+      }
+    },
+    {
+      "variant": "narrow",
+      "event_id": 20,
+      "visible_attempt": 11,
+      "screen_anchor_seconds": 93.467,
+      "source": "secondary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 17
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 17
+        }
+      }
+    },
+    {
+      "variant": "narrow",
+      "event_id": 21,
+      "visible_attempt": 12,
+      "screen_anchor_seconds": 102.7,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 24
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 24
+        }
+      }
+    },
+    {
+      "variant": "narrow_static",
+      "event_id": 1,
+      "visible_attempt": null,
+      "screen_anchor_seconds": 5.067,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "unknown",
+          "reason": "insufficient_ending_context",
+          "observed": 11
+        },
+        "cnn": {
+          "predicted": "unknown",
+          "reason": "insufficient_ending_context",
+          "observed": 11
+        }
+      }
+    },
+    {
+      "variant": "narrow_static",
+      "event_id": 3,
+      "visible_attempt": 1,
+      "screen_anchor_seconds": 17.733,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 22
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 22
+        }
+      }
+    },
+    {
+      "variant": "narrow_static",
+      "event_id": 5,
+      "visible_attempt": 2,
+      "screen_anchor_seconds": 23.633,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 19
+        },
+        "cnn": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 19
+        }
+      }
+    },
+    {
+      "variant": "narrow_static",
+      "event_id": 7,
+      "visible_attempt": 3,
+      "screen_anchor_seconds": 31.133,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 17
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 17
+        }
+      }
+    },
+    {
+      "variant": "narrow_static",
+      "event_id": 9,
+      "visible_attempt": 4,
+      "screen_anchor_seconds": 45.633,
+      "source": "secondary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 14
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 14
+        }
+      }
+    },
+    {
+      "variant": "narrow_static",
+      "event_id": 10,
+      "visible_attempt": 5,
+      "screen_anchor_seconds": 51.5,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 21
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 21
+        }
+      }
+    },
+    {
+      "variant": "narrow_static",
+      "event_id": 12,
+      "visible_attempt": 6,
+      "screen_anchor_seconds": 60.367,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 23
+        },
+        "cnn": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 23
+        }
+      }
+    },
+    {
+      "variant": "narrow_static",
+      "event_id": 14,
+      "visible_attempt": 7,
+      "screen_anchor_seconds": 67.933,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 18
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 18
+        }
+      }
+    },
+    {
+      "variant": "narrow_static",
+      "event_id": 16,
+      "visible_attempt": 8,
+      "screen_anchor_seconds": 74.667,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 23
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 23
+        }
+      }
+    },
+    {
+      "variant": "narrow_static",
+      "event_id": 19,
+      "visible_attempt": null,
+      "screen_anchor_seconds": 87.233,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "unknown",
+          "reason": "insufficient_track",
+          "observed": 9
+        },
+        "cnn": {
+          "predicted": "unknown",
+          "reason": "insufficient_track",
+          "observed": 9
+        }
+      }
+    },
+    {
+      "variant": "narrow_static",
+      "event_id": 18,
+      "visible_attempt": 10,
+      "screen_anchor_seconds": 84.2,
+      "source": "secondary",
+      "predictions": {
+        "gru": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 16
+        },
+        "cnn": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 16
+        }
+      }
+    },
+    {
+      "variant": "narrow_static",
+      "event_id": 20,
+      "visible_attempt": 11,
+      "screen_anchor_seconds": 93.467,
+      "source": "secondary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 17
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 17
+        }
+      }
+    },
+    {
+      "variant": "narrow_static",
+      "event_id": 21,
+      "visible_attempt": 12,
+      "screen_anchor_seconds": 102.7,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 24
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 24
+        }
+      }
+    },
+    {
+      "variant": "confident_hoop",
+      "event_id": 1,
+      "visible_attempt": null,
+      "screen_anchor_seconds": 5.067,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "unknown",
+          "reason": "insufficient_ending_context",
+          "observed": 11
+        },
+        "cnn": {
+          "predicted": "unknown",
+          "reason": "insufficient_ending_context",
+          "observed": 11
+        }
+      }
+    },
+    {
+      "variant": "confident_hoop",
+      "event_id": 3,
+      "visible_attempt": 1,
+      "screen_anchor_seconds": 17.733,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 22
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 22
+        }
+      }
+    },
+    {
+      "variant": "confident_hoop",
+      "event_id": 5,
+      "visible_attempt": 2,
+      "screen_anchor_seconds": 23.633,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 19
+        },
+        "cnn": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 19
+        }
+      }
+    },
+    {
+      "variant": "confident_hoop",
+      "event_id": 7,
+      "visible_attempt": 3,
+      "screen_anchor_seconds": 31.133,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 17
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 17
+        }
+      }
+    },
+    {
+      "variant": "confident_hoop",
+      "event_id": 9,
+      "visible_attempt": 5,
+      "screen_anchor_seconds": 51.5,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 21
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 21
+        }
+      }
+    },
+    {
+      "variant": "confident_hoop",
+      "event_id": 11,
+      "visible_attempt": 6,
+      "screen_anchor_seconds": 60.367,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 23
+        },
+        "cnn": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 23
+        }
+      }
+    },
+    {
+      "variant": "confident_hoop",
+      "event_id": 13,
+      "visible_attempt": 7,
+      "screen_anchor_seconds": 67.933,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 18
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 18
+        }
+      }
+    },
+    {
+      "variant": "confident_hoop",
+      "event_id": 15,
+      "visible_attempt": 8,
+      "screen_anchor_seconds": 74.667,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 23
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 23
+        }
+      }
+    },
+    {
+      "variant": "confident_hoop",
+      "event_id": 17,
+      "visible_attempt": null,
+      "screen_anchor_seconds": 87.233,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "unknown",
+          "reason": "insufficient_track",
+          "observed": 9
+        },
+        "cnn": {
+          "predicted": "unknown",
+          "reason": "insufficient_track",
+          "observed": 9
+        }
+      }
+    },
+    {
+      "variant": "confident_hoop",
+      "event_id": 19,
+      "visible_attempt": 12,
+      "screen_anchor_seconds": 102.7,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 24
+        },
+        "cnn": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 24
+        }
+      }
+    },
+    {
+      "variant": "larger_stationary_secondary",
+      "event_id": 1,
+      "visible_attempt": null,
+      "screen_anchor_seconds": 5.067,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "unknown",
+          "reason": "insufficient_ending_context",
+          "observed": 11
+        }
+      }
+    },
+    {
+      "variant": "larger_stationary_secondary",
+      "event_id": 3,
+      "visible_attempt": 1,
+      "screen_anchor_seconds": 17.733,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 22
+        }
+      }
+    },
+    {
+      "variant": "larger_stationary_secondary",
+      "event_id": 5,
+      "visible_attempt": 2,
+      "screen_anchor_seconds": 23.633,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 19
+        }
+      }
+    },
+    {
+      "variant": "larger_stationary_secondary",
+      "event_id": 7,
+      "visible_attempt": 3,
+      "screen_anchor_seconds": 31.133,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 17
+        }
+      }
+    },
+    {
+      "variant": "larger_stationary_secondary",
+      "event_id": 9,
+      "visible_attempt": 5,
+      "screen_anchor_seconds": 51.5,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 21
+        }
+      }
+    },
+    {
+      "variant": "larger_stationary_secondary",
+      "event_id": 11,
+      "visible_attempt": 6,
+      "screen_anchor_seconds": 60.367,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 23
+        }
+      }
+    },
+    {
+      "variant": "larger_stationary_secondary",
+      "event_id": 13,
+      "visible_attempt": 7,
+      "screen_anchor_seconds": 67.933,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 18
+        }
+      }
+    },
+    {
+      "variant": "larger_stationary_secondary",
+      "event_id": 15,
+      "visible_attempt": 8,
+      "screen_anchor_seconds": 74.667,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 23
+        }
+      }
+    },
+    {
+      "variant": "larger_stationary_secondary",
+      "event_id": 17,
+      "visible_attempt": null,
+      "screen_anchor_seconds": 87.233,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "unknown",
+          "reason": "insufficient_track",
+          "observed": 9
+        }
+      }
+    },
+    {
+      "variant": "larger_stationary_secondary",
+      "event_id": 19,
+      "visible_attempt": 12,
+      "screen_anchor_seconds": 102.7,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 24
+        }
+      }
+    },
+    {
+      "variant": "larger_stationary_both",
+      "event_id": 1,
+      "visible_attempt": null,
+      "screen_anchor_seconds": 5.067,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "unknown",
+          "reason": "insufficient_ending_context",
+          "observed": 11
+        }
+      }
+    },
+    {
+      "variant": "larger_stationary_both",
+      "event_id": 3,
+      "visible_attempt": 1,
+      "screen_anchor_seconds": 17.733,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 22
+        }
+      }
+    },
+    {
+      "variant": "larger_stationary_both",
+      "event_id": 5,
+      "visible_attempt": 2,
+      "screen_anchor_seconds": 23.633,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 19
+        }
+      }
+    },
+    {
+      "variant": "larger_stationary_both",
+      "event_id": 7,
+      "visible_attempt": 3,
+      "screen_anchor_seconds": 31.133,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 14
+        }
+      }
+    },
+    {
+      "variant": "larger_stationary_both",
+      "event_id": 9,
+      "visible_attempt": 5,
+      "screen_anchor_seconds": 51.5,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 21
+        }
+      }
+    },
+    {
+      "variant": "larger_stationary_both",
+      "event_id": 11,
+      "visible_attempt": 6,
+      "screen_anchor_seconds": 60.367,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "made",
+          "reason": "neural_model",
+          "observed": 23
+        }
+      }
+    },
+    {
+      "variant": "larger_stationary_both",
+      "event_id": 13,
+      "visible_attempt": 7,
+      "screen_anchor_seconds": 67.933,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 18
+        }
+      }
+    },
+    {
+      "variant": "larger_stationary_both",
+      "event_id": 15,
+      "visible_attempt": 8,
+      "screen_anchor_seconds": 74.667,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 23
+        }
+      }
+    },
+    {
+      "variant": "larger_stationary_both",
+      "event_id": 17,
+      "visible_attempt": null,
+      "screen_anchor_seconds": 87.233,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "unknown",
+          "reason": "insufficient_track",
+          "observed": 9
+        }
+      }
+    },
+    {
+      "variant": "larger_stationary_both",
+      "event_id": 19,
+      "visible_attempt": 12,
+      "screen_anchor_seconds": 103.067,
+      "source": "primary",
+      "predictions": {
+        "gru": {
+          "predicted": "missed",
+          "reason": "neural_model",
+          "observed": 24
+        }
+      }
+    }
+  ],
+  "evidence": {
+    "screen_seconds": 84,
+    "log_seconds": 105.01,
+    "approximate_log_offset_seconds": 21,
+    "real_ball_detection": {
+      "label": "ball",
+      "confidence": 0.8822784423828125,
+      "xyxy": [
+        804.4990234375,
+        154.2555389404297,
+        839.83984375,
+        189.3606719970703
+      ]
+    },
+    "last_selected_point": [
+      3147,
+      519.0657806396484,
+      527.4440002441406
+    ],
+    "distance_pixels": 467.27798373860196,
+    "allowed_distance_pixels": 90.0,
+    "note": "Real-ball identity visually reviewed in screen frame; original detection confidence and recent trail from matching log row. No new YOLO inference."
+  },
+  "source_video": {
+    "name": "demo2.mov",
+    "sha256": "b2519767fc0402ac77d21559c8b4d34cccdb6634bcebb4e15d839cd3327786c3"
+  },
+  "method": "Approximately +21s log offset, checked using moving ball boxes at screen 84s and 94s; match event anchor within 0.8s of visually reviewed basket interaction. All matches are temporal/manual review, not independently confirmed outcome truth.",
+  "decision": "No production change: narrow recovery is promising for this room but previously added a court false count. Stationary and confidence-only changes did not solve the problem.",
+  "protected_models_changed": false,
+  "production_tracker_changed": false,
+  "later_unknown_quality_gate": {
+    "unique_observed": 9,
+    "observed_before_anchor": 9,
+    "observed_after_anchor": 0,
+    "anchor": 3247
+  }
+}
