@@ -270,3 +270,20 @@ shooting continues. No tracking thresholds or models are changed by enabling it.
 The three experimental room filters were **not installed**: stationary filtering
 showed no improvement and narrowing introduced a false extra court event.
 The comparison and caveats are in the integration evaluation notebook.
+
+
+### Room recovery
+
+The start options accept `room_recovery: true` only together with
+`regions_enabled: true`. Default is false. The UI enables the required region
+setup automatically and locks both choices during a session. Room recovery
+changes only secondary ball association and proposal acceptance. CNN/GRU still
+choose the outcome. End-of-recording candidates bypass the proposal gate so a
+missing ending remains unknown. No global court thresholds were changed.
+
+Evaluation and caveats: the **Room recovery: tracking and proposal evidence**
+section at the end of `notebooks/integration/recorded_pipeline_evaluation.ipynb`.
+To build when local ignored assets are absent, pass the existing verified
+extracted package root to `scripts/build_live_dashboard_bundle.py --asset-source`;
+all frozen hashes are checked and current runtime helpers replace old copies in
+the new ZIP. This does not restore or modify the source asset folder.

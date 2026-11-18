@@ -159,3 +159,25 @@ the server. Closing a browser tab is not a substitute for a clean Stop.
 Checks here can establish portable file integrity and Windows inference behavior.
 They cannot establish Mac MPS performance, physical iPhone capture or mini-hoop
 accuracy. Complete those checks before relying on the live demonstration in class.
+
+
+## Optional room recovery (19 November)
+
+For the miniature hoop, enable **Room / miniature hoop recovery next session**
+before pressing Start. This also enables basket and shooting-area selection.
+Select the actual rim/net and the whole ball flight, including the ending below
+the hoop. Keep court mapping off in a room. Choose CNN or GRU as before.
+The live status reports unsupported proposals rejected; these are not missed shots.
+Stop before changing mode. Leave room recovery **off** for normal court footage.
+
+This option recovered 13/13 visually reviewed attempts with no unmatched proposals
+in one development recording, using its original Mac detector log. The previous
+pipeline recovered 8/13 with two unmatched proposals. These are detection counts,
+not reviewed made/missed accuracy or a new-camera guarantee. At about 10 fps the
+option recovered 10/13; at about 5 fps it recovered none. Rehearse at a stable,
+high received frame rate. Low light, occlusion and new miniature equipment still
+need testing. Stop retains incomplete endings as unknown.
+
+Use `COURTVISION_LIVE_DIAGNOSTICS=1 bash start-dashboard-mac.sh` to record a new
+diagnostic log for comparison. The log records which recovery mode was used.
+The detector and CNN/GRU/pose model files have not been trained or replaced.

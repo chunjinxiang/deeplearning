@@ -81,7 +81,7 @@ function showResults(data) {
   el("status").textContent=data.status;
   el("result").textContent=data.result;
   el("counts").textContent=`Made ${data.counts.made} · Missed ${data.counts.missed} · Unknown ${data.counts.unknown}`;
-  el("pending").textContent = `${data.pending} pending proposals · ${data.closed ? 'Final results' : 'Live results; duplicate entries may be reconciled'}`;
+  el("pending").textContent = `${data.pending} pending proposals${data.room_recovery ? ` · Room recovery: ${data.rejected_proposals} unsupported proposals rejected` : ""} · ${data.closed ? 'Final results' : 'Live results; duplicate entries may be reconciled'}`;
   CourtVisionSession.renderShotList(el("shots"), data, document);
   settings.onResults?.(data);
 }

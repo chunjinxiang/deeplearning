@@ -1,0 +1,12 @@
+{
+  "files": 273,
+  "frozen_assets": 16,
+  "live_api_models": [
+    "gru",
+    "cnn"
+  ],
+  "room_option_pass": true,
+  "sample_range_pass": true,
+  "stop_idempotent": true,
+  "platform": "Windows CPU; Mac/iPhone rehearsal still required"
+}

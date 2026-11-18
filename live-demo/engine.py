@@ -69,7 +69,7 @@ class LiveSession:
     A later primary proposal can replace a secondary proposal without double counting.
     The classifier, original sampler and quality gate are unchanged.
     """
-    def __init__(self, models, width, model_name="gru"):
+    def __init__(self, models, width, model_name="gru", room_recovery=False):
         if model_name not in MODEL_LABELS:
             raise ValueError("Choose gru or cnn before starting a recording.")
         self._model_name = model_name
@@ -77,7 +77,7 @@ class LiveSession:
         self.recovery = RecoverySession(
             models.config, width, self._score, models.sampler,
             seconds_after=models.manifest["seconds_after"],
-            lifecycle=True, secondary=True, wide=False, guard=True)
+            lifecycle=True, secondary=True, wide=False, guard=True, room_recovery=room_recovery)
         self.last_view = None
         self.boxes = []
         self.revision = 0
@@ -132,6 +132,8 @@ class LiveSession:
             suppressed=len(r.suppressed), hoop=hoop, boxes=self.boxes,
             trail=[list(p) for p in r.primary.history if p[0] >= r.last_tick-30],
             recovery_trail=[list(p) for p in r.secondary.history if p[0] >= r.last_tick-30])
+        if r.room_recovery:
+            self.last_view.update(room_recovery=True, rejected_proposals=len(r.rejected))
         return self.last_view
 
     def update_detections(self, detections, seconds):

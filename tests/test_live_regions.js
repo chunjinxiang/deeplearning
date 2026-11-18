@@ -19,3 +19,17 @@ test('Stop waits for an outstanding region confirmation',async()=>{
  await t.begin();const selection=t.selectRegions({});const ending=t.finish();
  assert.equal(stopped,false);complete({pending:false});await selection;assert.equal((await ending).closed,true);assert.equal(stopped,true);
 });
+
+test('room recovery enables required regions, locks during session and resets when regions disabled',()=>{
+ const fs=require('node:fs'),vm=require('node:vm'),elements=new Map();
+ const element=id=>{if(!elements.has(id))elements.set(id,{checked:false,disabled:false,getContext:()=>({})});return elements.get(id);};
+ const scope={document:{getElementById:element,createElement:()=>({getContext:()=>({})})}};
+ vm.runInNewContext(fs.readFileSync(require.resolve('../app/recorded/static/live-regions.js'),'utf8'),scope);
+ const room=element('live-room-recovery'),regions=element('live-regions-enabled');
+ room.checked=true;room.onchange();assert.equal(regions.checked,true);
+ assert.equal(scope.CourtVisionLiveRegions.options().room_recovery,true);
+ scope.CourtVisionLiveRegions.busy(true);assert.equal(room.disabled,true);assert.equal(regions.disabled,true);
+ scope.CourtVisionLiveRegions.busy(false);assert.equal(room.disabled,false);
+ regions.checked=false;regions.onchange();assert.equal(room.checked,false);
+ assert.equal(scope.CourtVisionLiveRegions.options().room_recovery,false);
+});

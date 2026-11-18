@@ -5,6 +5,9 @@
   if(typeof module!=='undefined')module.exports={rectangle,imagePoint};
   if(typeof document==='undefined')return;
   const el=id=>document.getElementById('live-regions-'+id),source=document.getElementById('live-screen');
+  const room=document.getElementById('live-room-recovery');
+  room.onchange=()=>{if(room.checked)el('enabled').checked=true;};
+  el('enabled').onchange=()=>{if(!el('enabled').checked)room.checked=false;};
   const canvas=el('canvas'),ctx=canvas.getContext('2d'),base=document.createElement('canvas');
   let view=null,opening=false,editing=false,first=null,boxes={},stage='basket',sending=false;
   function outline(context,box,color,label){if(!box)return;context.save();context.strokeStyle=context.fillStyle=color;context.lineWidth=3;context.setLineDash([8,5]);context.strokeRect(box[0],box[1],box[2]-box[0],box[3]-box[1]);context.font='bold 16px system-ui';context.fillText(label,box[0]+5,Math.max(18,box[1]-5));context.restore();}
@@ -52,8 +55,8 @@
     else if(view.pending&&view.frame_id>0&&!opening&&!editing)void begin();
   }
   root.CourtVisionLiveRegions={update,
-    options(){return {regions_enabled:el('enabled').checked};},
-    busy(active){el('enabled').disabled=active;},
+    options(){return {regions_enabled:el('enabled').checked,room_recovery:room.checked};},
+    busy(active){el('enabled').disabled=room.disabled=active;},
     reset(data){view=data.regions;opening=editing=sending=false;boxes={};first=null;el('editor').hidden=true;update(view,false);},
     draw(context,data){if(data?.enabled&&!data.pending){outline(context,data.shooting,'#61d5ed','SHOOTING AREA');outline(context,data.basket,'#ffad52','ACTIVE BASKET');}}
   };

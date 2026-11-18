@@ -6,6 +6,8 @@ candidates retain their original inputs and classifier decision.
 """
 from collections import deque
 import copy
+import math
+from courtvision.room_tracking import has_flight_evidence
 import numpy as np
 from courtvision.core import HoopTracker, ShotConfig
 from courtvision.pipeline import AttemptConfig, AttemptDetector
@@ -28,9 +30,11 @@ def duplicate_evidence(a,b):
 
 
 class ProposalStream:
-    def __init__(self,config,width,secondary=False,wide=False):
+    def __init__(self,config,width,secondary=False,wide=False,room_recovery=False):
         cfg=copy.deepcopy(config)
         self.secondary=secondary
+        self.room_recovery=room_recovery
+        self.base_speed=cfg["tracker"]["max_speed"]*width/3840
         self.ball=make_tracker(width,1.,.2)(**dict(cfg['tracker'],max_speed=cfg['tracker']['max_speed']*width/3840))
         self.hoop=HoopTracker(**cfg['hoop'])
         if wide:cfg['shot']['approach_padding']=2.5
@@ -40,6 +44,19 @@ class ProposalStream:
         self.history=deque();self.pending=deque()
 
     def update(self,tick,detections):
+        if self.secondary and self.room_recovery:
+            # Use the selected basket's current detection, or its last box.
+            # The primary association and all learned weights remain unchanged.
+            hoops=[d for d in detections if d.label=='hoop'];h=self.hoop.box
+            if hoops:
+                chosen=max(hoops,key=lambda d:d.confidence) if h is None else min(
+                    hoops,key=lambda d:math.dist(d.center,((h[0]+h[2])/2,(h[1]+h[3])/2)))
+                h=chosen.xyxy
+            if h is not None:
+                w=h[2]-h[0];cx=(h[0]+h[2])/2
+                detections=[d for d in detections if d.label!='ball' or abs(d.center[0]-cx)<=3*w]
+                # Close-up miniature balls can move faster in pixels than court balls.
+                self.ball.max_speed=max(self.base_speed,.5*w)
         hoop=self.hoop.update(tick,detections)
         if self.secondary:
             if hoop is None:filtered=[d for d in detections if d.label!='ball']
@@ -77,9 +94,11 @@ class RecoverySession:
     proposals finish first; this latency is reported explicitly.
     """
     def __init__(self,config,width,score,sampler,seconds_after=1.25,
-                 lifecycle=True,secondary=False,wide=False,guard=False):
+                 lifecycle=True,secondary=False,wide=False,guard=False,room_recovery=False):
+        if type(room_recovery) is not bool:raise ValueError('Invalid room recovery option.')
+        self.room_recovery=room_recovery;self.rejected=[]
         self.primary=ProposalStream(config,width)
-        self.secondary=ProposalStream(config,width,True,wide) if secondary else None
+        self.secondary=ProposalStream(config,width,True,wide,room_recovery) if secondary else None
         self.score=score;self.sampler=sampler;self.seconds_after=seconds_after
         self.lifecycle=lifecycle;self.guard=guard;self.events=[];self.suppressed=[];self.rescue_buffer=[]
         self.last_tick=-1;self.closed=False;self.counter=0
@@ -101,6 +120,11 @@ class RecoverySession:
                     emitted_tick=self.last_tick,**details)
 
     def _accept(self,event):
+        # Never hide an unfinished shot at Stop: preserve its existing unknown result.
+        if self.room_recovery and not event['terminal'] and not has_flight_evidence(event):
+            self.rejected.append(dict(event_id=event['event_id'],anchor_tick=event['anchor_tick'],
+                source=event['source'],reason='no_coherent_flight'))
+            return
         # A secondary track is a proposal backstop, not a replacement for an
         # existing primary shot. Substantial window overlap means it is not novel.
         if self.guard:

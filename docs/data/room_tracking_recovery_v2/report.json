@@ -1,0 +1,1865 @@
+{
+  "results": [
+    {
+      "dataset": "room",
+      "variant": "baseline",
+      "model": "gru",
+      "events": 10,
+      "matched": 8,
+      "extras": 2
+    },
+    {
+      "dataset": "room",
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 10,
+      "matched": 8,
+      "extras": 2
+    },
+    {
+      "dataset": "room",
+      "variant": "narrow_speed",
+      "model": "gru",
+      "events": 16,
+      "matched": 13,
+      "extras": 3
+    },
+    {
+      "dataset": "room",
+      "variant": "narrow_speed",
+      "model": "cnn",
+      "events": 16,
+      "matched": 13,
+      "extras": 3
+    },
+    {
+      "dataset": "room",
+      "variant": "guard_only",
+      "model": "gru",
+      "events": 8,
+      "matched": 8,
+      "extras": 0
+    },
+    {
+      "dataset": "room",
+      "variant": "guard_only",
+      "model": "cnn",
+      "events": 8,
+      "matched": 8,
+      "extras": 0
+    },
+    {
+      "dataset": "room",
+      "variant": "combined",
+      "model": "gru",
+      "events": 13,
+      "matched": 13,
+      "extras": 0
+    },
+    {
+      "dataset": "room",
+      "variant": "combined",
+      "model": "cnn",
+      "events": 13,
+      "matched": 13,
+      "extras": 0
+    },
+    {
+      "dataset": "court21",
+      "variant": "baseline",
+      "model": "gru",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 18
+    },
+    {
+      "dataset": "court21",
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 18
+    },
+    {
+      "dataset": "court21",
+      "variant": "narrow_speed",
+      "model": "gru",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 18
+    },
+    {
+      "dataset": "court21",
+      "variant": "narrow_speed",
+      "model": "cnn",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 18
+    },
+    {
+      "dataset": "court21",
+      "variant": "guard_only",
+      "model": "gru",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 18
+    },
+    {
+      "dataset": "court21",
+      "variant": "guard_only",
+      "model": "cnn",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 18
+    },
+    {
+      "dataset": "court21",
+      "variant": "combined",
+      "model": "gru",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 18
+    },
+    {
+      "dataset": "court21",
+      "variant": "combined",
+      "model": "cnn",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 18
+    },
+    {
+      "dataset": "court44",
+      "variant": "baseline",
+      "model": "gru",
+      "events": 44,
+      "matched": 44,
+      "extras": 0,
+      "correct": 33
+    },
+    {
+      "dataset": "court44",
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 44,
+      "matched": 44,
+      "extras": 0,
+      "correct": 34
+    },
+    {
+      "dataset": "court44",
+      "variant": "narrow_speed",
+      "model": "gru",
+      "events": 45,
+      "matched": 44,
+      "extras": 1,
+      "correct": 33
+    },
+    {
+      "dataset": "court44",
+      "variant": "narrow_speed",
+      "model": "cnn",
+      "events": 45,
+      "matched": 44,
+      "extras": 1,
+      "correct": 34
+    },
+    {
+      "dataset": "court44",
+      "variant": "guard_only",
+      "model": "gru",
+      "events": 44,
+      "matched": 44,
+      "extras": 0,
+      "correct": 33
+    },
+    {
+      "dataset": "court44",
+      "variant": "guard_only",
+      "model": "cnn",
+      "events": 44,
+      "matched": 44,
+      "extras": 0,
+      "correct": 34
+    },
+    {
+      "dataset": "court44",
+      "variant": "combined",
+      "model": "gru",
+      "events": 44,
+      "matched": 44,
+      "extras": 0,
+      "correct": 33
+    },
+    {
+      "dataset": "court44",
+      "variant": "combined",
+      "model": "cnn",
+      "events": 44,
+      "matched": 44,
+      "extras": 0,
+      "correct": 34
+    }
+  ],
+  "first_attempt": [
+    {
+      "dataset": "room",
+      "variant": "baseline",
+      "model": "gru",
+      "events": 10,
+      "matched": 8,
+      "extras": 2
+    },
+    {
+      "dataset": "room",
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 10,
+      "matched": 8,
+      "extras": 2
+    },
+    {
+      "dataset": "room",
+      "variant": "narrow_speed",
+      "model": "gru",
+      "events": 16,
+      "matched": 13,
+      "extras": 3
+    },
+    {
+      "dataset": "room",
+      "variant": "narrow_speed",
+      "model": "cnn",
+      "events": 16,
+      "matched": 13,
+      "extras": 3
+    },
+    {
+      "dataset": "room",
+      "variant": "guard_only",
+      "model": "gru",
+      "events": 8,
+      "matched": 8,
+      "extras": 0
+    },
+    {
+      "dataset": "room",
+      "variant": "guard_only",
+      "model": "cnn",
+      "events": 8,
+      "matched": 8,
+      "extras": 0
+    },
+    {
+      "dataset": "room",
+      "variant": "combined",
+      "model": "gru",
+      "events": 14,
+      "matched": 13,
+      "extras": 1
+    },
+    {
+      "dataset": "room",
+      "variant": "combined",
+      "model": "cnn",
+      "events": 14,
+      "matched": 13,
+      "extras": 1
+    },
+    {
+      "dataset": "court21",
+      "variant": "baseline",
+      "model": "gru",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 18
+    },
+    {
+      "dataset": "court21",
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 18
+    },
+    {
+      "dataset": "court21",
+      "variant": "narrow_speed",
+      "model": "gru",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 18
+    },
+    {
+      "dataset": "court21",
+      "variant": "narrow_speed",
+      "model": "cnn",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 18
+    },
+    {
+      "dataset": "court21",
+      "variant": "guard_only",
+      "model": "gru",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 18
+    },
+    {
+      "dataset": "court21",
+      "variant": "guard_only",
+      "model": "cnn",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 18
+    },
+    {
+      "dataset": "court21",
+      "variant": "combined",
+      "model": "gru",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 18
+    },
+    {
+      "dataset": "court21",
+      "variant": "combined",
+      "model": "cnn",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 18
+    },
+    {
+      "dataset": "court44",
+      "variant": "baseline",
+      "model": "gru",
+      "events": 44,
+      "matched": 44,
+      "extras": 0,
+      "correct": 33
+    },
+    {
+      "dataset": "court44",
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 44,
+      "matched": 44,
+      "extras": 0,
+      "correct": 34
+    },
+    {
+      "dataset": "court44",
+      "variant": "narrow_speed",
+      "model": "gru",
+      "events": 45,
+      "matched": 44,
+      "extras": 1,
+      "correct": 33
+    },
+    {
+      "dataset": "court44",
+      "variant": "narrow_speed",
+      "model": "cnn",
+      "events": 45,
+      "matched": 44,
+      "extras": 1,
+      "correct": 34
+    },
+    {
+      "dataset": "court44",
+      "variant": "guard_only",
+      "model": "gru",
+      "events": 43,
+      "matched": 43,
+      "extras": 0,
+      "correct": 32
+    },
+    {
+      "dataset": "court44",
+      "variant": "guard_only",
+      "model": "cnn",
+      "events": 43,
+      "matched": 43,
+      "extras": 0,
+      "correct": 33
+    },
+    {
+      "dataset": "court44",
+      "variant": "combined",
+      "model": "gru",
+      "events": 44,
+      "matched": 43,
+      "extras": 1,
+      "correct": 32
+    },
+    {
+      "dataset": "court44",
+      "variant": "combined",
+      "model": "cnn",
+      "events": 44,
+      "matched": 43,
+      "extras": 1,
+      "correct": 33
+    }
+  ],
+  "cross_camera": [
+    {
+      "clip": "pair_01_jx",
+      "fps": 30,
+      "variant": "baseline",
+      "model": "gru",
+      "events": 22,
+      "matched": 17,
+      "extras": 5,
+      "correct": 12,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_01_jx",
+      "fps": 30,
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 22,
+      "matched": 17,
+      "extras": 5,
+      "correct": 12,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_01_jx",
+      "fps": 30,
+      "variant": "combined",
+      "model": "gru",
+      "events": 21,
+      "matched": 17,
+      "extras": 4,
+      "correct": 12,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_01_jx",
+      "fps": 30,
+      "variant": "combined",
+      "model": "cnn",
+      "events": 21,
+      "matched": 17,
+      "extras": 4,
+      "correct": 12,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_01_jx",
+      "fps": 10,
+      "variant": "baseline",
+      "model": "gru",
+      "events": 21,
+      "matched": 17,
+      "extras": 4,
+      "correct": 13,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_01_jx",
+      "fps": 10,
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 21,
+      "matched": 17,
+      "extras": 4,
+      "correct": 12,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_01_jx",
+      "fps": 10,
+      "variant": "combined",
+      "model": "gru",
+      "events": 19,
+      "matched": 16,
+      "extras": 3,
+      "correct": 13,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_01_jx",
+      "fps": 10,
+      "variant": "combined",
+      "model": "cnn",
+      "events": 19,
+      "matched": 16,
+      "extras": 3,
+      "correct": 12,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_01_jx",
+      "fps": 5,
+      "variant": "baseline",
+      "model": "gru",
+      "events": 17,
+      "matched": 14,
+      "extras": 3,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_01_jx",
+      "fps": 5,
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 17,
+      "matched": 14,
+      "extras": 3,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_01_jx",
+      "fps": 5,
+      "variant": "combined",
+      "model": "gru",
+      "events": 14,
+      "matched": 12,
+      "extras": 2,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_01_jx",
+      "fps": 5,
+      "variant": "combined",
+      "model": "cnn",
+      "events": 14,
+      "matched": 12,
+      "extras": 2,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_01_jy",
+      "fps": 30,
+      "variant": "baseline",
+      "model": "gru",
+      "events": 22,
+      "matched": 17,
+      "extras": 5,
+      "correct": 15,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_01_jy",
+      "fps": 30,
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 22,
+      "matched": 17,
+      "extras": 5,
+      "correct": 13,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_01_jy",
+      "fps": 30,
+      "variant": "combined",
+      "model": "gru",
+      "events": 22,
+      "matched": 17,
+      "extras": 5,
+      "correct": 15,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_01_jy",
+      "fps": 30,
+      "variant": "combined",
+      "model": "cnn",
+      "events": 22,
+      "matched": 17,
+      "extras": 5,
+      "correct": 13,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_01_jy",
+      "fps": 10,
+      "variant": "baseline",
+      "model": "gru",
+      "events": 22,
+      "matched": 17,
+      "extras": 5,
+      "correct": 14,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_01_jy",
+      "fps": 10,
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 22,
+      "matched": 17,
+      "extras": 5,
+      "correct": 13,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_01_jy",
+      "fps": 10,
+      "variant": "combined",
+      "model": "gru",
+      "events": 22,
+      "matched": 17,
+      "extras": 5,
+      "correct": 14,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_01_jy",
+      "fps": 10,
+      "variant": "combined",
+      "model": "cnn",
+      "events": 22,
+      "matched": 17,
+      "extras": 5,
+      "correct": 13,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_01_jy",
+      "fps": 5,
+      "variant": "baseline",
+      "model": "gru",
+      "events": 11,
+      "matched": 9,
+      "extras": 2,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_01_jy",
+      "fps": 5,
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 11,
+      "matched": 9,
+      "extras": 2,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_01_jy",
+      "fps": 5,
+      "variant": "combined",
+      "model": "gru",
+      "events": 9,
+      "matched": 7,
+      "extras": 2,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_01_jy",
+      "fps": 5,
+      "variant": "combined",
+      "model": "cnn",
+      "events": 9,
+      "matched": 7,
+      "extras": 2,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_02_jx",
+      "fps": 30,
+      "variant": "baseline",
+      "model": "gru",
+      "events": 23,
+      "matched": 23,
+      "extras": 0,
+      "correct": 18,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_02_jx",
+      "fps": 30,
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 23,
+      "matched": 23,
+      "extras": 0,
+      "correct": 18,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_02_jx",
+      "fps": 30,
+      "variant": "combined",
+      "model": "gru",
+      "events": 23,
+      "matched": 23,
+      "extras": 0,
+      "correct": 18,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_02_jx",
+      "fps": 30,
+      "variant": "combined",
+      "model": "cnn",
+      "events": 23,
+      "matched": 23,
+      "extras": 0,
+      "correct": 18,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_02_jx",
+      "fps": 10,
+      "variant": "baseline",
+      "model": "gru",
+      "events": 23,
+      "matched": 23,
+      "extras": 0,
+      "correct": 16,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_02_jx",
+      "fps": 10,
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 23,
+      "matched": 23,
+      "extras": 0,
+      "correct": 17,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_02_jx",
+      "fps": 10,
+      "variant": "combined",
+      "model": "gru",
+      "events": 22,
+      "matched": 22,
+      "extras": 0,
+      "correct": 15,
+      "lost_correct": [
+        "visit20261106_pair02_003"
+      ]
+    },
+    {
+      "clip": "pair_02_jx",
+      "fps": 10,
+      "variant": "combined",
+      "model": "cnn",
+      "events": 22,
+      "matched": 22,
+      "extras": 0,
+      "correct": 16,
+      "lost_correct": [
+        "visit20261106_pair02_003"
+      ]
+    },
+    {
+      "clip": "pair_02_jx",
+      "fps": 5,
+      "variant": "baseline",
+      "model": "gru",
+      "events": 20,
+      "matched": 20,
+      "extras": 0,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_02_jx",
+      "fps": 5,
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 20,
+      "matched": 20,
+      "extras": 0,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_02_jx",
+      "fps": 5,
+      "variant": "combined",
+      "model": "gru",
+      "events": 15,
+      "matched": 15,
+      "extras": 0,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_02_jx",
+      "fps": 5,
+      "variant": "combined",
+      "model": "cnn",
+      "events": 15,
+      "matched": 15,
+      "extras": 0,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_02_jy",
+      "fps": 30,
+      "variant": "baseline",
+      "model": "gru",
+      "events": 23,
+      "matched": 23,
+      "extras": 0,
+      "correct": 19,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_02_jy",
+      "fps": 30,
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 23,
+      "matched": 23,
+      "extras": 0,
+      "correct": 19,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_02_jy",
+      "fps": 30,
+      "variant": "combined",
+      "model": "gru",
+      "events": 23,
+      "matched": 23,
+      "extras": 0,
+      "correct": 19,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_02_jy",
+      "fps": 30,
+      "variant": "combined",
+      "model": "cnn",
+      "events": 23,
+      "matched": 23,
+      "extras": 0,
+      "correct": 19,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_02_jy",
+      "fps": 10,
+      "variant": "baseline",
+      "model": "gru",
+      "events": 22,
+      "matched": 22,
+      "extras": 0,
+      "correct": 16,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_02_jy",
+      "fps": 10,
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 22,
+      "matched": 22,
+      "extras": 0,
+      "correct": 17,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_02_jy",
+      "fps": 10,
+      "variant": "combined",
+      "model": "gru",
+      "events": 20,
+      "matched": 20,
+      "extras": 0,
+      "correct": 14,
+      "lost_correct": [
+        "visit20261106_pair02_006",
+        "visit20261106_pair02_011"
+      ]
+    },
+    {
+      "clip": "pair_02_jy",
+      "fps": 10,
+      "variant": "combined",
+      "model": "cnn",
+      "events": 20,
+      "matched": 20,
+      "extras": 0,
+      "correct": 16,
+      "lost_correct": [
+        "visit20261106_pair02_011"
+      ]
+    },
+    {
+      "clip": "pair_02_jy",
+      "fps": 5,
+      "variant": "baseline",
+      "model": "gru",
+      "events": 15,
+      "matched": 15,
+      "extras": 0,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_02_jy",
+      "fps": 5,
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 15,
+      "matched": 15,
+      "extras": 0,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_02_jy",
+      "fps": 5,
+      "variant": "combined",
+      "model": "gru",
+      "events": 10,
+      "matched": 10,
+      "extras": 0,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_02_jy",
+      "fps": 5,
+      "variant": "combined",
+      "model": "cnn",
+      "events": 10,
+      "matched": 10,
+      "extras": 0,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_03_jx",
+      "fps": 30,
+      "variant": "baseline",
+      "model": "gru",
+      "events": 26,
+      "matched": 25,
+      "extras": 1,
+      "correct": 18,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_03_jx",
+      "fps": 30,
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 26,
+      "matched": 25,
+      "extras": 1,
+      "correct": 19,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_03_jx",
+      "fps": 30,
+      "variant": "combined",
+      "model": "gru",
+      "events": 26,
+      "matched": 25,
+      "extras": 1,
+      "correct": 18,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_03_jx",
+      "fps": 30,
+      "variant": "combined",
+      "model": "cnn",
+      "events": 26,
+      "matched": 25,
+      "extras": 1,
+      "correct": 19,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_03_jx",
+      "fps": 10,
+      "variant": "baseline",
+      "model": "gru",
+      "events": 26,
+      "matched": 25,
+      "extras": 1,
+      "correct": 19,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_03_jx",
+      "fps": 10,
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 26,
+      "matched": 25,
+      "extras": 1,
+      "correct": 19,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_03_jx",
+      "fps": 10,
+      "variant": "combined",
+      "model": "gru",
+      "events": 26,
+      "matched": 25,
+      "extras": 1,
+      "correct": 19,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_03_jx",
+      "fps": 10,
+      "variant": "combined",
+      "model": "cnn",
+      "events": 26,
+      "matched": 25,
+      "extras": 1,
+      "correct": 19,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_03_jx",
+      "fps": 5,
+      "variant": "baseline",
+      "model": "gru",
+      "events": 17,
+      "matched": 16,
+      "extras": 1,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_03_jx",
+      "fps": 5,
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 17,
+      "matched": 16,
+      "extras": 1,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_03_jx",
+      "fps": 5,
+      "variant": "combined",
+      "model": "gru",
+      "events": 8,
+      "matched": 7,
+      "extras": 1,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_03_jx",
+      "fps": 5,
+      "variant": "combined",
+      "model": "cnn",
+      "events": 8,
+      "matched": 7,
+      "extras": 1,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_03_jy",
+      "fps": 30,
+      "variant": "baseline",
+      "model": "gru",
+      "events": 26,
+      "matched": 25,
+      "extras": 1,
+      "correct": 21,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_03_jy",
+      "fps": 30,
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 26,
+      "matched": 25,
+      "extras": 1,
+      "correct": 22,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_03_jy",
+      "fps": 30,
+      "variant": "combined",
+      "model": "gru",
+      "events": 26,
+      "matched": 25,
+      "extras": 1,
+      "correct": 21,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_03_jy",
+      "fps": 30,
+      "variant": "combined",
+      "model": "cnn",
+      "events": 26,
+      "matched": 25,
+      "extras": 1,
+      "correct": 21,
+      "lost_correct": [
+        "visit20261106_pair03_017"
+      ]
+    },
+    {
+      "clip": "pair_03_jy",
+      "fps": 10,
+      "variant": "baseline",
+      "model": "gru",
+      "events": 26,
+      "matched": 25,
+      "extras": 1,
+      "correct": 19,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_03_jy",
+      "fps": 10,
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 26,
+      "matched": 25,
+      "extras": 1,
+      "correct": 16,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_03_jy",
+      "fps": 10,
+      "variant": "combined",
+      "model": "gru",
+      "events": 26,
+      "matched": 25,
+      "extras": 1,
+      "correct": 19,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_03_jy",
+      "fps": 10,
+      "variant": "combined",
+      "model": "cnn",
+      "events": 26,
+      "matched": 25,
+      "extras": 1,
+      "correct": 17,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_03_jy",
+      "fps": 5,
+      "variant": "baseline",
+      "model": "gru",
+      "events": 16,
+      "matched": 15,
+      "extras": 1,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_03_jy",
+      "fps": 5,
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 16,
+      "matched": 15,
+      "extras": 1,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_03_jy",
+      "fps": 5,
+      "variant": "combined",
+      "model": "gru",
+      "events": 13,
+      "matched": 12,
+      "extras": 1,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_03_jy",
+      "fps": 5,
+      "variant": "combined",
+      "model": "cnn",
+      "events": 13,
+      "matched": 12,
+      "extras": 1,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_04_jx",
+      "fps": 30,
+      "variant": "baseline",
+      "model": "gru",
+      "events": 23,
+      "matched": 23,
+      "extras": 0,
+      "correct": 21,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_04_jx",
+      "fps": 30,
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 23,
+      "matched": 23,
+      "extras": 0,
+      "correct": 21,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_04_jx",
+      "fps": 30,
+      "variant": "combined",
+      "model": "gru",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 19,
+      "lost_correct": [
+        "visit20261106_pair04_012",
+        "visit20261106_pair04_020"
+      ]
+    },
+    {
+      "clip": "pair_04_jx",
+      "fps": 30,
+      "variant": "combined",
+      "model": "cnn",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 19,
+      "lost_correct": [
+        "visit20261106_pair04_012",
+        "visit20261106_pair04_020"
+      ]
+    },
+    {
+      "clip": "pair_04_jx",
+      "fps": 10,
+      "variant": "baseline",
+      "model": "gru",
+      "events": 23,
+      "matched": 23,
+      "extras": 0,
+      "correct": 17,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_04_jx",
+      "fps": 10,
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 23,
+      "matched": 23,
+      "extras": 0,
+      "correct": 18,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_04_jx",
+      "fps": 10,
+      "variant": "combined",
+      "model": "gru",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 16,
+      "lost_correct": [
+        "visit20261106_pair04_012"
+      ]
+    },
+    {
+      "clip": "pair_04_jx",
+      "fps": 10,
+      "variant": "combined",
+      "model": "cnn",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 17,
+      "lost_correct": [
+        "visit20261106_pair04_012"
+      ]
+    },
+    {
+      "clip": "pair_04_jx",
+      "fps": 5,
+      "variant": "baseline",
+      "model": "gru",
+      "events": 19,
+      "matched": 19,
+      "extras": 0,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_04_jx",
+      "fps": 5,
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 19,
+      "matched": 19,
+      "extras": 0,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_04_jx",
+      "fps": 5,
+      "variant": "combined",
+      "model": "gru",
+      "events": 17,
+      "matched": 17,
+      "extras": 0,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_04_jx",
+      "fps": 5,
+      "variant": "combined",
+      "model": "cnn",
+      "events": 17,
+      "matched": 17,
+      "extras": 0,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_04_jy",
+      "fps": 30,
+      "variant": "baseline",
+      "model": "gru",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 19,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_04_jy",
+      "fps": 30,
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 17,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_04_jy",
+      "fps": 30,
+      "variant": "combined",
+      "model": "gru",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 19,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_04_jy",
+      "fps": 30,
+      "variant": "combined",
+      "model": "cnn",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 17,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_04_jy",
+      "fps": 10,
+      "variant": "baseline",
+      "model": "gru",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 16,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_04_jy",
+      "fps": 10,
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 14,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_04_jy",
+      "fps": 10,
+      "variant": "combined",
+      "model": "gru",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 16,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_04_jy",
+      "fps": 10,
+      "variant": "combined",
+      "model": "cnn",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 14,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_04_jy",
+      "fps": 5,
+      "variant": "baseline",
+      "model": "gru",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_04_jy",
+      "fps": 5,
+      "variant": "baseline",
+      "model": "cnn",
+      "events": 21,
+      "matched": 21,
+      "extras": 0,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_04_jy",
+      "fps": 5,
+      "variant": "combined",
+      "model": "gru",
+      "events": 17,
+      "matched": 17,
+      "extras": 0,
+      "correct": 0,
+      "lost_correct": []
+    },
+    {
+      "clip": "pair_04_jy",
+      "fps": 5,
+      "variant": "combined",
+      "model": "cnn",
+      "events": 17,
+      "matched": 17,
+      "extras": 0,
+      "correct": 0,
+      "lost_correct": []
+    }
+  ],
+  "verification": {
+    "frozen_files_checked": 16,
+    "frozen_sha256": {
+      "live-demo/assets/best_custom_v2.pt": "fba790611f7059e0fe047efe73d37fe7e1f658c9e866c0d96aba47f1440e8e2f",
+      "live-demo/assets/cnn/1d_cnn_seed_17.pt": "2a0b1c0feec61da401bd7235f36459896b61120728d3e8ab444b911cdf341391",
+      "live-demo/assets/cnn/1d_cnn_seed_29.pt": "d23ff79a056ecc5fe01a4ed1d19f5213ac69e61391ad29d9dbe7fa5c5fd4a42e",
+      "live-demo/assets/cnn/1d_cnn_seed_43.pt": "3d981b9647f9daea3426f7dd4d5962f641828ef73d89f3c9965366ea5f8248ad",
+      "live-demo/assets/cnn/frozen_manifest.json": "a3ac8ba90d305bb1bef3732560b9b340724c3bb308abd06f27df4221854e35c4",
+      "live-demo/assets/combined/combined_seed_17.pt": "d1236b174549a565e925c4742ef1ab00862285c7bedb1e833dd20add602874ce",
+      "live-demo/assets/combined/combined_seed_29.pt": "9a5cfb23748dcc6e7ba08cb7f2413d17d1d22481c51ac92a3000a5772bcfa883",
+      "live-demo/assets/combined/combined_seed_43.pt": "d9eccf491e209be85bdcc98d800d18752dc12fa266d0afd8bbb5fb4a5202c67f",
+      "live-demo/assets/combined/frozen_manifest.json": "07ae187bb6f56d605ddccdd7503400b31a1dd8a9f3990687c4a5e2fd1df767b7",
+      "live-demo/assets/combined/sampling.py": "dd083b921326d19ea69b3ef6d803d569763a9b1daacd8353502f109018f28dc2",
+      "outputs/pose/models/frozen/v1-upper.pkl": "f494fd832bc6cad00f01a03257b0fe441125747cc9a9062b10f524b32a75d98d",
+      "outputs/pose/models/b2_final.pkl": "3af0f44d74385475f218d05c35402b4173f3843d3f7642dcd2319165e4f0feb5",
+      "outputs/pose/models/upper_final_lower.pkl": "337c4d1c5d1ea75fdd2e7528aac058982ddb948745c2809384e24c4c7a489923",
+      "data/pose/score_calibration_v1-upper.json": "31189dcf7393fdfd952a97a7ff2bc077454446b013629d167f557935f9cdc5f2",
+      "data/pose/frozen_models.json": "6db0019aca2c9ee7aa0afccd62958c2e3dcbc9b56dea761a73761e4124ebfc0b",
+      ".cache/models/yolo11m-pose.pt": "29b17eaf3a3117cbea906090dbedf9159f7c6a49db58ec8b99ed2dfde1cf6eb2"
+    },
+    "events.json_exact_cases": 12,
+    "cross_events.json_exact_cases": 48,
+    "baseline_fingerprints": {
+      "room::baseline": "b90e2aa22adb1d635081ecc9b6a0c6b53d6ee73c62d9d1c05b26249bd5f8f8ed",
+      "court21::baseline": "a63f96dd57d521be4b812f205f20ec6e795fa7a57b49949432e9d652d96379a6",
+      "court44::baseline": "eb747ccfc692ea6120ffe26e7af08ae1a23f803180a2f7b73b7c94e500eeaec1",
+      "pair_01_jx::30::baseline": "e4897e70d889aea38a9250e4f3d29d4085ad1f903a896c1ecd4c07761a00ea03",
+      "pair_01_jx::10::baseline": "14586a3ff14324843310846ff2321b7e81fca15556b49b27aa1e0688822dd0ec",
+      "pair_01_jx::5::baseline": "1076fd4388ae12a013fdaf4343408f7b099ce1759202e3c7b29e6a17d81677fc",
+      "pair_01_jy::30::baseline": "85e5fac014ce77983d9ea892e35c56f4d34878cac21892f7682a057587510489",
+      "pair_01_jy::10::baseline": "7c4e5cc3da1b7cf6e927444561317870bdb475c824051989c520809778a048a5",
+      "pair_01_jy::5::baseline": "c44dc8fa8415248f4b976ef1f749604e4b30ef3521a8a848b57a44360976ed21",
+      "pair_02_jx::30::baseline": "13fb246f1a2138583673c9b9d7ac54eaa4b3d45f06df87db9045fef9e30f8129",
+      "pair_02_jx::10::baseline": "2b1212667e1c5f9a810fb7bf3c6ed024ac83d5ecb96c0a32fcd9857cd5788a36",
+      "pair_02_jx::5::baseline": "e60725e77e5c0ad8e4a24b1a7e2497df064ded8f88b038158716bdcf598dfdbd",
+      "pair_02_jy::30::baseline": "22d1ab89fbe4f1e3d21107d02405b615652cb04d0638aecf100a620c086990d6",
+      "pair_02_jy::10::baseline": "bfa2b1aeb784e1e407e6a18e7704edaa4d98539469abf8b0140fdb52dfb74c85",
+      "pair_02_jy::5::baseline": "17b63c83fcc5e20611a1d79a7d766a5405f847d0b7f4b49ac044f8484a0fdfae",
+      "pair_03_jx::30::baseline": "2f3a5777b4206d57fd074e48c42435dd3509250001450b292fd5e0787e1673b9",
+      "pair_03_jx::10::baseline": "2cbe9f60a41a9e4e688bfce3406998253328629151a2c080b25bd073daf9709a",
+      "pair_03_jx::5::baseline": "682801e7fa654f6e53814805d7a17884a923fba2cb5ab05fc1f526ffc5a04c20",
+      "pair_03_jy::30::baseline": "ae090c3a2a9715876355a82ce7393c0e72a89ea973742d40bef67ba6e50f582c",
+      "pair_03_jy::10::baseline": "436b69d3826d77208fe6781ede589205aa967a262de7d4d62acecd7697505ca1",
+      "pair_03_jy::5::baseline": "6f4d2d034947292bdb19facab8e7136ae0c0756fcf0fd2c7896b2044d3faaccf",
+      "pair_04_jx::30::baseline": "a2d1887628a17a1b05be2c57dd25b85f9795d70bff2c58c554da314a66de71ee",
+      "pair_04_jx::10::baseline": "0d582e51fd1d57355ea7d635c14eff65c9e2e8155b254fcc5ef0cdcaf3513c58",
+      "pair_04_jx::5::baseline": "7cfe97f5dbf54fc77d6e83bef3e5f800c4cccc50f64fd8aa508db69c2fa688e3",
+      "pair_04_jy::30::baseline": "7a6e4c93ad78c2acdffcd993e52c260ade18325cc0e4f190708b7f80c0f00180",
+      "pair_04_jy::10::baseline": "5ae41af67dfe831212170bbbc55d0e0eef1b06784ffbb4d59cd310df0f4e7c3a",
+      "pair_04_jy::5::baseline": "d6d44768fb22bec77663ffd6937c1b2e8b18a499526647f324cb25a80102b2d2"
+    },
+    "log_replay": [
+      {
+        "file": "20261118T162153Z-4155a0e7.jsonl",
+        "frames": 424,
+        "all_views_equal": true,
+        "finish_equal": true
+      },
+      {
+        "file": "20261118T162213Z-40d57188.jsonl",
+        "frames": 507,
+        "all_views_equal": true,
+        "finish_equal": true
+      },
+      {
+        "file": "20261118T162258Z-1b5b7ff9.jsonl",
+        "frames": 3864,
+        "all_views_equal": true,
+        "finish_equal": true
+      }
+    ],
+    "room_sparse": [
+      {
+        "target_fps": 30,
+        "observed_fps": 29.75,
+        "room_recovery": false,
+        "matched": 8,
+        "extras": 2,
+        "made": 2,
+        "missed": 6,
+        "unknown": 2
+      },
+      {
+        "target_fps": 30,
+        "observed_fps": 29.75,
+        "room_recovery": true,
+        "matched": 13,
+        "extras": 0,
+        "made": 5,
+        "missed": 8,
+        "unknown": 0
+      },
+      {
+        "target_fps": 10,
+        "observed_fps": 9.81,
+        "room_recovery": false,
+        "matched": 5,
+        "extras": 0,
+        "made": 0,
+        "missed": 5,
+        "unknown": 0
+      },
+      {
+        "target_fps": 10,
+        "observed_fps": 9.81,
+        "room_recovery": true,
+        "matched": 10,
+        "extras": 0,
+        "made": 2,
+        "missed": 8,
+        "unknown": 0
+      },
+      {
+        "target_fps": 5,
+        "observed_fps": 4.83,
+        "room_recovery": false,
+        "matched": 1,
+        "extras": 1,
+        "made": 0,
+        "missed": 0,
+        "unknown": 2
+      },
+      {
+        "target_fps": 5,
+        "observed_fps": 4.83,
+        "room_recovery": true,
+        "matched": 0,
+        "extras": 0,
+        "made": 0,
+        "missed": 0,
+        "unknown": 0
+      }
+    ],
+    "cutoffs": [
+      {
+        "occurrence": 1,
+        "seconds": 38.800000000000004,
+        "pending_before_stop": 2,
+        "terminal_matches": 1,
+        "ending_unknown": 1
+      },
+      {
+        "occurrence": 2,
+        "seconds": 44.7,
+        "pending_before_stop": 2,
+        "terminal_matches": 1,
+        "ending_unknown": 1
+      },
+      {
+        "occurrence": 3,
+        "seconds": 52.4,
+        "pending_before_stop": 2,
+        "terminal_matches": 1,
+        "ending_unknown": 1
+      },
+      {
+        "occurrence": 4,
+        "seconds": 66.69999999999999,
+        "pending_before_stop": 1,
+        "terminal_matches": 1,
+        "ending_unknown": 1
+      },
+      {
+        "occurrence": 5,
+        "seconds": 72.6,
+        "pending_before_stop": 2,
+        "terminal_matches": 1,
+        "ending_unknown": 1
+      },
+      {
+        "occurrence": 6,
+        "seconds": 81.39999999999999,
+        "pending_before_stop": 3,
+        "terminal_matches": 1,
+        "ending_unknown": 1
+      },
+      {
+        "occurrence": 7,
+        "seconds": 88.89999999999999,
+        "pending_before_stop": 2,
+        "terminal_matches": 1,
+        "ending_unknown": 1
+      },
+      {
+        "occurrence": 8,
+        "seconds": 95.6,
+        "pending_before_stop": 2,
+        "terminal_matches": 1,
+        "ending_unknown": 1
+      },
+      {
+        "occurrence": 9,
+        "seconds": 101.19999999999999,
+        "pending_before_stop": 2,
+        "terminal_matches": 1,
+        "ending_unknown": 1
+      },
+      {
+        "occurrence": 10,
+        "seconds": 105.3,
+        "pending_before_stop": 2,
+        "terminal_matches": 1,
+        "ending_unknown": 1
+      },
+      {
+        "occurrence": 11,
+        "seconds": 114.69999999999999,
+        "pending_before_stop": 1,
+        "terminal_matches": 1,
+        "ending_unknown": 1
+      },
+      {
+        "occurrence": 12,
+        "seconds": 123.8,
+        "pending_before_stop": 2,
+        "terminal_matches": 1,
+        "ending_unknown": 1
+      },
+      {
+        "occurrence": 13,
+        "seconds": 131.4,
+        "pending_before_stop": 1,
+        "terminal_matches": 1,
+        "ending_unknown": 1
+      }
+    ],
+    "unit_tests": {
+      "tests": 70,
+      "failures": 0,
+      "errors": 0,
+      "successful": true,
+      "fixture_assets": "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\outputs\\mini_room_tracking_v1\\package_check\\CourtVision-dashboard"
+    },
+    "javascript_tests": {
+      "passed": 16,
+      "failed": 0
+    }
+  },
+  "occurrences": [
+    {
+      "id": 1,
+      "screen_basket_seconds": 17.7,
+      "log_basket_seconds": 38.7,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    },
+    {
+      "id": 2,
+      "screen_basket_seconds": 23.6,
+      "log_basket_seconds": 44.6,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    },
+    {
+      "id": 3,
+      "screen_basket_seconds": 31.3,
+      "log_basket_seconds": 52.3,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    },
+    {
+      "id": 4,
+      "screen_basket_seconds": 45.6,
+      "log_basket_seconds": 66.6,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    },
+    {
+      "id": 5,
+      "screen_basket_seconds": 51.5,
+      "log_basket_seconds": 72.5,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    },
+    {
+      "id": 6,
+      "screen_basket_seconds": 60.3,
+      "log_basket_seconds": 81.3,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    },
+    {
+      "id": 7,
+      "screen_basket_seconds": 67.8,
+      "log_basket_seconds": 88.8,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    },
+    {
+      "id": 8,
+      "screen_basket_seconds": 74.5,
+      "log_basket_seconds": 95.5,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    },
+    {
+      "id": 9,
+      "screen_basket_seconds": 80.1,
+      "log_basket_seconds": 101.1,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    },
+    {
+      "id": 10,
+      "screen_basket_seconds": 84.2,
+      "log_basket_seconds": 105.2,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    },
+    {
+      "id": 11,
+      "screen_basket_seconds": 93.6,
+      "log_basket_seconds": 114.6,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    },
+    {
+      "id": 12,
+      "screen_basket_seconds": 102.7,
+      "log_basket_seconds": 123.7,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    },
+    {
+      "id": 13,
+      "screen_basket_seconds": 110.3,
+      "log_basket_seconds": 131.3,
+      "outcome": null,
+      "review": "Assistant visual occurrence review; outcome not verified by user"
+    }
+  ],
+  "source_video": {
+    "name": "demo2.mov",
+    "sha256": "b2519767fc0402ac77d21559c8b4d34cccdb6634bcebb4e15d839cd3327786c3"
+  },
+  "input_sha256": {
+    "C:\\Users\\zisty\\Downloads\\20261118T162258Z-1b5b7ff9.jsonl": "d0f4fbf4cdf34716c65a44e1ad0039fa859b0fdb2c18fe61a15a9f8d8a467cab",
+    "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\outputs\\upload_long_clip_v1\\detections.jsonl": "eb44fbb01b4ca96be630d3d5e8a9dabdafcdfb64848f829de49c881fef199a33",
+    "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\outputs\\live_development_replay_v1\\detections.jsonl": "543331418417370512dd5a5c6a39caf6d9f1d172da80e1e9463951c4285b306b",
+    "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\outputs\\new_visit_live_cnn_gru_v1\\pair_01_jx\\detections.jsonl": "eee0e2c83d4707a7d1aa80308c5dc21963e2055bc41224ee1c2d5f65e40954ad",
+    "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\outputs\\new_visit_live_cnn_gru_v1\\pair_01_jy\\detections.jsonl": "d556139625ed9f689c36958e554e4a5da050f494ae6d5f2983e51f47e19d26ea",
+    "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\outputs\\new_visit_live_cnn_gru_v1\\pair_02_jx\\detections.jsonl": "807cfc98fed5ebaf3d7476f76df848d4f9ef815e8ec42b11377ecbd700478b20",
+    "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\outputs\\new_visit_live_cnn_gru_v1\\pair_02_jy\\detections.jsonl": "184468b0a48b87b9e62d156d99717f4ece6feb4d23f5097fa714dfd687c5a7c8",
+    "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\outputs\\new_visit_live_cnn_gru_v1\\pair_03_jx\\detections.jsonl": "533789e8b2851e6e289b33cf4a77374ead0951d3d1deefd8a0230be79a99f5dd",
+    "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\outputs\\new_visit_live_cnn_gru_v1\\pair_03_jy\\detections.jsonl": "5d2c2b0a1d1b54436689a15cf635274f261156f6bf2a6a39c53929a73fe7f058",
+    "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\outputs\\new_visit_live_cnn_gru_v1\\pair_04_jx\\detections.jsonl": "bba371640cd8977c380a56154d5a616f0add6adb5b8927bcdb3cd453b47dc700",
+    "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\outputs\\new_visit_live_cnn_gru_v1\\pair_04_jy\\detections.jsonl": "05f3f2bd44c22ffa8bdc99f2bdd7fb6470b08746a8266d37e156b667e702f0ac",
+    "data/practice_mlp_test_v1/shot_ground_truth_assistant_v1.csv": "ce3d042c09201b0b5282d793957a7aa7ae84dd347d8bc16e5271ea06066dc621",
+    "data/independent_test/shot_ground_truth_v2.csv": "c9bf647f71442137bccd0995c4795fff516e057985438a24ce17e209fc144875",
+    "data/new_visit_20261106/shot_views_pair01_v2.csv": "1d833cd8253165ab46d9c5690c17326b5190e46fc0778709760dc345e717cf05",
+    "data/new_visit_20261106/shot_views_pair02_v1.csv": "913054596daa2e0b71ac2929188fc3c5af3ddaaf651e9b6ffeade4776b3dfd3e",
+    "data/new_visit_20261106/shot_views_pair03_v1.csv": "f09b1b81a3a1b2f1d682359ebd1c1da42046f60cc64bec39030d2b1074014fb5",
+    "data/new_visit_20261106/shot_views_pair04_v1.csv": "4905b02d8e21f8edc654ae2f39490963830033f40359898212e54a363ab60743"
+  },
+  "protocol": {
+    "room_matching": "One-to-one nearest basket interaction within 0.8 s; screen/log offset +21 s, approximately 0.1 s uncertainty.",
+    "room_labels": "13 assistant-reviewed occurrences only; made/missed outcomes not user-confirmed.",
+    "evaluation": "Development replay of original logged detector outputs; no rerunning detector on screen recording.",
+    "court_matching": "Existing outcome-blind maximum-cardinality positive interval overlap; same reviewed labels.",
+    "sparse": "Drop observations by round(seconds*30) modulo 3 or 6; do not interpolate new measured points.",
+    "deployment": "Room recovery opt-in only. Default court mode retains baseline outputs. No training or model-weight changes.",
+    "limitations": "Single room used to develop thresholds. JX/JY views share physical shots and are not independent samples. Terminal proposals bypass rejection to preserve cutoffs. New-camera rehearsal required."
+  },
+  "room_prediction_changes_on_original_matched_attempts": []
+}

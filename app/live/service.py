@@ -32,6 +32,7 @@ class DashboardLiveService:
         self.models = self.session_factory = None
         self.token = self.session = self.shape = self.final = None
         self.model_name = 'gru'
+        self.room_recovery = False
         self.closed = True
         self.pose_loader = pose_loader or FrozenPoseDetector
         self.pose_detector = None
@@ -65,6 +66,9 @@ class DashboardLiveService:
         enabled=options.get('enabled',False);profile=references=None
         region_enabled=options.get('regions_enabled',False)
         if type(region_enabled) is not bool:raise LiveError(400,'Invalid shooting region option.')
+        room_recovery=options.get('room_recovery',False)
+        if type(room_recovery) is not bool:raise LiveError(400,'Invalid room recovery option.')
+        if room_recovery and not region_enabled:raise LiveError(400,'Select the active basket and shooting area for room recovery.')
         court_enabled=options.get('court_enabled',False)
         if type(court_enabled) is not bool:raise LiveError(400,'Invalid court mapping option.')
         name=options.get('name','Selected player');hand=options.get('hand','right');source=options.get('source','camera')
@@ -117,15 +121,20 @@ class DashboardLiveService:
             self.court=LiveCourt(court_enabled)
             self.court_association=LiveFormFeedback(enabled=court_enabled and not enabled,hand=hand if enabled else options.get('court_hand','right'))
             self.model_name = model_name
+            self.room_recovery = room_recovery
             self.session = self.shape = self.final = None
             if self.diagnostics is not None:
                 self.diagnostics.close()
             self.diagnostics = None
             if os.environ.get('COURTVISION_LIVE_DIAGNOSTICS') == '1':
                 self.diagnostics = LiveDiagnostics(ROOT/'outputs/live_diagnostics', ROOT,
-                    model_name, self.device, self.models.config)
+                    model_name, self.device, self.models.config, room_recovery=self.room_recovery)
             self.closed = False
             return dict(token=self.token,device=self.device,model=model_name,model_label=MODEL_LABELS[model_name],pose=self.pose.snapshot(),feedback=self.feedback.snapshot([]),court=self.court.snapshot([],[]),regions=self.regions.snapshot())
+
+    def _new_session(self, width):
+        options={'room_recovery':True} if self.room_recovery else {}
+        return self.session_factory(self.models,width,self.model_name,**options)
 
     def _authenticate(self, token):
         if not token or token != self.token:
@@ -146,7 +155,7 @@ class DashboardLiveService:
                 if image is None or max(image.shape[:2]) > 1920:
                     raise ValueError('Could not decode camera frame.')
                 if self.session is None:
-                    self.session = self.session_factory(self.models,image.shape[1],self.model_name)
+                    self.session = self._new_session(image.shape[1])
                     self.shape = image.shape
                 if image.shape != self.shape:
                     raise ValueError('Camera orientation changed. Stop and restart.')
@@ -227,7 +236,7 @@ class DashboardLiveService:
         with self.lock:
             self._authenticate(token)
             if not self.closed:
-                session = self.session or self.session_factory(self.models,1280,self.model_name)
+                session = self.session or self._new_session(1280)
                 view=session.finish()
                 if self.diagnostics is not None:
                     self.diagnostics.finish(view)
