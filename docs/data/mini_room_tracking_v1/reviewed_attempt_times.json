@@ -1,0 +1,125 @@
+{
+  "scope": "Assistant-reviewed visible shot occurrence intervals only; outcomes not annotated; screen timestamps approximate.",
+  "labels": [
+    {
+      "id": "1",
+      "start_seconds": 5.2,
+      "end_seconds": 8,
+      "outcome": "unknown"
+    },
+    {
+      "id": "2",
+      "start_seconds": 16.2,
+      "end_seconds": 19,
+      "outcome": "unknown"
+    },
+    {
+      "id": "3",
+      "start_seconds": 25.2,
+      "end_seconds": 28,
+      "outcome": "unknown"
+    },
+    {
+      "id": "4",
+      "start_seconds": 36.2,
+      "end_seconds": 39,
+      "outcome": "unknown"
+    },
+    {
+      "id": "5",
+      "start_seconds": 43.7,
+      "end_seconds": 46.5,
+      "outcome": "unknown"
+    },
+    {
+      "id": "6",
+      "start_seconds": 49.7,
+      "end_seconds": 52.5,
+      "outcome": "unknown"
+    },
+    {
+      "id": "7",
+      "start_seconds": 58.2,
+      "end_seconds": 61,
+      "outcome": "unknown"
+    },
+    {
+      "id": "8",
+      "start_seconds": 66.2,
+      "end_seconds": 69,
+      "outcome": "unknown"
+    },
+    {
+      "id": "9",
+      "start_seconds": 74.60000000000001,
+      "end_seconds": 77.4,
+      "outcome": "unknown"
+    },
+    {
+      "id": "10",
+      "start_seconds": 87.7,
+      "end_seconds": 90.5,
+      "outcome": "unknown"
+    },
+    {
+      "id": "11",
+      "start_seconds": 99.5,
+      "end_seconds": 102.3,
+      "outcome": "unknown"
+    },
+    {
+      "id": "12",
+      "start_seconds": 111.7,
+      "end_seconds": 114.5,
+      "outcome": "unknown"
+    },
+    {
+      "id": "13",
+      "start_seconds": 124.7,
+      "end_seconds": 127.5,
+      "outcome": "unknown"
+    },
+    {
+      "id": "14",
+      "start_seconds": 135.79999999999998,
+      "end_seconds": 138.6,
+      "outcome": "unknown"
+    },
+    {
+      "id": "15",
+      "start_seconds": 144.2,
+      "end_seconds": 147,
+      "outcome": "unknown"
+    },
+    {
+      "id": "16",
+      "start_seconds": 151.0,
+      "end_seconds": 153.8,
+      "outcome": "unknown"
+    },
+    {
+      "id": "17",
+      "start_seconds": 157.79999999999998,
+      "end_seconds": 160.6,
+      "outcome": "unknown"
+    },
+    {
+      "id": "18",
+      "start_seconds": 164.79999999999998,
+      "end_seconds": 167.6,
+      "outcome": "unknown"
+    },
+    {
+      "id": "19",
+      "start_seconds": 173.0,
+      "end_seconds": 175.8,
+      "outcome": "unknown"
+    },
+    {
+      "id": "20",
+      "start_seconds": 178.7,
+      "end_seconds": 181.5,
+      "outcome": "unknown"
+    }
+  ]
+}

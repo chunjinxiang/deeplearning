@@ -1,0 +1,161 @@
+# CourtVision Mac rehearsal - 18 November 2026
+
+The package contains live camera analysis and video uploads, CNN/GRU selection,
+active basket/shooting-area controls, optional skeleton/form feedback and optional
+court mapping. The latest ending-window fix is included. Model weights are unchanged.
+This is a new folder; do not extract over an older installation or copy its .venv.
+Keep the old folder if it has your saved reference profiles or uploaded results.
+
+## 1. Install and check before class
+
+Extract the ZIP. Open Terminal in the extracted `CourtVision-dashboard` folder:
+
+```bash
+cd ~/Downloads/CourtVision-dashboard
+bash start-dashboard-mac.sh
+```
+
+Adjust the path if you extracted elsewhere. Use native Apple Silicon Python 3.12
+or 3.13. The launcher checks package hashes and installs the live AND upload
+dependencies on first launch, so internet is needed then. It does not download or
+train models. Open http://127.0.0.1:8766/?mode=live in the Mac browser.
+If MPS errors occur, stop with Ctrl+C and try:
+
+```bash
+bash start-dashboard-mac.sh --device cpu
+```
+
+CPU is a troubleshooting fallback, not a guarantee of live speed. A standalone
+read-only integrity check is available after setup:
+
+```bash
+.venv/bin/python tools/check_dashboard_package.py
+```
+
+Try Live camera > Play practice sample with GRU, then Stop and repeat with CNN.
+The reviewed sample is from recording 02: its first three labels are missed,
+missed, missed, with the third action incomplete at the recording boundary. The
+third may remain unknown; do not count an unknown as a correct classification.
+The source and matching labels are documented in
+`data/shooting_workflow_smoke_v1/source_lineage_v1.json` and
+`docs/upload_validation/source_label_correction.md`.
+
+For pose-panel testing, enable form feedback and choose the provisional practice
+sample navy profile, then select the navy player. That profile is ONLY for the
+sample. It is not your teammate's reference and does not prove miniature-hoop accuracy.
+
+Upload video can analyse a new MP4/MOV and reopen its results across all three
+pages. The full project's historical Recorded review caches are not included;
+an unavailable Recorded review message in this portable folder is expected.
+Use Upload video or Live camera instead. Court locations need real visible court
+markings and valid contact evidence; an indoor room should not display a fabricated map.
+
+## 2. Connect the iPhone
+
+Use your existing working Continuity Camera connection. Apple's requirements:
+same Apple Account with two-factor authentication, Continuity Camera enabled, and
+Trust this Mac accepted for USB. Mount the phone securely, preferably landscape,
+with its rear camera facing the action. Follow Apple's current connection guide:
+https://support.apple.com/en-us/102546
+
+Check moving video in QuickTime first if connection is uncertain, then CLOSE
+QuickTime/FaceTime/other camera users before starting CourtVision. In the Mac
+browser, choose Find cameras, allow camera access, select the iPhone and Start
+camera. If permissions were denied, allow the browser in macOS Camera privacy
+settings and the site's camera permissions, then retry. A working QuickTime
+feed confirms the phone connection, not browser permission or model performance.
+
+Keep the camera fixed. Avoid auto-framing/video effects that move or obscure the
+image. Move the camera farther back if necessary to include the shooter, release,
+flight, hoop and space below/alongside it; do not crop away the ending. Use bright,
+even lighting, one active ball and a clear background.
+
+## 3. Test shooting before enabling pose
+
+1. Choose GRU. Leave court mapping OFF and pose/skeleton OFF for this first pass.
+2. Enable active basket/shooting-area selection before Start. On the paused setup
+   image, mark the real hoop and a shooting rectangle covering the COMPLETE ball
+   flight and ending. Keep the doorknob outside that rectangle where possible.
+   If it overlaps the required flight area, change the camera angle/background;
+   selecting a basket does not turn a false ball detection into a correct one.
+3. Confirm the selections and let processing resume. The real hoop should have
+   the hoop detection; a moving real ball should have ball detections. A coloured
+   user rectangle by itself is not evidence the detector recognises that object.
+4. Wait 20 seconds without shooting. Record any false attempts. Then make a short
+   set of 10-20 attempts containing both makes and misses, including rim bounces.
+   Give each attempt time to finish before the next; keep the ending visible and
+   wait several seconds after the final shot before pressing Stop.
+5. Write down actual outcome, displayed outcome, extra/missed attempts and visible
+   delay. Record separately for review: this live view does not save raw video or
+   replay clips. Do not open another application on the same Continuity stream
+   while testing; use a second camera or a Mac screen recording if appropriate.
+6. Press Stop and wait for Final results. Pending should reach zero and totals
+   should settle without duplicate shots. A genuinely cut-off ending may be unknown.
+7. Repeat with CNN after Stop. Different live attempts are a rehearsal, not a fair
+   architecture comparison. Upload the same recorded clip twice to compare models
+   on identical actions and settings.
+
+The displayed predicted shooting percentage is not accuracy. Count unknowns,
+missed attempts and extras separately. No fixed confidence threshold or model
+weights have been changed for the miniature setup.
+
+## 4. Enrol ten reference shots and test later actions
+
+1. Stop. Enable Match shots and enable pose feedback next session; it enables the
+   skeleton too. Select New reference profile, enter the player's name and actual
+   shooting hand. Keep court mapping off.
+2. Start and select the correct person when the feed pauses. Do not shoot while
+   selection/setup is paused. Keep the entire shooting motion visible, with clear
+   wrists, shoulders and hips. Reselect if identity is lost.
+3. Perform at least ten distinct, usable shots; record more if some are withheld.
+   Ten physical attempts need not yield ten eligible references. Ball/release
+   association and uninterrupted pose coverage must pass before a shot is usable.
+4. Stop, review the eligible reference rows, select 10-20 and choose Save reviewed
+   reference shots. Use your normal repeatable motion; makes are not required.
+   Do not select uncertain identities or incomplete actions merely to reach ten.
+5. Start a NEW session with the saved profile, same player/hand/camera setup and
+   separate later shots. Check feedback below the live shot table. In upload mode,
+   review the saved skeleton/feedback on Pose consultant after analysis completes.
+6. Compare camera throughput and detection with pose off/on. If evidence is too
+   sparse, feedback should be withheld. Never interpret unavailable feedback as a
+   score of zero. A consistency score measures similarity to those references,
+   not ideal technique, injury risk or probability of a make.
+
+## 5. What a teammate can test
+
+No hoop is needed to test installation, navigation, model switching, sample
+playback and the bundled sample pose panel. They can also upload a recorded clip
+that includes ball, hoop and shooter. A webcam can test person selection/skeleton
+preview without completing the ball-linked shot/form workflow.
+
+For NEW live shot enrolment and made/missed predictions, they need a real ball
+and hoop in view. It can be a full-size hoop for functional testing; it does not
+need to be miniature. A full-size test cannot certify your miniature classroom
+setup. Final rehearsal should use the actual mini ball/hoop, phone, Mac, lighting
+and framing. Each player needs their own reviewed references. Do not borrow the
+sample profile or another player's profile for scoring.
+
+Windows teammates can use the SAME extracted package with native Python 3.12/3.13:
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-upload.txt
+.\.venv\Scripts\python.exe tools/check_dashboard_package.py
+.\.venv\Scripts\python.exe -m app.main --device cpu
+```
+
+Their webcam/recorded video works independently of Apple's Continuity Camera.
+
+## 6. Save a rehearsal record
+
+Record: package version, OS/device, model, camera resolution, pose on/off, observed
+processed FPS, actual makes/misses, correct outcomes, unknowns, missed/extra attempts,
+eligible references, feedback coverage and typical delay. Save the clip and exact
+settings when reporting a problem. Do not infer accuracy from the made counter.
+
+Stop releases the camera and finalises pending shots. Ctrl+C in Terminal stops
+the server. Closing a browser tab is not a substitute for a clean Stop.
+
+Checks here can establish portable file integrity and Windows inference behavior.
+They cannot establish Mac MPS performance, physical iPhone capture or mini-hoop
+accuracy. Complete those checks before relying on the live demonstration in class.

@@ -1,0 +1,34 @@
+{
+  "source_name": "demo.mov",
+  "source_bytes": 1437314437,
+  "source_sha256": "fe945d2b9c8bbcd833f2cac2b7ff44066f49a21ff4e664599a67e99dd3ec33d9",
+  "type": "Mac dashboard screen recording, not original camera frames",
+  "duration_seconds": 186.8016666667,
+  "reviewed_example_seconds": [
+    75.1,
+    75.7,
+    76.6
+  ],
+  "last_visible_predictions": {
+    "at_seconds": 185,
+    "attempts": 7,
+    "made": 3,
+    "missed": 4,
+    "unknown": 0
+  },
+  "observed": [
+    "Real hoop has a green detection box in inspected examples.",
+    "Background details, head area and ball shadow sometimes receive ball boxes.",
+    "Real ball approaches hoop and rebounds around 75-77 seconds; displayed count remains five in later inspected frames.",
+    "Cyan track points appear near the head while the real ball is elsewhere.",
+    "Several displayed results show 15/32 observed sample positions."
+  ],
+  "inference": "Ball identity association and attempt proposal are the first diagnostic targets; classifier failure is not established for uncounted actions.",
+  "limitations": [
+    "Not a complete manual annotation of every attempt/outcome.",
+    "No Mac detector logs, accepted track arrays or processing timestamps supplied.",
+    "Screen-recording frame rate is not model processing FPS.",
+    "Last visible count is not confirmed Stop-finalised output.",
+    "No model changes or new model inference were performed."
+  ]
+}

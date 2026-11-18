@@ -1,0 +1,22 @@
+{
+  "package": "CourtVision-dashboard-Mac-20261119.zip",
+  "sha256": "2b794ba804c327aa834b290dfc801bc7d90ea1087a651a8518ce02c2bf9f9a1b",
+  "files": 271,
+  "frozen_files": 16,
+  "tests": {
+    "dashboard_diagnostics_regions": 28,
+    "diagnostics_pose_form_court": 44,
+    "all_passed": true
+  },
+  "notebook_cells_added": [
+    55,
+    56,
+    57
+  ],
+  "existing_cells_preserved": 54,
+  "production_tracking_changed": false,
+  "models_changed": false,
+  "decision": "Experimental filters rejected; optional diagnostic capture only.",
+  "validation_limit": "Windows automated tests and extracted-package integrity. No Mac camera or miniature setup available on this machine.",
+  "package_check": "Checked 271 package files and 16 frozen assets.\nHost: Windows AMD64, Python 3.13.7\nPASS: package bytes verified; camera/performance still require rehearsal\n"
+}

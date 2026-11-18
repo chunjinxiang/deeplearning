@@ -1,0 +1,3550 @@
+[
+  {
+    "dataset": "screen_proxy",
+    "variant": "baseline",
+    "model": "gru",
+    "events": 3,
+    "matched": 2,
+    "extras": 1,
+    "not_detected": 18,
+    "unknown": 1,
+    "correct": null,
+    "matches": [
+      {
+        "label_id": "17",
+        "shot_id": "2",
+        "actual": "unknown",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "18",
+        "shot_id": "4",
+        "actual": "unknown",
+        "predicted": "unknown"
+      }
+    ]
+  },
+  {
+    "dataset": "screen_proxy",
+    "variant": "baseline",
+    "model": "cnn",
+    "events": 3,
+    "matched": 2,
+    "extras": 1,
+    "not_detected": 18,
+    "unknown": 1,
+    "correct": null,
+    "matches": [
+      {
+        "label_id": "17",
+        "shot_id": "2",
+        "actual": "unknown",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "18",
+        "shot_id": "4",
+        "actual": "unknown",
+        "predicted": "unknown"
+      }
+    ]
+  },
+  {
+    "dataset": "screen_proxy",
+    "variant": "static",
+    "model": "gru",
+    "events": 3,
+    "matched": 2,
+    "extras": 1,
+    "not_detected": 18,
+    "unknown": 1,
+    "correct": null,
+    "matches": [
+      {
+        "label_id": "17",
+        "shot_id": "2",
+        "actual": "unknown",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "18",
+        "shot_id": "4",
+        "actual": "unknown",
+        "predicted": "unknown"
+      }
+    ],
+    "lost_correct_ids": [],
+    "lost_detected_ids": []
+  },
+  {
+    "dataset": "screen_proxy",
+    "variant": "static",
+    "model": "cnn",
+    "events": 3,
+    "matched": 2,
+    "extras": 1,
+    "not_detected": 18,
+    "unknown": 1,
+    "correct": null,
+    "matches": [
+      {
+        "label_id": "17",
+        "shot_id": "2",
+        "actual": "unknown",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "18",
+        "shot_id": "4",
+        "actual": "unknown",
+        "predicted": "unknown"
+      }
+    ],
+    "lost_correct_ids": [],
+    "lost_detected_ids": []
+  },
+  {
+    "dataset": "screen_proxy",
+    "variant": "narrow",
+    "model": "gru",
+    "events": 2,
+    "matched": 1,
+    "extras": 1,
+    "not_detected": 19,
+    "unknown": 0,
+    "correct": null,
+    "matches": [
+      {
+        "label_id": "17",
+        "shot_id": "2",
+        "actual": "unknown",
+        "predicted": "missed"
+      }
+    ],
+    "lost_correct_ids": [],
+    "lost_detected_ids": [
+      "18"
+    ]
+  },
+  {
+    "dataset": "screen_proxy",
+    "variant": "narrow",
+    "model": "cnn",
+    "events": 2,
+    "matched": 1,
+    "extras": 1,
+    "not_detected": 19,
+    "unknown": 0,
+    "correct": null,
+    "matches": [
+      {
+        "label_id": "17",
+        "shot_id": "2",
+        "actual": "unknown",
+        "predicted": "missed"
+      }
+    ],
+    "lost_correct_ids": [],
+    "lost_detected_ids": [
+      "18"
+    ]
+  },
+  {
+    "dataset": "screen_proxy",
+    "variant": "narrow_static",
+    "model": "gru",
+    "events": 2,
+    "matched": 1,
+    "extras": 1,
+    "not_detected": 19,
+    "unknown": 0,
+    "correct": null,
+    "matches": [
+      {
+        "label_id": "17",
+        "shot_id": "2",
+        "actual": "unknown",
+        "predicted": "missed"
+      }
+    ],
+    "lost_correct_ids": [],
+    "lost_detected_ids": [
+      "18"
+    ]
+  },
+  {
+    "dataset": "screen_proxy",
+    "variant": "narrow_static",
+    "model": "cnn",
+    "events": 2,
+    "matched": 1,
+    "extras": 1,
+    "not_detected": 19,
+    "unknown": 0,
+    "correct": null,
+    "matches": [
+      {
+        "label_id": "17",
+        "shot_id": "2",
+        "actual": "unknown",
+        "predicted": "missed"
+      }
+    ],
+    "lost_correct_ids": [],
+    "lost_detected_ids": [
+      "18"
+    ]
+  },
+  {
+    "dataset": "court_21",
+    "variant": "baseline",
+    "model": "gru",
+    "events": 21,
+    "matched": 21,
+    "extras": 0,
+    "not_detected": 0,
+    "unknown": 0,
+    "correct": 18,
+    "matches": [
+      {
+        "label_id": "1",
+        "shot_id": "1",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "2",
+        "shot_id": "3",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "3",
+        "shot_id": "5",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "4",
+        "shot_id": "7",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "5",
+        "shot_id": "9",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "6",
+        "shot_id": "11",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "7",
+        "shot_id": "13",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "8",
+        "shot_id": "15",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "9",
+        "shot_id": "17",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "10",
+        "shot_id": "19",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "11",
+        "shot_id": "21",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "12",
+        "shot_id": "24",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "13",
+        "shot_id": "25",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "14",
+        "shot_id": "27",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "15",
+        "shot_id": "29",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "16",
+        "shot_id": "31",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "17",
+        "shot_id": "33",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "18",
+        "shot_id": "35",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "19",
+        "shot_id": "37",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "20",
+        "shot_id": "39",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "21",
+        "shot_id": "41",
+        "actual": "missed",
+        "predicted": "missed"
+      }
+    ]
+  },
+  {
+    "dataset": "court_21",
+    "variant": "baseline",
+    "model": "cnn",
+    "events": 21,
+    "matched": 21,
+    "extras": 0,
+    "not_detected": 0,
+    "unknown": 0,
+    "correct": 18,
+    "matches": [
+      {
+        "label_id": "1",
+        "shot_id": "1",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "2",
+        "shot_id": "3",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "3",
+        "shot_id": "5",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "4",
+        "shot_id": "7",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "5",
+        "shot_id": "9",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "6",
+        "shot_id": "11",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "7",
+        "shot_id": "13",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "8",
+        "shot_id": "15",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "9",
+        "shot_id": "17",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "10",
+        "shot_id": "19",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "11",
+        "shot_id": "21",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "12",
+        "shot_id": "24",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "13",
+        "shot_id": "25",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "14",
+        "shot_id": "27",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "15",
+        "shot_id": "29",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "16",
+        "shot_id": "31",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "17",
+        "shot_id": "33",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "18",
+        "shot_id": "35",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "19",
+        "shot_id": "37",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "20",
+        "shot_id": "39",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "21",
+        "shot_id": "41",
+        "actual": "missed",
+        "predicted": "missed"
+      }
+    ]
+  },
+  {
+    "dataset": "court_21",
+    "variant": "static",
+    "model": "gru",
+    "events": 21,
+    "matched": 21,
+    "extras": 0,
+    "not_detected": 0,
+    "unknown": 0,
+    "correct": 18,
+    "matches": [
+      {
+        "label_id": "1",
+        "shot_id": "1",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "2",
+        "shot_id": "3",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "3",
+        "shot_id": "5",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "4",
+        "shot_id": "7",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "5",
+        "shot_id": "9",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "6",
+        "shot_id": "11",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "7",
+        "shot_id": "13",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "8",
+        "shot_id": "15",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "9",
+        "shot_id": "17",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "10",
+        "shot_id": "19",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "11",
+        "shot_id": "21",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "12",
+        "shot_id": "24",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "13",
+        "shot_id": "25",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "14",
+        "shot_id": "27",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "15",
+        "shot_id": "29",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "16",
+        "shot_id": "31",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "17",
+        "shot_id": "33",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "18",
+        "shot_id": "35",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "19",
+        "shot_id": "37",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "20",
+        "shot_id": "39",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "21",
+        "shot_id": "41",
+        "actual": "missed",
+        "predicted": "missed"
+      }
+    ],
+    "lost_correct_ids": [],
+    "lost_detected_ids": []
+  },
+  {
+    "dataset": "court_21",
+    "variant": "static",
+    "model": "cnn",
+    "events": 21,
+    "matched": 21,
+    "extras": 0,
+    "not_detected": 0,
+    "unknown": 0,
+    "correct": 18,
+    "matches": [
+      {
+        "label_id": "1",
+        "shot_id": "1",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "2",
+        "shot_id": "3",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "3",
+        "shot_id": "5",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "4",
+        "shot_id": "7",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "5",
+        "shot_id": "9",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "6",
+        "shot_id": "11",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "7",
+        "shot_id": "13",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "8",
+        "shot_id": "15",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "9",
+        "shot_id": "17",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "10",
+        "shot_id": "19",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "11",
+        "shot_id": "21",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "12",
+        "shot_id": "24",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "13",
+        "shot_id": "25",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "14",
+        "shot_id": "27",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "15",
+        "shot_id": "29",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "16",
+        "shot_id": "31",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "17",
+        "shot_id": "33",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "18",
+        "shot_id": "35",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "19",
+        "shot_id": "37",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "20",
+        "shot_id": "39",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "21",
+        "shot_id": "41",
+        "actual": "missed",
+        "predicted": "missed"
+      }
+    ],
+    "lost_correct_ids": [],
+    "lost_detected_ids": []
+  },
+  {
+    "dataset": "court_21",
+    "variant": "narrow",
+    "model": "gru",
+    "events": 21,
+    "matched": 21,
+    "extras": 0,
+    "not_detected": 0,
+    "unknown": 0,
+    "correct": 18,
+    "matches": [
+      {
+        "label_id": "1",
+        "shot_id": "1",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "2",
+        "shot_id": "3",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "3",
+        "shot_id": "5",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "4",
+        "shot_id": "7",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "5",
+        "shot_id": "9",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "6",
+        "shot_id": "11",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "7",
+        "shot_id": "13",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "8",
+        "shot_id": "15",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "9",
+        "shot_id": "17",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "10",
+        "shot_id": "19",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "11",
+        "shot_id": "21",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "12",
+        "shot_id": "23",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "13",
+        "shot_id": "25",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "14",
+        "shot_id": "27",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "15",
+        "shot_id": "29",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "16",
+        "shot_id": "31",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "17",
+        "shot_id": "33",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "18",
+        "shot_id": "35",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "19",
+        "shot_id": "37",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "20",
+        "shot_id": "39",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "21",
+        "shot_id": "41",
+        "actual": "missed",
+        "predicted": "missed"
+      }
+    ],
+    "lost_correct_ids": [],
+    "lost_detected_ids": []
+  },
+  {
+    "dataset": "court_21",
+    "variant": "narrow",
+    "model": "cnn",
+    "events": 21,
+    "matched": 21,
+    "extras": 0,
+    "not_detected": 0,
+    "unknown": 0,
+    "correct": 18,
+    "matches": [
+      {
+        "label_id": "1",
+        "shot_id": "1",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "2",
+        "shot_id": "3",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "3",
+        "shot_id": "5",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "4",
+        "shot_id": "7",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "5",
+        "shot_id": "9",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "6",
+        "shot_id": "11",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "7",
+        "shot_id": "13",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "8",
+        "shot_id": "15",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "9",
+        "shot_id": "17",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "10",
+        "shot_id": "19",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "11",
+        "shot_id": "21",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "12",
+        "shot_id": "23",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "13",
+        "shot_id": "25",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "14",
+        "shot_id": "27",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "15",
+        "shot_id": "29",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "16",
+        "shot_id": "31",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "17",
+        "shot_id": "33",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "18",
+        "shot_id": "35",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "19",
+        "shot_id": "37",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "20",
+        "shot_id": "39",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "21",
+        "shot_id": "41",
+        "actual": "missed",
+        "predicted": "missed"
+      }
+    ],
+    "lost_correct_ids": [],
+    "lost_detected_ids": []
+  },
+  {
+    "dataset": "court_21",
+    "variant": "narrow_static",
+    "model": "gru",
+    "events": 21,
+    "matched": 21,
+    "extras": 0,
+    "not_detected": 0,
+    "unknown": 0,
+    "correct": 18,
+    "matches": [
+      {
+        "label_id": "1",
+        "shot_id": "1",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "2",
+        "shot_id": "3",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "3",
+        "shot_id": "5",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "4",
+        "shot_id": "7",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "5",
+        "shot_id": "9",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "6",
+        "shot_id": "11",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "7",
+        "shot_id": "13",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "8",
+        "shot_id": "15",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "9",
+        "shot_id": "17",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "10",
+        "shot_id": "19",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "11",
+        "shot_id": "21",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "12",
+        "shot_id": "23",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "13",
+        "shot_id": "25",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "14",
+        "shot_id": "27",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "15",
+        "shot_id": "29",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "16",
+        "shot_id": "31",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "17",
+        "shot_id": "33",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "18",
+        "shot_id": "35",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "19",
+        "shot_id": "37",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "20",
+        "shot_id": "39",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "21",
+        "shot_id": "41",
+        "actual": "missed",
+        "predicted": "missed"
+      }
+    ],
+    "lost_correct_ids": [],
+    "lost_detected_ids": []
+  },
+  {
+    "dataset": "court_21",
+    "variant": "narrow_static",
+    "model": "cnn",
+    "events": 21,
+    "matched": 21,
+    "extras": 0,
+    "not_detected": 0,
+    "unknown": 0,
+    "correct": 18,
+    "matches": [
+      {
+        "label_id": "1",
+        "shot_id": "1",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "2",
+        "shot_id": "3",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "3",
+        "shot_id": "5",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "4",
+        "shot_id": "7",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "5",
+        "shot_id": "9",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "6",
+        "shot_id": "11",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "7",
+        "shot_id": "13",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "8",
+        "shot_id": "15",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "9",
+        "shot_id": "17",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "10",
+        "shot_id": "19",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "11",
+        "shot_id": "21",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "12",
+        "shot_id": "23",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "13",
+        "shot_id": "25",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "14",
+        "shot_id": "27",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "15",
+        "shot_id": "29",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "16",
+        "shot_id": "31",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "17",
+        "shot_id": "33",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "18",
+        "shot_id": "35",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "19",
+        "shot_id": "37",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "20",
+        "shot_id": "39",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "21",
+        "shot_id": "41",
+        "actual": "missed",
+        "predicted": "missed"
+      }
+    ],
+    "lost_correct_ids": [],
+    "lost_detected_ids": []
+  },
+  {
+    "dataset": "court_44",
+    "variant": "baseline",
+    "model": "gru",
+    "events": 44,
+    "matched": 44,
+    "extras": 0,
+    "not_detected": 0,
+    "unknown": 0,
+    "correct": 33,
+    "matches": [
+      {
+        "label_id": "1",
+        "shot_id": "1",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "2",
+        "shot_id": "3",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "3",
+        "shot_id": "5",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "4",
+        "shot_id": "7",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "5",
+        "shot_id": "9",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "6",
+        "shot_id": "11",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "7",
+        "shot_id": "13",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "8",
+        "shot_id": "15",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "9",
+        "shot_id": "17",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "10",
+        "shot_id": "19",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "11",
+        "shot_id": "21",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "12",
+        "shot_id": "23",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "13",
+        "shot_id": "25",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "14",
+        "shot_id": "27",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "15",
+        "shot_id": "29",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "16",
+        "shot_id": "31",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "17",
+        "shot_id": "33",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "18",
+        "shot_id": "36",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "19",
+        "shot_id": "37",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "20",
+        "shot_id": "39",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "21",
+        "shot_id": "41",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "22",
+        "shot_id": "43",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "23",
+        "shot_id": "45",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "24",
+        "shot_id": "47",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "25",
+        "shot_id": "49",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "26",
+        "shot_id": "51",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "27",
+        "shot_id": "53",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "28",
+        "shot_id": "55",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "29",
+        "shot_id": "57",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "30",
+        "shot_id": "59",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "31",
+        "shot_id": "61",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "32",
+        "shot_id": "63",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "33",
+        "shot_id": "65",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "34",
+        "shot_id": "67",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "35",
+        "shot_id": "69",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "36",
+        "shot_id": "71",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "37",
+        "shot_id": "73",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "38",
+        "shot_id": "75",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "39",
+        "shot_id": "77",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "40",
+        "shot_id": "79",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "41",
+        "shot_id": "81",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "42",
+        "shot_id": "83",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "43",
+        "shot_id": "85",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "44",
+        "shot_id": "87",
+        "actual": "made",
+        "predicted": "missed"
+      }
+    ]
+  },
+  {
+    "dataset": "court_44",
+    "variant": "baseline",
+    "model": "cnn",
+    "events": 44,
+    "matched": 44,
+    "extras": 0,
+    "not_detected": 0,
+    "unknown": 0,
+    "correct": 34,
+    "matches": [
+      {
+        "label_id": "1",
+        "shot_id": "1",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "2",
+        "shot_id": "3",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "3",
+        "shot_id": "5",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "4",
+        "shot_id": "7",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "5",
+        "shot_id": "9",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "6",
+        "shot_id": "11",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "7",
+        "shot_id": "13",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "8",
+        "shot_id": "15",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "9",
+        "shot_id": "17",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "10",
+        "shot_id": "19",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "11",
+        "shot_id": "21",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "12",
+        "shot_id": "23",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "13",
+        "shot_id": "25",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "14",
+        "shot_id": "27",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "15",
+        "shot_id": "29",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "16",
+        "shot_id": "31",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "17",
+        "shot_id": "33",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "18",
+        "shot_id": "36",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "19",
+        "shot_id": "37",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "20",
+        "shot_id": "39",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "21",
+        "shot_id": "41",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "22",
+        "shot_id": "43",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "23",
+        "shot_id": "45",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "24",
+        "shot_id": "47",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "25",
+        "shot_id": "49",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "26",
+        "shot_id": "51",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "27",
+        "shot_id": "53",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "28",
+        "shot_id": "55",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "29",
+        "shot_id": "57",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "30",
+        "shot_id": "59",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "31",
+        "shot_id": "61",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "32",
+        "shot_id": "63",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "33",
+        "shot_id": "65",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "34",
+        "shot_id": "67",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "35",
+        "shot_id": "69",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "36",
+        "shot_id": "71",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "37",
+        "shot_id": "73",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "38",
+        "shot_id": "75",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "39",
+        "shot_id": "77",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "40",
+        "shot_id": "79",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "41",
+        "shot_id": "81",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "42",
+        "shot_id": "83",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "43",
+        "shot_id": "85",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "44",
+        "shot_id": "87",
+        "actual": "made",
+        "predicted": "missed"
+      }
+    ]
+  },
+  {
+    "dataset": "court_44",
+    "variant": "static",
+    "model": "gru",
+    "events": 44,
+    "matched": 44,
+    "extras": 0,
+    "not_detected": 0,
+    "unknown": 0,
+    "correct": 33,
+    "matches": [
+      {
+        "label_id": "1",
+        "shot_id": "1",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "2",
+        "shot_id": "3",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "3",
+        "shot_id": "5",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "4",
+        "shot_id": "7",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "5",
+        "shot_id": "9",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "6",
+        "shot_id": "11",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "7",
+        "shot_id": "13",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "8",
+        "shot_id": "15",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "9",
+        "shot_id": "17",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "10",
+        "shot_id": "19",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "11",
+        "shot_id": "21",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "12",
+        "shot_id": "23",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "13",
+        "shot_id": "25",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "14",
+        "shot_id": "27",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "15",
+        "shot_id": "29",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "16",
+        "shot_id": "31",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "17",
+        "shot_id": "33",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "18",
+        "shot_id": "36",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "19",
+        "shot_id": "37",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "20",
+        "shot_id": "39",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "21",
+        "shot_id": "41",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "22",
+        "shot_id": "43",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "23",
+        "shot_id": "45",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "24",
+        "shot_id": "47",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "25",
+        "shot_id": "49",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "26",
+        "shot_id": "51",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "27",
+        "shot_id": "53",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "28",
+        "shot_id": "55",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "29",
+        "shot_id": "57",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "30",
+        "shot_id": "59",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "31",
+        "shot_id": "61",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "32",
+        "shot_id": "63",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "33",
+        "shot_id": "65",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "34",
+        "shot_id": "67",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "35",
+        "shot_id": "69",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "36",
+        "shot_id": "71",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "37",
+        "shot_id": "73",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "38",
+        "shot_id": "75",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "39",
+        "shot_id": "77",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "40",
+        "shot_id": "79",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "41",
+        "shot_id": "81",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "42",
+        "shot_id": "83",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "43",
+        "shot_id": "85",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "44",
+        "shot_id": "87",
+        "actual": "made",
+        "predicted": "missed"
+      }
+    ],
+    "lost_correct_ids": [],
+    "lost_detected_ids": []
+  },
+  {
+    "dataset": "court_44",
+    "variant": "static",
+    "model": "cnn",
+    "events": 44,
+    "matched": 44,
+    "extras": 0,
+    "not_detected": 0,
+    "unknown": 0,
+    "correct": 34,
+    "matches": [
+      {
+        "label_id": "1",
+        "shot_id": "1",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "2",
+        "shot_id": "3",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "3",
+        "shot_id": "5",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "4",
+        "shot_id": "7",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "5",
+        "shot_id": "9",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "6",
+        "shot_id": "11",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "7",
+        "shot_id": "13",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "8",
+        "shot_id": "15",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "9",
+        "shot_id": "17",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "10",
+        "shot_id": "19",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "11",
+        "shot_id": "21",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "12",
+        "shot_id": "23",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "13",
+        "shot_id": "25",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "14",
+        "shot_id": "27",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "15",
+        "shot_id": "29",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "16",
+        "shot_id": "31",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "17",
+        "shot_id": "33",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "18",
+        "shot_id": "36",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "19",
+        "shot_id": "37",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "20",
+        "shot_id": "39",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "21",
+        "shot_id": "41",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "22",
+        "shot_id": "43",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "23",
+        "shot_id": "45",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "24",
+        "shot_id": "47",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "25",
+        "shot_id": "49",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "26",
+        "shot_id": "51",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "27",
+        "shot_id": "53",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "28",
+        "shot_id": "55",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "29",
+        "shot_id": "57",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "30",
+        "shot_id": "59",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "31",
+        "shot_id": "61",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "32",
+        "shot_id": "63",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "33",
+        "shot_id": "65",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "34",
+        "shot_id": "67",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "35",
+        "shot_id": "69",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "36",
+        "shot_id": "71",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "37",
+        "shot_id": "73",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "38",
+        "shot_id": "75",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "39",
+        "shot_id": "77",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "40",
+        "shot_id": "79",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "41",
+        "shot_id": "81",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "42",
+        "shot_id": "83",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "43",
+        "shot_id": "85",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "44",
+        "shot_id": "87",
+        "actual": "made",
+        "predicted": "missed"
+      }
+    ],
+    "lost_correct_ids": [],
+    "lost_detected_ids": []
+  },
+  {
+    "dataset": "court_44",
+    "variant": "narrow",
+    "model": "gru",
+    "events": 45,
+    "matched": 44,
+    "extras": 1,
+    "not_detected": 0,
+    "unknown": 0,
+    "correct": 33,
+    "matches": [
+      {
+        "label_id": "1",
+        "shot_id": "1",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "2",
+        "shot_id": "3",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "3",
+        "shot_id": "5",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "4",
+        "shot_id": "7",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "5",
+        "shot_id": "9",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "6",
+        "shot_id": "11",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "7",
+        "shot_id": "13",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "8",
+        "shot_id": "15",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "9",
+        "shot_id": "17",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "10",
+        "shot_id": "19",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "11",
+        "shot_id": "21",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "12",
+        "shot_id": "23",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "13",
+        "shot_id": "25",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "14",
+        "shot_id": "27",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "15",
+        "shot_id": "29",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "16",
+        "shot_id": "31",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "17",
+        "shot_id": "34",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "18",
+        "shot_id": "35",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "19",
+        "shot_id": "37",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "20",
+        "shot_id": "39",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "21",
+        "shot_id": "41",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "22",
+        "shot_id": "43",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "23",
+        "shot_id": "45",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "24",
+        "shot_id": "47",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "25",
+        "shot_id": "49",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "26",
+        "shot_id": "51",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "27",
+        "shot_id": "53",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "28",
+        "shot_id": "55",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "29",
+        "shot_id": "57",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "30",
+        "shot_id": "59",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "31",
+        "shot_id": "61",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "32",
+        "shot_id": "63",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "33",
+        "shot_id": "65",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "34",
+        "shot_id": "67",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "35",
+        "shot_id": "69",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "36",
+        "shot_id": "71",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "37",
+        "shot_id": "73",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "38",
+        "shot_id": "75",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "39",
+        "shot_id": "77",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "40",
+        "shot_id": "79",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "41",
+        "shot_id": "81",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "42",
+        "shot_id": "84",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "43",
+        "shot_id": "86",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "44",
+        "shot_id": "88",
+        "actual": "made",
+        "predicted": "missed"
+      }
+    ],
+    "lost_correct_ids": [],
+    "lost_detected_ids": []
+  },
+  {
+    "dataset": "court_44",
+    "variant": "narrow",
+    "model": "cnn",
+    "events": 45,
+    "matched": 44,
+    "extras": 1,
+    "not_detected": 0,
+    "unknown": 0,
+    "correct": 34,
+    "matches": [
+      {
+        "label_id": "1",
+        "shot_id": "1",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "2",
+        "shot_id": "3",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "3",
+        "shot_id": "5",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "4",
+        "shot_id": "7",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "5",
+        "shot_id": "9",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "6",
+        "shot_id": "11",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "7",
+        "shot_id": "13",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "8",
+        "shot_id": "15",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "9",
+        "shot_id": "17",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "10",
+        "shot_id": "19",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "11",
+        "shot_id": "21",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "12",
+        "shot_id": "23",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "13",
+        "shot_id": "25",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "14",
+        "shot_id": "27",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "15",
+        "shot_id": "29",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "16",
+        "shot_id": "31",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "17",
+        "shot_id": "34",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "18",
+        "shot_id": "35",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "19",
+        "shot_id": "37",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "20",
+        "shot_id": "39",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "21",
+        "shot_id": "41",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "22",
+        "shot_id": "43",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "23",
+        "shot_id": "45",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "24",
+        "shot_id": "47",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "25",
+        "shot_id": "49",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "26",
+        "shot_id": "51",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "27",
+        "shot_id": "53",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "28",
+        "shot_id": "55",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "29",
+        "shot_id": "57",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "30",
+        "shot_id": "59",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "31",
+        "shot_id": "61",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "32",
+        "shot_id": "63",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "33",
+        "shot_id": "65",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "34",
+        "shot_id": "67",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "35",
+        "shot_id": "69",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "36",
+        "shot_id": "71",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "37",
+        "shot_id": "73",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "38",
+        "shot_id": "75",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "39",
+        "shot_id": "77",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "40",
+        "shot_id": "79",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "41",
+        "shot_id": "81",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "42",
+        "shot_id": "84",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "43",
+        "shot_id": "86",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "44",
+        "shot_id": "88",
+        "actual": "made",
+        "predicted": "missed"
+      }
+    ],
+    "lost_correct_ids": [],
+    "lost_detected_ids": []
+  },
+  {
+    "dataset": "court_44",
+    "variant": "narrow_static",
+    "model": "gru",
+    "events": 45,
+    "matched": 44,
+    "extras": 1,
+    "not_detected": 0,
+    "unknown": 0,
+    "correct": 33,
+    "matches": [
+      {
+        "label_id": "1",
+        "shot_id": "1",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "2",
+        "shot_id": "3",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "3",
+        "shot_id": "5",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "4",
+        "shot_id": "7",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "5",
+        "shot_id": "9",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "6",
+        "shot_id": "11",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "7",
+        "shot_id": "13",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "8",
+        "shot_id": "15",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "9",
+        "shot_id": "17",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "10",
+        "shot_id": "19",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "11",
+        "shot_id": "21",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "12",
+        "shot_id": "23",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "13",
+        "shot_id": "25",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "14",
+        "shot_id": "27",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "15",
+        "shot_id": "29",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "16",
+        "shot_id": "31",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "17",
+        "shot_id": "34",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "18",
+        "shot_id": "35",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "19",
+        "shot_id": "37",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "20",
+        "shot_id": "39",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "21",
+        "shot_id": "41",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "22",
+        "shot_id": "43",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "23",
+        "shot_id": "45",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "24",
+        "shot_id": "47",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "25",
+        "shot_id": "49",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "26",
+        "shot_id": "51",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "27",
+        "shot_id": "53",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "28",
+        "shot_id": "55",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "29",
+        "shot_id": "57",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "30",
+        "shot_id": "59",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "31",
+        "shot_id": "61",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "32",
+        "shot_id": "63",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "33",
+        "shot_id": "65",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "34",
+        "shot_id": "67",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "35",
+        "shot_id": "69",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "36",
+        "shot_id": "71",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "37",
+        "shot_id": "73",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "38",
+        "shot_id": "75",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "39",
+        "shot_id": "77",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "40",
+        "shot_id": "79",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "41",
+        "shot_id": "81",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "42",
+        "shot_id": "84",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "43",
+        "shot_id": "86",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "44",
+        "shot_id": "88",
+        "actual": "made",
+        "predicted": "missed"
+      }
+    ],
+    "lost_correct_ids": [],
+    "lost_detected_ids": []
+  },
+  {
+    "dataset": "court_44",
+    "variant": "narrow_static",
+    "model": "cnn",
+    "events": 45,
+    "matched": 44,
+    "extras": 1,
+    "not_detected": 0,
+    "unknown": 0,
+    "correct": 34,
+    "matches": [
+      {
+        "label_id": "1",
+        "shot_id": "1",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "2",
+        "shot_id": "3",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "3",
+        "shot_id": "5",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "4",
+        "shot_id": "7",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "5",
+        "shot_id": "9",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "6",
+        "shot_id": "11",
+        "actual": "made",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "7",
+        "shot_id": "13",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "8",
+        "shot_id": "15",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "9",
+        "shot_id": "17",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "10",
+        "shot_id": "19",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "11",
+        "shot_id": "21",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "12",
+        "shot_id": "23",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "13",
+        "shot_id": "25",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "14",
+        "shot_id": "27",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "15",
+        "shot_id": "29",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "16",
+        "shot_id": "31",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "17",
+        "shot_id": "34",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "18",
+        "shot_id": "35",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "19",
+        "shot_id": "37",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "20",
+        "shot_id": "39",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "21",
+        "shot_id": "41",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "22",
+        "shot_id": "43",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "23",
+        "shot_id": "45",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "24",
+        "shot_id": "47",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "25",
+        "shot_id": "49",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "26",
+        "shot_id": "51",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "27",
+        "shot_id": "53",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "28",
+        "shot_id": "55",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "29",
+        "shot_id": "57",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "30",
+        "shot_id": "59",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "31",
+        "shot_id": "61",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "32",
+        "shot_id": "63",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "33",
+        "shot_id": "65",
+        "actual": "missed",
+        "predicted": "made"
+      },
+      {
+        "label_id": "34",
+        "shot_id": "67",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "35",
+        "shot_id": "69",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "36",
+        "shot_id": "71",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "37",
+        "shot_id": "73",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "38",
+        "shot_id": "75",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "39",
+        "shot_id": "77",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "40",
+        "shot_id": "79",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "41",
+        "shot_id": "81",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "42",
+        "shot_id": "84",
+        "actual": "made",
+        "predicted": "made"
+      },
+      {
+        "label_id": "43",
+        "shot_id": "86",
+        "actual": "missed",
+        "predicted": "missed"
+      },
+      {
+        "label_id": "44",
+        "shot_id": "88",
+        "actual": "made",
+        "predicted": "missed"
+      }
+    ],
+    "lost_correct_ids": [],
+    "lost_detected_ids": []
+  }
+]

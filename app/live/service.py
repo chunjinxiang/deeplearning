@@ -10,6 +10,7 @@ from .form import ReferenceStore, FrozenFormRuntime, LiveFormFeedback
 from .pose import FrozenPoseDetector, SelectedPersonPreview
 from .court import LiveCourt
 from .regions import ShootingRegions
+from .diagnostics import LiveDiagnostics
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL_LABELS = {'gru':'Combined GRU', 'cnn':'Trajectory 1D CNN'}
@@ -25,6 +26,7 @@ class DashboardLiveService:
     """One active local camera session, serialized frames and idempotent Stop."""
     def __init__(self, device='auto', loader=None, pose_loader=None, form_loader=None, reference_store=None):
         self.device = device
+        self.diagnostics = None
         self.loader = loader or self._load
         self.lock = threading.Lock()
         self.models = self.session_factory = None
@@ -85,7 +87,9 @@ class DashboardLiveService:
                     print(f'Live model loading failed: {error}', flush=True)
                     raise LiveError(503,'Live models could not load. Check Terminal and prepared live-demo assets; try --device cpu for an accelerator error.') from error
             if self.session is not None and not self.closed:
-                self.session.finish()
+                replaced = self.session.finish()
+                if self.diagnostics is not None:
+                    self.diagnostics.finish(replaced, 'restart')
             pose_error=None
             if pose_enabled and self.pose_detector is None:
                 try:self.pose_detector=self.pose_loader(self.device)
@@ -114,6 +118,12 @@ class DashboardLiveService:
             self.court_association=LiveFormFeedback(enabled=court_enabled and not enabled,hand=hand if enabled else options.get('court_hand','right'))
             self.model_name = model_name
             self.session = self.shape = self.final = None
+            if self.diagnostics is not None:
+                self.diagnostics.close()
+            self.diagnostics = None
+            if os.environ.get('COURTVISION_LIVE_DIAGNOSTICS') == '1':
+                self.diagnostics = LiveDiagnostics(ROOT/'outputs/live_diagnostics', ROOT,
+                    model_name, self.device, self.models.config)
             self.closed = False
             return dict(token=self.token,device=self.device,model=model_name,model_label=MODEL_LABELS[model_name],pose=self.pose.snapshot(),feedback=self.feedback.snapshot([]),court=self.court.snapshot([],[]),regions=self.regions.snapshot())
 
@@ -147,9 +157,12 @@ class DashboardLiveService:
                     return {**view,'pose':self.pose.snapshot(),'feedback':self._feedback_view(view),
                             'court':self.court.snapshot([],[]),'regions':self.regions.snapshot()}
                 detections=[]
-                if self.court.enabled or self.regions.enabled:
+                if self.court.enabled or self.regions.enabled or self.diagnostics is not None:
                     detections=self.models.detector.predict(image)
-                    view=self.session.update_detections(self.regions.filter(detections),seconds)
+                    accepted=self.regions.filter(detections)
+                    view=self.session.update_detections(accepted,seconds)
+                    if self.diagnostics is not None:
+                        self.diagnostics.frame(seconds,image.shape,detections,accepted,view,self.regions.snapshot())
                 else:view=self.session.update(image,seconds)
                 pose=self.pose.update(image,seconds,view['boxes'])
                 self.feedback.record(seconds,self.pose,view['boxes'])
@@ -216,6 +229,8 @@ class DashboardLiveService:
             if not self.closed:
                 session = self.session or self.session_factory(self.models,1280,self.model_name)
                 view=session.finish()
+                if self.diagnostics is not None:
+                    self.diagnostics.finish(view)
                 feedback=self._feedback_view(view)
                 self.final = {**view,'pose':self.pose.snapshot(closed=True),'feedback':feedback,'court':self._court_view(view,feedback),'regions':self.regions.snapshot()}
                 self.closed = True
@@ -225,4 +240,8 @@ class DashboardLiveService:
         with self.lock:
             if self.session is not None and not self.closed:
                 self.final = self.session.finish()
+                if self.diagnostics is not None:
+                    self.diagnostics.finish(self.final, 'shutdown')
                 self.closed = True
+            if self.diagnostics is not None:
+                self.diagnostics.close()

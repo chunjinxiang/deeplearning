@@ -18,6 +18,26 @@ from .media import frames
 LABELS = {'gru': 'Combined GRU', 'cnn': 'Trajectory 1D CNN'}
 
 
+def source_revision():
+    """A portable release has no Git checkout; retain explicit package provenance."""
+    release = ROOT / 'release_info.json'
+    if release.is_file():
+        info = read(release)
+        manifest = ROOT / 'bundle_manifest.json'
+        return dict(git_commit=info.get('source_commit'),
+                    source_worktree_dirty=info.get('source_worktree_dirty'),
+                    package_name=info.get('name'),
+                    package_manifest_sha256=sha(manifest) if manifest.is_file() else None)
+    if (ROOT / '.git').exists():
+        try:
+            commit = subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'],
+                                             text=True, stderr=subprocess.DEVNULL).strip()
+            return dict(git_commit=commit)
+        except (OSError, subprocess.CalledProcessError):
+            pass
+    return dict(git_commit=None, source_state='source copy without Git or release metadata')
+
+
 def asset_metadata():
     files = [p for p in (ROOT / 'live-demo/assets').rglob('*') if p.is_file() and p.suffix in {'.pt', '.pth', '.json', '.py'}]
     files += [ROOT / '.cache/models/yolo11m-pose.pt']
@@ -34,7 +54,7 @@ def asset_metadata():
                                'courtvision/pose/live.py', 'courtvision/pose/preprocess.py')]
     return dict(sha256={p.relative_to(ROOT).as_posix(): sha(p) for p in files if p.is_file()},
                 code_sha256={p.relative_to(ROOT).as_posix():sha(p) for p in code},
-                versions=versions, git_commit=subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip(),
+                versions=versions, **source_revision(),
                 outcome_sampling='nearest observed source frame per 30 Hz bin; no synthetic observations',
                 pose_preprocessing='existing shot_window: 48 samples, -1.0/+0.3s, handedness normalisation',
                 tracking='unchanged integrated recovery, selected-person association and guarded court backend')

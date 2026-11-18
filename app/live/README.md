@@ -21,22 +21,20 @@ Starting a session resets its history and totals. Recorded review stays unchange
 
 ## MacBook Pro M4 portable package
 
-Extract **CourtVision-dashboard-pose-panel-v2.zip**. In a native Mac Terminal, `cd`
-into the extracted **CourtVision-dashboard** folder, then run:
+The current bundle is **CourtVision-dashboard-Mac-20261118.zip**. Extract to a
+fresh folder and follow [the rehearsal guide](../../docs/mac_demo_rehearsal.md).
+It includes live camera analysis, uploaded-video analysis, CNN/GRU choices,
+frozen pose assets, active basket/area selection and the practice sample.
+Historical Recorded review caches are not included; use Live camera or Upload video.
 
 ```bash
 bash start-dashboard-mac.sh
 ```
 
-Use native Python 3.12–3.13 (the launcher checks it). First launch installs the
-listed dependencies; do this before class. Open **http://127.0.0.1:8766** manually.
-The launcher selects MPS when available; if an accelerator error occurs, stop the
-server and use `bash start-dashboard-mac.sh --device cpu`.
-
-This smaller package includes live shooting, frozen weights and the practice
-sample. It intentionally omits the private recorded pose/court caches; those
-navigation choices are disabled with an explanation. All three recorded pages
-remain available in the full project where their original assets are present.
+Native Apple Silicon Python 3.12/3.13 is required. The launcher verifies packaged
+bytes and installs requirements-upload.txt (including the live dependencies).
+Use --device cpu for accelerator troubleshooting; actual Mac timing still needs
+a rehearsal. See the guide for ten-shot enrolment and teammate testing.
 
 ## Camera and stopping
 
@@ -244,3 +242,31 @@ pre-merge hashes. Recorded playback retains 44 shots, 33 available skeleton over
 and 39 mapped court locations. A Windows `core.autocrlf=true` checkout preserved the
 pinned JSON hashes and the Mac launcher LF bytes. These are regression/smoke checks,
 not a full camera rehearsal or a new accuracy evaluation.
+
+
+### Optional room-rehearsal diagnostic log (19 November 2026)
+
+From the updated dashboard folder on Mac, launch with:
+
+```bash
+COURTVISION_LIVE_DIAGNOSTICS=1 bash start-dashboard-mac.sh
+```
+
+Then start a short live session, choose the basket and shooting area as usual,
+and press Stop when finished. Terminal prints the log location. Share the new
+`outputs/live_diagnostics/*.jsonl` file alongside a screen recording and the
+real shot outcomes. This option is off by default; launching normally disables it.
+
+The log records actual submitted timestamps, detector boxes/confidences, boxes
+accepted by the region filter, selected ball trails, event revisions and final
+Stop results. A header identifies the frozen model files and tracking config.
+It saves no camera images, audio, session token or pose reference names. A log
+cannot reveal visually which object a box covers, so keep the screen recording.
+It can replay association and shot proposal decisions without re-running YOLO.
+Logging adds file-writing overhead; it is for diagnosis, not speed benchmarking.
+Writes stop with a Terminal warning if storage fails or a log reaches 100 MB;
+shooting continues. No tracking thresholds or models are changed by enabling it.
+
+The three experimental room filters were **not installed**: stationary filtering
+showed no improvement and narrowing introduced a false extra court event.
+The comparison and caveats are in the integration evaluation notebook.

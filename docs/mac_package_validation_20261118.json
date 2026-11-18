@@ -1,0 +1,201 @@
+{
+  "date": "2026-11-18",
+  "archive": "live-demo/CourtVision-dashboard-Mac-20261118.zip",
+  "bytes": 116492847,
+  "sha256": "c368d0c5a30849342f6d0ee462c5174dc2056fe104eb20ef4d52c4f75e2d33f3",
+  "package_files_verified": 270,
+  "frozen_files_verified": 16,
+  "source_and_packaged_models_unchanged": true,
+  "shell_syntax_passed": true,
+  "lf_shell_line_endings_verified": true,
+  "python_test_executions": 72,
+  "javascript_tests": 22,
+  "tests": [
+    {
+      "command": [
+        "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\.venv-integration\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_dashboard_package.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "tail": "\ntest_checkout_retains_git_revision_and_missing_git_is_safe (test_dashboard_package.PortableProvenanceTests.test_checkout_retains_git_revision_and_missing_git_is_safe) ... ok\ntest_release_without_git_uses_manifest (test_dashboard_package.PortableProvenanceTests.test_release_without_git_uses_manifest) ... ok\ntest_unversioned_copy_stays_explicitly_unknown (test_dashboard_package.PortableProvenanceTests.test_unversioned_copy_stays_explicitly_unknown) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.009s\n\nOK\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\.venv-integration\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_candidate_window_completion.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "tail": "_completion.CandidateWindowTests.test_pending_candidate_does_not_block_independent_ready_candidate) ... ok\ntest_real_cutoff_before_required_frame_stays_unknown (test_candidate_window_completion.CandidateWindowTests.test_real_cutoff_before_required_frame_stays_unknown) ... ok\ntest_sparse_source_time_does_not_fill_missing_measurements (test_candidate_window_completion.CandidateWindowTests.test_sparse_source_time_does_not_fill_missing_measurements) ... ok\ntest_stop_after_completion_is_idempotent (test_candidate_window_completion.CandidateWindowTests.test_stop_after_completion_is_idempotent) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.007s\n\nOK\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\.venv-integration\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_upload_workflow.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "tail": "ploadTests.test_settings_require_real_regions_identity_and_calibration) ... ok\ntest_ten_reviewed_references_save_without_training_and_require_compatible_setup (test_upload_workflow.UploadTests.test_ten_reviewed_references_save_without_training_and_require_compatible_setup) ... ok\ntest_training_grid_uses_nearest_real_frame_without_duplicating_gaps (test_upload_workflow.UploadTests.test_training_grid_uses_nearest_real_frame_without_duplicating_gaps) ... ok\ntest_vfr_original_pts_playback_and_frame_identity (test_upload_workflow.UploadTests.test_vfr_original_pts_playback_and_frame_identity) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 1.477s\n\nOK\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\.venv-integration\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_dashboard_live.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "tail": "ure_is_explicit_and_recorded_view_works (test_dashboard_live.DashboardLiveTests.test_model_load_failure_is_explicit_and_recorded_view_works) ... ok\ntest_portable_missing_recorded_assets_keeps_live_routes (test_dashboard_live.DashboardLiveTests.test_portable_missing_recorded_assets_keeps_live_routes) ... ok\ntest_recorded_view_never_loads_models_or_changes_results (test_dashboard_live.DashboardLiveTests.test_recorded_view_never_loads_models_or_changes_results) ... ok\ntest_stop_serialises_after_inflight_frame (test_dashboard_live.DashboardLiveTests.test_stop_serialises_after_inflight_frame) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.434s\n\nOK\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\.venv-integration\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_live_regions.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "tail": "alf_box_inside (test_live_regions.RegionTests.test_border_ball_requires_at_least_half_box_inside) ... ok\ntest_filters_actual_detections_without_moving_coordinates (test_live_regions.RegionTests.test_filters_actual_detections_without_moving_coordinates) ... ok\ntest_inside_false_ball_is_retained_known_limit (test_live_regions.RegionTests.test_inside_false_ball_is_retained_known_limit) ... ok\ntest_no_hoop_is_never_synthesised (test_live_regions.RegionTests.test_no_hoop_is_never_synthesised) ... ok\ntest_off_preserves_exact_input (test_live_regions.RegionTests.test_off_preserves_exact_input) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.347s\n\nOK\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\.venv-integration\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_live_form.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "tail": "est_invalid_reference_shape_count_or_values_rejected (test_live_form.ReferenceTests.test_invalid_reference_shape_count_or_values_rejected) ... ok\ntest_overlapping_reference_actions_rejected (test_live_form.ReferenceTests.test_overlapping_reference_actions_rejected) ... ok\ntest_reviewed_profile_saves_once_without_fitting_weights (test_live_form.ReferenceTests.test_reviewed_profile_saves_once_without_fitting_weights) ... ok\ntest_saved_profile_is_immutable_and_sample_cannot_be_used_on_camera (test_live_form.ReferenceTests.test_saved_profile_is_immutable_and_sample_cannot_be_used_on_camera) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 5.028s\n\nOK\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\.venv-integration\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_live_pose.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "tail": "al_and_final_view_has_no_stale_skeleton) ... ok\ntest_no_automatic_selection_or_pose_inference (test_live_pose.PreviewTests.test_no_automatic_selection_or_pose_inference) ... ok\ntest_overlap_and_gap_require_reselection (test_live_pose.PreviewTests.test_overlap_and_gap_require_reselection) ... ok\ntest_selection_draws_only_current_frame_then_missing_track_clears (test_live_pose.PreviewTests.test_selection_draws_only_current_frame_then_missing_track_clears) ... ok\ntest_stale_frame_and_ambiguous_selection_rejected (test_live_pose.PreviewTests.test_stale_frame_and_ambiguous_selection_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.157s\n\nOK\n"
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "tests/test_live_session.js",
+        "tests/test_dashboard_live.js",
+        "tests/test_live_regions.js",
+        "tests/test_live_form.js",
+        "tests/test_live_pose.js",
+        "tests/test_upload_timing.js"
+      ],
+      "returncode": 0,
+      "tail": "ed finalisation can be retried and is never shown as success (0.2306ms)\n\u2714 failed frame still permits finalising accepted server observations (0.2006ms)\n\u2714 failed startup can release browser controls (0.1419ms)\n\u2714 shot history replaces recovered event and displays missing-ending reason (0.2337ms)\n\u2714 model choice is sent on Start and never changed by later frames (0.1768ms)\n\u2714 unknown model is rejected before contacting the server (0.0827ms)\n\u2714 VFR skeleton uses source presentation intervals across seek and gaps (0.4857ms)\n\u2714 microsecond mediaTime rounding selects the displayed source frame (0.0996ms)\n\u2139 tests 22\n\u2139 suites 0\n\u2139 pass 22\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 73.4569\n\n"
+    }
+  ],
+  "live": [
+    {
+      "model": "gru",
+      "frames": 600,
+      "counts": {
+        "made": 0,
+        "missed": 2,
+        "unknown": 1
+      },
+      "pending": 0,
+      "closed": true,
+      "seconds": 14.310159000000112
+    },
+    {
+      "model": "cnn",
+      "frames": 600,
+      "counts": {
+        "made": 0,
+        "missed": 2,
+        "unknown": 1
+      },
+      "pending": 0,
+      "closed": true,
+      "seconds": 10.966746199999761
+    }
+  ],
+  "uploads": [
+    {
+      "model": "gru",
+      "pose_enabled": true,
+      "summary": {
+        "shooters_matched": 2,
+        "pose_feedback_available": 2,
+        "court_locations_available": 0
+      },
+      "outcomes": [
+        "missed",
+        "missed",
+        "unknown"
+      ],
+      "seconds": 21.95304350000015
+    },
+    {
+      "model": "cnn",
+      "pose_enabled": false,
+      "summary": {
+        "shooters_matched": 0,
+        "pose_feedback_available": 0,
+        "court_locations_available": 0
+      },
+      "outcomes": [
+        "missed",
+        "missed",
+        "unknown"
+      ],
+      "seconds": 11.929755699999987
+    }
+  ],
+  "test_device": "cuda",
+  "test_platform": "win32",
+  "extracted_no_git": true,
+  "scope": "Actual extracted package; real model inference. Model/Stop/cutoff behavior and upload pose assets verified. Development sample only.",
+  "limitations": [
+    "Not a Mac MPS benchmark or wheel-installation test",
+    "No physical iPhone, miniature hoop or new ten-shot human enrolment tested here",
+    "Historical recorded-review caches intentionally omitted; live sample and new uploads supported"
+  ]
+}

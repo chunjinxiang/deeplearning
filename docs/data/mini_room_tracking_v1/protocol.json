@@ -1,0 +1,30 @@
+{
+  "source": "C:\\Users\\zisty\\Downloads\\demo.mov",
+  "source_sha256": "fe945d2b9c8bbcd833f2cac2b7ff44066f49a21ff4e664599a67e99dd3ec33d9",
+  "source_type": "screen recording with existing rendered boxes/trails",
+  "crop_xyxy": [
+    365,
+    815,
+    2540,
+    2040
+  ],
+  "resized": [
+    1280,
+    720
+  ],
+  "sampling": "Raw cache has occasional duplicate 0.1-second buckets. Comparison retains the first real screenshot per floor(seconds*10+1e-7) bucket; actual PTS retained.",
+  "detector_weights_unchanged": true,
+  "imgsz": 960,
+  "confidence": 0.1,
+  "frames": 2078,
+  "elapsed": 180.20079509999778,
+  "limitation": "New inference on screen pixels with baked-in overlays. Not the original Mac detections or an accuracy estimate.",
+  "comparison_observations": 1868,
+  "decision": "No experimental tracking filter promoted: stationary suppression did not improve detection; narrowing added a court false event and lost a proxy match.",
+  "protected_assets_verified": true,
+  "cache_sha256": {
+    "outputs/mini_room_tracking_v1/detections.jsonl": "bcf5845b72e9d94c336807f3b53ec737a0c5f53a53a35046ca444cf80032b990",
+    "outputs/upload_long_clip_v1/detections.jsonl": "eb44fbb01b4ca96be630d3d5e8a9dabdafcdfb64848f829de49c881fef199a33",
+    "outputs/live_development_replay_v1/detections.jsonl": "543331418417370512dd5a5c6a39caf6d9f1d172da80e1e9463951c4285b306b"
+  }
+}
