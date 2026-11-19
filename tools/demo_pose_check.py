@@ -1,15 +1,17 @@
-"""The pose side's check for a Mac demo (Apple Silicon: MPS and CPU). Run it on the Mac, from the project root, after
-tools/setup_demo_machine.md ("Mac (Apple Silicon)"):
+"""The pose side's check for any demo machine: an NVIDIA laptop (CUDA), a Mac (Apple Silicon, MPS) or a CPU. Every machine runs the same
+script and prints the same table, so the tables compare. Run it from the project root after tools/setup_demo_machine.md:
 
-    python tools/mac_pose_check.py                       # MPS and CPU
-    python tools/mac_pose_check.py --devices mps --clip outputs/pose/distill/replay_clips/practice_session_02_first_180s_1080p.mp4
+    python tools/demo_pose_check.py                      # --device auto: CUDA, else MPS, else the CPU
+    python tools/demo_pose_check.py --device mps cpu     # a Mac: its GPU and its CPU
+    python tools/demo_pose_check.py --device cuda --json demo_check_4060.json --clip <court video>
 
-(a) Pose speed: stock Accurate (yolo11m-pose, the scored pose model) at 1280, 960 and 640 px on each device, the model alone on 1280x720
-    frames (the live dashboard's frame size). PASS at 20 FPS or more, the live target; otherwise WARN.
+(a) Pose speed: stock Accurate (yolo11m-pose, the scored pose model, PyTorch) at 1280, 960 and 640 px on each device, the model alone on
+    1280x720 frames (the live dashboard's frame size). PASS at 20 FPS or more, the live target; otherwise WARN. On an NVIDIA machine the
+    app can also use TensorRT, which is faster (tools/benchmark_laptop.py); this table stays on PyTorch so machines compare.
 (b) V1 upper scoring time per shot: the median of 20 shots against the committed profile. PASS at 50 ms or less: the app scores a shot
     0.45 s after its release, so this keeps the card within the 0.5 s target; otherwise WARN.
-(c) Score parity: the 20 committed shot windows (data/pose/mac_parity_windows.npz: old own footage, keypoints only, no images) scored with
-    V1 upper, against the reference scores made on the project PC with CUDA (data/pose/mac_parity_reference.json). PASS if every score is
+(c) Score parity: the 20 committed shot windows (data/pose/demo_parity_windows.npz: old own footage, keypoints only, no images) scored with
+    V1 upper, against the reference scores made on the project PC with CUDA (data/pose/demo_parity_reference.json). PASS if every score is
     within 1 point; otherwise WARN. MotionBERT runs in bf16 only on CUDA, so a CPU or MPS can differ by about 1 point for that reason
     alone; the project PC's own CPU (fp32) result is printed next to it to tell that apart from a real problem.
 
@@ -36,14 +38,26 @@ SIZES = (1280, 960, 640)
 FRAME = (1280, 720)
 MIN_FPS, MAX_SCORING_MS, MAX_SCORE_GAP = 20.0, 50.0, 1.0
 CLIPS = (ROOT / "outputs/pose/distill/replay_clips/practice_session_02_first_180s_1080p.mp4", ROOT / "videos/practice_session_02_camera_a_first_180s_cfr30.mp4")
-PARITY_NPZ, PARITY_JSON = ROOT / "data/pose/mac_parity_windows.npz", ROOT / "data/pose/mac_parity_reference.json"
+PARITY_NPZ, PARITY_JSON = ROOT / "data/pose/demo_parity_windows.npz", ROOT / "data/pose/demo_parity_reference.json"
 WARMUP = 5
 
 
-def available_devices():
+def devices_of(choices):
+    """The devices to check, in order and once each: "auto" is CUDA, else MPS, else the CPU (``deploy.resolve_device``); asking for a
+    device this machine doesn't have is an error."""
+    out = []
+    for choice in choices:
+        resolved = deploy.resolve_device(choice)
+        if resolved not in out:
+            out.append(resolved)
+    return out
+
+
+def machine(devices):
     import torch
-    mps = bool(getattr(torch.backends, "mps", None) and torch.backends.mps.is_available())
-    return (["mps"] if mps else []) + ["cpu"]
+    gpu = torch.cuda.get_device_name(0) if any(d.startswith("cuda") for d in devices) else ("Apple GPU (MPS)" if "mps" in devices else None)
+    return {"system": platform.platform(), "cpu": platform.processor() or platform.machine(), "gpu": gpu, "python": platform.python_version(),
+            "torch": torch.__version__, "devices": devices}
 
 
 def load_frames(clip, count):
@@ -116,30 +130,33 @@ HEADER = ("check", "device", "setting", "result", "status")
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--devices", nargs="+", default=None, choices=["mps", "cpu"], help="default: MPS if available, and the CPU")
+    parser.add_argument("--device", nargs="+", default=["auto"], choices=list(deploy.DEVICES),
+                        help="auto (default): CUDA, else MPS, else the CPU; or one or more of cuda, mps, cpu")
     parser.add_argument("--clip", default=None, help="a court video for the pose speed (default: the replay clip if copied)")
-    parser.add_argument("--frames", type=int, default=60, help="timed frames per setting on MPS")
+    parser.add_argument("--frames", type=int, default=60, help="timed frames per setting on a GPU (CUDA or MPS)")
     parser.add_argument("--cpu-frames", type=int, default=15, help="timed frames per setting on the CPU (Accurate is slow there)")
-    parser.add_argument("--json", default=None, help="also save the table here")
+    parser.add_argument("--json", default=None, help="also save the table here, to send back")
     args = parser.parse_args()
-    import torch
-    devices = args.devices or available_devices()
-    print(f"{platform.platform()} | {platform.processor() or platform.machine()} | Python {platform.python_version()} | torch {torch.__version__} | devices {devices}")
+    try:
+        devices = devices_of(args.device)
+    except ValueError as error:
+        sys.exit(str(error))
+    about = machine(devices)
+    print(" | ".join(f"{key} {value}" for key, value in about.items() if value))
     data, reference = np.load(PARITY_NPZ), json.loads(PARITY_JSON.read_text(encoding="utf-8"))
     frames, source = load_frames(args.clip, max(args.frames, args.cpu_frames))
     print(f"pose speed frames: {source}" if frames else f"pose speed skipped: {source}")
     rows = []
     for device in devices:
-        resolved = deploy.resolve_device(device)
         if frames:
-            rows += pose_speed(resolved, frames, args.frames if device == "mps" else args.cpu_frames)
-        rows += scoring(resolved, data, reference)
+            rows += pose_speed(device, frames, args.cpu_frames if device == "cpu" else args.frames)
+        rows += scoring(device, data, reference)
     print()
     print_table(rows)
     counts = {status: sum(row[-1] == status for row in rows) for status in ("PASS", "WARN", "ERROR")}
     print(f"\n{counts['PASS']} PASS, {counts['WARN']} WARN, {counts['ERROR']} ERROR. A WARN on the CPU's speed is expected; see tools/setup_demo_machine.md.")
     if args.json:
-        Path(args.json).write_text(json.dumps({"machine": platform.platform(), "torch": torch.__version__, "rows": [dict(zip(HEADER, row)) for row in rows]}, indent=1) + "\n",
+        Path(args.json).write_text(json.dumps({**about, "frames": source, "rows": [dict(zip(HEADER, row)) for row in rows]}, indent=1) + "\n",
                                    encoding="utf-8")
     sys.exit(1 if counts["ERROR"] else 0)
 

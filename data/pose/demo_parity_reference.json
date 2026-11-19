@@ -1,7 +1,7 @@
 {
  "group": "02 red",
  "scorer": "v1-upper (frozen fit V1 upper, data/pose/score_calibration_v1-upper.json)",
- "rule": "the Mac check: PASS if every score is within 1 point of the CUDA reference",
+ "rule": "the demo check: PASS if every score is within 1 point of the CUDA reference",
  "made_on": {
   "system": "Windows-11-10.0.26300-SP0",
   "torch": "2.14.1+cu130",

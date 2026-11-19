@@ -83,6 +83,28 @@ the `.engine` files.
 
 ## 4. Two-minute check
 
+**The same check on every demo machine** (`tools/demo_pose_check.py`, about 5 minutes): the NVIDIA laptop, a Mac or a CPU-only machine.
+
+```
+python tools/demo_pose_check.py --json demo_check_<machine>.json      # --device auto: CUDA, else MPS, else the CPU
+```
+
+It prints one table with a PASS or WARN for each row, and `--json` saves the table to send back. All machines run the same
+settings, so their tables compare.
+
+| Row | PASS when | What a WARN means |
+|---|---|---|
+| Pose speed, stock Accurate (PyTorch) at 1280, 960 and 640 px, on 1280x720 frames | 20 FPS or more | live video drops frames; a video file still plays at real time |
+| V1 upper scoring time per shot | 50 ms or less | the score card comes later than 0.5 s after the release |
+| Score parity: 20 committed old own shot windows against the project PC's CUDA scores | every score within 1 point | see "About parity" in "Mac (Apple Silicon)" below |
+
+- **Options:** `--device cuda`, `mps` or `cpu`, or several, such as `--device mps cpu`; `--clip <court video>` if the replay clip
+  (section 2) isn't copied.
+- **The pose speed is PyTorch:** on an NVIDIA laptop the app can also use TensorRT, which is faster; see the benchmark below.
+- **Parity on an NVIDIA GPU:** both machines run MotionBERT in bf16 there, so it should pass with room to spare.
+
+Then the speed of every backend, and a try in the app:
+
 ```
 python tools/benchmark_laptop.py --frames 100
 python -m app.pose.live_demo --source 0 --backend tensorrt            # NVIDIA laptop, webcam
@@ -128,19 +150,11 @@ OpenVINO step. Nothing here changes a model, a mapping or a score.
 - optionally, the replay clip `outputs/pose/distill/replay_clips/practice_session_02_first_180s_1080p.mp4`, which the check below uses for
   pose speed.
 
-**3. The check** (`tools/mac_pose_check.py`, about 5 minutes):
+**3. The check:** the demo check of section 4, on the Mac's GPU and its CPU (about 5 minutes):
 
 ```
-python tools/mac_pose_check.py                 # MPS and the CPU; --clip <court video> if the replay clip isn't copied
+python tools/demo_pose_check.py --device mps cpu --json demo_check_mac.json
 ```
-
-It prints one table, with PASS or WARN for each row:
-
-| Row | PASS when | What a WARN means |
-|---|---|---|
-| Pose speed, stock Accurate at 1280, 960 and 640 px, on 1280x720 frames | 20 FPS or more | live video drops frames; a video file still plays at real time |
-| V1 upper scoring time per shot | 50 ms or less | the score card comes later than 0.5 s after the release |
-| Score parity: 20 committed old own shot windows against the project PC's CUDA scores | every score within 1 point | see below |
 
 **About parity:**
 - MotionBERT runs in bf16 only on CUDA, so a Mac (MPS or CPU, fp32) can differ by about 1 point for that reason alone. On the project PC's

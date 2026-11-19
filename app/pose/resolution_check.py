@@ -9,9 +9,9 @@
   - the mean absolute score difference and the Spearman correlation with 1280 px, pooled over the groups;
   - the arm-fault AUC on the injected faults (2D elbow flare and short follow-through, 4 sizes), on the raw V1 upper distance, with a
     paired bootstrap CI of the difference from 1280 px (later shots resampled within groups, seed 0).
-- ``parity``: the Mac check's data (tools/mac_pose_check.py): 20 later shot windows of one old own group and its enrolment windows
-  (keypoints only) in data/pose/mac_parity_windows.npz, and their V1 upper scores here on CUDA (PyTorch, bf16, as the final tests ran) and
-  on the CPU (fp32) in data/pose/mac_parity_reference.json.
+- ``parity``: the demo check's data (tools/demo_pose_check.py, for CUDA, MPS and CPU machines): 20 later shot windows of one old own group and its enrolment windows
+  (keypoints only) in data/pose/demo_parity_windows.npz, and their V1 upper scores here on CUDA (PyTorch, bf16, as the final tests ran) and
+  on the CPU (fp32) in data/pose/demo_parity_reference.json.
 
 Results go in data/pose/resolution_check.json. Usage: python -m app.pose.resolution_check extract | measure | parity
 """
@@ -28,8 +28,8 @@ from courtvision.pose import datasets, evaluate, frozen, generalisation, live, p
 from courtvision.pose.shot_index import ROOT
 
 RESULTS_JSON = ROOT / "data/pose/resolution_check.json"
-PARITY_NPZ = ROOT / "data/pose/mac_parity_windows.npz"
-PARITY_JSON = ROOT / "data/pose/mac_parity_reference.json"
+PARITY_NPZ = ROOT / "data/pose/demo_parity_windows.npz"
+PARITY_JSON = ROOT / "data/pose/demo_parity_reference.json"
 VALIDATED = 1280
 SIZES = (1280, 960, 640)                       # 1280 again: the extraction path against the stored keypoints
 NAMES = {size: f"stock-m-{size}" for size in SIZES}
@@ -147,7 +147,7 @@ def run_measure():
     os.replace(temporary, RESULTS_JSON)
 
 
-# ---------------------------------------------------------------- parity data for the Mac check
+# ---------------------------------------------------------------- parity data for the demo check
 
 def run_parity():
     import torch
@@ -159,7 +159,7 @@ def run_parity():
     np.savez_compressed(PARITY_NPZ, references=references, queries=queries, reference_uids=np.array(enrolment), query_uids=np.array(later))
     references, queries = np.load(PARITY_NPZ)["references"], np.load(PARITY_NPZ)["queries"]        # score exactly what is committed
     reference = {"group": name, "scorer": "v1-upper (frozen fit V1 upper, data/pose/score_calibration_v1-upper.json)",
-                 "rule": "the Mac check: PASS if every score is within 1 point of the CUDA reference",
+                 "rule": "the demo check: PASS if every score is within 1 point of the CUDA reference",
                  "made_on": {"system": platform.platform(), "torch": torch.__version__, "gpu": torch.cuda.get_device_name(0)}, "scores": {}}
     for device in ("cuda", "cpu"):
         model, calibration = engine.frozen_scorer("v1-upper", device, "torch")
