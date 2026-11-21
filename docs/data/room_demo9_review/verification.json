@@ -1,0 +1,13 @@
+{
+  "frames_replayed": 3518,
+  "max_numeric_difference": 1.1920928955078125e-07,
+  "differences_above_1e_5": [],
+  "difference_count": 0,
+  "counts": {
+    "made": 12,
+    "missed": 3,
+    "unknown": 0
+  },
+  "frozen_hashes_checked": 16,
+  "idempotent_stop": true
+}

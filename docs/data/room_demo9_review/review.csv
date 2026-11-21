@@ -1,0 +1,16 @@
+shot,event_id,video_seconds,actual,label_source,predicted,correct,made_score,without_head_fix,without_head_fix_score,observed,observed_before,observed_after,post_contact_observations,short_window_used,time_scale
+1,1,12.4,missed,assistant visual review; provisional,missed,True,0.4554148465394974,missed,0.4775032699108124,21,8,12,9,True,0.375
+2,3,18.27,made,user confirmed from full-action clip,missed,False,0.306201696395874,missed,0.26975778490304947,26,7,18,8,False,0.5
+3,5,24.0,missed,assistant visual review; provisional,made,False,0.5362069010734558,made,0.540121853351593,25,10,14,6,False,0.5
+4,7,30.7,made,assistant visual review; provisional,made,True,0.8886034786701202,made,0.5897223055362701,16,4,11,8,False,0.5
+5,9,37.4,made,user confirmed from full-action clip,made,True,0.5543981790542603,made,0.5376610159873962,21,8,12,5,False,0.5
+6,11,46.2,made,assistant visual review; provisional,made,True,0.7766954600811005,made,0.7298059463500977,18,6,11,8,True,0.375
+7,13,52.33,missed,user confirmed from full-action clip,made,False,0.7259302139282227,made,0.7259302139282227,20,7,12,8,True,0.375
+8,15,59.13,made,assistant visual review; provisional,made,True,0.7294159233570099,made,0.7250543236732483,17,6,10,3,False,0.5
+9,17,64.67,made,assistant visual review; provisional,made,True,0.7686898708343506,made,0.7662541568279266,20,9,10,3,False,0.5
+10,19,69.83,made,assistant visual review; provisional,made,True,0.6706902086734772,made,0.6706902086734772,17,7,9,6,True,0.375
+11,21,77.77,made,assistant visual review; provisional,made,True,0.7310944199562073,made,0.7191275358200073,20,7,12,8,True,0.375
+12,23,83.1,missed,assistant visual review; provisional,missed,True,0.3288171589374542,missed,0.31043845415115356,21,8,12,9,True,0.375
+13,25,89.0,made,assistant visual review; provisional,made,True,0.7262564897537231,made,0.6055996417999268,20,6,13,6,True,0.375
+14,27,96.9,made,assistant visual review; provisional,made,True,0.6164389848709106,made,0.6036312580108643,20,10,9,7,False,0.5
+15,29,102.73,made,assistant visual review; provisional,made,True,0.7995644509792328,made,0.7915353775024414,27,8,18,9,False,0.5
