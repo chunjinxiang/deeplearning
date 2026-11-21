@@ -1,0 +1,2318 @@
+{
+  "sessions": [
+    {
+      "file": "20261121T064743Z-13d84864.jsonl",
+      "frames": 4131,
+      "first_seconds": 0.007,
+      "last_seconds": 146.693,
+      "received_fps": 28.155379518154422,
+      "model": "gru",
+      "room_recovery": false,
+      "counts": {
+        "made": 0,
+        "missed": 0,
+        "unknown": 0
+      },
+      "hashes_verified": 15,
+      "all_logged_views_reproduced": true,
+      "replayed_room_on_counts": {
+        "made": 0,
+        "missed": 0,
+        "unknown": 0
+      },
+      "sha256": "42848edfd0151a59bd359fcdb571cc7e5b1057bae61557f43ae5f468cbe37639"
+    },
+    {
+      "file": "20261121T065048Z-5071a6ba.jsonl",
+      "frames": 2687,
+      "first_seconds": 39.164,
+      "last_seconds": 128.846,
+      "received_fps": 29.950268727280836,
+      "model": "gru",
+      "room_recovery": false,
+      "counts": {
+        "made": 1,
+        "missed": 4,
+        "unknown": 0
+      },
+      "hashes_verified": 15,
+      "all_logged_views_reproduced": true,
+      "replayed_room_on_counts": {
+        "made": 1,
+        "missed": 5,
+        "unknown": 0
+      },
+      "sha256": "7792a505b26dbdb48da72bccbbbf9daceae53a906a37efa59fe353708a36ad17"
+    },
+    {
+      "file": "20261121T065316Z-3740e8c1.jsonl",
+      "frames": 5690,
+      "first_seconds": 19.495,
+      "last_seconds": 209.173,
+      "received_fps": 29.992935395776,
+      "model": "gru",
+      "room_recovery": false,
+      "counts": {
+        "made": 3,
+        "missed": 18,
+        "unknown": 0
+      },
+      "hashes_verified": 15,
+      "all_logged_views_reproduced": true,
+      "replayed_room_on_counts": {
+        "made": 3,
+        "missed": 18,
+        "unknown": 0
+      },
+      "sha256": "c175f4b56c93bdf33ebdd3bd7efe40558a771dfbe4d1c5011863319e104f442b"
+    }
+  ],
+  "matched_log": "20261121T065316Z-3740e8c1.jsonl",
+  "video": {
+    "path": "C:\\Users\\zisty\\Downloads\\demo3(not-up-to-par).mov",
+    "fps": 44.517267968020775,
+    "frames": 7313.0,
+    "width": 3600.0,
+    "height": 2338.0,
+    "duration": 164.27333333333334
+  },
+  "video_sha256": "0db9f94a700bf575f5484605360b0d4d9cfbd28153f8b1febf076e127f786916",
+  "alignment": {
+    "log_minus_screen_seconds": 48.4,
+    "uncertainty_seconds": 0.4,
+    "method": "Moving orange trails matched across screen times 5,10,24,30,59,75,90,110,130,150; same 21-event sequence and outcome/observed counts.",
+    "crop_xyxy": [
+      368,
+      702,
+      2536,
+      1922
+    ]
+  },
+  "attempts": [
+    {
+      "shot": 1,
+      "event_id": 1,
+      "screen_interaction_seconds": 4.9,
+      "observed": 19,
+      "observed_before": 6,
+      "observed_after": 13,
+      "gru": "missed",
+      "gru_made_score": 0.3109801709651947,
+      "cnn": "missed",
+      "cnn_made_score": 0.37322065234184265,
+      "visual_review": null,
+      "review_status": "Outcome not assigned in this diagnosis"
+    },
+    {
+      "shot": 2,
+      "event_id": 3,
+      "screen_interaction_seconds": 14.33,
+      "observed": 21,
+      "observed_before": 7,
+      "observed_after": 14,
+      "gru": "missed",
+      "gru_made_score": 0.3308464586734772,
+      "cnn": "made",
+      "cnn_made_score": 0.6519532799720764,
+      "visual_review": "made",
+      "review_status": "Assistant visual example review, not user-confirmed ground truth"
+    },
+    {
+      "shot": 3,
+      "event_id": 5,
+      "screen_interaction_seconds": 23.33,
+      "observed": 23,
+      "observed_before": 7,
+      "observed_after": 16,
+      "gru": "made",
+      "gru_made_score": 0.501604437828064,
+      "cnn": "made",
+      "cnn_made_score": 0.6844367980957031,
+      "visual_review": "made",
+      "review_status": "Assistant visual example review, not user-confirmed ground truth"
+    },
+    {
+      "shot": 4,
+      "event_id": 7,
+      "screen_interaction_seconds": 30.23,
+      "observed": 25,
+      "observed_before": 8,
+      "observed_after": 17,
+      "gru": "missed",
+      "gru_made_score": 0.4238601624965668,
+      "cnn": "missed",
+      "cnn_made_score": 0.4891134798526764,
+      "visual_review": "made",
+      "review_status": "Assistant visual example review, not user-confirmed ground truth"
+    },
+    {
+      "shot": 5,
+      "event_id": 9,
+      "screen_interaction_seconds": 36.2,
+      "observed": 9,
+      "observed_before": 7,
+      "observed_after": 2,
+      "gru": "missed",
+      "gru_made_score": 0.11303756386041641,
+      "cnn": "missed",
+      "cnn_made_score": 0.30691784620285034,
+      "visual_review": null,
+      "review_status": "Outcome not assigned in this diagnosis"
+    },
+    {
+      "shot": 6,
+      "event_id": 11,
+      "screen_interaction_seconds": 44.1,
+      "observed": 19,
+      "observed_before": 7,
+      "observed_after": 12,
+      "gru": "missed",
+      "gru_made_score": 0.35273709893226624,
+      "cnn": "missed",
+      "cnn_made_score": 0.42991527915000916,
+      "visual_review": null,
+      "review_status": "Outcome not assigned in this diagnosis"
+    },
+    {
+      "shot": 7,
+      "event_id": 13,
+      "screen_interaction_seconds": 52.47,
+      "observed": 9,
+      "observed_before": 7,
+      "observed_after": 2,
+      "gru": "missed",
+      "gru_made_score": 0.15494221448898315,
+      "cnn": "missed",
+      "cnn_made_score": 0.36332157254219055,
+      "visual_review": null,
+      "review_status": "Outcome not assigned in this diagnosis"
+    },
+    {
+      "shot": 8,
+      "event_id": 15,
+      "screen_interaction_seconds": 59.9,
+      "observed": 20,
+      "observed_before": 3,
+      "observed_after": 16,
+      "gru": "missed",
+      "gru_made_score": 0.4719693660736084,
+      "cnn": "made",
+      "cnn_made_score": 0.6066928505897522,
+      "visual_review": null,
+      "review_status": "Outcome not assigned in this diagnosis"
+    },
+    {
+      "shot": 9,
+      "event_id": 17,
+      "screen_interaction_seconds": 65.3,
+      "observed": 19,
+      "observed_before": 4,
+      "observed_after": 15,
+      "gru": "missed",
+      "gru_made_score": 0.27081891894340515,
+      "cnn": "made",
+      "cnn_made_score": 0.5605853199958801,
+      "visual_review": "made",
+      "review_status": "Assistant visual example review, not user-confirmed ground truth"
+    },
+    {
+      "shot": 10,
+      "event_id": 19,
+      "screen_interaction_seconds": 74.17,
+      "observed": 27,
+      "observed_before": 12,
+      "observed_after": 15,
+      "gru": "made",
+      "gru_made_score": 0.7558348774909973,
+      "cnn": "made",
+      "cnn_made_score": 0.6154279708862305,
+      "visual_review": null,
+      "review_status": "Outcome not assigned in this diagnosis"
+    },
+    {
+      "shot": 11,
+      "event_id": 21,
+      "screen_interaction_seconds": 80.8,
+      "observed": 20,
+      "observed_before": 4,
+      "observed_after": 16,
+      "gru": "missed",
+      "gru_made_score": 0.4806559383869171,
+      "cnn": "missed",
+      "cnn_made_score": 0.3423445224761963,
+      "visual_review": null,
+      "review_status": "Outcome not assigned in this diagnosis"
+    },
+    {
+      "shot": 12,
+      "event_id": 23,
+      "screen_interaction_seconds": 93.27,
+      "observed": 11,
+      "observed_before": 7,
+      "observed_after": 4,
+      "gru": "missed",
+      "gru_made_score": 0.15030092000961304,
+      "cnn": "made",
+      "cnn_made_score": 0.5504528880119324,
+      "visual_review": null,
+      "review_status": "Outcome not assigned in this diagnosis"
+    },
+    {
+      "shot": 13,
+      "event_id": 25,
+      "screen_interaction_seconds": 100.37,
+      "observed": 21,
+      "observed_before": 4,
+      "observed_after": 17,
+      "gru": "missed",
+      "gru_made_score": 0.21761567890644073,
+      "cnn": "missed",
+      "cnn_made_score": 0.07603660225868225,
+      "visual_review": null,
+      "review_status": "Outcome not assigned in this diagnosis"
+    },
+    {
+      "shot": 14,
+      "event_id": 27,
+      "screen_interaction_seconds": 105.67,
+      "observed": 20,
+      "observed_before": 4,
+      "observed_after": 16,
+      "gru": "missed",
+      "gru_made_score": 0.2736130952835083,
+      "cnn": "missed",
+      "cnn_made_score": 0.1768825799226761,
+      "visual_review": "missed",
+      "review_status": "Assistant visual example review, not user-confirmed ground truth"
+    },
+    {
+      "shot": 15,
+      "event_id": 29,
+      "screen_interaction_seconds": 111.2,
+      "observed": 19,
+      "observed_before": 5,
+      "observed_after": 14,
+      "gru": "made",
+      "gru_made_score": 0.8650824427604675,
+      "cnn": "made",
+      "cnn_made_score": 0.853388249874115,
+      "visual_review": "made",
+      "review_status": "Assistant visual example review, not user-confirmed ground truth"
+    },
+    {
+      "shot": 16,
+      "event_id": 31,
+      "screen_interaction_seconds": 118.93,
+      "observed": 14,
+      "observed_before": 4,
+      "observed_after": 10,
+      "gru": "missed",
+      "gru_made_score": 0.2302180528640747,
+      "cnn": "made",
+      "cnn_made_score": 0.5741567611694336,
+      "visual_review": null,
+      "review_status": "Outcome not assigned in this diagnosis"
+    },
+    {
+      "shot": 17,
+      "event_id": 33,
+      "screen_interaction_seconds": 126.37,
+      "observed": 20,
+      "observed_before": 4,
+      "observed_after": 16,
+      "gru": "missed",
+      "gru_made_score": 0.49336734414100647,
+      "cnn": "made",
+      "cnn_made_score": 0.7561636567115784,
+      "visual_review": "made",
+      "review_status": "Assistant visual example review, not user-confirmed ground truth"
+    },
+    {
+      "shot": 18,
+      "event_id": 35,
+      "screen_interaction_seconds": 134.63,
+      "observed": 11,
+      "observed_before": 7,
+      "observed_after": 4,
+      "gru": "missed",
+      "gru_made_score": 0.18322573602199554,
+      "cnn": "missed",
+      "cnn_made_score": 0.42763546109199524,
+      "visual_review": null,
+      "review_status": "Outcome not assigned in this diagnosis"
+    },
+    {
+      "shot": 19,
+      "event_id": 37,
+      "screen_interaction_seconds": 141.13,
+      "observed": 24,
+      "observed_before": 7,
+      "observed_after": 17,
+      "gru": "missed",
+      "gru_made_score": 0.43733203411102295,
+      "cnn": "made",
+      "cnn_made_score": 0.5895645618438721,
+      "visual_review": null,
+      "review_status": "Outcome not assigned in this diagnosis"
+    },
+    {
+      "shot": 20,
+      "event_id": 39,
+      "screen_interaction_seconds": 146.03,
+      "observed": 24,
+      "observed_before": 7,
+      "observed_after": 17,
+      "gru": "missed",
+      "gru_made_score": 0.2726062834262848,
+      "cnn": "missed",
+      "cnn_made_score": 0.24379877746105194,
+      "visual_review": "missed",
+      "review_status": "Assistant visual example review, not user-confirmed ground truth"
+    },
+    {
+      "shot": 21,
+      "event_id": 41,
+      "screen_interaction_seconds": 151.97,
+      "observed": 20,
+      "observed_before": 6,
+      "observed_after": 14,
+      "gru": "missed",
+      "gru_made_score": 0.4046421945095062,
+      "cnn": "made",
+      "cnn_made_score": 0.5910758376121521,
+      "visual_review": "made",
+      "review_status": "Assistant visual example review, not user-confirmed ground truth"
+    }
+  ],
+  "input_diagnosis": {
+    "attempts": [
+      {
+        "shot": 1,
+        "event_id": 1,
+        "screen_anchor": 4.9,
+        "observed": 19,
+        "missing": {
+          "no_frame_at_sample_tick": 0,
+          "no_raw_ball_detection": 0,
+          "outside_selected_area": 3,
+          "tracker_did_not_accept_ball": 10
+        },
+        "diagnostic_tail_mask_scores": {
+          "None": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.3109801709651947,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.37322065234184265,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.6": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.26054322719573975,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.49454614520072937,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.8": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.25974544882774353,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.47676315903663635,
+              "outcome_source": "learned_1D_CNN"
+            }
+          }
+        }
+      },
+      {
+        "shot": 2,
+        "event_id": 3,
+        "screen_anchor": 14.33,
+        "observed": 21,
+        "missing": {
+          "no_frame_at_sample_tick": 0,
+          "no_raw_ball_detection": 0,
+          "outside_selected_area": 1,
+          "tracker_did_not_accept_ball": 10
+        },
+        "diagnostic_tail_mask_scores": {
+          "None": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.3308464586734772,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.6519532799720764,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.6": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.3309093713760376,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.6991731524467468,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.8": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.420833021402359,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.7083695530891418,
+              "outcome_source": "learned_1D_CNN"
+            }
+          }
+        }
+      },
+      {
+        "shot": 3,
+        "event_id": 5,
+        "screen_anchor": 23.33,
+        "observed": 23,
+        "missing": {
+          "no_frame_at_sample_tick": 0,
+          "no_raw_ball_detection": 0,
+          "outside_selected_area": 2,
+          "tracker_did_not_accept_ball": 7
+        },
+        "diagnostic_tail_mask_scores": {
+          "None": {
+            "gru": {
+              "predicted": "made",
+              "made_score": 0.501604437828064,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.6844367980957031,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.6": {
+            "gru": {
+              "predicted": "made",
+              "made_score": 0.6896471381187439,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.8182955384254456,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.8": {
+            "gru": {
+              "predicted": "made",
+              "made_score": 0.7295088171958923,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.8086193203926086,
+              "outcome_source": "learned_1D_CNN"
+            }
+          }
+        }
+      },
+      {
+        "shot": 4,
+        "event_id": 7,
+        "screen_anchor": 30.23,
+        "observed": 25,
+        "missing": {
+          "no_frame_at_sample_tick": 0,
+          "no_raw_ball_detection": 0,
+          "outside_selected_area": 0,
+          "tracker_did_not_accept_ball": 7
+        },
+        "diagnostic_tail_mask_scores": {
+          "None": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.4238601624965668,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.4891134798526764,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.6": {
+            "gru": {
+              "predicted": "made",
+              "made_score": 0.6817429065704346,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.6996448040008545,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.8": {
+            "gru": {
+              "predicted": "made",
+              "made_score": 0.7218654751777649,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.6547050476074219,
+              "outcome_source": "learned_1D_CNN"
+            }
+          }
+        }
+      },
+      {
+        "shot": 5,
+        "event_id": 9,
+        "screen_anchor": 36.2,
+        "observed": 9,
+        "missing": {
+          "no_frame_at_sample_tick": 0,
+          "no_raw_ball_detection": 0,
+          "outside_selected_area": 6,
+          "tracker_did_not_accept_ball": 17
+        },
+        "diagnostic_tail_mask_scores": {
+          "None": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.11303756386041641,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.30691784620285034,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.6": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.11303756386041641,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.30691784620285034,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.8": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.11303756386041641,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.30691784620285034,
+              "outcome_source": "learned_1D_CNN"
+            }
+          }
+        }
+      },
+      {
+        "shot": 6,
+        "event_id": 11,
+        "screen_anchor": 44.1,
+        "observed": 19,
+        "missing": {
+          "no_frame_at_sample_tick": 0,
+          "no_raw_ball_detection": 0,
+          "outside_selected_area": 5,
+          "tracker_did_not_accept_ball": 8
+        },
+        "diagnostic_tail_mask_scores": {
+          "None": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.35273709893226624,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.42991527915000916,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.6": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.38326945900917053,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.536673367023468,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.8": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.38326945900917053,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.536673367023468,
+              "outcome_source": "learned_1D_CNN"
+            }
+          }
+        }
+      },
+      {
+        "shot": 7,
+        "event_id": 13,
+        "screen_anchor": 52.47,
+        "observed": 9,
+        "missing": {
+          "no_frame_at_sample_tick": 0,
+          "no_raw_ball_detection": 0,
+          "outside_selected_area": 19,
+          "tracker_did_not_accept_ball": 4
+        },
+        "diagnostic_tail_mask_scores": {
+          "None": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.15494221448898315,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.36332157254219055,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.6": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.15341342985630035,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.39355960488319397,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.8": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.15494221448898315,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.36332157254219055,
+              "outcome_source": "learned_1D_CNN"
+            }
+          }
+        }
+      },
+      {
+        "shot": 8,
+        "event_id": 15,
+        "screen_anchor": 59.9,
+        "observed": 20,
+        "missing": {
+          "no_frame_at_sample_tick": 0,
+          "no_raw_ball_detection": 0,
+          "outside_selected_area": 2,
+          "tracker_did_not_accept_ball": 10
+        },
+        "diagnostic_tail_mask_scores": {
+          "None": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.4719693660736084,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.6066928505897522,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.6": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.22122102975845337,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.38824018836021423,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.8": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.20127268135547638,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.35038304328918457,
+              "outcome_source": "learned_1D_CNN"
+            }
+          }
+        }
+      },
+      {
+        "shot": 9,
+        "event_id": 17,
+        "screen_anchor": 65.3,
+        "observed": 19,
+        "missing": {
+          "no_frame_at_sample_tick": 0,
+          "no_raw_ball_detection": 0,
+          "outside_selected_area": 8,
+          "tracker_did_not_accept_ball": 5
+        },
+        "diagnostic_tail_mask_scores": {
+          "None": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.27081891894340515,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.5605853199958801,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.6": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.2480953335762024,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.6392028331756592,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.8": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.3539149761199951,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.6906964778900146,
+              "outcome_source": "learned_1D_CNN"
+            }
+          }
+        }
+      },
+      {
+        "shot": 10,
+        "event_id": 19,
+        "screen_anchor": 74.17,
+        "observed": 27,
+        "missing": {
+          "no_frame_at_sample_tick": 0,
+          "no_raw_ball_detection": 0,
+          "outside_selected_area": 5,
+          "tracker_did_not_accept_ball": 0
+        },
+        "diagnostic_tail_mask_scores": {
+          "None": {
+            "gru": {
+              "predicted": "made",
+              "made_score": 0.7558348774909973,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.6154279708862305,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.6": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.45292022824287415,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.6440550684928894,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.8": {
+            "gru": {
+              "predicted": "made",
+              "made_score": 0.7605311274528503,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.6943650245666504,
+              "outcome_source": "learned_1D_CNN"
+            }
+          }
+        }
+      },
+      {
+        "shot": 11,
+        "event_id": 21,
+        "screen_anchor": 80.8,
+        "observed": 20,
+        "missing": {
+          "no_frame_at_sample_tick": 0,
+          "no_raw_ball_detection": 0,
+          "outside_selected_area": 3,
+          "tracker_did_not_accept_ball": 9
+        },
+        "diagnostic_tail_mask_scores": {
+          "None": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.4806559383869171,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.3423445224761963,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.6": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.2714715600013733,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.2378603219985962,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.8": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.19338960945606232,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.14608772099018097,
+              "outcome_source": "learned_1D_CNN"
+            }
+          }
+        }
+      },
+      {
+        "shot": 12,
+        "event_id": 23,
+        "screen_anchor": 93.27,
+        "observed": 11,
+        "missing": {
+          "no_frame_at_sample_tick": 0,
+          "no_raw_ball_detection": 0,
+          "outside_selected_area": 17,
+          "tracker_did_not_accept_ball": 4
+        },
+        "diagnostic_tail_mask_scores": {
+          "None": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.15030092000961304,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.5504528880119324,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.6": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.1351025551557541,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.49756526947021484,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.8": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.1351025551557541,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.49756526947021484,
+              "outcome_source": "learned_1D_CNN"
+            }
+          }
+        }
+      },
+      {
+        "shot": 13,
+        "event_id": 25,
+        "screen_anchor": 100.37,
+        "observed": 21,
+        "missing": {
+          "no_frame_at_sample_tick": 0,
+          "no_raw_ball_detection": 0,
+          "outside_selected_area": 6,
+          "tracker_did_not_accept_ball": 5
+        },
+        "diagnostic_tail_mask_scores": {
+          "None": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.21761567890644073,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.07603660225868225,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.6": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.2930063307285309,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.4310368299484253,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.8": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.19760660827159882,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.1735706776380539,
+              "outcome_source": "learned_1D_CNN"
+            }
+          }
+        }
+      },
+      {
+        "shot": 14,
+        "event_id": 27,
+        "screen_anchor": 105.67,
+        "observed": 20,
+        "missing": {
+          "no_frame_at_sample_tick": 0,
+          "no_raw_ball_detection": 0,
+          "outside_selected_area": 10,
+          "tracker_did_not_accept_ball": 2
+        },
+        "diagnostic_tail_mask_scores": {
+          "None": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.2736130952835083,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.1768825799226761,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.6": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.18867208063602448,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.23721766471862793,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.8": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.1992066353559494,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.24273093044757843,
+              "outcome_source": "learned_1D_CNN"
+            }
+          }
+        }
+      },
+      {
+        "shot": 15,
+        "event_id": 29,
+        "screen_anchor": 111.2,
+        "observed": 19,
+        "missing": {
+          "no_frame_at_sample_tick": 0,
+          "no_raw_ball_detection": 0,
+          "outside_selected_area": 9,
+          "tracker_did_not_accept_ball": 4
+        },
+        "diagnostic_tail_mask_scores": {
+          "None": {
+            "gru": {
+              "predicted": "made",
+              "made_score": 0.8650824427604675,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.853388249874115,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.6": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.2386365532875061,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.6262080669403076,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.8": {
+            "gru": {
+              "predicted": "made",
+              "made_score": 0.5164603590965271,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.7594169974327087,
+              "outcome_source": "learned_1D_CNN"
+            }
+          }
+        }
+      },
+      {
+        "shot": 16,
+        "event_id": 31,
+        "screen_anchor": 118.93,
+        "observed": 14,
+        "missing": {
+          "no_frame_at_sample_tick": 0,
+          "no_raw_ball_detection": 0,
+          "outside_selected_area": 14,
+          "tracker_did_not_accept_ball": 4
+        },
+        "diagnostic_tail_mask_scores": {
+          "None": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.2302180528640747,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.5741567611694336,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.6": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.1876687854528427,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.5208712220191956,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.8": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.15462617576122284,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.4734448194503784,
+              "outcome_source": "learned_1D_CNN"
+            }
+          }
+        }
+      },
+      {
+        "shot": 17,
+        "event_id": 33,
+        "screen_anchor": 126.37,
+        "observed": 20,
+        "missing": {
+          "no_frame_at_sample_tick": 0,
+          "no_raw_ball_detection": 0,
+          "outside_selected_area": 6,
+          "tracker_did_not_accept_ball": 6
+        },
+        "diagnostic_tail_mask_scores": {
+          "None": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.49336734414100647,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.7561636567115784,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.6": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.34187889099121094,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.7473516464233398,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.8": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.47780558466911316,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.7719951272010803,
+              "outcome_source": "learned_1D_CNN"
+            }
+          }
+        }
+      },
+      {
+        "shot": 18,
+        "event_id": 35,
+        "screen_anchor": 134.63,
+        "observed": 11,
+        "missing": {
+          "no_frame_at_sample_tick": 0,
+          "no_raw_ball_detection": 0,
+          "outside_selected_area": 12,
+          "tracker_did_not_accept_ball": 9
+        },
+        "diagnostic_tail_mask_scores": {
+          "None": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.18322573602199554,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.42763546109199524,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.6": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.14428935945034027,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.5157169699668884,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.8": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.18791605532169342,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.46773600578308105,
+              "outcome_source": "learned_1D_CNN"
+            }
+          }
+        }
+      },
+      {
+        "shot": 19,
+        "event_id": 37,
+        "screen_anchor": 141.13,
+        "observed": 24,
+        "missing": {
+          "no_frame_at_sample_tick": 0,
+          "no_raw_ball_detection": 0,
+          "outside_selected_area": 2,
+          "tracker_did_not_accept_ball": 6
+        },
+        "diagnostic_tail_mask_scores": {
+          "None": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.43733203411102295,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.5895645618438721,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.6": {
+            "gru": {
+              "predicted": "made",
+              "made_score": 0.621493399143219,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.814117431640625,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.8": {
+            "gru": {
+              "predicted": "made",
+              "made_score": 0.7063903212547302,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.7464571595191956,
+              "outcome_source": "learned_1D_CNN"
+            }
+          }
+        }
+      },
+      {
+        "shot": 20,
+        "event_id": 39,
+        "screen_anchor": 146.03,
+        "observed": 24,
+        "missing": {
+          "no_frame_at_sample_tick": 0,
+          "no_raw_ball_detection": 0,
+          "outside_selected_area": 7,
+          "tracker_did_not_accept_ball": 1
+        },
+        "diagnostic_tail_mask_scores": {
+          "None": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.2726062834262848,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.24379877746105194,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.6": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.10351213067770004,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.2588554620742798,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.8": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.11133351922035217,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "missed",
+              "made_score": 0.2650424838066101,
+              "outcome_source": "learned_1D_CNN"
+            }
+          }
+        }
+      },
+      {
+        "shot": 21,
+        "event_id": 41,
+        "screen_anchor": 151.97,
+        "observed": 20,
+        "missing": {
+          "no_frame_at_sample_tick": 0,
+          "no_raw_ball_detection": 0,
+          "outside_selected_area": 6,
+          "tracker_did_not_accept_ball": 6
+        },
+        "diagnostic_tail_mask_scores": {
+          "None": {
+            "gru": {
+              "predicted": "missed",
+              "made_score": 0.4046421945095062,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.5910758376121521,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.6": {
+            "gru": {
+              "predicted": "made",
+              "made_score": 0.6118354201316833,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.73101407289505,
+              "outcome_source": "learned_1D_CNN"
+            }
+          },
+          "0.8": {
+            "gru": {
+              "predicted": "made",
+              "made_score": 0.5941486954689026,
+              "outcome_source": "learned_GRU"
+            },
+            "cnn": {
+              "predicted": "made",
+              "made_score": 0.6986696124076843,
+              "outcome_source": "learned_1D_CNN"
+            }
+          }
+        }
+      }
+    ],
+    "comparison": {
+      "training": {
+        "attempts": 126,
+        "observed_slots_percentiles": [
+          17.0,
+          26.25,
+          30.0,
+          31.0,
+          32.0
+        ],
+        "absolute_horizontal_velocity_percentiles": [
+          0.059668779373168945,
+          0.1783549427986145,
+          0.21837575435638423,
+          0.30485092163085936
+        ],
+        "vertical_velocity_percentiles": [
+          -0.3267061710357666,
+          -0.23409571647644042,
+          0.06685030460357666,
+          0.337854528427124,
+          0.433951301574707
+        ]
+      },
+      "room": {
+        "attempts": 21,
+        "observed_slots_percentiles": [
+          9.0,
+          19.0,
+          20.0,
+          21.0,
+          27.0
+        ],
+        "absolute_horizontal_velocity_percentiles": [
+          0.06887108087539673,
+          0.28085172176361084,
+          0.3075973689556122,
+          0.3504237532615658
+        ],
+        "vertical_velocity_percentiles": [
+          -0.21368732452392578,
+          -0.09129148721694946,
+          0.10727086663246155,
+          0.27363911271095276,
+          0.3370086789131164
+        ]
+      },
+      "training_npz_sha256": "17dc0330dc8971e514bfdf645c5e0751dd4e3250cc2a179c5d0d54746d785b92",
+      "training_contract_matches_frozen_manifest": true
+    }
+  },
+  "region_ablations": [
+    {
+      "variant": "original",
+      "shooting_area": [
+        422.73062730627305,
+        132.06141248720573,
+        1080.4428044280444,
+        718.0839303991812
+      ],
+      "events": 21,
+      "counts": {
+        "made": 3,
+        "missed": 18,
+        "unknown": 0
+      },
+      "extra_unmatched_to_original": 0,
+      "final_primary_trail": [
+        [
+          6245,
+          555.7247924804688,
+          591.4014587402344
+        ],
+        [
+          6246,
+          555.720703125,
+          591.41650390625
+        ],
+        [
+          6247,
+          555.2308654785156,
+          591.5538635253906
+        ],
+        [
+          6248,
+          555.1334838867188,
+          591.9127502441406
+        ],
+        [
+          6249,
+          555.0602722167969,
+          591.9197387695312
+        ],
+        [
+          6250,
+          554.9357299804688,
+          592.05712890625
+        ],
+        [
+          6251,
+          554.7427673339844,
+          592.2558288574219
+        ],
+        [
+          6252,
+          555.274658203125,
+          591.3689575195312
+        ],
+        [
+          6253,
+          555.2566528320312,
+          591.1546936035156
+        ],
+        [
+          6254,
+          555.1740417480469,
+          591.4495239257812
+        ],
+        [
+          6255,
+          555.3035278320312,
+          591.071533203125
+        ],
+        [
+          6256,
+          555.33935546875,
+          591.3992614746094
+        ],
+        [
+          6257,
+          555.218994140625,
+          591.5742797851562
+        ],
+        [
+          6258,
+          555.2935485839844,
+          591.7028503417969
+        ],
+        [
+          6259,
+          554.68994140625,
+          592.6526794433594
+        ],
+        [
+          6260,
+          550.3525390625,
+          593.5755310058594
+        ],
+        [
+          6261,
+          550.7366333007812,
+          593.0647888183594
+        ],
+        [
+          6262,
+          554.3229064941406,
+          592.83251953125
+        ],
+        [
+          6263,
+          551.4415283203125,
+          592.9540100097656
+        ],
+        [
+          6264,
+          550.4570617675781,
+          593.2894897460938
+        ],
+        [
+          6265,
+          552.9461364746094,
+          592.9044189453125
+        ],
+        [
+          6266,
+          552.4297485351562,
+          593.4243774414062
+        ],
+        [
+          6267,
+          550.8692626953125,
+          593.386962890625
+        ],
+        [
+          6268,
+          552.3628234863281,
+          592.9768371582031
+        ],
+        [
+          6269,
+          552.3919677734375,
+          593.3094787597656
+        ],
+        [
+          6270,
+          552.4237976074219,
+          592.8711853027344
+        ],
+        [
+          6271,
+          551.19775390625,
+          593.599853515625
+        ],
+        [
+          6272,
+          553.4852905273438,
+          592.7911987304688
+        ],
+        [
+          6273,
+          551.8491821289062,
+          592.931640625
+        ],
+        [
+          6274,
+          551.49462890625,
+          592.5088806152344
+        ],
+        [
+          6275,
+          552.3747253417969,
+          592.6758117675781
+        ]
+      ],
+      "final_secondary_trail": [
+        [
+          6245,
+          555.7247924804688,
+          591.4014587402344
+        ],
+        [
+          6246,
+          555.720703125,
+          591.41650390625
+        ],
+        [
+          6247,
+          555.2308654785156,
+          591.5538635253906
+        ],
+        [
+          6248,
+          555.1334838867188,
+          591.9127502441406
+        ],
+        [
+          6249,
+          555.0602722167969,
+          591.9197387695312
+        ],
+        [
+          6250,
+          554.9357299804688,
+          592.05712890625
+        ],
+        [
+          6251,
+          554.7427673339844,
+          592.2558288574219
+        ],
+        [
+          6252,
+          555.274658203125,
+          591.3689575195312
+        ],
+        [
+          6253,
+          555.2566528320312,
+          591.1546936035156
+        ],
+        [
+          6254,
+          555.1740417480469,
+          591.4495239257812
+        ],
+        [
+          6255,
+          555.3035278320312,
+          591.071533203125
+        ],
+        [
+          6256,
+          555.33935546875,
+          591.3992614746094
+        ],
+        [
+          6257,
+          555.218994140625,
+          591.5742797851562
+        ],
+        [
+          6258,
+          555.2935485839844,
+          591.7028503417969
+        ],
+        [
+          6259,
+          554.68994140625,
+          592.6526794433594
+        ],
+        [
+          6260,
+          550.3525390625,
+          593.5755310058594
+        ],
+        [
+          6261,
+          550.7366333007812,
+          593.0647888183594
+        ],
+        [
+          6262,
+          554.3229064941406,
+          592.83251953125
+        ],
+        [
+          6263,
+          551.4415283203125,
+          592.9540100097656
+        ],
+        [
+          6264,
+          550.4570617675781,
+          593.2894897460938
+        ],
+        [
+          6265,
+          552.9461364746094,
+          592.9044189453125
+        ],
+        [
+          6266,
+          552.4297485351562,
+          593.4243774414062
+        ],
+        [
+          6267,
+          550.8692626953125,
+          593.386962890625
+        ],
+        [
+          6268,
+          552.3628234863281,
+          592.9768371582031
+        ],
+        [
+          6269,
+          552.3919677734375,
+          593.3094787597656
+        ],
+        [
+          6270,
+          552.4237976074219,
+          592.8711853027344
+        ],
+        [
+          6271,
+          551.19775390625,
+          593.599853515625
+        ],
+        [
+          6272,
+          553.4852905273438,
+          592.7911987304688
+        ],
+        [
+          6273,
+          551.8491821289062,
+          592.931640625
+        ],
+        [
+          6274,
+          551.49462890625,
+          592.5088806152344
+        ],
+        [
+          6275,
+          552.3747253417969,
+          592.6758117675781
+        ]
+      ]
+    },
+    {
+      "variant": "expand_left",
+      "shooting_area": [
+        262.14022140221414,
+        132.06141248720573,
+        1080.4428044280444,
+        718.0839303991812
+      ],
+      "events": 0,
+      "counts": {
+        "made": 0,
+        "missed": 0,
+        "unknown": 0
+      },
+      "extra_unmatched_to_original": 0,
+      "final_primary_trail": [
+        [
+          6245,
+          346.26612854003906,
+          183.7388687133789
+        ],
+        [
+          6246,
+          346.2080078125,
+          183.38399505615234
+        ],
+        [
+          6247,
+          346.2434844970703,
+          183.9667739868164
+        ],
+        [
+          6248,
+          346.16455078125,
+          184.10811614990234
+        ],
+        [
+          6249,
+          346.2240295410156,
+          184.45367431640625
+        ],
+        [
+          6250,
+          346.2062072753906,
+          184.35133361816406
+        ],
+        [
+          6251,
+          346.1071319580078,
+          184.35140228271484
+        ],
+        [
+          6252,
+          346.314453125,
+          183.90087890625
+        ],
+        [
+          6253,
+          346.2750244140625,
+          184.2332763671875
+        ],
+        [
+          6254,
+          346.2843780517578,
+          184.62491607666016
+        ],
+        [
+          6256,
+          346.2250518798828,
+          184.109375
+        ],
+        [
+          6257,
+          346.1795349121094,
+          183.58563232421875
+        ],
+        [
+          6258,
+          346.2220764160156,
+          184.0344009399414
+        ],
+        [
+          6259,
+          345.6538848876953,
+          182.3775405883789
+        ],
+        [
+          6262,
+          343.4920196533203,
+          183.92261505126953
+        ],
+        [
+          6270,
+          552.4237976074219,
+          592.8711853027344
+        ],
+        [
+          6271,
+          551.19775390625,
+          593.599853515625
+        ],
+        [
+          6272,
+          553.4852905273438,
+          592.7911987304688
+        ],
+        [
+          6273,
+          551.8491821289062,
+          592.931640625
+        ],
+        [
+          6274,
+          551.49462890625,
+          592.5088806152344
+        ],
+        [
+          6275,
+          552.3747253417969,
+          592.6758117675781
+        ]
+      ],
+      "final_secondary_trail": [
+        [
+          6245,
+          346.26612854003906,
+          183.7388687133789
+        ],
+        [
+          6246,
+          346.2080078125,
+          183.38399505615234
+        ],
+        [
+          6247,
+          346.2434844970703,
+          183.9667739868164
+        ],
+        [
+          6248,
+          346.16455078125,
+          184.10811614990234
+        ],
+        [
+          6249,
+          346.2240295410156,
+          184.45367431640625
+        ],
+        [
+          6250,
+          346.2062072753906,
+          184.35133361816406
+        ],
+        [
+          6251,
+          346.1071319580078,
+          184.35140228271484
+        ],
+        [
+          6252,
+          346.314453125,
+          183.90087890625
+        ],
+        [
+          6253,
+          346.2750244140625,
+          184.2332763671875
+        ],
+        [
+          6254,
+          346.2843780517578,
+          184.62491607666016
+        ],
+        [
+          6256,
+          346.2250518798828,
+          184.109375
+        ],
+        [
+          6257,
+          346.1795349121094,
+          183.58563232421875
+        ],
+        [
+          6258,
+          346.2220764160156,
+          184.0344009399414
+        ],
+        [
+          6259,
+          345.6538848876953,
+          182.3775405883789
+        ],
+        [
+          6262,
+          343.4920196533203,
+          183.92261505126953
+        ],
+        [
+          6270,
+          552.4237976074219,
+          592.8711853027344
+        ],
+        [
+          6271,
+          551.19775390625,
+          593.599853515625
+        ],
+        [
+          6272,
+          553.4852905273438,
+          592.7911987304688
+        ],
+        [
+          6273,
+          551.8491821289062,
+          592.931640625
+        ],
+        [
+          6274,
+          551.49462890625,
+          592.5088806152344
+        ],
+        [
+          6275,
+          552.3747253417969,
+          592.6758117675781
+        ]
+      ]
+    },
+    {
+      "variant": "full_frame",
+      "shooting_area": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "events": 0,
+      "counts": {
+        "made": 0,
+        "missed": 0,
+        "unknown": 0
+      },
+      "extra_unmatched_to_original": 0,
+      "final_primary_trail": [
+        [
+          6245,
+          66.03179359436035,
+          506.16041564941406
+        ],
+        [
+          6246,
+          66.97801780700684,
+          506.1611022949219
+        ],
+        [
+          6247,
+          67.09499168395996,
+          506.11793518066406
+        ],
+        [
+          6248,
+          66.66160011291504,
+          506.14039611816406
+        ],
+        [
+          6249,
+          67.01919174194336,
+          506.1404724121094
+        ],
+        [
+          6250,
+          67.22199630737305,
+          506.2070007324219
+        ],
+        [
+          6251,
+          67.36779403686523,
+          506.1953887939453
+        ],
+        [
+          6252,
+          66.74492835998535,
+          506.1489715576172
+        ],
+        [
+          6253,
+          66.39168357849121,
+          506.13746643066406
+        ],
+        [
+          6254,
+          66.43155479431152,
+          506.0569305419922
+        ],
+        [
+          6255,
+          66.68606185913086,
+          506.0574493408203
+        ],
+        [
+          6256,
+          67.33852577209473,
+          506.0518341064453
+        ],
+        [
+          6257,
+          66.69984817504883,
+          506.0653533935547
+        ],
+        [
+          6258,
+          66.44391059875488,
+          506.12620544433594
+        ],
+        [
+          6259,
+          67.02978134155273,
+          505.95896911621094
+        ],
+        [
+          6267,
+          550.8692626953125,
+          593.386962890625
+        ],
+        [
+          6268,
+          552.3628234863281,
+          592.9768371582031
+        ],
+        [
+          6269,
+          552.3919677734375,
+          593.3094787597656
+        ],
+        [
+          6270,
+          552.4237976074219,
+          592.8711853027344
+        ],
+        [
+          6271,
+          551.19775390625,
+          593.599853515625
+        ],
+        [
+          6272,
+          553.4852905273438,
+          592.7911987304688
+        ],
+        [
+          6273,
+          551.8491821289062,
+          592.931640625
+        ],
+        [
+          6274,
+          551.49462890625,
+          592.5088806152344
+        ],
+        [
+          6275,
+          552.3747253417969,
+          592.6758117675781
+        ]
+      ],
+      "final_secondary_trail": [
+        [
+          6245,
+          346.26612854003906,
+          183.7388687133789
+        ],
+        [
+          6246,
+          346.2080078125,
+          183.38399505615234
+        ],
+        [
+          6247,
+          346.2434844970703,
+          183.9667739868164
+        ],
+        [
+          6248,
+          346.16455078125,
+          184.10811614990234
+        ],
+        [
+          6249,
+          346.2240295410156,
+          184.45367431640625
+        ],
+        [
+          6250,
+          346.2062072753906,
+          184.35133361816406
+        ],
+        [
+          6251,
+          346.1071319580078,
+          184.35140228271484
+        ],
+        [
+          6252,
+          346.314453125,
+          183.90087890625
+        ],
+        [
+          6253,
+          346.2750244140625,
+          184.2332763671875
+        ],
+        [
+          6254,
+          346.2843780517578,
+          184.62491607666016
+        ],
+        [
+          6256,
+          346.2250518798828,
+          184.109375
+        ],
+        [
+          6257,
+          346.1795349121094,
+          183.58563232421875
+        ],
+        [
+          6258,
+          346.2220764160156,
+          184.0344009399414
+        ],
+        [
+          6259,
+          345.6538848876953,
+          182.3775405883789
+        ],
+        [
+          6262,
+          343.4920196533203,
+          183.92261505126953
+        ],
+        [
+          6270,
+          552.4237976074219,
+          592.8711853027344
+        ],
+        [
+          6271,
+          551.19775390625,
+          593.599853515625
+        ],
+        [
+          6272,
+          553.4852905273438,
+          592.7911987304688
+        ],
+        [
+          6273,
+          551.8491821289062,
+          592.931640625
+        ],
+        [
+          6274,
+          551.49462890625,
+          592.5088806152344
+        ],
+        [
+          6275,
+          552.3747253417969,
+          592.6758117675781
+        ]
+      ]
+    }
+  ],
+  "assertions": {
+    "original_views_reproduced": 12508,
+    "all_three_finish_results_reproduced": true,
+    "room_on_main_inputs_predictions_and_timings_identical": true,
+    "room_on_internal_event_ids_changed": [
+      8,
+      9,
+      18
+    ],
+    "models_changed": false,
+    "production_code_changed": false
+  },
+  "limitations": [
+    "Screen recording with existing overlays; detector was NOT rerun on it.",
+    "Example outcomes are assistant visual review, not a complete confirmed label set. No overall accuracy reported.",
+    "CNN produces more made predictions; that is not proof of higher overall or balanced accuracy.",
+    "Tail masking is a diagnostic-only input perturbation, bypasses the app quality decision, and is not a validated replacement sampler.",
+    "A missing point with a remaining ball-labelled box does not prove the real ball was detected; that box may be a distractor.",
+    "Changes were tested offline only; existing app/model/sampler/threshold and reviewed court labels remain unchanged."
+  ]
+}

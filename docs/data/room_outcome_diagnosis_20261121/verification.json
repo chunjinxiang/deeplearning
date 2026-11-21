@@ -1,0 +1,12 @@
+{
+  "reproduction_equal": [
+    "events",
+    "inputs and tail probes",
+    "area probes"
+  ],
+  "frozen_files_unchanged": 16,
+  "prior_notebook_cells_unchanged": 70,
+  "executed_new_cells": 10,
+  "notebook_errors": 0,
+  "production_code_changed": false
+}
