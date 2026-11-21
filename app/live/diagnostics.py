@@ -78,7 +78,9 @@ class LiveDiagnostics:
                      visible_joints=sum(bool(p and len(p)==3 and p[2]>=.5) for p in pose.get('keypoints',[])),
                      feedback_enabled=bool(feedback.get('enabled')),
                      usable_references=int(feedback.get('usable_references',0)),
-                     events=[{key:r.get(key) for key in ('event_id','status','eligible_reference')}
+                     tracking=pose.get('tracking'),merged_duplicates=int(pose.get('merged_duplicates',0)),
+                     unclear_overlaps=int(pose.get('unclear_overlaps',0)),
+                     events=[{key:r.get(key) for key in ('event_id','status','eligible_reference','reason_category')}
                              for r in feedback.get('events',[])])
         if state != self.last_pose_state:
             self.write(dict(kind='pose_state',seconds=seconds,**state))

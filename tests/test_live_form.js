@@ -34,3 +34,11 @@ test('environment details are visible only for a warning and enrolment resets',(
   ui.reset({token:'new',feedback:{enabled:false,events:[]}});
   assert.equal(el('environment-panel').hidden,true);assert.equal(el('count').hidden,true);assert.equal(el('save').disabled,true);
 });
+test('a rejected shot shows its plain category and hint, then the original reason',()=>{
+  const {ui,el}=setup();const v=view(0);
+  v.events=[{event_id:7,eligible_reference:false,shooter:null,status:'unmatched',reason:'Tracked ball was not observed near the selected shooting hand.',
+    reason_category:'not enough ball-to-hand evidence',hint:'Keep one ball and the shooting hand in view.'}];
+  ui.update(v);const details=el('rows').children[0].children[3];
+  assert.equal(details.children[0].textContent,'Not enough ball-to-hand evidence: Keep one ball and the shooting hand in view.');
+  assert.match(details.children[1].textContent,/Tracked ball was not observed/);
+});
