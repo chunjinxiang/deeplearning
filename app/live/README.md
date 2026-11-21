@@ -278,7 +278,7 @@ The start options accept `room_recovery: true` only together with
 `regions_enabled: true`. Default is false. The UI enables the required region
 setup automatically and locks both choices during a session. Room recovery
 changes secondary ball association, proposal acceptance and the opt-in
-`miniature_half_time_v1` input profile. The original proposal anchor is retained.
+input profiles. GRU retains `miniature_half_time_v1`. The original proposal anchor is retained.
 The profile uses 0.375 s before / 0.625 s after the anchor on the 30 Hz time grid,
 scales velocity channels by 0.5, and snaps sample timestamps by at most one tick
 to a real measurement. It never interpolates an unseen ball. At least six agreeing
@@ -287,6 +287,14 @@ the basket; existing primary coordinates are never overwritten. Three real
 post-anchor observations within 10 ticks and three hoop widths are required;
 otherwise the outcome is unknown. This quality gate does not label makes/misses.
 CNN/GRU still choose the outcome with their unchanged weights and threshold.
+CNN now uses `miniature_observation_window_v2`: fewer than 16 distinct short-window
+observations select the original two-second training span, with velocity scale
+1.0. Otherwise the one-second span and scale 0.5 remain. An additional delayed
+support check permits a run of three real observations, at most three ticks apart,
+within 20 ticks after the anchor and 1.5 hoop widths of the basket. It stops at the
+first observed departure, so a floor rebound/re-entry cannot supply delayed
+evidence. This check only permits classification; it never assigns an outcome.
+Diagnostics and snapshots report the profile for the selected model.
 The original 1.25 s ending-completion guard stays in force. End-of-recording
 candidates bypass the proposal gate so a
 missing ending remains unknown. No global court thresholds were changed.
@@ -295,8 +303,12 @@ Evaluation and caveats: the **Room recovery: tracking and proposal evidence**
 section at the end of `notebooks/integration/recorded_pipeline_evaluation.ipynb`.
 The subsequent **Miniature-hoop input profile** section contains the updated
 outcome comparison, failed experiments, provisional labels and remaining failures.
-CNN is recommended for this room setup: 30/34 correct, one wrong, three unknown
-across two reused development recordings. Court mode remains the default and
+CNN is recommended for this room setup: 47/54 correct, one wrong, six unknown
+across three reused development recordings, preserving all 44 previously correct
+room-CNN outcomes. Demo4 improved from 14/20 to 17/20; shots 8, 9 and 18 stay
+unknown. The final **Room CNN: delayed exits and sparse inputs** notebook section
+shows the comparison, rejected variants and limits. These are provisional visual
+labels and development results. Court mode remains the default and
 retains exact event/score-input behavior in 26 saved court replay configurations.
 To build when local ignored assets are absent, pass the existing verified
 extracted package root to `scripts/build_live_dashboard_bundle.py --asset-source`;

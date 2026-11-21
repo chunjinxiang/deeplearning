@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import Mock, patch
 import numpy as np
 from test_dashboard_live import fixture, LiveSession
-from courtvision.room_inputs import prepare_room_input, score_room_input, PROFILE
+from courtvision.room_inputs import prepare_room_input, prepare_cnn_room_input, score_room_input, profile_for_model
 
 
 class RoomInputTests(unittest.TestCase):
@@ -35,6 +35,7 @@ class RoomInputTests(unittest.TestCase):
 
     def test_floor_reappearance_does_not_become_a_miss(self):
         xy=self.xy.copy();xy[41:55]=np.nan
+        xy[55:,1] += 100  # Floor evidence is outside the basket neighbourhood.
         model=Mock();self.models.classifiers={'cnn':model}
         result=score_room_input(self.models,xy,0,90,self.hoop,40,(),'cnn')
         self.assertEqual(result['predictions']['cnn']['predicted'],'unknown')
@@ -60,7 +61,40 @@ class RoomInputTests(unittest.TestCase):
             selected.predict.assert_called_once();other.predict.assert_not_called()
             self.assertEqual(selected.predict.call_args.args[0].shape,(1,32,6))
             self.assertEqual(result['predictions'][name]['predicted'],'missed')
-            self.assertEqual(result['room_input']['profile'],PROFILE)
+            self.assertEqual(result['room_input']['profile'],profile_for_model(name))
+
+    def test_delayed_exit_uses_real_evidence_and_model_decides_outcome(self):
+        xy=self.xy.copy();xy[41:53]=np.nan;before=xy.copy()
+        model=Mock();model.predict.return_value=[dict(predicted='missed',made_score=.2)]
+        self.models.classifiers={'cnn':model}
+        result=score_room_input(self.models,xy,0,90,self.hoop,40,(),'cnn')
+        self.assertEqual(result['room_input']['delayed_contact_ticks'],[53,54,55])
+        self.assertEqual(result['predictions']['cnn']['predicted'],'missed')
+        model.predict.assert_called_once()
+        np.testing.assert_equal(xy,before)
+
+    def test_departure_then_rebound_cannot_supply_delayed_support(self):
+        xy=self.xy.copy();xy[41:53]=np.nan;xy[42]=[120,300]
+        model=Mock();self.models.classifiers={'cnn':model}
+        result=score_room_input(self.models,xy,0,90,self.hoop,40,(),'cnn')
+        self.assertFalse(result['room_input']['delayed_contact_supported'])
+        self.assertEqual(result['predictions']['cnn']['predicted'],'unknown')
+        model.predict.assert_not_called()
+
+    def test_sparse_window_uses_real_points_and_stays_inside_recording(self):
+        xy=self.xy.copy();xy[::2]=np.nan
+        raw,info=prepare_cnn_room_input(self.models.sampler,xy[:47],0,46,self.hoop,40,())
+        self.assertLessEqual(max(info['sampled_ticks']),46)
+        self.assertEqual(info['observed'],len(set(t for t,v in zip(info['sampled_ticks'],raw[:,4]) if v)))
+        for tick,visible in zip(info['sampled_ticks'],raw[:,4]):
+            if visible:self.assertTrue(np.isfinite(xy[tick]).all())
+
+    def test_gru_keeps_original_missing_interaction_gate(self):
+        xy=self.xy.copy();xy[41:53]=np.nan
+        model=Mock();self.models.classifiers={'gru':model}
+        result=score_room_input(self.models,xy,0,90,self.hoop,40,(),'gru')
+        self.assertEqual(result['predictions']['gru']['predicted'],'unknown')
+        model.predict.assert_not_called()
 
     def test_court_session_never_calls_room_scorer(self):
         with patch('engine.score_room_input',side_effect=AssertionError('Room scorer in court mode')):

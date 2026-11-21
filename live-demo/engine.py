@@ -14,7 +14,7 @@ from courtvision.core import YOLODetector
 from courtvision.live_recovery import RecoverySession
 from courtvision.trajectory_classifier import FrozenTrajectoryScorer
 from courtvision.trajectory_cnn import FrozenTrajectoryCNNScorer
-from courtvision.room_inputs import PROFILE as ROOM_INPUT_PROFILE, score_room_input
+from courtvision.room_inputs import profile_for_model, score_room_input
 
 MODEL_LABELS = {"gru": "Combined GRU", "cnn": "Trajectory 1D CNN"}
 
@@ -142,7 +142,7 @@ class LiveSession:
             trail=[list(p) for p in r.primary.history if p[0] >= r.last_tick-30],
             recovery_trail=[list(p) for p in r.secondary.history if p[0] >= r.last_tick-30])
         if r.room_recovery:
-            self.last_view.update(room_recovery=True, room_input_profile=ROOM_INPUT_PROFILE,
+            self.last_view.update(room_recovery=True, room_input_profile=profile_for_model(self._model_name),
                                   rejected_proposals=len(r.rejected))
         return self.last_view
 

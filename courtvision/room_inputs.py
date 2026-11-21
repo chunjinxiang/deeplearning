@@ -6,7 +6,12 @@ measurements enter the network. Court mode keeps its original input contract.
 import numpy as np
 
 PROFILE = "miniature_half_time_v1"
+CNN_PROFILE = "miniature_observation_window_v2"
 TIME_SCALE = 0.5
+
+
+def profile_for_model(model_name):
+    return CNN_PROFILE if model_name == "cnn" else PROFILE
 
 
 def prepare_room_input(sampler, xy, start, end, hoop, anchor, recovery_points=()):
@@ -62,13 +67,71 @@ def prepare_room_input(sampler, xy, start, end, hoop, anchor, recovery_points=()
     return raw, metadata
 
 
+def prepare_cnn_room_input(sampler, xy, start, end, hoop, anchor, recovery_points=()):
+    """Select real delayed-exit evidence and widen sparse CNN inputs.
+
+    Keep the original anchor and gap filling. A late run must occur before the
+    track leaves the basket neighbourhood; a floor rebound cannot supply it.
+    Neither class predictions nor scores participate in selecting an input.
+    """
+    recovery_points = tuple(recovery_points)
+    raw, info = prepare_room_input(sampler, xy, start, end, hoop, anchor, recovery_points)
+    info.update(profile=CNN_PROFILE, original_observed=info['observed'],
+                delayed_contact_ticks=[], delayed_contact_supported=False)
+    if raw is None:
+        return raw, info
+    xy = np.array(xy, dtype=float, copy=True)
+    recovery = {int(t): (x, y) for t, x, y in recovery_points}
+    for tick in info['recovered_ticks']:
+        xy[tick-start] = recovery[tick]
+    observed = np.flatnonzero(np.isfinite(xy).all(axis=1)) + start
+    width = hoop[2]-hoop[0]
+    cx = (hoop[0]+hoop[2])/2
+    run, supported = [], []
+    for tick in observed:
+        if not anchor < tick <= anchor+20:
+            continue
+        point = xy[tick-start]
+        # Stop at the first observed departure. Later re-entry may be a floor
+        # rebound or retrieval. Missing coordinates are never fabricated.
+        if abs(point[0]-cx) > 1.5*width or abs(point[1]-hoop[1]) > 1.5*width:
+            break
+        if run and tick-run[-1] > 3:
+            run = []
+        run.append(int(tick))
+        if len(run) >= 3:
+            supported = run.copy()
+            break
+    info.update(delayed_contact_ticks=supported, delayed_contact_supported=bool(supported))
+    # Half of the 32 input slots should be distinct observations. Dense tracks
+    # retain the existing one-second view; sparse tracks get the original
+    # two-second training span, with real-point recovery and timestamp snapping.
+    if info['observed'] < 16:
+        scale = 1.0
+        first = max(start, anchor-round(.75*30*scale))
+        last = min(end, anchor+round(1.25*30*scale))
+        frames = np.linspace(first, last, 32).astype(int)
+        if len(observed):
+            for j, tick in enumerate(frames):
+                nearest = observed[np.argmin(abs(observed-tick))]
+                if abs(nearest-tick) <= 1:
+                    frames[j] = nearest
+        raw = sampler.trajectory_features(xy, start, frames, hoop)
+        raw[:, 2:4] *= scale
+        seen = np.unique(frames[raw[:, 4].astype(bool)])
+        info.update(time_scale=scale, sampled_ticks=frames.tolist(), observed=int(len(seen)),
+                    observed_before=int(sum(seen < anchor)), observed_after=int(sum(seen > anchor)))
+    return raw, info
+
+
 def score_room_input(models, xy, start, end, hoop, anchor, recovery_points, model_name):
-    raw, info = prepare_room_input(models.sampler, xy, start, end, hoop, anchor, recovery_points)
+    prepare = prepare_cnn_room_input if model_name == 'cnn' else prepare_room_input
+    raw, info = prepare(models.sampler, xy, start, end, hoop, anchor, recovery_points)
     minimum = models.config["features"]["minimum_observed_points"]
     reason = "neural_model"
     if raw is None or info["observed"] < minimum or not info["observed_before"] or not info["observed_after"]:
         reason = "insufficient_track"
-    elif info["post_contact_observations"] < 3:
+    elif info["post_contact_observations"] < 3 and not info.get('delayed_contact_supported', False):
         reason = "basket_interaction_not_observed"
     prediction = dict(predicted="unknown", reason=reason, observed=info["observed"])
     if reason == "neural_model":

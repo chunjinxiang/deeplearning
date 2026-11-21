@@ -167,28 +167,33 @@ For the miniature hoop, enable **Room / miniature hoop recovery next session**
 before pressing Start. This also enables basket and shooting-area selection.
 Select the actual rim/net and the whole ball flight, including the ending below
 the hoop. Keep court mapping off in a room. Choose **Trajectory 1D CNN** for this
-miniature setup; it performed better than GRU in the two reviewed room recordings.
+miniature setup; it performed better than GRU in the three reviewed room recordings.
 Both models remain selectable; their checkpoint files are unchanged.
 The live status reports unsupported proposals rejected; these are not missed shots.
 Stop before changing mode. Leave room recovery **off** for normal court footage.
 
-The updated room input profile samples a shorter physical-time window, fills
-supported gaps from the recovery track without replacing primary measurements,
-and returns **unknown (ball lost at basket)** when the recorded interaction lacks
-enough observations. It does not decide makes with a geometric crossing rule.
+The CNN room profile normally uses a one-second input. Sparse tracks use the
+original two-second training span. It can accept a delayed net exit while the
+tracked ball stays near the basket, but cannot use a later floor rebound as that
+evidence. Supported recovery points may fill gaps; primary measurements are not
+replaced. Missing interaction evidence stays **unknown (ball lost at basket)**.
+The model still chooses made/missed. GRU keeps its previous room input behavior.
 
 CNN outcome replay against provisional assistant visual labels:
 
-| Recording | Previous correct | Updated correct | Wrong | Unknown |
+| Recording | Previous room profile correct | Updated correct | Wrong | Unknown |
 | --- | ---: | ---: | ---: | ---: |
-| demo2 | 9/13 | 13/13 | 0 | 0 |
-| demo3 | 13/21 | 17/21 | 1 | 3 |
+| demo2 | 13/13 | 13/13 | 0 | 0 |
+| demo3 | 17/21 | 17/21 | 1 | 3 |
+| demo4 | 14/20 | 17/20 | 0 | 3 |
 
-No previously correct CNN prediction was lost in these two replays. All five
-reviewed misses remained correctly classified. These are reused development
-recordings, not independent accuracy estimates; only five misses were available.
-The latest recording still has one false miss and three makes with missing ball
-evidence. This is an improvement, not a claim that the physical demo is solved.
+No previously correct room-CNN prediction was lost across these 54 attempts.
+The five previously recognised misses stay correct; demo4's only miss remains
+unknown, along with two makes. Shots 1, 19 and 20 in demo4 are recovered.
+These provisional labels and reused recordings informed the change, so the
+results are development evidence, not independent accuracy estimates. Only six
+reviewed misses are available. Demo3 still has one false miss and three unknowns.
+This is an improvement, not a claim that the physical demo is solved.
 
 The earlier tracking test recovered 13/13 attempts with no unmatched proposals.
 At about 10 fps it recovered 10/13; at about 5 fps it recovered none. Those counts

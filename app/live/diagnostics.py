@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import uuid
-from courtvision.room_inputs import PROFILE as ROOM_INPUT_PROFILE
+from courtvision.room_inputs import profile_for_model
 
 
 def serial(value):
@@ -35,7 +35,7 @@ class LiveDiagnostics:
                       for p in paths if p.is_file()}
             self.write(dict(kind='start', schema=1, model=model, device=device, config=config,
                             sha256=hashes, time_grid_fps=30, room_recovery=room_recovery,
-                            room_input_profile=ROOM_INPUT_PROFILE if room_recovery else None,
+                            room_input_profile=profile_for_model(model) if room_recovery else None,
                             note='Detector outputs, not raw video. No image, audio, name or session token stored.'))
             print('Live diagnostic log: ' + str(self.path), flush=True)
         except Exception as error:
