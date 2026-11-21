@@ -5,6 +5,20 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from courtvision.uploads import pipeline
+from tools.check_dashboard_package import dependencies, pose_import_problem
+
+class PoseDependencyTests(unittest.TestCase):
+    def test_live_install_includes_video_helper_imported_by_frozen_pose(self):
+        root=Path(__file__).resolve().parents[1]
+        self.assertIn(['imageio-ffmpeg','0.6.0'],list(dependencies(root/'requirements-upload.txt')))
+
+    def test_dependency_check_reports_broken_pose_import_before_recording(self):
+        with patch('tools.check_dashboard_package.importlib.import_module',side_effect=ModuleNotFoundError("No module named 'imageio_ffmpeg'")):
+            self.assertIn('imageio_ffmpeg',pose_import_problem())
+
+    def test_dependency_check_accepts_working_pose_imports(self):
+        with patch('tools.check_dashboard_package.importlib.import_module',return_value=object()):
+            self.assertIsNone(pose_import_problem())
 
 class PortableProvenanceTests(unittest.TestCase):
     def test_release_without_git_uses_manifest(self):

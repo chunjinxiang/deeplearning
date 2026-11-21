@@ -91,10 +91,14 @@ class DashboardLiveService:
                 except Exception as error:
                     print(f'Live model loading failed: {error}', flush=True)
                     raise LiveError(503,'Live models could not load. Check Terminal and prepared live-demo assets; try --device cpu for an accelerator error.') from error
-            if self.session is not None and not self.closed:
-                replaced = self.session.finish()
-                if self.diagnostics is not None:
-                    self.diagnostics.finish(replaced, 'restart')
+            # An explicitly requested reference/feedback session must be usable
+            # before replacing a running session or accepting camera frames.
+            if enabled and self.form_runtime is None:
+                try:self.form_runtime=self.form_loader(self.device)
+                except Exception as error:
+                    raise LiveError(503,'Pose reference session could not start: '+str(error)+
+                        '. Restart with the updated launcher to install the required dependencies. '
+                        'For shooting only, turn off pose feedback before Start.') from error
             pose_error=None
             if pose_enabled and self.pose_detector is None:
                 try:self.pose_detector=self.pose_loader(self.device)
@@ -106,6 +110,13 @@ class DashboardLiveService:
                     self.pose_detector.imgsz=wanted
                     try:self.pose_detector.predict(np.zeros((720,1280,3),dtype=np.uint8))
                     except Exception as error:pose_error=str(error)
+            if enabled and pose_error:
+                raise LiveError(503,'Pose reference session could not start: '+pose_error+
+                    '. Check the pose assets and camera setup before collecting reference shots.')
+            if self.session is not None and not self.closed:
+                replaced = self.session.finish()
+                if self.diagnostics is not None:
+                    self.diagnostics.finish(replaced, 'restart')
             self.pose=SelectedPersonPreview(self.pose_detector,pose_enabled,pose_error)
             self.token = secrets.token_hex(16)
             form_error=None;environment_warning=None
@@ -113,9 +124,6 @@ class DashboardLiveService:
                 from app.pose.environment import warning
                 environment_warning=warning()
                 if environment_warning:print(environment_warning,flush=True)
-            if enabled and self.form_runtime is None:
-                try:self.form_runtime=self.form_loader(self.device)
-                except Exception as error:form_error='Frozen form feedback unavailable: '+str(error)
             try:self.feedback=LiveFormFeedback(enabled,name,hand,self.form_runtime,profile,references,form_error,self.token,environment_warning=environment_warning)
             except Exception as error:self.feedback=LiveFormFeedback(enabled,name,hand,error='Reference scoring unavailable: '+str(error),session_id=self.token,environment_warning=environment_warning)
             self.regions=ShootingRegions(region_enabled)
@@ -181,6 +189,8 @@ class DashboardLiveService:
                 self.court_association.record(seconds,self.pose,view['boxes'])
                 self.court.record(image,seconds,self.pose,detections)
                 feedback=self._feedback_view(view)
+                if self.diagnostics is not None:
+                    self.diagnostics.pose_state(seconds,pose,feedback)
                 return {**view,'pose':pose,'feedback':feedback,'court':self._court_view(view,feedback),'regions':self.regions.snapshot()}
             except (ValueError,TypeError) as error:
                 raise LiveError(400,str(error)) from error
@@ -241,9 +251,10 @@ class DashboardLiveService:
             if not self.closed:
                 session = self.session or self._new_session(1280)
                 view=session.finish()
-                if self.diagnostics is not None:
-                    self.diagnostics.finish(view)
                 feedback=self._feedback_view(view)
+                if self.diagnostics is not None:
+                    self.diagnostics.pose_state(self.pose.last_time or 0,self.pose.snapshot(closed=True),feedback)
+                    self.diagnostics.finish(view)
                 self.final = {**view,'pose':self.pose.snapshot(closed=True),'feedback':feedback,'court':self._court_view(view,feedback),'regions':self.regions.snapshot()}
                 self.closed = True
             return self.final

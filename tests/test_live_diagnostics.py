@@ -14,6 +14,19 @@ from test_dashboard_live import fixture, LiveSession
 
 
 class DiagnosticsTests(unittest.TestCase):
+    def test_pose_readiness_is_logged_without_identity_or_joint_coordinates(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);log=LiveDiagnostics(root/'logs',root,'cnn','cpu',{})
+            pose=dict(enabled=True,available=True,selected_box=[1,2,3,4],keypoints=[[123,456,.9]])
+            feedback=dict(enabled=True,name='Private player',usable_references=1,
+                          events=[dict(event_id=7,status='associated_estimate',eligible_reference=True,shooter='Private player')])
+            log.pose_state(1,pose,feedback);log.pose_state(2,pose,feedback)
+            pose['selected_box']=None;log.pose_state(3,pose,feedback);log.close()
+            data=log.path.read_text();rows=[json.loads(x) for x in data.splitlines() if json.loads(x)['kind']=='pose_state']
+            self.assertEqual(len(rows),2)
+            self.assertEqual(rows[0]['visible_joints'],1)
+            self.assertTrue(rows[0]['selected']);self.assertFalse(rows[1]['selected'])
+            self.assertNotIn('Private player',data);self.assertNotIn('keypoints',data);self.assertNotIn('456',data)
     def test_on_off_equal_and_replay_and_stop_idempotent(self):
         results = []
         with tempfile.TemporaryDirectory() as temp:

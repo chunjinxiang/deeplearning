@@ -84,16 +84,30 @@ class ReferenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):f.save_profile(self.store,list(range(10)))
 
 class FormApiTests(DashboardLiveTests):
-    def test_feedback_failure_leaves_shooting_and_stop_working(self):
+    def test_feedback_load_failure_refuses_enrolment_but_allows_shooting_only(self):
         self.service.form_loader=lambda _: (_ for _ in ()).throw(ValueError('missing frozen asset'))
         self.service.pose_loader=lambda _:SimpleNamespace(predict=lambda image:[])
         response=self.start_request(headers={'X-Model':'cnn'},json={'enabled':True,'name':'Player','hand':'left'})
+        self.assertEqual(response.status_code,503)
+        self.assertIn('could not start',response.text)
+        self.assertTrue(self.service.closed)
+        response=self.start_request(headers={'X-Model':'cnn'},json={'enabled':False})
         self.assertEqual(response.status_code,200);token=response.json()['token']
-        self.assertIn('unavailable',response.json()['feedback']['status'])
         self.assertEqual(self.frame(token).status_code,200)
         self.assertEqual(self.client.post('/api/live/profile',headers={'X-Session':token},json=[1,2,3,4,5]).status_code,409)
         final=self.stop(token);self.assertEqual(final.status_code,200);self.assertEqual(final.json()['pending'],0)
         self.assertEqual(self.stop(token).json(),final.json())
+    def test_failed_form_start_preserves_existing_shooting_session(self):
+        started=self.start_request(headers={'X-Model':'cnn'},json={'enabled':False}).json()
+        token=started['token'];self.assertEqual(self.frame(token).status_code,200)
+        previous=self.service.session
+        self.service.form_loader=lambda _: (_ for _ in ()).throw(ModuleNotFoundError('imageio_ffmpeg'))
+        response=self.start_request(headers={'X-Model':'cnn'},json={'enabled':True})
+        self.assertEqual(response.status_code,503)
+        self.assertIs(self.service.session,previous)
+        self.assertEqual(self.service.token,token)
+        self.assertFalse(self.service.closed)
+        self.assertEqual(self.frame(token).status_code,200)
     def test_bad_feedback_settings_and_profile_source_are_rejected(self):
         self.assertEqual(self.start_request(json={'enabled':'true'}).status_code,400)
         self.assertEqual(self.start_request(json={'enabled':True,'hand':'unknown'}).status_code,400)

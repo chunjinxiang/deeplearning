@@ -6,7 +6,21 @@ court mapping. The latest ending-window fix is included. Model weights are uncha
 This is a new folder; do not extract over an older installation or copy its .venv.
 Keep the old folder if it has your saved reference profiles or uploaded results.
 
-The current package is `CourtVision-dashboard-Mac-20261121-head-recovery-v1.zip`.
+The current package is `CourtVision-dashboard-Mac-20261121-pose-preflight-v1.zip`.
+It adds the missing `imageio-ffmpeg` dependency and checks real pose imports at
+startup. A requested pose-reference session now refuses to start if its frozen
+scorer cannot load. Shooting-only sessions remain available. The video shows
+an explicit warning when pose feedback needs a shooter selection. Diagnostic
+logs now include pose readiness changes (no player names or joint coordinates).
+The shooting runtime, CNN/GRU weights and court pipeline are unchanged from the
+head-recovery package. This is a pose setup fix, not a shooting accuracy fix.
+
+First perform two normal shots and Stop. Confirm both appear as usable reference
+candidates before attempting a full enrolment. If not, keep the matching JSONL
+and screen recording and resolve selection/coverage before recording ten shots.
+For a full enrolment, start a fresh session and collect at least ten usable shots;
+references from separate unsaved sessions are not automatically combined.
+
 Its room CNN input profile remains `miniature_observed_window_v4`: the new fix is
 in tracking, so a new input-profile name is not expected. A weak player box
 covering the basket can no longer veto an approaching ball in the secondary

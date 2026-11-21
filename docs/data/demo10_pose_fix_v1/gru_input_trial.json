@@ -1,0 +1,6065 @@
+{
+  "rows": [
+    {
+      "dataset": "demo2",
+      "shot": 1,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.31881701946258545
+    },
+    {
+      "dataset": "demo2",
+      "shot": 1,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.2628857418894768
+    },
+    {
+      "dataset": "demo2",
+      "shot": 1,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.44904372096061707
+    },
+    {
+      "dataset": "demo2",
+      "shot": 1,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.37596696615219116
+    },
+    {
+      "dataset": "demo2",
+      "shot": 2,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7353301048278809
+    },
+    {
+      "dataset": "demo2",
+      "shot": 2,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7527091801166534
+    },
+    {
+      "dataset": "demo2",
+      "shot": 2,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7353301048278809
+    },
+    {
+      "dataset": "demo2",
+      "shot": 2,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7527091801166534
+    },
+    {
+      "dataset": "demo2",
+      "shot": 3,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6274247765541077
+    },
+    {
+      "dataset": "demo2",
+      "shot": 3,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6212415099143982
+    },
+    {
+      "dataset": "demo2",
+      "shot": 3,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6274247765541077
+    },
+    {
+      "dataset": "demo2",
+      "shot": 3,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6212415099143982
+    },
+    {
+      "dataset": "demo2",
+      "shot": 4,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8536979556083679
+    },
+    {
+      "dataset": "demo2",
+      "shot": 4,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7871421575546265
+    },
+    {
+      "dataset": "demo2",
+      "shot": 4,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6635364294052124
+    },
+    {
+      "dataset": "demo2",
+      "shot": 4,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6849911510944366
+    },
+    {
+      "dataset": "demo2",
+      "shot": 5,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3652009963989258
+    },
+    {
+      "dataset": "demo2",
+      "shot": 5,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.2972041368484497
+    },
+    {
+      "dataset": "demo2",
+      "shot": 5,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.6875293254852295
+    },
+    {
+      "dataset": "demo2",
+      "shot": 5,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.6654469668865204
+    },
+    {
+      "dataset": "demo2",
+      "shot": 6,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8171878457069397
+    },
+    {
+      "dataset": "demo2",
+      "shot": 6,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8027762472629547
+    },
+    {
+      "dataset": "demo2",
+      "shot": 6,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8171878457069397
+    },
+    {
+      "dataset": "demo2",
+      "shot": 6,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8027762472629547
+    },
+    {
+      "dataset": "demo2",
+      "shot": 7,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6461131572723389
+    },
+    {
+      "dataset": "demo2",
+      "shot": 7,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6109117567539215
+    },
+    {
+      "dataset": "demo2",
+      "shot": 7,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6461131572723389
+    },
+    {
+      "dataset": "demo2",
+      "shot": 7,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6109117567539215
+    },
+    {
+      "dataset": "demo2",
+      "shot": 8,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7021267414093018
+    },
+    {
+      "dataset": "demo2",
+      "shot": 8,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6951466798782349
+    },
+    {
+      "dataset": "demo2",
+      "shot": 8,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7627442479133606
+    },
+    {
+      "dataset": "demo2",
+      "shot": 8,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7648521065711975
+    },
+    {
+      "dataset": "demo2",
+      "shot": 9,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.11881404370069504
+    },
+    {
+      "dataset": "demo2",
+      "shot": 9,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.11747651547193527
+    },
+    {
+      "dataset": "demo2",
+      "shot": 9,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.1223718523979187
+    },
+    {
+      "dataset": "demo2",
+      "shot": 9,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.1169213354587555
+    },
+    {
+      "dataset": "demo2",
+      "shot": 10,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7842278480529785
+    },
+    {
+      "dataset": "demo2",
+      "shot": 10,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7567959725856781
+    },
+    {
+      "dataset": "demo2",
+      "shot": 10,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7976608276367188
+    },
+    {
+      "dataset": "demo2",
+      "shot": 10,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7249777019023895
+    },
+    {
+      "dataset": "demo2",
+      "shot": 11,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3001648485660553
+    },
+    {
+      "dataset": "demo2",
+      "shot": 11,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.25371675193309784
+    },
+    {
+      "dataset": "demo2",
+      "shot": 11,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3001648485660553
+    },
+    {
+      "dataset": "demo2",
+      "shot": 11,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.25371675193309784
+    },
+    {
+      "dataset": "demo2",
+      "shot": 12,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.13953137397766113
+    },
+    {
+      "dataset": "demo2",
+      "shot": 12,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.11117695644497871
+    },
+    {
+      "dataset": "demo2",
+      "shot": 12,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.12481164187192917
+    },
+    {
+      "dataset": "demo2",
+      "shot": 12,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.09915950894355774
+    },
+    {
+      "dataset": "demo2",
+      "shot": 13,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8176541328430176
+    },
+    {
+      "dataset": "demo2",
+      "shot": 13,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8110108375549316
+    },
+    {
+      "dataset": "demo2",
+      "shot": 13,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8388893008232117
+    },
+    {
+      "dataset": "demo2",
+      "shot": 13,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8083662986755371
+    },
+    {
+      "dataset": "demo3",
+      "shot": 1,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.30659791827201843
+    },
+    {
+      "dataset": "demo3",
+      "shot": 1,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.364722341299057
+    },
+    {
+      "dataset": "demo3",
+      "shot": 1,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.30659791827201843
+    },
+    {
+      "dataset": "demo3",
+      "shot": 1,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.364722341299057
+    },
+    {
+      "dataset": "demo3",
+      "shot": 2,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7442410588264465
+    },
+    {
+      "dataset": "demo3",
+      "shot": 2,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7383149862289429
+    },
+    {
+      "dataset": "demo3",
+      "shot": 2,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7442410588264465
+    },
+    {
+      "dataset": "demo3",
+      "shot": 2,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7383149862289429
+    },
+    {
+      "dataset": "demo3",
+      "shot": 3,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8187574744224548
+    },
+    {
+      "dataset": "demo3",
+      "shot": 3,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8243606388568878
+    },
+    {
+      "dataset": "demo3",
+      "shot": 3,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7190176844596863
+    },
+    {
+      "dataset": "demo3",
+      "shot": 3,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7185104489326477
+    },
+    {
+      "dataset": "demo3",
+      "shot": 4,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8056914210319519
+    },
+    {
+      "dataset": "demo3",
+      "shot": 4,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8092494606971741
+    },
+    {
+      "dataset": "demo3",
+      "shot": 4,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6844696998596191
+    },
+    {
+      "dataset": "demo3",
+      "shot": 4,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6788153648376465
+    },
+    {
+      "dataset": "demo3",
+      "shot": 5,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo3",
+      "shot": 5,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo3",
+      "shot": 5,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo3",
+      "shot": 5,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo3",
+      "shot": 6,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.45618128776550293
+    },
+    {
+      "dataset": "demo3",
+      "shot": 6,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.5858429819345474
+    },
+    {
+      "dataset": "demo3",
+      "shot": 6,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.45618128776550293
+    },
+    {
+      "dataset": "demo3",
+      "shot": 6,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.5858429819345474
+    },
+    {
+      "dataset": "demo3",
+      "shot": 7,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo3",
+      "shot": 7,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo3",
+      "shot": 7,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo3",
+      "shot": 7,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo3",
+      "shot": 8,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.36722850799560547
+    },
+    {
+      "dataset": "demo3",
+      "shot": 8,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.4262382984161377
+    },
+    {
+      "dataset": "demo3",
+      "shot": 8,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.7356207966804504
+    },
+    {
+      "dataset": "demo3",
+      "shot": 8,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.7404172420501709
+    },
+    {
+      "dataset": "demo3",
+      "shot": 9,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6251280903816223
+    },
+    {
+      "dataset": "demo3",
+      "shot": 9,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6540430784225464
+    },
+    {
+      "dataset": "demo3",
+      "shot": 9,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6251280903816223
+    },
+    {
+      "dataset": "demo3",
+      "shot": 9,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6540430784225464
+    },
+    {
+      "dataset": "demo3",
+      "shot": 10,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8551499843597412
+    },
+    {
+      "dataset": "demo3",
+      "shot": 10,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8388597071170807
+    },
+    {
+      "dataset": "demo3",
+      "shot": 10,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8551499843597412
+    },
+    {
+      "dataset": "demo3",
+      "shot": 10,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8388597071170807
+    },
+    {
+      "dataset": "demo3",
+      "shot": 11,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.40250787138938904
+    },
+    {
+      "dataset": "demo3",
+      "shot": 11,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.48157234489917755
+    },
+    {
+      "dataset": "demo3",
+      "shot": 11,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.40250787138938904
+    },
+    {
+      "dataset": "demo3",
+      "shot": 11,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.48157234489917755
+    },
+    {
+      "dataset": "demo3",
+      "shot": 12,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.13306349515914917
+    },
+    {
+      "dataset": "demo3",
+      "shot": 12,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.22895772755146027
+    },
+    {
+      "dataset": "demo3",
+      "shot": 12,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.13306349515914917
+    },
+    {
+      "dataset": "demo3",
+      "shot": 12,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.22895772755146027
+    },
+    {
+      "dataset": "demo3",
+      "shot": 13,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3897939622402191
+    },
+    {
+      "dataset": "demo3",
+      "shot": 13,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.46246252954006195
+    },
+    {
+      "dataset": "demo3",
+      "shot": 13,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.7266108393669128
+    },
+    {
+      "dataset": "demo3",
+      "shot": 13,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.7290476560592651
+    },
+    {
+      "dataset": "demo3",
+      "shot": 14,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.1492556482553482
+    },
+    {
+      "dataset": "demo3",
+      "shot": 14,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.15917256474494934
+    },
+    {
+      "dataset": "demo3",
+      "shot": 14,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.09811890125274658
+    },
+    {
+      "dataset": "demo3",
+      "shot": 14,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.11398040875792503
+    },
+    {
+      "dataset": "demo3",
+      "shot": 15,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5852540135383606
+    },
+    {
+      "dataset": "demo3",
+      "shot": 15,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6741848289966583
+    },
+    {
+      "dataset": "demo3",
+      "shot": 15,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5852540135383606
+    },
+    {
+      "dataset": "demo3",
+      "shot": 15,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6741848289966583
+    },
+    {
+      "dataset": "demo3",
+      "shot": 16,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.13986171782016754
+    },
+    {
+      "dataset": "demo3",
+      "shot": 16,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.2602117583155632
+    },
+    {
+      "dataset": "demo3",
+      "shot": 16,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.13986171782016754
+    },
+    {
+      "dataset": "demo3",
+      "shot": 16,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.2602117583155632
+    },
+    {
+      "dataset": "demo3",
+      "shot": 17,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6390382647514343
+    },
+    {
+      "dataset": "demo3",
+      "shot": 17,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6547507047653198
+    },
+    {
+      "dataset": "demo3",
+      "shot": 17,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6390382647514343
+    },
+    {
+      "dataset": "demo3",
+      "shot": 17,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6547507047653198
+    },
+    {
+      "dataset": "demo3",
+      "shot": 18,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo3",
+      "shot": 18,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo3",
+      "shot": 18,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo3",
+      "shot": 18,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo3",
+      "shot": 19,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.797325074672699
+    },
+    {
+      "dataset": "demo3",
+      "shot": 19,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8027026057243347
+    },
+    {
+      "dataset": "demo3",
+      "shot": 19,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5476155281066895
+    },
+    {
+      "dataset": "demo3",
+      "shot": 19,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5682150721549988
+    },
+    {
+      "dataset": "demo3",
+      "shot": 20,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.08786380290985107
+    },
+    {
+      "dataset": "demo3",
+      "shot": 20,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.1084766611456871
+    },
+    {
+      "dataset": "demo3",
+      "shot": 20,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.07374732941389084
+    },
+    {
+      "dataset": "demo3",
+      "shot": 20,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.09402915462851524
+    },
+    {
+      "dataset": "demo3",
+      "shot": 21,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7349932193756104
+    },
+    {
+      "dataset": "demo3",
+      "shot": 21,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7709013819694519
+    },
+    {
+      "dataset": "demo3",
+      "shot": 21,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7502760887145996
+    },
+    {
+      "dataset": "demo3",
+      "shot": 21,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7489890158176422
+    },
+    {
+      "dataset": "demo4",
+      "shot": 1,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo4",
+      "shot": 1,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo4",
+      "shot": 1,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo4",
+      "shot": 1,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo4",
+      "shot": 2,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5420976281166077
+    },
+    {
+      "dataset": "demo4",
+      "shot": 2,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6439613103866577
+    },
+    {
+      "dataset": "demo4",
+      "shot": 2,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5420976281166077
+    },
+    {
+      "dataset": "demo4",
+      "shot": 2,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6439613103866577
+    },
+    {
+      "dataset": "demo4",
+      "shot": 3,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8272622227668762
+    },
+    {
+      "dataset": "demo4",
+      "shot": 3,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8208896219730377
+    },
+    {
+      "dataset": "demo4",
+      "shot": 3,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8272622227668762
+    },
+    {
+      "dataset": "demo4",
+      "shot": 3,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8208896219730377
+    },
+    {
+      "dataset": "demo4",
+      "shot": 4,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6741595268249512
+    },
+    {
+      "dataset": "demo4",
+      "shot": 4,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6927405595779419
+    },
+    {
+      "dataset": "demo4",
+      "shot": 4,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5901722311973572
+    },
+    {
+      "dataset": "demo4",
+      "shot": 4,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.594513475894928
+    },
+    {
+      "dataset": "demo4",
+      "shot": 5,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8105875849723816
+    },
+    {
+      "dataset": "demo4",
+      "shot": 5,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8220371603965759
+    },
+    {
+      "dataset": "demo4",
+      "shot": 5,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8248711228370667
+    },
+    {
+      "dataset": "demo4",
+      "shot": 5,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8292686343193054
+    },
+    {
+      "dataset": "demo4",
+      "shot": 6,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.4691500663757324
+    },
+    {
+      "dataset": "demo4",
+      "shot": 6,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.5613541603088379
+    },
+    {
+      "dataset": "demo4",
+      "shot": 6,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.5385573506355286
+    },
+    {
+      "dataset": "demo4",
+      "shot": 6,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.5864928662776947
+    },
+    {
+      "dataset": "demo4",
+      "shot": 7,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.654809832572937
+    },
+    {
+      "dataset": "demo4",
+      "shot": 7,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6495702564716339
+    },
+    {
+      "dataset": "demo4",
+      "shot": 7,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.654809832572937
+    },
+    {
+      "dataset": "demo4",
+      "shot": 7,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6495702564716339
+    },
+    {
+      "dataset": "demo4",
+      "shot": 8,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo4",
+      "shot": 8,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo4",
+      "shot": 8,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo4",
+      "shot": 8,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo4",
+      "shot": 9,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo4",
+      "shot": 9,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo4",
+      "shot": 9,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo4",
+      "shot": 9,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo4",
+      "shot": 10,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5626626014709473
+    },
+    {
+      "dataset": "demo4",
+      "shot": 10,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5745465755462646
+    },
+    {
+      "dataset": "demo4",
+      "shot": 10,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5626626014709473
+    },
+    {
+      "dataset": "demo4",
+      "shot": 10,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5745465755462646
+    },
+    {
+      "dataset": "demo4",
+      "shot": 11,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.31926149129867554
+    },
+    {
+      "dataset": "demo4",
+      "shot": 11,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.39589668810367584
+    },
+    {
+      "dataset": "demo4",
+      "shot": 11,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.6692101955413818
+    },
+    {
+      "dataset": "demo4",
+      "shot": 11,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.6568706631660461
+    },
+    {
+      "dataset": "demo4",
+      "shot": 12,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6639888882637024
+    },
+    {
+      "dataset": "demo4",
+      "shot": 12,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7048062086105347
+    },
+    {
+      "dataset": "demo4",
+      "shot": 12,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7665049433708191
+    },
+    {
+      "dataset": "demo4",
+      "shot": 12,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7574865818023682
+    },
+    {
+      "dataset": "demo4",
+      "shot": 13,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8676056265830994
+    },
+    {
+      "dataset": "demo4",
+      "shot": 13,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8790719509124756
+    },
+    {
+      "dataset": "demo4",
+      "shot": 13,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8676056265830994
+    },
+    {
+      "dataset": "demo4",
+      "shot": 13,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8790719509124756
+    },
+    {
+      "dataset": "demo4",
+      "shot": 14,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6498330235481262
+    },
+    {
+      "dataset": "demo4",
+      "shot": 14,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6240610480308533
+    },
+    {
+      "dataset": "demo4",
+      "shot": 14,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6498330235481262
+    },
+    {
+      "dataset": "demo4",
+      "shot": 14,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6240610480308533
+    },
+    {
+      "dataset": "demo4",
+      "shot": 15,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.29801586270332336
+    },
+    {
+      "dataset": "demo4",
+      "shot": 15,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.29004599153995514
+    },
+    {
+      "dataset": "demo4",
+      "shot": 15,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.29801586270332336
+    },
+    {
+      "dataset": "demo4",
+      "shot": 15,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.29004599153995514
+    },
+    {
+      "dataset": "demo4",
+      "shot": 16,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.531740128993988
+    },
+    {
+      "dataset": "demo4",
+      "shot": 16,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6843165755271912
+    },
+    {
+      "dataset": "demo4",
+      "shot": 16,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.511395275592804
+    },
+    {
+      "dataset": "demo4",
+      "shot": 16,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6305078268051147
+    },
+    {
+      "dataset": "demo4",
+      "shot": 17,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6881075501441956
+    },
+    {
+      "dataset": "demo4",
+      "shot": 17,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6890277862548828
+    },
+    {
+      "dataset": "demo4",
+      "shot": 17,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6881075501441956
+    },
+    {
+      "dataset": "demo4",
+      "shot": 17,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6890277862548828
+    },
+    {
+      "dataset": "demo4",
+      "shot": 18,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo4",
+      "shot": 18,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo4",
+      "shot": 18,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo4",
+      "shot": 18,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo4",
+      "shot": 19,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.11805924773216248
+    },
+    {
+      "dataset": "demo4",
+      "shot": 19,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.20002339780330658
+    },
+    {
+      "dataset": "demo4",
+      "shot": 19,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.17561499774456024
+    },
+    {
+      "dataset": "demo4",
+      "shot": 19,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3342972472310066
+    },
+    {
+      "dataset": "demo4",
+      "shot": 20,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo4",
+      "shot": 20,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo4",
+      "shot": 20,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo4",
+      "shot": 20,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo5",
+      "shot": 1,
+      "variant": "current",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.21046839654445648
+    },
+    {
+      "dataset": "demo5",
+      "shot": 1,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.29855798929929733
+    },
+    {
+      "dataset": "demo5",
+      "shot": 1,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.21046839654445648
+    },
+    {
+      "dataset": "demo5",
+      "shot": 1,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.29855798929929733
+    },
+    {
+      "dataset": "demo5",
+      "shot": 3,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3445388972759247
+    },
+    {
+      "dataset": "demo5",
+      "shot": 3,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.432585671544075
+    },
+    {
+      "dataset": "demo5",
+      "shot": 3,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.4493732750415802
+    },
+    {
+      "dataset": "demo5",
+      "shot": 3,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.5517168790102005
+    },
+    {
+      "dataset": "demo5",
+      "shot": 4,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.666351854801178
+    },
+    {
+      "dataset": "demo5",
+      "shot": 4,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6679978966712952
+    },
+    {
+      "dataset": "demo5",
+      "shot": 4,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7527690529823303
+    },
+    {
+      "dataset": "demo5",
+      "shot": 4,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7772902846336365
+    },
+    {
+      "dataset": "demo5",
+      "shot": 5,
+      "variant": "current",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.894728422164917
+    },
+    {
+      "dataset": "demo5",
+      "shot": 5,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.9034685790538788
+    },
+    {
+      "dataset": "demo5",
+      "shot": 5,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8894469738006592
+    },
+    {
+      "dataset": "demo5",
+      "shot": 5,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8927168548107147
+    },
+    {
+      "dataset": "demo5",
+      "shot": 6,
+      "variant": "current",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.35197556018829346
+    },
+    {
+      "dataset": "demo5",
+      "shot": 6,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.4004892259836197
+    },
+    {
+      "dataset": "demo5",
+      "shot": 6,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.7605018615722656
+    },
+    {
+      "dataset": "demo5",
+      "shot": 6,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.754840612411499
+    },
+    {
+      "dataset": "demo5",
+      "shot": 7,
+      "variant": "current",
+      "actual": null,
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo5",
+      "shot": 7,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo5",
+      "shot": 7,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo5",
+      "shot": 7,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo5",
+      "shot": 8,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.23185594379901886
+    },
+    {
+      "dataset": "demo5",
+      "shot": 8,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3137830123305321
+    },
+    {
+      "dataset": "demo5",
+      "shot": 8,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.43457934260368347
+    },
+    {
+      "dataset": "demo5",
+      "shot": 8,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.5330007821321487
+    },
+    {
+      "dataset": "demo5",
+      "shot": 9,
+      "variant": "current",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8845633864402771
+    },
+    {
+      "dataset": "demo5",
+      "shot": 9,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.892416775226593
+    },
+    {
+      "dataset": "demo5",
+      "shot": 9,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8955092430114746
+    },
+    {
+      "dataset": "demo5",
+      "shot": 9,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8976224362850189
+    },
+    {
+      "dataset": "demo5",
+      "shot": 10,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.22203417122364044
+    },
+    {
+      "dataset": "demo5",
+      "shot": 10,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.2974109873175621
+    },
+    {
+      "dataset": "demo5",
+      "shot": 10,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3294077217578888
+    },
+    {
+      "dataset": "demo5",
+      "shot": 10,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.42004941403865814
+    },
+    {
+      "dataset": "demo5",
+      "shot": 11,
+      "variant": "current",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8572309613227844
+    },
+    {
+      "dataset": "demo5",
+      "shot": 11,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8614150881767273
+    },
+    {
+      "dataset": "demo5",
+      "shot": 11,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8731294274330139
+    },
+    {
+      "dataset": "demo5",
+      "shot": 11,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8757222890853882
+    },
+    {
+      "dataset": "demo5",
+      "shot": 12,
+      "variant": "current",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6882757544517517
+    },
+    {
+      "dataset": "demo5",
+      "shot": 12,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7418571710586548
+    },
+    {
+      "dataset": "demo5",
+      "shot": 12,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8089835047721863
+    },
+    {
+      "dataset": "demo5",
+      "shot": 12,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8156696557998657
+    },
+    {
+      "dataset": "demo5",
+      "shot": 13,
+      "variant": "current",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8043398857116699
+    },
+    {
+      "dataset": "demo5",
+      "shot": 13,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8538657128810883
+    },
+    {
+      "dataset": "demo5",
+      "shot": 13,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6458967924118042
+    },
+    {
+      "dataset": "demo5",
+      "shot": 13,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7679099142551422
+    },
+    {
+      "dataset": "demo5",
+      "shot": 14,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3410084545612335
+    },
+    {
+      "dataset": "demo5",
+      "shot": 14,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.39740487933158875
+    },
+    {
+      "dataset": "demo5",
+      "shot": 14,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.7603978514671326
+    },
+    {
+      "dataset": "demo5",
+      "shot": 14,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.756440281867981
+    },
+    {
+      "dataset": "demo5",
+      "shot": 15,
+      "variant": "current",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8330397009849548
+    },
+    {
+      "dataset": "demo5",
+      "shot": 15,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8555529713630676
+    },
+    {
+      "dataset": "demo5",
+      "shot": 15,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8330397009849548
+    },
+    {
+      "dataset": "demo5",
+      "shot": 15,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8555529713630676
+    },
+    {
+      "dataset": "demo5",
+      "shot": 16,
+      "variant": "current",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7369124293327332
+    },
+    {
+      "dataset": "demo5",
+      "shot": 16,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6230795383453369
+    },
+    {
+      "dataset": "demo5",
+      "shot": 16,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6293387413024902
+    },
+    {
+      "dataset": "demo5",
+      "shot": 16,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5321249514818192
+    },
+    {
+      "dataset": "demo5",
+      "shot": 17,
+      "variant": "current",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.2553333342075348
+    },
+    {
+      "dataset": "demo5",
+      "shot": 17,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.19768019765615463
+    },
+    {
+      "dataset": "demo5",
+      "shot": 17,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.2553333342075348
+    },
+    {
+      "dataset": "demo5",
+      "shot": 17,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.19768019765615463
+    },
+    {
+      "dataset": "demo5",
+      "shot": 18,
+      "variant": "current",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.735924482345581
+    },
+    {
+      "dataset": "demo5",
+      "shot": 18,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7214550077915192
+    },
+    {
+      "dataset": "demo5",
+      "shot": 18,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.735924482345581
+    },
+    {
+      "dataset": "demo5",
+      "shot": 18,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7214550077915192
+    },
+    {
+      "dataset": "demo5",
+      "shot": 19,
+      "variant": "current",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.907928466796875
+    },
+    {
+      "dataset": "demo5",
+      "shot": 19,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.9120416641235352
+    },
+    {
+      "dataset": "demo5",
+      "shot": 19,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.907928466796875
+    },
+    {
+      "dataset": "demo5",
+      "shot": 19,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.9120416641235352
+    },
+    {
+      "dataset": "demo5",
+      "shot": 20,
+      "variant": "current",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.17963361740112305
+    },
+    {
+      "dataset": "demo5",
+      "shot": 20,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.184064120054245
+    },
+    {
+      "dataset": "demo5",
+      "shot": 20,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.17963361740112305
+    },
+    {
+      "dataset": "demo5",
+      "shot": 20,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.184064120054245
+    },
+    {
+      "dataset": "demo5",
+      "shot": 21,
+      "variant": "current",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.24659061431884766
+    },
+    {
+      "dataset": "demo5",
+      "shot": 21,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.22981204837560654
+    },
+    {
+      "dataset": "demo5",
+      "shot": 21,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.24659061431884766
+    },
+    {
+      "dataset": "demo5",
+      "shot": 21,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.22981204837560654
+    },
+    {
+      "dataset": "demo6",
+      "shot": 1,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5716338753700256
+    },
+    {
+      "dataset": "demo6",
+      "shot": 1,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6312724351882935
+    },
+    {
+      "dataset": "demo6",
+      "shot": 1,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5716338753700256
+    },
+    {
+      "dataset": "demo6",
+      "shot": 1,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6312724351882935
+    },
+    {
+      "dataset": "demo6",
+      "shot": 2,
+      "variant": "current",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8536913990974426
+    },
+    {
+      "dataset": "demo6",
+      "shot": 2,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8583782017230988
+    },
+    {
+      "dataset": "demo6",
+      "shot": 2,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8536913990974426
+    },
+    {
+      "dataset": "demo6",
+      "shot": 2,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8583782017230988
+    },
+    {
+      "dataset": "demo6",
+      "shot": 3,
+      "variant": "current",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7795300483703613
+    },
+    {
+      "dataset": "demo6",
+      "shot": 3,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7827374935150146
+    },
+    {
+      "dataset": "demo6",
+      "shot": 3,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7795300483703613
+    },
+    {
+      "dataset": "demo6",
+      "shot": 3,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7827374935150146
+    },
+    {
+      "dataset": "demo6",
+      "shot": 4,
+      "variant": "current",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.12282446026802063
+    },
+    {
+      "dataset": "demo6",
+      "shot": 4,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.1328757181763649
+    },
+    {
+      "dataset": "demo6",
+      "shot": 4,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.09542685747146606
+    },
+    {
+      "dataset": "demo6",
+      "shot": 4,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.10809135809540749
+    },
+    {
+      "dataset": "demo6",
+      "shot": 5,
+      "variant": "current",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8716105818748474
+    },
+    {
+      "dataset": "demo6",
+      "shot": 5,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8787535727024078
+    },
+    {
+      "dataset": "demo6",
+      "shot": 5,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7586021423339844
+    },
+    {
+      "dataset": "demo6",
+      "shot": 5,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7614891231060028
+    },
+    {
+      "dataset": "demo6",
+      "shot": 6,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5618664622306824
+    },
+    {
+      "dataset": "demo6",
+      "shot": 6,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6495965421199799
+    },
+    {
+      "dataset": "demo6",
+      "shot": 6,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5618664622306824
+    },
+    {
+      "dataset": "demo6",
+      "shot": 6,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6495965421199799
+    },
+    {
+      "dataset": "demo6",
+      "shot": 7,
+      "variant": "current",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6783018708229065
+    },
+    {
+      "dataset": "demo6",
+      "shot": 7,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7462695240974426
+    },
+    {
+      "dataset": "demo6",
+      "shot": 7,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6783018708229065
+    },
+    {
+      "dataset": "demo6",
+      "shot": 7,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7462695240974426
+    },
+    {
+      "dataset": "demo6",
+      "shot": 8,
+      "variant": "current",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.23468269407749176
+    },
+    {
+      "dataset": "demo6",
+      "shot": 8,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.30708105117082596
+    },
+    {
+      "dataset": "demo6",
+      "shot": 8,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.2805096507072449
+    },
+    {
+      "dataset": "demo6",
+      "shot": 8,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3526996672153473
+    },
+    {
+      "dataset": "demo6",
+      "shot": 9,
+      "variant": "current",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7990090847015381
+    },
+    {
+      "dataset": "demo6",
+      "shot": 9,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7973040342330933
+    },
+    {
+      "dataset": "demo6",
+      "shot": 9,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7990090847015381
+    },
+    {
+      "dataset": "demo6",
+      "shot": 9,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7973040342330933
+    },
+    {
+      "dataset": "demo6",
+      "shot": 10,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6218954920768738
+    },
+    {
+      "dataset": "demo6",
+      "shot": 10,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6841942667961121
+    },
+    {
+      "dataset": "demo6",
+      "shot": 10,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "missed",
+      "made_score": 0.3410504162311554
+    },
+    {
+      "dataset": "demo6",
+      "shot": 10,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "missed",
+      "made_score": 0.3989509493112564
+    },
+    {
+      "dataset": "demo6",
+      "shot": 11,
+      "variant": "current",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.22421415150165558
+    },
+    {
+      "dataset": "demo6",
+      "shot": 11,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.29813364893198013
+    },
+    {
+      "dataset": "demo6",
+      "shot": 11,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.22421415150165558
+    },
+    {
+      "dataset": "demo6",
+      "shot": 11,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.29813364893198013
+    },
+    {
+      "dataset": "demo6",
+      "shot": 12,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7360822558403015
+    },
+    {
+      "dataset": "demo6",
+      "shot": 12,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.703092634677887
+    },
+    {
+      "dataset": "demo6",
+      "shot": 12,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7360822558403015
+    },
+    {
+      "dataset": "demo6",
+      "shot": 12,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.703092634677887
+    },
+    {
+      "dataset": "demo6",
+      "shot": 13,
+      "variant": "current",
+      "actual": null,
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo6",
+      "shot": 13,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo6",
+      "shot": 13,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo6",
+      "shot": 13,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo6",
+      "shot": 14,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3242562711238861
+    },
+    {
+      "dataset": "demo6",
+      "shot": 14,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.2709154412150383
+    },
+    {
+      "dataset": "demo6",
+      "shot": 14,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3242562711238861
+    },
+    {
+      "dataset": "demo6",
+      "shot": 14,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.2709154412150383
+    },
+    {
+      "dataset": "demo6",
+      "shot": 15,
+      "variant": "current",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8233453631401062
+    },
+    {
+      "dataset": "demo6",
+      "shot": 15,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8095645904541016
+    },
+    {
+      "dataset": "demo6",
+      "shot": 15,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8239644169807434
+    },
+    {
+      "dataset": "demo6",
+      "shot": 15,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7809526324272156
+    },
+    {
+      "dataset": "demo6",
+      "shot": 16,
+      "variant": "current",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.860382616519928
+    },
+    {
+      "dataset": "demo6",
+      "shot": 16,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8653022646903992
+    },
+    {
+      "dataset": "demo6",
+      "shot": 16,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7866637110710144
+    },
+    {
+      "dataset": "demo6",
+      "shot": 16,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7930959165096283
+    },
+    {
+      "dataset": "demo6",
+      "shot": 17,
+      "variant": "current",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8251933455467224
+    },
+    {
+      "dataset": "demo6",
+      "shot": 17,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8373419940471649
+    },
+    {
+      "dataset": "demo6",
+      "shot": 17,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8251933455467224
+    },
+    {
+      "dataset": "demo6",
+      "shot": 17,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8373419940471649
+    },
+    {
+      "dataset": "demo6",
+      "shot": 18,
+      "variant": "current",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.37868204712867737
+    },
+    {
+      "dataset": "demo6",
+      "shot": 18,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.4006655216217041
+    },
+    {
+      "dataset": "demo6",
+      "shot": 18,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.37868204712867737
+    },
+    {
+      "dataset": "demo6",
+      "shot": 18,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.4006655216217041
+    },
+    {
+      "dataset": "demo6",
+      "shot": 19,
+      "variant": "current",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8868897557258606
+    },
+    {
+      "dataset": "demo6",
+      "shot": 19,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.894882082939148
+    },
+    {
+      "dataset": "demo6",
+      "shot": 19,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8868897557258606
+    },
+    {
+      "dataset": "demo6",
+      "shot": 19,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.894882082939148
+    },
+    {
+      "dataset": "demo6",
+      "shot": 20,
+      "variant": "current",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.2757600247859955
+    },
+    {
+      "dataset": "demo6",
+      "shot": 20,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3638416528701782
+    },
+    {
+      "dataset": "demo6",
+      "shot": 20,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.5785834789276123
+    },
+    {
+      "dataset": "demo6",
+      "shot": 20,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.624820202589035
+    },
+    {
+      "dataset": "demo6",
+      "shot": 21,
+      "variant": "current",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.49480152130126953
+    },
+    {
+      "dataset": "demo6",
+      "shot": 21,
+      "variant": "reflected",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.5036731362342834
+    },
+    {
+      "dataset": "demo6",
+      "shot": 21,
+      "variant": "v4_inputs",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.7111639380455017
+    },
+    {
+      "dataset": "demo6",
+      "shot": 21,
+      "variant": "v4_reflected",
+      "actual": null,
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.7171915173530579
+    },
+    {
+      "dataset": "demo7",
+      "shot": 1,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7924003005027771
+    },
+    {
+      "dataset": "demo7",
+      "shot": 1,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8305849730968475
+    },
+    {
+      "dataset": "demo7",
+      "shot": 1,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7924003005027771
+    },
+    {
+      "dataset": "demo7",
+      "shot": 1,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8305849730968475
+    },
+    {
+      "dataset": "demo7",
+      "shot": 2,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.72331303358078
+    },
+    {
+      "dataset": "demo7",
+      "shot": 2,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7797279953956604
+    },
+    {
+      "dataset": "demo7",
+      "shot": 2,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.72331303358078
+    },
+    {
+      "dataset": "demo7",
+      "shot": 2,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7797279953956604
+    },
+    {
+      "dataset": "demo7",
+      "shot": 3,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6882052421569824
+    },
+    {
+      "dataset": "demo7",
+      "shot": 3,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7523879408836365
+    },
+    {
+      "dataset": "demo7",
+      "shot": 3,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6882052421569824
+    },
+    {
+      "dataset": "demo7",
+      "shot": 3,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7523879408836365
+    },
+    {
+      "dataset": "demo7",
+      "shot": 4,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo7",
+      "shot": 4,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo7",
+      "shot": 4,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo7",
+      "shot": 4,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo7",
+      "shot": 5,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.17268604040145874
+    },
+    {
+      "dataset": "demo7",
+      "shot": 5,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.2814372330904007
+    },
+    {
+      "dataset": "demo7",
+      "shot": 5,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.17268604040145874
+    },
+    {
+      "dataset": "demo7",
+      "shot": 5,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.2814372330904007
+    },
+    {
+      "dataset": "demo7",
+      "shot": 6,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.22759197652339935
+    },
+    {
+      "dataset": "demo7",
+      "shot": 6,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.25779757648706436
+    },
+    {
+      "dataset": "demo7",
+      "shot": 6,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.22759197652339935
+    },
+    {
+      "dataset": "demo7",
+      "shot": 6,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.25779757648706436
+    },
+    {
+      "dataset": "demo7",
+      "shot": 7,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5375610589981079
+    },
+    {
+      "dataset": "demo7",
+      "shot": 7,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6244097948074341
+    },
+    {
+      "dataset": "demo7",
+      "shot": 7,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5375610589981079
+    },
+    {
+      "dataset": "demo7",
+      "shot": 7,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6244097948074341
+    },
+    {
+      "dataset": "demo7",
+      "shot": 8,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7416221499443054
+    },
+    {
+      "dataset": "demo7",
+      "shot": 8,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.747399091720581
+    },
+    {
+      "dataset": "demo7",
+      "shot": 8,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6838138103485107
+    },
+    {
+      "dataset": "demo7",
+      "shot": 8,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6865632832050323
+    },
+    {
+      "dataset": "demo7",
+      "shot": 9,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.21860159933567047
+    },
+    {
+      "dataset": "demo7",
+      "shot": 9,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.31728945672512054
+    },
+    {
+      "dataset": "demo7",
+      "shot": 9,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.103066585958004
+    },
+    {
+      "dataset": "demo7",
+      "shot": 9,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.14699386432766914
+    },
+    {
+      "dataset": "demo7",
+      "shot": 10,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5646256804466248
+    },
+    {
+      "dataset": "demo7",
+      "shot": 10,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "made",
+      "predicted": "missed",
+      "made_score": 0.4892158657312393
+    },
+    {
+      "dataset": "demo7",
+      "shot": 10,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "made",
+      "predicted": "missed",
+      "made_score": 0.495320200920105
+    },
+    {
+      "dataset": "demo7",
+      "shot": 10,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "made",
+      "predicted": "missed",
+      "made_score": 0.4317687898874283
+    },
+    {
+      "dataset": "demo7",
+      "shot": 11,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8489551544189453
+    },
+    {
+      "dataset": "demo7",
+      "shot": 11,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8638328015804291
+    },
+    {
+      "dataset": "demo7",
+      "shot": 11,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8489551544189453
+    },
+    {
+      "dataset": "demo7",
+      "shot": 11,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8638328015804291
+    },
+    {
+      "dataset": "demo7",
+      "shot": 12,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.24080480635166168
+    },
+    {
+      "dataset": "demo7",
+      "shot": 12,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3024522513151169
+    },
+    {
+      "dataset": "demo7",
+      "shot": 12,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.24080480635166168
+    },
+    {
+      "dataset": "demo7",
+      "shot": 12,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3024522513151169
+    },
+    {
+      "dataset": "demo7",
+      "shot": 13,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3692460358142853
+    },
+    {
+      "dataset": "demo7",
+      "shot": 13,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.4575808197259903
+    },
+    {
+      "dataset": "demo7",
+      "shot": 13,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3692460358142853
+    },
+    {
+      "dataset": "demo7",
+      "shot": 13,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.4575808197259903
+    },
+    {
+      "dataset": "demo7",
+      "shot": 14,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3524378836154938
+    },
+    {
+      "dataset": "demo7",
+      "shot": 14,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.47707830369472504
+    },
+    {
+      "dataset": "demo7",
+      "shot": 14,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3216336965560913
+    },
+    {
+      "dataset": "demo7",
+      "shot": 14,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.40643125772476196
+    },
+    {
+      "dataset": "demo7",
+      "shot": 15,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.46097633242607117
+    },
+    {
+      "dataset": "demo7",
+      "shot": 15,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.522416427731514
+    },
+    {
+      "dataset": "demo7",
+      "shot": 15,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.46097633242607117
+    },
+    {
+      "dataset": "demo7",
+      "shot": 15,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.522416427731514
+    },
+    {
+      "dataset": "demo7",
+      "shot": 16,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8267539143562317
+    },
+    {
+      "dataset": "demo7",
+      "shot": 16,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.829053670167923
+    },
+    {
+      "dataset": "demo7",
+      "shot": 16,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.576733410358429
+    },
+    {
+      "dataset": "demo7",
+      "shot": 16,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5697727501392365
+    },
+    {
+      "dataset": "demo7",
+      "shot": 17,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5789563059806824
+    },
+    {
+      "dataset": "demo7",
+      "shot": 17,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5860817134380341
+    },
+    {
+      "dataset": "demo7",
+      "shot": 17,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7568227648735046
+    },
+    {
+      "dataset": "demo7",
+      "shot": 17,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.767387866973877
+    },
+    {
+      "dataset": "demo7",
+      "shot": 18,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.24346812069416046
+    },
+    {
+      "dataset": "demo7",
+      "shot": 18,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.33238161355257034
+    },
+    {
+      "dataset": "demo7",
+      "shot": 18,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.34542718529701233
+    },
+    {
+      "dataset": "demo7",
+      "shot": 18,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.45305411517620087
+    },
+    {
+      "dataset": "demo7",
+      "shot": 19,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7545867562294006
+    },
+    {
+      "dataset": "demo7",
+      "shot": 19,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6849494874477386
+    },
+    {
+      "dataset": "demo7",
+      "shot": 19,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7545867562294006
+    },
+    {
+      "dataset": "demo7",
+      "shot": 19,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6849494874477386
+    },
+    {
+      "dataset": "demo7",
+      "shot": 20,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.12355902791023254
+    },
+    {
+      "dataset": "demo7",
+      "shot": 20,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.13478704914450645
+    },
+    {
+      "dataset": "demo7",
+      "shot": 20,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.10662595182657242
+    },
+    {
+      "dataset": "demo7",
+      "shot": 20,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.19019336625933647
+    },
+    {
+      "dataset": "demo7",
+      "shot": 21,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo7",
+      "shot": 21,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo7",
+      "shot": 21,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo7",
+      "shot": 21,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo7",
+      "shot": 22,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.17358475923538208
+    },
+    {
+      "dataset": "demo7",
+      "shot": 22,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.19403167814016342
+    },
+    {
+      "dataset": "demo7",
+      "shot": 22,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.10235750675201416
+    },
+    {
+      "dataset": "demo7",
+      "shot": 22,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.1263500452041626
+    },
+    {
+      "dataset": "demo8",
+      "shot": 1,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3350814878940582
+    },
+    {
+      "dataset": "demo8",
+      "shot": 1,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3873262107372284
+    },
+    {
+      "dataset": "demo8",
+      "shot": 1,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.726012647151947
+    },
+    {
+      "dataset": "demo8",
+      "shot": 1,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.7379513382911682
+    },
+    {
+      "dataset": "demo8",
+      "shot": 2,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.2367154359817505
+    },
+    {
+      "dataset": "demo8",
+      "shot": 2,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.29813801497220993
+    },
+    {
+      "dataset": "demo8",
+      "shot": 2,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.2367154359817505
+    },
+    {
+      "dataset": "demo8",
+      "shot": 2,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.29813801497220993
+    },
+    {
+      "dataset": "demo8",
+      "shot": 3,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5972068905830383
+    },
+    {
+      "dataset": "demo8",
+      "shot": 3,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6240973174571991
+    },
+    {
+      "dataset": "demo8",
+      "shot": 3,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5972068905830383
+    },
+    {
+      "dataset": "demo8",
+      "shot": 3,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6240973174571991
+    },
+    {
+      "dataset": "demo8",
+      "shot": 4,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.1438153237104416
+    },
+    {
+      "dataset": "demo8",
+      "shot": 4,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.17201943695545197
+    },
+    {
+      "dataset": "demo8",
+      "shot": 4,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.1438153237104416
+    },
+    {
+      "dataset": "demo8",
+      "shot": 4,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.17201943695545197
+    },
+    {
+      "dataset": "demo8",
+      "shot": 5,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.11852941662073135
+    },
+    {
+      "dataset": "demo8",
+      "shot": 5,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.13762841746211052
+    },
+    {
+      "dataset": "demo8",
+      "shot": 5,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.11852941662073135
+    },
+    {
+      "dataset": "demo8",
+      "shot": 5,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.13762841746211052
+    },
+    {
+      "dataset": "demo8",
+      "shot": 6,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8385090827941895
+    },
+    {
+      "dataset": "demo8",
+      "shot": 6,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8513543605804443
+    },
+    {
+      "dataset": "demo8",
+      "shot": 6,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8553151488304138
+    },
+    {
+      "dataset": "demo8",
+      "shot": 6,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8570596575737
+    },
+    {
+      "dataset": "demo8",
+      "shot": 7,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.23088495433330536
+    },
+    {
+      "dataset": "demo8",
+      "shot": 7,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.29887232929468155
+    },
+    {
+      "dataset": "demo8",
+      "shot": 7,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.6166799664497375
+    },
+    {
+      "dataset": "demo8",
+      "shot": 7,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.6646918058395386
+    },
+    {
+      "dataset": "demo8",
+      "shot": 8,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6070899367332458
+    },
+    {
+      "dataset": "demo8",
+      "shot": 8,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6022928953170776
+    },
+    {
+      "dataset": "demo8",
+      "shot": 8,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5457583069801331
+    },
+    {
+      "dataset": "demo8",
+      "shot": 8,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5851168036460876
+    },
+    {
+      "dataset": "demo8",
+      "shot": 9,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.2725647985935211
+    },
+    {
+      "dataset": "demo8",
+      "shot": 9,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.33472688496112823
+    },
+    {
+      "dataset": "demo8",
+      "shot": 9,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.7172642350196838
+    },
+    {
+      "dataset": "demo8",
+      "shot": 9,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "made",
+      "made_score": 0.7301126420497894
+    },
+    {
+      "dataset": "demo8",
+      "shot": 10,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8113307356834412
+    },
+    {
+      "dataset": "demo8",
+      "shot": 10,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8212539851665497
+    },
+    {
+      "dataset": "demo8",
+      "shot": 10,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8113307356834412
+    },
+    {
+      "dataset": "demo8",
+      "shot": 10,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8212539851665497
+    },
+    {
+      "dataset": "demo8",
+      "shot": 11,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3084280788898468
+    },
+    {
+      "dataset": "demo8",
+      "shot": 11,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.37768252193927765
+    },
+    {
+      "dataset": "demo8",
+      "shot": 11,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3084280788898468
+    },
+    {
+      "dataset": "demo8",
+      "shot": 11,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.37768252193927765
+    },
+    {
+      "dataset": "demo8",
+      "shot": 12,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.1546684354543686
+    },
+    {
+      "dataset": "demo8",
+      "shot": 12,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.15494711697101593
+    },
+    {
+      "dataset": "demo8",
+      "shot": 12,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.1546684354543686
+    },
+    {
+      "dataset": "demo8",
+      "shot": 12,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.15494711697101593
+    },
+    {
+      "dataset": "demo8",
+      "shot": 13,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7826488614082336
+    },
+    {
+      "dataset": "demo8",
+      "shot": 13,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7883642911911011
+    },
+    {
+      "dataset": "demo8",
+      "shot": 13,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7359399795532227
+    },
+    {
+      "dataset": "demo8",
+      "shot": 13,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7515547573566437
+    },
+    {
+      "dataset": "demo8",
+      "shot": 14,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo8",
+      "shot": 14,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo8",
+      "shot": 14,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo8",
+      "shot": 14,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo8",
+      "shot": 15,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.2557775676250458
+    },
+    {
+      "dataset": "demo8",
+      "shot": 15,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.30400344729423523
+    },
+    {
+      "dataset": "demo8",
+      "shot": 15,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.1339869350194931
+    },
+    {
+      "dataset": "demo8",
+      "shot": 15,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.1657184511423111
+    },
+    {
+      "dataset": "demo8",
+      "shot": 16,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3081834018230438
+    },
+    {
+      "dataset": "demo8",
+      "shot": 16,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.37649068236351013
+    },
+    {
+      "dataset": "demo8",
+      "shot": 16,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3081834018230438
+    },
+    {
+      "dataset": "demo8",
+      "shot": 16,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.37649068236351013
+    },
+    {
+      "dataset": "demo8",
+      "shot": 17,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.18075011670589447
+    },
+    {
+      "dataset": "demo8",
+      "shot": 17,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.2544475719332695
+    },
+    {
+      "dataset": "demo8",
+      "shot": 17,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.30920058488845825
+    },
+    {
+      "dataset": "demo8",
+      "shot": 17,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.42453205585479736
+    },
+    {
+      "dataset": "demo8",
+      "shot": 18,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo8",
+      "shot": 18,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo8",
+      "shot": 18,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo8",
+      "shot": 18,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "unknown",
+      "predicted": "unknown",
+      "made_score": null
+    },
+    {
+      "dataset": "demo8",
+      "shot": 19,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7042588591575623
+    },
+    {
+      "dataset": "demo8",
+      "shot": 19,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7343720197677612
+    },
+    {
+      "dataset": "demo8",
+      "shot": 19,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7042588591575623
+    },
+    {
+      "dataset": "demo8",
+      "shot": 19,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7343720197677612
+    },
+    {
+      "dataset": "demo8",
+      "shot": 20,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.86088627576828
+    },
+    {
+      "dataset": "demo8",
+      "shot": 20,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7323470115661621
+    },
+    {
+      "dataset": "demo8",
+      "shot": 20,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.86088627576828
+    },
+    {
+      "dataset": "demo8",
+      "shot": 20,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7323470115661621
+    },
+    {
+      "dataset": "demo8",
+      "shot": 21,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.674050509929657
+    },
+    {
+      "dataset": "demo8",
+      "shot": 21,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6795067191123962
+    },
+    {
+      "dataset": "demo8",
+      "shot": 21,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.674050509929657
+    },
+    {
+      "dataset": "demo8",
+      "shot": 21,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6795067191123962
+    },
+    {
+      "dataset": "demo8",
+      "shot": 22,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.16808611154556274
+    },
+    {
+      "dataset": "demo8",
+      "shot": 22,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.21516509354114532
+    },
+    {
+      "dataset": "demo8",
+      "shot": 22,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.16808611154556274
+    },
+    {
+      "dataset": "demo8",
+      "shot": 22,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.21516509354114532
+    },
+    {
+      "dataset": "demo9",
+      "shot": 1,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.17985981702804565
+    },
+    {
+      "dataset": "demo9",
+      "shot": 1,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.20933786779642105
+    },
+    {
+      "dataset": "demo9",
+      "shot": 1,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.10980121046304703
+    },
+    {
+      "dataset": "demo9",
+      "shot": 1,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.13813883811235428
+    },
+    {
+      "dataset": "demo9",
+      "shot": 2,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.14739841222763062
+    },
+    {
+      "dataset": "demo9",
+      "shot": 2,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.1677381843328476
+    },
+    {
+      "dataset": "demo9",
+      "shot": 2,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.14739841222763062
+    },
+    {
+      "dataset": "demo9",
+      "shot": 2,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.1677381843328476
+    },
+    {
+      "dataset": "demo9",
+      "shot": 3,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.15085802972316742
+    },
+    {
+      "dataset": "demo9",
+      "shot": 3,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.20045392215251923
+    },
+    {
+      "dataset": "demo9",
+      "shot": 3,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.15085802972316742
+    },
+    {
+      "dataset": "demo9",
+      "shot": 3,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.20045392215251923
+    },
+    {
+      "dataset": "demo9",
+      "shot": 4,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8434423804283142
+    },
+    {
+      "dataset": "demo9",
+      "shot": 4,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8622194528579712
+    },
+    {
+      "dataset": "demo9",
+      "shot": 4,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8434423804283142
+    },
+    {
+      "dataset": "demo9",
+      "shot": 4,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8622194528579712
+    },
+    {
+      "dataset": "demo9",
+      "shot": 5,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.2850225269794464
+    },
+    {
+      "dataset": "demo9",
+      "shot": 5,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.36263301968574524
+    },
+    {
+      "dataset": "demo9",
+      "shot": 5,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.2850225269794464
+    },
+    {
+      "dataset": "demo9",
+      "shot": 5,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.36263301968574524
+    },
+    {
+      "dataset": "demo9",
+      "shot": 6,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7431500554084778
+    },
+    {
+      "dataset": "demo9",
+      "shot": 6,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7571746408939362
+    },
+    {
+      "dataset": "demo9",
+      "shot": 6,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7657570838928223
+    },
+    {
+      "dataset": "demo9",
+      "shot": 6,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7628362476825714
+    },
+    {
+      "dataset": "demo9",
+      "shot": 7,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5991110801696777
+    },
+    {
+      "dataset": "demo9",
+      "shot": 7,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7425131797790527
+    },
+    {
+      "dataset": "demo9",
+      "shot": 7,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5381326079368591
+    },
+    {
+      "dataset": "demo9",
+      "shot": 7,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6812013983726501
+    },
+    {
+      "dataset": "demo9",
+      "shot": 8,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7827585339546204
+    },
+    {
+      "dataset": "demo9",
+      "shot": 8,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8042460978031158
+    },
+    {
+      "dataset": "demo9",
+      "shot": 8,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7827585339546204
+    },
+    {
+      "dataset": "demo9",
+      "shot": 8,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8042460978031158
+    },
+    {
+      "dataset": "demo9",
+      "shot": 9,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.759127140045166
+    },
+    {
+      "dataset": "demo9",
+      "shot": 9,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7852540910243988
+    },
+    {
+      "dataset": "demo9",
+      "shot": 9,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.759127140045166
+    },
+    {
+      "dataset": "demo9",
+      "shot": 9,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7852540910243988
+    },
+    {
+      "dataset": "demo9",
+      "shot": 10,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7684309482574463
+    },
+    {
+      "dataset": "demo9",
+      "shot": 10,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7765500545501709
+    },
+    {
+      "dataset": "demo9",
+      "shot": 10,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "missed",
+      "made_score": 0.4181784689426422
+    },
+    {
+      "dataset": "demo9",
+      "shot": 10,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "missed",
+      "made_score": 0.44521117210388184
+    },
+    {
+      "dataset": "demo9",
+      "shot": 11,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8790929317474365
+    },
+    {
+      "dataset": "demo9",
+      "shot": 11,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8838160037994385
+    },
+    {
+      "dataset": "demo9",
+      "shot": 11,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6085793972015381
+    },
+    {
+      "dataset": "demo9",
+      "shot": 11,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6440452039241791
+    },
+    {
+      "dataset": "demo9",
+      "shot": 12,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.1935633420944214
+    },
+    {
+      "dataset": "demo9",
+      "shot": 12,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.19983724504709244
+    },
+    {
+      "dataset": "demo9",
+      "shot": 12,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.09939255565404892
+    },
+    {
+      "dataset": "demo9",
+      "shot": 12,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.11421608924865723
+    },
+    {
+      "dataset": "demo9",
+      "shot": 13,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5085334181785583
+    },
+    {
+      "dataset": "demo9",
+      "shot": 13,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6060086786746979
+    },
+    {
+      "dataset": "demo9",
+      "shot": 13,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7331457138061523
+    },
+    {
+      "dataset": "demo9",
+      "shot": 13,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7720589637756348
+    },
+    {
+      "dataset": "demo9",
+      "shot": 14,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.26339027285575867
+    },
+    {
+      "dataset": "demo9",
+      "shot": 14,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.4009120613336563
+    },
+    {
+      "dataset": "demo9",
+      "shot": 14,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.26339027285575867
+    },
+    {
+      "dataset": "demo9",
+      "shot": 14,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.4009120613336563
+    },
+    {
+      "dataset": "demo9",
+      "shot": 15,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8021338582038879
+    },
+    {
+      "dataset": "demo9",
+      "shot": 15,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8055308163166046
+    },
+    {
+      "dataset": "demo9",
+      "shot": 15,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8021338582038879
+    },
+    {
+      "dataset": "demo9",
+      "shot": 15,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8055308163166046
+    },
+    {
+      "dataset": "demo10",
+      "shot": 1,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.647772490978241
+    },
+    {
+      "dataset": "demo10",
+      "shot": 1,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7137627899646759
+    },
+    {
+      "dataset": "demo10",
+      "shot": 1,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7803236842155457
+    },
+    {
+      "dataset": "demo10",
+      "shot": 1,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.7998092472553253
+    },
+    {
+      "dataset": "demo10",
+      "shot": 2,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8052924275398254
+    },
+    {
+      "dataset": "demo10",
+      "shot": 2,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8087710440158844
+    },
+    {
+      "dataset": "demo10",
+      "shot": 2,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8052924275398254
+    },
+    {
+      "dataset": "demo10",
+      "shot": 2,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8087710440158844
+    },
+    {
+      "dataset": "demo10",
+      "shot": 3,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.20741021633148193
+    },
+    {
+      "dataset": "demo10",
+      "shot": 3,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.25732993334531784
+    },
+    {
+      "dataset": "demo10",
+      "shot": 3,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.20741021633148193
+    },
+    {
+      "dataset": "demo10",
+      "shot": 3,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.25732993334531784
+    },
+    {
+      "dataset": "demo10",
+      "shot": 4,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.515836775302887
+    },
+    {
+      "dataset": "demo10",
+      "shot": 4,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6224799752235413
+    },
+    {
+      "dataset": "demo10",
+      "shot": 4,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.515836775302887
+    },
+    {
+      "dataset": "demo10",
+      "shot": 4,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6224799752235413
+    },
+    {
+      "dataset": "demo10",
+      "shot": 5,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5335025191307068
+    },
+    {
+      "dataset": "demo10",
+      "shot": 5,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5229540467262268
+    },
+    {
+      "dataset": "demo10",
+      "shot": 5,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5335025191307068
+    },
+    {
+      "dataset": "demo10",
+      "shot": 5,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.5229540467262268
+    },
+    {
+      "dataset": "demo10",
+      "shot": 6,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.1602526307106018
+    },
+    {
+      "dataset": "demo10",
+      "shot": 6,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.13690871372818947
+    },
+    {
+      "dataset": "demo10",
+      "shot": 6,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.11976534128189087
+    },
+    {
+      "dataset": "demo10",
+      "shot": 6,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.10192006453871727
+    },
+    {
+      "dataset": "demo10",
+      "shot": 7,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.6738985180854797
+    },
+    {
+      "dataset": "demo10",
+      "shot": 7,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.703750878572464
+    },
+    {
+      "dataset": "demo10",
+      "shot": 7,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8169875144958496
+    },
+    {
+      "dataset": "demo10",
+      "shot": 7,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "made",
+      "predicted": "made",
+      "made_score": 0.8123162984848022
+    },
+    {
+      "dataset": "demo10",
+      "shot": 8,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.26010292768478394
+    },
+    {
+      "dataset": "demo10",
+      "shot": 8,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.2667398154735565
+    },
+    {
+      "dataset": "demo10",
+      "shot": 8,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.26010292768478394
+    },
+    {
+      "dataset": "demo10",
+      "shot": 8,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.2667398154735565
+    },
+    {
+      "dataset": "demo10",
+      "shot": 9,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.32756784558296204
+    },
+    {
+      "dataset": "demo10",
+      "shot": 9,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3811878114938736
+    },
+    {
+      "dataset": "demo10",
+      "shot": 9,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.32756784558296204
+    },
+    {
+      "dataset": "demo10",
+      "shot": 9,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3811878114938736
+    },
+    {
+      "dataset": "demo10",
+      "shot": 10,
+      "variant": "current",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.48932376503944397
+    },
+    {
+      "dataset": "demo10",
+      "shot": 10,
+      "variant": "reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.4769430458545685
+    },
+    {
+      "dataset": "demo10",
+      "shot": 10,
+      "variant": "v4_inputs",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.48932376503944397
+    },
+    {
+      "dataset": "demo10",
+      "shot": 10,
+      "variant": "v4_reflected",
+      "actual": "missed",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.4769430458545685
+    },
+    {
+      "dataset": "demo10",
+      "shot": 11,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.38906922936439514
+    },
+    {
+      "dataset": "demo10",
+      "shot": 11,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3813888132572174
+    },
+    {
+      "dataset": "demo10",
+      "shot": 11,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.38906922936439514
+    },
+    {
+      "dataset": "demo10",
+      "shot": 11,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.3813888132572174
+    },
+    {
+      "dataset": "demo10",
+      "shot": 12,
+      "variant": "current",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.1536119431257248
+    },
+    {
+      "dataset": "demo10",
+      "shot": 12,
+      "variant": "reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.14301689714193344
+    },
+    {
+      "dataset": "demo10",
+      "shot": 12,
+      "variant": "v4_inputs",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.1536119431257248
+    },
+    {
+      "dataset": "demo10",
+      "shot": 12,
+      "variant": "v4_reflected",
+      "actual": "made",
+      "baseline": "missed",
+      "predicted": "missed",
+      "made_score": 0.14301689714193344
+    }
+  ],
+  "summary": [
+    {
+      "variant": "current",
+      "correct": 85,
+      "n": 135,
+      "demo10_correct": 6,
+      "lost": [],
+      "gained": [],
+      "unlabelled_changes": []
+    },
+    {
+      "variant": "reflected",
+      "correct": 89,
+      "n": 135,
+      "demo10_correct": 6,
+      "lost": [],
+      "gained": [
+        "demo3:6",
+        "demo4:6",
+        "demo7:10",
+        "demo7:15"
+      ],
+      "unlabelled_changes": [
+        "demo6:21"
+      ]
+    },
+    {
+      "variant": "v4_inputs",
+      "correct": 93,
+      "n": 135,
+      "demo10_correct": 6,
+      "lost": [
+        "demo6:10",
+        "demo9:10"
+      ],
+      "gained": [
+        "demo2:5",
+        "demo3:8",
+        "demo3:13",
+        "demo4:6",
+        "demo4:11",
+        "demo5:14",
+        "demo7:10",
+        "demo8:1",
+        "demo8:7",
+        "demo8:9"
+      ],
+      "unlabelled_changes": [
+        "demo5:6",
+        "demo6:20",
+        "demo6:21"
+      ]
+    },
+    {
+      "variant": "v4_reflected",
+      "correct": 97,
+      "n": 135,
+      "demo10_correct": 6,
+      "lost": [
+        "demo6:10",
+        "demo9:10"
+      ],
+      "gained": [
+        "demo2:5",
+        "demo3:6",
+        "demo3:8",
+        "demo3:13",
+        "demo4:6",
+        "demo4:11",
+        "demo5:3",
+        "demo5:8",
+        "demo5:14",
+        "demo7:10",
+        "demo7:15",
+        "demo8:1",
+        "demo8:7",
+        "demo8:9"
+      ],
+      "unlabelled_changes": [
+        "demo5:6",
+        "demo6:20",
+        "demo6:21"
+      ]
+    }
+  ]
+}

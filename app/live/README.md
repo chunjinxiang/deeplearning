@@ -1,5 +1,18 @@
 # Live shooting in the main dashboard
 
+## Pose startup correction (21 November 2026)
+
+Use `CourtVision-dashboard-Mac-20261121-pose-preflight-v1.zip`. The live requirements
+now include `imageio-ffmpeg==0.6.0`, which the frozen pose import chain needs.
+The launcher checks real pose imports, and a failed frozen-form load rejects a
+requested reference session before accepting frames. Turn feedback off for a
+shooting-only session. The video displays a warning if shooter selection is missing.
+Pose readiness changes are logged without names or joint coordinates.
+
+These changes do not alter shooting predictions or model weights. Demo10 used GRU;
+its comparison with the existing CNN is in the integration notebook. Neither
+model is established as reliable on every miniature-hoop rim interaction.
+
 ## Approach-only room head recovery (21 November 2026)
 
 The secondary room tracker can disregard a player box with confidence below

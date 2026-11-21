@@ -12,6 +12,7 @@ Pillow==12.3.0
 matplotlib==3.11.2
 timm==1.0.31
 einops==0.8.2
+imageio-ffmpeg==0.6.0
 packaging==26.3
 fastapi==0.162.7
 uvicorn==0.54.0

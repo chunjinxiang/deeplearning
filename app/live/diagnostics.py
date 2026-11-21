@@ -18,6 +18,7 @@ class LiveDiagnostics:
         self.file = None
         self.bytes_written = 0
         self.path = None
+        self.last_pose_state = None
         try:
             folder = Path(folder)
             folder.mkdir(parents=True, exist_ok=True)
@@ -68,6 +69,20 @@ class LiveDiagnostics:
     def finish(self, view, reason='stop'):
         self.write(dict(kind='finish', reason=reason, view=view))
         self.close()
+
+    def pose_state(self, seconds, pose, feedback):
+        """Log readiness changes, never player names, images or joint coordinates."""
+        if not pose.get('enabled') and not feedback.get('enabled'):
+            return
+        state = dict(available=bool(pose.get('available')), selected=bool(pose.get('selected_box')),
+                     visible_joints=sum(bool(p and len(p)==3 and p[2]>=.5) for p in pose.get('keypoints',[])),
+                     feedback_enabled=bool(feedback.get('enabled')),
+                     usable_references=int(feedback.get('usable_references',0)),
+                     events=[{key:r.get(key) for key in ('event_id','status','eligible_reference')}
+                             for r in feedback.get('events',[])])
+        if state != self.last_pose_state:
+            self.write(dict(kind='pose_state',seconds=seconds,**state))
+            self.last_pose_state=state
 
     def close(self):
         if self.file is not None:

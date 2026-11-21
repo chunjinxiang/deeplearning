@@ -1,0 +1,12 @@
+{
+  "package_files": 275,
+  "frozen_assets": 16,
+  "pose_imports": true,
+  "frozen_form_loaded": true,
+  "sample_reference_count": 10,
+  "ten_reference_save_load": true,
+  "sample_scoring_finite": true,
+  "live_api_real_models_started": true,
+  "stop_idempotent": true,
+  "limit": "Windows CPU and prerecorded sample; not Mac/iPhone live pose coverage or miniature motion accuracy."
+}

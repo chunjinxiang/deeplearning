@@ -1,0 +1,1114 @@
+{
+  "rows": [
+    {
+      "shot": 1,
+      "video_seconds": 6.47,
+      "actual": "made",
+      "label_source": "assistant visual review; provisional",
+      "gru": "made",
+      "cnn": "made",
+      "gru_score": 0.647772490978241,
+      "cnn_score": 0.7772166132926941
+    },
+    {
+      "shot": 2,
+      "video_seconds": 11.7,
+      "actual": "made",
+      "label_source": "assistant visual review; provisional",
+      "gru": "made",
+      "cnn": "made",
+      "gru_score": 0.8052924275398254,
+      "cnn_score": 0.794686883687973
+    },
+    {
+      "shot": 3,
+      "video_seconds": 16.97,
+      "actual": "made",
+      "label_source": "assistant visual review; provisional",
+      "gru": "missed",
+      "cnn": "made",
+      "gru_score": 0.20741021633148193,
+      "cnn_score": 0.5217903107404709
+    },
+    {
+      "shot": 4,
+      "video_seconds": 22.43,
+      "actual": "made",
+      "label_source": "assistant visual review; provisional",
+      "gru": "made",
+      "cnn": "made",
+      "gru_score": 0.515836775302887,
+      "cnn_score": 0.7108729481697083
+    },
+    {
+      "shot": 5,
+      "video_seconds": 28.8,
+      "actual": "missed",
+      "label_source": "user confirmed from full-action clip",
+      "gru": "made",
+      "cnn": "made",
+      "gru_score": 0.5335025191307068,
+      "cnn_score": 0.7008636295795441
+    },
+    {
+      "shot": 6,
+      "video_seconds": 41.87,
+      "actual": "missed",
+      "label_source": "user confirmed from full-action clip",
+      "gru": "missed",
+      "cnn": "missed",
+      "gru_score": 0.1602526307106018,
+      "cnn_score": 0.46205902099609375
+    },
+    {
+      "shot": 7,
+      "video_seconds": 48.67,
+      "actual": "made",
+      "label_source": "assistant visual review; provisional",
+      "gru": "made",
+      "cnn": "made",
+      "gru_score": 0.6738985180854797,
+      "cnn_score": 0.7843815684318542
+    },
+    {
+      "shot": 8,
+      "video_seconds": 54.8,
+      "actual": "made",
+      "label_source": "assistant visual review; provisional",
+      "gru": "missed",
+      "cnn": "made",
+      "gru_score": 0.26010292768478394,
+      "cnn_score": 0.6680555641651154
+    },
+    {
+      "shot": 9,
+      "video_seconds": 62.5,
+      "actual": "made",
+      "label_source": "assistant visual review; provisional",
+      "gru": "missed",
+      "cnn": "made",
+      "gru_score": 0.32756784558296204,
+      "cnn_score": 0.7084206938743591
+    },
+    {
+      "shot": 10,
+      "video_seconds": 73.97,
+      "actual": "missed",
+      "label_source": "user confirmed from full-action clip",
+      "gru": "missed",
+      "cnn": "made",
+      "gru_score": 0.48932376503944397,
+      "cnn_score": 0.6516908407211304
+    },
+    {
+      "shot": 11,
+      "video_seconds": 81.2,
+      "actual": "made",
+      "label_source": "assistant visual review; provisional",
+      "gru": "missed",
+      "cnn": "made",
+      "gru_score": 0.38906922936439514,
+      "cnn_score": 0.672622948884964
+    },
+    {
+      "shot": 12,
+      "video_seconds": 87.33,
+      "actual": "made",
+      "label_source": "user confirmed from full-action clip",
+      "gru": "missed",
+      "cnn": "missed",
+      "gru_score": 0.1536119431257248,
+      "cnn_score": 0.38560763001441956
+    }
+  ],
+  "metrics": {
+    "gru": {
+      "correct": 6,
+      "n": 12,
+      "made_correct": 4,
+      "made_total": 9,
+      "missed_correct": 2,
+      "missed_total": 3,
+      "accuracy_pct": 50.0,
+      "balanced_accuracy_pct": 55.55555555555556
+    },
+    "cnn": {
+      "correct": 9,
+      "n": 12,
+      "made_correct": 8,
+      "made_total": 9,
+      "missed_correct": 1,
+      "missed_total": 3,
+      "accuracy_pct": 75.0,
+      "balanced_accuracy_pct": 61.11111111111111
+    }
+  },
+  "verification": {
+    "frames_replayed": 6557,
+    "max_numeric_difference": 1.1920928955078125e-07,
+    "differences_above_1e_5": [],
+    "difference_count": 0,
+    "counts": {
+      "made": 5,
+      "missed": 7,
+      "unknown": 0
+    },
+    "frozen_hashes_checked": 16,
+    "idempotent_stop": true
+  },
+  "log": {
+    "file": "20261121T130922Z-60b70267.jsonl",
+    "sha256": "1d2fd4ded164eda2b5fe3beb222ab6ffa95f659e9d13463f0ec59e9021b49f69",
+    "kinds": {
+      "frame": 6557,
+      "start": 1,
+      "finish": 1
+    },
+    "model": "gru",
+    "room_recovery": true,
+    "profile": "miniature_half_time_v1",
+    "first": 22.243,
+    "last": 272.991,
+    "counts": {
+      "made": 5,
+      "missed": 7,
+      "unknown": 0
+    },
+    "events": [
+      {
+        "id": 1,
+        "start_seconds": 175.7,
+        "end_seconds": 179.2,
+        "source": "primary",
+        "terminal": false,
+        "ending_complete": true,
+        "predicted": "made",
+        "reason": "neural_model",
+        "observed": 27,
+        "made_score": 0.647772490978241,
+        "outcome_source": "learned_GRU",
+        "room_input": {
+          "profile": "miniature_half_time_v1",
+          "time_scale": 0.5,
+          "recovered_ticks": [
+            5293,
+            5319
+          ],
+          "agreeing_observations": 25,
+          "sampled_ticks": [
+            5286,
+            5286,
+            5287,
+            5288,
+            5289,
+            5290,
+            5291,
+            5292,
+            5293,
+            5293,
+            5296,
+            5296,
+            5297,
+            5298,
+            5299,
+            5300,
+            5301,
+            5302,
+            5303,
+            5304,
+            5305,
+            5306,
+            5307,
+            5308,
+            5309,
+            5310,
+            5311,
+            5312,
+            5313,
+            5314,
+            5314,
+            5316
+          ],
+          "observed": 27,
+          "observed_before": 9,
+          "observed_after": 17,
+          "post_contact_observations": 9
+        }
+      },
+      {
+        "id": 3,
+        "start_seconds": 180.9,
+        "end_seconds": 184.4,
+        "source": "primary",
+        "terminal": false,
+        "ending_complete": true,
+        "predicted": "made",
+        "reason": "neural_model",
+        "observed": 27,
+        "made_score": 0.8052924275398254,
+        "outcome_source": "learned_GRU",
+        "room_input": {
+          "profile": "miniature_half_time_v1",
+          "time_scale": 0.5,
+          "recovered_ticks": [
+            5450,
+            5477
+          ],
+          "agreeing_observations": 24,
+          "sampled_ticks": [
+            5443,
+            5443,
+            5444,
+            5445,
+            5446,
+            5447,
+            5448,
+            5449,
+            5450,
+            5450,
+            5452,
+            5454,
+            5454,
+            5455,
+            5456,
+            5457,
+            5458,
+            5458,
+            5460,
+            5461,
+            5462,
+            5463,
+            5464,
+            5465,
+            5466,
+            5467,
+            5468,
+            5469,
+            5470,
+            5471,
+            5472,
+            5473
+          ],
+          "observed": 27,
+          "observed_before": 8,
+          "observed_after": 18,
+          "post_contact_observations": 9
+        }
+      },
+      {
+        "id": 5,
+        "start_seconds": 186.13333333333333,
+        "end_seconds": 189.63333333333333,
+        "source": "primary",
+        "terminal": false,
+        "ending_complete": true,
+        "predicted": "missed",
+        "reason": "neural_model",
+        "observed": 25,
+        "made_score": 0.20741021633148193,
+        "outcome_source": "learned_GRU",
+        "room_input": {
+          "profile": "miniature_half_time_v1",
+          "time_scale": 0.5,
+          "recovered_ticks": [
+            5607,
+            5608,
+            5613,
+            5617,
+            5618
+          ],
+          "agreeing_observations": 12,
+          "sampled_ticks": [
+            5601,
+            5601,
+            5602,
+            5603,
+            5604,
+            5605,
+            5606,
+            5607,
+            5608,
+            5608,
+            5610,
+            5612,
+            5612,
+            5613,
+            5613,
+            5615,
+            5616,
+            5617,
+            5618,
+            5618,
+            5621,
+            5621,
+            5622,
+            5623,
+            5624,
+            5625,
+            5626,
+            5627,
+            5628,
+            5629,
+            5630,
+            5631
+          ],
+          "observed": 25,
+          "observed_before": 8,
+          "observed_after": 16,
+          "post_contact_observations": 6
+        }
+      },
+      {
+        "id": 7,
+        "start_seconds": 191.63333333333333,
+        "end_seconds": 195.13333333333333,
+        "source": "primary",
+        "terminal": false,
+        "ending_complete": true,
+        "predicted": "made",
+        "reason": "neural_model",
+        "observed": 24,
+        "made_score": 0.5158368945121765,
+        "outcome_source": "learned_GRU",
+        "room_input": {
+          "profile": "miniature_half_time_v1",
+          "time_scale": 0.5,
+          "recovered_ticks": [
+            5774
+          ],
+          "agreeing_observations": 23,
+          "sampled_ticks": [
+            5765,
+            5765,
+            5766,
+            5767,
+            5768,
+            5769,
+            5770,
+            5771,
+            5772,
+            5773,
+            5774,
+            5774,
+            5776,
+            5777,
+            5778,
+            5779,
+            5780,
+            5781,
+            5782,
+            5783,
+            5784,
+            5785,
+            5786,
+            5786,
+            5788,
+            5789,
+            5791,
+            5791,
+            5791,
+            5793,
+            5794,
+            5794
+          ],
+          "observed": 24,
+          "observed_before": 10,
+          "observed_after": 13,
+          "post_contact_observations": 10
+        }
+      },
+      {
+        "id": 9,
+        "start_seconds": 197.9,
+        "end_seconds": 201.4,
+        "source": "primary",
+        "terminal": false,
+        "ending_complete": true,
+        "predicted": "made",
+        "reason": "neural_model",
+        "observed": 22,
+        "made_score": 0.5335025191307068,
+        "outcome_source": "learned_GRU",
+        "room_input": {
+          "profile": "miniature_half_time_v1",
+          "time_scale": 0.5,
+          "recovered_ticks": [
+            5953,
+            5954,
+            5955,
+            5956,
+            5957,
+            5964,
+            5965,
+            5966,
+            5968,
+            5969
+          ],
+          "agreeing_observations": 12,
+          "sampled_ticks": [
+            5956,
+            5956,
+            5957,
+            5958,
+            5959,
+            5960,
+            5961,
+            5962,
+            5963,
+            5964,
+            5965,
+            5966,
+            5967,
+            5968,
+            5969,
+            5969,
+            5971,
+            5972,
+            5973,
+            5974,
+            5976,
+            5976,
+            5977,
+            5978,
+            5979,
+            5979,
+            5981,
+            5981,
+            5983,
+            5984,
+            5984,
+            5986
+          ],
+          "observed": 22,
+          "observed_before": 11,
+          "observed_after": 10,
+          "post_contact_observations": 4
+        }
+      },
+      {
+        "id": 11,
+        "start_seconds": 210.9,
+        "end_seconds": 214.4,
+        "source": "primary",
+        "terminal": false,
+        "ending_complete": true,
+        "predicted": "missed",
+        "reason": "neural_model",
+        "observed": 23,
+        "made_score": 0.1602526307106018,
+        "outcome_source": "learned_GRU",
+        "room_input": {
+          "profile": "miniature_half_time_v1",
+          "time_scale": 0.5,
+          "recovered_ticks": [
+            6344,
+            6345,
+            6355,
+            6361,
+            6363,
+            6365,
+            6366,
+            6367,
+            6368,
+            6369
+          ],
+          "agreeing_observations": 16,
+          "sampled_ticks": [
+            6348,
+            6348,
+            6349,
+            6350,
+            6351,
+            6352,
+            6353,
+            6354,
+            6355,
+            6355,
+            6358,
+            6358,
+            6359,
+            6359,
+            6361,
+            6361,
+            6363,
+            6364,
+            6365,
+            6366,
+            6367,
+            6368,
+            6369,
+            6369,
+            6371,
+            6372,
+            6373,
+            6374,
+            6374,
+            6377,
+            6377,
+            6377
+          ],
+          "observed": 23,
+          "observed_before": 9,
+          "observed_after": 13,
+          "post_contact_observations": 8
+        }
+      },
+      {
+        "id": 13,
+        "start_seconds": 217.86666666666667,
+        "end_seconds": 221.36666666666667,
+        "source": "primary",
+        "terminal": false,
+        "ending_complete": true,
+        "predicted": "made",
+        "reason": "neural_model",
+        "observed": 27,
+        "made_score": 0.6738985180854797,
+        "outcome_source": "learned_GRU",
+        "room_input": {
+          "profile": "miniature_half_time_v1",
+          "time_scale": 0.5,
+          "recovered_ticks": [
+            6559,
+            6560,
+            6583
+          ],
+          "agreeing_observations": 26,
+          "sampled_ticks": [
+            6552,
+            6552,
+            6553,
+            6554,
+            6555,
+            6556,
+            6557,
+            6558,
+            6559,
+            6560,
+            6560,
+            6563,
+            6563,
+            6564,
+            6565,
+            6566,
+            6567,
+            6568,
+            6569,
+            6570,
+            6571,
+            6572,
+            6573,
+            6574,
+            6575,
+            6576,
+            6577,
+            6578,
+            6579,
+            6579,
+            6581,
+            6583
+          ],
+          "observed": 27,
+          "observed_before": 9,
+          "observed_after": 17,
+          "post_contact_observations": 10
+        }
+      },
+      {
+        "id": 15,
+        "start_seconds": 223.83333333333334,
+        "end_seconds": 227.33333333333334,
+        "source": "primary",
+        "terminal": false,
+        "ending_complete": true,
+        "predicted": "missed",
+        "reason": "neural_model",
+        "observed": 21,
+        "made_score": 0.26010292768478394,
+        "outcome_source": "learned_GRU",
+        "room_input": {
+          "profile": "miniature_half_time_v1",
+          "time_scale": 0.5,
+          "recovered_ticks": [
+            6741
+          ],
+          "agreeing_observations": 20,
+          "sampled_ticks": [
+            6736,
+            6736,
+            6737,
+            6738,
+            6739,
+            6740,
+            6741,
+            6741,
+            6743,
+            6744,
+            6745,
+            6747,
+            6747,
+            6748,
+            6749,
+            6750,
+            6751,
+            6752,
+            6752,
+            6754,
+            6755,
+            6756,
+            6758,
+            6758,
+            6759,
+            6760,
+            6761,
+            6762,
+            6763,
+            6764,
+            6765,
+            6766
+          ],
+          "observed": 21,
+          "observed_before": 6,
+          "observed_after": 14,
+          "post_contact_observations": 5
+        }
+      },
+      {
+        "id": 17,
+        "start_seconds": 231.56666666666666,
+        "end_seconds": 235.06666666666666,
+        "source": "primary",
+        "terminal": false,
+        "ending_complete": true,
+        "predicted": "missed",
+        "reason": "neural_model",
+        "observed": 25,
+        "made_score": 0.32756784558296204,
+        "outcome_source": "learned_GRU",
+        "room_input": {
+          "profile": "miniature_half_time_v1",
+          "time_scale": 0.5,
+          "recovered_ticks": [
+            6964,
+            6974,
+            6979
+          ],
+          "agreeing_observations": 22,
+          "sampled_ticks": [
+            6967,
+            6967,
+            6968,
+            6969,
+            6970,
+            6971,
+            6972,
+            6973,
+            6974,
+            6974,
+            6976,
+            6978,
+            6978,
+            6979,
+            6980,
+            6981,
+            6982,
+            6982,
+            6984,
+            6986,
+            6986,
+            6987,
+            6988,
+            6989,
+            6990,
+            6991,
+            6992,
+            6993,
+            6994,
+            6995,
+            6996,
+            6997
+          ],
+          "observed": 25,
+          "observed_before": 8,
+          "observed_after": 16,
+          "post_contact_observations": 7
+        }
+      },
+      {
+        "id": 19,
+        "start_seconds": 243.03333333333333,
+        "end_seconds": 246.53333333333333,
+        "source": "primary",
+        "terminal": false,
+        "ending_complete": true,
+        "predicted": "missed",
+        "reason": "neural_model",
+        "observed": 26,
+        "made_score": 0.48932376503944397,
+        "outcome_source": "learned_GRU",
+        "room_input": {
+          "profile": "miniature_half_time_v1",
+          "time_scale": 0.5,
+          "recovered_ticks": [
+            7323,
+            7327
+          ],
+          "agreeing_observations": 22,
+          "sampled_ticks": [
+            7311,
+            7311,
+            7312,
+            7313,
+            7314,
+            7315,
+            7316,
+            7317,
+            7318,
+            7319,
+            7320,
+            7321,
+            7322,
+            7323,
+            7324,
+            7325,
+            7326,
+            7327,
+            7328,
+            7329,
+            7330,
+            7330,
+            7332,
+            7334,
+            7334,
+            7334,
+            7337,
+            7337,
+            7338,
+            7339,
+            7340,
+            7341
+          ],
+          "observed": 26,
+          "observed_before": 11,
+          "observed_after": 14,
+          "post_contact_observations": 8
+        }
+      },
+      {
+        "id": 21,
+        "start_seconds": 250.33333333333334,
+        "end_seconds": 253.83333333333334,
+        "source": "primary",
+        "terminal": false,
+        "ending_complete": true,
+        "predicted": "missed",
+        "reason": "neural_model",
+        "observed": 24,
+        "made_score": 0.38906922936439514,
+        "outcome_source": "learned_GRU",
+        "room_input": {
+          "profile": "miniature_half_time_v1",
+          "time_scale": 0.5,
+          "recovered_ticks": [
+            7527,
+            7537
+          ],
+          "agreeing_observations": 20,
+          "sampled_ticks": [
+            7528,
+            7528,
+            7529,
+            7530,
+            7531,
+            7532,
+            7533,
+            7534,
+            7535,
+            7536,
+            7537,
+            7538,
+            7539,
+            7540,
+            7541,
+            7541,
+            7543,
+            7545,
+            7545,
+            7546,
+            7547,
+            7547,
+            7549,
+            7550,
+            7552,
+            7552,
+            7553,
+            7554,
+            7555,
+            7556,
+            7557,
+            7558
+          ],
+          "observed": 24,
+          "observed_before": 11,
+          "observed_after": 12,
+          "post_contact_observations": 5
+        }
+      },
+      {
+        "id": 23,
+        "start_seconds": 256.6666666666667,
+        "end_seconds": 260.1666666666667,
+        "source": "primary",
+        "terminal": false,
+        "ending_complete": true,
+        "predicted": "missed",
+        "reason": "neural_model",
+        "observed": 25,
+        "made_score": 0.1536119431257248,
+        "outcome_source": "learned_GRU",
+        "room_input": {
+          "profile": "miniature_half_time_v1",
+          "time_scale": 0.5,
+          "recovered_ticks": [],
+          "agreeing_observations": 19,
+          "sampled_ticks": [
+            7712,
+            7712,
+            7713,
+            7714,
+            7715,
+            7716,
+            7717,
+            7718,
+            7719,
+            7720,
+            7721,
+            7722,
+            7723,
+            7723,
+            7725,
+            7727,
+            7727,
+            7728,
+            7728,
+            7730,
+            7732,
+            7732,
+            7733,
+            7734,
+            7735,
+            7736,
+            7737,
+            7738,
+            7739,
+            7740,
+            7741,
+            7742
+          ],
+          "observed": 25,
+          "observed_before": 11,
+          "observed_after": 13,
+          "post_contact_observations": 4
+        }
+      }
+    ]
+  },
+  "alignment": {
+    "log_minus_video_seconds_approx": 170.1,
+    "uncertainty_seconds": 0.6,
+    "camera_crop": [
+      368,
+      752,
+      2168,
+      1220
+    ],
+    "evidence": [
+      {
+        "screen_seconds": 15,
+        "best": [
+          [
+            1.0,
+            170.391,
+            185.391,
+            28
+          ],
+          [
+            1.0,
+            170.358,
+            185.358,
+            27
+          ],
+          [
+            1.0,
+            170.324,
+            185.324,
+            26
+          ],
+          [
+            1.0,
+            170.291,
+            185.291,
+            25
+          ]
+        ]
+      },
+      {
+        "screen_seconds": 25,
+        "best": [
+          [
+            1.0,
+            169.957,
+            194.957,
+            18
+          ],
+          [
+            1.0,
+            169.92500000000004,
+            194.92500000000004,
+            18
+          ],
+          [
+            1.0,
+            169.891,
+            194.891,
+            18
+          ],
+          [
+            1.0,
+            169.858,
+            194.858,
+            18
+          ]
+        ]
+      },
+      {
+        "screen_seconds": 40,
+        "best": [
+          [
+            1.0,
+            169.92500000000004,
+            209.92500000000004,
+            6
+          ],
+          [
+            1.0,
+            169.891,
+            209.891,
+            6
+          ],
+          [
+            1.0,
+            169.858,
+            209.858,
+            6
+          ],
+          [
+            1.0,
+            169.825,
+            209.825,
+            6
+          ]
+        ]
+      },
+      {
+        "screen_seconds": 50,
+        "best": [
+          [
+            1.0,
+            170.058,
+            220.058,
+            26
+          ],
+          [
+            1.0,
+            170.025,
+            220.025,
+            26
+          ],
+          [
+            1.0,
+            169.991,
+            219.991,
+            26
+          ],
+          [
+            1.0,
+            169.958,
+            219.958,
+            26
+          ]
+        ]
+      },
+      {
+        "screen_seconds": 75,
+        "best": [
+          [
+            1.0,
+            169.991,
+            244.991,
+            19
+          ],
+          [
+            1.0,
+            169.958,
+            244.958,
+            19
+          ],
+          [
+            0.9473684210526315,
+            170.025,
+            245.025,
+            19
+          ],
+          [
+            0.9473684210526315,
+            169.924,
+            244.924,
+            19
+          ]
+        ]
+      },
+      {
+        "screen_seconds": 90,
+        "best": [
+          [
+            1.0,
+            170.62400000000002,
+            260.624,
+            20
+          ],
+          [
+            1.0,
+            170.591,
+            260.591,
+            20
+          ],
+          [
+            1.0,
+            170.55700000000002,
+            260.557,
+            21
+          ],
+          [
+            1.0,
+            170.524,
+            260.524,
+            22
+          ]
+        ]
+      }
+    ]
+  },
+  "pose": {
+    "observed_error": "Frozen form feedback unavailable: No module named 'imageio_ffmpeg'",
+    "usable_references": 0,
+    "matching": "All displayed rows unmatched; old JSONL has no pose-selection/keypoint history, so exact matching cause cannot be replayed.",
+    "fix": "Pinned dependency, real import preflight, refuse unloaded reference sessions, visible selection warning and privacy-preserving readiness log."
+  },
+  "limits": [
+    "Four labels user confirmed; eight provisional visual reviews.",
+    "Classification of twelve logged attempts; not a complete event-detection recall audit.",
+    "No classifier or track processing changed. Neither CNN nor GRU is fixed by the pose setup correction.",
+    "Windows CPU frozen-pose smoke test does not establish physical Mac/iPhone feedback coverage."
+  ]
+}

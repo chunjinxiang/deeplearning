@@ -1,13 +1,24 @@
-"""Read-only portable bundle verification. Uses only the Python standard library."""
+"""Read-only byte checks plus dependency/import checks for the pose runtime."""
 from pathlib import Path
 import argparse
 import hashlib
 import importlib.metadata
+import importlib
 import json
 import platform
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+
+def pose_import_problem():
+    """Exercise the real frozen-scorer import chain, not just package metadata."""
+    try:
+        sys.path.insert(0, str(ROOT))
+        importlib.import_module('app.pose.engine')
+        importlib.import_module('courtvision.pose.frozen')
+    except Exception as error:
+        return f'Pose runtime imports failed: {error}. Reinstall requirements-upload.txt in this folder.'
+    return None
 
 def dependencies(path):
     for raw in path.read_text(encoding='utf-8').splitlines():
@@ -35,6 +46,10 @@ def main():
                     problems.append(f'{name}: expected {expected}, found {actual}')
             except importlib.metadata.PackageNotFoundError:
                 problems.append(f'{name}: missing')
+        if not problems:
+            problem = pose_import_problem()
+            if problem:
+                problems.append(problem)
     else:
         manifest_path = ROOT / 'bundle_manifest.json'
         if not manifest_path.is_file():
