@@ -1,0 +1,192 @@
+{
+  "cases": 26,
+  "models": [
+    "cnn",
+    "gru"
+  ],
+  "all_exact": true,
+  "results": [
+    {
+      "case": "court21::baseline",
+      "frames": 5400,
+      "events": 21,
+      "exact_event_fingerprint": "a63f96dd57d521be4b812f205f20ec6e795fa7a57b49949432e9d652d96379a6",
+      "unchanged": true
+    },
+    {
+      "case": "court44::baseline",
+      "frames": 9902,
+      "events": 44,
+      "exact_event_fingerprint": "eb747ccfc692ea6120ffe26e7af08ae1a23f803180a2f7b73b7c94e500eeaec1",
+      "unchanged": true
+    },
+    {
+      "case": "pair_01_jx::30::baseline",
+      "frames": 5400,
+      "events": 22,
+      "exact_event_fingerprint": "e4897e70d889aea38a9250e4f3d29d4085ad1f903a896c1ecd4c07761a00ea03",
+      "unchanged": true
+    },
+    {
+      "case": "pair_01_jx::10::baseline",
+      "frames": 1800,
+      "events": 21,
+      "exact_event_fingerprint": "14586a3ff14324843310846ff2321b7e81fca15556b49b27aa1e0688822dd0ec",
+      "unchanged": true
+    },
+    {
+      "case": "pair_01_jx::5::baseline",
+      "frames": 900,
+      "events": 17,
+      "exact_event_fingerprint": "1076fd4388ae12a013fdaf4343408f7b099ce1759202e3c7b29e6a17d81677fc",
+      "unchanged": true
+    },
+    {
+      "case": "pair_01_jy::30::baseline",
+      "frames": 5400,
+      "events": 22,
+      "exact_event_fingerprint": "85e5fac014ce77983d9ea892e35c56f4d34878cac21892f7682a057587510489",
+      "unchanged": true
+    },
+    {
+      "case": "pair_01_jy::10::baseline",
+      "frames": 1800,
+      "events": 22,
+      "exact_event_fingerprint": "7c4e5cc3da1b7cf6e927444561317870bdb475c824051989c520809778a048a5",
+      "unchanged": true
+    },
+    {
+      "case": "pair_01_jy::5::baseline",
+      "frames": 900,
+      "events": 11,
+      "exact_event_fingerprint": "c44dc8fa8415248f4b976ef1f749604e4b30ef3521a8a848b57a44360976ed21",
+      "unchanged": true
+    },
+    {
+      "case": "pair_02_jx::30::baseline",
+      "frames": 5400,
+      "events": 23,
+      "exact_event_fingerprint": "13fb246f1a2138583673c9b9d7ac54eaa4b3d45f06df87db9045fef9e30f8129",
+      "unchanged": true
+    },
+    {
+      "case": "pair_02_jx::10::baseline",
+      "frames": 1800,
+      "events": 23,
+      "exact_event_fingerprint": "2b1212667e1c5f9a810fb7bf3c6ed024ac83d5ecb96c0a32fcd9857cd5788a36",
+      "unchanged": true
+    },
+    {
+      "case": "pair_02_jx::5::baseline",
+      "frames": 900,
+      "events": 20,
+      "exact_event_fingerprint": "e60725e77e5c0ad8e4a24b1a7e2497df064ded8f88b038158716bdcf598dfdbd",
+      "unchanged": true
+    },
+    {
+      "case": "pair_02_jy::30::baseline",
+      "frames": 5400,
+      "events": 23,
+      "exact_event_fingerprint": "22d1ab89fbe4f1e3d21107d02405b615652cb04d0638aecf100a620c086990d6",
+      "unchanged": true
+    },
+    {
+      "case": "pair_02_jy::10::baseline",
+      "frames": 1800,
+      "events": 22,
+      "exact_event_fingerprint": "bfa2b1aeb784e1e407e6a18e7704edaa4d98539469abf8b0140fdb52dfb74c85",
+      "unchanged": true
+    },
+    {
+      "case": "pair_02_jy::5::baseline",
+      "frames": 900,
+      "events": 15,
+      "exact_event_fingerprint": "17b63c83fcc5e20611a1d79a7d766a5405f847d0b7f4b49ac044f8484a0fdfae",
+      "unchanged": true
+    },
+    {
+      "case": "pair_03_jx::30::baseline",
+      "frames": 5400,
+      "events": 26,
+      "exact_event_fingerprint": "2f3a5777b4206d57fd074e48c42435dd3509250001450b292fd5e0787e1673b9",
+      "unchanged": true
+    },
+    {
+      "case": "pair_03_jx::10::baseline",
+      "frames": 1800,
+      "events": 26,
+      "exact_event_fingerprint": "2cbe9f60a41a9e4e688bfce3406998253328629151a2c080b25bd073daf9709a",
+      "unchanged": true
+    },
+    {
+      "case": "pair_03_jx::5::baseline",
+      "frames": 900,
+      "events": 17,
+      "exact_event_fingerprint": "682801e7fa654f6e53814805d7a17884a923fba2cb5ab05fc1f526ffc5a04c20",
+      "unchanged": true
+    },
+    {
+      "case": "pair_03_jy::30::baseline",
+      "frames": 5400,
+      "events": 26,
+      "exact_event_fingerprint": "ae090c3a2a9715876355a82ce7393c0e72a89ea973742d40bef67ba6e50f582c",
+      "unchanged": true
+    },
+    {
+      "case": "pair_03_jy::10::baseline",
+      "frames": 1800,
+      "events": 26,
+      "exact_event_fingerprint": "436b69d3826d77208fe6781ede589205aa967a262de7d4d62acecd7697505ca1",
+      "unchanged": true
+    },
+    {
+      "case": "pair_03_jy::5::baseline",
+      "frames": 900,
+      "events": 16,
+      "exact_event_fingerprint": "6f4d2d034947292bdb19facab8e7136ae0c0756fcf0fd2c7896b2044d3faaccf",
+      "unchanged": true
+    },
+    {
+      "case": "pair_04_jx::30::baseline",
+      "frames": 5400,
+      "events": 23,
+      "exact_event_fingerprint": "a2d1887628a17a1b05be2c57dd25b85f9795d70bff2c58c554da314a66de71ee",
+      "unchanged": true
+    },
+    {
+      "case": "pair_04_jx::10::baseline",
+      "frames": 1800,
+      "events": 23,
+      "exact_event_fingerprint": "0d582e51fd1d57355ea7d635c14eff65c9e2e8155b254fcc5ef0cdcaf3513c58",
+      "unchanged": true
+    },
+    {
+      "case": "pair_04_jx::5::baseline",
+      "frames": 900,
+      "events": 19,
+      "exact_event_fingerprint": "7cfe97f5dbf54fc77d6e83bef3e5f800c4cccc50f64fd8aa508db69c2fa688e3",
+      "unchanged": true
+    },
+    {
+      "case": "pair_04_jy::30::baseline",
+      "frames": 5400,
+      "events": 21,
+      "exact_event_fingerprint": "7a6e4c93ad78c2acdffcd993e52c260ade18325cc0e4f190708b7f80c0f00180",
+      "unchanged": true
+    },
+    {
+      "case": "pair_04_jy::10::baseline",
+      "frames": 1800,
+      "events": 21,
+      "exact_event_fingerprint": "5ae41af67dfe831212170bbbc55d0e0eef1b06784ffbb4d59cd310df0f4e7c3a",
+      "unchanged": true
+    },
+    {
+      "case": "pair_04_jy::5::baseline",
+      "frames": 900,
+      "events": 21,
+      "exact_event_fingerprint": "d6d44768fb22bec77663ffd6937c1b2e8b18a499526647f324cb25a80102b2d2",
+      "unchanged": true
+    }
+  ]
+}
