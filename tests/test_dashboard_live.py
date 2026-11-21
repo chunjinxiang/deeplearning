@@ -41,8 +41,19 @@ class DashboardLiveTests(unittest.TestCase):
         self.client=TestClient(self.api)
         self.jpeg=cv2.imencode('.jpg',np.zeros((32,32,3),np.uint8))[1].tobytes()
 
+    def start_request(self, **kwargs):
+        # Model the current browser contract; raw self.client.post is retained
+        # in compatibility tests to exercise missing/mismatched settings.
+        if 'content' not in kwargs:
+            options={'room_recovery':False,**kwargs.pop('json',{})}
+            kwargs['json']=options
+            mode='on' if options['room_recovery'] is True else 'off'
+        else:mode='off'
+        kwargs['headers']={'X-Room-Recovery':mode,**kwargs.get('headers',{})}
+        return self.client.post('/api/live/start',**kwargs)
+
     def start(self,model='gru'):
-        response=self.client.post('/api/live/start',headers={'X-Model':model})
+        response=self.start_request(headers={'X-Model':model})
         self.assertEqual(response.status_code,200,response.text)
         return response.json()['token']
 
@@ -82,9 +93,9 @@ class DashboardLiveTests(unittest.TestCase):
         self.assertEqual(final['events'][0]['reason'],'incomplete_recording_end')
 
     def test_invalid_model_origin_frames_and_routes(self):
-        self.assertEqual(self.client.post('/api/live/start',headers={'X-Model':'bad'}).status_code,400)
+        self.assertEqual(self.start_request(headers={'X-Model':'bad'}).status_code,400)
         self.assertEqual(self.loads,[])
-        self.assertEqual(self.client.post('/api/live/start',headers={'Origin':'https://unrelated.example'}).status_code,403)
+        self.assertEqual(self.start_request(headers={'Origin':'https://unrelated.example'}).status_code,403)
         token=self.start()
         self.assertEqual(self.frame(token,body=b'invalid').status_code,400)
         self.assertEqual(self.frame(token,time='nan').status_code,400)
@@ -115,12 +126,12 @@ class DashboardLiveTests(unittest.TestCase):
             client=TestClient(create_app(live_service=self.service))
         self.assertEqual(client.get('/').status_code,200)
         self.assertEqual(client.get('/api/review').status_code,503)
-        self.assertEqual(client.post('/api/live/start',headers={'X-Model':'cnn'}).status_code,200)
+        self.assertEqual(client.post('/api/live/start',headers={'X-Model':'cnn','X-Room-Recovery':'off'},json={'room_recovery':False}).status_code,200)
 
     def test_model_load_failure_is_explicit_and_recorded_view_works(self):
         def fail():raise RuntimeError('missing fixture weights')
         self.service.loader=fail
-        response=self.client.post('/api/live/start')
+        response=self.start_request()
         self.assertEqual(response.status_code,503);self.assertIn('could not load',response.json()['error'])
         self.assertEqual(self.client.get('/api/review').status_code,200)
 

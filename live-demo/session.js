@@ -8,7 +8,9 @@
         if (opening || token || closing) throw Error('Session already started');
         if (!['gru', 'cnn'].includes(model)) throw Error('Unknown model');
         const requestedRoom=options.form?.room_recovery;
-        opening = post('/start', {headers:{'X-Model':model,...(options.pose ? {'X-Pose':'on'} : {}),...(options.form ? {'Content-Type':'application/json'} : {})},...(options.form ? {body:JSON.stringify(options.form)} : {})}).then(data => {
+        if(options.form && typeof requestedRoom!=='boolean')
+          throw Error('Room recovery was not included in the session settings. Reload the updated dashboard before starting.');
+        opening = post('/start', {headers:{'X-Model':model,...(options.pose ? {'X-Pose':'on'} : {}),...(options.form ? {'Content-Type':'application/json','X-Room-Recovery':requestedRoom?'on':'off'} : {})},...(options.form ? {body:JSON.stringify(options.form)} : {})}).then(data => {
           token = data.token;
           if(typeof requestedRoom==='boolean' && data.room_recovery!==requestedRoom)
             throw Error('The server did not confirm the selected room mode. No frames were sent. Restart the updated app and reload this page.');

@@ -22,17 +22,27 @@ Extract the ZIP. Open Terminal in the extracted `CourtVision-dashboard` folder:
 
 ```bash
 cd ~/Downloads/CourtVision-dashboard
-bash start-dashboard-mac.sh
+COURTVISION_LIVE_DIAGNOSTICS=1 bash start-dashboard-mac.sh
 ```
 
 Adjust the path if you extracted elsewhere. Use native Apple Silicon Python 3.12
 or 3.13. The launcher checks package hashes and installs the live AND upload
 dependencies on first launch, so internet is needed then. It does not download or
 train models. Open http://127.0.0.1:8766/?mode=live in the Mac browser.
+Close the previous dashboard tab and reload this address after starting the new
+package. The room-setting fix captures the checkbox at Start and requires the
+server to acknowledge the same explicit mode. Old/mixed pages that omit it now
+stop with a reload message instead of silently running with recovery OFF.
+If an old page persists, launch with `--port 8767` and open the corresponding
+`http://127.0.0.1:8767/?mode=live` address. First do a short test: check room
+recovery before Start, confirm the active ON banner, Stop, and check the JSONL
+header says `room_recovery: true` and `miniature_reflection_average_v3`.
+The logging environment setting above saves JSONL files, not video, and does
+not itself select room recovery. Logs are in `outputs/live_diagnostics`.
 If MPS errors occur, stop with Ctrl+C and try:
 
 ```bash
-bash start-dashboard-mac.sh --device cpu
+COURTVISION_LIVE_DIAGNOSTICS=1 bash start-dashboard-mac.sh --device cpu
 ```
 
 CPU is a troubleshooting fallback, not a guarantee of live speed. A standalone

@@ -48,7 +48,7 @@ class PoseApiTests(DashboardLiveTests):
     def test_pose_api_opt_in_selection_clear_and_new_session(self):
         self.service.pose_loader=lambda device:SimpleNamespace(predict=lambda image:[{'box':BOX,'keypoints':points()}])
         self.models.detector.predict=lambda image:[SimpleNamespace(label='player',xyxy=BOX,conf=.9)]
-        response=self.client.post('/api/live/start',headers={'X-Pose':'on'});self.assertEqual(response.status_code,200)
+        response=self.start_request(headers={'X-Pose':'on'});self.assertEqual(response.status_code,200)
         token=response.json()['token'];v=self.frame(token).json()
         self.assertTrue(v['pose']['available']);self.assertIsNone(v['pose']['selected_box'])
         h={'X-Session':token,'X-Pose-Frame':str(v['pose']['frame_id']),'X-Person':'1'}
@@ -63,7 +63,7 @@ class PoseApiTests(DashboardLiveTests):
     def test_missing_pose_weights_keeps_shooting_available(self):
         def fail(device):raise ValueError('missing pose weights')
         self.service.pose_loader=fail
-        response=self.client.post('/api/live/start',headers={'X-Pose':'on'})
+        response=self.start_request(headers={'X-Pose':'on'})
         self.assertEqual(response.status_code,200);self.assertFalse(response.json()['pose']['available'])
         token=response.json()['token'];self.assertEqual(self.frame(token).status_code,200)
         self.assertTrue(self.stop(token).json()['closed'])

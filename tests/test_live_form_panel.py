@@ -44,7 +44,7 @@ class PanelApiTests(DashboardLiveTests):
         self.service.form_loader=lambda _:SimpleNamespace(build=lambda _:object())
         self.service.pose_loader=lambda _:SimpleNamespace(predict=lambda _:[])
         with patch('app.pose.environment.warning',return_value='Environment differs: example package version.'):
-            r=self.client.post('/api/live/start',json=dict(enabled=True,name='Player',hand='right'))
+            r=self.start_request(json=dict(enabled=True,name='Player',hand='right'))
         self.assertEqual(r.status_code,200);v=r.json();self.assertEqual(v['feedback']['min_references'],10)
         self.assertIn('example package',v['feedback']['environment_warning'])
         self.assertEqual(self.frame(v['token']).status_code,200)

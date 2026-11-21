@@ -7,8 +7,8 @@ test('two opposite corners work in either direction and scale with displayed can
  assert.deepEqual(imagePoint(-1,999,{left:0,top:0,width:480,height:270},1280,720),[0,720]);
 });
 test('region selection carries session token and is refused after Stop',async()=>{
- const calls=[];const t=createSessionTransport(async(p,o)=>{calls.push([p,o]);return p==='/start'?{token:'abc'}:{closed:p==='/stop'};});
- await t.begin('cnn',{form:{regions_enabled:true}});await t.selectRegions({confirmed:true});
+ const calls=[];const t=createSessionTransport(async(p,o)=>{calls.push([p,o]);return p==='/start'?{token:'abc',room_recovery:false}:{closed:p==='/stop'};});
+ await t.begin('cnn',{form:{regions_enabled:true,room_recovery:false}});await t.selectRegions({confirmed:true});
  assert.equal(calls[1][0],'/regions');assert.equal(calls[1][1].headers['X-Session'],'abc');
  await t.finish();await assert.rejects(t.selectRegions({}),/finishing/);
 });
@@ -54,9 +54,16 @@ test('requested room mode must be acknowledged before any frame can be sent',asy
   });
   await assert.rejects(transport.begin('cnn',{form:{room_recovery:true,regions_enabled:true}}),/did not confirm/);
   assert.equal(JSON.parse(calls[0][1].body).room_recovery,true);
+  assert.equal(calls[0][1].headers['X-Room-Recovery'],'on');
   assert.throws(()=>transport.frame(0,'jpeg'),/unconfirmed/);
   await transport.finish();assert.deepEqual(calls.map(c=>c[0]),['/start','/stop']);
  }
+});
+
+test('a mixed page that omits the room setting is rejected before Start is sent',()=>{
+ const transport=createSessionTransport(()=>{throw Error('Must not contact server');});
+ for(const form of [{regions_enabled:true},{room_recovery:'true'},{room_recovery:null}])
+   assert.throws(()=>transport.begin('cnn',{form}),/not included/);
 });
 
 test('acknowledged room or court mode reaches frame processing',async()=>{

@@ -86,9 +86,19 @@ function showResults(data) {
   settings.onResults?.(data);
 }
 async function start(sample) {
-  if (stopping || transport) return;
-  const id=++run; selectionPaused=false;sampleSource=sample;pausedMs=0;pauseStarted=null;busy(true);
+  if (active || stopping || transport) return;
+  const id=++run; selectionPaused=false;sampleSource=sample;pausedMs=0;pauseStarted=null;
   try {
+    // Read intent at the click, before busy callbacks or async camera opening.
+    // Checking only a field assembled by an older page cannot detect its omission.
+    const roomControl=settings.idPrefix==='live-'?el('room-recovery'):null;
+    if(settings.idPrefix==='live-' && (!roomControl || !el('room-mode')))
+      throw Error('The room-mode controls are missing. Reload the updated dashboard before starting.');
+    const selectedModel=el('model').value;
+    const selectedOptions=JSON.parse(JSON.stringify(settings.startOptions?.(sample) || {}));
+    if(roomControl && selectedOptions.form?.room_recovery!==roomControl.checked)
+      throw Error('The checked room setting was not included correctly. Reload the updated dashboard; no session was started.');
+    busy(true);
     el("status").textContent="Opening feed…";
     el("source").hidden=false;
     el("source-label").textContent=sample ? "Source preview · practice sample" : "Source preview · opening camera";
@@ -114,7 +124,7 @@ async function start(sample) {
     el("status").textContent="Loading the selected model…";
     transport = CourtVisionSession.createSessionTransport(post);
     const current = transport;
-    const startData=await current.begin(el("model").value,settings.startOptions?.(sample) || {});
+    const startData=await current.begin(selectedModel,selectedOptions);
     const {device,model_label}=startData;
     if(id!==run)return;
     settings.onReset?.(model_label, sample, startData);
@@ -162,7 +172,14 @@ async function start(sample) {
       el("speed").textContent=`${device.toUpperCase()} · ${(processed*1000/(Math.max(1,performance.now()-startTime-pausedMs))).toFixed(1)} processed fps · Orange: original track · Cyan: recovery track`;
     }
     if(id===run) await stop("Sample finished.");
-  } catch(err) {if(id===run)await stop(err.message);}
+  } catch(err) {
+    if(id===run){
+      // An incompatible page can fail before any camera/session opens. Do not
+      // call its busy/reset hooks again while trying to report that failure.
+      if(!active&&!transport){el('status').textContent=err.message;settings.onError?.(err.message);}
+      else await stop(err.message);
+    }
+  }
 }
 el("start").onclick=()=>start(false);
 el("sample").onclick=()=>start(true);

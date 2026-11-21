@@ -53,6 +53,16 @@ def install_live_routes(api, service=None):
                     if len(body)>4096:raise LiveError(413,'Feedback settings too large.')
                 try:options=json.loads(body) if body else {}
                 except ValueError:raise LiveError(400,'Invalid feedback settings.')
+                # Older/mixed pages could omit the checkbox and silently start
+                # in court mode. Require an explicit, independently echoed choice
+                # before loading models or replacing an existing session.
+                requested_room=request.headers.get('x-room-recovery')
+                if requested_room not in {'on','off'} or not isinstance(options,dict) or 'room_recovery' not in options:
+                    raise LiveError(409,'This dashboard page is out of date or omitted the room setting. Reload the updated dashboard; no new session was started.')
+                if type(options['room_recovery']) is not bool:
+                    raise LiveError(400,'Invalid room recovery option.')
+                if options['room_recovery'] != (requested_room=='on'):
+                    raise LiveError(409,'Room recovery settings disagree. Reload the dashboard and select the mode again; no new session was started.')
                 result=await run_in_threadpool(service.start,request.headers.get('x-model','gru'),pose=='on',options)
             elif action == 'stop':
                 result=await run_in_threadpool(service.stop,request.headers.get('x-session'))

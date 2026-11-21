@@ -1,5 +1,23 @@
 # Live shooting in the main dashboard
 
+## Room selection at Start
+
+The camera controller snapshots the checkbox and all options at the Start click,
+before busy callbacks and asynchronous camera opening. A checked room control
+must agree with the assembled request. Dashboard Start now requires an explicit
+boolean `room_recovery` in JSON and matching `X-Room-Recovery: on` or `off`.
+Missing or conflicting choices return HTTP 409 before loading models or replacing
+an existing session. Updated transport rejects omitted room settings and verifies
+the server's returned mode before sending frames. Old pages must reload; they can
+no longer silently default to court mode through this endpoint. Standalone
+transport without dashboard form options keeps its existing contract.
+
+Static asset URLs include `v=room-settings-v1` and continue to use no-store
+responses. This refreshes scripts after the updated HTML loads; it cannot replace
+an already-open browser document automatically. See the notebook's **Room setting
+delivery** section for the reproduced omission path and regression checks.
+This changes setting delivery, not weights, thresholds or trajectory processing.
+
 The Shooting page now offers **Recorded review** and **Live camera**. Live mode uses
 exactly the existing YOLO11 detector, recovery pipeline, sampler and frozen CNN/GRU
 ensembles. No training or saved-result replacement happens. Models load on the

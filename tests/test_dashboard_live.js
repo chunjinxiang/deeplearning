@@ -16,11 +16,11 @@ for(const prefix of ['', 'live-'])test(`leaving during source startup cancels ${
   const opening=new Promise(resolve=>{release=resolve;});
   const elements=new Map();
   function element(id){
-    if(!elements.has(id))elements.set(id,{value:'gru',textContent:'',disabled:false,
+    if(!elements.has(id))elements.set(id,{value:'gru',textContent:'',disabled:false,checked:false,
       getContext:()=>({}),play:()=>opening,pause(){},load(){},removeAttribute(){},replaceChildren(){}});
     return elements.get(id);
   }
-  const context={window:{CourtVisionLiveConfig:{idPrefix:prefix},addEventListener(){}},
+  const context={window:{CourtVisionLiveConfig:{idPrefix:prefix,startOptions:()=>({form:{room_recovery:false}})},addEventListener(){}},
     document:{getElementById:element,createElement:()=>element('canvas')},
     CourtVisionSession:{createSessionTransport(){requests++;throw Error('Must not load models after leaving.');}},
     setTimeout,clearTimeout};

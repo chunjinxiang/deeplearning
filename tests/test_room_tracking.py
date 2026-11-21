@@ -39,12 +39,12 @@ class FlightEvidenceTests(unittest.TestCase):
 class RoomApiTests(DashboardLiveTests):
     def test_room_option_requires_regions_and_strict_boolean(self):
         for options in [dict(room_recovery='true'),dict(room_recovery=True)]:
-            response=self.client.post('/api/live/start',json=options)
+            response=self.start_request(json=options)
             self.assertEqual(response.status_code,400,response.text)
         self.assertEqual(self.loads,[])
 
     def test_room_selection_pending_stop_and_restart_into_court(self):
-        token=self.client.post('/api/live/start',json=dict(room_recovery=True,regions_enabled=True)).json()['token']
+        token=self.start_request(json=dict(room_recovery=True,regions_enabled=True)).json()['token']
         view=self.frame(token).json()
         self.assertTrue(view['room_recovery']);self.assertTrue(view['regions']['pending'])
         self.assertEqual(view['room_input_profile'],'miniature_half_time_v1')
@@ -57,7 +57,7 @@ class RoomApiTests(DashboardLiveTests):
         self.assertFalse(self.service.session.recovery.room_recovery)
 
     def test_empty_room_stop_uses_selected_mode(self):
-        token=self.client.post('/api/live/start',json=dict(room_recovery=True,regions_enabled=True)).json()['token']
+        token=self.start_request(json=dict(room_recovery=True,regions_enabled=True)).json()['token']
         final=self.stop(token).json()
         self.assertTrue(final['room_recovery']);self.assertEqual(final['pending'],0)
         self.assertEqual(final,self.stop(token).json())

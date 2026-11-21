@@ -33,10 +33,45 @@ class RegionTests(unittest.TestCase):
         with self.assertRaises(ValueError):r.configure(base)
 
 class RegionApiTests(DashboardLiveTests):
+    def test_old_or_incomplete_pages_cannot_silently_start_court_mode(self):
+        for headers,body in [({},{}),({},dict(room_recovery=True,regions_enabled=True)),
+                             ({'X-Room-Recovery':'on'},dict(regions_enabled=True)),
+                             ({'X-Room-Recovery':'on'},dict(room_recovery=False)),
+                             ({'X-Room-Recovery':'off'},dict(room_recovery=True,regions_enabled=True))]:
+            response=self.client.post('/api/live/start',headers=headers,json=body)
+            self.assertEqual(response.status_code,409,response.text)
+            self.assertIn('no new session',response.json()['error'])
+            self.assertEqual(self.loads,[])
+            self.assertTrue(self.service.closed)
+
+    def test_rejected_stale_start_does_not_replace_a_running_session(self):
+        token=self.start();self.frame(token)
+        response=self.client.post('/api/live/start',json={'regions_enabled':True})
+        self.assertEqual(response.status_code,409)
+        self.assertEqual(self.frame(token,1).status_code,200)
+        self.assertEqual(self.stop(token).status_code,200)
+
+    def test_checked_mode_reaches_start_first_frame_and_diagnostic_header(self):
+        import os,tempfile,json
+        from pathlib import Path
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as temp, patch.dict(os.environ,{'COURTVISION_LIVE_DIAGNOSTICS':'1'}), patch('app.live.service.ROOT',Path(temp)):
+            response=self.start_request(headers={'X-Model':'cnn'},json={'room_recovery':True,'regions_enabled':True})
+            self.assertEqual(response.status_code,200,response.text)
+            start=response.json();self.assertTrue(start['room_recovery'])
+            self.assertEqual(start['room_input_profile'],'miniature_reflection_average_v3')
+            frame=self.frame(start['token']).json();self.assertTrue(frame['room_recovery'])
+            self.assertTrue(frame['regions']['pending'])
+            self.stop(start['token'])
+            log=next((Path(temp)/'outputs/live_diagnostics').glob('*.jsonl'))
+            header=json.loads(log.read_text().splitlines()[0])
+            self.assertTrue(header['room_recovery'])
+            self.assertEqual(header['room_input_profile'],start['room_input_profile'])
+
     def test_start_acknowledges_mode_and_profile_before_camera_frames(self):
         for model in ['cnn','gru']:
             for room in [True,False]:
-                response=self.client.post('/api/live/start',headers={'X-Model':model},
+                response=self.start_request(headers={'X-Model':model},
                     json={'room_recovery':room,'regions_enabled':room})
                 self.assertEqual(response.status_code,200,response.text)
                 start=response.json();self.assertIs(start['room_recovery'],room)
@@ -49,13 +84,13 @@ class RegionApiTests(DashboardLiveTests):
             self.assertEqual(self.client.get(path).headers['cache-control'],'no-store')
     def test_setup_never_enters_tracker_or_detector(self):
         calls=[];self.models.detector.predict=lambda im:calls.append(1) or []
-        response=self.client.post('/api/live/start',json={'regions_enabled':True});token=response.json()['token']
+        response=self.start_request(json={'regions_enabled':True});token=response.json()['token']
         for t in [0,1,10]:
             v=self.frame(token,t).json();self.assertTrue(v['regions']['pending']);self.assertEqual(v['events'],[])
         self.assertEqual(calls,[])
         self.assertEqual(self.stop(token).json()['counts'],dict(made=0,missed=0,unknown=0))
     def test_selection_authentication_lock_orientation_and_restart(self):
-        token=self.client.post('/api/live/start',json={'regions_enabled':True}).json()['token'];self.frame(token)
+        token=self.start_request(json={'regions_enabled':True}).json()['token'];self.frame(token)
         body=dict(frame_id=1,basket=[12,8,20,16],shooting=[0,0,32,32],confirmed=True)
         self.assertEqual(self.client.post('/api/live/regions',headers={'X-Session':'old'},json=body).status_code,409)
         response=self.client.post('/api/live/regions',headers={'X-Session':token},json=body);self.assertEqual(response.status_code,200,response.text)
@@ -67,7 +102,7 @@ class RegionApiTests(DashboardLiveTests):
         self.assertEqual(self.client.post('/api/live/regions',headers={'X-Session':token},json=body).status_code,409)
         new=self.start();self.assertFalse(self.frame(new).json()['regions']['enabled'])
     def test_invalid_option_and_origin(self):
-        self.assertEqual(self.client.post('/api/live/start',json={'regions_enabled':'true'}).status_code,400)
+        self.assertEqual(self.start_request(json={'regions_enabled':'true'}).status_code,400)
         self.assertEqual(self.client.post('/api/live/regions',headers={'Origin':'https://other.example'},json={}).status_code,403)
 
 del DashboardLiveTests

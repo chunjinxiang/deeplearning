@@ -87,7 +87,7 @@ class FormApiTests(DashboardLiveTests):
     def test_feedback_failure_leaves_shooting_and_stop_working(self):
         self.service.form_loader=lambda _: (_ for _ in ()).throw(ValueError('missing frozen asset'))
         self.service.pose_loader=lambda _:SimpleNamespace(predict=lambda image:[])
-        response=self.client.post('/api/live/start',headers={'X-Model':'cnn'},json={'enabled':True,'name':'Player','hand':'left'})
+        response=self.start_request(headers={'X-Model':'cnn'},json={'enabled':True,'name':'Player','hand':'left'})
         self.assertEqual(response.status_code,200);token=response.json()['token']
         self.assertIn('unavailable',response.json()['feedback']['status'])
         self.assertEqual(self.frame(token).status_code,200)
@@ -95,10 +95,10 @@ class FormApiTests(DashboardLiveTests):
         final=self.stop(token);self.assertEqual(final.status_code,200);self.assertEqual(final.json()['pending'],0)
         self.assertEqual(self.stop(token).json(),final.json())
     def test_bad_feedback_settings_and_profile_source_are_rejected(self):
-        self.assertEqual(self.client.post('/api/live/start',json={'enabled':'true'}).status_code,400)
-        self.assertEqual(self.client.post('/api/live/start',json={'enabled':True,'hand':'unknown'}).status_code,400)
-        self.assertEqual(self.client.post('/api/live/start',content=b'{bad').status_code,400)
-        self.assertEqual(self.client.post('/api/live/start',content=b'x'*4100).status_code,413)
+        self.assertEqual(self.start_request(json={'enabled':'true'}).status_code,400)
+        self.assertEqual(self.start_request(json={'enabled':True,'hand':'unknown'}).status_code,400)
+        self.assertEqual(self.start_request(content=b'{bad').status_code,400)
+        self.assertEqual(self.start_request(content=b'x'*4100).status_code,413)
 
 # Inherited shooting tests are collected in their own module.
 for name in list(DashboardLiveTests.__dict__):

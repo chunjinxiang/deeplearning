@@ -64,7 +64,7 @@ class CourtApiTests(DashboardLiveTests):
     def test_room_mode_has_no_court_or_pose_model_loading(self):
         token=self.start();self.frame(token);self.assertIsNone(self.service.pose_detector);self.assertIsNone(self.service.court.processor);self.stop(token)
     def test_invalid_option_and_missing_hand_rejected(self):
-        for body in [{'court_enabled':'yes'},{'court_enabled':True}]:self.assertEqual(self.client.post('/api/live/start',json=body).status_code,400)
+        for body in [{'court_enabled':'yes'},{'court_enabled':True}]:self.assertEqual(self.start_request(json=body).status_code,400)
     def test_controls_default_to_room_mode(self):
         html=self.client.get('/').text;self.assertIn('id="live-court-enabled"',html);self.assertNotIn('id="live-court-enabled" checked',html)
         self.assertIn('miniature hoop in a room',html)
