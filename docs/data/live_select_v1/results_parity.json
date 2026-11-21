@@ -1,0 +1,22 @@
+{
+ "clip": "practice_session_02_camera_a_first_180s_cfr30.mp4",
+ "frames": 1800,
+ "detections_recorded_once": 1800,
+ "sha256_of_shooting_outputs": {
+  "base": "f3adf63d0528a82fd5cbf5d44db8bafee9d1b85b6d8a20cb421010246b44979e",
+  "new": "f3adf63d0528a82fd5cbf5d44db8bafee9d1b85b6d8a20cb421010246b44979e",
+  "pose_off": "f3adf63d0528a82fd5cbf5d44db8bafee9d1b85b6d8a20cb421010246b44979e"
+ },
+ "identical": true,
+ "frames_selected": {
+  "base": 325,
+  "new": 1456,
+  "pose_off": 0
+ },
+ "ball_detections": 1723,
+ "shot_events": {
+  "made": 0,
+  "missed": 5,
+  "unknown": 0
+ }
+}

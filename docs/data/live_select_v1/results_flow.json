@@ -1,0 +1,35 @@
+{
+ "enrol": {
+  "clip": "practice_session_02_camera_a_first_180s_cfr30.mp4 + practice_session_02_camera_a_training_180_360_cfr30.mp4",
+  "picks": 7,
+  "shot_events": 28,
+  "usable": 11,
+  "categories": {
+   "not enough ball-to-hand evidence": 8,
+   "not enough pose coverage": 1,
+   "release not found": 2,
+   "selection lost": 6
+  }
+ },
+ "saved": {
+  "references": 11,
+  "sample_only": false,
+  "profile": "profile_f53ecdcd96de4020ae307e8217d88c36"
+ },
+ "score": {
+  "clip": "practice_session_01_camera_a_training_360_540_cfr30.mp4",
+  "picks": 5,
+  "shot_events": 22,
+  "scored": 6,
+  "scores": [
+   91.1,
+   90.2,
+   92.9,
+   31.7,
+   94.3,
+   90.3
+  ]
+ },
+ "result": "flow completed",
+ "note": "Profiles went to a temporary store, never outputs/live_form_profiles_v1; sample_navy_v1 untouched."
+}
