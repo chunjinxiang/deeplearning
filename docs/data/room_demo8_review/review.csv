@@ -1,0 +1,23 @@
+shot,event_id,video_seconds,actual,label_source,predicted,made_score,reason,previous_v3,without_players,without_players_anchor_shift_seconds,short_window_used,observed,observed_before,observed_after,post_contact_observations
+1,1,9.53,made,"assistant visual review; provisional, not user-confirmed",made,0.6646382808685303,neural_model,made,made,0.0,True,19,8,10,6
+2,3,15.5,made,"assistant visual review; provisional, not user-confirmed",made,0.5459826588630676,neural_model,made,made,0.0,False,17,5,11,3
+3,5,22.1,made,"assistant visual review; provisional, not user-confirmed",made,0.5663583874702454,neural_model,made,made,-0.133,False,21,6,14,4
+4,7,28.37,missed,"assistant visual review; provisional, not user-confirmed",missed,0.4862586408853531,neural_model,missed,made,-0.233,False,24,4,19,6
+5,9,36.2,missed,"assistant visual review; provisional, not user-confirmed",missed,0.18288514018058777,neural_model,missed,missed,0.0,False,26,11,14,5
+6,11,42.1,made,"assistant visual review; provisional, not user-confirmed",made,0.7484032511711121,neural_model,made,made,0.0,True,21,7,13,9
+7,13,48.23,made,"assistant visual review; provisional, not user-confirmed",missed,0.4499879479408264,neural_model,missed,made,-0.1,False,24,8,15,5
+8,15,54.33,made,"assistant visual review; provisional, not user-confirmed",made,0.7395056486129761,neural_model,made,made,-0.733,False,12,6,5,5
+9,17,63.23,made,"assistant visual review; provisional, not user-confirmed",missed,0.4765539765357971,neural_model,missed,made,-0.1,False,24,7,16,5
+10,19,70.03,made,"assistant visual review; provisional, not user-confirmed",made,0.8161961436271667,neural_model,made,made,-0.1,False,23,7,15,6
+11,22,76.43,made,"assistant visual review; provisional, not user-confirmed",made,0.6150321364402771,neural_model,made,made,-0.167,False,21,4,16,9
+12,23,88.7,missed,"assistant visual review; provisional, not user-confirmed",missed,0.07381289266049862,neural_model,missed,missed,-0.133,False,19,4,14,9
+13,25,95.03,made,"assistant visual review; provisional, not user-confirmed",made,0.7296085953712463,neural_model,made,made,0.0,True,20,7,12,8
+14,27,101.07,made,"assistant visual review; provisional, not user-confirmed",unknown,,basket_interaction_not_observed,unknown,unknown,-0.1,False,19,7,11,1
+15,29,107.23,missed,"assistant visual review; provisional, not user-confirmed",missed,0.32509367167949677,neural_model,missed,missed,-0.033,True,21,7,13,10
+16,31,114.27,missed,"assistant visual review; provisional, not user-confirmed",unknown,,insufficient_track,unknown,missed,-0.367,False,18,0,17,10
+17,33,122.03,missed,"assistant visual review; provisional, not user-confirmed",missed,0.48779092729091644,neural_model,missed,missed,-0.033,True,19,7,11,7
+18,35,127.93,made,"assistant visual review; provisional, not user-confirmed",unknown,,basket_interaction_not_observed,unknown,unknown,0.1,False,16,9,6,1
+19,37,134.7,made,"assistant visual review; provisional, not user-confirmed",made,0.7121855020523071,neural_model,made,made,-0.1,False,16,4,11,5
+20,39,140.77,missed,"assistant visual review; provisional, not user-confirmed",made,0.7182991802692413,neural_model,made,made,-0.1,False,18,5,12,6
+21,42,147.77,made,"assistant visual review; provisional, not user-confirmed",made,0.6621508598327637,neural_model,made,made,0.067,False,23,11,11,4
+22,43,155.3,missed,"assistant visual review; provisional, not user-confirmed",missed,0.4209463894367218,neural_model,missed,missed,0.0,False,22,11,10,6

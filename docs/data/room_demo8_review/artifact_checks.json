@@ -1,0 +1,41 @@
+{
+  "decoded_7_second_clips": [
+    "shot_01_full_action.mp4",
+    "shot_02_full_action.mp4",
+    "shot_03_full_action.mp4",
+    "shot_04_full_action.mp4",
+    "shot_05_full_action.mp4",
+    "shot_06_full_action.mp4",
+    "shot_07_full_action.mp4",
+    "shot_08_full_action.mp4",
+    "shot_09_full_action.mp4",
+    "shot_10_full_action.mp4",
+    "shot_11_full_action.mp4",
+    "shot_12_full_action.mp4",
+    "shot_13_full_action.mp4",
+    "shot_14_full_action.mp4",
+    "shot_15_full_action.mp4",
+    "shot_16_full_action.mp4",
+    "shot_17_full_action.mp4",
+    "shot_18_full_action.mp4",
+    "shot_19_full_action.mp4",
+    "shot_20_full_action.mp4",
+    "shot_21_full_action.mp4",
+    "shot_22_full_action.mp4"
+  ],
+  "v3_v4_identical_non_code_assets": [
+    "live-demo\\assets\\best_custom_v2.pt",
+    "live-demo\\assets\\practice_camera_a.json",
+    "live-demo\\assets\\sample.mp4",
+    "live-demo\\assets\\cnn\\1d_cnn_seed_17.pt",
+    "live-demo\\assets\\cnn\\1d_cnn_seed_29.pt",
+    "live-demo\\assets\\cnn\\1d_cnn_seed_43.pt",
+    "live-demo\\assets\\cnn\\frozen_manifest.json",
+    "live-demo\\assets\\combined\\combined_seed_17.pt",
+    "live-demo\\assets\\combined\\combined_seed_29.pt",
+    "live-demo\\assets\\combined\\combined_seed_43.pt",
+    "live-demo\\assets\\combined\\frozen_manifest.json"
+  ],
+  "prior_notebook_cells_unchanged": 146,
+  "new_cells_executed": 7
+}

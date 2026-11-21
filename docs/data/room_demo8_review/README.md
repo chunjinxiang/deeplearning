@@ -1,0 +1,11 @@
+# Demo8 review — 21 November 2026
+
+Review of `demo8.mov` and `20261121T105250Z-79cfc9fb.jsonl`. All labels are provisional assistant visual reviews. No model, runtime setting or historical label was edited. Original input files remain in Downloads; camera-only full-action clips are local under `outputs/room_demo8_review/`. Tracked dense frame sequences exclude browser chrome.
+
+The 4,949 accepted-detection frames reproduce the original v4 session (numeric tolerance 1e-5), including Stop. All 16 recorded source/asset hashes match the frozen v4 package. The camera rectangle is (368,684,2168,1220); video-to-log offset is approximately 29.2 seconds with browser display jitter. Matching trail coordinates at six separated timestamps support the log/video match.
+
+For the same-recording comparison, replay the log through the unchanged package at `outputs/room_settings_v1/package_check/CourtVision-dashboard` (v3) and `outputs/room_observed_window_v4/package_check/CourtVision-dashboard` (v4). Both yield the same 22 outcomes. To reproduce the diagnostic player ablation, remove only entries labelled `player` from each `accepted_detections` list before `LiveSession.update_detections`, retaining timestamps and all ball/hoop detections. Use CNN, width 1280, room_recovery=True. Match events by anchor within one second; do not match by display index because an extra proposal shifts indices.
+
+The shared head-aware tracker rejects balls within the top 20% of any player box (`courtvision/practice_candidate.py`). False player boxes can therefore affect the trajectory before the CNN sees it. Removing every player detection fixes reviewed shots 7, 9 and 16, loses correct miss 4, leaves unknowns 14 and 18, and introduces an extra proposal around 56.7 seconds. This diagnostic is not safe to deploy and does not test changing YOLO or its NMS.
+
+See the appended Demo8 section in `notebooks/integration/recorded_pipeline_evaluation.ipynb` for executed comparison tables, confusion matrix, unknown evidence, trajectories and shot clips. Counts are prediction outcomes, not automatic ground truth. Unknowns count as unresolved failures in all-attempt accuracy and recall; classified-only accuracy is shown separately. No new court performance claim is made: the app and trained models were not changed.
