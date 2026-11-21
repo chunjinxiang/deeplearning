@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import Mock, patch
 import numpy as np
 from test_dashboard_live import fixture, LiveSession
-from courtvision.room_inputs import prepare_room_input, prepare_cnn_room_input, score_room_input, profile_for_model
+from courtvision.room_inputs import prepare_room_input, prepare_cnn_room_input, score_room_input, profile_for_model, observed_short_window
 
 
 class RoomInputTests(unittest.TestCase):
@@ -15,6 +15,46 @@ class RoomInputTests(unittest.TestCase):
     def prepare(self,xy=None,points=()):
         return prepare_room_input(self.models.sampler,self.xy if xy is None else xy,
                                   0,90,self.hoop,40,points)
+
+    def test_complete_short_window_uses_measured_points_and_preserves_input(self):
+        before=self.xy.copy()
+        raw,info=prepare_cnn_room_input(self.models.sampler,self.xy,0,90,self.hoop,40,())
+        self.assertTrue(info['short_window_used'])
+        self.assertEqual(info['time_scale'],.375)
+        self.assertTrue(raw[:,4:].all())
+        self.assertGreaterEqual(info['observed'],16)
+        for tick in info['sampled_ticks']:
+            self.assertTrue(np.isfinite(self.xy[tick]).all())
+        np.testing.assert_array_equal(before,self.xy)
+
+    def test_short_window_with_missing_slots_keeps_previous_input(self):
+        xy=self.xy.copy();xy[35:39]=np.nan
+        with patch('courtvision.room_inputs.observed_short_window',return_value=None):
+            expected,_=prepare_cnn_room_input(self.models.sampler,xy,0,90,self.hoop,40,())
+        raw,info=prepare_cnn_room_input(self.models.sampler,xy,0,90,self.hoop,40,())
+        self.assertFalse(info['short_window_used'])
+        np.testing.assert_array_equal(raw,expected)
+
+    def test_repeated_samples_do_not_count_as_independent_short_evidence(self):
+        xy=np.full_like(self.xy,np.nan);xy[::2]=self.xy[::2]
+        # One-tick snapping could fill 32 slots using only ~12 distinct points.
+        self.assertIsNone(observed_short_window(self.models.sampler,xy,0,90,self.hoop,40))
+
+    def test_short_window_never_truncates_at_recording_boundaries(self):
+        self.assertIsNone(observed_short_window(self.models.sampler,self.xy[:48],0,47,self.hoop,40))
+        self.assertIsNone(observed_short_window(self.models.sampler,self.xy[35:],35,90,self.hoop,40))
+
+    def test_unsupported_interaction_cannot_switch_to_short_window(self):
+        xy=self.xy.copy();xy[41:55]=np.nan;xy[55:,1]+=100
+        _,info=prepare_cnn_room_input(self.models.sampler,xy,0,90,self.hoop,40,())
+        self.assertFalse(info['short_window_used'])
+
+    def test_gru_never_uses_short_cnn_window(self):
+        model=Mock();model.predict.return_value=[dict(predicted='made',made_score=.7)]
+        self.models.classifiers={'gru':model}
+        with patch('courtvision.room_inputs.observed_short_window',side_effect=AssertionError('CNN window used by GRU')):
+            result=score_room_input(self.models,self.xy,0,90,self.hoop,40,(),'gru')
+        self.assertEqual(result['room_input']['time_scale'],.5)
 
     def test_recovery_fills_real_gaps_without_overwriting_measurements(self):
         xy=self.xy.copy();xy[42:45]=np.nan;before=xy.copy()

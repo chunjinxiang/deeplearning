@@ -59,7 +59,7 @@ class RegionApiTests(DashboardLiveTests):
             response=self.start_request(headers={'X-Model':'cnn'},json={'room_recovery':True,'regions_enabled':True})
             self.assertEqual(response.status_code,200,response.text)
             start=response.json();self.assertTrue(start['room_recovery'])
-            self.assertEqual(start['room_input_profile'],'miniature_reflection_average_v3')
+            self.assertEqual(start['room_input_profile'],'miniature_observed_window_v4')
             frame=self.frame(start['token']).json();self.assertTrue(frame['room_recovery'])
             self.assertTrue(frame['regions']['pending'])
             self.stop(start['token'])
@@ -75,7 +75,7 @@ class RegionApiTests(DashboardLiveTests):
                     json={'room_recovery':room,'regions_enabled':room})
                 self.assertEqual(response.status_code,200,response.text)
                 start=response.json();self.assertIs(start['room_recovery'],room)
-                expected=('miniature_reflection_average_v3' if model=='cnn' else 'miniature_half_time_v1') if room else None
+                expected=('miniature_observed_window_v4' if model=='cnn' else 'miniature_half_time_v1') if room else None
                 self.assertEqual(start['room_input_profile'],expected)
                 first=self.frame(start['token']).json()
                 self.assertEqual(bool(first.get('room_recovery')),room)

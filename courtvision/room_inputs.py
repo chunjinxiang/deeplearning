@@ -6,8 +6,42 @@ measurements enter the network. Court mode keeps its original input contract.
 import numpy as np
 
 PROFILE = "miniature_half_time_v1"
-CNN_PROFILE = "miniature_reflection_average_v3"
+CNN_PROFILE = "miniature_observed_window_v4"
 TIME_SCALE = 0.5
+
+
+def observed_short_window(sampler, xy, start, end, hoop, anchor):
+    """Return a short view only when it is supported throughout by real points.
+
+    A miniature flight can reach the floor inside the standard room window.
+    A shorter view focuses on the basket, but cannot safely replace sparse
+    evidence. No prediction, label or direction of travel selects this view.
+    Timestamp snapping is limited to the existing one-tick tolerance.
+    """
+    scale = 0.375
+    first = anchor-round(.75*30*scale)
+    last = anchor+round(1.25*30*scale)
+    if first < start or last > end:
+        return None
+    observed = np.flatnonzero(np.isfinite(xy).all(axis=1))+start
+    if not len(observed):
+        return None
+    frames = np.linspace(first, last, 32).astype(int)
+    for j, tick in enumerate(frames):
+        nearest = observed[np.argmin(abs(observed-tick))]
+        if abs(nearest-tick) <= 1:
+            frames[j] = nearest
+    # Every slot must be measured; repeated slots are not independent evidence.
+    if not np.isfinite(xy[frames-start]).all():
+        return None
+    seen = np.unique(frames)
+    if len(seen) < 16 or sum(seen < anchor) < 6 or sum(seen > anchor) < 6:
+        return None
+    raw = sampler.trajectory_features(xy, start, frames, hoop)
+    raw[:, 2:4] *= scale
+    return raw, dict(time_scale=scale, sampled_ticks=frames.tolist(),
+                     observed=int(len(seen)), observed_before=int(sum(seen < anchor)),
+                     observed_after=int(sum(seen > anchor)))
 
 
 def profile_for_model(model_name):
@@ -104,7 +138,7 @@ def prepare_cnn_room_input(sampler, xy, start, end, hoop, anchor, recovery_point
             break
     info.update(delayed_contact_ticks=supported, delayed_contact_supported=bool(supported))
     # Half of the 32 input slots should be distinct observations. Dense tracks
-    # retain the existing one-second view; sparse tracks get the original
+    # start with the existing one-second view; sparse tracks get the original
     # two-second training span, with real-point recovery and timestamp snapping.
     if info['observed'] < 16:
         scale = 1.0
@@ -121,6 +155,18 @@ def prepare_cnn_room_input(sampler, xy, start, end, hoop, anchor, recovery_point
         seen = np.unique(frames[raw[:, 4].astype(bool)])
         info.update(time_scale=scale, sampled_ticks=frames.tolist(), observed=int(len(seen)),
                     observed_before=int(sum(seen < anchor)), observed_after=int(sum(seen > anchor)))
+    info.update(short_window_used=False, previous_time_scale=info['time_scale'],
+                previous_observed=info['observed'])
+    # Preserve the existing quality gate. A short window cannot turn unsupported
+    # basket evidence into a classification, or shorten a sparse expanded view.
+    supported = (info['time_scale'] == TIME_SCALE and info['observed'] >= 16
+                 and info['observed_before'] and info['observed_after']
+                 and (info['post_contact_observations'] >= 3
+                      or info['delayed_contact_supported']))
+    candidate = observed_short_window(sampler, xy, start, end, hoop, anchor) if supported else None
+    if candidate is not None:
+        raw, selected = candidate
+        info.update(selected, short_window_used=True)
     return raw, info
 
 

@@ -198,14 +198,18 @@ Both models remain selectable; their checkpoint files are unchanged.
 The live status reports unsupported proposals rejected; these are not missed shots.
 Stop before changing mode. Leave room recovery **off** for normal court footage.
 
-The CNN room profile normally uses a one-second input. Sparse tracks use the
-original two-second training span. It can accept a delayed net exit while the
+The CNN room profile starts with a one-second input. Version
+`miniature_observed_window_v4` uses a roughly 0.75-second basket window only when
+all 32 slots contain real observations, with at least 16 distinct observations
+and six on each side of the anchor. Otherwise it keeps the previous input.
+Sparse tracks keep the original two-second training span. It can accept a delayed net exit while the
 tracked ball stays near the basket, but cannot use a later floor rebound as that
 evidence. Supported recovery points may fill gaps; primary measurements are not
 replaced. Missing interaction evidence stays **unknown (ball lost at basket)**.
 The model still chooses made/missed. GRU keeps its previous room input behavior.
 
-CNN outcome replay against provisional assistant visual labels:
+Earlier room-profile outcome replay against provisional assistant visual labels
+(the latest demo7/v4 comparison follows below):
 
 | Recording | Previous room profile correct | Updated correct | Wrong | Unknown |
 | --- | ---: | ---: | ---: | ---: |
@@ -231,3 +235,27 @@ Use `COURTVISION_LIVE_DIAGNOSTICS=1 bash start-dashboard-mac.sh` to record a new
 diagnostic log for comparison. The log records which recovery mode was used.
 The log records the room input profile and per-shot recovery/quality information.
 The installed detector and CNN/GRU/pose model files have not been trained or replaced.
+
+### Demo7 follow-up: observed short window (21 November)
+
+The v4 CNN room profile fixes three reviewed demo7 false makes (shots 9, 14, 18)
+without losing any of its 15 previous correct outcomes: 18/22 are now correct,
+with 3 wrong and 1 unknown. Made recall remains 12/14; missed recall improves
+from 3/8 to 6/8. Balanced accuracy is 80.36%, with unknown included in the
+miss denominator. Shots 5 and 12 remain false misses, shot 10 remains a false
+make, and shot 21 remains unknown. This is a partial improvement, not a claim
+that the miniature demonstration is solved.
+
+The change was selected using these development recordings. Across 80 reviewed
+room examples, correct outcomes increase from 64 to 69 with no previously
+correct outcome lost; two additional reviewed demo5 makes also improve. Sixteen
+other saved examples lack reviewed labels and are not counted in accuracy.
+Court mode and the GRU room profile are unchanged. Frozen-model court events
+were compared exactly across two court clips and 24 JX/JY frame-rate cases.
+
+For the next rehearsal, use `CourtVision-dashboard-Mac-20261121-observed-window-v4.zip`,
+enable room recovery before Start and confirm the active-room banner. After one
+shot and Stop, the new JSONL header should contain `room_recovery: true` and
+`room_input_profile: miniature_observed_window_v4`. Individual event metadata
+contains `short_window_used`; false is expected when a track lacks the evidence
+needed for the shorter window. It does not mean room recovery is disabled.
