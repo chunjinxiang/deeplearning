@@ -1,0 +1,720 @@
+{
+  "inputs": [
+    {
+      "path": "C:\\Users\\zisty\\Downloads\\Live_Demonstration\\demo11.mov",
+      "bytes": 1143856211,
+      "sha256": "cbb7e1212025f0e2ca403708a0f26a8f88cfec6134af2c0818b749f85e777498"
+    },
+    {
+      "path": "C:\\Users\\zisty\\Downloads\\Live_Demonstration\\demo1_pose.mov",
+      "bytes": 544065791,
+      "sha256": "846a60a86bc501c0e3b16e1d487f57404c90abb0f0978143cd9d9cf34c68c8b2"
+    },
+    {
+      "path": "C:\\Users\\zisty\\Downloads\\Pose_Logs\\20261121T134216Z-006193e3.jsonl",
+      "bytes": 32210815,
+      "sha256": "e487f65ea6ac7bca40d7d5b12eef86bfaac84815df7415f37a53f214d6b8b1b3"
+    },
+    {
+      "path": "C:\\Users\\zisty\\Downloads\\Pose_Logs\\20261121T134656Z-50295f88.jsonl",
+      "bytes": 16748775,
+      "sha256": "3d03e3dad0c1ce0e83e3321c55b2d23366ed92a83481ab853f3211cb25408fdc"
+    },
+    {
+      "path": "C:\\Users\\zisty\\Downloads\\Pose_Logs\\sample_navy_v1.json",
+      "bytes": 2326,
+      "sha256": "bee93e993e23caced62fcb6467af7db7988873bee42c430693eea05a2d9437d9"
+    },
+    {
+      "path": "C:\\Users\\zisty\\Downloads\\Pose_Logs\\sample_navy_v1.npz",
+      "bytes": 186741,
+      "sha256": "f1d8f2478c09b85613b18612d673ea858312d8bc554c5dbec1d921264431a733"
+    }
+  ],
+  "shots": [
+    {
+      "display_shot": 1,
+      "event_id": 1,
+      "basket_seconds": 5.7,
+      "reviewed_outcome": "made",
+      "prediction": "unknown",
+      "reason": "basket_interaction_not_observed",
+      "label_source": "assistant visual review; provisional"
+    },
+    {
+      "display_shot": 2,
+      "event_id": 3,
+      "basket_seconds": 12.5,
+      "reviewed_outcome": "made",
+      "prediction": "made",
+      "reason": "neural_model",
+      "label_source": "assistant visual review; provisional"
+    },
+    {
+      "display_shot": 3,
+      "event_id": 5,
+      "basket_seconds": 21.1,
+      "reviewed_outcome": "made",
+      "prediction": "made",
+      "reason": "neural_model",
+      "label_source": "assistant visual review; provisional"
+    },
+    {
+      "display_shot": 4,
+      "event_id": 7,
+      "basket_seconds": 26.8,
+      "reviewed_outcome": "made",
+      "prediction": "made",
+      "reason": "neural_model",
+      "label_source": "assistant visual review; provisional"
+    },
+    {
+      "display_shot": 5,
+      "event_id": 9,
+      "basket_seconds": 31.9,
+      "reviewed_outcome": "made",
+      "prediction": "made",
+      "reason": "neural_model",
+      "label_source": "assistant visual review; provisional"
+    },
+    {
+      "display_shot": 6,
+      "event_id": 11,
+      "basket_seconds": 37.0,
+      "reviewed_outcome": "made",
+      "prediction": "made",
+      "reason": "neural_model",
+      "label_source": "assistant visual review; provisional"
+    }
+  ],
+  "metrics": {
+    "attempts": 6,
+    "reviewed_made": 6,
+    "reviewed_missed": 0,
+    "correct": 5,
+    "unknown": 1,
+    "accuracy_including_unknown_pct": 83.33333333333333,
+    "classified_correct": 5,
+    "classified_total": 5,
+    "miss_recall": null,
+    "balanced_accuracy": null
+  },
+  "matches": [
+    {
+      "video": "demo11.mov",
+      "log": "20261121T134216Z-006193e3.jsonl",
+      "approx_log_minus_video_seconds": 90.6,
+      "events": 6,
+      "counts": {
+        "made": 5,
+        "missed": 0,
+        "unknown": 1
+      },
+      "evidence": "Matching orange trails at 10, 20, 30 and 35 seconds; same ordered outcomes and final counts."
+    },
+    {
+      "video": "demo1_pose.mov",
+      "log": "20261121T134656Z-50295f88.jsonl",
+      "approx_log_minus_video_seconds": 55.1,
+      "events": 10,
+      "counts": {
+        "made": 7,
+        "missed": 3,
+        "unknown": 0
+      },
+      "evidence": "Matching orange trails and shot timing; green selection disappears around video 5.5 s, corresponding to log 60.603 s; final ten-event table matches."
+    }
+  ],
+  "pose": {
+    "states": [
+      {
+        "kind": "pose_state",
+        "seconds": 10.859,
+        "available": true,
+        "selected": false,
+        "visible_joints": 0,
+        "feedback_enabled": true,
+        "usable_references": 0,
+        "events": []
+      },
+      {
+        "kind": "pose_state",
+        "seconds": 18.704,
+        "available": true,
+        "selected": true,
+        "visible_joints": 15,
+        "feedback_enabled": true,
+        "usable_references": 0,
+        "events": []
+      },
+      {
+        "kind": "pose_state",
+        "seconds": 18.888,
+        "available": true,
+        "selected": false,
+        "visible_joints": 0,
+        "feedback_enabled": true,
+        "usable_references": 0,
+        "events": []
+      },
+      {
+        "kind": "pose_state",
+        "seconds": 46.701,
+        "available": true,
+        "selected": true,
+        "visible_joints": 13,
+        "feedback_enabled": true,
+        "usable_references": 0,
+        "events": []
+      },
+      {
+        "kind": "pose_state",
+        "seconds": 56.798,
+        "available": true,
+        "selected": true,
+        "visible_joints": 15,
+        "feedback_enabled": true,
+        "usable_references": 0,
+        "events": []
+      },
+      {
+        "kind": "pose_state",
+        "seconds": 58.38000000000006,
+        "available": true,
+        "selected": true,
+        "visible_joints": 13,
+        "feedback_enabled": true,
+        "usable_references": 0,
+        "events": []
+      },
+      {
+        "kind": "pose_state",
+        "seconds": 58.763,
+        "available": true,
+        "selected": true,
+        "visible_joints": 15,
+        "feedback_enabled": true,
+        "usable_references": 0,
+        "events": []
+      },
+      {
+        "kind": "pose_state",
+        "seconds": 60.225,
+        "available": true,
+        "selected": true,
+        "visible_joints": 14,
+        "feedback_enabled": true,
+        "usable_references": 0,
+        "events": []
+      },
+      {
+        "kind": "pose_state",
+        "seconds": 60.426,
+        "available": true,
+        "selected": true,
+        "visible_joints": 15,
+        "feedback_enabled": true,
+        "usable_references": 0,
+        "events": []
+      },
+      {
+        "kind": "pose_state",
+        "seconds": 60.603,
+        "available": true,
+        "selected": false,
+        "visible_joints": 0,
+        "feedback_enabled": true,
+        "usable_references": 0,
+        "events": []
+      },
+      {
+        "kind": "pose_state",
+        "seconds": 68.752,
+        "available": true,
+        "selected": false,
+        "visible_joints": 0,
+        "feedback_enabled": true,
+        "usable_references": 0,
+        "events": [
+          {
+            "event_id": 1,
+            "status": "unmatched",
+            "eligible_reference": false
+          }
+        ]
+      },
+      {
+        "kind": "pose_state",
+        "seconds": 69.752,
+        "available": true,
+        "selected": false,
+        "visible_joints": 0,
+        "feedback_enabled": true,
+        "usable_references": 0,
+        "events": [
+          {
+            "event_id": 1,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 3,
+            "status": "unmatched",
+            "eligible_reference": false
+          }
+        ]
+      },
+      {
+        "kind": "pose_state",
+        "seconds": 76.019,
+        "available": true,
+        "selected": false,
+        "visible_joints": 0,
+        "feedback_enabled": true,
+        "usable_references": 0,
+        "events": [
+          {
+            "event_id": 1,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 3,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 4,
+            "status": "unmatched",
+            "eligible_reference": false
+          }
+        ]
+      },
+      {
+        "kind": "pose_state",
+        "seconds": 82.386,
+        "available": true,
+        "selected": false,
+        "visible_joints": 0,
+        "feedback_enabled": true,
+        "usable_references": 0,
+        "events": [
+          {
+            "event_id": 1,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 3,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 4,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 6,
+            "status": "unmatched",
+            "eligible_reference": false
+          }
+        ]
+      },
+      {
+        "kind": "pose_state",
+        "seconds": 91.086,
+        "available": true,
+        "selected": false,
+        "visible_joints": 0,
+        "feedback_enabled": true,
+        "usable_references": 0,
+        "events": [
+          {
+            "event_id": 1,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 3,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 4,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 6,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 7,
+            "status": "unmatched",
+            "eligible_reference": false
+          }
+        ]
+      },
+      {
+        "kind": "pose_state",
+        "seconds": 96.568,
+        "available": true,
+        "selected": false,
+        "visible_joints": 0,
+        "feedback_enabled": true,
+        "usable_references": 0,
+        "events": [
+          {
+            "event_id": 1,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 3,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 4,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 6,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 7,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 8,
+            "status": "unmatched",
+            "eligible_reference": false
+          }
+        ]
+      },
+      {
+        "kind": "pose_state",
+        "seconds": 102.369,
+        "available": true,
+        "selected": false,
+        "visible_joints": 0,
+        "feedback_enabled": true,
+        "usable_references": 0,
+        "events": [
+          {
+            "event_id": 1,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 3,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 4,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 6,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 7,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 8,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 10,
+            "status": "unmatched",
+            "eligible_reference": false
+          }
+        ]
+      },
+      {
+        "kind": "pose_state",
+        "seconds": 109.425,
+        "available": true,
+        "selected": false,
+        "visible_joints": 0,
+        "feedback_enabled": true,
+        "usable_references": 0,
+        "events": [
+          {
+            "event_id": 1,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 3,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 4,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 6,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 7,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 8,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 10,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 12,
+            "status": "unmatched",
+            "eligible_reference": false
+          }
+        ]
+      },
+      {
+        "kind": "pose_state",
+        "seconds": 116.169,
+        "available": true,
+        "selected": false,
+        "visible_joints": 0,
+        "feedback_enabled": true,
+        "usable_references": 0,
+        "events": [
+          {
+            "event_id": 1,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 3,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 4,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 6,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 7,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 8,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 10,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 12,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 14,
+            "status": "unmatched",
+            "eligible_reference": false
+          }
+        ]
+      },
+      {
+        "kind": "pose_state",
+        "seconds": 121.95200000000006,
+        "available": true,
+        "selected": false,
+        "visible_joints": 0,
+        "feedback_enabled": true,
+        "usable_references": 0,
+        "events": [
+          {
+            "event_id": 1,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 3,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 4,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 6,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 7,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 8,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 10,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 12,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 14,
+            "status": "unmatched",
+            "eligible_reference": false
+          },
+          {
+            "event_id": 17,
+            "status": "unmatched",
+            "eligible_reference": false
+          }
+        ]
+      }
+    ],
+    "selection_losses": [
+      {
+        "selection_start": 18.704,
+        "expected_loss": 18.888,
+        "reproduced_loss": 18.888,
+        "previous_box": [
+          779.759765625,
+          259.70721435546875,
+          902.9884643554688,
+          653.9656372070312
+        ],
+        "ranked": [
+          [
+            0.9660480640559507,
+            [
+              779.125732421875,
+              256.897216796875,
+              900.501220703125,
+              654.8008422851562
+            ]
+          ],
+          [
+            0.6670402714896078,
+            [
+              780.8654174804688,
+              360.00830078125,
+              892.6648559570312,
+              649.879638671875
+            ]
+          ],
+          [
+            0.0,
+            [
+              434.103515625,
+              251.6739959716797,
+              536.7570190429688,
+              559.2266235351562
+            ]
+          ]
+        ],
+        "top_pair_iou": 0.6710208441129302,
+        "frame_gap": 0.18400000000000105,
+        "limit": "Tracking guard replay only; pose joints are mocked, no form eligibility inferred."
+      },
+      {
+        "selection_start": 46.701,
+        "expected_loss": 60.603,
+        "reproduced_loss": 60.603,
+        "previous_box": [
+          527.7277221679688,
+          419.2540588378906,
+          785.4149780273438,
+          701.8040161132812
+        ],
+        "ranked": [
+          [
+            0.7000041176480264,
+            [
+              551.584228515625,
+              464.262451171875,
+              778.30126953125,
+              720.0
+            ]
+          ],
+          [
+            0.34390741278734205,
+            [
+              557.2880859375,
+              467.0638122558594,
+              666.8795776367188,
+              720.0
+            ]
+          ]
+        ],
+        "top_pair_iou": 0.4780894320175612,
+        "frame_gap": 0.1769999999999996,
+        "limit": "Tracking guard replay only; pose joints are mocked, no form eligibility inferred."
+      }
+    ],
+    "all_events_unmatched": 10,
+    "usable_references": 0,
+    "available_throughout": true,
+    "cause": "Overlapping player detections trigger the ambiguity guard, clearing the selected person. Replayed both loss times exactly from logged boxes. Pose inference itself did not become unavailable.",
+    "profile": {
+      "id": "sample_navy_v1",
+      "sample_only": true,
+      "count": 10,
+      "shape": [
+        10,
+        48,
+        17,
+        3
+      ],
+      "checksum_valid": true,
+      "own_room_enrolment": false
+    }
+  },
+  "limits": [
+    "Six shooting labels are provisional visual reviews, not user-confirmed labels.",
+    "No reviewed misses in demo11: miss recognition and two-class balanced accuracy cannot be evaluated.",
+    "Pose tracking replay mocks joints to isolate box-association logic; it does not establish usable form windows.",
+    "The first selection loss occurs before the supplied pose screen recording begins.",
+    "No model, app runtime, tracking policy, thresholds or previous results changed."
+  ]
+}
