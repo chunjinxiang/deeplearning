@@ -44,7 +44,7 @@ class PreviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):self.preview.select(2,1)                 # two people overlap
     def test_a_duplicate_pair_around_one_person_can_be_picked(self):
         v=self.preview.update(None,0,people(BOX,[15,40,65,110]));view=self.preview.select(v['frame_id'],2)
-        self.assertEqual(view['selected_box'],[10.0,10.0,65.0,110.0])
+        self.assertEqual(view['selected_box'],[10.0,10.0,60.0,110.0])                   # the one skeleton's own box
     def test_a_pick_without_a_body_pose_is_refused(self):
         self.preview.detector.predict=lambda _:[]
         v=self.preview.update(None,0,people(BOX))

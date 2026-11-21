@@ -130,12 +130,28 @@ class SelectionTests(unittest.TestCase):
         self.select_shooter()
         self.run_frames(np.arange(1, 31) / 30)
         boxes = self.scene.boxes
-        self.scene.boxes = lambda: [b for b in boxes() if self.scene.owner(b[1:]) != 'shooter']   # the detector misses the shooter
+        self.scene.boxes = lambda: [b for b in boxes() if self.scene.owner(b[1:]) != 'shooter']   # occluded: no box and no pose
+        self.scene.pose_visible = {'other'}
         hidden = self.run_frames(np.arange(31, 40) / 30)
-        self.scene.boxes = boxes
+        self.scene.boxes, self.scene.pose_visible = boxes, {'shooter', 'other'}
         back = self.run_frames(np.arange(40, 50) / 30)
         self.assertTrue(all(v['selected_box'] is None and v['keypoints'] == [] for v in hidden))
         self.assertIsNotNone(back[-1]['selected_box'])
+        self.assertEqual(self.wrong, 0)
+
+    def test_a_detector_miss_with_the_pose_still_seen_keeps_the_shooter_by_colour(self):
+        # Close to the camera, the shooting detector loses the shooter's box while the pose model still sees them.
+        self.scene.people = {'shooter': (400, 400, RED), 'other': (1000, 400, BLUE)}
+        self.scene.pose_visible = {'shooter', 'other'}
+        self.select_shooter()
+        self.run_frames(np.arange(1, 31) / 30)
+        boxes = self.scene.boxes
+        self.scene.boxes = lambda: [b for b in boxes() if self.scene.owner(b[1:]) != 'shooter']
+        missed = self.run_frames(np.arange(31, 45) / 30)
+        self.assertTrue(all(v['selected_box'] is not None for v in missed))
+        self.scene.people['shooter'] = (400, 400, BLUE)                            # another shirt in that place: not taken
+        swapped = self.run_frames(np.arange(45, 50) / 30)
+        self.assertTrue(all(v['selected_box'] is None for v in swapped))
         self.assertEqual(self.wrong, 0)
 
     def test_ten_frames_a_second_keeps_duplicates_and_refuses_crossings(self):

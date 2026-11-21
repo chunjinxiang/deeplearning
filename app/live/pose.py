@@ -74,7 +74,7 @@ class SelectedPersonPreview:
         # Pose runs once for the pick (never automatically): a pick needs a body pose, and overlapping boxes are allowed only when
         # one skeleton explains them all (duplicates around one person); two overlapping people are still refused.
         poses=[(p['box'],p['keypoints']) for p in self.detector.predict(self.image)]
-        people,_=live_assoc.merge_duplicates(self.boxes,poses,self.height)
+        people,_,_=live_assoc.merge_duplicates(self.boxes,poses,self.height)
         chosen=next(p for p in people if match['index'] in p['boxes'])
         if any(overlap(p['box'],chosen['box'])>.2 for p in people if p is not chosen):
             raise ValueError('People overlap here. Resume until they separate, then select again.')
@@ -101,8 +101,11 @@ class SelectedPersonPreview:
                 # Disable only the preview. Shooting inference and Stop remain available.
                 self.error='Pose preview unavailable; shooting continues. '+str(error);self.selected=None;self.keypoints=[]
                 return self.snapshot()
-            people,unclear=live_assoc.merge_duplicates(self.boxes,poses,self.height,image,self.tracker.signature)
+            people,unclear,pose_only=live_assoc.merge_duplicates(self.boxes,poses,self.height,image,self.tracker.signature)
             self.merged=sum(len(p['boxes'])>1 for p in people);self.unclear=len(unclear)
+            # When the shooting detector misses the shooter (close to the camera, bending), a skeleton no player box accounts for may
+            # stand in, but only with the tracked shirt colour: never another person in their place.
+            people+=[p for p in pose_only if self.tracker.same_colour(image,p['box'],p['keypoints'])]
             # Drop court lines and lights: a box with no body pose is not a person, unless it overlaps someone (then it stays, so the
             # overlap still counts against the shooter).
             held={i for group in unclear for i in group['boxes']}

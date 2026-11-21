@@ -315,15 +315,19 @@ def pose_of(box, poses):
 
 
 def merge_duplicates(boxes, poses, frame_height, frame=None, signature=None):
-    """Player boxes [N, 4] and pose detections [(box, keypoints)] -> (people, unclear).
+    """Player boxes [N, 4] and pose detections [(box, keypoints)] -> (people, unclear, pose_only).
 
     ``people``: [{"box", "keypoints" (or None), "boxes": indices of the player boxes it stands for}]. Overlapping player boxes (IoU
-    above ``PAIR_IOU``) form a group. The group becomes one person only if the pose evidence says so:
-    - exactly one distinct plausible skeleton overlaps the group;
+    above ``PAIR_IOU``) form a group. The group becomes one person, with the skeleton's own box, only if the pose evidence says so:
+    - exactly one distinct plausible skeleton accounts for the group: it overlaps the group, or contains all its boxes (the shooting
+      detector's fragments of a person close to the camera);
     - every box of the group lies inside that skeleton's extent;
     - given a tracked ``signature`` and the ``frame``, the torso colour still matches it.
     Otherwise the boxes stay separate and the group is listed in ``unclear`` (two people, or not enough evidence), so the caller keeps
-    refusing it. Nothing is merged without a skeleton."""
+    refusing it. Nothing is merged without a skeleton.
+
+    ``pose_only``: plausible skeletons that no player box accounts for (the shooting detector missed that person this frame), as
+    [{"box", "keypoints", "boxes": []}]. The caller may use them only for a person it can verify by colour."""
     boxes = [np.asarray(b, float) for b in boxes]
     found = distinct_poses(poses, frame_height)
     parent = list(range(len(boxes)))
@@ -346,17 +350,20 @@ def merge_duplicates(boxes, poses, frame_height, frame=None, signature=None):
             continue
         union = np.array([min(boxes[i][0] for i in members), min(boxes[i][1] for i in members),
                           max(boxes[i][2] for i in members), max(boxes[i][3] for i in members)])
-        skeletons = [(b, k) for b, k in found if iou(b, union) >= POSE_IOU or any(iou(b, boxes[i]) >= POSE_IOU for i in members)]
+        skeletons = [(b, k) for b, k in found if iou(b, union) >= POSE_IOU or any(iou(b, boxes[i]) >= POSE_IOU for i in members)
+                     or all(inside(boxes[i], b) for i in members)]
         one = len(skeletons) == 1 and all(inside(boxes[i], skeletons[0][0]) for i in members)
         if one and signature is not None and frame is not None:
             colour = engine.torso_signature(frame, skeletons[0][1], union)
             one = colour is not None and engine.colour_distance(signature, colour) <= engine.COLOUR_THRESHOLD
         if one:
-            people.append({"box": union, "keypoints": skeletons[0][1], "boxes": members})
+            people.append({"box": skeletons[0][0], "keypoints": skeletons[0][1], "boxes": members})
         else:
             unclear.append({"boxes": members, "skeletons": len(skeletons)})
             people += [{"box": boxes[i], "keypoints": pose_of(boxes[i], poses), "boxes": [i]} for i in members]
-    return people, unclear
+    pose_only = [{"box": b, "keypoints": k, "boxes": []} for b, k in found
+                 if not any(iou(b, box) >= POSE_IOU or inside(box, b) for box in boxes)]
+    return people, unclear, pose_only
 
 
 # ---------------------------------------------------------------- rejection reasons in four plain categories (dashboard)
