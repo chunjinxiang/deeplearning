@@ -55,17 +55,17 @@ class RoomInputTests(unittest.TestCase):
 
     def test_selected_model_receives_room_inputs(self):
         for name in ['cnn','gru']:
-            selected=Mock();selected.predict.return_value=[dict(predicted='missed',made_score=.2)]
+            selected=Mock();selected.predict.side_effect=lambda batch: [dict(predicted='missed',made_score=.2) for _ in batch]
             other=Mock();self.models.classifiers={name:selected,('gru' if name=='cnn' else 'cnn'):other}
             result=score_room_input(self.models,self.xy,0,90,self.hoop,40,(),name)
             selected.predict.assert_called_once();other.predict.assert_not_called()
-            self.assertEqual(selected.predict.call_args.args[0].shape,(1,32,6))
+            self.assertEqual(selected.predict.call_args.args[0].shape,(2 if name=='cnn' else 1,32,6))
             self.assertEqual(result['predictions'][name]['predicted'],'missed')
             self.assertEqual(result['room_input']['profile'],profile_for_model(name))
 
     def test_delayed_exit_uses_real_evidence_and_model_decides_outcome(self):
         xy=self.xy.copy();xy[41:53]=np.nan;before=xy.copy()
-        model=Mock();model.predict.return_value=[dict(predicted='missed',made_score=.2)]
+        model=Mock();model.predict.side_effect=lambda batch: [dict(predicted='missed',made_score=.2) for _ in batch]
         self.models.classifiers={'cnn':model}
         result=score_room_input(self.models,xy,0,90,self.hoop,40,(),'cnn')
         self.assertEqual(result['room_input']['delayed_contact_ticks'],[53,54,55])
@@ -95,6 +95,29 @@ class RoomInputTests(unittest.TestCase):
         result=score_room_input(self.models,xy,0,90,self.hoop,40,(),'gru')
         self.assertEqual(result['predictions']['gru']['predicted'],'unknown')
         model.predict.assert_not_called()
+
+    def test_reflection_changes_only_horizontal_features_before_normalisation(self):
+        self.xy[:,0] += np.arange(91)*.2
+        before=self.xy.copy()
+        model=Mock();model.predict.return_value=[dict(predicted='missed',made_score=.4),
+                                                dict(predicted='made',made_score=.7)]
+        self.models.classifiers={'cnn':model}
+        result=score_room_input(self.models,self.xy,0,90,self.hoop,40,(),'cnn')
+        original,reflected=model.predict.call_args.args[0]
+        np.testing.assert_array_equal(reflected[:,[0,2]],-original[:,[0,2]])
+        np.testing.assert_array_equal(reflected[:,[1,3,4,5]],original[:,[1,3,4,5]])
+        np.testing.assert_array_equal(self.xy,before)
+        self.assertAlmostEqual(result['predictions']['cnn']['made_score'],.55)
+        self.assertEqual(result['predictions']['cnn']['predicted'],'made')
+        self.assertEqual(result['room_input']['orientation_made_scores'],[.4,.7])
+
+    def test_reflection_averages_scores_not_votes_or_maximum(self):
+        model=Mock();model.predict.return_value=[dict(predicted='made',made_score=.6),
+                                                dict(predicted='missed',made_score=.2)]
+        self.models.classifiers={'cnn':model}
+        result=score_room_input(self.models,self.xy,0,90,self.hoop,40,(),'cnn')
+        self.assertEqual(result['predictions']['cnn']['predicted'],'missed')
+        self.assertAlmostEqual(result['predictions']['cnn']['made_score'],.4)
 
     def test_court_session_never_calls_room_scorer(self):
         with patch('engine.score_room_input',side_effect=AssertionError('Room scorer in court mode')):

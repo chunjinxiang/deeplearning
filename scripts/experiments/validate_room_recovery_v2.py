@@ -37,6 +37,8 @@ def main():
     parser.add_argument('--logs', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--court', action='store_true')
+    parser.add_argument('--allow-missing-logs', action='store_true',
+                        help='Record unavailable raw room replays explicitly; still run saved inputs and court checks.')
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     spec = importlib.util.spec_from_file_location('room_v2_engine', ROOT/'live-demo/engine.py')
@@ -44,7 +46,7 @@ def main():
     spec.loader.exec_module(engine)
     engine.ASSETS = args.assets
     models = engine.Models('cpu')
-    report = dict(room=[], rows=[], replay=[], cutoffs=[], court=[], frozen={})
+    report = dict(room=[], rows=[], replay=[], cutoffs=[], court=[], frozen={}, unavailable_logs=[])
     frozen = json.loads((ROOT/'docs/data/mini_room_tracking_v1/protected.json').read_text())
     for name, expected in frozen.items():
         path = ROOT/name
@@ -99,6 +101,11 @@ def main():
         path = args.logs/name
         if not path.is_file():
             path = ROOT/'outputs/room_diagnostics_20261119/inputs'/name
+        if not path.is_file() and args.allow_missing_logs:
+            report['unavailable_logs'].append(dict(dataset=ds, file=name,
+                skipped='Full runtime replay and cutoff checks; saved event inputs still tested.'))
+            print('Unavailable raw log:', name, flush=True)
+            continue
         if ds == 'demo4':
             saved_report = json.loads((ROOT/'docs/data/room_demo4_review_20261121/report.json').read_text())
             expected_hash = next(s['sha256'] for s in saved_report['sessions'] if s['file'] == name)

@@ -40,7 +40,7 @@ class RegionApiTests(DashboardLiveTests):
                     json={'room_recovery':room,'regions_enabled':room})
                 self.assertEqual(response.status_code,200,response.text)
                 start=response.json();self.assertIs(start['room_recovery'],room)
-                expected=('miniature_observation_window_v2' if model=='cnn' else 'miniature_half_time_v1') if room else None
+                expected=('miniature_reflection_average_v3' if model=='cnn' else 'miniature_half_time_v1') if room else None
                 self.assertEqual(start['room_input_profile'],expected)
                 first=self.frame(start['token']).json()
                 self.assertEqual(bool(first.get('room_recovery')),room)

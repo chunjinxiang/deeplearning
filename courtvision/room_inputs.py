@@ -6,7 +6,7 @@ measurements enter the network. Court mode keeps its original input contract.
 import numpy as np
 
 PROFILE = "miniature_half_time_v1"
-CNN_PROFILE = "miniature_observation_window_v2"
+CNN_PROFILE = "miniature_reflection_average_v3"
 TIME_SCALE = 0.5
 
 
@@ -135,5 +135,17 @@ def score_room_input(models, xy, start, end, hoop, anchor, recovery_points, mode
         reason = "basket_interaction_not_observed"
     prediction = dict(predicted="unknown", reason=reason, observed=info["observed"])
     if reason == "neural_model":
-        prediction.update(models.classifiers[model_name].predict(raw[None])[0])
+        if model_name == 'cnn':
+            # Horizontal direction should not change the outcome. Average two
+            # views of the same observed trajectory, before training-time
+            # normalisation inside predict(). Keep y, vy, visibility and time.
+            reflected = raw.copy()
+            reflected[:, [0, 2]] *= -1
+            views = models.classifiers[model_name].predict(np.stack([raw, reflected]))
+            score = float(np.mean([view['made_score'] for view in views]))
+            prediction.update(views[0])
+            prediction.update(made_score=score, predicted='made' if score >= .5 else 'missed')
+            info['orientation_made_scores'] = [float(view['made_score']) for view in views]
+        else:
+            prediction.update(models.classifiers[model_name].predict(raw[None])[0])
     return dict(predictions={model_name:prediction}, room_input=info)

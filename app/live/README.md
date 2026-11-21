@@ -294,7 +294,7 @@ the basket; existing primary coordinates are never overwritten. Three real
 post-anchor observations within 10 ticks and three hoop widths are required;
 otherwise the outcome is unknown. This quality gate does not label makes/misses.
 CNN/GRU still choose the outcome with their unchanged weights and threshold.
-CNN now uses `miniature_observation_window_v2`: fewer than 16 distinct short-window
+CNN now uses `miniature_reflection_average_v3`: fewer than 16 distinct short-window
 observations select the original two-second training span, with velocity scale
 1.0. Otherwise the one-second span and scale 0.5 remain. An additional delayed
 support check permits a run of three real observations, at most three ticks apart,
@@ -302,6 +302,15 @@ within 20 ticks after the anchor and 1.5 hoop widths of the basket. It stops at 
 first observed departure, so a floor rebound/re-entry cannot supply delayed
 evidence. This check only permits classification; it never assigns an outcome.
 Diagnostics and snapshots report the profile for the selected model.
+After the same quality checks, the room CNN averages its original and horizontally
+reflected trajectory scores. Reflection negates only x and horizontal velocity
+before the frozen training normalisation. Both orientations use the same frozen
+CNN; the decision threshold remains 0.5. It is not a geometric made rule.
+The demo5 make around 16.7 s changes from 0.467 (missed) to 0.515 (made).
+All other 73 checked room outputs remain unchanged, including six unknowns;
+18 demo5 outcomes are unlabelled, so this is not 74-shot accuracy.
+The notebook's **Room CNN: reflection averaging** section records the complete
+replay, unchanged court comparisons and alternatives that did not help.
 The original 1.25 s ending-completion guard stays in force. End-of-recording
 candidates bypass the proposal gate so a
 missing ending remains unknown. No global court thresholds were changed.

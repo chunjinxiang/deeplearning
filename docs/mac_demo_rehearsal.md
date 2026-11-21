@@ -6,6 +6,16 @@ court mapping. The latest ending-window fix is included. Model weights are uncha
 This is a new folder; do not extract over an older installation or copy its .venv.
 Keep the old folder if it has your saved reference profiles or uploaded results.
 
+The latest room CNN profile is `miniature_reflection_average_v3`. With CNN and
+room recovery ON, it averages normal and horizontally reflected trajectory
+scores using unchanged weights and threshold. It fixes the reviewed demo5 make
+around 16.7 s in replay, retaining all other checked room outcomes. Its score is
+only 0.515, so rehearse new makes **and deliberate misses** on the actual Mac.
+Court mode and GRU keep their existing inference. After Start, check the banner
+confirms **Active session: Room recovery ON**; a next-session setting is not proof.
+The new JSONL header should contain the profile above. Save the JSONL and matching
+screen recording after Stop. This does not guarantee future miniature-hoop accuracy.
+
 ## 1. Install and check before class
 
 Extract the ZIP. Open Terminal in the extracted `CourtVision-dashboard` folder:
