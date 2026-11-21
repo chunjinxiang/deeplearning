@@ -1,0 +1,276 @@
+{
+  "log_file": "20261121T092843Z-454fc3e7.jsonl",
+  "log_sha256": "48250d06ae37c3f75e1af0a4ded77abab533c445174e3b6b082710151cf4357e",
+  "video_file": "demo6.mov",
+  "video_sha256": "31c8f819578648e6a07e332776dad4a08fa0a735628b6cb3384be58bdc7ce604",
+  "logged_room_recovery": false,
+  "logged_room_input_profile": null,
+  "matched_package_commit": "63a0553",
+  "hashes_verified": 16,
+  "exact_replayed_frame_views": 5104,
+  "exact_final_view": true,
+  "prediction_counts": {
+    "off": {
+      "made": 9,
+      "missed": 11,
+      "unknown": 1
+    },
+    "on": {
+      "made": 15,
+      "missed": 5,
+      "unknown": 1
+    }
+  },
+  "rows": [
+    {
+      "logged_display_shot": 1,
+      "anchor_log_seconds": 41.9,
+      "reviewed_screen_seconds": 15.4,
+      "provisional_visual_outcome": "made",
+      "room_off": "missed",
+      "room_on_display_shot": 1,
+      "room_on": "made",
+      "room_on_anchor_log_seconds": 41.9,
+      "on_made_score": 0.582025021314621
+    },
+    {
+      "logged_display_shot": 2,
+      "anchor_log_seconds": 47.8,
+      "reviewed_screen_seconds": null,
+      "provisional_visual_outcome": null,
+      "room_off": "made",
+      "room_on_display_shot": 2,
+      "room_on": "made",
+      "room_on_anchor_log_seconds": 47.8,
+      "on_made_score": 0.8177595734596252
+    },
+    {
+      "logged_display_shot": 3,
+      "anchor_log_seconds": 53.96666666666667,
+      "reviewed_screen_seconds": null,
+      "provisional_visual_outcome": null,
+      "room_off": "missed",
+      "room_on_display_shot": 3,
+      "room_on": "made",
+      "room_on_anchor_log_seconds": 53.06666666666667,
+      "on_made_score": 0.6878904700279236
+    },
+    {
+      "logged_display_shot": 4,
+      "anchor_log_seconds": 61.1,
+      "reviewed_screen_seconds": null,
+      "provisional_visual_outcome": null,
+      "room_off": "missed",
+      "room_on_display_shot": 4,
+      "room_on": "missed",
+      "room_on_anchor_log_seconds": 61.1,
+      "on_made_score": 0.28303325176239014
+    },
+    {
+      "logged_display_shot": 5,
+      "anchor_log_seconds": 67.36666666666666,
+      "reviewed_screen_seconds": null,
+      "provisional_visual_outcome": null,
+      "room_off": "made",
+      "room_on_display_shot": 5,
+      "room_on": "made",
+      "room_on_anchor_log_seconds": 67.36666666666666,
+      "on_made_score": 0.6879825294017792
+    },
+    {
+      "logged_display_shot": 6,
+      "anchor_log_seconds": 73.83333333333333,
+      "reviewed_screen_seconds": null,
+      "provisional_visual_outcome": null,
+      "room_off": "made",
+      "room_on_display_shot": 6,
+      "room_on": "made",
+      "room_on_anchor_log_seconds": 73.83333333333333,
+      "on_made_score": 0.8748980164527893
+    },
+    {
+      "logged_display_shot": 7,
+      "anchor_log_seconds": 80.5,
+      "reviewed_screen_seconds": null,
+      "provisional_visual_outcome": null,
+      "room_off": "made",
+      "room_on_display_shot": 7,
+      "room_on": "made",
+      "room_on_anchor_log_seconds": 80.5,
+      "on_made_score": 0.745875746011734
+    },
+    {
+      "logged_display_shot": 8,
+      "anchor_log_seconds": 86.0,
+      "reviewed_screen_seconds": null,
+      "provisional_visual_outcome": null,
+      "room_off": "missed",
+      "room_on_display_shot": 8,
+      "room_on": "missed",
+      "room_on_anchor_log_seconds": 86.0,
+      "on_made_score": 0.3652280569076538
+    },
+    {
+      "logged_display_shot": 9,
+      "anchor_log_seconds": 93.4,
+      "reviewed_screen_seconds": null,
+      "provisional_visual_outcome": null,
+      "room_off": "made",
+      "room_on_display_shot": 9,
+      "room_on": "made",
+      "room_on_anchor_log_seconds": 93.4,
+      "on_made_score": 0.8300829529762268
+    },
+    {
+      "logged_display_shot": 10,
+      "anchor_log_seconds": 99.23333333333333,
+      "reviewed_screen_seconds": null,
+      "provisional_visual_outcome": null,
+      "room_off": "missed",
+      "room_on_display_shot": 10,
+      "room_on": "made",
+      "room_on_anchor_log_seconds": 99.23333333333333,
+      "on_made_score": 0.6554286181926727
+    },
+    {
+      "logged_display_shot": 11,
+      "anchor_log_seconds": 106.73333333333333,
+      "reviewed_screen_seconds": null,
+      "provisional_visual_outcome": null,
+      "room_off": "missed",
+      "room_on_display_shot": 11,
+      "room_on": "missed",
+      "room_on_anchor_log_seconds": 106.73333333333333,
+      "on_made_score": 0.4268510639667511
+    },
+    {
+      "logged_display_shot": 12,
+      "anchor_log_seconds": 112.06666666666666,
+      "reviewed_screen_seconds": 85.6,
+      "provisional_visual_outcome": "made",
+      "room_off": "missed",
+      "room_on_display_shot": 12,
+      "room_on": "missed",
+      "room_on_anchor_log_seconds": 112.06666666666666,
+      "on_made_score": 0.4777256101369858
+    },
+    {
+      "logged_display_shot": 13,
+      "anchor_log_seconds": 118.53333333333333,
+      "reviewed_screen_seconds": null,
+      "provisional_visual_outcome": null,
+      "room_off": "missed",
+      "room_on_display_shot": 13,
+      "room_on": "unknown",
+      "room_on_anchor_log_seconds": 118.53333333333333,
+      "on_made_score": null
+    },
+    {
+      "logged_display_shot": 14,
+      "anchor_log_seconds": 129.86666666666667,
+      "reviewed_screen_seconds": 103.4,
+      "provisional_visual_outcome": "missed",
+      "room_off": "made",
+      "room_on_display_shot": 14,
+      "room_on": "missed",
+      "room_on_anchor_log_seconds": 129.86666666666667,
+      "on_made_score": 0.4719368517398834
+    },
+    {
+      "logged_display_shot": 15,
+      "anchor_log_seconds": 137.9,
+      "reviewed_screen_seconds": null,
+      "provisional_visual_outcome": null,
+      "room_off": "made",
+      "room_on_display_shot": 15,
+      "room_on": "made",
+      "room_on_anchor_log_seconds": 137.9,
+      "on_made_score": 0.8362372815608978
+    },
+    {
+      "logged_display_shot": 16,
+      "anchor_log_seconds": 146.43333333333334,
+      "reviewed_screen_seconds": null,
+      "provisional_visual_outcome": null,
+      "room_off": "unknown",
+      "room_on_display_shot": null,
+      "room_on": "no aligned event",
+      "room_on_anchor_log_seconds": null,
+      "on_made_score": null
+    },
+    {
+      "logged_display_shot": 17,
+      "anchor_log_seconds": 166.26666666666668,
+      "reviewed_screen_seconds": null,
+      "provisional_visual_outcome": null,
+      "room_off": "missed",
+      "room_on_display_shot": 16,
+      "room_on": "made",
+      "room_on_anchor_log_seconds": 166.26666666666668,
+      "on_made_score": 0.7661671340465546
+    },
+    {
+      "logged_display_shot": 18,
+      "anchor_log_seconds": 178.83333333333334,
+      "reviewed_screen_seconds": null,
+      "provisional_visual_outcome": null,
+      "room_off": "missed",
+      "room_on_display_shot": 18,
+      "room_on": "made",
+      "room_on_anchor_log_seconds": 178.83333333333334,
+      "on_made_score": 0.5453410744667053
+    },
+    {
+      "logged_display_shot": 19,
+      "anchor_log_seconds": 184.03333333333333,
+      "reviewed_screen_seconds": null,
+      "provisional_visual_outcome": null,
+      "room_off": "made",
+      "room_on_display_shot": 19,
+      "room_on": "made",
+      "room_on_anchor_log_seconds": 184.03333333333333,
+      "on_made_score": 0.7780900299549103
+    },
+    {
+      "logged_display_shot": 20,
+      "anchor_log_seconds": 189.76666666666668,
+      "reviewed_screen_seconds": null,
+      "provisional_visual_outcome": null,
+      "room_off": "missed",
+      "room_on_display_shot": 20,
+      "room_on": "made",
+      "room_on_anchor_log_seconds": 189.76666666666668,
+      "on_made_score": 0.5788186192512512
+    },
+    {
+      "logged_display_shot": 21,
+      "anchor_log_seconds": 194.66666666666666,
+      "reviewed_screen_seconds": null,
+      "provisional_visual_outcome": null,
+      "room_off": "made",
+      "room_on_display_shot": 21,
+      "room_on": "made",
+      "room_on_anchor_log_seconds": 194.66666666666666,
+      "on_made_score": 0.6940989792346954
+    }
+  ],
+  "additional_room_on_events": [
+    {
+      "display_shot": 17,
+      "anchor_log_seconds": 171.73333333333332,
+      "predicted": "made"
+    }
+  ],
+  "matching_note": "Events aligned within 1.5 seconds of interaction anchor, not equal display indices; shot 3 anchor shifts by 0.9 s. Full trail and visual review is needed for unlabelled events.",
+  "visual_findings": [
+    "Recorded video panel lacks the current above-video room checkbox and active-mode banner.",
+    "Packaged HTML contains both controls. An old open/cached page or mixed frontend files is plausible; the video/log cannot distinguish the cause.",
+    "The 16 logged hashes cover inference files/assets, not HTML or JavaScript; they do not prove the browser loaded the latest frontend."
+  ],
+  "limitations": [
+    "Only three outcomes provisionally labelled here; no whole-recording accuracy claim.",
+    "Replay uses actual logged accepted detections; YOLO was not rerun on the screen recording.",
+    "Room ON is a counterfactual CPU replay, not the configuration actually run on the Mac.",
+    "No model, threshold, tracking, or UI changes were made based on demo6."
+  ]
+}
