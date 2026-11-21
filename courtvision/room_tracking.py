@@ -1,6 +1,44 @@
 """Room-only proposal evidence, independent of classifier scores and labels."""
 import math
 
+def recovery_head_detections(detections, hoop):
+    """Relax weak basket-overlapping head boxes only during the approach.
+
+    Used by the secondary room tracker only. A false player box around the
+    miniature basket can veto real ball detections through the shared head
+    filter. Keep that filter for confident players, elsewhere in the image,
+    and once the ball reaches the rim. Downstream agreement/flight checks still
+    apply; this function neither creates ball measurements nor scores outcomes.
+
+    The 0.5 detector confidence is an engineering gate, not a calibrated
+    probability of being a person. The original list is not mutated, so the UI
+    and pose selection retain the detector's unmodified outputs.
+    """
+    if hoop is None:
+        return detections
+    width = hoop[2] - hoop[0]
+    if width <= 0:
+        return detections
+    centre_x, rim_y = (hoop[0] + hoop[2]) / 2, hoop[1]
+    approach = [d for d in detections if d.label == "ball"
+                and d.center[1] < rim_y
+                and abs(d.center[0] - centre_x) < 1.5 * width]
+    if not approach:
+        return detections
+
+    def weak_basket_head(player):
+        if player.label != "player" or player.confidence >= 0.5:
+            return False
+        x1, y1, x2, y2 = player.xyxy
+        if not (x1 <= centre_x <= x2 and y1 <= rim_y <= y2):
+            return False
+        head_bottom = y1 + 0.2 * (y2 - y1)
+        return any(x1 <= ball.center[0] <= x2
+                   and y1 <= ball.center[1] <= head_bottom for ball in approach)
+
+    return [d for d in detections if not weak_basket_head(d)]
+
+
 def has_flight_evidence(event):
     """Reject unsupported proposals; never decide made/missed.
 

@@ -1,0 +1,97 @@
+{
+  "prior_notebook_cells_preserved": 153,
+  "total_notebook_cells": 160,
+  "new_code_cells_executed": 4,
+  "unchanged_event_windows_and_emission_times": true,
+  "room_proposals": 139,
+  "room_frames": 34883,
+  "reviewed_per_model": 108,
+  "recovery_event_differences": [
+    {
+      "dataset": "demo6",
+      "ordinal": 16,
+      "changed_fields": [
+        "event_id"
+      ],
+      "anchor_shift_seconds": 0.0
+    },
+    {
+      "dataset": "demo6",
+      "ordinal": 17,
+      "changed_fields": [
+        "event_id"
+      ],
+      "anchor_shift_seconds": 0.0
+    },
+    {
+      "dataset": "demo6",
+      "ordinal": 18,
+      "changed_fields": [
+        "event_id"
+      ],
+      "anchor_shift_seconds": 0.0
+    },
+    {
+      "dataset": "demo6",
+      "ordinal": 19,
+      "changed_fields": [
+        "event_id"
+      ],
+      "anchor_shift_seconds": 0.0
+    },
+    {
+      "dataset": "demo6",
+      "ordinal": 20,
+      "changed_fields": [
+        "event_id"
+      ],
+      "anchor_shift_seconds": 0.0
+    },
+    {
+      "dataset": "demo6",
+      "ordinal": 21,
+      "changed_fields": [
+        "event_id"
+      ],
+      "anchor_shift_seconds": 0.0
+    },
+    {
+      "dataset": "demo7",
+      "ordinal": 3,
+      "changed_fields": [
+        "anchor_tick",
+        "positions"
+      ],
+      "anchor_shift_seconds": 0.03333333333333333
+    },
+    {
+      "dataset": "demo7",
+      "ordinal": 16,
+      "changed_fields": [
+        "positions"
+      ],
+      "anchor_shift_seconds": 0.0
+    },
+    {
+      "dataset": "demo7",
+      "ordinal": 17,
+      "changed_fields": [
+        "positions"
+      ],
+      "anchor_shift_seconds": 0.0
+    },
+    {
+      "dataset": "demo8",
+      "ordinal": 11,
+      "changed_fields": [
+        "anchor_tick",
+        "positions"
+      ],
+      "anchor_shift_seconds": -0.16666666666666666
+    }
+  ],
+  "source_sha256": {
+    "courtvision/room_tracking.py": "46bbbdb4ca3f713db0f5240515045611ca4e163c97f6694d5cc2b2c644191d33",
+    "courtvision/live_recovery.py": "c97de2611a8123e7d0814cd6e8750b64ceff14ad2574301f9013706273ec0258"
+  }
+}

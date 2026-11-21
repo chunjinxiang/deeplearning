@@ -1,0 +1,106 @@
+{
+  "cnn": {
+    "labelled": 108,
+    "before_correct": 89,
+    "after_correct": 93,
+    "lost": [],
+    "gained": [
+      {
+        "dataset": "demo5",
+        "shot": 14,
+        "baseline_ordinal": 13,
+        "anchor": 3511,
+        "actual": "made",
+        "label_source": "additional provisional assistant visual review, 2026-11-21",
+        "model": "cnn",
+        "before": "missed",
+        "after": "made"
+      },
+      {
+        "dataset": "demo6",
+        "shot": 12,
+        "baseline_ordinal": 12,
+        "anchor": 3362,
+        "actual": "made",
+        "label_source": "existing reviewed label",
+        "model": "cnn",
+        "before": "missed",
+        "after": "made"
+      },
+      {
+        "dataset": "demo8",
+        "shot": 7,
+        "baseline_ordinal": 7,
+        "anchor": 2323,
+        "actual": "made",
+        "label_source": "existing reviewed label",
+        "model": "cnn",
+        "before": "missed",
+        "after": "made"
+      },
+      {
+        "dataset": "demo8",
+        "shot": 9,
+        "baseline_ordinal": 9,
+        "anchor": 2773,
+        "actual": "made",
+        "label_source": "existing reviewed label",
+        "model": "cnn",
+        "before": "missed",
+        "after": "made"
+      }
+    ]
+  },
+  "gru": {
+    "labelled": 108,
+    "before_correct": 64,
+    "after_correct": 68,
+    "lost": [],
+    "gained": [
+      {
+        "dataset": "demo6",
+        "shot": 1,
+        "baseline_ordinal": 1,
+        "anchor": 1257,
+        "actual": "made",
+        "label_source": "existing reviewed label",
+        "model": "gru",
+        "before": "missed",
+        "after": "made"
+      },
+      {
+        "dataset": "demo6",
+        "shot": 6,
+        "baseline_ordinal": 6,
+        "anchor": 2215,
+        "actual": "made",
+        "label_source": "additional provisional assistant visual review, 2026-11-21",
+        "model": "gru",
+        "before": "unknown",
+        "after": "made"
+      },
+      {
+        "dataset": "demo8",
+        "shot": 4,
+        "baseline_ordinal": 4,
+        "anchor": 1727,
+        "actual": "missed",
+        "label_source": "existing reviewed label",
+        "model": "gru",
+        "before": "unknown",
+        "after": "missed"
+      },
+      {
+        "dataset": "demo8",
+        "shot": 16,
+        "baseline_ordinal": 16,
+        "anchor": 4304,
+        "actual": "missed",
+        "label_source": "existing reviewed label",
+        "model": "gru",
+        "before": "unknown",
+        "after": "missed"
+      }
+    ]
+  }
+}

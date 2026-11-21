@@ -1,5 +1,23 @@
 # Live shooting in the main dashboard
 
+## Approach-only room head recovery (21 November 2026)
+
+The secondary room tracker can disregard a player box with confidence below
+0.5 when it covers the basket and its head region overlaps a detected ball
+above the rim, within 1.5 hoop widths horizontally. The primary tracker, court
+mode, UI detections and pose selection are unchanged. Existing trajectory
+agreement, proposal guards and outcome-quality checks still apply. No ball
+positions are invented and no outcome rule overrides CNN/GRU predictions.
+
+The room-CNN profile name remains `miniature_observed_window_v4`; diagnostic
+hashes of `room_tracking.py` and `live_recovery.py` identify this tracking fix.
+Seven full room replays preserve every reviewed correct CNN/GRU prediction and
+proposal count; 26 court cases retain exact event fingerprints. Demo8 CNN moves
+from 16/22 to 18/22, recovering shots 7 and 9. Its false make 20 and unknowns
+14, 16 and 18 remain. Results are development evidence, not a future guarantee.
+See `docs/data/room_head_recovery_v1/README.md` and the notebook's corresponding
+section for the rejected broader variant, confirmed labels and complete checks.
+
 ## Room selection at Start
 
 The camera controller snapshots the checkbox and all options at the Start click,

@@ -7,7 +7,7 @@ candidates retain their original inputs and classifier decision.
 from collections import deque
 import copy
 import math
-from courtvision.room_tracking import has_flight_evidence
+from courtvision.room_tracking import has_flight_evidence, recovery_head_detections
 import numpy as np
 from courtvision.core import HoopTracker, ShotConfig
 from courtvision.pipeline import AttemptConfig, AttemptDetector
@@ -53,6 +53,7 @@ class ProposalStream:
                     hoops,key=lambda d:math.dist(d.center,((h[0]+h[2])/2,(h[1]+h[3])/2)))
                 h=chosen.xyxy
             if h is not None:
+                detections = recovery_head_detections(detections, h)
                 w=h[2]-h[0];cx=(h[0]+h[2])/2
                 detections=[d for d in detections if d.label!='ball' or abs(d.center[0]-cx)<=3*w]
                 # Close-up miniature balls can move faster in pixels than court balls.
