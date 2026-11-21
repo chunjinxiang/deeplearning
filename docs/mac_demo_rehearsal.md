@@ -1,4 +1,4 @@
-# CourtVision Mac rehearsal - 18 November 2026
+# CourtVision Mac rehearsal - 21 November 2026
 
 The package contains live camera analysis and video uploads, CNN/GRU selection,
 active basket/shooting-area controls, optional skeleton/form feedback and optional
@@ -161,23 +161,42 @@ They cannot establish Mac MPS performance, physical iPhone capture or mini-hoop
 accuracy. Complete those checks before relying on the live demonstration in class.
 
 
-## Optional room recovery (19 November)
+## Optional room recovery (updated 21 November)
 
 For the miniature hoop, enable **Room / miniature hoop recovery next session**
 before pressing Start. This also enables basket and shooting-area selection.
 Select the actual rim/net and the whole ball flight, including the ending below
-the hoop. Keep court mapping off in a room. Choose CNN or GRU as before.
+the hoop. Keep court mapping off in a room. Choose **Trajectory 1D CNN** for this
+miniature setup; it performed better than GRU in the two reviewed room recordings.
+Both models remain selectable; their checkpoint files are unchanged.
 The live status reports unsupported proposals rejected; these are not missed shots.
 Stop before changing mode. Leave room recovery **off** for normal court footage.
 
-This option recovered 13/13 visually reviewed attempts with no unmatched proposals
-in one development recording, using its original Mac detector log. The previous
-pipeline recovered 8/13 with two unmatched proposals. These are detection counts,
-not reviewed made/missed accuracy or a new-camera guarantee. At about 10 fps the
-option recovered 10/13; at about 5 fps it recovered none. Rehearse at a stable,
+The updated room input profile samples a shorter physical-time window, fills
+supported gaps from the recovery track without replacing primary measurements,
+and returns **unknown (ball lost at basket)** when the recorded interaction lacks
+enough observations. It does not decide makes with a geometric crossing rule.
+
+CNN outcome replay against provisional assistant visual labels:
+
+| Recording | Previous correct | Updated correct | Wrong | Unknown |
+| --- | ---: | ---: | ---: | ---: |
+| demo2 | 9/13 | 13/13 | 0 | 0 |
+| demo3 | 13/21 | 17/21 | 1 | 3 |
+
+No previously correct CNN prediction was lost in these two replays. All five
+reviewed misses remained correctly classified. These are reused development
+recordings, not independent accuracy estimates; only five misses were available.
+The latest recording still has one false miss and three makes with missing ball
+evidence. This is an improvement, not a claim that the physical demo is solved.
+
+The earlier tracking test recovered 13/13 attempts with no unmatched proposals.
+At about 10 fps it recovered 10/13; at about 5 fps it recovered none. Those counts
+predate the new outcome input profile. Rehearse at a stable,
 high received frame rate. Low light, occlusion and new miniature equipment still
 need testing. Stop retains incomplete endings as unknown.
 
 Use `COURTVISION_LIVE_DIAGNOSTICS=1 bash start-dashboard-mac.sh` to record a new
 diagnostic log for comparison. The log records which recovery mode was used.
-The detector and CNN/GRU/pose model files have not been trained or replaced.
+The log records the room input profile and per-shot recovery/quality information.
+The installed detector and CNN/GRU/pose model files have not been trained or replaced.

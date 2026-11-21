@@ -1,0 +1,996 @@
+{
+  "room": [
+    {
+      "dataset": "demo2",
+      "model": "gru",
+      "attempts": 13,
+      "previous_correct": 8,
+      "correct": 11,
+      "unknown": 0,
+      "wrong": 2,
+      "lost_correct": [],
+      "made_correct": 8,
+      "missed_correct": 3,
+      "rows": [
+        {
+          "shot": 1,
+          "actual": "missed",
+          "previous": "missed",
+          "updated": "missed",
+          "reason": "neural_model",
+          "observed": 27,
+          "post_contact_observations": 8
+        },
+        {
+          "shot": 2,
+          "actual": "made",
+          "previous": "made",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 25,
+          "post_contact_observations": 5
+        },
+        {
+          "shot": 3,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 26,
+          "post_contact_observations": 6
+        },
+        {
+          "shot": 4,
+          "actual": "made",
+          "previous": "made",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 25,
+          "post_contact_observations": 8
+        },
+        {
+          "shot": 5,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "missed",
+          "reason": "neural_model",
+          "observed": 27,
+          "post_contact_observations": 8
+        },
+        {
+          "shot": 6,
+          "actual": "made",
+          "previous": "made",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 24,
+          "post_contact_observations": 10
+        },
+        {
+          "shot": 7,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 24,
+          "post_contact_observations": 10
+        },
+        {
+          "shot": 8,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 27,
+          "post_contact_observations": 8
+        },
+        {
+          "shot": 9,
+          "actual": "missed",
+          "previous": "missed",
+          "updated": "missed",
+          "reason": "neural_model",
+          "observed": 23,
+          "post_contact_observations": 9
+        },
+        {
+          "shot": 10,
+          "actual": "made",
+          "previous": "made",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 20,
+          "post_contact_observations": 7
+        },
+        {
+          "shot": 11,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "missed",
+          "reason": "neural_model",
+          "observed": 24,
+          "post_contact_observations": 6
+        },
+        {
+          "shot": 12,
+          "actual": "missed",
+          "previous": "missed",
+          "updated": "missed",
+          "reason": "neural_model",
+          "observed": 27,
+          "post_contact_observations": 10
+        },
+        {
+          "shot": 13,
+          "actual": "made",
+          "previous": "made",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 27,
+          "post_contact_observations": 8
+        }
+      ]
+    },
+    {
+      "dataset": "demo2",
+      "model": "cnn",
+      "attempts": 13,
+      "previous_correct": 9,
+      "correct": 13,
+      "unknown": 0,
+      "wrong": 0,
+      "lost_correct": [],
+      "made_correct": 10,
+      "missed_correct": 3,
+      "rows": [
+        {
+          "shot": 1,
+          "actual": "missed",
+          "previous": "missed",
+          "updated": "missed",
+          "reason": "neural_model",
+          "observed": 27,
+          "post_contact_observations": 8
+        },
+        {
+          "shot": 2,
+          "actual": "made",
+          "previous": "made",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 25,
+          "post_contact_observations": 5
+        },
+        {
+          "shot": 3,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 26,
+          "post_contact_observations": 6
+        },
+        {
+          "shot": 4,
+          "actual": "made",
+          "previous": "made",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 25,
+          "post_contact_observations": 8
+        },
+        {
+          "shot": 5,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 27,
+          "post_contact_observations": 8
+        },
+        {
+          "shot": 6,
+          "actual": "made",
+          "previous": "made",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 24,
+          "post_contact_observations": 10
+        },
+        {
+          "shot": 7,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 24,
+          "post_contact_observations": 10
+        },
+        {
+          "shot": 8,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 27,
+          "post_contact_observations": 8
+        },
+        {
+          "shot": 9,
+          "actual": "missed",
+          "previous": "missed",
+          "updated": "missed",
+          "reason": "neural_model",
+          "observed": 23,
+          "post_contact_observations": 9
+        },
+        {
+          "shot": 10,
+          "actual": "made",
+          "previous": "made",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 20,
+          "post_contact_observations": 7
+        },
+        {
+          "shot": 11,
+          "actual": "made",
+          "previous": "made",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 24,
+          "post_contact_observations": 6
+        },
+        {
+          "shot": 12,
+          "actual": "missed",
+          "previous": "missed",
+          "updated": "missed",
+          "reason": "neural_model",
+          "observed": 27,
+          "post_contact_observations": 10
+        },
+        {
+          "shot": 13,
+          "actual": "made",
+          "previous": "made",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 27,
+          "post_contact_observations": 8
+        }
+      ]
+    },
+    {
+      "dataset": "demo3",
+      "model": "gru",
+      "attempts": 21,
+      "previous_correct": 5,
+      "correct": 11,
+      "unknown": 3,
+      "wrong": 7,
+      "lost_correct": [],
+      "made_correct": 9,
+      "missed_correct": 2,
+      "rows": [
+        {
+          "shot": 1,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "missed",
+          "reason": "neural_model",
+          "observed": 19,
+          "post_contact_observations": 4
+        },
+        {
+          "shot": 2,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 27,
+          "post_contact_observations": 7
+        },
+        {
+          "shot": 3,
+          "actual": "made",
+          "previous": "made",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 28,
+          "post_contact_observations": 8
+        },
+        {
+          "shot": 4,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 28,
+          "post_contact_observations": 8
+        },
+        {
+          "shot": 5,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "unknown",
+          "reason": "basket_interaction_not_observed",
+          "observed": 17,
+          "post_contact_observations": 0
+        },
+        {
+          "shot": 6,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "missed",
+          "reason": "neural_model",
+          "observed": 24,
+          "post_contact_observations": 3
+        },
+        {
+          "shot": 7,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "unknown",
+          "reason": "basket_interaction_not_observed",
+          "observed": 14,
+          "post_contact_observations": 0
+        },
+        {
+          "shot": 8,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "missed",
+          "reason": "neural_model",
+          "observed": 24,
+          "post_contact_observations": 6
+        },
+        {
+          "shot": 9,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 24,
+          "post_contact_observations": 4
+        },
+        {
+          "shot": 10,
+          "actual": "made",
+          "previous": "made",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 23,
+          "post_contact_observations": 4
+        },
+        {
+          "shot": 11,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "missed",
+          "reason": "neural_model",
+          "observed": 25,
+          "post_contact_observations": 4
+        },
+        {
+          "shot": 12,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "missed",
+          "reason": "neural_model",
+          "observed": 16,
+          "post_contact_observations": 4
+        },
+        {
+          "shot": 13,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "missed",
+          "reason": "neural_model",
+          "observed": 28,
+          "post_contact_observations": 8
+        },
+        {
+          "shot": 14,
+          "actual": "missed",
+          "previous": "missed",
+          "updated": "missed",
+          "reason": "neural_model",
+          "observed": 26,
+          "post_contact_observations": 10
+        },
+        {
+          "shot": 15,
+          "actual": "made",
+          "previous": "made",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 21,
+          "post_contact_observations": 5
+        },
+        {
+          "shot": 16,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "missed",
+          "reason": "neural_model",
+          "observed": 16,
+          "post_contact_observations": 4
+        },
+        {
+          "shot": 17,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 26,
+          "post_contact_observations": 6
+        },
+        {
+          "shot": 18,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "unknown",
+          "reason": "basket_interaction_not_observed",
+          "observed": 14,
+          "post_contact_observations": 0
+        },
+        {
+          "shot": 19,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 28,
+          "post_contact_observations": 8
+        },
+        {
+          "shot": 20,
+          "actual": "missed",
+          "previous": "missed",
+          "updated": "missed",
+          "reason": "neural_model",
+          "observed": 29,
+          "post_contact_observations": 10
+        },
+        {
+          "shot": 21,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 29,
+          "post_contact_observations": 8
+        }
+      ]
+    },
+    {
+      "dataset": "demo3",
+      "model": "cnn",
+      "attempts": 21,
+      "previous_correct": 13,
+      "correct": 17,
+      "unknown": 3,
+      "wrong": 1,
+      "lost_correct": [],
+      "made_correct": 15,
+      "missed_correct": 2,
+      "rows": [
+        {
+          "shot": 1,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "missed",
+          "reason": "neural_model",
+          "observed": 19,
+          "post_contact_observations": 4
+        },
+        {
+          "shot": 2,
+          "actual": "made",
+          "previous": "made",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 27,
+          "post_contact_observations": 7
+        },
+        {
+          "shot": 3,
+          "actual": "made",
+          "previous": "made",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 28,
+          "post_contact_observations": 8
+        },
+        {
+          "shot": 4,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 28,
+          "post_contact_observations": 8
+        },
+        {
+          "shot": 5,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "unknown",
+          "reason": "basket_interaction_not_observed",
+          "observed": 17,
+          "post_contact_observations": 0
+        },
+        {
+          "shot": 6,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 24,
+          "post_contact_observations": 3
+        },
+        {
+          "shot": 7,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "unknown",
+          "reason": "basket_interaction_not_observed",
+          "observed": 14,
+          "post_contact_observations": 0
+        },
+        {
+          "shot": 8,
+          "actual": "made",
+          "previous": "made",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 24,
+          "post_contact_observations": 6
+        },
+        {
+          "shot": 9,
+          "actual": "made",
+          "previous": "made",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 24,
+          "post_contact_observations": 4
+        },
+        {
+          "shot": 10,
+          "actual": "made",
+          "previous": "made",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 23,
+          "post_contact_observations": 4
+        },
+        {
+          "shot": 11,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 25,
+          "post_contact_observations": 4
+        },
+        {
+          "shot": 12,
+          "actual": "made",
+          "previous": "made",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 16,
+          "post_contact_observations": 4
+        },
+        {
+          "shot": 13,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 28,
+          "post_contact_observations": 8
+        },
+        {
+          "shot": 14,
+          "actual": "missed",
+          "previous": "missed",
+          "updated": "missed",
+          "reason": "neural_model",
+          "observed": 26,
+          "post_contact_observations": 10
+        },
+        {
+          "shot": 15,
+          "actual": "made",
+          "previous": "made",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 21,
+          "post_contact_observations": 5
+        },
+        {
+          "shot": 16,
+          "actual": "made",
+          "previous": "made",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 16,
+          "post_contact_observations": 4
+        },
+        {
+          "shot": 17,
+          "actual": "made",
+          "previous": "made",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 26,
+          "post_contact_observations": 6
+        },
+        {
+          "shot": 18,
+          "actual": "made",
+          "previous": "missed",
+          "updated": "unknown",
+          "reason": "basket_interaction_not_observed",
+          "observed": 14,
+          "post_contact_observations": 0
+        },
+        {
+          "shot": 19,
+          "actual": "made",
+          "previous": "made",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 28,
+          "post_contact_observations": 8
+        },
+        {
+          "shot": 20,
+          "actual": "missed",
+          "previous": "missed",
+          "updated": "missed",
+          "reason": "neural_model",
+          "observed": 29,
+          "post_contact_observations": 10
+        },
+        {
+          "shot": 21,
+          "actual": "made",
+          "previous": "made",
+          "updated": "made",
+          "reason": "neural_model",
+          "observed": 29,
+          "post_contact_observations": 8
+        }
+      ]
+    }
+  ],
+  "court": [
+    {
+      "dataset": "court21",
+      "fps": 30,
+      "events": 21,
+      "both_models_exact": true,
+      "sha256": "a63f96dd57d521be4b812f205f20ec6e795fa7a57b49949432e9d652d96379a6"
+    },
+    {
+      "dataset": "court44",
+      "fps": 30,
+      "events": 44,
+      "both_models_exact": true,
+      "sha256": "eb747ccfc692ea6120ffe26e7af08ae1a23f803180a2f7b73b7c94e500eeaec1"
+    },
+    {
+      "dataset": "pair_01_jx",
+      "fps": 30,
+      "events": 22,
+      "both_models_exact": true,
+      "sha256": "e4897e70d889aea38a9250e4f3d29d4085ad1f903a896c1ecd4c07761a00ea03"
+    },
+    {
+      "dataset": "pair_01_jx",
+      "fps": 10,
+      "events": 21,
+      "both_models_exact": true,
+      "sha256": "14586a3ff14324843310846ff2321b7e81fca15556b49b27aa1e0688822dd0ec"
+    },
+    {
+      "dataset": "pair_01_jx",
+      "fps": 5,
+      "events": 17,
+      "both_models_exact": true,
+      "sha256": "1076fd4388ae12a013fdaf4343408f7b099ce1759202e3c7b29e6a17d81677fc"
+    },
+    {
+      "dataset": "pair_01_jy",
+      "fps": 30,
+      "events": 22,
+      "both_models_exact": true,
+      "sha256": "85e5fac014ce77983d9ea892e35c56f4d34878cac21892f7682a057587510489"
+    },
+    {
+      "dataset": "pair_01_jy",
+      "fps": 10,
+      "events": 22,
+      "both_models_exact": true,
+      "sha256": "7c4e5cc3da1b7cf6e927444561317870bdb475c824051989c520809778a048a5"
+    },
+    {
+      "dataset": "pair_01_jy",
+      "fps": 5,
+      "events": 11,
+      "both_models_exact": true,
+      "sha256": "c44dc8fa8415248f4b976ef1f749604e4b30ef3521a8a848b57a44360976ed21"
+    },
+    {
+      "dataset": "pair_02_jx",
+      "fps": 30,
+      "events": 23,
+      "both_models_exact": true,
+      "sha256": "13fb246f1a2138583673c9b9d7ac54eaa4b3d45f06df87db9045fef9e30f8129"
+    },
+    {
+      "dataset": "pair_02_jx",
+      "fps": 10,
+      "events": 23,
+      "both_models_exact": true,
+      "sha256": "2b1212667e1c5f9a810fb7bf3c6ed024ac83d5ecb96c0a32fcd9857cd5788a36"
+    },
+    {
+      "dataset": "pair_02_jx",
+      "fps": 5,
+      "events": 20,
+      "both_models_exact": true,
+      "sha256": "e60725e77e5c0ad8e4a24b1a7e2497df064ded8f88b038158716bdcf598dfdbd"
+    },
+    {
+      "dataset": "pair_02_jy",
+      "fps": 30,
+      "events": 23,
+      "both_models_exact": true,
+      "sha256": "22d1ab89fbe4f1e3d21107d02405b615652cb04d0638aecf100a620c086990d6"
+    },
+    {
+      "dataset": "pair_02_jy",
+      "fps": 10,
+      "events": 22,
+      "both_models_exact": true,
+      "sha256": "bfa2b1aeb784e1e407e6a18e7704edaa4d98539469abf8b0140fdb52dfb74c85"
+    },
+    {
+      "dataset": "pair_02_jy",
+      "fps": 5,
+      "events": 15,
+      "both_models_exact": true,
+      "sha256": "17b63c83fcc5e20611a1d79a7d766a5405f847d0b7f4b49ac044f8484a0fdfae"
+    },
+    {
+      "dataset": "pair_03_jx",
+      "fps": 30,
+      "events": 26,
+      "both_models_exact": true,
+      "sha256": "2f3a5777b4206d57fd074e48c42435dd3509250001450b292fd5e0787e1673b9"
+    },
+    {
+      "dataset": "pair_03_jx",
+      "fps": 10,
+      "events": 26,
+      "both_models_exact": true,
+      "sha256": "2cbe9f60a41a9e4e688bfce3406998253328629151a2c080b25bd073daf9709a"
+    },
+    {
+      "dataset": "pair_03_jx",
+      "fps": 5,
+      "events": 17,
+      "both_models_exact": true,
+      "sha256": "682801e7fa654f6e53814805d7a17884a923fba2cb5ab05fc1f526ffc5a04c20"
+    },
+    {
+      "dataset": "pair_03_jy",
+      "fps": 30,
+      "events": 26,
+      "both_models_exact": true,
+      "sha256": "ae090c3a2a9715876355a82ce7393c0e72a89ea973742d40bef67ba6e50f582c"
+    },
+    {
+      "dataset": "pair_03_jy",
+      "fps": 10,
+      "events": 26,
+      "both_models_exact": true,
+      "sha256": "436b69d3826d77208fe6781ede589205aa967a262de7d4d62acecd7697505ca1"
+    },
+    {
+      "dataset": "pair_03_jy",
+      "fps": 5,
+      "events": 16,
+      "both_models_exact": true,
+      "sha256": "6f4d2d034947292bdb19facab8e7136ae0c0756fcf0fd2c7896b2044d3faaccf"
+    },
+    {
+      "dataset": "pair_04_jx",
+      "fps": 30,
+      "events": 23,
+      "both_models_exact": true,
+      "sha256": "a2d1887628a17a1b05be2c57dd25b85f9795d70bff2c58c554da314a66de71ee"
+    },
+    {
+      "dataset": "pair_04_jx",
+      "fps": 10,
+      "events": 23,
+      "both_models_exact": true,
+      "sha256": "0d582e51fd1d57355ea7d635c14eff65c9e2e8155b254fcc5ef0cdcaf3513c58"
+    },
+    {
+      "dataset": "pair_04_jx",
+      "fps": 5,
+      "events": 19,
+      "both_models_exact": true,
+      "sha256": "7cfe97f5dbf54fc77d6e83bef3e5f800c4cccc50f64fd8aa508db69c2fa688e3"
+    },
+    {
+      "dataset": "pair_04_jy",
+      "fps": 30,
+      "events": 21,
+      "both_models_exact": true,
+      "sha256": "7a6e4c93ad78c2acdffcd993e52c260ade18325cc0e4f190708b7f80c0f00180"
+    },
+    {
+      "dataset": "pair_04_jy",
+      "fps": 10,
+      "events": 21,
+      "both_models_exact": true,
+      "sha256": "5ae41af67dfe831212170bbbc55d0e0eef1b06784ffbb4d59cd310df0f4e7c3a"
+    },
+    {
+      "dataset": "pair_04_jy",
+      "fps": 5,
+      "events": 21,
+      "both_models_exact": true,
+      "sha256": "d6d44768fb22bec77663ffd6937c1b2e8b18a499526647f324cb25a80102b2d2"
+    }
+  ],
+  "cutoffs": [
+    {
+      "dataset": "demo2",
+      "shot": 2,
+      "seconds_after_anchor": 0.1,
+      "results": [
+        {
+          "predicted": "unknown",
+          "reason": "incomplete_recording_end",
+          "observed": 15,
+          "made_score": 0.4625988006591797,
+          "outcome_source": "learned_1D_CNN"
+        }
+      ]
+    },
+    {
+      "dataset": "demo2",
+      "shot": 2,
+      "seconds_after_anchor": 0.7,
+      "results": [
+        {
+          "predicted": "unknown",
+          "reason": "incomplete_recording_end",
+          "observed": 25,
+          "made_score": 0.7819530367851257,
+          "outcome_source": "learned_1D_CNN"
+        }
+      ]
+    },
+    {
+      "dataset": "demo2",
+      "shot": 4,
+      "seconds_after_anchor": 0.1,
+      "results": [
+        {
+          "predicted": "unknown",
+          "reason": "incomplete_recording_end",
+          "observed": 8
+        }
+      ]
+    },
+    {
+      "dataset": "demo2",
+      "shot": 4,
+      "seconds_after_anchor": 0.7,
+      "results": [
+        {
+          "predicted": "unknown",
+          "reason": "incomplete_recording_end",
+          "observed": 25,
+          "made_score": 0.6619187593460083,
+          "outcome_source": "learned_1D_CNN"
+        }
+      ]
+    },
+    {
+      "dataset": "demo3",
+      "shot": 2,
+      "seconds_after_anchor": 0.1,
+      "results": [
+        {
+          "predicted": "unknown",
+          "reason": "incomplete_recording_end",
+          "observed": 12
+        }
+      ]
+    },
+    {
+      "dataset": "demo3",
+      "shot": 2,
+      "seconds_after_anchor": 0.7,
+      "results": [
+        {
+          "predicted": "unknown",
+          "reason": "incomplete_recording_end",
+          "observed": 27,
+          "made_score": 0.7308456897735596,
+          "outcome_source": "learned_1D_CNN"
+        }
+      ]
+    },
+    {
+      "dataset": "demo3",
+      "shot": 4,
+      "seconds_after_anchor": 0.1,
+      "results": [
+        {
+          "predicted": "unknown",
+          "reason": "incomplete_recording_end",
+          "observed": 13
+        }
+      ]
+    },
+    {
+      "dataset": "demo3",
+      "shot": 4,
+      "seconds_after_anchor": 0.7,
+      "results": [
+        {
+          "predicted": "unknown",
+          "reason": "incomplete_recording_end",
+          "observed": 28,
+          "made_score": 0.7454314231872559,
+          "outcome_source": "learned_1D_CNN"
+        }
+      ]
+    }
+  ],
+  "inputs": {
+    "C:\\Users\\zisty\\Downloads\\20261118T162258Z-1b5b7ff9.jsonl": "d0f4fbf4cdf34716c65a44e1ad0039fa859b0fdb2c18fe61a15a9f8d8a467cab",
+    "C:\\Users\\zisty\\Downloads\\20261121T065316Z-3740e8c1.jsonl": "c175f4b56c93bdf33ebdd3bd7efe40558a771dfbe4d1c5011863319e104f442b",
+    "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\outputs\\upload_long_clip_v1\\detections.jsonl": "eb44fbb01b4ca96be630d3d5e8a9dabdafcdfb64848f829de49c881fef199a33",
+    "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\outputs\\live_development_replay_v1\\detections.jsonl": "543331418417370512dd5a5c6a39caf6d9f1d172da80e1e9463951c4285b306b",
+    "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\outputs\\new_visit_live_cnn_gru_v1\\pair_01_jx\\detections.jsonl": "eee0e2c83d4707a7d1aa80308c5dc21963e2055bc41224ee1c2d5f65e40954ad",
+    "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\outputs\\new_visit_live_cnn_gru_v1\\pair_01_jy\\detections.jsonl": "d556139625ed9f689c36958e554e4a5da050f494ae6d5f2983e51f47e19d26ea",
+    "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\outputs\\new_visit_live_cnn_gru_v1\\pair_02_jx\\detections.jsonl": "807cfc98fed5ebaf3d7476f76df848d4f9ef815e8ec42b11377ecbd700478b20",
+    "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\outputs\\new_visit_live_cnn_gru_v1\\pair_02_jy\\detections.jsonl": "184468b0a48b87b9e62d156d99717f4ece6feb4d23f5097fa714dfd687c5a7c8",
+    "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\outputs\\new_visit_live_cnn_gru_v1\\pair_03_jx\\detections.jsonl": "533789e8b2851e6e289b33cf4a77374ead0951d3d1deefd8a0230be79a99f5dd",
+    "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\outputs\\new_visit_live_cnn_gru_v1\\pair_03_jy\\detections.jsonl": "5d2c2b0a1d1b54436689a15cf635274f261156f6bf2a6a39c53929a73fe7f058",
+    "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\outputs\\new_visit_live_cnn_gru_v1\\pair_04_jx\\detections.jsonl": "bba371640cd8977c380a56154d5a616f0add6adb5b8927bcdb3cd453b47dc700",
+    "C:\\Users\\zisty\\Documents\\JX\\deeplearning\\outputs\\new_visit_live_cnn_gru_v1\\pair_04_jy\\detections.jsonl": "05f3f2bd44c22ffa8bdc99f2bdd7fb6470b08746a8266d37e156b667e702f0ac"
+  },
+  "frozen": {
+    "live-demo/assets/best_custom_v2.pt": "fba790611f7059e0fe047efe73d37fe7e1f658c9e866c0d96aba47f1440e8e2f",
+    "live-demo/assets/cnn/1d_cnn_seed_17.pt": "2a0b1c0feec61da401bd7235f36459896b61120728d3e8ab444b911cdf341391",
+    "live-demo/assets/cnn/1d_cnn_seed_29.pt": "d23ff79a056ecc5fe01a4ed1d19f5213ac69e61391ad29d9dbe7fa5c5fd4a42e",
+    "live-demo/assets/cnn/1d_cnn_seed_43.pt": "3d981b9647f9daea3426f7dd4d5962f641828ef73d89f3c9965366ea5f8248ad",
+    "live-demo/assets/cnn/frozen_manifest.json": "a3ac8ba90d305bb1bef3732560b9b340724c3bb308abd06f27df4221854e35c4",
+    "live-demo/assets/combined/combined_seed_17.pt": "d1236b174549a565e925c4742ef1ab00862285c7bedb1e833dd20add602874ce",
+    "live-demo/assets/combined/combined_seed_29.pt": "9a5cfb23748dcc6e7ba08cb7f2413d17d1d22481c51ac92a3000a5772bcfa883",
+    "live-demo/assets/combined/combined_seed_43.pt": "d9eccf491e209be85bdcc98d800d18752dc12fa266d0afd8bbb5fb4a5202c67f",
+    "live-demo/assets/combined/frozen_manifest.json": "07ae187bb6f56d605ddccdd7503400b31a1dd8a9f3990687c4a5e2fd1df767b7",
+    "live-demo/assets/combined/sampling.py": "dd083b921326d19ea69b3ef6d803d569763a9b1daacd8353502f109018f28dc2",
+    "outputs/pose/models/frozen/v1-upper.pkl": "f494fd832bc6cad00f01a03257b0fe441125747cc9a9062b10f524b32a75d98d",
+    "outputs/pose/models/b2_final.pkl": "3af0f44d74385475f218d05c35402b4173f3843d3f7642dcd2319165e4f0feb5",
+    "outputs/pose/models/upper_final_lower.pkl": "337c4d1c5d1ea75fdd2e7528aac058982ddb948745c2809384e24c4c7a489923",
+    "data/pose/score_calibration_v1-upper.json": "31189dcf7393fdfd952a97a7ff2bc077454446b013629d167f557935f9cdc5f2",
+    "data/pose/frozen_models.json": "6db0019aca2c9ee7aa0afccd62958c2e3dcbc9b56dea761a73761e4124ebfc0b",
+    ".cache/models/yolo11m-pose.pt": "29b17eaf3a3117cbea906090dbedf9159f7c6a49db58ec8b99ed2dfde1cf6eb2"
+  }
+}

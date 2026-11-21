@@ -24,6 +24,8 @@ for p in sorted(args.logs):
  summary=dict(file=p.name,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),frames=len(frames),hashes_verified=len(h['sha256']),model=h['model'],room_recovery=h['room_recovery'],variants=[])
  for mode in [False,True]:
   s=engine.LiveSession(models,1280,h['model'],room_recovery=mode);differences=[]
+  # Preserve this historical diagnosis: room tracking alone, original classifier inputs.
+  s.recovery.room_score=None
   for i,r in enumerate(frames):
    ds=[Detection(d['label'],d['confidence'],tuple(d['xyxy'])) for d in r['accepted_detections']]
    got=s.update_detections(ds,r['seconds'])

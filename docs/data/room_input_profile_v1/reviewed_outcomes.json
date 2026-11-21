@@ -1,0 +1,312 @@
+{
+  "demo2": [
+    {
+      "shot": 1,
+      "log_basket_seconds": 38.7,
+      "screen_basket_seconds": 17.700000000000003,
+      "outcome": "missed",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball exits outside the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 2,
+      "log_basket_seconds": 44.6,
+      "screen_basket_seconds": 23.6,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 3,
+      "log_basket_seconds": 52.3,
+      "screen_basket_seconds": 31.299999999999997,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 4,
+      "log_basket_seconds": 66.6,
+      "screen_basket_seconds": 45.599999999999994,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 5,
+      "log_basket_seconds": 72.5,
+      "screen_basket_seconds": 51.5,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 6,
+      "log_basket_seconds": 81.3,
+      "screen_basket_seconds": 60.3,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 7,
+      "log_basket_seconds": 88.8,
+      "screen_basket_seconds": 67.8,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 8,
+      "log_basket_seconds": 95.5,
+      "screen_basket_seconds": 74.5,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 9,
+      "log_basket_seconds": 101.1,
+      "screen_basket_seconds": 80.1,
+      "outcome": "missed",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball exits outside the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 10,
+      "log_basket_seconds": 105.2,
+      "screen_basket_seconds": 84.2,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 11,
+      "log_basket_seconds": 114.6,
+      "screen_basket_seconds": 93.6,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 12,
+      "log_basket_seconds": 123.7,
+      "screen_basket_seconds": 102.7,
+      "outcome": "missed",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball exits outside the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 13,
+      "log_basket_seconds": 131.3,
+      "screen_basket_seconds": 110.30000000000001,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    }
+  ],
+  "demo3": [
+    {
+      "shot": 1,
+      "log_basket_seconds": 53.3,
+      "screen_basket_seconds": 4.899999999999999,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 2,
+      "log_basket_seconds": 62.733333333333334,
+      "screen_basket_seconds": 14.333333333333336,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 3,
+      "log_basket_seconds": 71.73333333333333,
+      "screen_basket_seconds": 23.333333333333336,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 4,
+      "log_basket_seconds": 78.63333333333334,
+      "screen_basket_seconds": 30.23333333333334,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 5,
+      "log_basket_seconds": 84.6,
+      "screen_basket_seconds": 36.199999999999996,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 6,
+      "log_basket_seconds": 92.5,
+      "screen_basket_seconds": 44.1,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 7,
+      "log_basket_seconds": 100.86666666666666,
+      "screen_basket_seconds": 52.46666666666666,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 8,
+      "log_basket_seconds": 108.3,
+      "screen_basket_seconds": 59.9,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 9,
+      "log_basket_seconds": 113.7,
+      "screen_basket_seconds": 65.30000000000001,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 10,
+      "log_basket_seconds": 122.56666666666666,
+      "screen_basket_seconds": 74.16666666666666,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 11,
+      "log_basket_seconds": 129.2,
+      "screen_basket_seconds": 80.79999999999998,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 12,
+      "log_basket_seconds": 141.66666666666666,
+      "screen_basket_seconds": 93.26666666666665,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 13,
+      "log_basket_seconds": 148.76666666666668,
+      "screen_basket_seconds": 100.36666666666667,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 14,
+      "log_basket_seconds": 154.06666666666666,
+      "screen_basket_seconds": 105.66666666666666,
+      "outcome": "missed",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball exits outside the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 15,
+      "log_basket_seconds": 159.6,
+      "screen_basket_seconds": 111.19999999999999,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 16,
+      "log_basket_seconds": 167.33333333333334,
+      "screen_basket_seconds": 118.93333333333334,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 17,
+      "log_basket_seconds": 174.76666666666668,
+      "screen_basket_seconds": 126.36666666666667,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 18,
+      "log_basket_seconds": 183.03333333333333,
+      "screen_basket_seconds": 134.63333333333333,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 19,
+      "log_basket_seconds": 189.53333333333333,
+      "screen_basket_seconds": 141.13333333333333,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 20,
+      "log_basket_seconds": 194.43333333333334,
+      "screen_basket_seconds": 146.03333333333333,
+      "outcome": "missed",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball exits outside the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    },
+    {
+      "shot": 21,
+      "log_basket_seconds": 200.36666666666667,
+      "screen_basket_seconds": 151.96666666666667,
+      "outcome": "made",
+      "review_status": "assistant_visual_review_provisional",
+      "evidence": "Dense basket interaction sequence: ball enters and exits the net",
+      "limitations": "Screen recording with overlays; not user-confirmed. Reused development footage, not an independent test."
+    }
+  ]
+}

@@ -26,6 +26,7 @@ def fixture():
     sampler=importlib.util.module_from_spec(spec);spec.loader.exec_module(sampler)
     return SimpleNamespace(config=json.loads((ROOT/'app/shooting/practice_camera_a.json').read_text()),
         sampler=sampler,manifest={'seconds_after':1.25},score=lambda *args:('made',32),
+        classifiers={name:SimpleNamespace(predict=lambda raw:[dict(predicted='made',made_score=.8)]) for name in ('cnn','gru')},
         detector=SimpleNamespace(predict=lambda image:[]))
 
 class DashboardLiveTests(unittest.TestCase):

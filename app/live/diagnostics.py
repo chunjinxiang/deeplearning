@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import uuid
+from courtvision.room_inputs import PROFILE as ROOM_INPUT_PROFILE
 
 
 def serial(value):
@@ -26,13 +27,15 @@ class LiveDiagnostics:
             assets = Path(root) / 'live-demo/assets'
             paths = [assets/'best_custom_v2.pt', assets/'combined/sampling.py',
                      Path(root)/'live-demo/engine.py', Path(root)/'courtvision/live_recovery.py',
-                     Path(root)/'courtvision/room_tracking.py', Path(root)/'courtvision/core.py', Path(root)/'courtvision/practice_candidate.py']
+                     Path(root)/'courtvision/room_tracking.py', Path(root)/'courtvision/room_inputs.py',
+                     Path(root)/'courtvision/core.py', Path(root)/'courtvision/practice_candidate.py']
             for part in ('combined', 'cnn'):
                 paths += list((assets/part).glob('*.pt')) + list((assets/part).glob('*.json'))
             hashes = {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                       for p in paths if p.is_file()}
             self.write(dict(kind='start', schema=1, model=model, device=device, config=config,
                             sha256=hashes, time_grid_fps=30, room_recovery=room_recovery,
+                            room_input_profile=ROOM_INPUT_PROFILE if room_recovery else None,
                             note='Detector outputs, not raw video. No image, audio, name or session token stored.'))
             print('Live diagnostic log: ' + str(self.path), flush=True)
         except Exception as error:

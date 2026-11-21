@@ -46,6 +46,8 @@ test('shot history replaces recovered event and displays missing-ending reason',
   assert.equal(body.children[0].children[3].textContent,'Ending not recorded');
   renderShotList(body,{events:[{...row,predicted:'unknown',reason:'insufficient_ending_context'}]},document);
   assert.equal(body.children[0].children[3].textContent,'Ending context unavailable');
+  renderShotList(body,{events:[{...row,predicted:'unknown',reason:'basket_interaction_not_observed'}]},document);
+  assert.equal(body.children[0].children[3].textContent,'Ball lost at basket');
   renderShotList(body,{events:[]},document);assert.equal(body.children.length,0);
 });
 

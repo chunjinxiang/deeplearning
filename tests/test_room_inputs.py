@@ -1,0 +1,76 @@
+"""Room recovery must not invent basket evidence or affect court inputs."""
+import unittest
+from unittest.mock import Mock, patch
+import numpy as np
+from test_dashboard_live import fixture, LiveSession
+from courtvision.room_inputs import prepare_room_input, score_room_input, PROFILE
+
+
+class RoomInputTests(unittest.TestCase):
+    def setUp(self):
+        self.models=fixture();self.start=0;self.end=90;self.anchor=40
+        self.hoop=(100,100,140,125)
+        self.xy=np.array([[120,100+(t-40)*3] for t in range(91)],float)
+
+    def prepare(self,xy=None,points=()):
+        return prepare_room_input(self.models.sampler,self.xy if xy is None else xy,
+                                  0,90,self.hoop,40,points)
+
+    def test_recovery_fills_real_gaps_without_overwriting_measurements(self):
+        xy=self.xy.copy();xy[42:45]=np.nan;before=xy.copy()
+        points=[(t,*self.xy[t]) for t in range(30,50)]
+        points.append((46,130,140))  # Conflicting observation must not replace primary.
+        raw,info=self.prepare(xy,points)
+        self.assertEqual(info['recovered_ticks'],[42,43,44])
+        np.testing.assert_equal(xy,before)
+        j=info['sampled_ticks'].index(46)
+        self.assertEqual(raw[j,0],0.)
+
+    def test_unrelated_track_cannot_fill_a_missing_basket_interaction(self):
+        xy=self.xy.copy();xy[41:51]=np.nan
+        points=[(t,150,50) for t in range(30,51)]
+        _,info=self.prepare(xy,points)
+        self.assertEqual(info['recovered_ticks'],[])
+        self.assertEqual(info['post_contact_observations'],0)
+
+    def test_floor_reappearance_does_not_become_a_miss(self):
+        xy=self.xy.copy();xy[41:55]=np.nan
+        model=Mock();self.models.classifiers={'cnn':model}
+        result=score_room_input(self.models,xy,0,90,self.hoop,40,(),'cnn')
+        self.assertEqual(result['predictions']['cnn']['predicted'],'unknown')
+        self.assertEqual(result['predictions']['cnn']['reason'],'basket_interaction_not_observed')
+        model.predict.assert_not_called()
+
+    def test_nearest_tick_does_not_interpolate_across_a_long_gap(self):
+        xy=self.xy.copy();xy[39:47]=np.nan
+        raw,info=self.prepare(xy)
+        for j,t in enumerate(info['sampled_ticks']):
+            if 39<=t<47:self.assertEqual(raw[j,4],0.)
+        self.assertEqual(info['observed'],len(set(t for t,v in zip(info['sampled_ticks'],raw[:,4]) if v)))
+
+    def test_unknown_empty_input_and_invalid_anchor(self):
+        result=score_room_input(self.models,np.full_like(self.xy,np.nan),0,90,self.hoop,-1,(),'gru')
+        self.assertEqual(result['predictions']['gru']['predicted'],'unknown')
+
+    def test_selected_model_receives_room_inputs(self):
+        for name in ['cnn','gru']:
+            selected=Mock();selected.predict.return_value=[dict(predicted='missed',made_score=.2)]
+            other=Mock();self.models.classifiers={name:selected,('gru' if name=='cnn' else 'cnn'):other}
+            result=score_room_input(self.models,self.xy,0,90,self.hoop,40,(),name)
+            selected.predict.assert_called_once();other.predict.assert_not_called()
+            self.assertEqual(selected.predict.call_args.args[0].shape,(1,32,6))
+            self.assertEqual(result['predictions'][name]['predicted'],'missed')
+            self.assertEqual(result['room_input']['profile'],PROFILE)
+
+    def test_court_session_never_calls_room_scorer(self):
+        with patch('engine.score_room_input',side_effect=AssertionError('Room scorer in court mode')):
+            session=LiveSession(self.models,1280,'cnn')
+            recovery=session.recovery;recovery.last_tick=90
+            recovery.primary.history.extend((t,*xy) for t,xy in enumerate(self.xy))
+            recovery.primary.pending.append((0,90,self.hoop))
+            final=session.finish()
+            self.assertEqual(final['counts']['made'],1)
+            self.assertNotIn('room_input_profile',final)
+            self.assertNotIn('room_input',final['events'][0])
+
+if __name__=='__main__':unittest.main()

@@ -62,7 +62,7 @@ def main():
         for p in payload(asset_source=args.asset_source)}
     # Portable inference helpers must follow current source, never an old bundle.
     # This copies runtime code only; no weights, normalisation or sampler changes.
-    for name in ('live_recovery.py', 'room_tracking.py', 'trajectory_classifier.py', 'trajectory_cnn.py'):
+    for name in ('live_recovery.py', 'room_tracking.py', 'room_inputs.py', 'trajectory_classifier.py', 'trajectory_cnn.py'):
         entries['live-demo/assets/courtvision/' + name] = (ROOT / 'courtvision' / name).read_bytes()
     for name, expected in frozen.items():
         if name not in entries or hashlib.sha256(entries[name]).hexdigest() != expected:

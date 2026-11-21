@@ -47,11 +47,13 @@ class RoomApiTests(DashboardLiveTests):
         token=self.client.post('/api/live/start',json=dict(room_recovery=True,regions_enabled=True)).json()['token']
         view=self.frame(token).json()
         self.assertTrue(view['room_recovery']);self.assertTrue(view['regions']['pending'])
+        self.assertEqual(view['room_input_profile'],'miniature_half_time_v1')
         self.assertTrue(self.service.session.recovery.secondary.room_recovery)
         self.assertFalse(self.service.session.recovery.primary.room_recovery)
         self.assertEqual(self.stop(token).json()['events'],[])
         token=self.start()
         self.assertNotIn('room_recovery',self.frame(token).json())
+        self.assertNotIn('room_input_profile',self.frame(token).json())
         self.assertFalse(self.service.session.recovery.room_recovery)
 
     def test_empty_room_stop_uses_selected_mode(self):

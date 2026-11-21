@@ -21,6 +21,8 @@ def remember(path):
  inputs[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
 def make_session(engine,models,width,variant):
  s=engine.LiveSession(models,width,'gru',room_recovery=variant=='combined')
+ # Reproduce the original tracking-only experiment, not later room input profiles.
+ s.recovery.room_score=None
  # Ablations isolate the two independently tested mechanisms.
  s.recovery.room_recovery=variant in ('guard_only','combined')
  s.recovery.secondary.room_recovery=variant in ('narrow_speed','combined')

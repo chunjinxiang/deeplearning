@@ -14,6 +14,7 @@ from courtvision.core import YOLODetector
 from courtvision.live_recovery import RecoverySession
 from courtvision.trajectory_classifier import FrozenTrajectoryScorer
 from courtvision.trajectory_cnn import FrozenTrajectoryCNNScorer
+from courtvision.room_inputs import PROFILE as ROOM_INPUT_PROFILE, score_room_input
 
 MODEL_LABELS = {"gru": "Combined GRU", "cnn": "Trajectory 1D CNN"}
 
@@ -67,7 +68,7 @@ class LiveSession:
 
     Counters are derived from accepted events, never incremented independently.
     A later primary proposal can replace a secondary proposal without double counting.
-    The classifier, original sampler and quality gate are unchanged.
+    Court inputs are unchanged; opt-in room mode uses the documented input profile.
     """
     def __init__(self, models, width, model_name="gru", room_recovery=False):
         if model_name not in MODEL_LABELS:
@@ -77,7 +78,8 @@ class LiveSession:
         self.recovery = RecoverySession(
             models.config, width, self._score, models.sampler,
             seconds_after=models.manifest["seconds_after"],
-            lifecycle=True, secondary=True, wide=False, guard=True, room_recovery=room_recovery)
+            lifecycle=True, secondary=True, wide=False, guard=True, room_recovery=room_recovery,
+            room_score=self._room_score if room_recovery else None)
         self.last_view = None
         self.boxes = []
         self.revision = 0
@@ -95,6 +97,10 @@ class LiveSession:
             "reason": "neural_model" if known else "insufficient_track",
             "observed": int(observed)}}}
 
+    def _room_score(self, xy, start, end, hoop, anchor, recovery_points):
+        return score_room_input(self.models, xy, start, end, hoop, anchor,
+                                recovery_points, self.model_name)
+
     def snapshot(self):
         r = self.recovery
         events = []
@@ -105,6 +111,8 @@ class LiveSession:
                 end_seconds=event["end_tick"]/FPS, source=event["source"],
                 terminal=event["terminal"], ending_complete=event["ending_complete"],
                 **prediction))
+            if "room_input" in event:
+                events[-1]["room_input"] = event["room_input"]
         signature = json.dumps(events, sort_keys=True)
         if signature != self._event_signature:
             self.revision += 1
@@ -123,6 +131,7 @@ class LiveSession:
             last = events[-1]
             reason = {"incomplete_recording_end": "ending not recorded",
                       "insufficient_track": "insufficient track",
+                      "basket_interaction_not_observed": "ball lost at basket",
                       "insufficient_ending_context": "ending context unavailable"}.get(last["reason"])
             label = last["predicted"] + (f" ({reason})" if reason else "")
             result = f"Shot {len(events)} · {label} · {last['observed']}/32 observed"
@@ -133,7 +142,8 @@ class LiveSession:
             trail=[list(p) for p in r.primary.history if p[0] >= r.last_tick-30],
             recovery_trail=[list(p) for p in r.secondary.history if p[0] >= r.last_tick-30])
         if r.room_recovery:
-            self.last_view.update(room_recovery=True, rejected_proposals=len(r.rejected))
+            self.last_view.update(room_recovery=True, room_input_profile=ROOM_INPUT_PROFILE,
+                                  rejected_proposals=len(r.rejected))
         return self.last_view
 
     def update_detections(self, detections, seconds):

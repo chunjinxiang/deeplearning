@@ -94,9 +94,10 @@ class RecoverySession:
     proposals finish first; this latency is reported explicitly.
     """
     def __init__(self,config,width,score,sampler,seconds_after=1.25,
-                 lifecycle=True,secondary=False,wide=False,guard=False,room_recovery=False):
+                 lifecycle=True,secondary=False,wide=False,guard=False,room_recovery=False,room_score=None):
         if type(room_recovery) is not bool:raise ValueError('Invalid room recovery option.')
         self.room_recovery=room_recovery;self.rejected=[]
+        self.room_score=room_score if room_recovery else None
         self.primary=ProposalStream(config,width)
         self.secondary=ProposalStream(config,width,True,wide,room_recovery) if secondary else None
         self.score=score;self.sampler=sampler;self.seconds_after=seconds_after
@@ -106,7 +107,11 @@ class RecoverySession:
     def _candidate(self,stream,a,b,hoop,terminal=False,requested_end=None):
         xy,positions=stream.extract(a,b,hoop)
         frames,anchor,_=self.sampler.sample_basket_window(xy,a,b,hoop,30,.75,self.seconds_after)
-        details=self.score(xy,a,b,hoop)
+        if self.room_score is None:
+            details=self.score(xy,a,b,hoop)
+        else:
+            points=self.secondary.history if self.secondary is not None else ()
+            details=self.room_score(xy,a,b,hoop,anchor,points)
         self.counter+=1
         enough_tail=anchor>=0 and b-anchor>=round(self.seconds_after*30)
         if not enough_tail:
