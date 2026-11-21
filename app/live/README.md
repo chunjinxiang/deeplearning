@@ -277,6 +277,13 @@ The comparison and caveats are in the integration evaluation notebook.
 The start options accept `room_recovery: true` only together with
 `regions_enabled: true`. Default is false. The UI enables the required region
 setup automatically and locks both choices during a session. Room recovery
+is now controlled above the video, alongside a server-confirmed active-mode
+banner. The region control cannot silently uncheck room recovery. `/start`
+returns `room_recovery` and `room_input_profile`; the shared browser transport
+compares the requested boolean with the acknowledged value before allowing
+frames. A mismatch or absent acknowledgement closes the session without sending
+frames. Dashboard HTML/static assets use `Cache-Control: no-store`.
+Room recovery
 changes secondary ball association, proposal acceptance and the opt-in
 input profiles. GRU retains `miniature_half_time_v1`. The original proposal anchor is retained.
 The profile uses 0.375 s before / 0.625 s after the anchor on the 30 Hz time grid,

@@ -33,6 +33,20 @@ class RegionTests(unittest.TestCase):
         with self.assertRaises(ValueError):r.configure(base)
 
 class RegionApiTests(DashboardLiveTests):
+    def test_start_acknowledges_mode_and_profile_before_camera_frames(self):
+        for model in ['cnn','gru']:
+            for room in [True,False]:
+                response=self.client.post('/api/live/start',headers={'X-Model':model},
+                    json={'room_recovery':room,'regions_enabled':room})
+                self.assertEqual(response.status_code,200,response.text)
+                start=response.json();self.assertIs(start['room_recovery'],room)
+                expected=('miniature_observation_window_v2' if model=='cnn' else 'miniature_half_time_v1') if room else None
+                self.assertEqual(start['room_input_profile'],expected)
+                first=self.frame(start['token']).json()
+                self.assertEqual(bool(first.get('room_recovery')),room)
+                self.stop(start['token'])
+        for path in ['/', '/static/live-regions.js']:
+            self.assertEqual(self.client.get(path).headers['cache-control'],'no-store')
     def test_setup_never_enters_tracker_or_detector(self):
         calls=[];self.models.detector.predict=lambda im:calls.append(1) or []
         response=self.client.post('/api/live/start',json={'regions_enabled':True});token=response.json()['token']

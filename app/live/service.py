@@ -11,6 +11,7 @@ from .pose import FrozenPoseDetector, SelectedPersonPreview
 from .court import LiveCourt
 from .regions import ShootingRegions
 from .diagnostics import LiveDiagnostics
+from courtvision.room_inputs import profile_for_model
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL_LABELS = {'gru':'Combined GRU', 'cnn':'Trajectory 1D CNN'}
@@ -130,7 +131,9 @@ class DashboardLiveService:
                 self.diagnostics = LiveDiagnostics(ROOT/'outputs/live_diagnostics', ROOT,
                     model_name, self.device, self.models.config, room_recovery=self.room_recovery)
             self.closed = False
-            return dict(token=self.token,device=self.device,model=model_name,model_label=MODEL_LABELS[model_name],pose=self.pose.snapshot(),feedback=self.feedback.snapshot([]),court=self.court.snapshot([],[]),regions=self.regions.snapshot())
+            return dict(token=self.token,device=self.device,model=model_name,model_label=MODEL_LABELS[model_name],
+                        room_recovery=self.room_recovery,room_input_profile=profile_for_model(model_name) if self.room_recovery else None,
+                        pose=self.pose.snapshot(),feedback=self.feedback.snapshot([]),court=self.court.snapshot([],[]),regions=self.regions.snapshot())
 
     def _new_session(self, width):
         options={'room_recovery':True} if self.room_recovery else {}

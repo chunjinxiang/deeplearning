@@ -92,6 +92,9 @@
 <div class="analysis-grid live-grid">
 <section class="panel live-video-panel" aria-label="Live basketball feed">
 <div class="panel-heading"><div><p class="eyebrow">CAMERA TO PREDICTION</p><h2>Live shooting</h2></div><span id="live-source-kind" class="tag">Ready for camera or sample</span></div>
+<label><input type="checkbox" id="live-room-recovery"> Room / miniature hoop recovery next session</label>
+<p id="live-room-mode" class="notice" role="status">Next session: Room recovery OFF · standard court inputs</p>
+<p class="small">For a miniature hoop, enable room recovery before Start. Basket and shooting-area selection are included. Check for “Active session: Room recovery ON” after starting.</p>
 <canvas id="live-screen" width="1280" height="720" aria-label="Live basketball video with detections and ball trajectories"></canvas>
 <p id="live-status" class="notice" role="status">Choose a model, then try the sample or connect your camera.</p>
 <div class="controls live-controls"><button id="live-connect">Find cameras</button><label for="live-camera">Camera<select id="live-camera" aria-label="Live camera"><option value="">Choose camera</option></select></label><button id="live-start" class="primary">Start camera</button><label for="live-sample-rate">Sample speed<select id="live-sample-rate"><option value="1">1× real time</option><option value="0.5">0.5× inspect pose</option></select></label><button id="live-sample">Play practice sample</button><button id="live-stop" disabled>Stop</button></div>
@@ -99,8 +102,7 @@
 <hr><div class="live-regions-settings">
 <p class="eyebrow">BASKET &amp; SHOOTING AREA</p>
 <label><input type="checkbox" id="live-regions-enabled"> Select active basket and shooting area next session</label>
-<label><input type="checkbox" id="live-room-recovery"> Room / miniature hoop recovery next session</label>
-<p class="muted">Room recovery uses a shorter shot window and checked track recovery. Choose Trajectory 1D CNN for the miniature setup; it performed better in our two room replays. A lost ball at the basket returns unknown. Leave this option off for normal court footage. Rehearse the actual camera setup before presenting.</p>
+<p class="muted">Room recovery is selected above the video and includes these regions. Choose Trajectory 1D CNN for the miniature setup. Sparse inputs and delayed net exits use checked recovery; missing evidence can remain unknown. Leave room recovery off for normal court footage.</p>
 <p class="small">Recommended for the room demo. Position the camera before Start. The feed pauses for two rectangles; shooting begins only after confirmation. Include the entire ball path. False objects inside the area can still be detected.</p>
 <p class="notice" id="live-regions-status" aria-live="polite">Using the full camera image.</p>
 <div id="live-regions-editor" hidden>

@@ -2,16 +2,22 @@
 (function(root) {
   function createSessionTransport(post) {
     let token = null, opening = null, pending = null, closing = null;
-    let closed = false, finalView = null;
+    let closed = false, finalView = null, startVerified = false;
     return {
       begin(model = "gru", options = {}) {
         if (opening || token || closing) throw Error('Session already started');
         if (!['gru', 'cnn'].includes(model)) throw Error('Unknown model');
-        opening = post('/start', {headers:{'X-Model':model,...(options.pose ? {'X-Pose':'on'} : {}),...(options.form ? {'Content-Type':'application/json'} : {})},...(options.form ? {body:JSON.stringify(options.form)} : {})}).then(data => { token = data.token; return data; });
+        const requestedRoom=options.form?.room_recovery;
+        opening = post('/start', {headers:{'X-Model':model,...(options.pose ? {'X-Pose':'on'} : {}),...(options.form ? {'Content-Type':'application/json'} : {})},...(options.form ? {body:JSON.stringify(options.form)} : {})}).then(data => {
+          token = data.token;
+          if(typeof requestedRoom==='boolean' && data.room_recovery!==requestedRoom)
+            throw Error('The server did not confirm the selected room mode. No frames were sent. Restart the updated app and reload this page.');
+          startVerified=true;return data;
+        });
         return opening;
       },
       frame(time, blob) {
-        if (!token || closed || closing) throw Error('Session is finishing');
+        if (!token || !startVerified || closed || closing) throw Error('Session is finishing or its mode is unconfirmed');
         if (pending) throw Error('A camera frame is already in flight');
         const request = post('/frame', {headers:{'X-Session':token,'X-Time':String(time)},
           body:blob, signal:AbortSignal.timeout(30000)});

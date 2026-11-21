@@ -165,6 +165,12 @@ accuracy. Complete those checks before relying on the live demonstration in clas
 
 For the miniature hoop, enable **Room / miniature hoop recovery next session**
 before pressing Start. This also enables basket and shooting-area selection.
+The room checkbox is above the video. After Start, verify the banner says
+**Active session: Room recovery ON · miniature setup** before shooting. This is
+the server-confirmed mode; a checked box or "Next session" label alone is not
+confirmation. The app now stops before sending frames if the server does not
+acknowledge the requested mode. Turning required area selection off can no longer
+silently clear room recovery. Turn room recovery off explicitly for court mode.
 Select the actual rim/net and the whole ball flight, including the ending below
 the hoop. Keep court mapping off in a room. Choose **Trajectory 1D CNN** for this
 miniature setup; it performed better than GRU in the three reviewed room recordings.

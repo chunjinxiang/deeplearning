@@ -28,6 +28,12 @@ def create_app(review=None, media=None, live_service=None, device='auto', upload
             await run_in_threadpool(api.state.upload_jobs.shutdown)
         await run_in_threadpool(service.shutdown)
     api = FastAPI(title='CourtVision shooting dashboard', docs_url=None, redoc_url=None, lifespan=lifespan)
+    @api.middleware('http')
+    async def current_dashboard_assets(request, call_next):
+        response = await call_next(request)
+        if request.url.path == '/' or request.url.path.startswith('/static/'):
+            response.headers['Cache-Control'] = 'no-store'
+        return response
     install_live_routes(api, service)
     from app.uploads.routes import install_upload_routes
     install_upload_routes(api, device, upload_store, upload_jobs)

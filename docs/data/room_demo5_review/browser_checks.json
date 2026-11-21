@@ -1,0 +1,6 @@
+{
+  "command": "node --test tests/test_live_regions.js tests/test_live_session.js tests/test_dashboard_live.js",
+  "tests": 18,
+  "passed": 18,
+  "failed": 0
+}

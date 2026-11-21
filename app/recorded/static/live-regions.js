@@ -6,8 +6,20 @@
   if(typeof document==='undefined')return;
   const el=id=>document.getElementById('live-regions-'+id),source=document.getElementById('live-screen');
   const room=document.getElementById('live-room-recovery');
-  room.onchange=()=>{if(room.checked)el('enabled').checked=true;};
-  el('enabled').onchange=()=>{if(!el('enabled').checked)room.checked=false;};
+  const mode=document.getElementById('live-room-mode');
+  let active=false,confirmedRoom=null;
+  function showMode(){
+    const enabled=confirmedRoom===null?room.checked:confirmedRoom;
+    const prefix=confirmedRoom===null?(active?'Requested':'Next session'):(active?'Active session':'Last session');
+    mode.textContent=`${prefix}: Room recovery ${enabled?'ON · miniature setup':'OFF · standard court inputs'}${active&&confirmedRoom===null?' · waiting for server confirmation':''}`;
+  }
+  room.onchange=()=>{if(room.checked)el('enabled').checked=true;confirmedRoom=null;showMode();};
+  el('enabled').onchange=()=>{
+    if(room.checked&&!el('enabled').checked){
+      el('enabled').checked=true;
+      mode.textContent='Room recovery stays ON. Basket selection is required; turn room recovery off first to disable it.';
+    }
+  };
   const canvas=el('canvas'),ctx=canvas.getContext('2d'),base=document.createElement('canvas');
   let view=null,opening=false,editing=false,first=null,boxes={},stage='basket',sending=false;
   function outline(context,box,color,label){if(!box)return;context.save();context.strokeStyle=context.fillStyle=color;context.lineWidth=3;context.setLineDash([8,5]);context.strokeRect(box[0],box[1],box[2]-box[0],box[3]-box[1]);context.font='bold 16px system-ui';context.fillText(label,box[0]+5,Math.max(18,box[1]-5));context.restore();}
@@ -48,16 +60,18 @@
       boxes={};first=null;stage='basket';editing=true;el('editor').hidden=false;syncInputs();render();el('editor').scrollIntoView({block:'center'});
     }catch(error){el('status').textContent=error.message;}finally{opening=false;}
   }
-  function update(value,closed){
+  function update(value,closed,session){
+    if(session){confirmedRoom=!!session.room_recovery;if(closed)active=false;showMode();}
     if(value)view=value;if(!view)return;
     el('status').textContent=view.status+(view.enabled&&!view.pending?' Last frame filtered: '+Object.entries(view.rejected||{}).map(([k,v])=>v+' '+k).join(', ')+'.':'');
     if(closed){editing=false;el('editor').hidden=true;}
     else if(view.pending&&view.frame_id>0&&!opening&&!editing)void begin();
   }
   root.CourtVisionLiveRegions={update,
-    options(){return {regions_enabled:el('enabled').checked,room_recovery:room.checked};},
-    busy(active){el('enabled').disabled=room.disabled=active;},
-    reset(data){view=data.regions;opening=editing=sending=false;boxes={};first=null;el('editor').hidden=true;update(view,false);},
+    options(){if(room.checked)el('enabled').checked=true;return {regions_enabled:el('enabled').checked,room_recovery:room.checked};},
+    busy(value){if(value&&!active)confirmedRoom=null;active=value;el('enabled').disabled=room.disabled=active;showMode();},
+    reset(data){confirmedRoom=data.room_recovery;showMode();view=data.regions;opening=editing=sending=false;boxes={};first=null;el('editor').hidden=true;update(view,false);},
     draw(context,data){if(data?.enabled&&!data.pending){outline(context,data.shooting,'#61d5ed','SHOOTING AREA');outline(context,data.basket,'#ffad52','ACTIVE BASKET');}}
   };
+  showMode();
 })(globalThis);

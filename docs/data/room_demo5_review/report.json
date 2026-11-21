@@ -1,0 +1,277 @@
+{
+  "log_file": "20261121T084525Z-b4225e20.jsonl",
+  "log_sha256": "11c298ee33116892be2b2f5a07cbc5fc220367bc82caae0c69c95396db63e1c9",
+  "video_file": "demo5(startingclassifiedwrongly).mov",
+  "video_sha256": "de41d4149b39cc43bdd42248bbc9bd811810b382d246feb84c13adc5010784ed",
+  "logged_room_recovery": false,
+  "logged_room_input_profile": null,
+  "matched_package_commit": "bfc7e50",
+  "hashes_verified": 16,
+  "exact_replayed_frame_views": 4398,
+  "exact_final_view": true,
+  "alignment": {
+    "log_minus_screen_seconds": 34.9,
+    "uncertainty_seconds": 0.5,
+    "camera_crop_xywh": [
+      368,
+      780,
+      2168,
+      1220
+    ]
+  },
+  "prediction_counts": {
+    "off": {
+      "made": 8,
+      "missed": 12,
+      "unknown": 1
+    },
+    "on": {
+      "made": 13,
+      "missed": 7,
+      "unknown": 0
+    }
+  },
+  "rows": [
+    {
+      "logged_display_shot": 1,
+      "anchor_log_seconds": 42.06666666666667,
+      "approximate_screen_seconds": 7.167,
+      "room_off": "made",
+      "room_on_display_shot": 1,
+      "room_on": "missed",
+      "on_made_score": 0.44104084372520447,
+      "on_observed": 23,
+      "provisional_visual_outcome": null
+    },
+    {
+      "logged_display_shot": 2,
+      "anchor_log_seconds": 45.36666666666667,
+      "approximate_screen_seconds": 10.467,
+      "room_off": "unknown",
+      "room_on_display_shot": null,
+      "room_on": "not proposed",
+      "on_made_score": null,
+      "on_observed": null,
+      "provisional_visual_outcome": null
+    },
+    {
+      "logged_display_shot": 3,
+      "anchor_log_seconds": 51.63333333333333,
+      "approximate_screen_seconds": 16.733,
+      "room_off": "missed",
+      "room_on_display_shot": 2,
+      "room_on": "missed",
+      "on_made_score": 0.4673529863357544,
+      "on_observed": 26,
+      "provisional_visual_outcome": "made"
+    },
+    {
+      "logged_display_shot": 4,
+      "anchor_log_seconds": 57.43333333333333,
+      "approximate_screen_seconds": 22.533,
+      "room_off": "missed",
+      "room_on_display_shot": 3,
+      "room_on": "made",
+      "on_made_score": 0.6436328291893005,
+      "on_observed": 26,
+      "provisional_visual_outcome": "made"
+    },
+    {
+      "logged_display_shot": 5,
+      "anchor_log_seconds": 64.9,
+      "approximate_screen_seconds": 30.0,
+      "room_off": "made",
+      "room_on_display_shot": 4,
+      "room_on": "made",
+      "on_made_score": 0.8325371742248535,
+      "on_observed": 26,
+      "provisional_visual_outcome": null
+    },
+    {
+      "logged_display_shot": 6,
+      "anchor_log_seconds": 71.03333333333333,
+      "approximate_screen_seconds": 36.133,
+      "room_off": "missed",
+      "room_on_display_shot": 5,
+      "room_on": "made",
+      "on_made_score": 0.5263161659240723,
+      "on_observed": 28,
+      "provisional_visual_outcome": null
+    },
+    {
+      "logged_display_shot": 7,
+      "anchor_log_seconds": 76.6,
+      "approximate_screen_seconds": 41.7,
+      "room_off": "made",
+      "room_on_display_shot": 6,
+      "room_on": "made",
+      "on_made_score": 0.6304052472114563,
+      "on_observed": 25,
+      "provisional_visual_outcome": null
+    },
+    {
+      "logged_display_shot": 8,
+      "anchor_log_seconds": 81.7,
+      "approximate_screen_seconds": 46.8,
+      "room_off": "missed",
+      "room_on_display_shot": 7,
+      "room_on": "missed",
+      "on_made_score": 0.46387234330177307,
+      "on_observed": 23,
+      "provisional_visual_outcome": null
+    },
+    {
+      "logged_display_shot": 9,
+      "anchor_log_seconds": 86.83333333333333,
+      "approximate_screen_seconds": 51.933,
+      "room_off": "made",
+      "room_on_display_shot": 8,
+      "room_on": "made",
+      "on_made_score": 0.8651143908500671,
+      "on_observed": 23,
+      "provisional_visual_outcome": null
+    },
+    {
+      "logged_display_shot": 10,
+      "anchor_log_seconds": 94.0,
+      "approximate_screen_seconds": 59.1,
+      "room_off": "missed",
+      "room_on_display_shot": 9,
+      "room_on": "missed",
+      "on_made_score": 0.46713948249816895,
+      "on_observed": 23,
+      "provisional_visual_outcome": null
+    },
+    {
+      "logged_display_shot": 11,
+      "anchor_log_seconds": 99.16666666666667,
+      "approximate_screen_seconds": 64.267,
+      "room_off": "missed",
+      "room_on_display_shot": 10,
+      "room_on": "made",
+      "on_made_score": 0.8372169137001038,
+      "on_observed": 28,
+      "provisional_visual_outcome": null
+    },
+    {
+      "logged_display_shot": 12,
+      "anchor_log_seconds": 104.4,
+      "approximate_screen_seconds": 69.5,
+      "room_off": "missed",
+      "room_on_display_shot": 11,
+      "room_on": "made",
+      "on_made_score": 0.7260894775390625,
+      "on_observed": 26,
+      "provisional_visual_outcome": null
+    },
+    {
+      "logged_display_shot": 13,
+      "anchor_log_seconds": 110.26666666666667,
+      "approximate_screen_seconds": 75.367,
+      "room_off": "made",
+      "room_on_display_shot": 12,
+      "room_on": "made",
+      "on_made_score": 0.8562249541282654,
+      "on_observed": 30,
+      "provisional_visual_outcome": null
+    },
+    {
+      "logged_display_shot": 14,
+      "anchor_log_seconds": 117.03333333333333,
+      "approximate_screen_seconds": 82.133,
+      "room_off": "missed",
+      "room_on_display_shot": 13,
+      "room_on": "missed",
+      "on_made_score": 0.4163151681423187,
+      "on_observed": 25,
+      "provisional_visual_outcome": null
+    },
+    {
+      "logged_display_shot": 15,
+      "anchor_log_seconds": 124.26666666666667,
+      "approximate_screen_seconds": 89.367,
+      "room_off": "missed",
+      "room_on_display_shot": 14,
+      "room_on": "made",
+      "on_made_score": 0.7976087927818298,
+      "on_observed": 27,
+      "provisional_visual_outcome": null
+    },
+    {
+      "logged_display_shot": 16,
+      "anchor_log_seconds": 130.43333333333334,
+      "approximate_screen_seconds": 95.533,
+      "room_off": "made",
+      "room_on_display_shot": 15,
+      "room_on": "made",
+      "on_made_score": 0.6909759640693665,
+      "on_observed": 27,
+      "provisional_visual_outcome": null
+    },
+    {
+      "logged_display_shot": 17,
+      "anchor_log_seconds": 136.23333333333332,
+      "approximate_screen_seconds": 101.333,
+      "room_off": "missed",
+      "room_on_display_shot": 16,
+      "room_on": "missed",
+      "on_made_score": 0.43661388754844666,
+      "on_observed": 18,
+      "provisional_visual_outcome": null
+    },
+    {
+      "logged_display_shot": 18,
+      "anchor_log_seconds": 141.5,
+      "approximate_screen_seconds": 106.6,
+      "room_off": "made",
+      "room_on_display_shot": 17,
+      "room_on": "made",
+      "on_made_score": 0.8009953498840332,
+      "on_observed": 20,
+      "provisional_visual_outcome": null
+    },
+    {
+      "logged_display_shot": 19,
+      "anchor_log_seconds": 147.06666666666666,
+      "approximate_screen_seconds": 112.167,
+      "room_off": "made",
+      "room_on_display_shot": 18,
+      "room_on": "made",
+      "on_made_score": 0.8724339604377747,
+      "on_observed": 23,
+      "provisional_visual_outcome": null
+    },
+    {
+      "logged_display_shot": 20,
+      "anchor_log_seconds": 152.26666666666668,
+      "approximate_screen_seconds": 117.367,
+      "room_off": "missed",
+      "room_on_display_shot": 19,
+      "room_on": "missed",
+      "on_made_score": 0.1166817918419838,
+      "on_observed": 25,
+      "provisional_visual_outcome": null
+    },
+    {
+      "logged_display_shot": 21,
+      "anchor_log_seconds": 156.93333333333334,
+      "approximate_screen_seconds": 122.033,
+      "room_off": "missed",
+      "room_on_display_shot": 20,
+      "room_on": "made",
+      "on_made_score": 0.6229875683784485,
+      "on_observed": 19,
+      "provisional_visual_outcome": null
+    }
+  ],
+  "limitations": [
+    "Only logged shots 3 and 4 visually labelled here, provisionally made; prediction totals are not accuracy.",
+    "Recording starts after setup; the exact checkbox click sequence is unknown.",
+    "Unchanged room profile replay; no training, threshold or trajectory changes based on demo5."
+  ],
+  "ui_findings": [
+    "Turning region selection off silently cleared room recovery in the previous UI; turning regions on again did not restore it.",
+    "A checked room box is now preserved; required regions remain enabled.",
+    "Start response acknowledges room mode, the client rejects a mismatch before frames, and the video panel shows server-confirmed mode."
+  ]
+}
