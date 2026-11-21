@@ -1,0 +1,133 @@
+{
+  "per_seed": [
+    1122,
+    1122,
+    1122
+  ],
+  "total": 3366,
+  "layers": [
+    {
+      "layer": "features.0.weight",
+      "shape": [
+        16,
+        6,
+        3
+      ],
+      "parameters": 288
+    },
+    {
+      "layer": "features.0.bias",
+      "shape": [
+        16
+      ],
+      "parameters": 16
+    },
+    {
+      "layer": "features.3.weight",
+      "shape": [
+        16,
+        16,
+        3
+      ],
+      "parameters": 768
+    },
+    {
+      "layer": "features.3.bias",
+      "shape": [
+        16
+      ],
+      "parameters": 16
+    },
+    {
+      "layer": "classifier.weight",
+      "shape": [
+        2,
+        16
+      ],
+      "parameters": 32
+    },
+    {
+      "layer": "classifier.bias",
+      "shape": [
+        2
+      ],
+      "parameters": 2
+    }
+  ],
+  "input_shape": [
+    32,
+    6
+  ],
+  "features": [
+    "relative_x",
+    "relative_y",
+    "dx_per_frame",
+    "dy_per_frame",
+    "valid",
+    "observed"
+  ],
+  "training_attempts": 126,
+  "copied_comparison_checkpoint_hashes_verified": true,
+  "model_manifest": {
+    "architecture": "trajectory_1d_cnn",
+    "input_shape": [
+      32,
+      6
+    ],
+    "label_order": [
+      "missed",
+      "made"
+    ],
+    "checkpoints": [
+      {
+        "seed": 17,
+        "path": "1d_cnn_seed_17.pt",
+        "sha256": "2a0b1c0feec61da401bd7235f36459896b61120728d3e8ab444b911cdf341391"
+      },
+      {
+        "seed": 29,
+        "path": "1d_cnn_seed_29.pt",
+        "sha256": "d23ff79a056ecc5fe01a4ed1d19f5213ac69e61391ad29d9dbe7fa5c5fd4a42e"
+      },
+      {
+        "seed": 43,
+        "path": "1d_cnn_seed_43.pt",
+        "sha256": "3d981b9647f9daea3426f7dd4d5962f641828ef73d89f3c9965366ea5f8248ad"
+      }
+    ],
+    "training_hash": "7e5ae3af9d604230400c5ef3788fd4b2adc41f1869d3491b3bd6e3e5cd43c089",
+    "plan": {
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "epochs": 30,
+      "batch_size": 16,
+      "optimizer": "AdamW",
+      "lr": 0.001,
+      "weight_decay": 0.001,
+      "clip_grad_norm": 1,
+      "class_weight": "N/(2*class_count), training only",
+      "reflection_probability": 0.5,
+      "input_shape": [
+        32,
+        6
+      ],
+      "label_order": [
+        "missed",
+        "made"
+      ],
+      "selection": "Final epoch; mean seed probabilities; argmax",
+      "training": "Original 126 only; no evaluation frames or paired views in training",
+      "evaluation": "Reused development and repeated cross-visit known-attempt classification",
+      "screening": "Balanced accuracy and both class recalls >=70% in each evaluation set; not deployment approval",
+      "device": "CPU",
+      "torch_version": "2.14.1+cu126"
+    },
+    "source_manifest_sha256": "14d93184811daf4390ba390b056d414e663c93fe525a05602709f07ce2ba0cb5",
+    "sampler_sha256": "dd083b921326d19ea69b3ef6d803d569763a9b1daacd8353502f109018f28dc2",
+    "seconds_before": 0.75,
+    "seconds_after": 1.25
+  }
+}

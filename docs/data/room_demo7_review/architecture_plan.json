@@ -1,0 +1,29 @@
+{
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "epochs": 30,
+  "batch_size": 16,
+  "optimizer": "AdamW",
+  "lr": 0.001,
+  "weight_decay": 0.001,
+  "clip_grad_norm": 1,
+  "class_weight": "N/(2*class_count), training only",
+  "reflection_probability": 0.5,
+  "input_shape": [
+    32,
+    6
+  ],
+  "label_order": [
+    "missed",
+    "made"
+  ],
+  "selection": "Final epoch; mean seed probabilities; argmax",
+  "training": "Original 126 only; no evaluation frames or paired views in training",
+  "evaluation": "Reused development and repeated cross-visit known-attempt classification",
+  "screening": "Balanced accuracy and both class recalls >=70% in each evaluation set; not deployment approval",
+  "device": "CPU",
+  "torch_version": "2.14.1+cu126"
+}
