@@ -42,66 +42,98 @@ class FrozenPoseDetector:
 
 
 class SelectedPersonPreview:
-    """Tracks only the selected box; loss/overlap revokes selection, never re-identifies."""
+    """Follows only the explicitly selected person; never picks or switches a person by itself.
+
+    While a shooter is selected, pose runs on every frame (and once on the paused frame of a pick). Duplicate player boxes around one person
+    are merged when the pose evidence says they are one person (``live_assoc.merge_duplicates``: one skeleton explains every box, and the
+    shirt colour still matches). Two genuinely different people who overlap are never merged: the shooter is hidden, no skeleton is drawn,
+    and the selection is dropped unless that person is re-found unambiguously by shirt colour within 1 s (``live_assoc.ShooterTracker``).
+    A frame gap above 0.5 s still revokes the selection."""
+    UNCLEAR='Identity unclear: two people overlap. Select the shooter again when they separate.'
+    HIDDEN='Shooter hidden: looking for the same shirt colour for up to 1 s.'
+    LOST='Selection lost: the shooter was out of view for over 1 s. Select the shooter again.'
+    NO_POSE='Selection lost: no body pose on the shooter for over 1 s. Select the shooter again.'
+    GAP='Selection lost: frames arrived too slowly (over 0.5 s apart). Select the shooter again.'
+
     def __init__(self,detector=None,enabled=False,error=None):
         self.detector=detector;self.enabled=enabled;self.error=error
         self.frame_id=0;self.people=[];self.selected=None;self.last_time=None
         self.raw_keypoints=None;self.selection_id=0
+        self.tracker=None;self.image=None;self.height=720;self.boxes=[];self.state='idle';self.merged=0;self.unclear=0
         self.keypoints=[];self.status='Choose Select shooter to mark a person.'
 
     def select(self,frame_id,person):
         if not self.enabled or self.error:raise ValueError('Pose preview is not available for this session.')
         if frame_id!=self.frame_id:raise ValueError('The selection frame changed. Select a person in the latest paused image.')
         if person is None:
-            self.selected=None;self.keypoints=[];self.status='Selection cleared. Choose Select shooter.'
-        else:
-            match=next((p for p in self.people if p['id']==person),None)
-            if match is None:raise ValueError('That person is no longer in this frame.')
-            # Do not choose through an overlapping pair of detections.
-            if any(p['id']!=person and overlap(p['box'],match['box'])>.2 for p in self.people):
-                raise ValueError('People overlap here. Resume until they separate, then select again.')
-            self.selected=match['box'][:];self.keypoints=[];self.raw_keypoints=None;self.last_time=None;self.selection_id+=1
-            self.status='Person selected. Waiting for the next frame.'
+            self.selected=None;self.tracker=None;self.state='idle';self.keypoints=[];self.status='Selection cleared. Choose Select shooter.'
+            return self.snapshot()
+        match=next((p for p in self.people if p['id']==person),None)
+        if match is None:raise ValueError('That person is no longer in this frame.')
+        from courtvision.pose import live_assoc
+        # Pose runs once for the pick (never automatically): a pick needs a body pose, and overlapping boxes are allowed only when
+        # one skeleton explains them all (duplicates around one person); two overlapping people are still refused.
+        poses=[(p['box'],p['keypoints']) for p in self.detector.predict(self.image)]
+        people,_=live_assoc.merge_duplicates(self.boxes,poses,self.height)
+        chosen=next(p for p in people if match['index'] in p['boxes'])
+        if any(overlap(p['box'],chosen['box'])>.2 for p in people if p is not chosen):
+            raise ValueError('People overlap here. Resume until they separate, then select again.')
+        if chosen['keypoints'] is None or not live_assoc.plausible_person(chosen['box'],chosen['keypoints'],self.height)[0]:
+            raise ValueError(live_assoc.plain_reason('no body pose'))
+        self.tracker=live_assoc.ShooterTracker()
+        self.tracker.select(chosen['box'],chosen['keypoints'],self.image)
+        self.selected=[float(v) for v in chosen['box']];self.keypoints=[];self.raw_keypoints=None;self.last_time=None;self.selection_id+=1
+        self.state='tracking';self.status='Person selected. Waiting for the next frame.'
         return self.snapshot()
 
     def update(self,image,seconds,boxes):
-        self.frame_id+=1;self.keypoints=[];self.raw_keypoints=None
-        self.people=[{'id':i+1,'box':list(b[1:])} for i,b in enumerate(
-            b for b in boxes if b[0]=='player' and len(b)==5 and all(math.isfinite(v) for v in b[1:])
-            and b[3]>b[1] and b[4]>b[2])]
+        self.frame_id+=1;self.keypoints=[];self.raw_keypoints=None;self.merged=self.unclear=0
+        self.image=image;self.height=image.shape[0] if image is not None else 720
+        self.boxes=[list(b[1:]) for b in boxes if b[0]=='player' and len(b)==5 and all(math.isfinite(v) for v in b[1:])
+                    and b[3]>b[1] and b[4]>b[2]]
+        self.people=[{'id':i+1,'box':b,'index':i} for i,b in enumerate(self.boxes)]
         if not self.enabled or self.error:return self.snapshot()
-        if self.selected is not None:
-            ranked=sorted([(overlap(self.selected,p['box']),p) for p in self.people],key=lambda x:x[0],reverse=True)
-            ambiguous=len(ranked)>1 and (ranked[0][0]-ranked[1][0]<.15 or overlap(ranked[0][1]['box'],ranked[1][1]['box'])>.2)
+        if self.tracker is not None:
+            from courtvision.pose import live_assoc
             gap=self.last_time is not None and seconds-self.last_time>.5
-            if not ranked or ranked[0][0]<.3 or ambiguous or gap:
-                self.selected=None;self.status='Selection lost or ambiguous. Select the shooter again.'
+            try:poses=[] if gap else [(p['box'],p['keypoints']) for p in self.detector.predict(image)]
+            except Exception as error:
+                # Disable only the preview. Shooting inference and Stop remain available.
+                self.error='Pose preview unavailable; shooting continues. '+str(error);self.selected=None;self.keypoints=[]
+                return self.snapshot()
+            people,unclear=live_assoc.merge_duplicates(self.boxes,poses,self.height,image,self.tracker.signature)
+            self.merged=sum(len(p['boxes'])>1 for p in people);self.unclear=len(unclear)
+            # Drop court lines and lights: a box with no body pose is not a person, unless it overlaps someone (then it stays, so the
+            # overlap still counts against the shooter).
+            held={i for group in unclear for i in group['boxes']}
+            kept=[p for p in people if set(p['boxes'])&held or live_assoc.plausible_person(p['box'],p['keypoints'],self.height,pose_checked=True)[0]]
+            state={'state':'lost','box':None,'keypoints':None,'reason':'gap'} if gap else self.tracker.update(seconds,[(p['box'],p['keypoints']) for p in kept],image)
+            self.state=state['state'];self.selected=None
+            if state['box'] is None:
+                self.tracker=None;self.state='lost'
+                self.status=self.GAP if gap else self.NO_POSE if state.get('reason')=='pose missing' else self.LOST
+            elif state['state'] not in ('tracking','re-found'):
+                near=self.tracker.box is not None and any(overlap(self.tracker.box,self.boxes[i])>.2 for group in unclear for i in group['boxes'])
+                self.status=self.UNCLEAR if near or state['state']=='ambiguous' else self.HIDDEN
             else:
-                self.selected=ranked[0][1]['box'][:]
-                try:
-                    poses=self.detector.predict(image)
-                    matches=sorted([(overlap(self.selected,p['box']),p) for p in poses],key=lambda x:x[0],reverse=True)
-                    if not matches or matches[0][0]<.3 or (len(matches)>1 and matches[0][0]-matches[1][0]<.15):
-                        self.status='Selected person tracked; pose is not clear in this frame.'
-                    else:
-                        points=matches[0][1]['keypoints']
-                        if len(points)==17 and all(len(p)==3 and all(math.isfinite(v) for v in p) for p in points):
-                            self.raw_keypoints=[list(map(float,p)) for p in points]
-                        self.keypoints=[([float(x),float(y),float(c)] if all(math.isfinite(v) for v in (x,y,c)) and c>=.5 and x>0 and y>0
-                                         else None) for x,y,c in points] if len(points)==17 else []
-                        self.status='Selected person · live skeleton' if any(self.keypoints) else 'Selected person tracked; joints are not clear.'
-                except Exception as error:
-                    # Disable only the preview. Shooting inference and Stop remain available.
-                    self.error='Pose preview unavailable; shooting continues. '+str(error)
-                    self.keypoints=[]
+                self.selected=[float(v) for v in state['box']]
+                points=state['keypoints']
+                if points is None or len(points)!=17:
+                    self.status='Selected person tracked; pose is not clear in this frame.'
+                else:
+                    points=[[float(v) for v in p] for p in points]
+                    if all(len(p)==3 and all(math.isfinite(v) for v in p) for p in points):self.raw_keypoints=points
+                    self.keypoints=[([x,y,c] if all(math.isfinite(v) for v in (x,y,c)) and c>=.5 and x>0 and y>0 else None) for x,y,c in points]
+                    self.status='Selected person · live skeleton' if any(self.keypoints) else 'Selected person tracked; joints are not clear.'
         self.last_time=seconds
         return self.snapshot()
 
     def snapshot(self,closed=False):
         return dict(enabled=self.enabled,available=self.enabled and not self.error,
                     model='Frozen YOLO11m-pose',preview_imgsz=getattr(self.detector,'imgsz',POSE_IMGSZ),frame_id=self.frame_id,selection_id=self.selection_id,
-                    people=self.people if self.enabled and not closed else [],
+                    people=[{'id':p['id'],'box':p['box']} for p in self.people] if self.enabled and not closed else [],
                     selected_box=self.selected if not closed and not self.error else None,
                     keypoints=self.keypoints if not closed and not self.error else [],
+                    tracking=self.state if not closed else 'idle',merged_duplicates=self.merged,unclear_overlaps=self.unclear,
                     status=('Session stopped. Select the shooter again after starting.' if closed else self.error or self.status)
                            if self.enabled else 'Skeleton preview is off.')

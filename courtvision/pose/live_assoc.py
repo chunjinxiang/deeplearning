@@ -144,6 +144,13 @@ class ShooterTracker:
         self.signature = signature if self.signature is None else (1 - engine.SIGNATURE_RATE) * self.signature + engine.SIGNATURE_RATE * signature
         self.reference_height = engine.height(box)
 
+    def same_colour(self, frame, box, keypoints):
+        """True if this person's torso colour matches the learned signature; False if it can't be checked."""
+        if self.signature is None or frame is None or keypoints is None:
+            return False
+        signature = engine.torso_signature(frame, np.asarray(keypoints, float), np.asarray(box, float))
+        return signature is not None and engine.colour_distance(self.signature, signature) <= engine.COLOUR_THRESHOLD
+
     def update(self, t, people, frame=None):
         if self.box is None:
             return self.view("idle", 0.0)
@@ -154,6 +161,8 @@ class ShooterTracker:
         k = int(order[0]) if len(boxes) else -1
         clear = len(boxes) and overlaps[k] >= TRACK_IOU and (len(boxes) == 1 or overlaps[k] - overlaps[order[1]] >= 0.15) and not any(
             extract.box_iou(boxes[k][None], b[None])[0, 0] > PAIR_IOU for i, b in enumerate(boxes) if i != k)
+        if clear and self.lost_since is not None and not self.same_colour(frame, boxes[k], people[k][1]):
+            clear = False                                    # after a loss, a box at the same place is not trusted without the colour
         if clear:
             refound = self.lost_since is not None
             if refound:
@@ -257,3 +266,142 @@ def other_release_near(rows, at, frame_height):
         if other is not None and abs(other - at) <= OTHER_RELEASE_S:
             return True
     return False
+
+
+# ---------------------------------------------------------------- duplicate boxes around one person (dashboard selection)
+
+SAME_POSE_JOINTS = 6            # two pose detections are one person if at least this many joints are confident in both ...
+SAME_POSE_DISTANCE = 0.10       # ... and their median distance is at most this share of the box height
+EXTENT_MARGIN = 0.15            # a duplicate player box lies inside the one skeleton's box grown by this share of its size
+POSE_IOU = 0.3                  # a pose detection belongs to a box or group overlapping it this much
+
+
+def iou(a, b):
+    return float(extract.box_iou(np.asarray(a, float)[None], np.asarray(b, float)[None])[0, 0])
+
+
+def same_pose(a, b):
+    """True if two pose detections (box [4], keypoints [17, 3]) are the same skeleton: enough joints confident in both, close together."""
+    ka, kb = np.asarray(a[1], float), np.asarray(b[1], float)
+    both = (ka[:, 2] >= JOINT_LEVEL) & (kb[:, 2] >= JOINT_LEVEL)
+    if int(both.sum()) < SAME_POSE_JOINTS:
+        return False
+    scale = max(engine.height(np.asarray(a[0], float)), engine.height(np.asarray(b[0], float)), 1.0)
+    return float(np.median(np.linalg.norm(ka[both, :2] - kb[both, :2], axis=1))) <= SAME_POSE_DISTANCE * scale
+
+
+def distinct_poses(poses, frame_height):
+    """Plausible pose detections [(box, keypoints)], with repeated detections of one skeleton kept once (the more confident)."""
+    kept = []
+    for box, keypoints in sorted(((np.asarray(b, float), np.asarray(k, float)) for b, k in poses), key=lambda p: -float(np.mean(p[1][:, 2]))):
+        if plausible_person(box, keypoints, frame_height)[0] and not any(same_pose((box, keypoints), other) for other in kept):
+            kept.append((box, keypoints))
+    return kept
+
+
+def inside(box, extent, margin=EXTENT_MARGIN):
+    """True if ``box`` lies inside ``extent`` grown by ``margin`` of its width and height on every side."""
+    x1, y1, x2, y2 = extent
+    dx, dy = margin * (x2 - x1), margin * (y2 - y1)
+    return bool(box[0] >= x1 - dx and box[1] >= y1 - dy and box[2] <= x2 + dx and box[3] <= y2 + dy)
+
+
+def pose_of(box, poses):
+    """The keypoints of the one pose detection that clearly overlaps ``box``, or None (the dashboard's own matching rule)."""
+    ranked = sorted(((iou(box, b), k) for b, k in poses), key=lambda m: -m[0])
+    if not ranked or ranked[0][0] < POSE_IOU or (len(ranked) > 1 and ranked[0][0] - ranked[1][0] < 0.15):
+        return None
+    return np.asarray(ranked[0][1], float)
+
+
+def merge_duplicates(boxes, poses, frame_height, frame=None, signature=None):
+    """Player boxes [N, 4] and pose detections [(box, keypoints)] -> (people, unclear).
+
+    ``people``: [{"box", "keypoints" (or None), "boxes": indices of the player boxes it stands for}]. Overlapping player boxes (IoU
+    above ``PAIR_IOU``) form a group. The group becomes one person only if the pose evidence says so:
+    - exactly one distinct plausible skeleton overlaps the group;
+    - every box of the group lies inside that skeleton's extent;
+    - given a tracked ``signature`` and the ``frame``, the torso colour still matches it.
+    Otherwise the boxes stay separate and the group is listed in ``unclear`` (two people, or not enough evidence), so the caller keeps
+    refusing it. Nothing is merged without a skeleton."""
+    boxes = [np.asarray(b, float) for b in boxes]
+    found = distinct_poses(poses, frame_height)
+    parent = list(range(len(boxes)))
+
+    def root(i):
+        while parent[i] != i:
+            i = parent[i]
+        return i
+    for i in range(len(boxes)):
+        for j in range(i + 1, len(boxes)):
+            if iou(boxes[i], boxes[j]) > PAIR_IOU:
+                parent[root(j)] = root(i)
+    groups = {}
+    for i in range(len(boxes)):
+        groups.setdefault(root(i), []).append(i)
+    people, unclear = [], []
+    for members in sorted(groups.values()):
+        if len(members) == 1:
+            people.append({"box": boxes[members[0]], "keypoints": pose_of(boxes[members[0]], poses), "boxes": members})
+            continue
+        union = np.array([min(boxes[i][0] for i in members), min(boxes[i][1] for i in members),
+                          max(boxes[i][2] for i in members), max(boxes[i][3] for i in members)])
+        skeletons = [(b, k) for b, k in found if iou(b, union) >= POSE_IOU or any(iou(b, boxes[i]) >= POSE_IOU for i in members)]
+        one = len(skeletons) == 1 and all(inside(boxes[i], skeletons[0][0]) for i in members)
+        if one and signature is not None and frame is not None:
+            colour = engine.torso_signature(frame, skeletons[0][1], union)
+            one = colour is not None and engine.colour_distance(signature, colour) <= engine.COLOUR_THRESHOLD
+        if one:
+            people.append({"box": union, "keypoints": skeletons[0][1], "boxes": members})
+        else:
+            unclear.append({"boxes": members, "skeletons": len(skeletons)})
+            people += [{"box": boxes[i], "keypoints": pose_of(boxes[i], poses), "boxes": [i]} for i in members]
+    return people, unclear
+
+
+# ---------------------------------------------------------------- rejection reasons in four plain categories (dashboard)
+
+CATEGORIES = {
+    "selection lost": "Select the shooter before they shoot, and keep them in view until the follow-through.",
+    "not enough pose coverage": "Keep the shooter's whole upper body and hips in view from the load to the follow-through.",
+    "release not found": "No clear shooting motion from the selected person: check the selected shooter and the shooting hand.",
+    "not enough ball-to-hand evidence": "Keep one ball and the shooting hand in view, with the ball's path clear of other people.",
+}
+CATEGORY_OF = {
+    "No selected person with usable release evidence.": "selection lost",
+    "More than one selection matches this shot.": "selection lost",
+    "Selection changed, pose disappeared, or frames were too sparse across the action.": "selection lost",
+    "no unbroken selection around the release": "selection lost",
+    "pose missing": "selection lost",
+    "The full 1.0 s before / 0.3 s after release was not recorded.": "not enough pose coverage",
+    "Too few confident upper-body and hip observations.": "not enough pose coverage",
+    "Incomplete normalised pose window.": "not enough pose coverage",
+    "too few pose frames": "not enough pose coverage",
+    "torso not visible": "not enough pose coverage",
+    "Shooting hand or torso is not clear at release.": "not enough pose coverage",
+    "Shooting hand or torso disappeared during the release chain.": "not enough pose coverage",
+    "shoulder or wrist not visible": "release not found",
+    "wrist never above shoulder": "release not found",
+    "elbow angle unavailable": "release not found",
+    "no extended elbow before the wrist peak": "release not found",
+    "Accepted flight anchor is absent or has competing ball detections.": "not enough ball-to-hand evidence",
+    "Accepted flight observations are too far apart in time.": "not enough ball-to-hand evidence",
+    "Competing ball detections make the release chain ambiguous.": "not enough ball-to-hand evidence",
+    "Fewer than two distinct near-hand observations connect to the accepted flight.": "not enough ball-to-hand evidence",
+    "Flight motion is implausibly discontinuous.": "not enough ball-to-hand evidence",
+    "No observed release chain across the gap to the accepted flight.": "not enough ball-to-hand evidence",
+    "Not enough accepted flight observations close to the estimated release.": "not enough ball-to-hand evidence",
+    "The accepted ball track does not clearly separate from the shooting hand.": "not enough ball-to-hand evidence",
+    "Tracked ball was not observed near the selected shooting hand.": "not enough ball-to-hand evidence",
+}
+
+
+def reason_category(raw):
+    """(category, short hint) for a raw rejection reason: one of ``CATEGORIES``, or ("other", the plain reason) for an unknown text.
+    Texts that ``plain_reason`` already turned into plain language are recognised too."""
+    raw = raw or ""
+    if raw.endswith("of window frames incomplete"):                     # live.shot_window
+        raw = "Incomplete normalised pose window."
+    plain = {plain_reason(key): key for key in CATEGORY_OF}
+    category = CATEGORY_OF.get(raw) or CATEGORY_OF.get(plain.get(raw, ""))
+    return (category, CATEGORIES[category]) if category else ("other", plain_reason(raw))
