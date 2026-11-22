@@ -362,6 +362,51 @@ jitter, per-group Spearman, the mean score difference, and Spearman on the shots
 **Limits, stated now.** One seed. Unlike max, M3 trained on teacher labels of frames from some of the agreement shots (own training blocks), so
 the validation-block subset is reported beside the pooled number. Wiring a qualifying M3 into the app is a separate task.
 
+## Post-M3 task: M3 in the V1 upper chain (pre-registered 17 Nov, before any result; `data/pose/m3_chain.json`)
+
+**Question.** Does M3 improve V1 upper's fault detection? M3 passed its pose rule but failed score agreement, so it doesn't feed the scorers
+(task 12c). This test asks whether its poses would make V1 upper better at catching arm faults. **This is development data, not an
+independent test.** Nothing in the app changes, whatever the result: scoring stays stock Accurate, then V1 upper. No frozen fit, mapping,
+score or rule changes.
+
+**Data.**
+- Old own footage only: the same shots and injected faults as the earlier own-footage arm-fault test (tasks 10g and 10h).
+- The shots are the labelled old own adaptation shots (`score_diagnosis.own_shots`). The faults are 2D elbow flare and short follow-through at 4
+  sizes (`generalisation.fault_windows`).
+- Never the 6 Nov session, the online videos, the TrackID3x3 test or the reserved own clips.
+- **M3's keypoints were extracted on 17 Nov for task 12c's agreement check.** They cover these 102 shots, at 1280 px, with the M3 weights
+  (sha256 `0e2023b9...0155`), and they are reused. No fault AUC has been computed from them.
+
+**Two chains, same shots, same enrolment.**
+- **Chains:** stock Accurate's keypoints, then the frozen V1 upper; and M3's keypoints, then the same frozen V1 upper (`frozen.saved_fit`, the
+  app's scorer).
+- **Each chain's own release and window:** each chain finds the release and the 48-frame window from its own poses (`datasets.own_sequence`).
+- **What is fixed from the stock chain, as in the earlier test (`generalisation.own_groups`):**
+  - the groups and the order of shots;
+  - the enrolment shots: the first 10 usable shots of each group, minus the ones B2 flags as outliers;
+  - the later shots.
+- **Common shots only:** both chains use only shots that both pose models made usable. A shot M3 makes unusable is dropped from both chains.
+
+**Measure.**
+- **AUC:** the mean arm-fault AUC over groups, the 2 faults and 4 sizes (`generalisation.mean_auc`), on the raw V1 upper distance, with no 0-100
+  mapping. Dividing by a group's typical distance, the distance ratio, gives the same AUC.
+- **CI:** a paired bootstrap of the difference, M3 minus stock. 1000 resamples of later shots within groups, the same picks for both chains, and
+  seed 0, as in task 10g.
+
+**Rule.** "M3 helps" only if the 95% CI's lower bound is above 0; otherwise there is no evidence that M3 helps.
+
+**Reported, not deciding:**
+- A, frozen, on both chains, as a reference;
+- AUC per group and per fault;
+- how many shots each pose model made usable, of 102;
+- the stock chain on all of its usable shots, beside the recorded 0.583. The frozen fit isn't the fit of 6 Nov, so a small gap is possible.
+
+**Limits, stated now.**
+- Development data: these shots were used to develop the scorers.
+- The faults are synthetic 2D changes to the arm.
+- M3 trained on teacher labels of frames from some of these shots (own training blocks), which may flatter it.
+- One run.
+
 ## UI-PRMD transfer test (pre-registered 16 Nov, before any score; `data/pose/uiprmd_results.json`)
 
 A separate experiment: does our personalised consistency scoring, exactly as frozen, separate correct from incorrect rehab exercise
@@ -891,6 +936,35 @@ Scorings not chosen, and not eligible: V3-early block 1 all tokens 0.712, block 
 - Fine-tuning lost ground on SPL, as in task 10d: V3-early is 0.043 below the same scoring frozen, and it isn't better across views. Passing the bar only shows it hasn't badly forgotten mocap. The online test is the first evidence on whether real footage helped.
 - Part of that drop may come from the PCA and not the weights: A-real changes only its PCA and normal-variation model, and it falls from 0.938 to 0.831 on clean SPL. V3 used the same mix, and the two effects weren't separated. A's 0.938 is inflated (task 10g), and under noise 0.01 the two are close: A-real 0.751, A 0.762.
 - One seed, 3 online shooters, synthetic faults, and unlabelled group pairs whose shooting hand is unconfirmed, as stated in the pre-registration.
+
+## Post-M3 task result: M3 in the V1 upper chain (`pose_03` section 8, `data/pose/m3_chain.json`)
+
+**Result: no evidence that M3 helps.** On the old own development shots, V1 upper's arm-fault AUC is 0.570 on M3's poses and 0.583 on stock
+Accurate's. The difference, M3 minus stock, is -0.012, with a 95% paired CI of -0.034 to +0.008, so its lower bound isn't above 0. Scoring stays
+stock Accurate, then V1 upper, as it would whatever the result. This is development data, not an independent test.
+
+| Frozen scorer, raw distance | Stock Accurate chain | M3 chain | M3 minus stock (95% CI) | Role |
+|---|---|---|---|---|
+| **V1 upper** | 0.583 | 0.570 | -0.012 (-0.034 to +0.008) | **The rule: M3 doesn't help** |
+| A | 0.612 | 0.626 | +0.014 (-0.015 to +0.041) | Reference |
+
+**Shots.**
+- Each pose model made 100 of the 102 labelled shots usable, the same 100, so no shot was dropped from either chain.
+- Enrolment, after B2's outlier flags on the stock chain: 8, 9 and 9 shots for 01 navy, 01 red and 02 red.
+- Later shots scored: 25, 15 and 26 (66 in all).
+
+**Reported, not deciding:**
+- V1 upper per group, stock against M3: 01 navy 0.605 and 0.572, 01 red 0.614 and 0.590, 02 red 0.530 and 0.549.
+- V1 upper per fault: elbow flare 0.570 and 0.565, short follow-through 0.595 and 0.575.
+- A per fault: elbow flare 0.569 and 0.610, short follow-through 0.655 and 0.641.
+- **Reproduction:** the stock chain reproduces the recorded own-footage AUCs exactly, 0.583 for V1 upper and 0.612 for A. The stock windows
+  rebuilt by the path M3's windows take differ from the stored ones by at most 1.2e-7.
+
+**What to keep in mind:**
+- M3's better court poses don't carry over to V1 upper's arm-fault detection on these shots. Why wasn't tested. Task 12c found that M3
+  also shifts the scores.
+- A's small gain on M3 has a CI that includes 0, and A isn't part of the rule.
+- One run on development data with synthetic 2D faults. M3 trained on teacher labels of frames from some of these shots.
 
 ## Task 12c result, M3 (`pose_03` section 8, `data/pose/generality_results.json`, `data/pose/m3_agreement.json`)
 
