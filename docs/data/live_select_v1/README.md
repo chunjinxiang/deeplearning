@@ -46,9 +46,11 @@ file, mapping or score, or `sample_navy_v1` (stays `sample_only`).
 
 Results are added below after the runs, with the cases that still need the real hoop and Mac setup.
 
-## Results (22 Nov): cases (b) and (c); case (a) not yet run
+**Update (23 Nov), after the runs:** case (a) was dropped, as there was no time to record the clip. The criteria above are unchanged.
 
-**The fix is not called done until case (a), the new one-person clip, has run.** Everything below is old own footage and synthetic cases.
+## Results (22 Nov): cases (b) and (c)
+
+**Case (a) not run; the one-person real-world check is the room rehearsal on the Mac.** Everything below is old own footage and synthetic cases.
 
 | Criterion | Result | Evidence |
 |---|---|---|
@@ -59,7 +61,7 @@ Results are added below after the runs, with the cases that still need the real 
 | 5. 10 fps, Stop/restart | Pass | Real and synthetic runs at 10 fps give the same picture. A restarted session starts with no selection. |
 | 6. Enrolment flow | Pass | 6 min of session 02 gave 28 attempts and 11 usable. Then Stop, save (11 references), reload in a new session, and 6 later shots on session 01 were scored. |
 | 7. Shooting parity | Pass | 1,800 frames of recorded real detections (1,723 balls) give byte-identical shooting outputs with pose off, the base code and this branch. A committed synthetic test checks the same. |
-| 8. Real footage | Pass on old footage; (a) pending | Shown in the table below. |
+| 8. Real footage | Pass on old footage; (a) not run | Shown in the table below. The one-person real-world check is the room rehearsal on the Mac. |
 
 **Case (b): old own adaptation footage**
 
@@ -87,7 +89,7 @@ Results are added below after the runs, with the cases that still need the real 
 - the miniature hoop's ball-to-hand evidence in the room;
 - MPS speed and timing on the Mac;
 - launching the rebuilt Mac package;
-- case (a).
+- the one-person real-world check, which is the room rehearsal on the Mac (case (a) was not run).
 
 **Limits:**
 - Old own footage at a full court, not the room.

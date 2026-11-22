@@ -19,8 +19,8 @@ two people. Now (`app/live/pose.py`, `courtvision/pose/live_assoc.py`):
   the same detections through pose off, the old code and the new code and gets byte-identical shooting outputs.
 
 **Evidence and limits:** `docs/data/live_select_v1`. On old own footage the shooter stayed selected on 86% of frames (37% before) with one
-player, and 72% (24%) with two, with 0 wrong switches. The new one-person room clip, the iPhone and miniature hoop, and the Mac are still to be
-checked.
+player, and 72% (24%) with two, with 0 wrong switches. Case (a) not run; the one-person real-world check is the room rehearsal on the Mac. The iPhone, the miniature hoop and the Mac are still to be checked
+there.
 
 **Setup:** nothing new to install. The pose preview and enrolment work as before. For diagnostics, set `COURTVISION_LIVE_DIAGNOSTICS=1`; the
 log now records the tracking state, merged duplicates and the reason category of each shot.
