@@ -572,6 +572,81 @@ class MaxDisplayOnlyTests(unittest.TestCase):
             self.assertEqual(engine.PoseDetector("accurate", device="cpu", live=True).choice, "accurate")
 
 
+def scored_bytes(event):
+    """A shot_scored event as bytes, without the wall-clock fields (``latency_s``, ``compute_ms``)."""
+    kept = {key: value for key, value in event.items() if key not in ("latency_s", "compute_ms")}
+    return json.dumps(kept, sort_keys=True, default=lambda value: np.asarray(value).tolist()).encode()
+
+
+class M3DisplayOnlyTests(unittest.TestCase):
+    """Post-M3 task: with "m3", M3 only draws; the tracked and scored joints are stock Accurate's."""
+    display = type("Detector", (), {"choice": "m3", "device": "cpu", "backend": "torch"})()
+
+    def scored_run(self, with_display):
+        rng = np.random.default_rng(1)
+        references = [live.shot_window(*stream(1, peak_elbows=[168 + 2 * i])[::2], 1.55, "right")[0] for i in range(5)]
+        eng = new_engine(b2=self.b2, display_detector=self.display if with_display else None)
+        eng.set_profile(engine.Profile("tester", "right", np.array(references)))
+        times, boxes, keypoints = stream(2, peak_elbows=[172, 160])
+        keypoints = keypoints + rng.normal(0, 1.0, keypoints.shape) * [1, 1, 0]
+        events, overlays = [], []
+        for t, b, k in zip(times, boxes, keypoints):
+            shown = k + [25.0, -10.0, 0.0]                                     # what M3 would draw: a visibly different skeleton
+            result = eng.update(t, b[None], k[None], display=(b[None] + [25.0, -10.0, 25.0, -10.0], shown[None]) if with_display else None)
+            events += result.events
+            overlays.append((result.overlay, k, shown))
+        return eng, [e for e in events if e["type"] == "shot_scored"], overlays
+
+    @classmethod
+    def setUpClass(cls):
+        cls.b2 = tiny_b2()
+
+    def test_the_scores_are_byte_identical_with_and_without_m3_display(self):
+        plain, plain_scored, _ = self.scored_run(False)
+        shown, shown_scored, _ = self.scored_run(True)
+        self.assertEqual(len(plain_scored), 2)
+        self.assertEqual([scored_bytes(e) for e in plain_scored], [scored_bytes(e) for e in shown_scored])
+        self.assertEqual(plain.card["map"].tobytes(), shown.card["map"].tobytes())
+
+    def test_m3_draws_and_accurate_is_tracked(self):
+        eng, _, overlays = self.scored_run(True)
+        overlay, tracked, drawn = overlays[-1]
+        track = overlay["tracks"][0]
+        self.assertEqual((overlay["display_model"], track["pose_source"]), ("m3", "m3"))
+        np.testing.assert_array_equal(track["keypoints"], drawn)
+        np.testing.assert_array_equal(eng.tracker.tracks[track["id"]].keypoints[-1], tracked)
+
+    def test_without_an_overlapping_m3_person_the_tracked_joints_are_drawn(self):
+        eng = new_engine(b2=self.b2, display_detector=self.display)
+        times, boxes, keypoints = stream(1)
+        overlay = eng.update(times[0], boxes[:1], keypoints[:1], display=(np.array([[0.0, 0.0, 10.0, 10.0]]), keypoints[:1] + 99)).overlay
+        self.assertEqual(overlay["tracks"][0]["pose_source"], "accurate")
+        np.testing.assert_array_equal(overlay["tracks"][0]["keypoints"], keypoints[0])
+
+    def test_no_display_leaves_the_overlay_tracks_as_before(self):
+        eng = new_engine(b2=self.b2)
+        times, boxes, keypoints = stream(1)
+        overlay = eng.update(times[0], boxes[:1], keypoints[:1]).overlay
+        self.assertIsNone(overlay["display_model"])
+        self.assertEqual(set(overlay["tracks"][0]), {"id", "box", "keypoints", "role"})
+
+    def test_m3_is_for_video_files_only_and_scores_with_accurate(self):
+        with self.assertRaises(ValueError):
+            engine.make_detectors("m3", device="cpu", live=True)
+        with mock.patch.object(engine, "PoseDetector", side_effect=lambda choice, **kw: type("D", (), {"choice": choice, "imgsz": 1280, "kw": kw})()), \
+                mock.patch.object(engine.extract, "digest", return_value=engine.M3_DISPLAY_SHA256), \
+                mock.patch.object(type(engine.M3_DISPLAY_PATH), "is_file", return_value=True):
+            detector, display = engine.make_detectors("m3", device="cpu")
+        self.assertEqual((detector.choice, display.choice), ("accurate", "m3"))
+        self.assertEqual(display.kw["weights"], engine.M3_DISPLAY_PATH)
+        self.assertEqual(display.kw["imgsz"], 1280)
+
+    def test_other_choices_have_no_display_model(self):
+        with mock.patch.object(engine.extract, "load_model", return_value=None):
+            detector, display = engine.make_detectors("accurate", device="cpu")
+        self.assertEqual((detector.choice, display), ("accurate", None))
+
+
 class LiteModelTests(unittest.TestCase):
     def detector(self, model="lite", present=True, digest=engine.LITE_STUDENT_SHA256, **options):
         path = Path("student.pt")
