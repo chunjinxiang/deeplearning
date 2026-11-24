@@ -33,6 +33,25 @@ Open [Shooting analysis in live mode](http://127.0.0.1:8766/?mode=live), select 
 
 **Using a ZIP you already have?** Download `courtvision-practice-v1.zip` from the [practice assets release](https://github.com/chunjinxiang/deeplearning/releases/tag/practice-assets-v1) in your signed-in browser, or use the team's matching `CourtVision-dashboard.zip`. Add `--from-zip "path/to/the.zip"` to the asset setup command above. The installer extracts the required files, verifies their SHA-256 checksums, and reuses verified files on later runs. If a local file differs, the installer identifies it so you can move it aside before retrying. The ZIP includes the frozen shooting and pose models, the sample, and its reference profile. Historical recording caches are separate.
 
+## Run the sample-only Docker demo locally
+
+Use Docker with Linux containers and BuildKit. Place the [practice release ZIP](https://github.com/chunjinxiang/deeplearning/releases/tag/practice-assets-v1) at `outputs/release-assets/courtvision-practice-v1.zip`, creating the directory if needed. From the repository root run:
+
+```sh
+docker build --platform linux/amd64 -t courtvision-practice .
+docker run --rm -p 127.0.0.1:7860:7860 courtvision-practice
+```
+
+To download directly from the private release when the ZIP is absent, supply a repository read token through the environment variable `GH_TOKEN` and add `--secret id=GH_TOKEN,env=GH_TOKEN` to the build command. The build stage verifies the release files. Only the shooting runtime assets and fixed sample are copied into the final image.
+
+If antivirus or a managed proxy inspects HTTPS on your laptop and pip reports `CERTIFICATE_VERIFY_FAILED`, pass its trusted public CA certificate in PEM format with `--secret id=pip_ca,src=path/to/ca.pem`. This supplies the certificate to pip during the build and keeps TLS verification enabled.
+
+Open [the practice demo](http://127.0.0.1:7860), click **Analyze practice sample**, and follow the frame counter. The server processes all 600 frames using the deployed detector and Combined GRU. Click a shot timestamp to seek the video. Additional visitors share the current run; **Analyze again** starts a fresh run after completion. To inspect the same result as JSON, open [the run status](http://127.0.0.1:7860/api/practice).
+
+For a comparison, the full-frame Windows CPU dashboard run using JPEG quality 90 returned missed attempts starting at 1.13 s and 9.27 s, then an unknown attempt at 19.33 s whose ending extends beyond the clip. The sample-only runner uses the same input encoding and reports model loading and total wall time. These are development-clip predictions.
+
+With the container running, use `python tools/check_practice_demo.py` from a second terminal to run the sample and check all three event windows, decisions, reasons, and totals against that Windows reference.
+
 ## Start here
 
 **New uploaded-video workflow:** see [setup and run instructions](app/uploads/README.md),

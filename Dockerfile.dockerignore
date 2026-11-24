@@ -1,0 +1,8 @@
+**
+!requirements-live-dashboard.txt
+!tools/setup_demo_assets.py
+!configs/practice_assets_v1.json
+!live-demo/engine.py
+!app/practice/index.html
+!app/practice/server.py
+!outputs/release-assets/courtvision-practice-v1.zip

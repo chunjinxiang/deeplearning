@@ -1,0 +1,32 @@
+# syntax=docker/dockerfile:1
+FROM python:3.13-slim-bookworm AS assets
+WORKDIR /build
+RUN apt-get update && apt-get install -y --no-install-recommends gh ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY configs/practice_assets_v1.json configs/
+COPY tools/setup_demo_assets.py tools/
+RUN --mount=type=bind,source=.,target=/context --mount=type=secret,id=GH_TOKEN \
+    archive=/context/outputs/release-assets/courtvision-practice-v1.zip; \
+    if [ -f "$archive" ]; then \
+        python tools/setup_demo_assets.py --from-zip "$archive"; \
+    elif [ -s /run/secrets/GH_TOKEN ]; then \
+        GH_TOKEN="$(cat /run/secrets/GH_TOKEN)" python tools/setup_demo_assets.py; \
+    else echo 'Place courtvision-practice-v1.zip under outputs/release-assets/ or supply the GH_TOKEN build secret.' >&2; exit 1; fi
+
+FROM python:3.13-slim-bookworm
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 \
+    YOLO_CONFIG_DIR=/tmp/courtvision-yolo MPLCONFIGDIR=/tmp/courtvision-mpl
+WORKDIR /opt/courtvision
+RUN apt-get update && apt-get install -y --no-install-recommends libglib2.0-0 libgl1 libgomp1 \
+    && rm -rf /var/lib/apt/lists/* && useradd --create-home --uid 1000 demo
+COPY requirements-live-dashboard.txt ./
+RUN --mount=type=secret,id=pip_ca \
+    if [ -s /run/secrets/pip_ca ]; then export PIP_CERT=/run/secrets/pip_ca; fi \
+    && python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu \
+        'torch==2.14.1+cpu' 'torchvision==0.29.1+cpu' \
+    && python -m pip install -c requirements-live-dashboard.txt ultralytics pandas fastapi uvicorn imageio-ffmpeg
+COPY --from=assets /build/live-demo/assets/ live-demo/assets/
+COPY live-demo/engine.py live-demo/
+COPY app/practice/server.py app/practice/index.html app/practice/
+USER demo
+EXPOSE 7860
+CMD ["python", "-m", "uvicorn", "app.practice.server:app", "--host", "0.0.0.0", "--port", "7860", "--workers", "1"]
