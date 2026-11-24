@@ -38,6 +38,9 @@
         phases.textContent=Object.entries(row.card.phases||{}).map(([k,v])=>`${k}: ${Number(v).toFixed(0)}/100`).join(' · ');details.append(phases);
         if(row.card.top?.name){const joint=document.createElement('div');joint.className='small';
           joint.textContent=`Largest joint difference: ${row.card.top.name} · ${row.card.top.phase}`;details.append(joint);}
+      }else if(row.reason_category&&row.reason_category!=='other'){
+        const what=document.createElement('div');what.textContent=`${row.reason_category[0].toUpperCase()}${row.reason_category.slice(1)}: ${row.hint}`;details.append(what);
+        const raw=document.createElement('div');raw.className='small';raw.textContent=row.pose_reason||row.reason;details.append(raw);
       }else details.textContent=row.pose_reason||row.reason;
       tr.append(details);
       const td=document.createElement('td');

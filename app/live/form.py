@@ -82,7 +82,7 @@ def sequence_for_event(history,event,positions,hand):
 
     These association checks do not classify the outcome or move the release to fit a label.
     """
-    from courtvision.pose import release,live
+    from courtvision.pose import live,live_assoc
     start,end=event['start_seconds'],event['end_seconds']
     rows=[r for r in history if start-2<=r['time']<=end+.4]
     segments=sorted({r['selection'] for r in rows if r['selection'] is not None})
@@ -91,10 +91,10 @@ def sequence_for_event(history,event,positions,hand):
         group=[r for r in rows if r['selection']==segment and r['raw'] is not None]
         if len(group)<5:continue
         times=np.array([r['time'] for r in group]);raw=np.array([r['raw'] for r in group],float)
-        frames=np.rint(times*30).astype(int)
-        found=release.own_shot_release(frames,times,raw,round(start*30),round(end*30),side=hand)
-        if not found.found:reasons.append(found.reason);continue
-        at=float(found.time);wrist=9 if hand=='left' else 10
+        # Release frame numbers from the stream's real frame rate, not an assumed 30 fps (live_assoc).
+        at,why=live_assoc.pose_release_in_window(times,raw,start,end,hand)
+        if at is None:reasons.append(why);continue
+        wrist=9 if hand=='left' else 10
         if any('boxes' in row for row in group):
             from .matching import release_chain
             evidence=release_chain(group,positions,at,hand)
@@ -140,6 +140,18 @@ def sequence_for_event(history,event,positions,hand):
     return dict(info,window=window,pose_reason='')
 
 
+def explain(result):
+    """Adds ``reason_category`` and a short ``hint`` for a rejected shot: selection lost, not enough pose coverage, release not found, or
+    not enough ball-to-hand evidence. The original ``reason``/``pose_reason`` texts stay for compatibility."""
+    from courtvision.pose import live_assoc
+    raw=result.get('pose_reason') if result.get('status')=='associated_estimate' else result.get('reason')
+    if result.get('card') is not None or not raw or raw.startswith('Usable reference candidate'):
+        result.update(reason_category=None,hint=None);return result
+    category,hint=live_assoc.reason_category(raw)
+    result.update(reason_category=category,hint=hint)
+    return result
+
+
 class LiveFormFeedback:
     def __init__(self,enabled=False,name='Selected player',hand='right',runtime=None,profile=None,references=None,error=None,session_id=None,environment_warning=None):
         self.enabled=enabled;self.name=name;self.hand=hand;self.runtime=runtime;self.profile=profile;self.error=error
@@ -171,6 +183,7 @@ class LiveFormFeedback:
                             card=json.loads(json.dumps(card,allow_nan=False));result['card']=card
                         except Exception as exc:result['pose_reason']='Frozen form scoring unavailable: '+str(exc)
                     else:result['pose_reason']=self.error or 'Usable reference candidate. After Stop, review and select this shot to build your profile; it is not scored against itself.'
+                explain(result)
                 self.cache[key]=result
             active.append(self.cache[key])
         self.current=active
