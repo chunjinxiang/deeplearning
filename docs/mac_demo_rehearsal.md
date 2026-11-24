@@ -34,6 +34,23 @@ The new JSONL header should contain the profile above. Runtime hashes distinguis
 this tracking fix from the previous v4 package. Save the JSONL and matching
 screen recording after Stop. This does not guarantee future miniature-hoop accuracy.
 
+### Form scorer choice (24 November)
+
+Live camera and Upload video now have a **Form scorer** select, chosen before Start, like the GRU/CNN choice.
+- **The choices:** V1 upper - deep (the default), V1 upper + A - fusion, or A - classical upper body.
+- **What stays the same:** every choice uses the same pose model (stock Accurate at 1280 px), the same reference shots and saved profiles,
+  and its own frozen fit with its own frozen 0-100 mapping. Scores from different scorers aren't comparable.
+- **Labels:** each card says which scorer produced it, and upload runs record the scorer in `provenance.json`.
+- **Package:** it now also carries the two extra fits. Hashes are checked from `app/live/form_assets.json` and listed in
+  `release_info.json`.
+- **Missing files:** if a fit or mapping is missing on a machine, that choice is greyed out with a message, and V1 upper keeps working.
+
+| Choice (label) | Frozen fit | sha256 | Mapping | sha256 |
+|---|---|---|---|---|
+| V1 upper - deep, default | `outputs/pose/models/frozen/v1-upper.pkl` | `f494fd83…` | `data/pose/score_calibration_v1-upper.json` | `31189dcf…` |
+| V1 upper + A - fusion | `outputs/pose/models/frozen/v1-upper-plus-a.pkl` | `d92db755…` | `data/pose/score_calibration_fusion.json` | `9ef0aee8…` |
+| A - classical upper body | `outputs/pose/models/upper_final_a.pkl` (the frozen A fit) | `33b62b2b…` | `data/pose/score_calibration_upper.json` | `f0876adf…` |
+
 ## 1. Install and check before class
 
 Extract the ZIP. Open Terminal in the extracted `CourtVision-dashboard` folder:
