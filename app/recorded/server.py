@@ -11,7 +11,8 @@ from .pose_overlay import load_pose_overlay
 STATIC = Path(__file__).parent / 'static'
 
 
-def create_app(review=None, media=None, live_service=None, device='auto', upload_store=None, upload_jobs=None):
+def create_app(review=None, media=None, live_service=None, device='auto', upload_store=None, upload_jobs=None,
+               pose_reader=load_pose_overlay):
     from app.live.routes import install_live_routes
     from app.live.service import DashboardLiveService
     try:
@@ -69,7 +70,7 @@ def create_app(review=None, media=None, live_service=None, device='auto', upload
         if data is None:
             raise HTTPException(503,'Recorded pose assets are unavailable.')
         try:
-            return load_pose_overlay(data,shot_id)
+            return pose_reader(data,shot_id)
         except KeyError:
             raise HTTPException(404,'Shot not found.')
         except (ValueError,OSError):

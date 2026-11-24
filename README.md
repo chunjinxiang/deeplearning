@@ -2,7 +2,30 @@
 
 CourtVision analyzes basketball shots from a live camera or uploaded video. The practice demo runs a bundled 20-second basketball clip through the same detector and shot classifier used by the live dashboard.
 
-## Run the practice sample
+## Open the hosted dashboard
+
+Open the [CourtVision dashboard](https://cretis-courtvision-practice.hf.space/) directly in your browser. Once the full dashboard build is published, the same link opens Shooting analysis, Pose consultant and Court map. Until then it opens the original practice demo.
+
+- **Recorded review** opens the saved analysis of the 20-second practice recording immediately. Select a shot and open **Pose consultant** to inspect its form and skeleton. Two of the three shots have pose feedback. The **Court map** shows zero mapped positions because the tracker could not establish floor contact reliably.
+- **Upload video** prepares an MP4 or MOV. Follow the prompts to mark the basket, shooting area and optional shooter or court calibration before starting analysis.
+- **Live camera** uses the camera on the device that opened the link. Click **Find cameras**, allow access, select the camera, then click **Start camera**. Camera frames travel to the Space for CPU inference. Pose preview, form feedback, court calibration and room recovery use the same controls as the local dashboard. Click **Stop** for final totals. For the miniature hoop, choose room recovery and mark the basket and shooting area. A locally launched GPU dashboard uses that laptop's GPU.
+- On the Space, uploads and custom profiles are temporary and private to the browser session. The server clears them after an hour of inactivity or when it restarts. Up to four browsers can use interactive workspaces at once.
+
+### Reproduce the practice sample
+
+1. On the dashboard, choose **Analyze the 20-second practice sample**. The full dashboard build also serves the [practice runner directly](https://cretis-courtvision-practice.hf.space/practice).
+2. Click **Analyze practice sample**, or **Analyze again** if results are visible. Visitors share this fixed-clip run. Follow the frame counter.
+3. Click a shot timestamp to seek the clip. The earlier practice-only build on Hugging Face CPU Basic processed all **600 frames** in **3 min 24 sec**.
+
+The hosted demo and the Windows CPU dashboard both reported **0 made, 2 missed, and 1 unknown** for this clip.
+
+| Shot window | Expected prediction |
+| --- | --- |
+| 1.13–4.63 s | Missed |
+| 9.27–12.77 s | Missed |
+| 19.33–19.97 s | Unknown because the clip ends before the shot outcome is visible |
+
+## Run the practice sample locally
 
 Use 64-bit Python 3.13 (3.12 is also supported) and Git. CPU inference works without a webcam or GPU. For automatic downloads from this private repository, sign in to GitHub CLI with an account that has read access (`gh auth login`). If you prefer using your browser, download the ZIP as described below.
 
@@ -33,7 +56,7 @@ Open [Shooting analysis in live mode](http://127.0.0.1:8766/?mode=live), select 
 
 **Using a ZIP you already have?** Download `courtvision-practice-v1.zip` from the [practice assets release](https://github.com/chunjinxiang/deeplearning/releases/tag/practice-assets-v1) in your signed-in browser, or use the team's matching `CourtVision-dashboard.zip`. Add `--from-zip "path/to/the.zip"` to the asset setup command above. The installer extracts the required files, verifies their SHA-256 checksums, and reuses verified files on later runs. If a local file differs, the installer identifies it so you can move it aside before retrying. The ZIP includes the frozen shooting and pose models, the sample, and its reference profile. Historical recording caches are separate.
 
-## Run the sample-only Docker demo locally
+## Run the cloud dashboard locally with Docker
 
 Use Docker with Linux containers and BuildKit. Place the [practice release ZIP](https://github.com/chunjinxiang/deeplearning/releases/tag/practice-assets-v1) at `outputs/release-assets/courtvision-practice-v1.zip`, creating the directory if needed. From the repository root run:
 
@@ -42,15 +65,36 @@ docker build --platform linux/amd64 -t courtvision-practice .
 docker run --rm -p 127.0.0.1:7860:7860 courtvision-practice
 ```
 
-To download directly from the private release when the ZIP is absent, supply a repository read token through the environment variable `GH_TOKEN` and add `--secret id=GH_TOKEN,env=GH_TOKEN` to the build command. The build stage verifies the release files. Only the shooting runtime assets and fixed sample are copied into the final image.
+To download directly from the private release when the ZIP is absent, supply a repository read token through the environment variable `GH_TOKEN` and add `--secret id=GH_TOKEN,env=GH_TOKEN` to the build command. The build stage verifies the release files. The image includes CPU shooting and pose models, the sample reference profile, the practice recording and its prepared review.
 
 If antivirus or a managed proxy inspects HTTPS on your laptop and pip reports `CERTIFICATE_VERIFY_FAILED`, pass its trusted public CA certificate in PEM format with `--secret id=pip_ca,src=path/to/ca.pem`. This supplies the certificate to pip during the build and keeps TLS verification enabled.
 
-Open [the practice demo](http://127.0.0.1:7860), click **Analyze practice sample**, and follow the frame counter. The server processes all 600 frames using the deployed detector and Combined GRU. Click a shot timestamp to seek the video. Additional visitors share the current run; **Analyze again** starts a fresh run after completion. To inspect the same result as JSON, open [the run status](http://127.0.0.1:7860/api/practice).
+Open [the dashboard](http://127.0.0.1:7860/) for recorded review, uploads and live camera. The [practice runner](http://127.0.0.1:7860/practice) processes every frame with the Combined GRU. From a second terminal, run the following to compare all three event windows, decisions, reasons and totals with the Windows CPU reference.
 
-For a comparison, the full-frame Windows CPU dashboard run using JPEG quality 90 returned missed attempts starting at 1.13 s and 9.27 s, then an unknown attempt at 19.33 s whose ending extends beyond the clip. The sample-only runner uses the same input encoding and reports model loading and total wall time. These are development-clip predictions.
+```sh
+python tools/check_practice_demo.py
+```
 
-With the container running, use `python tools/check_practice_demo.py` from a second terminal to run the sample and check all three event windows, decisions, reasons, and totals against that Windows reference.
+## Publish the dashboard to the existing Hugging Face Space
+
+1. Use the existing **Cretis/courtvision-practice** Docker Space with **CPU Basic** and the existing **GH_TOKEN** build secret. The token needs read access to the private GitHub model release.
+2. In the team repository run the command below. Choose a new or empty destination each time. The exporter copies the Docker build inputs and the Space README. The build downloads and verifies the model release.
+
+```powershell
+py -3.13 tools/prepare_space.py ..\courtvision-dashboard-upload
+```
+
+3. Upload the **contents** of the generated folder to the root of the existing Space and commit the update there. Alternatively, with the Hugging Face CLI signed in as a writer, run the following command yourself. This publishes a commit to the Space.
+
+```powershell
+hf upload Cretis/courtvision-practice ..\courtvision-dashboard-upload . --repo-type space
+```
+
+4. When the Space shows **Running**, open the dashboard link directly, check the three navigation tabs, then try **Live camera** from a device with a webcam. CPU inference speed and network latency affect the number of live frames processed. Verify the fixed practice sample separately from the team repository.
+
+```sh
+python tools/check_practice_demo.py --url https://cretis-courtvision-practice.hf.space
+```
 
 ## Start here
 

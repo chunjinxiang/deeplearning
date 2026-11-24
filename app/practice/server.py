@@ -7,7 +7,7 @@ import sys
 from threading import Lock
 from time import perf_counter
 
-from fastapi import FastAPI
+from fastapi import APIRouter, FastAPI, Request
 from fastapi.responses import FileResponse
 
 
@@ -95,24 +95,28 @@ async def lifespan(api):
         api.state.run.pool.shutdown(wait=True)
 
 
-app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+router = APIRouter(lifespan=lifespan)
 
 
-@app.get("/")
 def index():
     return FileResponse(HERE / "index.html")
 
 
-@app.get("/sample.mp4")
+@router.get("/sample.mp4")
 def sample():
     return FileResponse(SAMPLE, media_type="video/mp4")
 
 
-@app.get("/api/practice")
-def status():
-    return app.state.run.snapshot()
+@router.get("/api/practice")
+def status(request: Request):
+    return request.app.state.run.snapshot()
 
 
-@app.post("/api/practice", status_code=202)
-def start():
-    return app.state.run.start()
+@router.post("/api/practice", status_code=202)
+def start(request: Request):
+    return request.app.state.run.start()
+
+
+app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+app.add_api_route("/", index)
+app.include_router(router)

@@ -240,6 +240,7 @@ async function start(){
   const run=new URLSearchParams(location.search).get('run');
   const response=await fetch(run?`/api/upload-runs/${encodeURIComponent(run)}/results`:'/api/review'); if(!response.ok){const failure=await response.json();throw Error(failure.detail || 'Cannot load saved results. Check Terminal.');}
   data=await response.json();
+  $('practice-link').hidden = !data.practice_url;
   if(run) data.records.forEach(row=>{row.pose_url=`/api/upload-runs/${encodeURIComponent(run)}/pose/${encodeURIComponent(row.shot_id)}`;});
   const label=data.model_label || 'Combined GRU';
   $('model-select').options[0].textContent=label;
