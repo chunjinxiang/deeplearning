@@ -37,6 +37,12 @@ def install_live_routes(api, service=None):
     def profiles():
         return {'profiles':service.reference_store.list()}
 
+    @api.get('/api/live/scorers')
+    def scorers():
+        # The form scorer choices and whether this machine has each one's frozen fit and mapping.
+        from .form import scorer_status, DEFAULT_SCORER
+        return {'scorers':scorer_status(),'default':DEFAULT_SCORER}
+
     @api.post('/api/live/{action}')
     async def live(action: str, request: Request):
         # Preserve the loopback, same-origin boundary of the standalone demo.
