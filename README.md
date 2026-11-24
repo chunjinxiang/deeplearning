@@ -4,20 +4,22 @@ CourtVision analyzes basketball shots from a live camera or uploaded video. The 
 
 ## Open the hosted dashboard
 
-Open the [CourtVision dashboard](https://cretis-courtvision-practice.hf.space/) directly in your browser. Once the full dashboard build is published, the same link opens Shooting analysis, Pose consultant and Court map. Until then it opens the original practice demo.
+Open the [CourtVision dashboard](https://cretis-courtvision-practice.hf.space/) directly in your browser. Shooting analysis, Pose consultant and Court map run on the Space. Visitors can use the bundled recording, upload a clip or connect a webcam without installing CourtVision.
 
 - **Recorded review** opens the saved analysis of the 20-second practice recording immediately. Select a shot and open **Pose consultant** to inspect its form and skeleton. Two of the three shots have pose feedback. The **Court map** shows zero mapped positions because the tracker could not establish floor contact reliably.
 - **Upload video** prepares an MP4 or MOV. Follow the prompts to mark the basket, shooting area and optional shooter or court calibration before starting analysis.
 - **Live camera** uses the camera on the device that opened the link. Click **Find cameras**, allow access, select the camera, then click **Start camera**. Camera frames travel to the Space for CPU inference. Pose preview, form feedback, court calibration and room recovery use the same controls as the local dashboard. Click **Stop** for final totals. For the miniature hoop, choose room recovery and mark the basket and shooting area. A locally launched GPU dashboard uses that laptop's GPU.
 - On the Space, uploads and custom profiles are temporary and private to the browser session. The server clears them after an hour of inactivity or when it restarts. Up to four browsers can use interactive workspaces at once.
 
+In a hosted camera test, Chrome sent a simulated 640 × 360 webcam feed to CPU Basic with the trajectory CNN, miniature-hoop recovery and skeleton preview enabled. After confirming the basket and shooting area, the browser received 10 processed frames in 5.02 seconds (about 2 fps). The live practice clip also ran with GRU form feedback and court calibration. A physical hoop rehearsal on the presentation device is still pending.
+
 ### Reproduce the practice sample
 
-1. On the dashboard, choose **Analyze the 20-second practice sample**. The full dashboard build also serves the [practice runner directly](https://cretis-courtvision-practice.hf.space/practice).
+1. On the dashboard, choose **Analyze the 20-second practice sample**, or open the [practice runner directly](https://cretis-courtvision-practice.hf.space/practice).
 2. Click **Analyze practice sample**, or **Analyze again** if results are visible. Visitors share this fixed-clip run. Follow the frame counter.
-3. Click a shot timestamp to seek the clip. The earlier practice-only build on Hugging Face CPU Basic processed all **600 frames** in **3 min 24 sec**.
+3. Click a shot timestamp to seek the clip. In the November 24 hosted dashboard test, CPU Basic processed all **600 frames** in **1 min 56 sec**.
 
-The hosted demo and the Windows CPU dashboard both reported **0 made, 2 missed, and 1 unknown** for this clip.
+The hosted demo matched the Windows CPU reference on all three shot windows, decisions and reasons. Both reported **0 made, 2 missed and 1 unknown**. A separate upload test used the first five seconds of the clip and returned one missed shot. A second browser session had an empty upload library.
 
 | Shot window | Expected prediction |
 | --- | --- |
