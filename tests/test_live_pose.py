@@ -22,14 +22,33 @@ class PreviewTests(unittest.TestCase):
         self.select();v=self.preview.update(None,.1,people(BOX));self.assertEqual(len(v['keypoints']),17)
         v=self.preview.update(None,.2,[]);self.assertEqual(v['keypoints'],[]);self.assertIsNone(v['selected_box'])
         self.preview.update(None,.3,people(BOX));self.assertIsNone(self.preview.selected)
-    def test_overlap_and_gap_require_reselection(self):
-        self.select();v=self.preview.update(None,.1,people(BOX,[15,10,65,110]));self.assertIsNone(v['selected_box'])
-        self.select();v=self.preview.update(None,.1,people(BOX));v=self.preview.update(None,1,people(BOX));self.assertIsNone(v['selected_box'])
+    def test_duplicate_box_around_one_skeleton_keeps_the_selection(self):
+        # The demo11 cause: a second, nested player box around the same person. One skeleton explains both, so they are one person.
+        self.select();v=self.preview.update(None,.1,people(BOX,[15,40,65,110]))
+        self.assertIsNotNone(v['selected_box']);self.assertEqual(len(v['keypoints']),17);self.assertEqual(v['merged_duplicates'],1)
+    def test_two_skeletons_overlapping_clear_the_skeleton_and_say_identity_is_unclear(self):
+        other=[[45+i,35+i,.9] for i in range(17)]                       # a second person, half a body to the side
+        self.select()
+        self.preview.detector.predict=lambda _:[{'box':BOX,'keypoints':points()},{'box':[40,10,90,110],'keypoints':other}]
+        v=self.preview.update(None,.1,people(BOX,[40,10,90,110]))
+        self.assertIsNone(v['selected_box']);self.assertEqual(v['keypoints'],[]);self.assertEqual(v['status'],SelectedPersonPreview.UNCLEAR)
+    def test_gap_requires_reselection(self):
+        self.select();v=self.preview.update(None,.1,people(BOX));v=self.preview.update(None,1,people(BOX))
+        self.assertIsNone(v['selected_box']);self.assertEqual(v['status'],SelectedPersonPreview.GAP)
     def test_stale_frame_and_ambiguous_selection_rejected(self):
         self.preview.update(None,0,people(BOX))
         with self.assertRaises(ValueError):self.preview.select(0,1)
-        self.preview.update(None,.1,people(BOX,[15,10,65,110]))
-        with self.assertRaises(ValueError):self.preview.select(2,1)
+        other=[[45+i,35+i,.9] for i in range(17)]
+        self.preview.detector.predict=lambda _:[{'box':BOX,'keypoints':points()},{'box':[40,10,90,110],'keypoints':other}]
+        self.preview.update(None,.1,people(BOX,[40,10,90,110]))
+        with self.assertRaises(ValueError):self.preview.select(2,1)                 # two people overlap
+    def test_a_duplicate_pair_around_one_person_can_be_picked(self):
+        v=self.preview.update(None,0,people(BOX,[15,40,65,110]));view=self.preview.select(v['frame_id'],2)
+        self.assertEqual(view['selected_box'],[10.0,10.0,60.0,110.0])                   # the one skeleton's own box
+    def test_a_pick_without_a_body_pose_is_refused(self):
+        self.preview.detector.predict=lambda _:[]
+        v=self.preview.update(None,0,people(BOX))
+        with self.assertRaises(ValueError):self.preview.select(v['frame_id'],1)
     def test_bad_joints_and_other_person_pose_not_drawn(self):
         self.select();p=points();p[0]=[20,30,.1];p[1]=[float('nan'),30,.9]
         self.preview.detector.predict=lambda _: [{'box':BOX,'keypoints':p}]

@@ -1,5 +1,30 @@
 # Live shooting in the main dashboard
 
+## Shooter selection continuity (22 November 2026)
+
+The selected shooter was dropped when they bent, retrieved the ball or changed posture. The cause, from the demo11 replay
+(`docs/data/demo11_pose_review_v1`): the shooting detector gives duplicate, nested player boxes around one person, and any overlap counted as
+two people. Now (`app/live/pose.py`, `courtvision/pose/live_assoc.py`):
+
+- **Duplicate boxes merge only with pose evidence:** one skeleton must explain every box in the group, and the shirt colour must still match.
+  Two skeletons, a box the skeleton doesn't explain, or another shirt colour keep them apart. You then see "Identity unclear: two people
+  overlap. Select the shooter again when they separate." with no skeleton drawn.
+- **Detector misses close to the camera:** when the detector loses the shooter, the pose model's skeleton keeps the selection, but only with
+  the same shirt colour.
+- **Short occlusion:** for up to 1 s the shooter is re-found only by a unique matching shirt colour. Out of view for longer gives "Selection
+  lost: ..." and no automatic pick when they return. The 0.5 s frame-gap revoke stays.
+- **Plain reasons:** each unmatched or unusable shot shows one of four reasons with a hint: selection lost, not enough pose coverage, release
+  not found, or not enough ball-to-hand evidence. The original reason text is kept. The release is found at the stream's real frame rate.
+- **Shooting is unchanged:** shooting detections, CNN/GRU inputs, predictions, court results and every frozen file are unchanged. A test feeds
+  the same detections through pose off, the old code and the new code and gets byte-identical shooting outputs.
+
+**Evidence and limits:** `docs/data/live_select_v1`. On old own footage the shooter stayed selected on 86% of frames (37% before) with one
+player, and 72% (24%) with two, with 0 wrong switches. Case (a) not run; the one-person real-world check is the room rehearsal on the Mac. The iPhone, the miniature hoop and the Mac are still to be checked
+there.
+
+**Setup:** nothing new to install. The pose preview and enrolment work as before. For diagnostics, set `COURTVISION_LIVE_DIAGNOSTICS=1`; the
+log now records the tracking state, merged duplicates and the reason category of each shot.
+
 ## Pose startup correction (21 November 2026)
 
 Use `CourtVision-dashboard-Mac-20261121-pose-preflight-v1.zip`. The live requirements
@@ -104,7 +129,7 @@ best effort. Use **Ctrl+C in Terminal** to stop the server itself.
 2. Choose CNN/GRU and start the camera or practice sample. Model loading/warm-up happens before sample playback.
 3. Click **Select shooter**. Processing pauses on a frame with numbered person boxes. Choose the matching **Person N** button; the feed resumes automatically.
 4. Look for the mint **SELECTED** box and skeleton. **Clear selection** removes it. Selection is reset on every new session.
-5. If the selected person is lost, overlaps someone or there is a long frame gap, selection is revoked. Click **Select shooter** again once they are clearly visible. Never shoot while selecting: shooting analysis is paused too. The camera itself is not recorded during the pause.
+5. If the selected person leaves the view for over 1 s, overlaps another person, or there is a frame gap over 0.5 s, the selection is revoked and the status says why (for example "Identity unclear: two people overlap"). Click **Select shooter** again once they are clearly visible. Duplicate boxes around the same person no longer revoke it (see "Shooter selection continuity" above). Never shoot while selecting: shooting analysis is paused too. The camera itself is not recorded during the pause.
 
 The app loads the existing hash-verified **YOLO11m-pose** weights, with no training,
 weight replacement or automatic download. This is a **640-pixel inference preview**;
@@ -114,7 +139,7 @@ A pose failure leaves the shooting pipeline usable. Untick the option and restar
 to return to shooting-only processing. Time spent selecting is excluded from the
 processed-fps display.
 
-Selection is a conservative geometric track, not verified person re-identification.
+Selection is a conservative track with pose and shirt-colour checks, not verified person re-identification: it never picks or switches a person by itself.
 Optional **Match shots and enable pose feedback** adds the association checks below. No live court coordinates are produced. The Pose Consultant page still reviews saved footage, and navigating there ends the live session.
 
 An additional pose forward pass can reduce camera throughput. Same-frame replay
