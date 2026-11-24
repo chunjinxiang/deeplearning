@@ -84,7 +84,7 @@ class TrainingGrid:
 def run_analysis(store, folder, progress, check, loader=None):
     from app.live.service import DashboardLiveService
     from app.live.pose import FrozenPoseDetector, SelectedPersonPreview, overlap
-    from app.live.form import FrozenFormRuntime, sequence_for_event
+    from app.live.form import FrozenFormRuntime, sequence_for_event, SCORERS, DEFAULT_SCORER, required_assets
     from app.live.court import LiveCourt, locate_shot
     from app.live.regions import ShootingRegions
     from app.recorded.pose_overlay import EDGES
@@ -117,7 +117,7 @@ def run_analysis(store, folder, progress, check, loader=None):
             pose_error = 'Frozen pose extractor unavailable: ' + str(exc)
     if settings['pose_enabled']:
         try:
-            form = FrozenFormRuntime(service.device)
+            form = FrozenFormRuntime(service.device, settings.get('scorer') or DEFAULT_SCORER)
             if settings.get('profile_id'):
                 profile, references = load_compatible(store, settings, source['source_sha256'])
                 scorer = form.build(references)
@@ -132,6 +132,9 @@ def run_analysis(store, folder, progress, check, loader=None):
     provenance = asset_metadata()
     provenance['device'] = service.device
     provenance['reference_profile'] = profile
+    scorer_key = settings.get('scorer') or DEFAULT_SCORER
+    provenance['pose_scorer'] = dict(id=scorer_key, label=SCORERS[scorer_key], frozen_sha256=required_assets(scorer_key),
+                                     pose_model='stock yolo11m-pose at 1280 px') if settings['pose_enabled'] else None
     write(folder / 'provenance.json', provenance)
     evidence = sqlite3.connect(folder / 'evidence.sqlite')
     evidence.execute('CREATE TABLE frames (frame INTEGER PRIMARY KEY, time REAL UNIQUE, evidence TEXT)')
@@ -234,7 +237,8 @@ def run_analysis(store, folder, progress, check, loader=None):
                 shooter=dict(status=association['status'], player=settings.get('player', 'Selected shooter') if matched else None,
                              track_id=location.get('track_id'), identity_basis='selected_person_ball_release', release_frame=release_frame,
                              reason=association['reason']),
-                pose=dict(status='scored' if card else 'unavailable', model='Frozen V1 upper',
+                pose=dict(status='scored' if card else 'unavailable', model='Frozen ' + SCORERS[scorer_key],
+                          scorer=scorer_key, scorer_label=SCORERS[scorer_key],
                           consistency_score=card['score'] if card else None, feedback=card['sentence'] if card else '',
                           phases=card['phases'] if card else {}, largest_joint_difference=card.get('top') if card else None,
                           reason=reason, eligible_reference=eligible, profile_id=settings.get('profile_id')),
