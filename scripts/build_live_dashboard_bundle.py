@@ -26,6 +26,8 @@ def payload(root=ROOT, asset_source=None):
         'docs/upload_validation/source_label_correction.md',
         'outputs/pose/models/frozen/v1-upper.pkl', 'outputs/pose/models/b2_final.pkl',
         'outputs/pose/models/upper_final_lower.pkl',
+        # The other two form scorer choices (app/live/form.py: SCORERS); their mappings are in data/pose/*.json.
+        'outputs/pose/models/frozen/v1-upper-plus-a.pkl', 'outputs/pose/models/upper_final_a.pkl',
         'outputs/live_form_profiles_v1/sample_navy_v1.json',
         'outputs/live_form_profiles_v1/sample_navy_v1.npz',
     ]
@@ -67,12 +69,18 @@ def main():
     for name, expected in frozen.items():
         if name not in entries or hashlib.sha256(entries[name]).hexdigest() != expected:
             raise ValueError('Missing or changed frozen asset: ' + name)
+    # Every form scorer's frozen fit and mapping (V1 upper, V1 upper + A, A), checked against app/live/form_assets.json.
+    scorer_assets = json.loads((ROOT / 'app/live/form_assets.json').read_text(encoding='utf-8'))
+    for name, expected in scorer_assets.items():
+        if name not in entries or hashlib.sha256(entries[name]).hexdigest() != expected:
+            raise ValueError('Missing or changed form scorer asset: ' + name)
     entries['README.md'] = (ROOT / 'docs/mac_demo_rehearsal.md').read_bytes()
     head = subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip()
     dirty = bool(subprocess.check_output(['git', '-C', str(ROOT), 'status', '--porcelain'], text=True).strip())
     release = dict(name=args.output.stem, date=datetime.now().astimezone().date().isoformat(), source_commit=head,
                    source_worktree_dirty=dirty, source_state='working-tree snapshot; payload hashes identify exact packaged code',
-                   frozen_sha256=frozen,
+                   frozen_sha256=frozen, form_scorer_sha256=scorer_assets,
+                   form_scorers={'v1-upper': 'V1 upper - deep, default', 'deep': 'V1 upper + A - fusion', 'upper': 'A - classical upper body'},
                    recorded_history_included=False, live_and_upload_included=True,
                    validation_limit='Windows extracted-bundle checks; Mac MPS/iPhone/miniature-hoop rehearsal required')
     entries['release_info.json'] = (json.dumps(release, indent=2) + '\n').encode()

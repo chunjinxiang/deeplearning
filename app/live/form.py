@@ -50,20 +50,63 @@ class ReferenceStore:
         return info
 
 
+# The frozen form scorers a user can choose (pose_03 section 4: V1 upper is the default; V1 upper + A is the Deep option; A is the classical
+# scorer). Each uses its own frozen fit and its own frozen 0-100 mapping; the pose model (stock Accurate at 1280 px) and the reference windows
+# are the same for all three, so one profile works with every scorer. B2 stays for identity only.
+SCORERS={'v1-upper':'V1 upper - deep, default','deep':'V1 upper + A - fusion','upper':'A - classical upper body'}
+DEFAULT_SCORER='v1-upper'
+SCORER_FILES={'v1-upper':('outputs/pose/models/frozen/v1-upper.pkl','data/pose/score_calibration_v1-upper.json'),
+              'deep':('outputs/pose/models/frozen/v1-upper-plus-a.pkl','data/pose/score_calibration_fusion.json'),
+              'upper':('outputs/pose/models/upper_final_a.pkl','data/pose/score_calibration_upper.json')}
+
+
+def form_assets():
+    return json.loads((ROOT/'app/live/form_assets.json').read_text())
+
+
+def required_assets(scorer):
+    """{file: sha256} a scorer needs: the shared assets (identity, legs, freeze record) plus its own fit and mapping."""
+    assets=form_assets();own=set(SCORER_FILES[scorer]);others={f for files in SCORER_FILES.values() for f in files}-own
+    return {name:expected for name,expected in assets.items() if name not in others}
+
+
+def asset_problem(scorer):
+    """None if every file the scorer needs is present and unchanged, otherwise a plain message."""
+    for name,expected in required_assets(scorer).items():
+        if not (ROOT/name).is_file():
+            return (f'Missing frozen form asset: {name}. Extract the matching model assets into the project root.' if scorer==DEFAULT_SCORER else
+                    f'{SCORERS[scorer]} is unavailable on this machine: missing {name}. {SCORERS[DEFAULT_SCORER]} still works.')
+        if sha(ROOT/name)!=expected:
+            return f'Changed frozen form asset: {name}. Check for a mixed asset version or JSON line-ending conversion; restore the exact frozen file. Do not edit its checksum.'
+    return None
+
+
+def scorer_status():
+    """[{id, label, available, message}] for the scorer selects in live and upload mode."""
+    out=[]
+    for key,label in SCORERS.items():
+        problem=asset_problem(key)
+        out.append(dict(id=key,label=label,available=problem is None,message=problem or ''))
+    return out
+
+
 class FrozenFormRuntime:
-    def __init__(self,device='cpu'):
+    def __init__(self,device='cpu',scorer=DEFAULT_SCORER):
+        if scorer not in SCORERS:raise ValueError('Choose a form scorer: '+', '.join(SCORERS.values())+'.')
+        self.scorer,self.scorer_label=scorer,SCORERS[scorer]
         # Explicit existing files: never call any fit/rebuild/download fallback.
-        for name,expected in json.loads((ROOT/'app/live/form_assets.json').read_text()).items():
-            if not (ROOT/name).is_file():
-                raise ValueError(f'Missing frozen form asset: {name}. Extract the matching model assets into the project root.')
-            if sha(ROOT/name)!=expected:
-                raise ValueError(f'Changed frozen form asset: {name}. Check for a mixed asset version or JSON line-ending conversion; restore the exact frozen file. Do not edit its checksum.')
+        problem=asset_problem(scorer)
+        if problem:raise ValueError(problem)
         from app.pose.engine import frozen_scorer
         from courtvision.pose import live,deploy
         import pickle
         self.live=live
-        self.model,self.calibration=frozen_scorer('v1-upper',device=device)
-        if self.model is None:raise ValueError('Frozen V1 upper scorer is unavailable.')
+        if scorer=='upper':
+            # The pose app's own A logic (app.pose.engine.Engine.build_scorer); its file was checked above, so it is never rebuilt.
+            self.model,self.calibration=live.final_part('a'),live.load_score_calibration(live.UPPER_CALIBRATION_JSON)
+        else:
+            self.model,self.calibration=frozen_scorer(scorer,device=device)
+        if self.model is None or self.calibration is None:raise ValueError(f'Frozen {self.scorer_label} scorer is unavailable.')
         with deploy.tensors_on(device):
             with (ROOT/'outputs/pose/models/b2_final.pkl').open('rb') as f:self.identity=pickle.load(f)
             with (ROOT/'outputs/pose/models/upper_final_lower.pkl').open('rb') as f:self.legs=pickle.load(f)
@@ -153,8 +196,9 @@ def explain(result):
 
 
 class LiveFormFeedback:
-    def __init__(self,enabled=False,name='Selected player',hand='right',runtime=None,profile=None,references=None,error=None,session_id=None,environment_warning=None):
+    def __init__(self,enabled=False,name='Selected player',hand='right',runtime=None,profile=None,references=None,error=None,session_id=None,environment_warning=None,scorer=None):
         self.enabled=enabled;self.name=name;self.hand=hand;self.runtime=runtime;self.profile=profile;self.error=error
+        self.scorer_key=getattr(runtime,'scorer',None) or scorer or DEFAULT_SCORER;self.scorer_label=SCORERS.get(self.scorer_key,self.scorer_key)
         self.saved_profile=None
         self.environment_warning=environment_warning
         self.session_id=session_id;self.history=deque();self.cache={};self.windows={};self.current=[]
@@ -181,13 +225,15 @@ class LiveFormFeedback:
                             card=self.scorer.score(window);card.pop('map',None)
                             # Refuse non-finite numbers before returning browser JSON.
                             card=json.loads(json.dumps(card,allow_nan=False));result['card']=card
+                            result.update(scorer=self.scorer_key,scorer_label=self.scorer_label)
                         except Exception as exc:result['pose_reason']='Frozen form scoring unavailable: '+str(exc)
                     else:result['pose_reason']=self.error or 'Usable reference candidate. After Stop, review and select this shot to build your profile; it is not scored against itself.'
                 explain(result)
                 self.cache[key]=result
             active.append(self.cache[key])
         self.current=active
-        return dict(enabled=True,model='Frozen V1 upper + existing phase/joint feedback',profile=self.profile,
+        return dict(enabled=True,model=f'Frozen {self.scorer_label} + existing phase/joint feedback',profile=self.profile,
+                    scorer=self.scorer_key,scorer_label=self.scorer_label,
                     name=self.name,hand=self.hand,events=active,closed=closed,
                     min_references=MIN_REFERENCES,max_references=MAX_REFERENCES,
                     usable_references=sum(bool(row['eligible_reference']) for row in active),
