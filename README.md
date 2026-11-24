@@ -1,6 +1,37 @@
 # CourtVision
 
-AAI3001 basketball shooting analytics. The `integration-shots_pose_court` branch combines Justin's shooting work from `2.0` with pinned teammate pose/court runtime code. The original models and research branches remain intact. Submission: November 29.
+CourtVision analyzes basketball shots from a live camera or uploaded video. The practice demo runs a bundled 20-second basketball clip through the same detector and shot classifier used by the live dashboard.
+
+## Run the practice sample
+
+Use 64-bit Python 3.13 (3.12 is also supported) and Git. CPU inference works without a webcam or GPU. For automatic downloads from this private repository, sign in to GitHub CLI with an account that has read access (`gh auth login`). If you prefer using your browser, download the ZIP as described below.
+
+```sh
+git clone --branch feature/cloud-deployment https://github.com/chunjinxiang/deeplearning.git
+cd deeplearning
+```
+
+**Windows PowerShell**
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe tools/setup_demo_assets.py
+.\.venv\Scripts\python.exe -m pip install -r requirements-upload.txt
+.\.venv\Scripts\python.exe -m app.main --device auto
+```
+
+**macOS (Apple Silicon)**
+
+```sh
+python3.13 -m venv .venv
+.venv/bin/python tools/setup_demo_assets.py
+.venv/bin/python -m pip install -r requirements-upload.txt
+PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python -m app.main --device auto
+```
+
+Open [Shooting analysis in live mode](http://127.0.0.1:8766/?mode=live), select **Combined GRU**, and click **Play practice sample**. For a first run, leave pose feedback, court mapping, and room recovery off. You should see the video, detection boxes, and shot counts. Click **Stop** for the final totals. Playback speed and the number of frames processed depend on your hardware. Stop the server with Ctrl+C.
+
+**Using a ZIP you already have?** Download `courtvision-practice-v1.zip` from the [practice assets release](https://github.com/chunjinxiang/deeplearning/releases/tag/practice-assets-v1) in your signed-in browser, or use the team's matching `CourtVision-dashboard.zip`. Add `--from-zip "path/to/the.zip"` to the asset setup command above. The installer extracts the required files, verifies their SHA-256 checksums, and reuses verified files on later runs. If a local file differs, the installer identifies it so you can move it aside before retrying. The ZIP includes the frozen shooting and pose models, the sample, and its reference profile. Historical recording caches are separate.
 
 ## Start here
 
