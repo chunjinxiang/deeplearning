@@ -150,8 +150,9 @@ def describe(event):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--source", default="0", help="webcam index, video file or stream URL")
-    parser.add_argument("--model", default=None, choices=[*engine.DETECTORS, *engine.ALIASES],
-                        help="default: lite-court for a video file, lite-general for a webcam or stream; max (yolo11x-pose) is for video files only")
+    parser.add_argument("--model", default=None, choices=[*engine.DETECTORS, *engine.ALIASES, *engine.DISPLAY_MODELS],
+                        help="default: lite-court for a video file, lite-general for a webcam or stream; max (yolo11x-pose) is for video files only; "
+                             "m3 (video files only): M3 draws the skeleton, stock Accurate's joints are scored")
     parser.add_argument("--imgsz", type=int, default=None,
                         help="detector input size (default: Lite 960 for video files, 640 for webcam or stream; accurate 1280; max 1920)")
     parser.add_argument("--scorer", default="v1-upper", choices=list(engine.SCORERS),
@@ -172,13 +173,16 @@ def main():
     if mismatch:
         print(mismatch)
     source = engine.FrameSource(args.source)
-    detector = engine.PoseDetector(args.model, device=args.device, imgsz=args.imgsz, live=not source.is_file, backend=args.backend, int8=args.int8)
-    eng = engine.Engine(detector=detector, store=engine.ProfileStore(args.profiles_dir), score_norm=args.score_norm, scorer=args.scorer)
+    detector, display = engine.make_detectors(args.model, device=args.device, imgsz=args.imgsz, live=not source.is_file, backend=args.backend, int8=args.int8)
+    eng = engine.Engine(detector=detector, store=engine.ProfileStore(args.profiles_dir), score_norm=args.score_norm, scorer=args.scorer,
+                        display_detector=display)
     eng.prepare_profiles()
     print(f"Source: {args.source} ({source.fps:.0f} fps)  model: {detector.choice} ({detector.name}) at {detector.imgsz} px, {detector.backend} on {detector.device}  "
           f"profiles: {sorted(eng.profiles) or 'none'}")
     if eng.display_only:
         print(engine.DISPLAY_ONLY_NOTE)
+    if display is not None:
+        print(engine.M3_NOTE)
     print(HELP)
     view = {"scale": 1.0}
 
@@ -198,7 +202,8 @@ def main():
             result = eng.process(frame, timestamp)
             for event in result.events:
                 print(describe(event))
-            image, view["scale"] = draw(frame, result.overlay, detector.name, show_legs=args.show_legs)
+            image, view["scale"] = draw(frame, result.overlay, detector.name if display is None else f"{display.name} (drawn), {detector.name} (scored)",
+                                        show_legs=args.show_legs)
             cv2.imshow(WINDOW, image)
             key = cv2.waitKey(1) & 0xFF
             if key in (ord("q"), ord("Q"), 27):
