@@ -31,6 +31,13 @@ def validate(settings, media):
                 not 0 <= box[1] < box[3] <= media['height']):
             raise ValueError('Draw a tight rectangle around the shooter on the setup frame.')
     if result['pose_enabled']:
+        from app.live.form import SCORERS, DEFAULT_SCORER, asset_problem
+        result['scorer'] = result.get('scorer') or DEFAULT_SCORER
+        if result['scorer'] not in SCORERS:
+            raise ValueError('Choose a form scorer: ' + ', '.join(SCORERS.values()) + '.')
+        problem = asset_problem(result['scorer'])
+        if problem:
+            raise ValueError(problem)
         for field in ('player', 'camera_setup'):
             if not isinstance(result.get(field), str) or not 1 <= len(result[field].strip()) <= 80:
                 raise ValueError('Name the player and fixed camera setup for reference compatibility.')
