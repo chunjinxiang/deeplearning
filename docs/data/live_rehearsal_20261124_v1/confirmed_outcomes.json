@@ -1,0 +1,138 @@
+[
+  {
+    "shot": 1,
+    "actual": "missed",
+    "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+    "event_id": 1,
+    "anchor_tick": 1322,
+    "screen_anchor_seconds": 54.56666666666667
+  },
+  {
+    "shot": 2,
+    "actual": "made",
+    "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+    "event_id": 3,
+    "anchor_tick": 1508,
+    "screen_anchor_seconds": 60.766666666666666
+  },
+  {
+    "shot": 3,
+    "actual": "made",
+    "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+    "event_id": 5,
+    "anchor_tick": 1769,
+    "screen_anchor_seconds": 69.46666666666667
+  },
+  {
+    "shot": 4,
+    "actual": "made",
+    "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+    "event_id": 6,
+    "anchor_tick": 1951,
+    "screen_anchor_seconds": 75.53333333333333
+  },
+  {
+    "shot": 5,
+    "actual": "missed",
+    "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+    "event_id": 8,
+    "anchor_tick": 2141,
+    "screen_anchor_seconds": 81.86666666666666
+  },
+  {
+    "shot": 6,
+    "actual": null,
+    "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+    "event_id": 10,
+    "anchor_tick": 2416,
+    "screen_anchor_seconds": 91.03333333333333
+  },
+  {
+    "shot": 7,
+    "actual": "made",
+    "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+    "event_id": 11,
+    "anchor_tick": 2601,
+    "screen_anchor_seconds": 97.2
+  },
+  {
+    "shot": 8,
+    "actual": "missed",
+    "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+    "event_id": 13,
+    "anchor_tick": 3552,
+    "screen_anchor_seconds": 128.9
+  },
+  {
+    "shot": 9,
+    "actual": "missed",
+    "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+    "event_id": 15,
+    "anchor_tick": 3813,
+    "screen_anchor_seconds": 137.6
+  },
+  {
+    "shot": 10,
+    "actual": "made",
+    "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+    "event_id": 18,
+    "anchor_tick": 4082,
+    "screen_anchor_seconds": 146.56666666666666
+  },
+  {
+    "shot": 11,
+    "actual": "made",
+    "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+    "event_id": 20,
+    "anchor_tick": 4434,
+    "screen_anchor_seconds": 158.3
+  },
+  {
+    "shot": 12,
+    "actual": null,
+    "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+    "event_id": 21,
+    "anchor_tick": 4695,
+    "screen_anchor_seconds": 167.0
+  },
+  {
+    "shot": 13,
+    "actual": "missed",
+    "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+    "event_id": 23,
+    "anchor_tick": 6140,
+    "screen_anchor_seconds": 215.16666666666666
+  },
+  {
+    "shot": 14,
+    "actual": "missed",
+    "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+    "event_id": 25,
+    "anchor_tick": 6403,
+    "screen_anchor_seconds": 223.93333333333334
+  },
+  {
+    "shot": 15,
+    "actual": "made",
+    "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+    "event_id": 26,
+    "anchor_tick": 6820,
+    "screen_anchor_seconds": 237.83333333333334
+  },
+  {
+    "shot": 16,
+    "actual": "made",
+    "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+    "event_id": 27,
+    "anchor_tick": 7112,
+    "screen_anchor_seconds": 247.56666666666666
+  },
+  {
+    "shot": 17,
+    "actual": "missed",
+    "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+    "event_id": 30,
+    "anchor_tick": 7374,
+    "screen_anchor_seconds": 256.3
+  }
+]

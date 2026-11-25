@@ -1,0 +1,90 @@
+{
+ "check": {
+  "group": "02 red",
+  "enrolment_shots": 9,
+  "scorer": "v1-upper (frozen fit and mapping)",
+  "shots": [
+   {
+    "shot_uid": "trajectory_training_batch_v2_011",
+    "scores": [
+     91.75937905951456
+    ],
+    "identical_bytes": true,
+    "frames_drawn_by_m3": 136,
+    "drawn_minus_tracked_px_mean": 5.430865025264666
+   },
+   {
+    "shot_uid": "trajectory_training_batch_v2_012",
+    "scores": [
+     30.75931773651105
+    ],
+    "identical_bytes": true,
+    "frames_drawn_by_m3": 148,
+    "drawn_minus_tracked_px_mean": 4.770149867635742
+   },
+   {
+    "shot_uid": "trajectory_training_batch_v2_013",
+    "scores": [
+     33.54217896634824
+    ],
+    "identical_bytes": true,
+    "frames_drawn_by_m3": 118,
+    "drawn_minus_tracked_px_mean": 4.499402897652922
+   },
+   {
+    "shot_uid": "trajectory_training_batch_v2_014",
+    "scores": [
+     87.92707612415579
+    ],
+    "identical_bytes": true,
+    "frames_drawn_by_m3": 124,
+    "drawn_minus_tracked_px_mean": 3.250593142653495
+   },
+   {
+    "shot_uid": "trajectory_training_batch_v2_015",
+    "scores": [
+     93.77344457376945
+    ],
+    "identical_bytes": true,
+    "frames_drawn_by_m3": 124,
+    "drawn_minus_tracked_px_mean": 3.3788554662759305
+   }
+  ],
+  "all_identical": true,
+  "compared": "every field of each shot_scored event except latency_s and compute_ms (wall clock), and the card's deviation map"
+ },
+ "fps": {
+  "settings": "yolo11m-pose and M3, conf 0.25, PyTorch on CUDA, frames 1280x720 from practice_session_02_camera_a_first_180s_cfr30.mp4; 20 warm-up and 300 timed frames of Engine.process (no profile)",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "rows": [
+   {
+    "imgsz": 1280,
+    "setup": "stock Accurate",
+    "fps": 58.851864853844845,
+    "ms_per_frame_mean": 16.99181499997394,
+    "ms_per_frame_p95": 17.51800999995794
+   },
+   {
+    "imgsz": 1280,
+    "setup": "stock Accurate + M3 display",
+    "fps": 29.900806764666193,
+    "ms_per_frame_mean": 33.443913666627246,
+    "ms_per_frame_p95": 33.90846500005864
+   },
+   {
+    "imgsz": 640,
+    "setup": "stock Accurate",
+    "fps": 94.76490249197181,
+    "ms_per_frame_mean": 10.552429999964565,
+    "ms_per_frame_p95": 10.972780000111017
+   },
+   {
+    "imgsz": 640,
+    "setup": "stock Accurate + M3 display",
+    "fps": 47.23219197575945,
+    "ms_per_frame_mean": 21.172000666689808,
+    "ms_per_frame_p95": 22.332420000429924
+   }
+  ]
+ }
+}

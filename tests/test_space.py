@@ -48,6 +48,15 @@ class SpaceTests(unittest.TestCase):
                 overlay = client.get(f"/api/shots/{shot['shot_id']}/pose").json()
                 self.assertEqual(overlay["shot_id"], shot["shot_id"])
 
+    def test_scorer_choices_are_visible_before_starting_a_session(self):
+        with TestClient(self.create_space()) as client:
+            response = client.get("/api/live/scorers")
+            self.assertEqual(response.status_code, 200)
+            data = response.json()
+            choices = {item["id"]: item["available"] for item in data["scorers"]}
+            self.assertEqual(set(choices), {"v1-upper", "deep", "upper"})
+            self.assertTrue(choices[data["default"]])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,5 +1,41 @@
 # Live shooting in the main dashboard
 
+## Pose-only fallback, optional (25 November 2026): keep it OFF
+
+**What it is:** a **Pose-only fallback (one person in view)** checkbox in the live form options and the upload settings, off by default.
+- **When on:** if the ball-to-hand evidence fails, a shot is scored as a "pose-only estimate" only if the selected shooter is the only person
+  in view for the whole -1.0/+0.3 s window and their pose shows a release in the shot window. Such shots are never reference shots.
+- **When off:** behaviour is byte-identical to before.
+
+**The pre-registered test failed** (`docs/data/one_person_fallback_v1`). With one player in view and the other removed from the detections,
+the visible player's catches and rebounds were taken for releases: 1 and 2 wrong attributions, and only 45% and 50% of shots scored, against
+the 2/3 needed. **Do not switch it on in the demo.** Shooting outputs are unchanged with the switch off or on.
+
+## Form scorer choice (24 November 2026)
+
+**Form scorer** (live: next to the form feedback options; upload: in the upload settings) is chosen before Start, like the outcome model.
+- **The choices:** **V1 upper - deep, default**, **V1 upper + A - fusion** or **A - classical upper body**: the three frozen scorers of the
+  final tests (`pose_03` section 4).
+- **The code:** `app/live/form.py` (`SCORERS`, `FrozenFormRuntime(device, scorer)`) loads them through `app.pose.engine`. That is
+  `frozen_scorer` for V1 upper and the fusion, and the pose app's own A logic for A. Each uses its own frozen 0-100 mapping, with no silent
+  fallback.
+- **What doesn't change:**
+  - the pose model (stock Accurate at 1280 px), the reference windows and B2 (identity only);
+  - saved profiles: they store the normalised windows, so one profile works with every scorer;
+  - `sample_navy_v1`, which stays sample-only;
+  - V1 upper cards, which are byte-identical to before (`tests/test_live_scorer_choice.py`).
+- **Exact match:** every choice gives exactly the cards of `courtvision.pose`'s own scoring of the same windows.
+- **Labels:** cards say "Scored by: …". Pose consultant shows the run's scorer, and upload runs store `pose_scorer` (key, label, file hashes)
+  in `provenance.json`.
+- **Missing files:** `GET /api/live/scorers` reports what this machine has. A missing or changed fit or mapping greys out only that choice,
+  with the message; V1 upper keeps working.
+
+| Choice (label) | Frozen fit | sha256 | Mapping | sha256 |
+|---|---|---|---|---|
+| V1 upper - deep, default | `outputs/pose/models/frozen/v1-upper.pkl` | `f494fd83…` | `data/pose/score_calibration_v1-upper.json` | `31189dcf…` |
+| V1 upper + A - fusion | `outputs/pose/models/frozen/v1-upper-plus-a.pkl` | `d92db755…` | `data/pose/score_calibration_fusion.json` | `9ef0aee8…` |
+| A - classical upper body | `outputs/pose/models/upper_final_a.pkl` (the frozen A fit) | `33b62b2b…` | `data/pose/score_calibration_upper.json` | `f0876adf…` |
+
 ## Shooter selection continuity (22 November 2026)
 
 The selected shooter was dropped when they bent, retrieved the ball or changed posture. The cause, from the demo11 replay

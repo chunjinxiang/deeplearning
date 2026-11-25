@@ -79,6 +79,10 @@
     if(failures.length&&!state.job)status(`${failures.length} stopped/failed jobs retained. Latest: ${failures.at(-1).error || failures.at(-1).state}. You can create another run from a prepared upload.`);
   }
   el('upload-refresh').onclick=guard(refresh);
+  // A form scorer whose frozen fit or mapping is missing on this machine is disabled; the default keeps working.
+  api('/api/live/scorers').then(data=>{const select=el('upload-scorer');if(!select)return;
+    for(const s of data.scorers||[]){const option=[...(select.options||[])].find(o=>o.value===s.id);if(option){option.disabled=!s.available;option.title=s.message||'';}}
+    if(select.selectedOptions?.[0]?.disabled)select.value=data.default||'v1-upper';}).catch(()=>{});
   el('upload-profile').onchange=()=>{
     const profile=state.profiles.find(x=>x.id===el('upload-profile').value);el('upload-compatible').checked=false;
     if(profile){el('upload-player').value=profile.player || profile.name;el('upload-camera').value=profile.camera_setup || '';el('upload-hand').value=profile.hand;}
@@ -86,7 +90,7 @@
   function settings() {
     if(!state.frame)throw Error('Choose a prepared upload and setup frame.');
     return {...state.marks,setup_frame:state.frame.index,model:el('upload-model').value,
-      pose_enabled:el('upload-pose').checked,court_enabled:el('upload-court').checked,
+      pose_enabled:el('upload-pose').checked,court_enabled:el('upload-court').checked,scorer:el('upload-scorer')?.value||'v1-upper',...(el('upload-pose-only')?.checked?{pose_only_fallback:true}:{}),
       player:el('upload-player').value,camera_setup:el('upload-camera').value,hand:el('upload-hand').value,
       profile_id:el('upload-profile').value || null,confirm_compatibility:el('upload-compatible').checked,
       calibration_confirmed:el('upload-calibration-confirm').checked};

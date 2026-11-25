@@ -1,0 +1,3993 @@
+{
+  "recipe": "Grouped by recording; original pretrained weights and normalization; fixed epochs; uncertain labels excluded; original unknown gate retained",
+  "summary": [
+    {
+      "epoch": 5,
+      "correct": 104,
+      "n": 123,
+      "balanced_accuracy": 0.8211805555555556,
+      "confusion": [
+        [
+          21,
+          4
+        ],
+        [
+          6,
+          83
+        ]
+      ],
+      "lost": [
+        "demo2:4",
+        "demo2:11"
+      ],
+      "gain": [
+        "demo9:3"
+      ]
+    },
+    {
+      "epoch": 15,
+      "correct": 103,
+      "n": 123,
+      "balanced_accuracy": 0.802662037037037,
+      "confusion": [
+        [
+          20,
+          5
+        ],
+        [
+          6,
+          83
+        ]
+      ],
+      "lost": [
+        "demo2:4",
+        "demo8:2"
+      ],
+      "gain": []
+    },
+    {
+      "epoch": 30,
+      "correct": 102,
+      "n": 123,
+      "balanced_accuracy": 0.7974537037037037,
+      "confusion": [
+        [
+          20,
+          5
+        ],
+        [
+          7,
+          82
+        ]
+      ],
+      "lost": [
+        "demo3:6",
+        "demo4:15",
+        "demo8:2",
+        "demo9:5"
+      ],
+      "gain": [
+        "demo7:5"
+      ]
+    },
+    {
+      "epoch": 60,
+      "correct": 100,
+      "n": 123,
+      "balanced_accuracy": 0.8003472222222222,
+      "confusion": [
+        [
+          21,
+          4
+        ],
+        [
+          10,
+          79
+        ]
+      ],
+      "lost": [
+        "demo2:4",
+        "demo3:6",
+        "demo4:15",
+        "demo4:16",
+        "demo5:3",
+        "demo8:2",
+        "demo9:5"
+      ],
+      "gain": [
+        "demo7:5",
+        "demo7:10"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "dataset": "demo2",
+      "shot": 1,
+      "actual": "missed",
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.38041386008262634,
+      "adapted": {
+        "5": {
+          "score": 0.2872328460216522,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.2055768221616745,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.12957310676574707,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.034137919545173645,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo2",
+      "shot": 2,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7884547114372253,
+      "adapted": {
+        "5": {
+          "score": 0.7374045252799988,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7472644448280334,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.816714346408844,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.85370272397995,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo2",
+      "shot": 3,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6242638528347015,
+      "adapted": {
+        "5": {
+          "score": 0.6207039952278137,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.6800198554992676,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8047378659248352,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.8743616938591003,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo2",
+      "shot": 4,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.5428296029567719,
+      "adapted": {
+        "5": {
+          "score": 0.4927217960357666,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.49124017357826233,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.5249847769737244,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.4500504434108734,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo2",
+      "shot": 5,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7289796471595764,
+      "adapted": {
+        "5": {
+          "score": 0.6970650553703308,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.6925137639045715,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.7430904507637024,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.7151501178741455,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo2",
+      "shot": 6,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7902799546718597,
+      "adapted": {
+        "5": {
+          "score": 0.7779119610786438,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.8268399238586426,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.9082410931587219,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9507719874382019,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo2",
+      "shot": 7,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6576458811759949,
+      "adapted": {
+        "5": {
+          "score": 0.6418573260307312,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.669506847858429,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.7557206153869629,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.7834246754646301,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo2",
+      "shot": 8,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7216777503490448,
+      "adapted": {
+        "5": {
+          "score": 0.6961745619773865,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7266602516174316,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8093367218971252,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.8450105786323547,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo2",
+      "shot": 9,
+      "actual": "missed",
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.152183897793293,
+      "adapted": {
+        "5": {
+          "score": 0.0889478251338005,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.0565243661403656,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.03351329639554024,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.014112732373178005,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo2",
+      "shot": 10,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.645316869020462,
+      "adapted": {
+        "5": {
+          "score": 0.61654132604599,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.6454584002494812,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.7280715107917786,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.7427158951759338,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo2",
+      "shot": 11,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.5381830334663391,
+      "adapted": {
+        "5": {
+          "score": 0.47687315940856934,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.511425793170929,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.6472036838531494,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.7266623377799988,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo2",
+      "shot": 12,
+      "actual": "missed",
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.29895760118961334,
+      "adapted": {
+        "5": {
+          "score": 0.181640163064003,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.11592834442853928,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.07165499776601791,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.023784123361110687,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo2",
+      "shot": 13,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7400217652320862,
+      "adapted": {
+        "5": {
+          "score": 0.727378785610199,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7797112464904785,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8711462616920471,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9231939315795898,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo3",
+      "shot": 1,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.42555487155914307,
+      "adapted": {
+        "5": {
+          "score": 0.36060866713523865,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.3290102481842041,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.35771647095680237,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.4349042475223541,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo3",
+      "shot": 2,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7266524136066437,
+      "adapted": {
+        "5": {
+          "score": 0.7089716792106628,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7516335844993591,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8439964652061462,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9308052062988281,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo3",
+      "shot": 3,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7365527153015137,
+      "adapted": {
+        "5": {
+          "score": 0.7186580300331116,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7472999691963196,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8269469141960144,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9045421481132507,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo3",
+      "shot": 4,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7190413475036621,
+      "adapted": {
+        "5": {
+          "score": 0.6948596835136414,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7159262299537659,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.793553352355957,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.8755421042442322,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo3",
+      "shot": 5,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "unknown",
+      "baseline_score": null,
+      "adapted": {
+        "5": {
+          "score": 0.40734174847602844,
+          "predicted": "unknown"
+        },
+        "15": {
+          "score": 0.41653570532798767,
+          "predicted": "unknown"
+        },
+        "30": {
+          "score": 0.5308067798614502,
+          "predicted": "unknown"
+        },
+        "60": {
+          "score": 0.7099550366401672,
+          "predicted": "unknown"
+        }
+      }
+    },
+    {
+      "dataset": "demo3",
+      "shot": 6,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.5720416009426117,
+      "adapted": {
+        "5": {
+          "score": 0.5335851311683655,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.5129638314247131,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.4943784177303314,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.4183531701564789,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo3",
+      "shot": 7,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "unknown",
+      "baseline_score": null,
+      "adapted": {
+        "5": {
+          "score": 0.20317403972148895,
+          "predicted": "unknown"
+        },
+        "15": {
+          "score": 0.2061759978532791,
+          "predicted": "unknown"
+        },
+        "30": {
+          "score": 0.31503674387931824,
+          "predicted": "unknown"
+        },
+        "60": {
+          "score": 0.6199061274528503,
+          "predicted": "unknown"
+        }
+      }
+    },
+    {
+      "dataset": "demo3",
+      "shot": 8,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7472220063209534,
+      "adapted": {
+        "5": {
+          "score": 0.753726065158844,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7985671162605286,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.862898588180542,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9096366763114929,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo3",
+      "shot": 9,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7832915484905243,
+      "adapted": {
+        "5": {
+          "score": 0.7737557888031006,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.8260736465454102,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.9131355285644531,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9691693782806396,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo3",
+      "shot": 10,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.803168773651123,
+      "adapted": {
+        "5": {
+          "score": 0.803857147693634,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.8355138897895813,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8920586109161377,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9364568591117859,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo3",
+      "shot": 11,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.5810561776161194,
+      "adapted": {
+        "5": {
+          "score": 0.5836391448974609,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.6328897476196289,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.7265765070915222,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.8199601173400879,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo3",
+      "shot": 12,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6614123582839966,
+      "adapted": {
+        "5": {
+          "score": 0.6058140993118286,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.6271612048149109,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.7548547387123108,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.8816971778869629,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo3",
+      "shot": 13,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7098305821418762,
+      "adapted": {
+        "5": {
+          "score": 0.6880056262016296,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.705880880355835,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.7705629467964172,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.8495838046073914,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo3",
+      "shot": 14,
+      "actual": "missed",
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.33882585167884827,
+      "adapted": {
+        "5": {
+          "score": 0.21384823322296143,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.11489439755678177,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.07329258322715759,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.0441579706966877,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo3",
+      "shot": 15,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7465732991695404,
+      "adapted": {
+        "5": {
+          "score": 0.736539900302887,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7910932898521423,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8873377442359924,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9562445282936096,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo3",
+      "shot": 16,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.582159161567688,
+      "adapted": {
+        "5": {
+          "score": 0.5216912031173706,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.5253246426582336,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.646022379398346,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.81077641248703,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo3",
+      "shot": 17,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6813889145851135,
+      "adapted": {
+        "5": {
+          "score": 0.648059070110321,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.6726921200752258,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.7681412696838379,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.8797824382781982,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo3",
+      "shot": 18,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "unknown",
+      "baseline_score": null,
+      "adapted": {
+        "5": {
+          "score": 0.04074824973940849,
+          "predicted": "unknown"
+        },
+        "15": {
+          "score": 0.028621410951018333,
+          "predicted": "unknown"
+        },
+        "30": {
+          "score": 0.02820160984992981,
+          "predicted": "unknown"
+        },
+        "60": {
+          "score": 0.04866177961230278,
+          "predicted": "unknown"
+        }
+      }
+    },
+    {
+      "dataset": "demo3",
+      "shot": 19,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6993574798107147,
+      "adapted": {
+        "5": {
+          "score": 0.6727396845817566,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.6801173090934753,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.7454355359077454,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.8350051045417786,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo3",
+      "shot": 20,
+      "actual": "missed",
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.2514026090502739,
+      "adapted": {
+        "5": {
+          "score": 0.1485826075077057,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.0802529975771904,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.053413406014442444,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.03193746879696846,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo3",
+      "shot": 21,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6675112843513489,
+      "adapted": {
+        "5": {
+          "score": 0.6348547339439392,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.6428576707839966,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.7020442485809326,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.7794106602668762,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo4",
+      "shot": 1,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6881327629089355,
+      "adapted": {
+        "5": {
+          "score": 0.6781285405158997,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.765436589717865,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8499693870544434,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9379358291625977,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo4",
+      "shot": 2,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.5992875695228577,
+      "adapted": {
+        "5": {
+          "score": 0.6186483502388,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7415316104888916,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8460690379142761,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.943658173084259,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo4",
+      "shot": 3,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7604381442070007,
+      "adapted": {
+        "5": {
+          "score": 0.7368515133857727,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7661428451538086,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.7906511425971985,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.8389986157417297,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo4",
+      "shot": 4,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6683797836303711,
+      "adapted": {
+        "5": {
+          "score": 0.6390381455421448,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.6861745715141296,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.7319037318229675,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.8228197693824768,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo4",
+      "shot": 5,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7533963322639465,
+      "adapted": {
+        "5": {
+          "score": 0.7565669417381287,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.824155330657959,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8738167881965637,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9323868751525879,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo4",
+      "shot": 6,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6086434125900269,
+      "adapted": {
+        "5": {
+          "score": 0.574495792388916,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.6066602468490601,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.6116192936897278,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.6401769518852234,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo4",
+      "shot": 7,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6418847143650055,
+      "adapted": {
+        "5": {
+          "score": 0.578478991985321,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.5564115643501282,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.5352495312690735,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.5440306663513184,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo4",
+      "shot": 8,
+      "actual": "missed",
+      "label_source": "existing reviewed label",
+      "baseline": "unknown",
+      "baseline_score": null,
+      "adapted": {
+        "5": {
+          "score": 0.5897307991981506,
+          "predicted": "unknown"
+        },
+        "15": {
+          "score": 0.672580897808075,
+          "predicted": "unknown"
+        },
+        "30": {
+          "score": 0.7356184124946594,
+          "predicted": "unknown"
+        },
+        "60": {
+          "score": 0.8091638684272766,
+          "predicted": "unknown"
+        }
+      }
+    },
+    {
+      "dataset": "demo4",
+      "shot": 9,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "unknown",
+      "baseline_score": null,
+      "adapted": {
+        "5": {
+          "score": 0.2634980380535126,
+          "predicted": "unknown"
+        },
+        "15": {
+          "score": 0.2771734893321991,
+          "predicted": "unknown"
+        },
+        "30": {
+          "score": 0.292289137840271,
+          "predicted": "unknown"
+        },
+        "60": {
+          "score": 0.37069085240364075,
+          "predicted": "unknown"
+        }
+      }
+    },
+    {
+      "dataset": "demo4",
+      "shot": 10,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6495120823383331,
+      "adapted": {
+        "5": {
+          "score": 0.6594277620315552,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7579177021980286,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8491607308387756,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.942467451095581,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo4",
+      "shot": 11,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.69105663895607,
+      "adapted": {
+        "5": {
+          "score": 0.6679123044013977,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7119129300117493,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.74564528465271,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.8058578372001648,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo4",
+      "shot": 12,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6878471970558167,
+      "adapted": {
+        "5": {
+          "score": 0.6676144599914551,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7143661379814148,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.7416593432426453,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.7906998991966248,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo4",
+      "shot": 13,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6866174936294556,
+      "adapted": {
+        "5": {
+          "score": 0.7261983752250671,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.8361232876777649,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.898071825504303,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9513587355613708,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo4",
+      "shot": 14,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6933993697166443,
+      "adapted": {
+        "5": {
+          "score": 0.6747635006904602,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7153384685516357,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.7588755488395691,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.8357838988304138,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo4",
+      "shot": 15,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6325914263725281,
+      "adapted": {
+        "5": {
+          "score": 0.55290287733078,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.5254341959953308,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.49921175837516785,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.45950260758399963,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo4",
+      "shot": 16,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.646196186542511,
+      "adapted": {
+        "5": {
+          "score": 0.619259774684906,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.6348587870597839,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.5829607844352722,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.4544546604156494,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo4",
+      "shot": 17,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7089358568191528,
+      "adapted": {
+        "5": {
+          "score": 0.6734762787818909,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.68400639295578,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.7195467948913574,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.8197442889213562,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo4",
+      "shot": 18,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "unknown",
+      "baseline_score": null,
+      "adapted": {
+        "5": {
+          "score": 0.7848780751228333,
+          "predicted": "unknown"
+        },
+        "15": {
+          "score": 0.9060031771659851,
+          "predicted": "unknown"
+        },
+        "30": {
+          "score": 0.9612013697624207,
+          "predicted": "unknown"
+        },
+        "60": {
+          "score": 0.9908280968666077,
+          "predicted": "unknown"
+        }
+      }
+    },
+    {
+      "dataset": "demo4",
+      "shot": 19,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.5691027343273163,
+      "adapted": {
+        "5": {
+          "score": 0.610931932926178,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.8017094731330872,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.9357897639274597,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9910150170326233,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo4",
+      "shot": 20,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6224843263626099,
+      "adapted": {
+        "5": {
+          "score": 0.5852176547050476,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.651114284992218,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.7269405722618103,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.7958492636680603,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo5",
+      "shot": 1,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.45487068593502045
+    },
+    {
+      "dataset": "demo5",
+      "shot": 3,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6490609645843506,
+      "adapted": {
+        "5": {
+          "score": 0.6226934790611267,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.5936132073402405,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.5241737365722656,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.4652843475341797,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo5",
+      "shot": 4,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7201215326786041,
+      "adapted": {
+        "5": {
+          "score": 0.7317183613777161,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7835332751274109,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8595353960990906,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.931805431842804,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo5",
+      "shot": 5,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.8286263346672058
+    },
+    {
+      "dataset": "demo5",
+      "shot": 6,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7038418650627136
+    },
+    {
+      "dataset": "demo5",
+      "shot": 7,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6684445738792419
+    },
+    {
+      "dataset": "demo5",
+      "shot": 8,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6902865469455719,
+      "adapted": {
+        "5": {
+          "score": 0.6610023379325867,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.6393119692802429,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.6002742648124695,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.5714312195777893,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo5",
+      "shot": 9,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.8677432537078857
+    },
+    {
+      "dataset": "demo5",
+      "shot": 10,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.640954852104187,
+      "adapted": {
+        "5": {
+          "score": 0.6042341589927673,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.5704224705696106,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.523688793182373,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.5033462047576904,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo5",
+      "shot": 11,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.8563865125179291
+    },
+    {
+      "dataset": "demo5",
+      "shot": 12,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7962357401847839
+    },
+    {
+      "dataset": "demo5",
+      "shot": 13,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7955565750598907
+    },
+    {
+      "dataset": "demo5",
+      "shot": 14,
+      "actual": "made",
+      "label_source": "additional provisional assistant visual review, 2026-11-21",
+      "baseline": "made",
+      "baseline_score": 0.7593775987625122,
+      "adapted": {
+        "5": {
+          "score": 0.7610874772071838,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7808639407157898,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8021776080131531,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.8598863482475281,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo5",
+      "shot": 15,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.8083755075931549
+    },
+    {
+      "dataset": "demo5",
+      "shot": 16,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6758906841278076
+    },
+    {
+      "dataset": "demo5",
+      "shot": 17,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.48902036249637604
+    },
+    {
+      "dataset": "demo5",
+      "shot": 18,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.8071934580802917
+    },
+    {
+      "dataset": "demo5",
+      "shot": 19,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.8799643814563751
+    },
+    {
+      "dataset": "demo5",
+      "shot": 20,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.12478271871805191
+    },
+    {
+      "dataset": "demo5",
+      "shot": 21,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6233033537864685
+    },
+    {
+      "dataset": "demo6",
+      "shot": 1,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6133531928062439,
+      "adapted": {
+        "5": {
+          "score": 0.618394672870636,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.6232858300209045,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.6099043488502502,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.6382420063018799,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo6",
+      "shot": 2,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.8203365504741669
+    },
+    {
+      "dataset": "demo6",
+      "shot": 3,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6878904700279236
+    },
+    {
+      "dataset": "demo6",
+      "shot": 4,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.27747616171836853
+    },
+    {
+      "dataset": "demo6",
+      "shot": 5,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6615591645240784
+    },
+    {
+      "dataset": "demo6",
+      "shot": 6,
+      "actual": "made",
+      "label_source": "additional provisional assistant visual review, 2026-11-21",
+      "baseline": "made",
+      "baseline_score": 0.7269345819950104,
+      "adapted": {
+        "5": {
+          "score": 0.6909622550010681,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.6783303618431091,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.704534113407135,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.7658701539039612,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo6",
+      "shot": 7,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.745875746011734
+    },
+    {
+      "dataset": "demo6",
+      "shot": 8,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.4376978278160095
+    },
+    {
+      "dataset": "demo6",
+      "shot": 9,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.8300829529762268
+    },
+    {
+      "dataset": "demo6",
+      "shot": 10,
+      "actual": "made",
+      "label_source": "user confirmed made after full-action replay, 2026-11-21",
+      "baseline": "made",
+      "baseline_score": 0.651575356721878,
+      "adapted": {
+        "5": {
+          "score": 0.618501603603363,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.6171477437019348,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.6774803996086121,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.7753405570983887,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo6",
+      "shot": 11,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.4268510639667511
+    },
+    {
+      "dataset": "demo6",
+      "shot": 12,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7790976762771606,
+      "adapted": {
+        "5": {
+          "score": 0.7695725560188293,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.8014339804649353,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.873185932636261,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9394130706787109,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo6",
+      "shot": 13,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "unknown",
+      "baseline_score": null
+    },
+    {
+      "dataset": "demo6",
+      "shot": 14,
+      "actual": "missed",
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.3563538193702698,
+      "adapted": {
+        "5": {
+          "score": 0.31127020716667175,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.2898498475551605,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.30008992552757263,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.302897185087204,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo6",
+      "shot": 15,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.808332234621048
+    },
+    {
+      "dataset": "demo6",
+      "shot": 16,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7308060824871063
+    },
+    {
+      "dataset": "demo6",
+      "shot": 17,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6854836940765381
+    },
+    {
+      "dataset": "demo6",
+      "shot": 18,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.5453410744667053
+    },
+    {
+      "dataset": "demo6",
+      "shot": 19,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7780900299549103
+    },
+    {
+      "dataset": "demo6",
+      "shot": 20,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7208638191223145
+    },
+    {
+      "dataset": "demo6",
+      "shot": 21,
+      "actual": null,
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7982735335826874
+    },
+    {
+      "dataset": "demo7",
+      "shot": 1,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7454212605953217,
+      "adapted": {
+        "5": {
+          "score": 0.7869840264320374,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7935966849327087,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8698375821113586,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9139290452003479,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo7",
+      "shot": 2,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7166515290737152,
+      "adapted": {
+        "5": {
+          "score": 0.7671020030975342,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.8081415295600891,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.9013857245445251,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9559369087219238,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo7",
+      "shot": 3,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7544481456279755,
+      "adapted": {
+        "5": {
+          "score": 0.8066582679748535,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.843932569026947,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.9269697070121765,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9723358154296875,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo7",
+      "shot": 4,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.8129237294197083,
+      "adapted": {
+        "5": {
+          "score": 0.84751957654953,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.8826723098754883,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.9451087117195129,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9773387908935547,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo7",
+      "shot": 5,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.4041905701160431,
+      "adapted": {
+        "5": {
+          "score": 0.43345871567726135,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.4402916729450226,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.5694752335548401,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.7304769158363342,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo7",
+      "shot": 6,
+      "actual": "missed",
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.32382796704769135,
+      "adapted": {
+        "5": {
+          "score": 0.2918136417865753,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.20413470268249512,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.15760725736618042,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.06915432959794998,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo7",
+      "shot": 7,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6878904700279236,
+      "adapted": {
+        "5": {
+          "score": 0.7395493984222412,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7533018589019775,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8312137126922607,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.8680736422538757,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo7",
+      "shot": 8,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7959389388561249,
+      "adapted": {
+        "5": {
+          "score": 0.8213843703269958,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.8158069252967834,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8879343867301941,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9329999089241028,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo7",
+      "shot": 9,
+      "actual": "missed",
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.48019568622112274,
+      "adapted": {
+        "5": {
+          "score": 0.4268188774585724,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.32072195410728455,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.2975015938282013,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.17592298984527588,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo7",
+      "shot": 10,
+      "actual": "missed",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6562430262565613,
+      "adapted": {
+        "5": {
+          "score": 0.6377227902412415,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.5583894848823547,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.564358651638031,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.4309404790401459,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo7",
+      "shot": 11,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6850913166999817,
+      "adapted": {
+        "5": {
+          "score": 0.7389737963676453,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7472867965698242,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8172895908355713,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.8481445908546448,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo7",
+      "shot": 12,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.39796750247478485,
+      "adapted": {
+        "5": {
+          "score": 0.4018622934818268,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.34748193621635437,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.35961803793907166,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.3135314881801605,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo7",
+      "shot": 13,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7188021540641785,
+      "adapted": {
+        "5": {
+          "score": 0.7570719718933105,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7761674523353577,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8737912178039551,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9303359985351562,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo7",
+      "shot": 14,
+      "actual": "missed",
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.4589960128068924,
+      "adapted": {
+        "5": {
+          "score": 0.42986252903938293,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.3135910928249359,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.24200887978076935,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.08428259938955307,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo7",
+      "shot": 15,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6285170018672943,
+      "adapted": {
+        "5": {
+          "score": 0.6620559096336365,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.6666420102119446,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.7779700756072998,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.8543339371681213,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo7",
+      "shot": 16,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6938252449035645,
+      "adapted": {
+        "5": {
+          "score": 0.7132253050804138,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.6955471634864807,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.7762297987937927,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.8209676742553711,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo7",
+      "shot": 17,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7776826620101929,
+      "adapted": {
+        "5": {
+          "score": 0.8237671256065369,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.8353805541992188,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.9073283076286316,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9488380551338196,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo7",
+      "shot": 18,
+      "actual": "missed",
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.4446282833814621,
+      "adapted": {
+        "5": {
+          "score": 0.42113229632377625,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.30263492465019226,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.222661554813385,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.06935051828622818,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo7",
+      "shot": 19,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.5605552792549133,
+      "adapted": {
+        "5": {
+          "score": 0.5801761746406555,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.536203920841217,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.5703619718551636,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.5373156666755676,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo7",
+      "shot": 20,
+      "actual": "missed",
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.143204465508461,
+      "adapted": {
+        "5": {
+          "score": 0.14621928334236145,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.15212203562259674,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.24738629162311554,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.44050896167755127,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo7",
+      "shot": 21,
+      "actual": "missed",
+      "label_source": "existing reviewed label",
+      "baseline": "unknown",
+      "baseline_score": null,
+      "adapted": {
+        "5": {
+          "score": 0.5658895373344421,
+          "predicted": "unknown"
+        },
+        "15": {
+          "score": 0.5664206147193909,
+          "predicted": "unknown"
+        },
+        "30": {
+          "score": 0.6842843890190125,
+          "predicted": "unknown"
+        },
+        "60": {
+          "score": 0.7728082537651062,
+          "predicted": "unknown"
+        }
+      }
+    },
+    {
+      "dataset": "demo7",
+      "shot": 22,
+      "actual": "missed",
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.4142662137746811,
+      "adapted": {
+        "5": {
+          "score": 0.35839080810546875,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.2655065357685089,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.24922607839107513,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.1504669189453125,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo8",
+      "shot": 1,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6646382808685303,
+      "adapted": {
+        "5": {
+          "score": 0.6956589818000793,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7548482418060303,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8361883163452148,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.877795398235321,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo8",
+      "shot": 2,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.5655631124973297,
+      "adapted": {
+        "5": {
+          "score": 0.5170779228210449,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.48560890555381775,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.4675784111022949,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.33141037821769714,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo8",
+      "shot": 3,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.5939070582389832,
+      "adapted": {
+        "5": {
+          "score": 0.6671488285064697,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.751551628112793,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8062540888786316,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.7899654507637024,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo8",
+      "shot": 4,
+      "actual": "missed",
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.4117729067802429,
+      "adapted": {
+        "5": {
+          "score": 0.37221431732177734,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.3150857985019684,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.257394403219223,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.13588322699069977,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo8",
+      "shot": 5,
+      "actual": "missed",
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.18288514018058777,
+      "adapted": {
+        "5": {
+          "score": 0.16350235044956207,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.14157728850841522,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.1284957379102707,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.10991853475570679,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo8",
+      "shot": 6,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7668058574199677,
+      "adapted": {
+        "5": {
+          "score": 0.7952117323875427,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.8467800617218018,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.9082089066505432,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9372285008430481,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo8",
+      "shot": 7,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.698054164648056,
+      "adapted": {
+        "5": {
+          "score": 0.7497909665107727,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.8064407706260681,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8503921627998352,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.8417043685913086,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo8",
+      "shot": 8,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7540062367916107,
+      "adapted": {
+        "5": {
+          "score": 0.7860657572746277,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.8377676010131836,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8995757102966309,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.941835343837738,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo8",
+      "shot": 9,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7546524405479431,
+      "adapted": {
+        "5": {
+          "score": 0.8081848621368408,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.8669748306274414,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.9119462966918945,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9259553551673889,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo8",
+      "shot": 10,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.8230696022510529,
+      "adapted": {
+        "5": {
+          "score": 0.8793666958808899,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.9366580843925476,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.9727619290351868,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9862446784973145,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo8",
+      "shot": 11,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.5375771522521973,
+      "adapted": {
+        "5": {
+          "score": 0.546593964099884,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.5906608700752258,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.6887204051017761,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.7127211689949036,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo8",
+      "shot": 12,
+      "actual": "missed",
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.09178602509200573,
+      "adapted": {
+        "5": {
+          "score": 0.06500151008367538,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.03764232620596886,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.022323573008179665,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.013723389245569706,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo8",
+      "shot": 13,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7486281394958496,
+      "adapted": {
+        "5": {
+          "score": 0.7599427103996277,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.8000943064689636,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8739247918128967,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9222560524940491,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo8",
+      "shot": 14,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "unknown",
+      "baseline_score": null,
+      "adapted": {
+        "5": {
+          "score": 0.7035689353942871,
+          "predicted": "unknown"
+        },
+        "15": {
+          "score": 0.8113886713981628,
+          "predicted": "unknown"
+        },
+        "30": {
+          "score": 0.9013651013374329,
+          "predicted": "unknown"
+        },
+        "60": {
+          "score": 0.9360861778259277,
+          "predicted": "unknown"
+        }
+      }
+    },
+    {
+      "dataset": "demo8",
+      "shot": 15,
+      "actual": "missed",
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.32509367167949677,
+      "adapted": {
+        "5": {
+          "score": 0.24082525074481964,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.15279458463191986,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.09449147433042526,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.031079048290848732,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo8",
+      "shot": 16,
+      "actual": "missed",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.617636114358902,
+      "adapted": {
+        "5": {
+          "score": 0.6554647088050842,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.6909114718437195,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.711637020111084,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.6517017483711243,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo8",
+      "shot": 17,
+      "actual": "missed",
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.48779092729091644,
+      "adapted": {
+        "5": {
+          "score": 0.49748262763023376,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.49907204508781433,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.4614427089691162,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.26307427883148193,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo8",
+      "shot": 18,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "unknown",
+      "baseline_score": null,
+      "adapted": {
+        "5": {
+          "score": 0.5394773483276367,
+          "predicted": "unknown"
+        },
+        "15": {
+          "score": 0.6549428105354309,
+          "predicted": "unknown"
+        },
+        "30": {
+          "score": 0.7841768264770508,
+          "predicted": "unknown"
+        },
+        "60": {
+          "score": 0.847355842590332,
+          "predicted": "unknown"
+        }
+      }
+    },
+    {
+      "dataset": "demo8",
+      "shot": 19,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7121855020523071,
+      "adapted": {
+        "5": {
+          "score": 0.7984248995780945,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.8786458969116211,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.9229925274848938,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9327519536018372,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo8",
+      "shot": 20,
+      "actual": "missed",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.7182991802692413,
+      "adapted": {
+        "5": {
+          "score": 0.7785617709159851,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.8459792137145996,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8898889422416687,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.8698413968086243,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo8",
+      "shot": 21,
+      "actual": "made",
+      "label_source": "existing reviewed label",
+      "baseline": "made",
+      "baseline_score": 0.6745228469371796,
+      "adapted": {
+        "5": {
+          "score": 0.6988799571990967,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7612106204032898,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8552095293998718,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.8953583836555481,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo8",
+      "shot": 22,
+      "actual": "missed",
+      "label_source": "existing reviewed label",
+      "baseline": "missed",
+      "baseline_score": 0.4209463894367218,
+      "adapted": {
+        "5": {
+          "score": 0.4058357775211334,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.38634833693504333,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.3697420060634613,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.24494870007038116,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo9",
+      "shot": 1,
+      "actual": "missed",
+      "label_source": "assistant visual review; provisional",
+      "baseline": "missed",
+      "baseline_score": 0.4554148465394974,
+      "adapted": {
+        "5": {
+          "score": 0.37007319927215576,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.30468595027923584,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.21956658363342285,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.15848545730113983,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo9",
+      "shot": 2,
+      "actual": "made",
+      "label_source": "user confirmed from full-action clip",
+      "baseline": "missed",
+      "baseline_score": 0.306201696395874,
+      "adapted": {
+        "5": {
+          "score": 0.2552279531955719,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.2184409350156784,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.1567041277885437,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.13501191139221191,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo9",
+      "shot": 3,
+      "actual": "missed",
+      "label_source": "assistant visual review; provisional",
+      "baseline": "made",
+      "baseline_score": 0.5362069010734558,
+      "adapted": {
+        "5": {
+          "score": 0.49849018454551697,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.520613968372345,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.5270974636077881,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.5616814494132996,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo9",
+      "shot": 4,
+      "actual": "made",
+      "label_source": "assistant visual review; provisional",
+      "baseline": "made",
+      "baseline_score": 0.8886034786701202,
+      "adapted": {
+        "5": {
+          "score": 0.903399646282196,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.9444285035133362,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.9725658893585205,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9919875264167786,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo9",
+      "shot": 5,
+      "actual": "made",
+      "label_source": "user confirmed from full-action clip",
+      "baseline": "made",
+      "baseline_score": 0.5543981790542603,
+      "adapted": {
+        "5": {
+          "score": 0.5395170450210571,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.5537406206130981,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.4972081184387207,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.4608876705169678,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo9",
+      "shot": 6,
+      "actual": "made",
+      "label_source": "assistant visual review; provisional",
+      "baseline": "made",
+      "baseline_score": 0.7766954600811005,
+      "adapted": {
+        "5": {
+          "score": 0.7775059342384338,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.814384400844574,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8511013984680176,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9198246002197266,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo9",
+      "shot": 7,
+      "actual": "missed",
+      "label_source": "user confirmed from full-action clip",
+      "baseline": "made",
+      "baseline_score": 0.7259302139282227,
+      "adapted": {
+        "5": {
+          "score": 0.7238907217979431,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7516482472419739,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.7453691363334656,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.756781816482544,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo9",
+      "shot": 8,
+      "actual": "made",
+      "label_source": "assistant visual review; provisional",
+      "baseline": "made",
+      "baseline_score": 0.7294159233570099,
+      "adapted": {
+        "5": {
+          "score": 0.7628337740898132,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.8385646939277649,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8972681164741516,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9513532519340515,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo9",
+      "shot": 9,
+      "actual": "made",
+      "label_source": "assistant visual review; provisional",
+      "baseline": "made",
+      "baseline_score": 0.7686898708343506,
+      "adapted": {
+        "5": {
+          "score": 0.812781810760498,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.9020928740501404,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.9606690406799316,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9898149371147156,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo9",
+      "shot": 10,
+      "actual": "made",
+      "label_source": "assistant visual review; provisional",
+      "baseline": "made",
+      "baseline_score": 0.6706902086734772,
+      "adapted": {
+        "5": {
+          "score": 0.6576258540153503,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.6905176043510437,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.7335760593414307,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.8431699872016907,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo9",
+      "shot": 11,
+      "actual": "made",
+      "label_source": "assistant visual review; provisional",
+      "baseline": "made",
+      "baseline_score": 0.7310944199562073,
+      "adapted": {
+        "5": {
+          "score": 0.7324268817901611,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7824459075927734,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8384324908256531,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9250780940055847,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo9",
+      "shot": 12,
+      "actual": "missed",
+      "label_source": "assistant visual review; provisional",
+      "baseline": "missed",
+      "baseline_score": 0.3288171589374542,
+      "adapted": {
+        "5": {
+          "score": 0.2306777834892273,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.1514032930135727,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.07974007725715637,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.04182644560933113,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "demo9",
+      "shot": 13,
+      "actual": "made",
+      "label_source": "assistant visual review; provisional",
+      "baseline": "made",
+      "baseline_score": 0.7262564897537231,
+      "adapted": {
+        "5": {
+          "score": 0.7272300720214844,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7555225491523743,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.7502663731575012,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.7815349102020264,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo9",
+      "shot": 14,
+      "actual": "made",
+      "label_source": "assistant visual review; provisional",
+      "baseline": "made",
+      "baseline_score": 0.6164389848709106,
+      "adapted": {
+        "5": {
+          "score": 0.6279658675193787,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7198402881622314,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8207420706748962,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9241631627082825,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "demo9",
+      "shot": 15,
+      "actual": "made",
+      "label_source": "assistant visual review; provisional",
+      "baseline": "made",
+      "baseline_score": 0.7995644509792328,
+      "adapted": {
+        "5": {
+          "score": 0.8216135501861572,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.879425585269928,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.9200544357299805,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9624034762382507,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "new",
+      "shot": 1,
+      "actual": null,
+      "label_source": "pending confirmation",
+      "baseline": "made",
+      "baseline_score": 0.7164429426193237,
+      "adapted": {
+        "5": {
+          "score": 0.7235038876533508,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7747548222541809,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.8255607485771179,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.897504985332489,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "new",
+      "shot": 2,
+      "actual": null,
+      "label_source": "pending confirmation",
+      "baseline": "made",
+      "baseline_score": 0.5124921202659607,
+      "adapted": {
+        "5": {
+          "score": 0.41210857033729553,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.3761015832424164,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.33854374289512634,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.3041479289531708,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "new",
+      "shot": 3,
+      "actual": null,
+      "label_source": "pending confirmation",
+      "baseline": "made",
+      "baseline_score": 0.8009028434753418,
+      "adapted": {
+        "5": {
+          "score": 0.8308997750282288,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.8892030715942383,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.9201059937477112,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9509100914001465,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "new",
+      "shot": 4,
+      "actual": null,
+      "label_source": "pending confirmation",
+      "baseline": "made",
+      "baseline_score": 0.8917631208896637,
+      "adapted": {
+        "5": {
+          "score": 0.9155807495117188,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.9566653370857239,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.9785387516021729,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.991839587688446,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "new",
+      "shot": 5,
+      "actual": null,
+      "label_source": "pending confirmation",
+      "baseline": "made",
+      "baseline_score": 0.6847127377986908,
+      "adapted": {
+        "5": {
+          "score": 0.6524581909179688,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.6928108334541321,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.7171017527580261,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.7190831303596497,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "new",
+      "shot": 6,
+      "actual": null,
+      "label_source": "pending confirmation",
+      "baseline": "made",
+      "baseline_score": 0.601639598608017,
+      "adapted": {
+        "5": {
+          "score": 0.6197338700294495,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.6875152587890625,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.7079574465751648,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.7333688139915466,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "new",
+      "shot": 7,
+      "actual": null,
+      "label_source": "pending confirmation",
+      "baseline": "made",
+      "baseline_score": 0.8417266011238098,
+      "adapted": {
+        "5": {
+          "score": 0.8825785517692566,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.9463813304901123,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.9780872464179993,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.9929754137992859,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "new",
+      "shot": 8,
+      "actual": null,
+      "label_source": "pending confirmation",
+      "baseline": "missed",
+      "baseline_score": 0.22688175737857819,
+      "adapted": {
+        "5": {
+          "score": 0.19808046519756317,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.1578507423400879,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.11538980156183243,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.15936988592147827,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "new",
+      "shot": 9,
+      "actual": null,
+      "label_source": "pending confirmation",
+      "baseline": "missed",
+      "baseline_score": 0.34532105922698975,
+      "adapted": {
+        "5": {
+          "score": 0.22006726264953613,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.1406698077917099,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.0749150887131691,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.03239716216921806,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "new",
+      "shot": 10,
+      "actual": null,
+      "label_source": "pending confirmation",
+      "baseline": "missed",
+      "baseline_score": 0.419004425406456,
+      "adapted": {
+        "5": {
+          "score": 0.36791691184043884,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.37256765365600586,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.3413100242614746,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.2876858413219452,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "new",
+      "shot": 11,
+      "actual": null,
+      "label_source": "pending confirmation",
+      "baseline": "made",
+      "baseline_score": 0.6746228635311127,
+      "adapted": {
+        "5": {
+          "score": 0.6747207641601562,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.6943523287773132,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.6976311802864075,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.7414042949676514,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "new",
+      "shot": 12,
+      "actual": null,
+      "label_source": "pending confirmation",
+      "baseline": "made",
+      "baseline_score": 0.595818042755127,
+      "adapted": {
+        "5": {
+          "score": 0.5407814383506775,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.5678856372833252,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.6112499833106995,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.6868898272514343,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "new",
+      "shot": 13,
+      "actual": null,
+      "label_source": "pending confirmation",
+      "baseline": "unknown",
+      "baseline_score": null,
+      "adapted": {
+        "5": {
+          "score": 0.38603925704956055,
+          "predicted": "unknown"
+        },
+        "15": {
+          "score": 0.43501266837120056,
+          "predicted": "unknown"
+        },
+        "30": {
+          "score": 0.5049706697463989,
+          "predicted": "unknown"
+        },
+        "60": {
+          "score": 0.628821074962616,
+          "predicted": "unknown"
+        }
+      }
+    },
+    {
+      "dataset": "new",
+      "shot": 14,
+      "actual": null,
+      "label_source": "pending confirmation",
+      "baseline": "missed",
+      "baseline_score": 0.21868061274290085,
+      "adapted": {
+        "5": {
+          "score": 0.1458386480808258,
+          "predicted": "missed"
+        },
+        "15": {
+          "score": 0.0743269994854927,
+          "predicted": "missed"
+        },
+        "30": {
+          "score": 0.02227487601339817,
+          "predicted": "missed"
+        },
+        "60": {
+          "score": 0.006967268418520689,
+          "predicted": "missed"
+        }
+      }
+    },
+    {
+      "dataset": "new",
+      "shot": 15,
+      "actual": null,
+      "label_source": "pending confirmation",
+      "baseline": "made",
+      "baseline_score": 0.6677476465702057,
+      "adapted": {
+        "5": {
+          "score": 0.6698122024536133,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.716450035572052,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.7479429841041565,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.8077249526977539,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "new",
+      "shot": 16,
+      "actual": null,
+      "label_source": "pending confirmation",
+      "baseline": "made",
+      "baseline_score": 0.6169842481613159,
+      "adapted": {
+        "5": {
+          "score": 0.6385374069213867,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.6903966069221497,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.7284712791442871,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.8059232831001282,
+          "predicted": "made"
+        }
+      }
+    },
+    {
+      "dataset": "new",
+      "shot": 17,
+      "actual": null,
+      "label_source": "pending confirmation",
+      "baseline": "made",
+      "baseline_score": 0.7407324910163879,
+      "adapted": {
+        "5": {
+          "score": 0.7461621761322021,
+          "predicted": "made"
+        },
+        "15": {
+          "score": 0.7543315887451172,
+          "predicted": "made"
+        },
+        "30": {
+          "score": 0.670130729675293,
+          "predicted": "made"
+        },
+        "60": {
+          "score": 0.5335593819618225,
+          "predicted": "made"
+        }
+      }
+    }
+  ]
+}

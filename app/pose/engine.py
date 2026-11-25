@@ -33,11 +33,19 @@ DETECTORS = {"lite-court": (LITE_STUDENT, LITE_SIZES), "lite-general": (LITE_STO
              "accurate": ("yolo11m-pose", {"file": 1280, "live": 1280}),
              "max": ("yolo11x-pose", {"file": 1920})}                # task 12's teacher, one pass; video files only (post-freeze task A)
 ALIASES = {"lite": "lite-court", "lite-stock": "lite-general"}      # the names before task 12b, kept for saved runs and scripts
-FILE_ONLY = ("max",)
+FILE_ONLY = ("max", "m3")
 # Post-freeze task A (data/pose/max_model.json): max feeds the scorers only if its scores agree with Accurate's (pooled Spearman at least
 # 0.9 for V1 upper and V1 upper + A on old own shots). Otherwise it is for pose display only: no enrolment and no score.
 MAX_FEEDS_SCORERS = False
 DISPLAY_ONLY_NOTE = "max is for pose display only: its scores didn't agree closely enough with Accurate's (app/pose/README.md)"
+# M3 (task 12c): pose display only, for video files. Its scores didn't agree with Accurate's, and it didn't help V1 upper (post-M3 task), so
+# with "m3" stock Accurate's joints are still tracked and scored, and M3 only draws the skeleton. The weights are not committed.
+M3_DISPLAY = "generality-m3-960"
+M3_DISPLAY_SHA256 = "0e2023b92c579165dae99732629719eeb3f6797492dca9c74ded7fc6420c0155"
+M3_DISPLAY_PATH = extract.ROOT / ".cache/models" / f"{M3_DISPLAY}.pt"
+DISPLAY_MODELS = {"m3": ("accurate", M3_DISPLAY_PATH, M3_DISPLAY_SHA256)}      # choice: (detector whose joints are scored, weights, sha256)
+DISPLAY_IOU = 0.5              # a display person draws a tracked person if their boxes overlap at least this much
+M3_NOTE = "m3: the skeleton is drawn from M3 (task 12c); the joints that are scored come from stock Accurate, unchanged"
 
 
 SCORERS = ("v1-upper", "upper", "deep", "b2")
@@ -138,6 +146,25 @@ def lite_student_weights():
     if extract.digest(LITE_STUDENT_PATH) != LITE_STUDENT_SHA256:
         raise ValueError(f"{LITE_STUDENT_PATH.name} does not match the recorded sha256.")
     return LITE_STUDENT_PATH
+
+
+def make_detectors(model=None, device=None, imgsz=None, live=False, backend="torch", int8=False):
+    """(detector whose joints are tracked and scored, display detector or None). For "m3", stock Accurate is the first and M3 the
+    second, at Accurate's input size; any other choice has no display detector."""
+    choice = ALIASES.get(model, model)
+    if choice not in DISPLAY_MODELS:
+        return PoseDetector(model, device=device, imgsz=imgsz, live=live, backend=backend, int8=int8), None
+    if live:
+        raise ValueError(f"--model {choice} is for video files only: it runs two pose models on every frame")
+    scored_by, weights, sha256 = DISPLAY_MODELS[choice]
+    if not weights.is_file():
+        raise FileNotFoundError(f"{weights.name} is not in .cache/models: --model {choice} needs it (not committed; see app/pose/README.md)")
+    if extract.digest(weights) != sha256:
+        raise ValueError(f"{weights.name} does not match the recorded sha256.")
+    detector = PoseDetector(scored_by, device=device, imgsz=imgsz, live=live, backend=backend, int8=int8)
+    display = PoseDetector(scored_by, device=device, imgsz=detector.imgsz, live=live, weights=weights)
+    display.choice = choice
+    return detector, display
 
 
 class PoseDetector:
@@ -374,8 +401,12 @@ class Result:
 class Engine:
     """Frames -> overlay + events. ``detector`` may be None when detections are passed to ``update``."""
 
-    def __init__(self, detector=None, b2=None, store=None, identity_threshold=None, score_norm="spread", scorer=None, device=None, backend=None):
+    def __init__(self, detector=None, b2=None, store=None, identity_threshold=None, score_norm="spread", scorer=None, device=None, backend=None,
+                 display_detector=None):
         self.detector = detector
+        self.display_detector = display_detector       # draws only: tracking, releases, enrolment and scores never read it
+        self.display_model = getattr(display_detector, "choice", None) if display_detector is not None else None
+        self.display = None                            # the display model's (boxes, keypoints) of the latest frame
         self.device = device or getattr(detector, "device", None) or "auto"         # the scorers' device follows the pose model's
         self.backend = backend or getattr(detector, "backend", "torch")
         self.b2 = b2
@@ -742,12 +773,15 @@ class Engine:
         """Detect people in a frame and update the engine; returns a ``Result``."""
         self.frame_size = (frame.shape[1], frame.shape[0])
         boxes, keypoints = self.detector(frame)
-        return self.update(time.perf_counter() if timestamp is None else timestamp, boxes, keypoints, frame)
+        display = self.display_detector(frame) if self.display_detector is not None else None
+        return self.update(time.perf_counter() if timestamp is None else timestamp, boxes, keypoints, frame, display)
 
-    def update(self, t, boxes, keypoints, frame=None):
+    def update(self, t, boxes, keypoints, frame=None, display=None):
         """One frame of detections (boxes [N, 4], keypoints [N, 17, 3] in pixels) at stream time t; ``frame``
-        (BGR image) is only needed for torso colours."""
+        (BGR image) is only needed for torso colours. ``display``: the display model's (boxes, keypoints) of the same frame, which
+        only the overlay reads."""
         wall = time.perf_counter()
+        self.display = display
         self.now = t
         self.wall_times.append(wall)
         self.stream_wall.append((t, wall))
@@ -833,12 +867,25 @@ class Engine:
         rise = extract.wrist_rise(np.array([track.keypoints[-1]]), np.array([track.box]))[0, index]
         return "set" if np.isfinite(rise) and rise > 0 else "ready"
 
+    def drawn_pose(self, box):
+        """(keypoints to draw, their model) for a tracked box: the display model's person that overlaps it best, else the tracked joints."""
+        boxes, keypoints = (np.asarray(part, float) for part in self.display)
+        if len(boxes):
+            overlap = extract.box_iou([box], boxes.reshape(-1, 4))[0]
+            best = int(np.argmax(overlap))
+            if overlap[best] >= DISPLAY_IOU:
+                return keypoints.reshape(-1, 17, 3)[best], self.display_model
+        return None, None
+
     def overlay(self):
         tracks = []
         for track_id in self.visible:
             track = self.tracker.tracks[track_id]
             role = "selected" if track_id == self.selected else ("shooter" if track_id == self.shooter else "other")
             tracks.append({"id": track_id, "box": track.box, "keypoints": track.keypoints[-1], "role": role})
+            if self.display_model is not None:
+                drawn, source = self.drawn_pose(track.box) if self.display is not None else (None, None)
+                tracks[-1].update({"keypoints": track.keypoints[-1] if drawn is None else drawn, "pose_source": source or "accurate"})
         highlight = None
         if self.card is not None and self.now < self.highlight_until and self.shooter is not None:
             highlight = {"track": self.shooter, "joint": self.mirrored_joint(self.card["top"]["joint"])}
@@ -848,7 +895,7 @@ class Engine:
             player = f"enrolling {self.enrolment['name']} ({len(self.enrolment['accepted'])}/{self.enrolment['target']})"
         else:
             player = self.profile.name if self.profile else None
-        return {"tracks": tracks, "shooter": self.shooter, "phase": self.phase(), "fps": self.fps,
+        return {"tracks": tracks, "shooter": self.shooter, "phase": self.phase(), "fps": self.fps, "display_model": self.display_model,
                 "player": player, "message": message, "suggestion": self.suggestion,
                 "selection": ("lost" if self.lost else "searching" if searching
                               else "selected" if self.selected is not None else "auto"),

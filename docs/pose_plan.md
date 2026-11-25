@@ -324,6 +324,89 @@ All four are drawn once per shot, and both phones of a pair get the same draw, s
 
 **Rule.** V3-aug joins the online test if its SPL random-camera AUC over non-knee faults is not more than 0.03 below block 1's on the same 2 players. A 2-player mean against the 5-player bar of 0.745 would mostly show which players were picked, so that bar is reported and doesn't decide. If V3-aug joins, it is a fifth candidate under "One rule for all candidates", and the report states how many were compared, 4 or 5. Its 0-100 mapping then rests on 2 players, as only 2 fold models exist, and is reported as such.
 
+## Task 12c: pre-registration, M3 (17 Nov, before any training or result; `data/pose/generality_results.json`, `data/pose/m3_agreement.json`)
+
+**Question.** M2 passed TrackID Outdoor but failed COCO val AP (0.348 at 1280 px, where 0.354 was needed). Do more COCO replay and a gentler
+learning rate keep general pose skill while keeping the court gain? **M3 is the third pose fine-tune attempt, after L2 and M2, and there will be
+no fourth, whatever the result.** No frozen scorer, rule threshold or M2 result changes.
+
+**Recipe: M2's, with exactly two changes.** M2's settings are read from its run (`args.yaml`, Ultralytics 8.4.173): yolo11m-pose from its COCO
+weights, 960 px, batch 12, at most 50 epochs with patience 15, seed 0, deterministic, the task 12b data lists (`generality.yaml`), Ultralytics
+defaults otherwise. M2 had `optimizer: auto`, which chose MuSGD with lr0 0.01 and warmup bias lr 0 (the head's class layers at 3x).
+It built the optimizer with momentum 0.9, but warmup sets momentum from the first step, ending at the default 0.937, which M2 trained with.
+1. **COCO replay 60%:** every epoch is all 20,428 scene images plus a fresh draw of 30,642 COCO images, shuffled, so each batch of 12 is 60% COCO
+   on average (M2: 13,619, 40%). Epochs are 1.5 times M2's (4,256 batches), so training takes about 15-16 h.
+2. **Half the learning rate:** MuSGD, lr0 0.005, warmup bias lr 0, set explicitly, as `auto` ignores lr0; momentum stays at the
+   default, as for M2. The 3x groups halve too.
+
+The only other code difference: M3's COCO draw is keyed to the epoch number, so a run resumed from `last.pt` after a restart draws the same
+images as an uninterrupted one. M2's sampler is unchanged.
+
+**Data.** The same lists as task 12b: never the TrackID3x3 test videos, the 6 Nov session, the online test videos or the reserved own clips
+(`generality.check_lists` refuses them).
+
+**Primary rule, M2's, unchanged.** M3 qualifies as "Accurate (fine-tuned)" only if both hold, at 1280 px against stock Accurate at 1280 px:
+- COCO val2017 pose AP (Ultralytics' COCO-style metric, as for M2) at least 0.354, which is stock's 0.384 minus 0.03;
+- TrackID3x3 Outdoor (`IMG_0104`) PCK at 0.1 above stock's, with the 95% paired bootstrap CI (2-second blocks) above 0.
+
+**Secondary rule, score agreement, the method of post-freeze task A ("max") unchanged.** The 102 labelled old own adaptation shots (01 navy,
+01 red, 02 red); the app's scoring path (`live.FormScorer`, frozen fits and mappings, PyTorch on the GPU); each group enrols its first 10
+usable shots per pose model and scores every later shot. M3 at 1280 px may feed the scorers only if the Spearman between its scores and stock
+Accurate's (the stored keypoints), pooled over the later shots both made usable, is at least 0.9 for both V1 upper and V1 upper + A. Otherwise
+M3 is for pose display and player finding only: no enrolment and no score. The secondary rule only matters if the primary one passes; if the
+primary fails, M3 isn't offered at all. Both are reported either way.
+
+**Reported, not deciding:** the 960 px rows, COCO keypoints-only AP, Indoor and Drone PCK, agreement with the teacher on the validation scenes,
+jitter, per-group Spearman, the mean score difference, and Spearman on the shots in own validation blocks only.
+
+**Limits, stated now.** One seed. Unlike max, M3 trained on teacher labels of frames from some of the agreement shots (own training blocks), so
+the validation-block subset is reported beside the pooled number. Wiring a qualifying M3 into the app is a separate task.
+
+## Post-M3 task: M3 in the V1 upper chain (pre-registered 17 Nov, before any result; `data/pose/m3_chain.json`)
+
+**Question.** Does M3 improve V1 upper's fault detection? M3 passed its pose rule but failed score agreement, so it doesn't feed the scorers
+(task 12c). This test asks whether its poses would make V1 upper better at catching arm faults. **This is development data, not an
+independent test.** Nothing in the app changes, whatever the result: scoring stays stock Accurate, then V1 upper. No frozen fit, mapping,
+score or rule changes.
+
+**Data.**
+- Old own footage only: the same shots and injected faults as the earlier own-footage arm-fault test (tasks 10g and 10h).
+- The shots are the labelled old own adaptation shots (`score_diagnosis.own_shots`). The faults are 2D elbow flare and short follow-through at 4
+  sizes (`generalisation.fault_windows`).
+- Never the 6 Nov session, the online videos, the TrackID3x3 test or the reserved own clips.
+- **M3's keypoints were extracted on 17 Nov for task 12c's agreement check.** They cover these 102 shots, at 1280 px, with the M3 weights
+  (sha256 `0e2023b9...0155`), and they are reused. No fault AUC has been computed from them.
+
+**Two chains, same shots, same enrolment.**
+- **Chains:** stock Accurate's keypoints, then the frozen V1 upper; and M3's keypoints, then the same frozen V1 upper (`frozen.saved_fit`, the
+  app's scorer).
+- **Each chain's own release and window:** each chain finds the release and the 48-frame window from its own poses (`datasets.own_sequence`).
+- **What is fixed from the stock chain, as in the earlier test (`generalisation.own_groups`):**
+  - the groups and the order of shots;
+  - the enrolment shots: the first 10 usable shots of each group, minus the ones B2 flags as outliers;
+  - the later shots.
+- **Common shots only:** both chains use only shots that both pose models made usable. A shot M3 makes unusable is dropped from both chains.
+
+**Measure.**
+- **AUC:** the mean arm-fault AUC over groups, the 2 faults and 4 sizes (`generalisation.mean_auc`), on the raw V1 upper distance, with no 0-100
+  mapping. Dividing by a group's typical distance, the distance ratio, gives the same AUC.
+- **CI:** a paired bootstrap of the difference, M3 minus stock. 1000 resamples of later shots within groups, the same picks for both chains, and
+  seed 0, as in task 10g.
+
+**Rule.** "M3 helps" only if the 95% CI's lower bound is above 0; otherwise there is no evidence that M3 helps.
+
+**Reported, not deciding:**
+- A, frozen, on both chains, as a reference;
+- AUC per group and per fault;
+- how many shots each pose model made usable, of 102;
+- the stock chain on all of its usable shots, beside the recorded 0.583. The frozen fit isn't the fit of 6 Nov, so a small gap is possible.
+
+**Limits, stated now.**
+- Development data: these shots were used to develop the scorers.
+- The faults are synthetic 2D changes to the arm.
+- M3 trained on teacher labels of frames from some of these shots (own training blocks), which may flatter it.
+- One run.
+
 ## UI-PRMD transfer test (pre-registered 16 Nov, before any score; `data/pose/uiprmd_results.json`)
 
 A separate experiment: does our personalised consistency scoring, exactly as frozen, separate correct from incorrect rehab exercise
@@ -663,6 +746,9 @@ Remaining pose tasks (after the final modelling decision):
 12b. (Pose estimators.) Fine-tune Lite and Accurate for generality, with COCO replay, see "Task 12b: pre-registration" above. This shares its number with the
     online test videos line. Done: neither qualifies, so the task 12 Lite and stock Accurate stay, see "Task 12b result, M2" and "Task 12b result, L2"
     below.
+12c. (Pose estimators.) M3: Accurate fine-tuned with 60% COCO replay and half M2's learning rate, the third and last pose fine-tune, see
+    "Task 12c: pre-registration, M3" above. Done: M3 passes the primary rule and fails score agreement, so it is for pose display and player
+    finding only, see "Task 12c result, M3" below.
 13. (Optional) temporal keypoint refiner.
 14. `pose_03` final evaluation. Models frozen 10 Nov; the final tests are done, see "Final test results, 10 Nov 2026" above. After the online
     re-run (11 Nov, corrected hands), V1 upper is the default, A the classical scorer and V1 upper + A the Deep option.
@@ -850,6 +936,98 @@ Scorings not chosen, and not eligible: V3-early block 1 all tokens 0.712, block 
 - Fine-tuning lost ground on SPL, as in task 10d: V3-early is 0.043 below the same scoring frozen, and it isn't better across views. Passing the bar only shows it hasn't badly forgotten mocap. The online test is the first evidence on whether real footage helped.
 - Part of that drop may come from the PCA and not the weights: A-real changes only its PCA and normal-variation model, and it falls from 0.938 to 0.831 on clean SPL. V3 used the same mix, and the two effects weren't separated. A's 0.938 is inflated (task 10g), and under noise 0.01 the two are close: A-real 0.751, A 0.762.
 - One seed, 3 online shooters, synthetic faults, and unlabelled group pairs whose shooting hand is unconfirmed, as stated in the pre-registration.
+
+## Post-M3 task result: M3 in the V1 upper chain (`pose_03` section 8, `data/pose/m3_chain.json`)
+
+**Result: no evidence that M3 helps.** On the old own development shots, V1 upper's arm-fault AUC is 0.570 on M3's poses and 0.583 on stock
+Accurate's. The difference, M3 minus stock, is -0.012, with a 95% paired CI of -0.034 to +0.008, so its lower bound isn't above 0. Scoring stays
+stock Accurate, then V1 upper, as it would whatever the result. This is development data, not an independent test.
+
+| Frozen scorer, raw distance | Stock Accurate chain | M3 chain | M3 minus stock (95% CI) | Role |
+|---|---|---|---|---|
+| **V1 upper** | 0.583 | 0.570 | -0.012 (-0.034 to +0.008) | **The rule: M3 doesn't help** |
+| A | 0.612 | 0.626 | +0.014 (-0.015 to +0.041) | Reference |
+
+**Shots.**
+- Each pose model made 100 of the 102 labelled shots usable, the same 100, so no shot was dropped from either chain.
+- Enrolment, after B2's outlier flags on the stock chain: 8, 9 and 9 shots for 01 navy, 01 red and 02 red.
+- Later shots scored: 25, 15 and 26 (66 in all).
+
+**Reported, not deciding:**
+- V1 upper per group, stock against M3: 01 navy 0.605 and 0.572, 01 red 0.614 and 0.590, 02 red 0.530 and 0.549.
+- V1 upper per fault: elbow flare 0.570 and 0.565, short follow-through 0.595 and 0.575.
+- A per fault: elbow flare 0.569 and 0.610, short follow-through 0.655 and 0.641.
+- **Reproduction:** the stock chain reproduces the recorded own-footage AUCs exactly, 0.583 for V1 upper and 0.612 for A. The stock windows
+  rebuilt by the path M3's windows take differ from the stored ones by at most 1.2e-7.
+
+**What to keep in mind:**
+- M3's better court poses don't carry over to V1 upper's arm-fault detection on these shots. Why wasn't tested. Task 12c found that M3
+  also shifts the scores.
+- A's small gain on M3 has a CI that includes 0, and A isn't part of the rule.
+- One run on development data with synthetic 2D faults. M3 trained on teacher labels of frames from some of these shots.
+
+## Task 12c result, M3 (`pose_03` section 8, `data/pose/generality_results.json`, `data/pose/m3_agreement.json`)
+
+**Decision:** M3 qualifies as "Accurate (fine-tuned)" under the primary rule: it passes COCO AP and Outdoor. It fails the secondary rule, so it
+may be used for pose display and player finding only, with no enrolment and no score. The frozen scorers keep stock Accurate poses. Offering M3
+in the app is a separate task, as pre-registered. This was the last pose fine-tune. M3's weights aren't committed: `generality-m3-960.pt`, sha256
+`0e2023b92c579165dae99732629719eeb3f6797492dca9c74ded7fc6420c0155`.
+
+| Check, fixed before any training | Stock Accurate, 1280 px | M2, 1280 px | M3, 1280 px | Needed | M3 passes |
+|---|---|---|---|---|---|
+| COCO val AP | 0.384 | 0.348 | 0.381 | at least 0.354 | Yes |
+| Outdoor PCK at 0.1 | 0.792 | 0.936 | 0.940 | CI of difference above 0: +0.118 to +0.177 | Yes |
+| Score agreement with stock Accurate, pooled Spearman, V1 upper (66 shots) | | | 0.793 | at least 0.9 | **No** |
+| The same, V1 upper + A (66 shots) | | | 0.762 | at least 0.9 | **No** |
+
+Other results, reported, not deciding. Stock Accurate, M2 and M3 at 1280 px:
+- **TrackID:**
+  - PCK at 0.1: Indoor 0.586, 0.910 and 0.910; Drone 0.608, 0.914 and 0.935.
+  - M3's paired differences against stock have CIs above 0 on every subset, for PCK and found rate.
+- **COCO:**
+  - Keypoints only: 0.565, 0.511 and 0.560.
+  - Box AP: 0.484, 0.602 and 0.627.
+  - At 960 px, M3 reaches 0.411, against stock's 0.435 and M2's 0.376.
+- **Agreement with the teacher:**
+  - Own validation: 0.981, 0.982 and 0.985.
+  - Indoor: 0.646, 0.793 and 0.787.
+  - Outdoor: 0.890, 0.957 and 0.957.
+  - Basketball-51's unseen games: 0.346, 0.564 and 0.571.
+- **Jitter, on 16 still windows:** 0.0035, 0.0029 and 0.0031.
+- **Score agreement per group, V1 upper / V1 upper + A:**
+  - 01 navy: 0.714 / 0.552;
+  - 01 red: 0.829 / 0.668;
+  - 02 red: 0.968 / 0.951.
+- **Score levels:** M3's scores sit below stock Accurate's, by 17.3 points on average for V1 upper and 12.3 for V1 upper + A. For 01 navy the
+  gap is 31 points on average.
+- **Shots in own validation blocks only (29):** pooled Spearman 0.834 and 0.825.
+- **Max, for comparison (post-freeze task A):** 0.858 and 0.788.
+
+**What to keep in mind:**
+- **More replay and a lower learning rate removed M2's COCO loss and kept the court gain.** COCO AP is 0.381, against M2's 0.348 and 0.003 below
+  stock. On TrackID, M3 is level with M2 on Indoor (0.910) and above it on Outdoor and Drone.
+- **Better poses don't give the same scores.** The frozen fits and mappings were made on stock Accurate's keypoints. M3 places joints slightly
+  differently, which lowers the scores and reorders the shots of two of the three groups. The secondary rule exists for exactly this.
+  Scoring with M3 would need the scorers refitted on its keypoints, which the freeze doesn't allow.
+- **Limits:**
+  - One seed.
+  - The agreement shots partly overlap M3's training frames (teacher labels). The validation-block subset gives the same answer.
+  - Validation was still rising slowly at epoch 50: 0.687 at epoch 33 and 0.695 at epoch 50, pose mAP 50-95 on the 12b validation set.
+
+**Runs.**
+- **Training resumed once.** Training hung at epoch 34 while Windows' desktop compositor (dwm.exe) held about 10 GB of GPU memory. It was
+  stopped, the PC restarted, and it resumed from `last.pt` at epoch 34 with the same settings. The epoch-keyed COCO draws give the resumed run
+  the same images as an uninterrupted one.
+- **Evaluation interrupted by a PC crash on 17 Nov, twice; re-run from the start, no results had been reported.**
+  - The cause was PyTorch's cached GPU memory growing past the card's 16 GB in COCO validation at 1280 px.
+  - The completed run made only speed and memory changes, which don't change results:
+    - PyTorch capped at 13 GB of GPU memory, with memory freed between steps;
+    - one model per process;
+    - 2 data loader workers instead of 4;
+    - video frames in batches of 4 instead of 16.
+  - Validation kept batch 8 at 1280 px and 16 at 960 px, as stock and M2 were measured. Ultralytics pads each validation batch to its largest
+    image, so a smaller batch would change the padding of 84 COCO images.
+  - Every earlier entry in the results files is unchanged.
 
 ## Task 12b result, M2 (`pose_02` section 7.1, `data/pose/generality_results.json`)
 

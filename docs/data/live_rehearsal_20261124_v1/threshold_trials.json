@@ -1,0 +1,147 @@
+[
+  {
+    "threshold": 0.35,
+    "old_correct": 98,
+    "n": 123,
+    "balanced_pct": 64.35185185185185,
+    "lost": [
+      "demo2:1",
+      "demo6:14",
+      "demo7:9",
+      "demo7:14",
+      "demo7:18",
+      "demo7:22",
+      "demo8:4",
+      "demo8:17",
+      "demo8:22",
+      "demo9:1"
+    ],
+    "gain": [
+      "demo3:1",
+      "demo7:5",
+      "demo7:12"
+    ],
+    "new_correct": 11
+  },
+  {
+    "threshold": 0.4,
+    "old_correct": 99,
+    "n": 123,
+    "balanced_pct": 67.53472222222221,
+    "lost": [
+      "demo7:9",
+      "demo7:14",
+      "demo7:18",
+      "demo7:22",
+      "demo8:4",
+      "demo8:17",
+      "demo8:22",
+      "demo9:1"
+    ],
+    "gain": [
+      "demo3:1",
+      "demo7:5"
+    ],
+    "new_correct": 11
+  },
+  {
+    "threshold": 0.45,
+    "old_correct": 101,
+    "n": 123,
+    "balanced_pct": 73.90046296296295,
+    "lost": [
+      "demo7:9",
+      "demo7:14",
+      "demo8:17",
+      "demo9:1"
+    ],
+    "gain": [],
+    "new_correct": 10
+  },
+  {
+    "threshold": 0.5,
+    "old_correct": 105,
+    "n": 123,
+    "balanced_pct": 81.30787037037037,
+    "lost": [],
+    "gain": [],
+    "new_correct": 10
+  },
+  {
+    "threshold": 0.55,
+    "old_correct": 103,
+    "n": 123,
+    "balanced_pct": 81.59722222222221,
+    "lost": [
+      "demo2:4",
+      "demo2:11",
+      "demo8:11"
+    ],
+    "gain": [
+      "demo9:3"
+    ],
+    "new_correct": 9
+  },
+  {
+    "threshold": 0.6,
+    "old_correct": 94,
+    "n": 123,
+    "balanced_pct": 76.90972222222221,
+    "lost": [
+      "demo2:4",
+      "demo2:11",
+      "demo3:6",
+      "demo3:11",
+      "demo3:16",
+      "demo4:2",
+      "demo4:19",
+      "demo7:19",
+      "demo8:2",
+      "demo8:3",
+      "demo8:11",
+      "demo9:5"
+    ],
+    "gain": [
+      "demo9:3"
+    ],
+    "new_correct": 9
+  },
+  {
+    "threshold": 0.65,
+    "old_correct": 82,
+    "n": 123,
+    "balanced_pct": 71.99074074074075,
+    "lost": [
+      "demo2:3",
+      "demo2:4",
+      "demo2:10",
+      "demo2:11",
+      "demo3:6",
+      "demo3:11",
+      "demo3:16",
+      "demo4:2",
+      "demo4:6",
+      "demo4:7",
+      "demo4:10",
+      "demo4:15",
+      "demo4:16",
+      "demo4:19",
+      "demo4:20",
+      "demo5:3",
+      "demo5:10",
+      "demo6:1",
+      "demo7:15",
+      "demo7:19",
+      "demo8:2",
+      "demo8:3",
+      "demo8:11",
+      "demo9:5",
+      "demo9:14"
+    ],
+    "gain": [
+      "demo8:16",
+      "demo9:3"
+    ],
+    "new_correct": 8
+  }
+]

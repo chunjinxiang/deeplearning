@@ -62,7 +62,7 @@ class VisitorWorkspaces:
         if request.method == 'GET' and scope['path'] == '/' and 'visitor' not in request.session:
             request.session['visitor'] = secrets.token_hex(24)
         private = path.startswith('/api/upload') or path.startswith('/api/live/')
-        public = path in {'/api/live/sample.mp4', '/api/live/court-sample'}
+        public = path in {'/api/live/sample.mp4', '/api/live/court-sample', '/api/live/scorers'}
         if not private or public:
             return await self.app(scope, receive, send)
 
