@@ -21,7 +21,7 @@
     if(notes.length&&el('scorer-info'))el('scorer-info').textContent=notes.join(' ');
   }
   function controls(){
-    for(const id of ['enabled','profile','name','hand','scorer'])if(el(id))el(id).disabled=active;
+    for(const id of ['enabled','profile','name','hand','scorer','pose-only'])if(el(id))el(id).disabled=active;
     el('name').disabled=el('hand').disabled=active||!!el('profile').value;
     const selected=document.querySelectorAll('[data-form-reference]:checked').length;
     const minimum=view?.min_references||10,maximum=view?.max_references||20;
@@ -39,7 +39,7 @@
     el('rows').replaceChildren();
     for(const [index,row] of (value?.events||[]).entries()){
       const tr=document.createElement('tr');tr.dataset.eventId=row.event_id;
-      const texts=[index+1,row.shooter?`${row.shooter} · estimated release ${row.release_seconds.toFixed(2)} s`: 'Unmatched',row.card?`${Number(row.card.score).toFixed(0)}/100`:'—'];
+      const texts=[index+1,row.shooter?`${row.shooter} · ${row.pose_only?'pose-only estimate':'estimated release'} ${row.release_seconds.toFixed(2)} s`: 'Unmatched',row.card?`${Number(row.card.score).toFixed(0)}/100`:'—'];
       for(const text of texts){const td=document.createElement('td');td.textContent=text;tr.append(td);}
       const details=document.createElement('td');
       if(row.card){
@@ -76,7 +76,7 @@
     options(sample){const enabled=el('enabled').checked;
       if(enabled&&!el('profile').value&&(!el('name').value.trim()||!el('hand').value))throw Error('Enter the player name and shooting hand, or select a saved profile.');
       return {enabled,source:sample?'sample':'camera',profile_id:el('profile').value,name:el('name').value.trim(),hand:el('hand').value,
-              scorer:el('scorer')?.value||'v1-upper'};},
+              scorer:el('scorer')?.value||'v1-upper',...(el('pose-only')?.checked?{pose_only_fallback:true}:{})};},
     busy(value){active=value;controls();},
     reset(data){token=data.token;saved=false;el('save-status').textContent='';update(data.feedback);},update
   };

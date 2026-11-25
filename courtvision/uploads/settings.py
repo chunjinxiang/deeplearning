@@ -14,6 +14,8 @@ def validate(settings, media):
     for name in ('pose_enabled', 'court_enabled'):
         if type(result.get(name)) is not bool:
             raise ValueError('Choose pose and court options explicitly.')
+    if type(result.get('pose_only_fallback', False)) is not bool:
+        raise ValueError('Invalid pose-only fallback option.')
     frame = result.get('setup_frame')
     if type(frame) is not int or not 0 <= frame < media['frame_count']:
         raise ValueError('Select a setup frame from the uploaded video.')
