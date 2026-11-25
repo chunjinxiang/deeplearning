@@ -75,6 +75,8 @@ class DashboardLiveService:
         if type(court_enabled) is not bool:raise LiveError(400,'Invalid court mapping option.')
         name=options.get('name','Selected player');hand=options.get('hand','right');source=options.get('source','camera')
         scorer=options.get('scorer',DEFAULT_SCORER)
+        pose_only_fallback=options.get('pose_only_fallback',False)
+        if type(pose_only_fallback) is not bool:raise LiveError(400,'Invalid pose-only fallback option.')
         if scorer not in SCORERS:raise LiveError(400,'Choose a form scorer: '+', '.join(SCORERS.values())+'.')
         try:
             if enabled:
@@ -131,7 +133,7 @@ class DashboardLiveService:
                 from app.pose.environment import warning
                 environment_warning=warning()
                 if environment_warning:print(environment_warning,flush=True)
-            try:self.feedback=LiveFormFeedback(enabled,name,hand,self.form_runtime,profile,references,form_error,self.token,environment_warning=environment_warning,scorer=scorer)
+            try:self.feedback=LiveFormFeedback(enabled,name,hand,self.form_runtime,profile,references,form_error,self.token,environment_warning=environment_warning,scorer=scorer,pose_only_fallback=pose_only_fallback)
             except Exception as error:self.feedback=LiveFormFeedback(enabled,name,hand,error='Reference scoring unavailable: '+str(error),session_id=self.token,environment_warning=environment_warning,scorer=scorer)
             self.regions=ShootingRegions(region_enabled)
             self.court=LiveCourt(court_enabled)

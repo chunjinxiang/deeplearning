@@ -90,7 +90,7 @@
   function settings() {
     if(!state.frame)throw Error('Choose a prepared upload and setup frame.');
     return {...state.marks,setup_frame:state.frame.index,model:el('upload-model').value,
-      pose_enabled:el('upload-pose').checked,court_enabled:el('upload-court').checked,scorer:el('upload-scorer')?.value||'v1-upper',
+      pose_enabled:el('upload-pose').checked,court_enabled:el('upload-court').checked,scorer:el('upload-scorer')?.value||'v1-upper',...(el('upload-pose-only')?.checked?{pose_only_fallback:true}:{}),
       player:el('upload-player').value,camera_setup:el('upload-camera').value,hand:el('upload-hand').value,
       profile_id:el('upload-profile').value || null,confirm_compatibility:el('upload-compatible').checked,
       calibration_confirmed:el('upload-calibration-confirm').checked};

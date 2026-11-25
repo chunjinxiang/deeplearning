@@ -84,7 +84,7 @@ class TrainingGrid:
 def run_analysis(store, folder, progress, check, loader=None):
     from app.live.service import DashboardLiveService
     from app.live.pose import FrozenPoseDetector, SelectedPersonPreview, overlap
-    from app.live.form import FrozenFormRuntime, sequence_for_event, SCORERS, DEFAULT_SCORER, required_assets
+    from app.live.form import FrozenFormRuntime, sequence_for_event, SCORERS, DEFAULT_SCORER, required_assets, POSE_ONLY_RULE, POSE_ONLY_LABEL
     from app.live.court import LiveCourt, locate_shot
     from app.live.regions import ShootingRegions
     from app.recorded.pose_overlay import EDGES
@@ -135,6 +135,9 @@ def run_analysis(store, folder, progress, check, loader=None):
     scorer_key = settings.get('scorer') or DEFAULT_SCORER
     provenance['pose_scorer'] = dict(id=scorer_key, label=SCORERS[scorer_key], frozen_sha256=required_assets(scorer_key),
                                      pose_model='stock yolo11m-pose at 1280 px') if settings['pose_enabled'] else None
+    fallback = bool(settings.get('pose_only_fallback'))          # optional one-person fallback, off by default
+    if fallback:
+        provenance['pose_only_fallback'] = dict(enabled=True, label=POSE_ONLY_LABEL, rule=POSE_ONLY_RULE)
     write(folder / 'provenance.json', provenance)
     evidence = sqlite3.connect(folder / 'evidence.sqlite')
     evidence.execute('CREATE TABLE frames (frame INTEGER PRIMARY KEY, time REAL UNIQUE, evidence TEXT)')
@@ -168,6 +171,8 @@ def run_analysis(store, folder, progress, check, loader=None):
                          result=court.result if court.result is not None and not court.error else
                                 dict(registration=dict(valid=False), calibration_id=None, players=[]),
                          pose_status=pose.error or pose.status, court_error=court.error)
+            if fallback:
+                saved['people'] = pose.person_count
             evidence.execute('INSERT INTO frames VALUES (?, ?, ?)', (index, seconds, json.dumps(saved, allow_nan=False)))
             # LiveCourt's short history is not the source of final offline matches.
             court.history.clear()
@@ -194,13 +199,13 @@ def run_analysis(store, folder, progress, check, loader=None):
             rows = [json.loads(r[0]) for r in evidence.execute('SELECT evidence FROM frames WHERE time BETWEEN ? AND ? ORDER BY time', (start, end))]
             association = dict(status='unmatched', reason=pose_error or 'Pose and court matching disabled.', window=None)
             if needed and pose_detector:
-                association = sequence_for_event(rows, event, raw_event.get('positions', []), settings['hand'])
+                association = sequence_for_event(rows, event, raw_event.get('positions', []), settings['hand'], fallback=fallback)
             window = association.pop('window')
             sid = f"{manifest['id']}_{event['id']:05d}"
             at = association.get('release_seconds')
             matched = association['status'] == 'associated_estimate'
             card, reason = None, pose_error or association.get('pose_reason') or association['reason']
-            eligible = bool(settings['pose_enabled'] and window is not None and form is not None and not settings.get('profile_id') and event['ending_complete'])
+            eligible = bool(settings['pose_enabled'] and window is not None and form is not None and not settings.get('profile_id') and event['ending_complete'] and not association.get('pose_only'))
             if eligible:
                 windows[sid] = window
                 reason = 'Review this usable enrolment candidate; reference shots are not assessed against themselves.'
@@ -235,13 +240,16 @@ def run_analysis(store, folder, progress, check, loader=None):
                               attempt_start_seconds=event['start_seconds'], attempt_end_seconds=event['end_seconds'],
                               ending_complete=event['ending_complete'], probabilities_calibrated=False),
                 shooter=dict(status=association['status'], player=settings.get('player', 'Selected shooter') if matched else None,
-                             track_id=location.get('track_id'), identity_basis='selected_person_ball_release', release_frame=release_frame,
+                             track_id=location.get('track_id'), release_frame=release_frame,
+                             identity_basis='selected_person_pose_only' if association.get('pose_only') else 'selected_person_ball_release',
+                             **({'label': POSE_ONLY_LABEL} if association.get('pose_only') else {}),
                              reason=association['reason']),
                 pose=dict(status='scored' if card else 'unavailable', model='Frozen ' + SCORERS[scorer_key],
                           scorer=scorer_key, scorer_label=SCORERS[scorer_key],
                           consistency_score=card['score'] if card else None, feedback=card['sentence'] if card else '',
                           phases=card['phases'] if card else {}, largest_joint_difference=card.get('top') if card else None,
-                          reason=reason, eligible_reference=eligible, profile_id=settings.get('profile_id')),
+                          reason=reason, eligible_reference=eligible, profile_id=settings.get('profile_id'),
+                          **({'pose_only': True, 'label': POSE_ONLY_LABEL} if association.get('pose_only') else {})),
                 court=location, playback=dict(start_seconds=start, end_seconds=end, release_seconds=at,
                                               decision_seconds=min(media['duration'], raw_event['emitted_tick'] / 30)),
                 association=association))

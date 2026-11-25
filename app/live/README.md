@@ -1,5 +1,16 @@
 # Live shooting in the main dashboard
 
+## Pose-only fallback, optional (25 November 2026): keep it OFF
+
+**What it is:** a **Pose-only fallback (one person in view)** checkbox in the live form options and the upload settings, off by default.
+- **When on:** if the ball-to-hand evidence fails, a shot is scored as a "pose-only estimate" only if the selected shooter is the only person
+  in view for the whole -1.0/+0.3 s window and their pose shows a release in the shot window. Such shots are never reference shots.
+- **When off:** behaviour is byte-identical to before.
+
+**The pre-registered test failed** (`docs/data/one_person_fallback_v1`). With one player in view and the other removed from the detections,
+the visible player's catches and rebounds were taken for releases: 1 and 2 wrong attributions, and only 45% and 50% of shots scored, against
+the 2/3 needed. **Do not switch it on in the demo.** Shooting outputs are unchanged with the switch off or on.
+
 ## Form scorer choice (24 November 2026)
 
 **Form scorer** (live: next to the form feedback options; upload: in the upload settings) is chosen before Start, like the outcome model.

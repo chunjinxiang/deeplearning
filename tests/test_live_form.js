@@ -3,7 +3,7 @@ function setup(){
   class Element{constructor(tag){this.tag=tag;this.children=[];this.dataset={};this.value='';this.checked=false;this.disabled=false;this.hidden=false;this.textContent='';}
     append(...items){this.children.push(...items);}replaceChildren(...items){this.children=items;}setAttribute(){}
   }
-  const ids=['profile','enabled','name','hand','save','count','status','model','environment','environment-panel','rows','save-status','scorer','scorer-info'];
+  const ids=['profile','enabled','name','hand','save','count','status','model','environment','environment-panel','rows','save-status','scorer','scorer-info','pose-only'];
   const elements=Object.fromEntries(ids.map(id=>['live-form-'+id,new Element(id)]));
   const document={getElementById:id=>elements[id],createElement:tag=>new Element(tag),querySelectorAll(){
     const found=[];function walk(e){if('formReference' in e.dataset&&e.checked)found.push(e);for(const c of e.children)walk(c);}walk(elements['live-form-rows']);return found;
@@ -52,4 +52,12 @@ test('the form scorer choice goes into the start options, is locked while active
   ui.update(v);const cells=el('rows').children[0].children;
   assert.equal(cells[3].children[1].textContent,'Scored by: A - classical upper body');
   assert.match(el('model').textContent,/Form scorer: A - classical upper body/);
+});
+test('the pose-only switch is sent only when ticked, and a pose-only row says so',()=>{
+  const {ui,el}=setup();el('enabled').checked=true;el('name').value='Ann';el('hand').value='right';
+  assert.equal('pose_only_fallback' in ui.options(false),false);
+  el('pose-only').checked=true;assert.equal(ui.options(false).pose_only_fallback,true);
+  ui.busy(true);assert.equal(el('pose-only').disabled,true);ui.busy(false);
+  const v=view(0);v.events=[{...row(1),eligible_reference:false,pose_only:true,release_seconds:2.5,card:null,pose_reason:'Pose-only estimate: scored against a saved profile only; never used as a reference shot.'}];
+  ui.update(v);assert.match(el('rows').children[0].children[1].textContent,/pose-only estimate 2\.50 s/);
 });
