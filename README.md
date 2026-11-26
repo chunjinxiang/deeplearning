@@ -1,6 +1,6 @@
 # CourtVision
 
-**Basketball shot analytics from a single phone camera.** AAI3001 Computer Vision and Deep Learning, Group 16. Submission: 29 November 2026.
+**Basketball shot analytics from a single phone camera.** AAI3001 Computer Vision and Deep Learning, Group 16: Jin Xiang · Justin · Xin Chian · Zin · Jun Yang. Submission: 29 November 2026.
 
 For every shot, CourtVision answers three questions and shows the answers in one dashboard:
 
@@ -14,29 +14,184 @@ It runs on a **live iPhone camera**, an **uploaded video** or a **recorded sessi
 
 ![Shooting analysis page](docs/figures/recorded_dashboard_dark.png)
 
+## Contents
+
+1. [How it works](#how-it-works)
+2. [Our data](#our-data)
+3. [Models](#models)
+4. [Results at a glance](#results-at-a-glance)
+5. [How the models improved](#how-the-models-improved)
+6. [Limitations](#limitations)
+7. [Run the dashboard](#run-the-dashboard)
+8. [Environments](#environments)
+9. [Files in the top folder](#files-in-the-top-folder)
+10. [Repository layout](#repository-layout)
+11. [Notebooks](#notebooks)
+12. [Tests](#tests)
+13. [Git rules and history](#git-rules-and-history)
+
+| Further reading | |
+|---|---|
+| [docs/MODEL_DEVELOPMENT.md](docs/MODEL_DEVELOPMENT.md) | Every model we built or compared, with numbers and test scope |
+| [docs/LIVE_DEMO_LIMITATIONS.md](docs/LIVE_DEMO_LIMITATIONS.md) | Live-demo latency (measured) and what to say on stage |
+| [docs/SYSTEM_OVERVIEW.md](docs/SYSTEM_OVERVIEW.md) | Pipeline explained, plus a code map |
+| [docs/README.md](docs/README.md) | Index of all documentation |
+
+---
+
+## How it works
+
+```
+Phone camera / uploaded video
+ └─ YOLO11n detector (fine-tuned on our frames): ball · hoop · player
+     ├─ SHOOTING  track ball + hoop → detect a shot → ball path around the rim (32 steps × 6 values)
+     │            → GRU or 1D CNN (3 trained copies averaged) → MADE / MISSED / UNKNOWN
+     ├─ POSE      select the shooter → YOLO11-pose keypoints → find the release
+     │            → MotionBERT features vs the player's 10 reference shots
+     │            → 0–100 consistency + posture cue (phase · joint · direction)
+     └─ COURT     click 4 paint corners once → homography + floor tracking
+                  → shooter's feet just before release → half-court point
+ → one record per shot → dashboard: Shooting analysis · Pose consultant · Court map
+```
+
+- **32 time steps.** Each shot becomes 32 snapshots of the ball, from 0.75 s before to 1.25 s after its closest approach to the rim.
+  - Each snapshot holds the ball's position relative to the hoop (in hoop widths), its velocity, and whether the ball was actually seen.
+  - Measuring relative to the hoop makes a shot look the same at any camera distance.
+  - The GRU only updates when the ball was seen, so hidden frames are never treated as real positions.
+- **MotionBERT** is a transformer pretrained on large amounts of human motion.
+  - We use its first block, frozen, with the legs masked.
+  - We measure how far a shot's features are from the player's own reference shots: far from usual gives a low score.
+  - A per-joint, per-phase deviation map names the biggest difference, which becomes the posture cue.
+- **Homography** is a 3 × 3 mapping from the floor in the camera image to a flat top-down court.
+  - Four clicked corners of the painted key define it exactly.
+  - It is only valid for points on the floor, so we map the shooter's **feet** just before release, because players jump.
+- The geometric rim rule only **proposes** that a shot happened. Its made/missed verdict is discarded, and a neural network decides.
+
+Details: [docs/SYSTEM_OVERVIEW.md](docs/SYSTEM_OVERVIEW.md).
+
+---
+
+## Our data
+
+| Source | Own? | Used for |
+|---|---|---|
+| Practice visit 1: 4K phone, 2 players | **Filmed by us** | Detector frames; shot training, validation and test; pose adaptation |
+| Visit 2 (6 Nov): **two iPhones synchronised by audio**, 88 shots labelled in both views | **Filmed by us** | Clean test, never used in training; pose two-phone test |
+| Miniature-hoop room rehearsals (18–24 Nov) | **Filmed by us** | Room-mode development and rehearsal checks |
+| 245 detector frames (Roboflow), court masks (CVAT), shot and release labels (our tools) | **Labelled by us** | Detector, court experiments, outcome labels |
+| Roboflow basketball set · Basketball-51 (10,279 clips) · TrackID3x3 (400 shots labelled by us) · SPL Open Data (583 motion-capture free throws) · COCO | Public, curated | Detector starting point, image-classifier pretraining, extra trajectories, pose training, pose-model replay |
+
+- **Splits:** always by shot, recording session or player, never by random frames. Test footage was locked before any prediction.
+- **Labelling tools:** `shotannotation.py`, `tools/label_session.py`, `tools/label_release.py`, `tools/review_shots.py`.
+
+---
+
+## Models
+
+| Part | Deployed | Selectable alternatives | Also tried (not deployed) |
+|---|---|---|---|
+| Detector | YOLO11n `best_custom_v2.pt`, fine-tuned twice on our frames | — | Public-only YOLO11n; higher confidence thresholds |
+| Made / missed | **Combined GRU**: 1,186 parameters × 3 seeds, trained on 126 shots with a longer ending and mirror augmentation | **Trajectory 1D CNN**, recommended for the miniature hoop | Geometric rim rule; trajectory MLP; ResNet18 image classifier (+ MLP / temporal CNN / GRU heads); 525-shot GRU |
+| Pose estimator | yolo11m-pose (Accurate) | Distilled yolo11n-pose (Lite); M3 (skeleton display only) | M2, L2 fine-tunes |
+| Form scorer | **V1 upper**: MotionBERT block 1, legs masked | V1 upper + A (fusion); A (classical upper body) | B2, temporal CNN, transformer, comparator, 3D lifter, fine-tuned MotionBERT, V3 |
+| Court | Manual 4-corner calibration + homography + floor tracking | — | Segmentation CNN, keypoint CNN, U-Net, ResNet18 transfer |
+
+Training settings, parameter counts and the reason each model was kept or dropped: [docs/MODEL_DEVELOPMENT.md](docs/MODEL_DEVELOPMENT.md).
+
 ---
 
 ## Results at a glance
 
-Each number has its own test scope. Don't merge them into one accuracy figure. The full history of every model we compared, and how each step improved, is in **[docs/MODEL_DEVELOPMENT.md](docs/MODEL_DEVELOPMENT.md)**.
+Each number has its own test scope, so don't merge them into one accuracy figure. **Balanced accuracy** is the average of made-recall and missed-recall. Most shots are misses, so plain accuracy flatters a model that always says "missed".
 
 | What | Result | Test |
 |---|---|---|
-| Made / missed, offline (Combined GRU) | Balanced accuracy **80.5%** (camera JX) / **86.0%** (camera JY); 75/88 and 78/88 correct | New session, never trained on: 88 shots seen by 2 cameras |
+| Made / missed, offline (Combined GRU) | Balanced accuracy **80.5%** (camera JX) / **86.0%** (camera JY); 75/88 and 78/88 correct | Visit 2, never trained on: 88 shots seen by 2 cameras |
 | Made / missed, fully automatic live pipeline | **66/88** per camera (balanced ≈70%); 33/44 on the practice recording | The app finds and tracks shots by itself |
 | Always guess "missed" (baseline) | 76% accuracy, but **50%** balanced | Why we report balanced accuracy |
-| Detector fine-tuning | False balls **67 → 4**, false hoops **48 → 0** | 44 held-aside practice frames |
-| Form scorer (V1 upper) | Arm-fault AUC **0.80** (classical upper-body scorer 0.74) | Locked test: 3 new shooters, 299 shots |
+| Detector fine-tuning | False balls **67 → 4**, false hoops **48 → 0**; val mAP50 0.973 | 44 held-aside practice frames; 40-image validation split |
+| Form scorer (V1 upper) | Arm-fault AUC **0.80** (upper-body-only scorer 0.74) | Locked test: 3 new shooters, 299 shots |
 | Small pose model (distilled) | Keypoint PCK@0.1 **0.16 → 0.61** | TrackID3x3 court footage |
 | Court mapping | **39 of 44** shots located, 5 withheld rather than guessed | Practice recording |
+| Live latency | Result about **3 s** after release (about 6 s for recovered shots) | Replay of the live engine, 44 shots |
 
-**Live demo note:** a made/missed result appears **about 3 seconds after the shot**, because the model waits to see the ball pass the rim. Shots rescued by the recovery tracker take about 6 seconds. The dashboard shows a live **Result timing** panel. See [docs/LIVE_DEMO_LIMITATIONS.md](docs/LIVE_DEMO_LIMITATIONS.md).
+---
+
+## How the models improved
+
+**Made / missed: from a hand-written rule to a learned trajectory model**
+
+| Step | Model or change | Result |
+|---|---|---|
+| 1 | Geometric rim-crossing rule | 36/37 on tuning footage, but **0/44** on a new recording (26/44 after fixes) |
+| 2 | ResNet18 image classifier, pretrained on Basketball-51 | 73.0% on the public test, but found only **1 of 4** makes on our footage |
+| 3 | Track the ball, classify its path with a GRU; window centred on the rim | Balanced accuracy 55.5% → **69.9%** (recording-to-recording test) |
+| 4 | Longer ending (sees rebounds) | 69.2% → **82.6%** (practice validation); 65.5% → **84.5%** (unseen public camera) |
+| 5 | Mirror augmentation + longer ending = **Combined GRU** | Public tripod clip 75.0% → **93.8%** |
+| 6 | Clean test on visit 2 | **80.5% / 86.0%** balanced (two cameras) |
+| 7 | Same inputs, three networks | GRU 80.5 / 86.0 · 1D CNN 78.3 / 87.6 · MLP 78.0 / 76.3 |
+
+**Detector:** ball precision 39% → **92%**, hoop precision 48% → **100%** on the 44-frame audit.
+
+**Pose:**
+- Our deep models on motion capture (random cameras) reached only AUC 0.57–0.59, against the classical baseline's 0.77.
+- The upper-body MotionBERT scorer reached **0.79** there, and **0.80** on the locked real-video test.
+- Distilling the large pose model into the small one raised keypoint accuracy from 0.16 to **0.61**.
+
+**Court:** the learned models never became reliable; the best was ResNet18 transfer at 16.7% PCK@5%. Manual calibration located **39 of 44** shots.
+
+---
+
+## Limitations
+
+### Live demo
+- **Results are not instant.** A made/missed result appears about **3 s after release**, because the model waits to see the ball pass the rim plus 1.25 s.
+  - Shots rescued by the recovery tracker take about **6 s**.
+  - A slow laptop adds more.
+  - The live page shows a **Result timing** panel and a per-shot **Result delay** column. See [docs/LIVE_DEMO_LIMITATIONS.md](docs/LIVE_DEMO_LIMITATIONS.md).
+- **Live accuracy is lower than offline accuracy.** The live app has to find and track every shot itself.
+  - Live: 66/88 per camera, ≈70% balanced.
+  - Offline, with SAM 2 tracks: 75–78/88.
+  - Finding and tracking the shot is the bottleneck, not the classifier.
+- **The miniature hoop is harder.** Use room mode with the 1D CNN. The 24 Nov rehearsal scored 10/15 (7/8 makes, but 3 of 7 misses called made).
+- **Low frame rates hurt.** At ~10 processed fps, makes are often missed unless the nearest-measured sampler is used. At ~5 fps, 13 of 44 shots were never detected.
+- **"Unknown" is a real answer.** If the ball is hidden at the rim, or the clip ends too soon, the app says *unknown* rather than guess.
+
+### Made / missed model
+- **One court.** All our own court footage is from one covered outdoor court, filmed over two visits (plus room rehearsals with a miniature hoop). Other courts, lighting and camera heights are untested.
+- **Single camera, 2D.** A miss that passes in front of or behind the rim can look like a make in 2D. Many of the remaining false makes are near-rim misses of this kind.
+- **Small tests.** The clean test has 88 shots (21 makes). JX and JY are **the same 88 shots seen twice**, not 176. One make changes made-recall by about 5 points.
+- **Reused development data.** The 44-shot practice recording and the 23-shot validation set guided design choices, so their numbers are development results.
+- **The deployed model was fixed before testing.** On visit 2, the 525-shot GRU actually scored higher (90.0% / 87.0%), but switching to it now would mean choosing on the test.
+- **Labels.** Most outcome labels came from AI-assisted visual review of the footage. Ambiguous shots were confirmed by the team.
+- **No calibrated probabilities and no Grad-CAM.** The made score is a ranking, not a calibrated probability.
+
+### Posture feedback
+- **Consistency, not correctness.** The score and cues compare a shot with the player's **own** 10 reference shots. They don't grade technique.
+- **Pose can't predict makes.** AUC 0.52, chance level, so the score is never presented as a make probability.
+- **Synthetic faults.** Fault detection was tested on injected faults (elbow flare, short follow-through and so on), not on real coached faults.
+- **Needs setup and clean evidence.**
+  - Live feedback needs a reviewed reference profile and a selected shooter.
+  - Shots get no cue when the shooter is lost, overlaps another person, or the ball-to-hand evidence is unclear.
+  - The one-person fallback failed its test and is off.
+- **Head cues dominate.** In the recorded session, 20 of 32 cues name the head (e.g. *head higher*). We haven't tested whether that is real head movement or keypoint noise.
+
+### Court mapping
+- **Manual calibration.** Someone must click 4 visible paint corners. Learned court detection did not generalise.
+- **Unitless coordinates.** Positions are relative to the painted key: no metres and no 2-pt / 3-pt labels.
+- **Not every shot is placed.** 39 of 44 recorded shots were located (10 with manual review). Live court mode placed 0 of 3 on the sample, so it is **off for the room demo**.
+
+### Deployment
+- **The cloud is slow.** On free Hugging Face CPU, a webcam runs at about 2 processed fps, and a 20-second clip takes 1 min 56 s.
+- **Optimised exports are pose-only.** ONNX, OpenVINO INT8 and TensorRT exports exist for the pose models (standalone pose app, 270–370 FPS on GPU). The dashboard itself runs the PyTorch models.
+- **Assets are not in Git.** Model weights, videos and caches come from the `practice-assets-v1` release or the team's local copies.
+- **Device rehearsal.** Mac + iPhone + miniature-hoop timing must be checked on the actual demo setup.
 
 ---
 
 ## Run the dashboard
 
-Model weights, videos and caches are local assets and are not in Git. The practice-asset bundle is attached to the GitHub release `practice-assets-v1`.
+Model weights, videos and caches are local assets, not in Git. The practice-asset bundle is attached to the GitHub release `practice-assets-v1`.
 
 **Windows (NVIDIA GPU):**
 
@@ -55,38 +210,34 @@ Open **http://127.0.0.1:8766**, then choose one of:
 - **Upload video**: analyse your own MP4/MOV;
 - **Live camera**: iPhone via Continuity Camera, or **Play practice sample** to test without a camera.
 
-Guides:
-
-| Topic | Guide |
-|---|---|
-| Live camera, posture feedback, room / miniature-hoop mode, court mode | [app/live/README.md](app/live/README.md) |
-| Upload workflow | [app/uploads/README.md](app/uploads/README.md) |
-| Recorded review pages | [app/recorded/README.md](app/recorded/README.md) |
-| Mac rehearsal checklist | [docs/mac_demo_rehearsal.md](docs/mac_demo_rehearsal.md) |
-| Standalone iPhone/Mac live page | [live-demo/README.md](live-demo/README.md) |
-| Standalone pose app (exports, TensorRT/OpenVINO) | [app/pose/README.md](app/pose/README.md) |
-
-### Posture feedback in the live demo
-
+**Posture feedback live:**
 1. Before **Start**, tick **Match shots and enable pose feedback**.
 2. Choose a saved reference profile, or enter the player and hand to record 10 reference shots.
 3. Click **Select shooter**.
 
-The latest cue appears beside the video, with the phase and joint highlighted, and the full history is listed below. In recorded review, the **Pose consultant** page shows the cue for each shot and the session's **recurring posture cues**.
+The latest cue appears beside the video. In recorded review, the **Pose consultant** page shows each shot's cue and the session's recurring cues.
+
+| Guide | Topic |
+|---|---|
+| [app/live/README.md](app/live/README.md) | Live camera, posture feedback, room / miniature-hoop mode, court mode |
+| [app/uploads/README.md](app/uploads/README.md) | Upload workflow |
+| [app/recorded/README.md](app/recorded/README.md) | Recorded review pages |
+| [docs/mac_demo_rehearsal.md](docs/mac_demo_rehearsal.md) | Mac rehearsal checklist |
+| [live-demo/README.md](live-demo/README.md) | Standalone iPhone/Mac live page |
+| [app/pose/README.md](app/pose/README.md) | Standalone pose app (exports, TensorRT/OpenVINO) |
 
 ---
 
 ## Environments
 
-Use separate virtual environments; their pins differ on purpose.
+Use separate virtual environments, because their pinned versions differ on purpose.
 
-| File | Environment | Used for |
+| Environment | Install from | Used for |
 |---|---|---|
-| `requirements-live-dashboard.txt`, `requirements-upload.txt` | `.venv-integration` | Dashboard: recorded review, upload, live camera |
-| `requirements-video.txt` (includes `requirements.txt`) | `.venv-video` | Shooting notebooks and models |
-| `requirements-pose.txt` / `requirements-pose.lock.txt` | `.venv-pose` | Pose notebooks and frozen scorers (the lock file must match exactly) |
-| `requirements-export.txt` | `.venv-export` | ONNX / OpenVINO / TensorRT exports only |
-| `requirements-integration.txt` | `.venv-integration` | Recorded shooting + pose + court integration |
+| `.venv-integration` | `requirements-integration.txt`, plus `requirements-upload.txt` (which includes `requirements-live-dashboard.txt`) | Dashboard (recorded review, upload, live camera) and the `integration/` scripts |
+| `.venv-video` | `requirements-video.txt` (includes `requirements.txt`) | Shooting notebooks and models |
+| `.venv-pose` | `requirements-pose.lock.txt` (exact) or `requirements-pose.txt` (ranges) | Pose notebooks and frozen scorers |
+| `.venv-export` | `requirements-export.txt` | ONNX / OpenVINO / TensorRT exports only |
 
 **PyTorch:** install the right platform build first, then the requirements file. For the recorded NVIDIA shooting environment (CUDA 12.6):
 
@@ -95,13 +246,38 @@ Use separate virtual environments; their pins differ on purpose.
 & .\.venv-video\Scripts\python.exe -m pip install -r requirements-video.txt
 ```
 
-RTX 50-series GPUs need the `cu128` index or newer (the pose environment used `cu130`). On a CPU-only machine use `https://download.pytorch.org/whl/cpu`. SAM 2 assets are separate local files; see `configs/notebook_paths.example.json`.
+- RTX 50-series GPUs need the `cu128` index or newer (the pose environment used `cu130`).
+- On a CPU-only machine, use `https://download.pytorch.org/whl/cpu`.
+- SAM 2 assets are separate local files; see `configs/notebook_paths.example.json`.
+
+---
+
+## Files in the top folder
+
+These stay at the top level on purpose. The Mac launcher, the pose app's startup check, the bundle builder and the cloud Dockerfile all expect them there.
+
+| File | What it is | Used by |
+|---|---|---|
+| `README.md` | This page | — |
+| `requirements-live-dashboard.txt` | Python packages for the dashboard | Dashboard, Mac bundle, cloud Docker build |
+| `requirements-upload.txt` | Dashboard packages plus the upload feature (includes the file above) | **Mac launcher** (`start-dashboard-mac.sh`), cloud Docker build |
+| `requirements-pose.lock.txt` | Exact versions the pose scorers were frozen with | **Pose app startup check** (`app/pose/environment.py`), Docker build |
+| `requirements-pose.txt` | Version ranges for pose notebook work | Pose notebooks |
+| `requirements-export.txt` | Pose-model export packages (ONNX / OpenVINO / TensorRT) | Export tools only |
+| `requirements-video.txt` | Shooting notebooks and model training (includes `requirements.txt`) | Shooting notebooks |
+| `requirements.txt` | Basic notebook packages | Included by `requirements-video.txt` |
+| `requirements-integration.txt` | Recorded integration environment | `integration/` scripts |
+| `start-dashboard-mac.sh` | Mac launcher: installs packages and starts the dashboard | Mac bundle |
+| `shotannotation.py` | Shot labelling tool (mark start/end and made/missed per shot) | Linked from the shooting notebooks |
+| `ASSETS_MANIFEST.json` | Checksums of the model-files download | Asset setup and validation scripts |
+| `ASSETS_README.txt` | How to unpack the model-files download | People setting up a machine |
+| `.gitignore`, `.gitattributes` | Keeps videos, weights and caches out of Git; line-ending rules | Git |
 
 ---
 
 ## Repository layout
 
-No files were moved in the 26 November reorganisation. Model manifests, notebooks and bundle builders pin many paths by SHA-256. A code map grouped by stream is in [docs/SYSTEM_OVERVIEW.md](docs/SYSTEM_OVERVIEW.md#code-map).
+No files were moved in the 26 November reorganisation, because model manifests, notebooks and bundle builders pin many paths by checksum. A code map grouped by stream is in [docs/SYSTEM_OVERVIEW.md](docs/SYSTEM_OVERVIEW.md#code-map).
 
 | Folder | Contents | Main owner |
 |---|---|---|
@@ -113,7 +289,8 @@ No files were moved in the 26 November reorganisation. Model manifests, notebook
 | `docs/` | Documentation, figures and evidence records; start at [docs/README.md](docs/README.md) | all |
 | `data/`, `configs/` | Small committed labels, splits, manifests, result records and settings | all |
 | `scripts/`, `tools/`, `tests/` | Validation scripts, labelling and demo tools, test suites | all |
-| `archive/` | Earlier notebooks and READMEs, kept unchanged for history | — |
+| `third_party/motionbert/` | MotionBERT model code (with its licence) | Jin Xiang |
+| `misc/`, `archive/` | Assignment brief; earlier notebooks and READMEs kept unchanged | — |
 
 Work streams and branches:
 - **Shooting:** Justin; branches `2.0`, `experiment/*`.
@@ -130,9 +307,9 @@ Select the matching kernel (`.venv-video` for shooting, `.venv-pose` for pose). 
 
 | Notebook | Contents |
 |---|---|
-| `notebooks/shot_01_data_and_eda.ipynb` | Sources, labelling, class balance, public data, new-visit paired cameras |
+| `notebooks/shot_01_data_and_eda.ipynb` | Sources, labelling, class balance, public data, visit-2 paired cameras |
 | `notebooks/shot_02_modelling.ipynb` | Rule baseline → image classifiers → trajectory GRU; ablations and architecture comparison |
-| `notebooks/shot_03_evaluation.ipynb` | Frozen tests, new-visit results, live-pipeline replay, sparse-input experiments |
+| `notebooks/shot_03_evaluation.ipynb` | Frozen tests, visit-2 results, live-pipeline replay, sparse-input experiments |
 | `notebooks/shooting_presentation_20261126.ipynb` | Presentation evidence for the shooting stream (`docs/presentation/shooting_20261126/`) |
 | `notebooks/pose_01_data_and_eda.ipynb` | SPL and own-footage pose data, preprocessing, fault injection |
 | `notebooks/pose_02_modelling.ipynb` | Baselines → deep models → MotionBERT → upper-body scoring; training-techniques table |
@@ -159,11 +336,11 @@ The integration checks run each suite in its own environment:
 & .\.venv-integration\Scripts\python.exe -m integration.checks integration
 ```
 
-Some tests need local model assets and caches, and fail or skip without them. Tests check software behaviour, not new accuracy.
+Some tests need local model assets and caches, and fail or skip without them. Tests check software behaviour, not new accuracy. See [tests/README.md](tests/README.md).
 
 ---
 
-## Git rules
+## Git rules and history
 
 Commit source, notebooks, reviewed labels, manifests, small figures and docs. Keep videos, weights, exports, caches, virtual environments and `outputs/` out of Git (see `.gitignore`). Don't blanket-ignore CSV, JSON or PNG: they hold labels, protocols and evidence.
 
