@@ -1,3 +1,4 @@
+"""Diagnostic only: frozen input coverage and tail masking on a saved room log."""
 from pathlib import Path
 import json,sys,importlib.util,hashlib
 import numpy as np

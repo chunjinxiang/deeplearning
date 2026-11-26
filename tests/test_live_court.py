@@ -1,3 +1,4 @@
+"""Live court adapter: shot location from stable ground contact, recalibration and withheld locations."""
 import unittest,copy
 from types import SimpleNamespace
 import numpy as np

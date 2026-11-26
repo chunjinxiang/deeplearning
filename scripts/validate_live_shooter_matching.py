@@ -1,3 +1,4 @@
+"""Validate live shot-to-shooter matching: replay retained detections with feedback off/on and check protected hashes."""
 from pathlib import Path
 import sys,json,importlib.util,hashlib,copy
 import numpy as np

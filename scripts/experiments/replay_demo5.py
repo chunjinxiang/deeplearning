@@ -1,3 +1,4 @@
+"""Replay the demo5 room log with its verified frozen package; no training or tuning."""
 from pathlib import Path
 import json,sys,importlib.util,hashlib
 import argparse

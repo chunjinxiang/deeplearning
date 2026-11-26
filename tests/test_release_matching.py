@@ -1,3 +1,4 @@
+"""Integration: conservative release matching between pose boxes and court observations."""
 from types import SimpleNamespace
 import unittest
 from integration.release_matching import match_box,match_release

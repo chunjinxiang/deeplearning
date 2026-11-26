@@ -1,3 +1,4 @@
+"""Replay saved room diagnostics logs through the live session to reproduce tracking and association evidence."""
 from pathlib import Path
 import sys,json,hashlib
 import numpy as np

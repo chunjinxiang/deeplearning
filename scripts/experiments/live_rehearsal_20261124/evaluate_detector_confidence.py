@@ -1,3 +1,4 @@
+"""24 Nov rehearsal audit: test detector-confidence alternatives on the rehearsal log (and earlier logs with --regression)."""
 from pathlib import Path
 import json,sys,importlib.util
 ROOT=Path(__file__).resolve().parents[3];OUT=ROOT/'outputs/live_rehearsal_20261124_v1';sys.path.insert(0,str(ROOT))

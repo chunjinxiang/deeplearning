@@ -1,3 +1,4 @@
+"""Manual shot annotation tool: step through practice videos and record each attempt's start/end frames and made/missed label."""
 # -----------------------------------------
 # Real Basketball Shot Annotation
 # -----------------------------------------

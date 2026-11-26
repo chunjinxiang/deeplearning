@@ -1,3 +1,4 @@
+"""Live basket / shooting-area selection: detection filtering without cropping or synthetic detections."""
 import unittest
 from types import SimpleNamespace
 import numpy as np

@@ -1,3 +1,4 @@
+"""Regression check: replay the 44-shot development recording through the live session with and without bounded ending-window completion, and compare outcomes."""
 from pathlib import Path
 import sys,json,csv,importlib.util,hashlib
 import numpy as np

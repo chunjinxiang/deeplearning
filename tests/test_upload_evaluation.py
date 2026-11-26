@@ -1,3 +1,4 @@
+"""Upload evaluation metrics: missed, extra and unknown attempts and coverage are reported separately."""
 import unittest
 from courtvision.uploads.evaluation import evaluate
 

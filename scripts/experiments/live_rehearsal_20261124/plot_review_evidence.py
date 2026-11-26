@@ -1,3 +1,4 @@
+"""24 Nov rehearsal audit: plot each reviewed attempt's hoop-relative ball track around the anchor."""
 from pathlib import Path
 import json,numpy as np
 import matplotlib

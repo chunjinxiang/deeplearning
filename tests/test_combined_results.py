@@ -1,3 +1,4 @@
+"""Recorded integration: one app-facing record per shot, keeping shooting, pose and court availability separate."""
 from copy import deepcopy
 import unittest
 from integration.combine_results import combine

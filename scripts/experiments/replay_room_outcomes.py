@@ -1,3 +1,4 @@
+"""Reproduce logged room outcomes with unchanged models; no detector rerun."""
 from pathlib import Path
 import sys,json,hashlib,importlib.util
 import numpy as np

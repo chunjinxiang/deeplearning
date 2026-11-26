@@ -1,3 +1,4 @@
+"""Diagnostic only: selected-area and alternate-track ablations on a saved room log."""
 from pathlib import Path
 import sys,json,importlib.util,numpy as np
 import argparse

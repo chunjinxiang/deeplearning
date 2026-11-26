@@ -1,3 +1,4 @@
+"""Court-mode guard: replay saved court detections and fail if any room-only scorer or head-recovery path is invoked."""
 from pathlib import Path
 import json,sys,hashlib,importlib.util
 ROOT=Path(__file__).resolve().parents[2];PKG=ROOT/'outputs/room_observed_window_v4/package_check/CourtVision-dashboard';OUT=ROOT/'outputs/room_head_recovery_v1'

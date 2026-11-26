@@ -1,3 +1,4 @@
+"""Validate the optional live court adapter on saved detections: calibration, mapping and unchanged shooting outputs."""
 from pathlib import Path
 import json,hashlib,sys,copy
 import cv2,numpy as np

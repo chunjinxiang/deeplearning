@@ -1,3 +1,4 @@
+"""24 Nov rehearsal audit: verify logged source/weight hashes and reproduce the logged live outcomes frame by frame."""
 from pathlib import Path
 import sys,json,hashlib,importlib.util
 import numpy as np

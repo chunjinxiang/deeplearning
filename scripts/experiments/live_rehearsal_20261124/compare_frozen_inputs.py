@@ -1,3 +1,4 @@
+"""24 Nov rehearsal audit: compare frozen room-mode CNN inputs and reflected-average scores on saved cases."""
 from pathlib import Path
 import sys,json,importlib.util
 import numpy as np

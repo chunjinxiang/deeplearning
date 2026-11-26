@@ -1,3 +1,4 @@
+"""Compare miniature-hoop tracking variants on saved room logs through the dashboard live session."""
 from pathlib import Path
 import sys,json,csv,hashlib,time,math
 import numpy as np
