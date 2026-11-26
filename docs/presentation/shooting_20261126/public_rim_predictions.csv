@@ -1,0 +1,33 @@
+shot_id,actual,model,predicted,made_score,outcome_source,anchor,first,last,observed
+1,made,Frozen baseline,made,0.8888485431671143,learned_GRU,64,42,86,20
+1,made,Combined,made,0.8116783499717712,learned_GRU,64,42,102,17
+2,missed,Frozen baseline,made,0.9242832660675049,learned_GRU,384,362,406,15
+2,missed,Combined,made,0.6552841067314148,learned_GRU,384,362,422,11
+3,made,Frozen baseline,made,0.9076585173606873,learned_GRU,561,539,583,15
+3,made,Combined,made,0.7094061970710754,learned_GRU,561,539,599,13
+4,made,Frozen baseline,made,0.9217710494995117,learned_GRU,765,743,787,19
+4,made,Combined,made,0.5421823859214783,learned_GRU,765,743,803,18
+5,made,Frozen baseline,made,0.888801634311676,learned_GRU,988,966,1010,14
+5,made,Combined,made,0.8344539999961853,learned_GRU,988,966,1026,10
+6,missed,Frozen baseline,made,0.6488117575645447,learned_GRU,1215,1193,1237,20
+6,missed,Combined,missed,0.3690386116504669,learned_GRU,1215,1193,1253,21
+7,missed,Frozen baseline,made,0.6896387934684753,learned_GRU,1479,1457,1501,20
+7,missed,Combined,missed,0.4953420162200928,learned_GRU,1479,1457,1517,19
+8,missed,Frozen baseline,missed,0.1721654087305069,learned_GRU,1733,1711,1755,14
+8,missed,Combined,missed,0.44019877910614014,learned_GRU,1733,1711,1771,18
+9,missed,Frozen baseline,missed,0.0582711398601532,learned_GRU,2070,2048,2092,13
+9,missed,Combined,missed,0.1386175900697708,learned_GRU,2070,2048,2108,10
+10,made,Frozen baseline,made,0.9032214283943176,learned_GRU,2265,2243,2287,20
+10,made,Combined,made,0.6475220918655396,learned_GRU,2265,2243,2303,23
+11,missed,Frozen baseline,missed,0.10700869560241699,learned_GRU,2404,2382,2426,12
+11,missed,Combined,missed,0.18714754283428192,learned_GRU,2404,2382,2442,9
+12,made,Frozen baseline,made,0.9214081168174744,learned_GRU,2571,2549,2593,22
+12,made,Combined,made,0.890216588973999,learned_GRU,2571,2549,2609,19
+13,made,Frozen baseline,made,0.8710343241691589,learned_GRU,2761,2739,2783,20
+13,made,Combined,made,0.7671768665313721,learned_GRU,2761,2739,2799,23
+14,made,Frozen baseline,made,0.8218995928764343,learned_GRU,2903,2881,2925,20
+14,made,Combined,made,0.8159506916999817,learned_GRU,2903,2881,2941,23
+15,missed,Frozen baseline,made,0.8898211121559143,learned_GRU,3057,3035,3079,21
+15,missed,Combined,missed,0.29563966393470764,learned_GRU,3057,3035,3095,17
+16,missed,Frozen baseline,missed,0.1192183792591095,learned_GRU,3338,3316,3360,16
+16,missed,Combined,missed,0.24209271371364594,learned_GRU,3338,3316,3376,12

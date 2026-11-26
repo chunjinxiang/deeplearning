@@ -1,0 +1,62 @@
+{
+  "frames": 9902,
+  "scope": "Additional fixed detections from recorded 44-shot development regression; not new inference.",
+  "counts": [
+    {
+      "variant": "before",
+      "model": "gru",
+      "correct": 32,
+      "unknown": 1,
+      "matched": 44,
+      "extras": 0
+    },
+    {
+      "variant": "before",
+      "model": "cnn",
+      "correct": 33,
+      "unknown": 1,
+      "matched": 44,
+      "extras": 0
+    },
+    {
+      "variant": "after",
+      "model": "gru",
+      "correct": 33,
+      "unknown": 0,
+      "matched": 44,
+      "extras": 0
+    },
+    {
+      "variant": "after",
+      "model": "cnn",
+      "correct": 34,
+      "unknown": 0,
+      "matched": 44,
+      "extras": 0
+    }
+  ],
+  "preservation": [
+    {
+      "model": "gru",
+      "lost_correct_ids": [],
+      "changes": [
+        {
+          "label_id": "13",
+          "before": "unknown",
+          "after": "made"
+        }
+      ]
+    },
+    {
+      "model": "cnn",
+      "lost_correct_ids": [],
+      "changes": [
+        {
+          "label_id": "13",
+          "before": "unknown",
+          "after": "made"
+        }
+      ]
+    }
+  ]
+}

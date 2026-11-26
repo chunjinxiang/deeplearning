@@ -1,0 +1,7 @@
+class,model,labelled_objects,predictions,tp,fp,fn,precision_pct,recall_pct
+ball,Adapted,44,48,44,4,0,91.67,100.0
+ball,Existing,44,110,43,67,1,39.09,97.73
+hoop,Adapted,44,44,44,0,0,100.0,100.0
+hoop,Existing,44,92,44,48,0,47.83,100.0
+player,Adapted,91,132,86,46,5,65.15,94.51
+player,Existing,91,74,73,1,18,98.65,80.22

@@ -1,0 +1,16 @@
+{
+  "validation": {
+    "missed_correct": 13,
+    "missed_n": 16,
+    "made_correct": 5,
+    "made_n": 7
+  },
+  "repeat": {
+    "missed_correct": 17,
+    "missed_n": 17,
+    "made_correct": 0,
+    "made_n": 4
+  },
+  "scope": "Earlier fine-tuned ResNet18 image block + temporal CNN; a different architecture from the deployed trajectory CNN.",
+  "source": "notebooks/shot_03_evaluation.ipynb cell 21; notebooks/shot_02_modelling.ipynb cell 40"
+}

@@ -1,0 +1,886 @@
+{
+  "date": "2026-11-24",
+  "status": "No candidate promoted; live code and deployed weights unchanged",
+  "source_log_sha256": "47c7eb1339f1cb4eeae7ce0126bebc471d0486207463476924e5cf11ee4f8b9d",
+  "frames_replayed": 6624,
+  "baseline_reproduced": true,
+  "scope": "Outcome evaluation of 17 numbered detected attempts, not independently measured shot-detection recall",
+  "label_policy": "8 user-confirmed makes, 7 user-confirmed misses; shots 6 and 12 uncertain and excluded. An unknown prediction is not counted correct.",
+  "evaluation_limitations": [
+    "This recording is now development evidence, not an untouched final test.",
+    "Earlier recordings include provisional visual labels and have already informed room-input development.",
+    "The MOV is a screen recording with overlays, not raw camera frames. Detector replay reuses the actual saved detections.",
+    "No Mac camera or real-time latency test was performed on this Windows machine."
+  ],
+  "metrics": {
+    "correct": 10,
+    "n": 15,
+    "accuracy_pct": 66.66666666666667,
+    "made_correct": 7,
+    "made_n": 8,
+    "missed_correct": 3,
+    "missed_n": 7,
+    "balanced_accuracy_pct": 65.17857142857143,
+    "unknown_prediction_shots": [
+      13
+    ],
+    "false_make_shots": [
+      1,
+      5,
+      17
+    ],
+    "false_miss_shots": [
+      10
+    ]
+  },
+  "rows": [
+    {
+      "shot": 1,
+      "actual": "missed",
+      "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+      "event_id": 1,
+      "anchor_tick": 1322,
+      "screen_anchor_seconds": 54.56666666666667,
+      "predicted": "made",
+      "made_score": 0.7164429426193237,
+      "correct": false,
+      "reason": "neural_model"
+    },
+    {
+      "shot": 2,
+      "actual": "made",
+      "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+      "event_id": 3,
+      "anchor_tick": 1508,
+      "screen_anchor_seconds": 60.766666666666666,
+      "predicted": "made",
+      "made_score": 0.5124921202659607,
+      "correct": true,
+      "reason": "neural_model"
+    },
+    {
+      "shot": 3,
+      "actual": "made",
+      "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+      "event_id": 5,
+      "anchor_tick": 1769,
+      "screen_anchor_seconds": 69.46666666666667,
+      "predicted": "made",
+      "made_score": 0.8009028434753418,
+      "correct": true,
+      "reason": "neural_model"
+    },
+    {
+      "shot": 4,
+      "actual": "made",
+      "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+      "event_id": 6,
+      "anchor_tick": 1951,
+      "screen_anchor_seconds": 75.53333333333333,
+      "predicted": "made",
+      "made_score": 0.8917631208896637,
+      "correct": true,
+      "reason": "neural_model"
+    },
+    {
+      "shot": 5,
+      "actual": "missed",
+      "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+      "event_id": 8,
+      "anchor_tick": 2141,
+      "screen_anchor_seconds": 81.86666666666666,
+      "predicted": "made",
+      "made_score": 0.6847127377986908,
+      "correct": false,
+      "reason": "neural_model"
+    },
+    {
+      "shot": 6,
+      "actual": null,
+      "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+      "event_id": 10,
+      "anchor_tick": 2416,
+      "screen_anchor_seconds": 91.03333333333333,
+      "predicted": "made",
+      "made_score": 0.601639598608017,
+      "correct": null,
+      "reason": "neural_model"
+    },
+    {
+      "shot": 7,
+      "actual": "made",
+      "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+      "event_id": 11,
+      "anchor_tick": 2601,
+      "screen_anchor_seconds": 97.2,
+      "predicted": "made",
+      "made_score": 0.8417266011238098,
+      "correct": true,
+      "reason": "neural_model"
+    },
+    {
+      "shot": 8,
+      "actual": "missed",
+      "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+      "event_id": 13,
+      "anchor_tick": 3552,
+      "screen_anchor_seconds": 128.9,
+      "predicted": "missed",
+      "made_score": 0.22688175737857819,
+      "correct": true,
+      "reason": "neural_model"
+    },
+    {
+      "shot": 9,
+      "actual": "missed",
+      "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+      "event_id": 15,
+      "anchor_tick": 3813,
+      "screen_anchor_seconds": 137.6,
+      "predicted": "missed",
+      "made_score": 0.34532105922698975,
+      "correct": true,
+      "reason": "neural_model"
+    },
+    {
+      "shot": 10,
+      "actual": "made",
+      "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+      "event_id": 18,
+      "anchor_tick": 4082,
+      "screen_anchor_seconds": 146.56666666666666,
+      "predicted": "missed",
+      "made_score": 0.419004425406456,
+      "correct": false,
+      "reason": "neural_model"
+    },
+    {
+      "shot": 11,
+      "actual": "made",
+      "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+      "event_id": 20,
+      "anchor_tick": 4434,
+      "screen_anchor_seconds": 158.3,
+      "predicted": "made",
+      "made_score": 0.6746228635311127,
+      "correct": true,
+      "reason": "neural_model"
+    },
+    {
+      "shot": 12,
+      "actual": null,
+      "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+      "event_id": 21,
+      "anchor_tick": 4695,
+      "screen_anchor_seconds": 167.0,
+      "predicted": "made",
+      "made_score": 0.595818042755127,
+      "correct": null,
+      "reason": "neural_model"
+    },
+    {
+      "shot": 13,
+      "actual": "missed",
+      "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+      "event_id": 23,
+      "anchor_tick": 6140,
+      "screen_anchor_seconds": 215.16666666666666,
+      "predicted": "unknown",
+      "made_score": null,
+      "correct": false,
+      "reason": "basket_interaction_not_observed"
+    },
+    {
+      "shot": 14,
+      "actual": "missed",
+      "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+      "event_id": 25,
+      "anchor_tick": 6403,
+      "screen_anchor_seconds": 223.93333333333334,
+      "predicted": "missed",
+      "made_score": 0.21868061274290085,
+      "correct": true,
+      "reason": "neural_model"
+    },
+    {
+      "shot": 15,
+      "actual": "made",
+      "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+      "event_id": 26,
+      "anchor_tick": 6820,
+      "screen_anchor_seconds": 237.83333333333334,
+      "predicted": "made",
+      "made_score": 0.6677476465702057,
+      "correct": true,
+      "reason": "neural_model"
+    },
+    {
+      "shot": 16,
+      "actual": "made",
+      "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+      "event_id": 27,
+      "anchor_tick": 7112,
+      "screen_anchor_seconds": 247.56666666666666,
+      "predicted": "made",
+      "made_score": 0.6169842481613159,
+      "correct": true,
+      "reason": "neural_model"
+    },
+    {
+      "shot": 17,
+      "actual": "missed",
+      "label_source": "user confirmed from numbered full-action screen replay; uncertain explicitly excluded",
+      "event_id": 30,
+      "anchor_tick": 7374,
+      "screen_anchor_seconds": 256.3,
+      "predicted": "made",
+      "made_score": 0.7407324910163879,
+      "correct": false,
+      "reason": "neural_model"
+    }
+  ],
+  "comparison": [
+    {
+      "candidate": "Current CNN",
+      "old_correct": 105,
+      "old_n": 123,
+      "new_correct": 10,
+      "new_n": 15,
+      "old_lost": [],
+      "old_gained": [],
+      "new_lost": [],
+      "new_gained": [],
+      "method": "Frozen model / input comparison"
+    },
+    {
+      "candidate": "Switch to GRU",
+      "old_correct": 79,
+      "old_n": 123,
+      "new_correct": 8,
+      "new_n": 15,
+      "old_lost": [
+        "demo2:5",
+        "demo2:11",
+        "demo3:6",
+        "demo3:8",
+        "demo3:11",
+        "demo3:12",
+        "demo3:13",
+        "demo3:16",
+        "demo4:1",
+        "demo4:6",
+        "demo4:11",
+        "demo4:15",
+        "demo4:19",
+        "demo4:20",
+        "demo5:3",
+        "demo5:8",
+        "demo5:10",
+        "demo5:14",
+        "demo7:4",
+        "demo7:13",
+        "demo7:15",
+        "demo8:1",
+        "demo8:2",
+        "demo8:7",
+        "demo8:9",
+        "demo8:11",
+        "demo9:5",
+        "demo9:14"
+      ],
+      "old_gained": [
+        "demo8:16",
+        "demo9:3"
+      ],
+      "new_lost": [
+        "new:2",
+        "new:15",
+        "new:16"
+      ],
+      "new_gained": [
+        "new:17"
+      ],
+      "method": "Frozen model / input comparison"
+    },
+    {
+      "candidate": "Fixed shorter window",
+      "old_correct": 104,
+      "old_n": 123,
+      "new_correct": 8,
+      "new_n": 15,
+      "old_lost": [
+        "demo2:11",
+        "demo4:1",
+        "demo4:19",
+        "demo8:4"
+      ],
+      "old_gained": [
+        "demo7:5",
+        "demo9:2",
+        "demo9:3"
+      ],
+      "new_lost": [
+        "new:2",
+        "new:8"
+      ],
+      "new_gained": [],
+      "method": "Frozen model / input comparison"
+    },
+    {
+      "candidate": "Fixed 1-second window",
+      "old_correct": 99,
+      "old_n": 123,
+      "new_correct": 9,
+      "new_n": 15,
+      "old_lost": [
+        "demo4:19",
+        "demo5:14",
+        "demo7:9",
+        "demo7:14",
+        "demo7:18",
+        "demo8:7"
+      ],
+      "old_gained": [],
+      "new_lost": [
+        "new:8"
+      ],
+      "new_gained": [],
+      "method": "Frozen model / input comparison"
+    },
+    {
+      "candidate": "Wider 1.5-second window",
+      "old_correct": 81,
+      "old_n": 123,
+      "new_correct": 7,
+      "new_n": 15,
+      "old_lost": [
+        "demo2:5",
+        "demo2:8",
+        "demo3:8",
+        "demo3:11",
+        "demo3:13",
+        "demo3:16",
+        "demo4:6",
+        "demo4:11",
+        "demo4:12",
+        "demo4:17",
+        "demo4:19",
+        "demo5:3",
+        "demo5:4",
+        "demo5:8",
+        "demo5:10",
+        "demo5:14",
+        "demo6:1",
+        "demo7:9",
+        "demo7:14",
+        "demo7:19",
+        "demo8:1",
+        "demo8:3",
+        "demo8:7",
+        "demo8:9",
+        "demo8:21",
+        "demo9:5",
+        "demo9:13"
+      ],
+      "old_gained": [
+        "demo7:10",
+        "demo8:16",
+        "demo9:3"
+      ],
+      "new_lost": [
+        "new:9",
+        "new:15",
+        "new:16"
+      ],
+      "new_gained": [],
+      "method": "Frozen model / input comparison"
+    },
+    {
+      "candidate": "Wider 2-second window",
+      "old_correct": 64,
+      "old_n": 123,
+      "new_correct": 5,
+      "new_n": 15,
+      "old_lost": [
+        "demo2:3",
+        "demo2:5",
+        "demo2:8",
+        "demo2:11",
+        "demo3:4",
+        "demo3:11",
+        "demo3:12",
+        "demo3:13",
+        "demo3:16",
+        "demo3:19",
+        "demo4:1",
+        "demo4:2",
+        "demo4:3",
+        "demo4:4",
+        "demo4:5",
+        "demo4:6",
+        "demo4:7",
+        "demo4:11",
+        "demo4:12",
+        "demo5:3",
+        "demo5:4",
+        "demo5:8",
+        "demo5:10",
+        "demo5:14",
+        "demo6:1",
+        "demo6:12",
+        "demo7:9",
+        "demo7:14",
+        "demo7:16",
+        "demo7:19",
+        "demo8:1",
+        "demo8:3",
+        "demo8:6",
+        "demo8:7",
+        "demo8:9",
+        "demo8:10",
+        "demo8:17",
+        "demo8:19",
+        "demo8:21",
+        "demo9:5",
+        "demo9:6",
+        "demo9:13",
+        "demo9:15"
+      ],
+      "old_gained": [
+        "demo8:16",
+        "demo9:3"
+      ],
+      "new_lost": [
+        "new:2",
+        "new:3",
+        "new:4",
+        "new:15",
+        "new:16"
+      ],
+      "new_gained": [],
+      "method": "Frozen model / input comparison"
+    },
+    {
+      "candidate": "Window shifted +0.1 seconds",
+      "old_correct": 97,
+      "old_n": 123,
+      "new_correct": 9,
+      "new_n": 15,
+      "old_lost": [
+        "demo2:5",
+        "demo5:14",
+        "demo6:14",
+        "demo7:9",
+        "demo7:14",
+        "demo8:7",
+        "demo8:9",
+        "demo9:1",
+        "demo9:5"
+      ],
+      "old_gained": [
+        "demo3:1"
+      ],
+      "new_lost": [
+        "new:9"
+      ],
+      "new_gained": [],
+      "method": "Frozen model / input comparison"
+    },
+    {
+      "candidate": "Window shifted +0.2 seconds",
+      "old_correct": 93,
+      "old_n": 123,
+      "new_correct": 9,
+      "new_n": 15,
+      "old_lost": [
+        "demo2:5",
+        "demo3:13",
+        "demo5:3",
+        "demo5:8",
+        "demo5:14",
+        "demo6:14",
+        "demo7:9",
+        "demo7:14",
+        "demo8:3",
+        "demo8:7",
+        "demo8:9",
+        "demo9:1",
+        "demo9:5"
+      ],
+      "old_gained": [
+        "demo8:16"
+      ],
+      "new_lost": [
+        "new:9"
+      ],
+      "new_gained": [],
+      "method": "Frozen model / input comparison"
+    },
+    {
+      "candidate": "Average three window lengths",
+      "old_correct": 97,
+      "old_n": 123,
+      "new_correct": 8,
+      "new_n": 15,
+      "old_lost": [
+        "demo4:19",
+        "demo5:3",
+        "demo5:14",
+        "demo7:9",
+        "demo7:14",
+        "demo8:7",
+        "demo8:9",
+        "demo8:21",
+        "demo9:5"
+      ],
+      "old_gained": [
+        "demo9:3"
+      ],
+      "new_lost": [
+        "new:2",
+        "new:8"
+      ],
+      "new_gained": [],
+      "method": "Frozen model / input comparison"
+    },
+    {
+      "candidate": "Average CNN and GRU",
+      "old_correct": 92,
+      "old_n": 123,
+      "new_correct": 8,
+      "new_n": 15,
+      "old_lost": [
+        "demo2:11",
+        "demo3:11",
+        "demo3:12",
+        "demo3:16",
+        "demo4:15",
+        "demo4:19",
+        "demo5:3",
+        "demo5:8",
+        "demo5:10",
+        "demo8:1",
+        "demo8:2",
+        "demo8:7",
+        "demo8:11",
+        "demo9:5",
+        "demo9:14"
+      ],
+      "old_gained": [
+        "demo8:16",
+        "demo9:3"
+      ],
+      "new_lost": [
+        "new:2",
+        "new:15"
+      ],
+      "new_gained": [],
+      "method": "Frozen model / input comparison"
+    },
+    {
+      "candidate": "Separate CNN adaptation: 5 epochs",
+      "old_correct": 104,
+      "old_n": 123,
+      "new_correct": 9,
+      "new_n": 15,
+      "old_lost": [
+        "demo2:4",
+        "demo2:11"
+      ],
+      "old_gained": [
+        "demo9:3"
+      ],
+      "new_lost": [
+        "new:2"
+      ],
+      "new_gained": [],
+      "method": "Earlier recordings: leave-one-recording-out; new recording: trained on earlier recordings only"
+    },
+    {
+      "candidate": "Separate CNN adaptation: 15 epochs",
+      "old_correct": 103,
+      "old_n": 123,
+      "new_correct": 9,
+      "new_n": 15,
+      "old_lost": [
+        "demo2:4",
+        "demo8:2"
+      ],
+      "old_gained": [],
+      "new_lost": [
+        "new:2"
+      ],
+      "new_gained": [],
+      "method": "Earlier recordings: leave-one-recording-out; new recording: trained on earlier recordings only"
+    },
+    {
+      "candidate": "Separate CNN adaptation: 30 epochs",
+      "old_correct": 102,
+      "old_n": 123,
+      "new_correct": 9,
+      "new_n": 15,
+      "old_lost": [
+        "demo3:6",
+        "demo4:15",
+        "demo8:2",
+        "demo9:5"
+      ],
+      "old_gained": [
+        "demo7:5"
+      ],
+      "new_lost": [
+        "new:2"
+      ],
+      "new_gained": [],
+      "method": "Earlier recordings: leave-one-recording-out; new recording: trained on earlier recordings only"
+    },
+    {
+      "candidate": "Separate CNN adaptation: 60 epochs",
+      "old_correct": 100,
+      "old_n": 123,
+      "new_correct": 9,
+      "new_n": 15,
+      "old_lost": [
+        "demo2:4",
+        "demo3:6",
+        "demo4:15",
+        "demo4:16",
+        "demo5:3",
+        "demo8:2",
+        "demo9:5"
+      ],
+      "old_gained": [
+        "demo7:5",
+        "demo7:10"
+      ],
+      "new_lost": [
+        "new:2"
+      ],
+      "new_gained": [],
+      "method": "Earlier recordings: leave-one-recording-out; new recording: trained on earlier recordings only"
+    },
+    {
+      "candidate": "CNN threshold 0.35",
+      "old_correct": 98,
+      "old_n": 123,
+      "new_correct": 11,
+      "new_n": 15,
+      "old_lost": [
+        "demo2:1",
+        "demo6:14",
+        "demo7:9",
+        "demo7:14",
+        "demo7:18",
+        "demo7:22",
+        "demo8:4",
+        "demo8:17",
+        "demo8:22",
+        "demo9:1"
+      ],
+      "old_gained": [
+        "demo3:1",
+        "demo7:5",
+        "demo7:12"
+      ],
+      "method": "Development threshold check; not promoted"
+    },
+    {
+      "candidate": "CNN threshold 0.4",
+      "old_correct": 99,
+      "old_n": 123,
+      "new_correct": 11,
+      "new_n": 15,
+      "old_lost": [
+        "demo7:9",
+        "demo7:14",
+        "demo7:18",
+        "demo7:22",
+        "demo8:4",
+        "demo8:17",
+        "demo8:22",
+        "demo9:1"
+      ],
+      "old_gained": [
+        "demo3:1",
+        "demo7:5"
+      ],
+      "method": "Development threshold check; not promoted"
+    },
+    {
+      "candidate": "CNN threshold 0.45",
+      "old_correct": 101,
+      "old_n": 123,
+      "new_correct": 10,
+      "new_n": 15,
+      "old_lost": [
+        "demo7:9",
+        "demo7:14",
+        "demo8:17",
+        "demo9:1"
+      ],
+      "old_gained": [],
+      "method": "Development threshold check; not promoted"
+    },
+    {
+      "candidate": "CNN threshold 0.55",
+      "old_correct": 103,
+      "old_n": 123,
+      "new_correct": 9,
+      "new_n": 15,
+      "old_lost": [
+        "demo2:4",
+        "demo2:11",
+        "demo8:11"
+      ],
+      "old_gained": [
+        "demo9:3"
+      ],
+      "method": "Development threshold check; not promoted"
+    },
+    {
+      "candidate": "CNN threshold 0.6",
+      "old_correct": 94,
+      "old_n": 123,
+      "new_correct": 9,
+      "new_n": 15,
+      "old_lost": [
+        "demo2:4",
+        "demo2:11",
+        "demo3:6",
+        "demo3:11",
+        "demo3:16",
+        "demo4:2",
+        "demo4:19",
+        "demo7:19",
+        "demo8:2",
+        "demo8:3",
+        "demo8:11",
+        "demo9:5"
+      ],
+      "old_gained": [
+        "demo9:3"
+      ],
+      "method": "Development threshold check; not promoted"
+    },
+    {
+      "candidate": "CNN threshold 0.65",
+      "old_correct": 82,
+      "old_n": 123,
+      "new_correct": 8,
+      "new_n": 15,
+      "old_lost": [
+        "demo2:3",
+        "demo2:4",
+        "demo2:10",
+        "demo2:11",
+        "demo3:6",
+        "demo3:11",
+        "demo3:16",
+        "demo4:2",
+        "demo4:6",
+        "demo4:7",
+        "demo4:10",
+        "demo4:15",
+        "demo4:16",
+        "demo4:19",
+        "demo4:20",
+        "demo5:3",
+        "demo5:10",
+        "demo6:1",
+        "demo7:15",
+        "demo7:19",
+        "demo8:2",
+        "demo8:3",
+        "demo8:11",
+        "demo9:5",
+        "demo9:14"
+      ],
+      "old_gained": [
+        "demo8:16",
+        "demo9:3"
+      ],
+      "method": "Development threshold check; not promoted"
+    }
+  ],
+  "tracking_trials": [
+    {
+      "candidate": "weak_basket",
+      "correct": 10,
+      "n": 15,
+      "extra": 0
+    },
+    {
+      "candidate": "persistent_weak_basket",
+      "correct": 10,
+      "n": 15,
+      "extra": 0
+    },
+    {
+      "candidate": "min_020",
+      "correct": 9,
+      "n": 15,
+      "extra": 6,
+      "lost": [
+        11
+      ],
+      "gained": []
+    },
+    {
+      "candidate": "min_030",
+      "correct": 10,
+      "n": 15,
+      "extra": 6,
+      "lost": [
+        11
+      ],
+      "gained": [
+        5
+      ]
+    },
+    {
+      "candidate": "min_040",
+      "correct": 8,
+      "n": 15,
+      "extra": 6,
+      "lost": [
+        2,
+        11,
+        16
+      ],
+      "gained": [
+        5
+      ]
+    },
+    {
+      "candidate": "prefer_strong",
+      "correct": 10,
+      "n": 15,
+      "extra": 3,
+      "lost": [
+        2
+      ],
+      "gained": [
+        5
+      ]
+    },
+    {
+      "candidate": "Filter classifier inputs below 0.2",
+      "correct": 7,
+      "n": 15,
+      "extra": 0
+    },
+    {
+      "candidate": "Filter classifier inputs below 0.3",
+      "correct": 7,
+      "n": 15,
+      "extra": 0
+    },
+    {
+      "candidate": "Filter classifier inputs below 0.4",
+      "correct": 5,
+      "n": 15,
+      "extra": 0
+    }
+  ],
+  "decision": "No tested candidate both improves this rehearsal and preserves the earlier reviewed correct predictions. Do not lower the threshold or replace the deployed models on this evidence."
+}

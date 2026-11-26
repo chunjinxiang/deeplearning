@@ -1,0 +1,17 @@
+{
+  "inputs": {
+    "model_sha256": "fba790611f7059e0fe047efe73d37fe7e1f658c9e866c0d96aba47f1440e8e2f",
+    "video_sha256": "a00faea9b29453f4ef902609222f50bc22db2639b3c26ad42d9254c51c248b66",
+    "manifest_sha256": "b55a67f13fe8670c64b4c894f8ff63beb6b570566288a1e9738b046c7e440443",
+    "ultralytics_version": "8.4.177",
+    "inference_settings": {
+      "imgsz": 960,
+      "conf": 0.1,
+      "iou": 0.7,
+      "device": "cpu",
+      "verbose": false
+    }
+  },
+  "predictions_sha256": "34c567933d5deccbdd1059484e205630d07cc5513a9cfcce459de759d6d1f6f3",
+  "processed_frames": 44
+}

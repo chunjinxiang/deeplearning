@@ -1,0 +1,26 @@
+{
+  "cells": 44,
+  "executed_code_cells": 18,
+  "figures": 19,
+  "all_cells_executed": true,
+  "training_run": false,
+  "notebook_model_inference_run": false,
+  "evidence_preparation_frozen_inference": true,
+  "public_shots": 16,
+  "original_false_makes": [
+    2,
+    6,
+    7,
+    15
+  ],
+  "corrected_false_makes": [
+    6,
+    7,
+    15
+  ],
+  "remaining_false_make": [
+    2
+  ],
+  "detector_audit_all_counts_reproduced": true,
+  "source_notebooks_unchanged_before_install": true
+}

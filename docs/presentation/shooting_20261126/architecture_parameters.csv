@@ -1,0 +1,4 @@
+model,parameters_per_seed,ensemble_parameters
+MLP,3122,9366
+1D CNN,1122,3366
+GRU (frozen),1186,3558

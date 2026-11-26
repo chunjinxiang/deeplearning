@@ -1,0 +1,29 @@
+{
+  "candidate": "Combined GRU",
+  "checkpoints": [
+    {
+      "seed": 17,
+      "path": "combined_seed_17.pt",
+      "sha256": "d1236b174549a565e925c4742ef1ab00862285c7bedb1e833dd20add602874ce"
+    },
+    {
+      "seed": 29,
+      "path": "combined_seed_29.pt",
+      "sha256": "9a5cfb23748dcc6e7ba08cb7f2413d17d1d22481c51ac92a3000a5772bcfa883"
+    },
+    {
+      "seed": 43,
+      "path": "combined_seed_43.pt",
+      "sha256": "d9eccf491e209be85bdcc98d800d18752dc12fa266d0afd8bbb5fb4a5202c67f"
+    }
+  ],
+  "training_inputs_hash": "7e5ae3af9d604230400c5ef3788fd4b2adc41f1869d3491b3bd6e3e5cd43c089",
+  "training_attempts": 126,
+  "reflection_probability_training": 0.5,
+  "seconds_before": 0.75,
+  "seconds_after": 1.25,
+  "samples": 32,
+  "sampler_sha256": "dd083b921326d19ea69b3ef6d803d569763a9b1daacd8353502f109018f28dc2",
+  "decision": "Mean of three seed probabilities; argmax. Original orientation at inference.",
+  "input_method": "Use bundled sample_basket_window with explicit seconds_after=1.25, then trajectory_features."
+}

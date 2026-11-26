@@ -1,0 +1,375 @@
+{
+  "purpose": "Curated presentation of saved evidence; no new accuracy evaluation",
+  "presentation_date": "2026-11-26",
+  "sources": [
+    {
+      "source": "outputs/detector_adaptation_audit_v1/detector_comparison.csv",
+      "copied_as": "detector_audit.csv",
+      "sha256": "9c07c2150aa488e685e9e3d8c09b0e28ea1245bbc9fc5a9df1599d1cdce6b637"
+    },
+    {
+      "source": "outputs/detector_adaptation_audit_v1/prediction_cache_record.json",
+      "copied_as": "detector_audit_protocol.json",
+      "sha256": "66a39bd0ea6fc27a09b998a0f5d969d01b6b7379c791204e076647d3efb257a2"
+    },
+    {
+      "source": "data/detector_training_batch_v1/training_dataset.json",
+      "copied_as": "detector_dataset.json",
+      "sha256": "780912ff8f11c7dbf742c1c4d63f863910699316bdcbba16755708172c3729a4"
+    },
+    {
+      "source": "outputs/trajectory_architecture_comparison_v1/summary.csv",
+      "copied_as": "architecture_summary.csv",
+      "sha256": "f094a04ebb1efbabec58c06279602a17de1af81ea45d41cb4d5d8917d20aca0e"
+    },
+    {
+      "source": "outputs/trajectory_architecture_comparison_v1/parameters.csv",
+      "copied_as": "architecture_parameters.csv",
+      "sha256": "9754fb2383980a56fee86a3c4870ff59df1ffd9b6bb7740ef8282b612e65d122"
+    },
+    {
+      "source": "outputs/trajectory_architecture_comparison_v1/training_history.csv",
+      "copied_as": "classifier_training_history.csv",
+      "sha256": "faed5bb5d49f0d137fa5d5cea7003a1bc44e9fedba93c7c052338587ba6157f9"
+    },
+    {
+      "source": "outputs/trajectory_architecture_comparison_v1/training_validation_roster.csv",
+      "copied_as": "training_roster.csv",
+      "sha256": "74ed2966583cd147378c54001b9bf503f55d9df07df807e7bf17f2aad344e29a"
+    },
+    {
+      "source": "outputs/trajectory_architecture_comparison_v1/predictions.csv",
+      "copied_as": "architecture_predictions.csv",
+      "sha256": "8a8568c3af36cf63cdae1927a48be3168a683cd7344561a13b493ac2507b0ec0"
+    },
+    {
+      "source": "outputs/trajectory_architecture_comparison_v1/plan.json",
+      "copied_as": "classifier_training_plan.json",
+      "sha256": "2979e57319bf2ad9da221b150122fa213c9a69d511ed273d390d6093ba07c677"
+    },
+    {
+      "source": "data/new_visit_20261106/frozen_evaluation_summary_v1.csv",
+      "copied_as": "new_visit_gru_comparison.csv",
+      "sha256": "3a977d3a2f231d076ae32bc8039fe30a2c6d81c7bdd58c9e029b2771fc9729cc"
+    },
+    {
+      "source": "docs/data/live_rehearsal_20261124_v1/report.json",
+      "copied_as": "miniature_rehearsal.json",
+      "sha256": "a30ae46f7e89d7d9457ae1e737dd3e31e39169b93d52e1ed9f3e4c4704f93a7a"
+    },
+    {
+      "source": "docs/figures/live_rehearsal_20261124_v1/contact_10.png",
+      "copied_as": "miniature_tracking_failure.png",
+      "sha256": "6aaa419df9bbadcf64a41e21587489b80d5fc924735b8342d1288f0da32fff74"
+    },
+    {
+      "source": "docs/figures/new_visit_gru_trajectory_example_v1.png",
+      "copied_as": "paired_trajectory_example.png",
+      "sha256": "77613b0799c711a6ae50a8746fad54214797783134032c143fe9ba4949685deb"
+    },
+    {
+      "source": "docs/upload_validation/window_completion_v1/regression_44.json",
+      "copied_as": "automatic_44.json",
+      "sha256": "bb8e4d6fc63937acf884c1971bdf50f3bca16e2549c53dea6d08baa5b7f87692"
+    },
+    {
+      "source": "docs/upload_validation/window_completion_v1/README.md",
+      "copied_as": "window_completion_scope.md",
+      "sha256": "ef41a7997305b4c97abad6a6ceadc69146343df692eb95a61155dbb69bf2afb9"
+    },
+    {
+      "source": "outputs/gru_combined_reflected_long_v1/frozen_manifest.json",
+      "copied_as": "combined_gru_manifest.json",
+      "sha256": "07ae187bb6f56d605ddccdd7503400b31a1dd8a9f3990687c4a5e2fd1df767b7"
+    },
+    {
+      "source": "outputs\\detector_adaptation_v1\\training_results.zip!results.csv",
+      "copied_as": "detector_training_history.csv",
+      "sha256": "935f8593220825e83f5b4c0232a66d2313cb0b823880f054ac904068bcdaa524"
+    },
+    {
+      "source": "outputs\\detector_adaptation_v1\\training_results.zip!args.yaml",
+      "copied_as": "detector_training_args.yaml",
+      "sha256": "d597d0985ee56edd500fa432caf954a7f04bb278b32359524dfe980996d2b777"
+    },
+    {
+      "source": "notebooks/shot_02_modelling.ipynb cell 78",
+      "copied_as": "gru_ablation.csv",
+      "method": "Transcribed saved four-way recall table; balanced accuracy recomputed",
+      "source_cell_sha256": "a57e93b1db71337e7f12e832069287d95021875c5247da4d3db083ed32169e77"
+    },
+    {
+      "source": "outputs/trajectory_architecture_comparison_v1/train_inputs.npz",
+      "copied_as": "trajectory_examples.csv",
+      "training_rows": [
+        2,
+        0
+      ],
+      "sha256": "17dc0330dc8971e514bfdf645c5e0751dd4e3250cc2a179c5d0d54746d785b92"
+    },
+    {
+      "source": "notebooks/shot_03_evaluation.ipynb cell 21; notebooks/shot_02_modelling.ipynb cell 40",
+      "copied_as": "earlier_visual_cnn.json",
+      "method": "Counts transcribed from saved findings, not new evaluation"
+    },
+    {
+      "source": "outputs/practice_candidate_v2/practice_session_01_camera_a_first_330s_detections.csv",
+      "copied_as": "detector_audit_reproduced.csv / detector_frame1_*",
+      "sha256": "a703ead741c024a0a7eb4a1923a5aedeffaed963e20fe1309264c7c71bd43a2d",
+      "method": "Cached boxes matched to unchanged labels; all aggregate TP/FP/FN counts reproduced"
+    },
+    {
+      "source": "outputs/detector_adaptation_audit_v1/adapted_predictions.csv",
+      "copied_as": "detector_audit_reproduced.csv / detector_frame1_*",
+      "sha256": "34c567933d5deccbdd1059484e205630d07cc5513a9cfcce459de759d6d1f6f3",
+      "method": "Cached boxes matched to unchanged labels; all aggregate TP/FP/FN counts reproduced"
+    },
+    {
+      "source": "data/detection_audit_v1/frame_manifest.csv",
+      "copied_as": "detector_audit_reproduced.csv / detector_frame1_*",
+      "sha256": "b55a67f13fe8670c64b4c894f8ff63beb6b570566288a1e9738b046c7e440443",
+      "method": "Cached boxes matched to unchanged labels; all aggregate TP/FP/FN counts reproduced"
+    },
+    {
+      "source": "data/detection_audit_v1/audit_settings.json",
+      "copied_as": "detector_audit_reproduced.csv / detector_frame1_*",
+      "sha256": "304c05ade7c31e1db573f4b382c767b6479e107c542ba9fee2bac143a4ede41f",
+      "method": "Cached boxes matched to unchanged labels; all aggregate TP/FP/FN counts reproduced"
+    },
+    {
+      "source": "outputs/detection_audit_v1/images/practice_shot001_frame000072.jpg",
+      "copied_as": "detector_audit_reproduced.csv / detector_frame1_*",
+      "sha256": "a2a0968c8799ce069f37b3358fcbf4da1ed52faef8a2ad914b292ef0eb1a2de7",
+      "method": "Cached boxes matched to unchanged labels; all aggregate TP/FP/FN counts reproduced"
+    },
+    {
+      "source": "outputs/public_tripod15_v1/attempts/0000/positions.csv",
+      "copied_as": "public_rim_tracks.csv / public_rim_inputs.csv",
+      "sha256": "639b6f7430350a72f07d0648106de572ec830fe1fdaad0e57a01408da25502cc",
+      "method": "Read-only sampling of saved SAM tracks"
+    },
+    {
+      "source": "outputs/public_tripod15_v1/attempts/0001/positions.csv",
+      "copied_as": "public_rim_tracks.csv / public_rim_inputs.csv",
+      "sha256": "7596c0e0d003f3c7ee9c49bea2bd075b7233274c93fe4740ce7549b7eb145917",
+      "method": "Read-only sampling of saved SAM tracks"
+    },
+    {
+      "source": "outputs/public_tripod15_v1/attempts/0002/positions.csv",
+      "copied_as": "public_rim_tracks.csv / public_rim_inputs.csv",
+      "sha256": "64213d6ac2cfca0ea63ae632332e8ac9794dd593afeb64fed94ed6043845908d",
+      "method": "Read-only sampling of saved SAM tracks"
+    },
+    {
+      "source": "outputs/public_tripod15_v1/attempts/0003/positions.csv",
+      "copied_as": "public_rim_tracks.csv / public_rim_inputs.csv",
+      "sha256": "3defc889dd41b8cd4529f92af90bd3f6e07b47facb45a801e41db16acf8c50ab",
+      "method": "Read-only sampling of saved SAM tracks"
+    },
+    {
+      "source": "outputs/public_tripod15_v1/attempts/0004/positions.csv",
+      "copied_as": "public_rim_tracks.csv / public_rim_inputs.csv",
+      "sha256": "3fa6e3528570d17733da450a9f8a8fbe156f0c506d38f250eb81b008c62ba0cc",
+      "method": "Read-only sampling of saved SAM tracks"
+    },
+    {
+      "source": "outputs/public_tripod15_v1/attempts/0005/positions.csv",
+      "copied_as": "public_rim_tracks.csv / public_rim_inputs.csv",
+      "sha256": "92789572dcb422f9edf35938c4eb501bf72af82b56f60385cded44c49c8584a3",
+      "method": "Read-only sampling of saved SAM tracks"
+    },
+    {
+      "source": "outputs/public_tripod15_v1/attempts/0006/positions.csv",
+      "copied_as": "public_rim_tracks.csv / public_rim_inputs.csv",
+      "sha256": "735d378ebeacd0a6ec62ec7ade6721a0c8fc5631cea9cd70cc2c9f23f5d55af8",
+      "method": "Read-only sampling of saved SAM tracks"
+    },
+    {
+      "source": "outputs/public_tripod15_v1/attempts/0007/positions.csv",
+      "copied_as": "public_rim_tracks.csv / public_rim_inputs.csv",
+      "sha256": "e47a67293ffa55863f848b6c2a0b063384ae43572e047abbafaa9b8757b13457",
+      "method": "Read-only sampling of saved SAM tracks"
+    },
+    {
+      "source": "outputs/public_tripod15_v1/attempts/0008/positions.csv",
+      "copied_as": "public_rim_tracks.csv / public_rim_inputs.csv",
+      "sha256": "9f5e01c248b885ec2898efdee14164b47c233de4af91a5fae876ffa8f81134c0",
+      "method": "Read-only sampling of saved SAM tracks"
+    },
+    {
+      "source": "outputs/public_tripod15_v1/attempts/0009/positions.csv",
+      "copied_as": "public_rim_tracks.csv / public_rim_inputs.csv",
+      "sha256": "cc31a75862f37cc5fbf0a7e8a8b2e023bd3f93209850128d74be7523b5295a10",
+      "method": "Read-only sampling of saved SAM tracks"
+    },
+    {
+      "source": "outputs/public_tripod15_v1/attempts/0010/positions.csv",
+      "copied_as": "public_rim_tracks.csv / public_rim_inputs.csv",
+      "sha256": "70719a72ef3705467249b1eed3dec5614226e08c6f3803a9b761119abbaab4db",
+      "method": "Read-only sampling of saved SAM tracks"
+    },
+    {
+      "source": "outputs/public_tripod15_v1/attempts/0011/positions.csv",
+      "copied_as": "public_rim_tracks.csv / public_rim_inputs.csv",
+      "sha256": "eb42f32cf77a5e26f315da096435b60ca06f9ad99ca43fb19542acba7e1cf5b4",
+      "method": "Read-only sampling of saved SAM tracks"
+    },
+    {
+      "source": "outputs/public_tripod15_v1/attempts/0012/positions.csv",
+      "copied_as": "public_rim_tracks.csv / public_rim_inputs.csv",
+      "sha256": "03eceb524acd419777e7c4489430852928ad1e066c6dcd3e29d706cf6d57573e",
+      "method": "Read-only sampling of saved SAM tracks"
+    },
+    {
+      "source": "outputs/public_tripod15_v1/attempts/0013/positions.csv",
+      "copied_as": "public_rim_tracks.csv / public_rim_inputs.csv",
+      "sha256": "32d195b99b345711195db2767224e0b4e92460fdf09260370b3abbf656e27a76",
+      "method": "Read-only sampling of saved SAM tracks"
+    },
+    {
+      "source": "outputs/public_tripod15_v1/attempts/0014/positions.csv",
+      "copied_as": "public_rim_tracks.csv / public_rim_inputs.csv",
+      "sha256": "c6646acff313fbdd3ea1205933b99f2214407711a80bc5c92e97534733df1789",
+      "method": "Read-only sampling of saved SAM tracks"
+    },
+    {
+      "source": "outputs/public_tripod15_v1/attempts/0015/positions.csv",
+      "copied_as": "public_rim_tracks.csv / public_rim_inputs.csv",
+      "sha256": "7e17c1e506511fc2104eec63024c70092e53b7dcf69e9739daa5ba2b3342a254",
+      "method": "Read-only sampling of saved SAM tracks"
+    },
+    {
+      "source": "data/public_tripod15_v1/records.json",
+      "copied_as": "public_rim_predictions.csv / public_rim_inputs.csv",
+      "sha256": "27faed6a6de11bfab6d694355f84ad273035c72efae75a7d85c3c34f55e62a66",
+      "method": "Frozen-checkpoint replay; baseline matches historical saved scores; no training"
+    },
+    {
+      "source": "data/public_tripod15_v1/labels.csv",
+      "copied_as": "public_rim_predictions.csv / public_rim_inputs.csv",
+      "sha256": "6be06ee7976b0cef6f842ef0fcf3078650dd5c4a4717ca5e4576a696510b07db",
+      "method": "Frozen-checkpoint replay; baseline matches historical saved scores; no training"
+    },
+    {
+      "source": "outputs/trackid_trajectory_expansion_v1/frozen_manifest.json",
+      "copied_as": "public_rim_predictions.csv / public_rim_inputs.csv",
+      "sha256": "82d316d7f05faada5c7ca58f327968e0bd2935ca394fc151c2ac415528351e51",
+      "method": "Frozen-checkpoint replay; baseline matches historical saved scores; no training"
+    },
+    {
+      "source": "outputs/gru_combined_reflected_long_v1/frozen_manifest.json",
+      "copied_as": "public_rim_predictions.csv / public_rim_inputs.csv",
+      "sha256": "07ae187bb6f56d605ddccdd7503400b31a1dd8a9f3990687c4a5e2fd1df767b7",
+      "method": "Frozen-checkpoint replay; baseline matches historical saved scores; no training"
+    },
+    {
+      "source": "outputs/gru_combined_reflected_long_v1/sampling.py",
+      "copied_as": "public_rim_predictions.csv / public_rim_inputs.csv",
+      "sha256": "dd083b921326d19ea69b3ef6d803d569763a9b1daacd8353502f109018f28dc2",
+      "method": "Frozen-checkpoint replay; baseline matches historical saved scores; no training"
+    },
+    {
+      "source": "outputs/public_tripod15_v1/false_make_replays_v1/shot_02.mp4",
+      "copied_as": "rim_replay_02.mp4",
+      "sha256": "31538d9720fe6a4047d324baba906d7e63092e8dab4fafb8133fdd63b89d6975",
+      "method": "Copied without changes"
+    },
+    {
+      "source": "outputs/public_tripod15_v1/false_make_replays_v1/shot_06.mp4",
+      "copied_as": "rim_replay_06.mp4",
+      "sha256": "2de08251259dd37889d50ec55c1f6eba867293f8e3db85bf5e98e2c6344fb07d",
+      "method": "Copied without changes"
+    },
+    {
+      "source": "outputs/public_tripod15_v1/false_make_replays_v1/shot_07.mp4",
+      "copied_as": "rim_replay_07.mp4",
+      "sha256": "db08aa6e54321dba27df86aaa611bde569a5fad29c4c953c5aa1ceda314f01c1",
+      "method": "Copied without changes"
+    },
+    {
+      "source": "outputs/public_tripod15_v1/false_make_replays_v1/shot_15.mp4",
+      "copied_as": "rim_replay_15.mp4",
+      "sha256": "fe69cc591a4ee1eafd51889427cd5a208002a2d50cbe68f1dcefa9dd9d241f03",
+      "method": "Copied without changes"
+    }
+  ],
+  "source_notebook_hashes": {
+    "notebooks\\pose_01_data_and_eda.ipynb": "b435c8714cf6e6ff14f4ae8cf2b312fc3228eb22bbbe034ebc09d2aa8d86d341",
+    "notebooks\\pose_02_modelling.ipynb": "29015a0920a3390504600f3fecbe55759c0c0f3adc1f265f8f12addd56317185",
+    "notebooks\\pose_03_evaluation.ipynb": "16b85252195b768a3a1bb22d291725a1fa4c5d98cb9adae2b1bdd15ccca535f3",
+    "notebooks\\shot_01_data_and_eda.ipynb": "9e174eb1cdd936d18fb9b11e333adec8d44235ddea81b43128757f12c4a3a271",
+    "notebooks\\shot_02_modelling.ipynb": "0d7014a3d275e5902f29ea05977bd87be20ae58dc1fbf8d644bd1d794e36bf32",
+    "notebooks\\shot_03_evaluation.ipynb": "65a081215e6b0f42f5af46b9a8ba36fccedabcf8f81afb77745b34dbd7b3034c",
+    "notebooks\\integration\\recorded_pipeline_evaluation.ipynb": "3459720d1c25b6bbe7649589cb5705af54d5a399a0786ab537f501f98a7e02ea",
+    "notebooks\\integration\\upload_workflow_evaluation.ipynb": "5c93f91153a5b77419eb1150412825058c628ba3707759e21f0712d86616fcc6"
+  },
+  "ablation_scope": "Reviewed development clips; per-shot preservation caveat retained",
+  "copied_assets_sha256": {
+    "architecture_parameters.csv": "9754fb2383980a56fee86a3c4870ff59df1ffd9b6bb7740ef8282b612e65d122",
+    "architecture_predictions.csv": "8a8568c3af36cf63cdae1927a48be3168a683cd7344561a13b493ac2507b0ec0",
+    "architecture_summary.csv": "f094a04ebb1efbabec58c06279602a17de1af81ea45d41cb4d5d8917d20aca0e",
+    "automatic_44.json": "bb8e4d6fc63937acf884c1971bdf50f3bca16e2549c53dea6d08baa5b7f87692",
+    "classifier_training_history.csv": "faed5bb5d49f0d137fa5d5cea7003a1bc44e9fedba93c7c052338587ba6157f9",
+    "classifier_training_plan.json": "2979e57319bf2ad9da221b150122fa213c9a69d511ed273d390d6093ba07c677",
+    "combined_gru_manifest.json": "07ae187bb6f56d605ddccdd7503400b31a1dd8a9f3990687c4a5e2fd1df767b7",
+    "detector_audit.csv": "9c07c2150aa488e685e9e3d8c09b0e28ea1245bbc9fc5a9df1599d1cdce6b637",
+    "detector_audit_frame1.jpg": "a2a0968c8799ce069f37b3358fcbf4da1ed52faef8a2ad914b292ef0eb1a2de7",
+    "detector_audit_protocol.json": "66a39bd0ea6fc27a09b998a0f5d969d01b6b7379c791204e076647d3efb257a2",
+    "detector_audit_reproduced.csv": "cc89f47652c9f4306f3bf1def1b963693ddc64fd1745e085b4787e80baab096d",
+    "detector_dataset.json": "780912ff8f11c7dbf742c1c4d63f863910699316bdcbba16755708172c3729a4",
+    "detector_frame1_boxes.csv": "63192ad9adec48fea77ecf51d17ce916b6f4aed8595c555fefc779d256762583",
+    "detector_frame1_labels.csv": "a810a3ad91ec2eb2fbb01efcba97792944456794b1c9224c3ca3da46939f0b2d",
+    "detector_training_args.yaml": "d597d0985ee56edd500fa432caf954a7f04bb278b32359524dfe980996d2b777",
+    "detector_training_history.csv": "935f8593220825e83f5b4c0232a66d2313cb0b823880f054ac904068bcdaa524",
+    "earlier_visual_cnn.json": "a195f47b044aa68bc4ad41d63d0220ff577cbc955757cbeaff983f5df4952f7b",
+    "gru_ablation.csv": "9ddf799acaa258ebf1cc53a7d3f8370dcc3c0cec1b9768860e149e236f55b776",
+    "miniature_rehearsal.json": "a30ae46f7e89d7d9457ae1e737dd3e31e39169b93d52e1ed9f3e4c4704f93a7a",
+    "miniature_tracking_failure.png": "6aaa419df9bbadcf64a41e21587489b80d5fc924735b8342d1288f0da32fff74",
+    "new_visit_gru_comparison.csv": "3a977d3a2f231d076ae32bc8039fe30a2c6d81c7bdd58c9e029b2771fc9729cc",
+    "paired_trajectory_example.png": "77613b0799c711a6ae50a8746fad54214797783134032c143fe9ba4949685deb",
+    "public_rim_inputs.csv": "69766314d3066d1c00d0fefcdecc02d14e631e1d34c85daa12bb5032ddc8e568",
+    "public_rim_predictions.csv": "32a970eda4364aa2d85d21797a4304384cd4999e6845fb5f85a267f15c22fba9",
+    "public_rim_tracks.csv": "86c63757f0a2751246580569bfa25fba2439da606fee686f2cff396a91d99cfd",
+    "rim_replay_02.mp4": "31538d9720fe6a4047d324baba906d7e63092e8dab4fafb8133fdd63b89d6975",
+    "rim_replay_06.mp4": "2de08251259dd37889d50ec55c1f6eba867293f8e3db85bf5e98e2c6344fb07d",
+    "rim_replay_07.mp4": "db08aa6e54321dba27df86aaa611bde569a5fad29c4c953c5aa1ceda314f01c1",
+    "rim_replay_15.mp4": "fe69cc591a4ee1eafd51889427cd5a208002a2d50cbe68f1dcefa9dd9d241f03",
+    "training_roster.csv": "74ed2966583cd147378c54001b9bf503f55d9df07df807e7bf17f2aad344e29a",
+    "trajectory_examples.csv": "fbad5fa3cfba129fbf21a1a10316facdb5852c1b0da42bf6405309d17819381c",
+    "window_completion_scope.md": "ef41a7997305b4c97abad6a6ceadc69146343df692eb95a61155dbb69bf2afb9"
+  },
+  "evidence_update": {
+    "date": "2026-11-26",
+    "training": false,
+    "preparation": "Replayed two frozen GRU ensembles on 16 existing tracks; verified baseline scores and aggregate outcomes. Re-matched cached detector boxes on 44 frames.",
+    "notebook_execution": "Saved evidence and media only; no detector, SAM or GRU inference when running notebook.",
+    "limitations": "Reviewed public miss labels; bounce subtype remains apparent/qualitative. No attention/saliency claim. Development clips informed the improvement."
+  },
+  "exported_figures": [
+    {
+      "path": "figures\\detector_boxes_before_after.png",
+      "sha256": "d869cd1239258513fccb6cb0b123e7dd5c0b2d13f7e398d67c8bd1182d9bcc84",
+      "method": "Exact PNG output from executed presentation cell"
+    },
+    {
+      "path": "figures\\detector_false_positives.png",
+      "sha256": "5e62299f1390914b323642f2bd83ad38285f0b7a0dce918411371492c13e2cb8",
+      "method": "Exact PNG output from executed presentation cell"
+    },
+    {
+      "path": "figures\\rim_bounce_input_features.png",
+      "sha256": "4e4e4d98ff23fc5ac3c0a4e7714ed798e9b42608a42b7ba3ba9776d71193cdd5",
+      "method": "Exact PNG output from executed presentation cell"
+    },
+    {
+      "path": "figures\\rim_bounce_scores.png",
+      "sha256": "ad747e49276a856bb2ac15df37c137373d94cf9ee9a417a0ee6c00f23fed22a4",
+      "method": "Exact PNG output from executed presentation cell"
+    },
+    {
+      "path": "figures\\rim_bounce_trajectories.png",
+      "sha256": "e0cc388f47b938c5f8b09bf28013933faa50a2056be239a52fb2ffdeca3b6d18",
+      "method": "Exact PNG output from executed presentation cell"
+    }
+  ]
+}

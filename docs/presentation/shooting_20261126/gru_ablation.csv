@@ -1,0 +1,9 @@
+model,dataset,made_correct,made_n,missed_correct,missed_n,correct,n,balanced_pct
+Frozen baseline,Practice validation,4,7,13,16,17,23,69.19642857142857
+Frozen baseline,Public tripod replay,8,8,4,8,12,16,75.0
+Longer ending,Practice validation,5,7,15,16,20,23,82.58928571428572
+Longer ending,Public tripod replay,8,8,4,8,12,16,75.0
+Reflected training,Practice validation,2,7,13,16,15,23,54.91071428571428
+Reflected training,Public tripod replay,8,8,7,8,15,16,93.75
+Combined,Practice validation,4,7,16,16,20,23,78.57142857142857
+Combined,Public tripod replay,8,8,7,8,15,16,93.75

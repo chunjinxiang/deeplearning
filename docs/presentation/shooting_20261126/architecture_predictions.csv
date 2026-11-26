@@ -1,0 +1,1024 @@
+dataset,model,shot_id,actual,predicted,made_score,observed_samples
+train,GRU (frozen),0,made,made,0.6720228791236877,32
+train,GRU (frozen),1,made,made,0.7465922236442566,32
+train,GRU (frozen),2,missed,made,0.710475742816925,30
+train,GRU (frozen),3,missed,missed,0.3728059232234955,32
+train,GRU (frozen),4,made,made,0.7878363728523254,30
+train,GRU (frozen),5,made,made,0.8157802224159241,31
+train,GRU (frozen),6,missed,missed,0.23495076596736908,26
+train,GRU (frozen),7,missed,missed,0.28030744194984436,32
+train,GRU (frozen),8,missed,missed,0.3078966438770294,25
+train,GRU (frozen),9,missed,missed,0.254581481218338,32
+train,GRU (frozen),10,made,missed,0.42041364312171936,28
+train,GRU (frozen),11,made,made,0.8197345733642578,25
+train,GRU (frozen),12,made,made,0.8860816955566406,30
+train,GRU (frozen),13,missed,made,0.6563500761985779,25
+train,GRU (frozen),14,missed,missed,0.22819870710372925,32
+train,GRU (frozen),15,missed,missed,0.24836663901805878,22
+train,GRU (frozen),16,missed,missed,0.32126662135124207,30
+train,GRU (frozen),17,missed,made,0.6425182223320007,25
+train,GRU (frozen),18,missed,missed,0.4690251648426056,32
+train,GRU (frozen),19,missed,missed,0.3797800540924072,28
+train,GRU (frozen),20,missed,made,0.7827680706977844,30
+train,GRU (frozen),21,missed,made,0.7836328148841858,25
+train,GRU (frozen),22,made,made,0.8407544493675232,30
+train,GRU (frozen),23,missed,missed,0.18059617280960083,32
+train,GRU (frozen),24,made,made,0.8320555090904236,28
+train,GRU (frozen),25,made,made,0.8206915855407715,30
+train,GRU (frozen),26,missed,missed,0.16882836818695068,26
+train,GRU (frozen),27,missed,missed,0.34997308254241943,29
+train,GRU (frozen),28,missed,missed,0.36476650834083557,31
+train,GRU (frozen),29,missed,made,0.7836206555366516,30
+train,GRU (frozen),30,made,made,0.7840087413787842,31
+train,GRU (frozen),31,made,made,0.8026451468467712,30
+train,GRU (frozen),32,missed,made,0.5815784335136414,30
+train,GRU (frozen),33,missed,missed,0.23914486169815063,30
+train,GRU (frozen),34,made,made,0.8866321444511414,30
+train,GRU (frozen),35,missed,missed,0.08960311859846115,17
+train,GRU (frozen),36,made,made,0.7732523083686829,32
+train,GRU (frozen),37,missed,missed,0.1376667022705078,31
+train,GRU (frozen),38,missed,missed,0.16450920701026917,21
+train,GRU (frozen),39,missed,missed,0.13938802480697632,31
+train,GRU (frozen),40,missed,missed,0.13325466215610504,21
+train,GRU (frozen),41,made,made,0.6731459498405457,31
+train,GRU (frozen),42,missed,missed,0.11319681257009506,32
+train,GRU (frozen),43,made,made,0.6215073466300964,18
+train,GRU (frozen),44,made,made,0.7350732684135437,30
+train,GRU (frozen),45,missed,missed,0.22510163486003876,29
+train,GRU (frozen),46,missed,missed,0.1223880723118782,31
+train,GRU (frozen),47,made,made,0.7403637766838074,31
+train,GRU (frozen),48,made,made,0.8149175643920898,30
+train,GRU (frozen),49,missed,missed,0.18180684745311737,28
+train,GRU (frozen),50,missed,missed,0.19785819947719574,28
+train,GRU (frozen),51,missed,missed,0.059536177664995193,28
+train,GRU (frozen),52,missed,missed,0.10471197217702866,19
+train,GRU (frozen),53,missed,missed,0.21168911457061768,24
+train,GRU (frozen),54,made,missed,0.20883695781230927,29
+train,GRU (frozen),55,made,made,0.8353355526924133,32
+train,GRU (frozen),56,missed,missed,0.2681802809238434,30
+train,GRU (frozen),57,missed,missed,0.29264912009239197,24
+train,GRU (frozen),58,missed,missed,0.331886351108551,27
+train,GRU (frozen),59,missed,missed,0.09252772480249405,26
+train,GRU (frozen),60,missed,missed,0.19477970898151398,31
+train,GRU (frozen),61,missed,missed,0.11407053470611572,20
+train,GRU (frozen),62,missed,missed,0.1581796258687973,28
+train,GRU (frozen),63,missed,missed,0.3817472457885742,30
+train,GRU (frozen),64,missed,missed,0.09852788597345352,28
+train,GRU (frozen),65,made,made,0.8539521098136902,28
+train,GRU (frozen),66,missed,missed,0.25737372040748596,24
+train,GRU (frozen),67,missed,missed,0.28480657935142517,24
+train,GRU (frozen),68,missed,missed,0.1306876391172409,23
+train,GRU (frozen),69,missed,missed,0.110659159719944,30
+train,GRU (frozen),70,missed,missed,0.17496563494205475,23
+train,GRU (frozen),71,missed,missed,0.3411194384098053,31
+train,GRU (frozen),72,missed,missed,0.3019045293331146,31
+train,GRU (frozen),73,made,missed,0.15554140508174896,23
+train,GRU (frozen),74,made,made,0.5877631306648254,31
+train,GRU (frozen),75,missed,missed,0.08513758331537247,29
+train,GRU (frozen),76,missed,missed,0.1530946046113968,27
+train,GRU (frozen),77,made,made,0.6307404637336731,28
+train,GRU (frozen),78,made,made,0.8468828797340393,32
+train,GRU (frozen),79,made,made,0.5025720596313477,31
+train,GRU (frozen),80,made,made,0.6491592526435852,30
+train,GRU (frozen),81,missed,missed,0.1716548651456833,28
+train,GRU (frozen),82,missed,missed,0.33556830883026123,23
+train,GRU (frozen),83,missed,made,0.5036947131156921,32
+train,GRU (frozen),84,missed,missed,0.3592568337917328,32
+train,GRU (frozen),85,missed,missed,0.410430908203125,30
+train,GRU (frozen),86,made,made,0.7214394211769104,31
+train,GRU (frozen),87,missed,missed,0.095252625644207,24
+train,GRU (frozen),88,missed,missed,0.2092023342847824,18
+train,GRU (frozen),89,missed,missed,0.185327410697937,29
+train,GRU (frozen),90,missed,missed,0.17715275287628174,24
+train,GRU (frozen),91,missed,missed,0.11117321252822876,19
+train,GRU (frozen),92,made,made,0.8525542616844177,29
+train,GRU (frozen),93,missed,made,0.5016066431999207,27
+train,GRU (frozen),94,missed,missed,0.11194615811109543,31
+train,GRU (frozen),95,missed,missed,0.23879770934581757,23
+train,GRU (frozen),96,missed,missed,0.24210338294506073,31
+train,GRU (frozen),97,missed,missed,0.12500356137752533,30
+train,GRU (frozen),98,missed,missed,0.17128926515579224,30
+train,GRU (frozen),99,missed,missed,0.16539309918880463,32
+train,GRU (frozen),100,missed,missed,0.2152138203382492,32
+train,GRU (frozen),101,missed,missed,0.23861382901668549,32
+train,GRU (frozen),102,missed,missed,0.318865567445755,30
+train,GRU (frozen),103,missed,missed,0.30800244212150574,30
+train,GRU (frozen),104,missed,made,0.5056009292602539,24
+train,GRU (frozen),105,missed,missed,0.12592093646526337,22
+train,GRU (frozen),106,missed,missed,0.1196189820766449,26
+train,GRU (frozen),107,made,made,0.6441126465797424,30
+train,GRU (frozen),108,missed,missed,0.159793421626091,30
+train,GRU (frozen),109,missed,missed,0.17124973237514496,32
+train,GRU (frozen),110,made,made,0.8657811284065247,32
+train,GRU (frozen),111,missed,missed,0.14611634612083435,32
+train,GRU (frozen),112,missed,missed,0.25356540083885193,29
+train,GRU (frozen),113,missed,made,0.8467703461647034,31
+train,GRU (frozen),114,missed,missed,0.33096960186958313,25
+train,GRU (frozen),115,made,made,0.8596553802490234,31
+train,GRU (frozen),116,missed,missed,0.13813148438930511,32
+train,GRU (frozen),117,missed,missed,0.29903465509414673,32
+train,GRU (frozen),118,made,made,0.5892454981803894,32
+train,GRU (frozen),119,made,made,0.8903260827064514,32
+train,GRU (frozen),120,missed,missed,0.33593127131462097,32
+train,GRU (frozen),121,made,made,0.8141825199127197,30
+train,GRU (frozen),122,made,made,0.8211917281150818,32
+train,GRU (frozen),123,made,made,0.936735212802887,29
+train,GRU (frozen),124,missed,made,0.6622251272201538,32
+train,GRU (frozen),125,missed,missed,0.1477157473564148,32
+train,MLP,0,made,made,0.8541930317878723,32
+train,MLP,1,made,made,0.7732289433479309,32
+train,MLP,2,missed,missed,0.37297773361206055,30
+train,MLP,3,missed,missed,0.29501810669898987,32
+train,MLP,4,made,made,0.8354334831237793,30
+train,MLP,5,made,made,0.9264071583747864,31
+train,MLP,6,missed,missed,0.06594086438417435,26
+train,MLP,7,missed,made,0.5032880902290344,32
+train,MLP,8,missed,missed,0.07614641636610031,25
+train,MLP,9,missed,missed,0.09220871329307556,32
+train,MLP,10,made,made,0.8111076354980469,28
+train,MLP,11,made,made,0.8832346796989441,25
+train,MLP,12,made,made,0.90432208776474,30
+train,MLP,13,missed,missed,0.202096089720726,25
+train,MLP,14,missed,missed,0.23949098587036133,32
+train,MLP,15,missed,missed,0.06220346316695213,22
+train,MLP,16,missed,missed,0.06014348566532135,30
+train,MLP,17,missed,missed,0.2395385503768921,25
+train,MLP,18,missed,missed,0.27791091799736023,32
+train,MLP,19,missed,missed,0.21417225897312164,28
+train,MLP,20,missed,missed,0.33849525451660156,30
+train,MLP,21,missed,missed,0.4368595778942108,25
+train,MLP,22,made,made,0.8663927912712097,30
+train,MLP,23,missed,missed,0.16752685606479645,32
+train,MLP,24,made,made,0.9643592238426208,28
+train,MLP,25,made,made,0.9445493817329407,30
+train,MLP,26,missed,missed,0.02186925895512104,26
+train,MLP,27,missed,missed,0.11978527158498764,29
+train,MLP,28,missed,missed,0.24134735763072968,31
+train,MLP,29,missed,made,0.5538268685340881,30
+train,MLP,30,made,made,0.9603357315063477,31
+train,MLP,31,made,made,0.9190316796302795,30
+train,MLP,32,missed,missed,0.22159349918365479,30
+train,MLP,33,missed,missed,0.020304828882217407,30
+train,MLP,34,made,made,0.9371970295906067,30
+train,MLP,35,missed,missed,0.01634989120066166,17
+train,MLP,36,made,made,0.7104310989379883,32
+train,MLP,37,missed,missed,0.1370839625597,31
+train,MLP,38,missed,missed,0.05247469246387482,21
+train,MLP,39,missed,missed,0.09784407168626785,31
+train,MLP,40,missed,missed,0.019820572808384895,21
+train,MLP,41,made,made,0.9245500564575195,31
+train,MLP,42,missed,missed,0.16716019809246063,32
+train,MLP,43,made,made,0.7853190898895264,18
+train,MLP,44,made,made,0.7934060096740723,30
+train,MLP,45,missed,missed,0.015394034795463085,29
+train,MLP,46,missed,missed,0.07531926780939102,31
+train,MLP,47,made,made,0.7989973425865173,31
+train,MLP,48,made,made,0.8433802723884583,30
+train,MLP,49,missed,missed,0.005575556308031082,28
+train,MLP,50,missed,missed,0.01798327825963497,28
+train,MLP,51,missed,missed,0.04796087369322777,28
+train,MLP,52,missed,missed,0.013865138404071331,19
+train,MLP,53,missed,missed,0.032926756888628006,24
+train,MLP,54,made,missed,0.4012024402618408,29
+train,MLP,55,made,made,0.8560494780540466,32
+train,MLP,56,missed,missed,0.4741629660129547,30
+train,MLP,57,missed,missed,0.1854385882616043,24
+train,MLP,58,missed,missed,0.14880859851837158,27
+train,MLP,59,missed,missed,0.009639653377234936,26
+train,MLP,60,missed,missed,0.1029602512717247,31
+train,MLP,61,missed,missed,0.00360911269672215,20
+train,MLP,62,missed,missed,0.08044930547475815,28
+train,MLP,63,missed,missed,0.1037394106388092,30
+train,MLP,64,missed,missed,0.02246059477329254,28
+train,MLP,65,made,made,0.9361463189125061,28
+train,MLP,66,missed,missed,0.009608841501176357,24
+train,MLP,67,missed,missed,0.050756920129060745,24
+train,MLP,68,missed,missed,0.01580779068171978,23
+train,MLP,69,missed,missed,0.1254458725452423,30
+train,MLP,70,missed,missed,0.03724631294608116,23
+train,MLP,71,missed,missed,0.204154372215271,31
+train,MLP,72,missed,missed,0.254704087972641,31
+train,MLP,73,made,missed,0.0768648013472557,23
+train,MLP,74,made,made,0.6957095265388489,31
+train,MLP,75,missed,missed,0.010059287771582603,29
+train,MLP,76,missed,missed,0.15211699903011322,27
+train,MLP,77,made,made,0.8399106860160828,28
+train,MLP,78,made,made,0.8126000761985779,32
+train,MLP,79,made,missed,0.4761190116405487,31
+train,MLP,80,made,made,0.7329687476158142,30
+train,MLP,81,missed,missed,0.10504258424043655,28
+train,MLP,82,missed,missed,0.26010462641716003,23
+train,MLP,83,missed,missed,0.2602352201938629,32
+train,MLP,84,missed,missed,0.20173227787017822,32
+train,MLP,85,missed,missed,0.27472949028015137,30
+train,MLP,86,made,made,0.8683432936668396,31
+train,MLP,87,missed,missed,0.0391237698495388,24
+train,MLP,88,missed,missed,0.348137766122818,18
+train,MLP,89,missed,missed,0.339139848947525,29
+train,MLP,90,missed,missed,0.0039982241578400135,24
+train,MLP,91,missed,missed,0.007931116037070751,19
+train,MLP,92,made,made,0.9138767719268799,29
+train,MLP,93,missed,missed,0.2660750448703766,27
+train,MLP,94,missed,missed,0.039760902523994446,31
+train,MLP,95,missed,missed,0.09373780339956284,23
+train,MLP,96,missed,missed,0.07208798080682755,31
+train,MLP,97,missed,missed,0.12836810946464539,30
+train,MLP,98,missed,missed,0.008945628069341183,30
+train,MLP,99,missed,missed,0.013248022645711899,32
+train,MLP,100,missed,missed,0.01464908104389906,32
+train,MLP,101,missed,missed,0.02091558277606964,32
+train,MLP,102,missed,missed,0.08553578704595566,30
+train,MLP,103,missed,missed,0.4898582398891449,30
+train,MLP,104,missed,missed,0.07132256776094437,24
+train,MLP,105,missed,missed,0.004967313725501299,22
+train,MLP,106,missed,missed,0.0808410719037056,26
+train,MLP,107,made,made,0.8968178629875183,30
+train,MLP,108,missed,missed,0.2569383680820465,30
+train,MLP,109,missed,missed,0.023335790261626244,32
+train,MLP,110,made,made,0.8475604057312012,32
+train,MLP,111,missed,missed,0.009043353609740734,32
+train,MLP,112,missed,missed,0.27134770154953003,29
+train,MLP,113,missed,made,0.5414897799491882,31
+train,MLP,114,missed,missed,0.019241653382778168,25
+train,MLP,115,made,made,0.8534300327301025,31
+train,MLP,116,missed,missed,0.001269010710529983,32
+train,MLP,117,missed,missed,0.0037919774185866117,32
+train,MLP,118,made,made,0.9121305346488953,32
+train,MLP,119,made,made,0.9946742057800293,32
+train,MLP,120,missed,missed,0.4060470163822174,32
+train,MLP,121,made,made,0.970858633518219,30
+train,MLP,122,made,made,0.7822645306587219,32
+train,MLP,123,made,made,0.9816803932189941,29
+train,MLP,124,missed,missed,0.11956297606229782,32
+train,MLP,125,missed,missed,0.0012951352400705218,32
+train,1D CNN,0,made,made,0.6347009539604187,32
+train,1D CNN,1,made,made,0.7007057070732117,32
+train,1D CNN,2,missed,made,0.5391282439231873,30
+train,1D CNN,3,missed,missed,0.3891313970088959,32
+train,1D CNN,4,made,made,0.6298653483390808,30
+train,1D CNN,5,made,made,0.6195399165153503,31
+train,1D CNN,6,missed,missed,0.34858813881874084,26
+train,1D CNN,7,missed,missed,0.4498688280582428,32
+train,1D CNN,8,missed,missed,0.46023765206336975,25
+train,1D CNN,9,missed,made,0.6253985166549683,32
+train,1D CNN,10,made,made,0.6270982623100281,28
+train,1D CNN,11,made,made,0.8056462407112122,25
+train,1D CNN,12,made,made,0.8285031318664551,30
+train,1D CNN,13,missed,made,0.7214362025260925,25
+train,1D CNN,14,missed,missed,0.2546602189540863,32
+train,1D CNN,15,missed,missed,0.2651655375957489,22
+train,1D CNN,16,missed,missed,0.25894343852996826,30
+train,1D CNN,17,missed,made,0.7386420369148254,25
+train,1D CNN,18,missed,missed,0.4329468309879303,32
+train,1D CNN,19,missed,made,0.5208880305290222,28
+train,1D CNN,20,missed,made,0.5978822112083435,30
+train,1D CNN,21,missed,made,0.8239634037017822,25
+train,1D CNN,22,made,made,0.7177714705467224,30
+train,1D CNN,23,missed,missed,0.4500245153903961,32
+train,1D CNN,24,made,made,0.8058140873908997,28
+train,1D CNN,25,made,made,0.7219698429107666,30
+train,1D CNN,26,missed,missed,0.14013536274433136,26
+train,1D CNN,27,missed,missed,0.3081609010696411,29
+train,1D CNN,28,missed,missed,0.4684206247329712,31
+train,1D CNN,29,missed,made,0.6418324112892151,30
+train,1D CNN,30,made,made,0.7557786107063293,31
+train,1D CNN,31,made,made,0.7280500531196594,30
+train,1D CNN,32,missed,made,0.5179170966148376,30
+train,1D CNN,33,missed,missed,0.24260205030441284,30
+train,1D CNN,34,made,made,0.7463254928588867,30
+train,1D CNN,35,missed,missed,0.025702431797981262,17
+train,1D CNN,36,made,made,0.6580357551574707,32
+train,1D CNN,37,missed,missed,0.13594789803028107,31
+train,1D CNN,38,missed,missed,0.2568497359752655,21
+train,1D CNN,39,missed,missed,0.1255069226026535,31
+train,1D CNN,40,missed,missed,0.1818207949399948,21
+train,1D CNN,41,made,made,0.6477137207984924,31
+train,1D CNN,42,missed,missed,0.1653517633676529,32
+train,1D CNN,43,made,made,0.8223974108695984,18
+train,1D CNN,44,made,made,0.7666513919830322,30
+train,1D CNN,45,missed,missed,0.19056351482868195,29
+train,1D CNN,46,missed,missed,0.21927420794963837,31
+train,1D CNN,47,made,made,0.5717085599899292,31
+train,1D CNN,48,made,made,0.6970352530479431,30
+train,1D CNN,49,missed,missed,0.12617281079292297,28
+train,1D CNN,50,missed,missed,0.32929104566574097,28
+train,1D CNN,51,missed,missed,0.0590759813785553,28
+train,1D CNN,52,missed,missed,0.08740407973527908,19
+train,1D CNN,53,missed,missed,0.2185879349708557,24
+train,1D CNN,54,made,missed,0.3466661870479584,29
+train,1D CNN,55,made,made,0.8654299378395081,32
+train,1D CNN,56,missed,missed,0.35509470105171204,30
+train,1D CNN,57,missed,made,0.5538578629493713,24
+train,1D CNN,58,missed,missed,0.37234532833099365,27
+train,1D CNN,59,missed,missed,0.2996699810028076,26
+train,1D CNN,60,missed,missed,0.39589789509773254,31
+train,1D CNN,61,missed,missed,0.07700524479150772,20
+train,1D CNN,62,missed,missed,0.12776000797748566,28
+train,1D CNN,63,missed,missed,0.4013705551624298,30
+train,1D CNN,64,missed,missed,0.10659459978342056,28
+train,1D CNN,65,made,made,0.8285028338432312,28
+train,1D CNN,66,missed,missed,0.16956259310245514,24
+train,1D CNN,67,missed,missed,0.30702269077301025,24
+train,1D CNN,68,missed,missed,0.11651179194450378,23
+train,1D CNN,69,missed,missed,0.2194204330444336,30
+train,1D CNN,70,missed,missed,0.2822306156158447,23
+train,1D CNN,71,missed,missed,0.36887824535369873,31
+train,1D CNN,72,missed,missed,0.25998225808143616,31
+train,1D CNN,73,made,missed,0.19772620499134064,23
+train,1D CNN,74,made,made,0.6470404267311096,31
+train,1D CNN,75,missed,missed,0.07768736034631729,29
+train,1D CNN,76,missed,missed,0.2501419484615326,27
+train,1D CNN,77,made,made,0.730308473110199,28
+train,1D CNN,78,made,made,0.796973705291748,32
+train,1D CNN,79,made,missed,0.43826282024383545,31
+train,1D CNN,80,made,made,0.5793772339820862,30
+train,1D CNN,81,missed,missed,0.1937047392129898,28
+train,1D CNN,82,missed,missed,0.3685820996761322,23
+train,1D CNN,83,missed,missed,0.3815521001815796,32
+train,1D CNN,84,missed,missed,0.33397746086120605,32
+train,1D CNN,85,missed,missed,0.3700239956378937,30
+train,1D CNN,86,made,made,0.6072564721107483,31
+train,1D CNN,87,missed,missed,0.08875013142824173,24
+train,1D CNN,88,missed,missed,0.34414181113243103,18
+train,1D CNN,89,missed,missed,0.3250850439071655,29
+train,1D CNN,90,missed,missed,0.12504039704799652,24
+train,1D CNN,91,missed,missed,0.08938958495855331,19
+train,1D CNN,92,made,made,0.8115424513816833,29
+train,1D CNN,93,missed,made,0.5787210464477539,27
+train,1D CNN,94,missed,missed,0.19957204163074493,31
+train,1D CNN,95,missed,missed,0.4337604343891144,23
+train,1D CNN,96,missed,missed,0.28198328614234924,31
+train,1D CNN,97,missed,missed,0.2288225293159485,30
+train,1D CNN,98,missed,missed,0.21969521045684814,30
+train,1D CNN,99,missed,missed,0.12101873755455017,32
+train,1D CNN,100,missed,missed,0.06561901420354843,32
+train,1D CNN,101,missed,missed,0.10348708182573318,32
+train,1D CNN,102,missed,missed,0.24553930759429932,30
+train,1D CNN,103,missed,missed,0.3992408514022827,30
+train,1D CNN,104,missed,made,0.5265820622444153,24
+train,1D CNN,105,missed,missed,0.05999668315052986,22
+train,1D CNN,106,missed,missed,0.13011257350444794,26
+train,1D CNN,107,made,made,0.6929352283477783,30
+train,1D CNN,108,missed,missed,0.31870177388191223,30
+train,1D CNN,109,missed,missed,0.07434236258268356,32
+train,1D CNN,110,made,made,0.6910696625709534,32
+train,1D CNN,111,missed,missed,0.13394127786159515,32
+train,1D CNN,112,missed,missed,0.36387231945991516,29
+train,1D CNN,113,missed,made,0.5311622023582458,31
+train,1D CNN,114,missed,missed,0.062338631600141525,25
+train,1D CNN,115,made,made,0.5832514762878418,31
+train,1D CNN,116,missed,missed,0.11644190549850464,32
+train,1D CNN,117,missed,missed,0.04757301136851311,32
+train,1D CNN,118,made,missed,0.4388260841369629,32
+train,1D CNN,119,made,made,0.8707877993583679,32
+train,1D CNN,120,missed,missed,0.23999746143817902,32
+train,1D CNN,121,made,made,0.6566544771194458,30
+train,1D CNN,122,made,missed,0.3939957618713379,32
+train,1D CNN,123,made,made,0.7968247532844543,29
+train,1D CNN,124,missed,missed,0.40045344829559326,32
+train,1D CNN,125,missed,missed,0.01928655058145523,32
+practice_validation,GRU (frozen),1,missed,missed,0.4867679178714752,20
+practice_validation,GRU (frozen),2,made,missed,0.14784719049930573,20
+practice_validation,GRU (frozen),3,missed,missed,0.2036559134721756,29
+practice_validation,GRU (frozen),4,made,made,0.6941690444946289,32
+practice_validation,GRU (frozen),5,missed,missed,0.19081051647663116,32
+practice_validation,GRU (frozen),6,missed,missed,0.33276304602622986,30
+practice_validation,GRU (frozen),7,missed,missed,0.18273675441741943,30
+practice_validation,GRU (frozen),8,missed,missed,0.12232377380132675,19
+practice_validation,GRU (frozen),9,missed,missed,0.20541270077228546,28
+practice_validation,GRU (frozen),10,missed,missed,0.30202582478523254,26
+practice_validation,GRU (frozen),11,made,made,0.8140612244606018,32
+practice_validation,GRU (frozen),12,missed,missed,0.19798286259174347,30
+practice_validation,GRU (frozen),13,missed,missed,0.10955947637557983,20
+practice_validation,GRU (frozen),14,made,missed,0.38229474425315857,22
+practice_validation,GRU (frozen),15,missed,missed,0.14498576521873474,20
+practice_validation,GRU (frozen),16,missed,missed,0.2040705680847168,30
+practice_validation,GRU (frozen),17,made,missed,0.27344241738319397,23
+practice_validation,GRU (frozen),18,missed,missed,0.1455233246088028,16
+practice_validation,GRU (frozen),19,missed,missed,0.16056112945079803,24
+practice_validation,GRU (frozen),20,made,made,0.7242981791496277,28
+practice_validation,GRU (frozen),21,missed,missed,0.1486991047859192,25
+practice_validation,GRU (frozen),22,missed,missed,0.26667019724845886,17
+practice_validation,GRU (frozen),23,made,made,0.8508598804473877,31
+practice_validation,MLP,1,missed,missed,0.07328540831804276,20
+practice_validation,MLP,2,made,missed,0.01384358387440443,20
+practice_validation,MLP,3,missed,missed,0.03711342811584473,29
+practice_validation,MLP,4,made,made,0.7091400027275085,32
+practice_validation,MLP,5,missed,missed,0.012102402746677399,32
+practice_validation,MLP,6,missed,missed,0.45295047760009766,30
+practice_validation,MLP,7,missed,missed,0.044964104890823364,30
+practice_validation,MLP,8,missed,missed,0.02162187360227108,19
+practice_validation,MLP,9,missed,missed,0.059681039303541183,28
+practice_validation,MLP,10,missed,missed,0.10852880030870438,26
+practice_validation,MLP,11,made,made,0.6020438075065613,32
+practice_validation,MLP,12,missed,missed,0.20623166859149933,30
+practice_validation,MLP,13,missed,missed,0.0021127471700310707,20
+practice_validation,MLP,14,made,missed,0.19605696201324463,22
+practice_validation,MLP,15,missed,missed,0.1276095062494278,20
+practice_validation,MLP,16,missed,missed,0.012826805002987385,30
+practice_validation,MLP,17,made,missed,0.17186874151229858,23
+practice_validation,MLP,18,missed,missed,0.0027128991205245256,16
+practice_validation,MLP,19,missed,missed,0.0020385493990033865,24
+practice_validation,MLP,20,made,made,0.9005464911460876,28
+practice_validation,MLP,21,missed,missed,0.10212809592485428,25
+practice_validation,MLP,22,missed,missed,0.05457642674446106,17
+practice_validation,MLP,23,made,made,0.8303788304328918,31
+practice_validation,1D CNN,1,missed,missed,0.4489985704421997,20
+practice_validation,1D CNN,2,made,missed,0.20730583369731903,20
+practice_validation,1D CNN,3,missed,missed,0.24084161221981049,29
+practice_validation,1D CNN,4,made,made,0.7478051781654358,32
+practice_validation,1D CNN,5,missed,missed,0.12928716838359833,32
+practice_validation,1D CNN,6,missed,missed,0.3006937503814697,30
+practice_validation,1D CNN,7,missed,missed,0.20423023402690887,30
+practice_validation,1D CNN,8,missed,missed,0.08361054211854935,19
+practice_validation,1D CNN,9,missed,missed,0.2984384298324585,28
+practice_validation,1D CNN,10,missed,missed,0.3852119743824005,26
+practice_validation,1D CNN,11,made,made,0.6566840410232544,32
+practice_validation,1D CNN,12,missed,missed,0.40810510516166687,30
+practice_validation,1D CNN,13,missed,missed,0.0569620244204998,20
+practice_validation,1D CNN,14,made,made,0.5858234167098999,22
+practice_validation,1D CNN,15,missed,missed,0.24741525948047638,20
+practice_validation,1D CNN,16,missed,missed,0.2230948954820633,30
+practice_validation,1D CNN,17,made,missed,0.46132779121398926,23
+practice_validation,1D CNN,18,missed,missed,0.08633022755384445,16
+practice_validation,1D CNN,19,missed,missed,0.061480432748794556,24
+practice_validation,1D CNN,20,made,made,0.7834384441375732,28
+practice_validation,1D CNN,21,missed,missed,0.3033834397792816,25
+practice_validation,1D CNN,22,missed,missed,0.3530757427215576,17
+practice_validation,1D CNN,23,made,made,0.8231118321418762,31
+public_tripod,GRU (frozen),1,made,made,0.8116783499717712,17
+public_tripod,GRU (frozen),2,missed,made,0.6552841067314148,11
+public_tripod,GRU (frozen),3,made,made,0.709406316280365,13
+public_tripod,GRU (frozen),4,made,made,0.5421823859214783,18
+public_tripod,GRU (frozen),5,made,made,0.8344539999961853,10
+public_tripod,GRU (frozen),6,missed,missed,0.36903858184814453,21
+public_tripod,GRU (frozen),7,missed,missed,0.49534204602241516,19
+public_tripod,GRU (frozen),8,missed,missed,0.44019874930381775,18
+public_tripod,GRU (frozen),9,missed,missed,0.13861757516860962,10
+public_tripod,GRU (frozen),10,made,made,0.6475220918655396,23
+public_tripod,GRU (frozen),11,missed,missed,0.18714754283428192,9
+public_tripod,GRU (frozen),12,made,made,0.890216588973999,19
+public_tripod,GRU (frozen),13,made,made,0.7671768665313721,23
+public_tripod,GRU (frozen),14,made,made,0.8159506916999817,23
+public_tripod,GRU (frozen),15,missed,missed,0.29563966393470764,17
+public_tripod,GRU (frozen),16,missed,missed,0.24209268391132355,12
+public_tripod,MLP,1,made,missed,0.25567498803138733,17
+public_tripod,MLP,2,missed,missed,0.09917999058961868,11
+public_tripod,MLP,3,made,missed,0.4175427258014679,13
+public_tripod,MLP,4,made,missed,0.08613715320825577,18
+public_tripod,MLP,5,made,missed,0.3613240718841553,10
+public_tripod,MLP,6,missed,missed,0.08909396082162857,21
+public_tripod,MLP,7,missed,missed,0.0800740122795105,19
+public_tripod,MLP,8,missed,made,0.6390407681465149,18
+public_tripod,MLP,9,missed,missed,0.011264524422585964,10
+public_tripod,MLP,10,made,missed,0.3151986598968506,23
+public_tripod,MLP,11,missed,missed,0.029363134875893593,9
+public_tripod,MLP,12,made,missed,0.3006933927536011,19
+public_tripod,MLP,13,made,made,0.5935909152030945,23
+public_tripod,MLP,14,made,made,0.517289936542511,23
+public_tripod,MLP,15,missed,missed,0.016822779551148415,17
+public_tripod,MLP,16,missed,missed,0.006991431582719088,12
+public_tripod,1D CNN,1,made,made,0.8816515803337097,17
+public_tripod,1D CNN,2,missed,made,0.7617946267127991,11
+public_tripod,1D CNN,3,made,made,0.7343085408210754,13
+public_tripod,1D CNN,4,made,made,0.6134384274482727,18
+public_tripod,1D CNN,5,made,made,0.9251782298088074,10
+public_tripod,1D CNN,6,missed,missed,0.4977324903011322,21
+public_tripod,1D CNN,7,missed,made,0.5934001803398132,19
+public_tripod,1D CNN,8,missed,missed,0.4490079879760742,18
+public_tripod,1D CNN,9,missed,missed,0.01929331012070179,10
+public_tripod,1D CNN,10,made,made,0.7828044295310974,23
+public_tripod,1D CNN,11,missed,missed,0.04954801872372627,9
+public_tripod,1D CNN,12,made,made,0.9192020893096924,19
+public_tripod,1D CNN,13,made,made,0.8182069659233093,23
+public_tripod,1D CNN,14,made,made,0.8373554348945618,23
+public_tripod,1D CNN,15,missed,missed,0.4406537711620331,17
+public_tripod,1D CNN,16,missed,missed,0.1300448775291443,12
+jx,GRU (frozen),visit20261106_pair01_001,made,made,0.6337092518806458,25
+jx,GRU (frozen),visit20261106_pair01_002,missed,missed,0.19948862493038177,21
+jx,GRU (frozen),visit20261106_pair01_003,missed,missed,0.1260746866464615,23
+jx,GRU (frozen),visit20261106_pair01_004,missed,missed,0.11062484979629517,32
+jx,GRU (frozen),visit20261106_pair01_005,missed,missed,0.10975980013608932,18
+jx,GRU (frozen),visit20261106_pair01_006,missed,missed,0.08494990319013596,18
+jx,GRU (frozen),visit20261106_pair01_007,missed,missed,0.3301275670528412,21
+jx,GRU (frozen),visit20261106_pair01_008,missed,missed,0.11226808279752731,29
+jx,GRU (frozen),visit20261106_pair01_009,missed,missed,0.4394112825393677,30
+jx,GRU (frozen),visit20261106_pair01_010,missed,missed,0.20314742624759674,29
+jx,GRU (frozen),visit20261106_pair01_011,missed,missed,0.09243875741958618,16
+jx,GRU (frozen),visit20261106_pair01_012,missed,missed,0.1254214495420456,28
+jx,GRU (frozen),visit20261106_pair01_013,missed,missed,0.4472503960132599,30
+jx,GRU (frozen),visit20261106_pair01_014,missed,missed,0.2233535796403885,29
+jx,GRU (frozen),visit20261106_pair01_015,made,missed,0.37657633423805237,29
+jx,GRU (frozen),visit20261106_pair01_016,missed,missed,0.3337797224521637,22
+jx,GRU (frozen),visit20261106_pair01_017,missed,made,0.8991279006004333,28
+jx,GRU (frozen),visit20261106_pair02_001,made,missed,0.32104000449180603,28
+jx,GRU (frozen),visit20261106_pair02_002,made,made,0.6482197642326355,29
+jx,GRU (frozen),visit20261106_pair02_003,missed,missed,0.14113576710224152,19
+jx,GRU (frozen),visit20261106_pair02_004,missed,missed,0.10349980741739273,19
+jx,GRU (frozen),visit20261106_pair02_005,missed,missed,0.35925808548927307,8
+jx,GRU (frozen),visit20261106_pair02_006,made,made,0.841661274433136,29
+jx,GRU (frozen),visit20261106_pair02_007,missed,missed,0.21605579555034637,26
+jx,GRU (frozen),visit20261106_pair02_008,made,missed,0.19466346502304077,29
+jx,GRU (frozen),visit20261106_pair02_009,made,made,0.7658776640892029,29
+jx,GRU (frozen),visit20261106_pair02_010,missed,missed,0.0843944177031517,24
+jx,GRU (frozen),visit20261106_pair02_011,missed,missed,0.3867037296295166,30
+jx,GRU (frozen),visit20261106_pair02_012,made,made,0.7195436358451843,25
+jx,GRU (frozen),visit20261106_pair02_013,missed,missed,0.3618271052837372,31
+jx,GRU (frozen),visit20261106_pair02_014,missed,missed,0.08266276121139526,29
+jx,GRU (frozen),visit20261106_pair02_015,missed,missed,0.2120945304632187,22
+jx,GRU (frozen),visit20261106_pair02_016,missed,missed,0.15144886076450348,18
+jx,GRU (frozen),visit20261106_pair02_017,missed,missed,0.12919051945209503,29
+jx,GRU (frozen),visit20261106_pair02_018,missed,missed,0.24945606291294098,13
+jx,GRU (frozen),visit20261106_pair02_019,made,made,0.7056477665901184,29
+jx,GRU (frozen),visit20261106_pair02_020,missed,missed,0.28704431653022766,29
+jx,GRU (frozen),visit20261106_pair02_021,missed,missed,0.20706695318222046,22
+jx,GRU (frozen),visit20261106_pair02_022,missed,made,0.6238999962806702,25
+jx,GRU (frozen),visit20261106_pair02_023,missed,missed,0.3252105116844177,27
+jx,GRU (frozen),visit20261106_pair03_001,missed,missed,0.34976091980934143,30
+jx,GRU (frozen),visit20261106_pair03_002,missed,missed,0.24676524102687836,30
+jx,GRU (frozen),visit20261106_pair03_003,missed,missed,0.17123015224933624,30
+jx,GRU (frozen),visit20261106_pair03_004,made,missed,0.14974857866764069,25
+jx,GRU (frozen),visit20261106_pair03_005,missed,missed,0.44119778275489807,26
+jx,GRU (frozen),visit20261106_pair03_006,missed,missed,0.17192792892456055,30
+jx,GRU (frozen),visit20261106_pair03_007,missed,made,0.6653315424919128,29
+jx,GRU (frozen),visit20261106_pair03_008,made,made,0.6931411623954773,24
+jx,GRU (frozen),visit20261106_pair03_009,missed,missed,0.1915099024772644,24
+jx,GRU (frozen),visit20261106_pair03_010,missed,missed,0.13498163223266602,23
+jx,GRU (frozen),visit20261106_pair03_011,missed,made,0.7358459830284119,30
+jx,GRU (frozen),visit20261106_pair03_012,missed,missed,0.18444867432117462,23
+jx,GRU (frozen),visit20261106_pair03_013,missed,missed,0.2240709513425827,22
+jx,GRU (frozen),visit20261106_pair03_014,made,made,0.7161105275154114,30
+jx,GRU (frozen),visit20261106_pair03_015,made,made,0.7764293551445007,30
+jx,GRU (frozen),visit20261106_pair03_016,missed,made,0.6600823998451233,28
+jx,GRU (frozen),visit20261106_pair03_017,missed,missed,0.4831641614437103,25
+jx,GRU (frozen),visit20261106_pair03_018,made,made,0.8030927181243896,30
+jx,GRU (frozen),visit20261106_pair03_019,missed,missed,0.2324129343032837,29
+jx,GRU (frozen),visit20261106_pair03_020,missed,missed,0.10819364339113235,22
+jx,GRU (frozen),visit20261106_pair03_021,made,missed,0.23444998264312744,23
+jx,GRU (frozen),visit20261106_pair03_022,missed,missed,0.13496863842010498,13
+jx,GRU (frozen),visit20261106_pair03_023,missed,missed,0.19327759742736816,27
+jx,GRU (frozen),visit20261106_pair03_024,made,missed,0.3572690486907959,29
+jx,GRU (frozen),visit20261106_pair03_025,missed,missed,0.28667816519737244,30
+jx,GRU (frozen),visit20261106_pair04_001,missed,missed,0.3293503224849701,13
+jx,GRU (frozen),visit20261106_pair04_002,missed,missed,0.36795440316200256,30
+jx,GRU (frozen),visit20261106_pair04_003,made,made,0.7904960513114929,25
+jx,GRU (frozen),visit20261106_pair04_004,missed,missed,0.3297002613544464,16
+jx,GRU (frozen),visit20261106_pair04_005,made,made,0.746190071105957,27
+jx,GRU (frozen),visit20261106_pair04_006,missed,missed,0.25122007727622986,24
+jx,GRU (frozen),visit20261106_pair04_007,missed,missed,0.13353167474269867,28
+jx,GRU (frozen),visit20261106_pair04_008,missed,missed,0.4044276177883148,22
+jx,GRU (frozen),visit20261106_pair04_009,missed,missed,0.18421243131160736,24
+jx,GRU (frozen),visit20261106_pair04_010,made,made,0.6441879868507385,29
+jx,GRU (frozen),visit20261106_pair04_011,missed,made,0.5208231806755066,24
+jx,GRU (frozen),visit20261106_pair04_012,missed,missed,0.08622374385595322,18
+jx,GRU (frozen),visit20261106_pair04_013,missed,missed,0.12440788745880127,15
+jx,GRU (frozen),visit20261106_pair04_014,missed,missed,0.20329821109771729,22
+jx,GRU (frozen),visit20261106_pair04_015,made,made,0.6762214303016663,24
+jx,GRU (frozen),visit20261106_pair04_016,missed,missed,0.22775913774967194,24
+jx,GRU (frozen),visit20261106_pair04_017,missed,missed,0.20186913013458252,17
+jx,GRU (frozen),visit20261106_pair04_018,made,made,0.6595137715339661,23
+jx,GRU (frozen),visit20261106_pair04_019,missed,missed,0.0814269557595253,15
+jx,GRU (frozen),visit20261106_pair04_020,missed,unknown,,0
+jx,GRU (frozen),visit20261106_pair04_021,missed,missed,0.1529737263917923,15
+jx,GRU (frozen),visit20261106_pair04_022,missed,missed,0.2581667900085449,29
+jx,GRU (frozen),visit20261106_pair04_023,missed,missed,0.29802176356315613,17
+jx,MLP,visit20261106_pair01_001,made,made,0.7256991863250732,25
+jx,MLP,visit20261106_pair01_002,missed,missed,0.1130770742893219,21
+jx,MLP,visit20261106_pair01_003,missed,missed,0.023411065340042114,23
+jx,MLP,visit20261106_pair01_004,missed,missed,0.06126341223716736,32
+jx,MLP,visit20261106_pair01_005,missed,missed,0.002066860208287835,18
+jx,MLP,visit20261106_pair01_006,missed,missed,0.0007361055468209088,18
+jx,MLP,visit20261106_pair01_007,missed,missed,0.08330503851175308,21
+jx,MLP,visit20261106_pair01_008,missed,missed,0.07033524662256241,29
+jx,MLP,visit20261106_pair01_009,missed,missed,0.1334105134010315,30
+jx,MLP,visit20261106_pair01_010,missed,missed,0.026267481967806816,29
+jx,MLP,visit20261106_pair01_011,missed,missed,0.004850238095968962,16
+jx,MLP,visit20261106_pair01_012,missed,missed,0.2431991845369339,28
+jx,MLP,visit20261106_pair01_013,missed,missed,0.1634320169687271,30
+jx,MLP,visit20261106_pair01_014,missed,missed,0.039480630308389664,29
+jx,MLP,visit20261106_pair01_015,made,missed,0.3898719549179077,29
+jx,MLP,visit20261106_pair01_016,missed,missed,0.07163573056459427,22
+jx,MLP,visit20261106_pair01_017,missed,made,0.8099094033241272,28
+jx,MLP,visit20261106_pair02_001,made,made,0.6416537761688232,28
+jx,MLP,visit20261106_pair02_002,made,missed,0.4082695543766022,29
+jx,MLP,visit20261106_pair02_003,missed,missed,0.42836737632751465,19
+jx,MLP,visit20261106_pair02_004,missed,missed,0.01628667674958706,19
+jx,MLP,visit20261106_pair02_005,missed,made,0.5352851748466492,8
+jx,MLP,visit20261106_pair02_006,made,made,0.8607227206230164,29
+jx,MLP,visit20261106_pair02_007,missed,missed,0.03663807734847069,26
+jx,MLP,visit20261106_pair02_008,made,missed,0.20849375426769257,29
+jx,MLP,visit20261106_pair02_009,made,made,0.6450425982475281,29
+jx,MLP,visit20261106_pair02_010,missed,missed,0.004756778944283724,24
+jx,MLP,visit20261106_pair02_011,missed,missed,0.29327356815338135,30
+jx,MLP,visit20261106_pair02_012,made,made,0.7524871230125427,25
+jx,MLP,visit20261106_pair02_013,missed,missed,0.11695858091115952,31
+jx,MLP,visit20261106_pair02_014,missed,missed,0.12987752258777618,29
+jx,MLP,visit20261106_pair02_015,missed,missed,0.007481296081095934,22
+jx,MLP,visit20261106_pair02_016,missed,missed,0.016173020005226135,18
+jx,MLP,visit20261106_pair02_017,missed,missed,0.0452747642993927,29
+jx,MLP,visit20261106_pair02_018,missed,missed,0.03628754988312721,13
+jx,MLP,visit20261106_pair02_019,made,made,0.828007161617279,29
+jx,MLP,visit20261106_pair02_020,missed,missed,0.06512593477964401,29
+jx,MLP,visit20261106_pair02_021,missed,missed,0.015202417969703674,22
+jx,MLP,visit20261106_pair02_022,missed,missed,0.1448667347431183,25
+jx,MLP,visit20261106_pair02_023,missed,missed,0.07941889017820358,27
+jx,MLP,visit20261106_pair03_001,missed,missed,0.1898079365491867,30
+jx,MLP,visit20261106_pair03_002,missed,missed,0.08228223025798798,30
+jx,MLP,visit20261106_pair03_003,missed,missed,0.05452398583292961,30
+jx,MLP,visit20261106_pair03_004,made,missed,0.08793728798627853,25
+jx,MLP,visit20261106_pair03_005,missed,missed,0.12414586544036865,26
+jx,MLP,visit20261106_pair03_006,missed,missed,0.02025231160223484,30
+jx,MLP,visit20261106_pair03_007,missed,missed,0.10333159565925598,29
+jx,MLP,visit20261106_pair03_008,made,missed,0.34371039271354675,24
+jx,MLP,visit20261106_pair03_009,missed,missed,0.06205137446522713,24
+jx,MLP,visit20261106_pair03_010,missed,missed,0.1542111337184906,23
+jx,MLP,visit20261106_pair03_011,missed,missed,0.381367951631546,30
+jx,MLP,visit20261106_pair03_012,missed,missed,0.05504162237048149,23
+jx,MLP,visit20261106_pair03_013,missed,missed,0.07406914234161377,22
+jx,MLP,visit20261106_pair03_014,made,made,0.7912679314613342,30
+jx,MLP,visit20261106_pair03_015,made,made,0.843233585357666,30
+jx,MLP,visit20261106_pair03_016,missed,missed,0.23408925533294678,28
+jx,MLP,visit20261106_pair03_017,missed,missed,0.2088443487882614,25
+jx,MLP,visit20261106_pair03_018,made,made,0.8376471400260925,30
+jx,MLP,visit20261106_pair03_019,missed,missed,0.16199390590190887,29
+jx,MLP,visit20261106_pair03_020,missed,missed,0.0036804266273975372,22
+jx,MLP,visit20261106_pair03_021,made,missed,0.07219117879867554,23
+jx,MLP,visit20261106_pair03_022,missed,missed,0.004237129352986813,13
+jx,MLP,visit20261106_pair03_023,missed,missed,0.010209151543676853,27
+jx,MLP,visit20261106_pair03_024,made,missed,0.43092718720436096,29
+jx,MLP,visit20261106_pair03_025,missed,missed,0.05883870646357536,30
+jx,MLP,visit20261106_pair04_001,missed,missed,0.18390826880931854,13
+jx,MLP,visit20261106_pair04_002,missed,made,0.5168626308441162,30
+jx,MLP,visit20261106_pair04_003,made,made,0.6894294619560242,25
+jx,MLP,visit20261106_pair04_004,missed,missed,0.06924472004175186,16
+jx,MLP,visit20261106_pair04_005,made,made,0.8329477310180664,27
+jx,MLP,visit20261106_pair04_006,missed,missed,0.034729789942502975,24
+jx,MLP,visit20261106_pair04_007,missed,missed,0.2257755845785141,28
+jx,MLP,visit20261106_pair04_008,missed,missed,0.09260041266679764,22
+jx,MLP,visit20261106_pair04_009,missed,missed,0.007587462663650513,24
+jx,MLP,visit20261106_pair04_010,made,made,0.6918838620185852,29
+jx,MLP,visit20261106_pair04_011,missed,missed,0.2512228786945343,24
+jx,MLP,visit20261106_pair04_012,missed,missed,0.034177277237176895,18
+jx,MLP,visit20261106_pair04_013,missed,missed,0.003479175502434373,15
+jx,MLP,visit20261106_pair04_014,missed,missed,0.06678894907236099,22
+jx,MLP,visit20261106_pair04_015,made,missed,0.13138119876384735,24
+jx,MLP,visit20261106_pair04_016,missed,missed,0.029818251729011536,24
+jx,MLP,visit20261106_pair04_017,missed,missed,0.002910400740802288,17
+jx,MLP,visit20261106_pair04_018,made,made,0.5658449530601501,23
+jx,MLP,visit20261106_pair04_019,missed,missed,0.005666825454682112,15
+jx,MLP,visit20261106_pair04_020,missed,unknown,,0
+jx,MLP,visit20261106_pair04_021,missed,missed,0.0038004666566848755,15
+jx,MLP,visit20261106_pair04_022,missed,missed,0.018851863220334053,29
+jx,MLP,visit20261106_pair04_023,missed,missed,0.016185922548174858,17
+jx,1D CNN,visit20261106_pair01_001,made,made,0.7507736086845398,25
+jx,1D CNN,visit20261106_pair01_002,missed,missed,0.12855637073516846,21
+jx,1D CNN,visit20261106_pair01_003,missed,missed,0.1364675909280777,23
+jx,1D CNN,visit20261106_pair01_004,missed,missed,0.2513059377670288,32
+jx,1D CNN,visit20261106_pair01_005,missed,missed,0.06298670917749405,18
+jx,1D CNN,visit20261106_pair01_006,missed,missed,0.029078563675284386,18
+jx,1D CNN,visit20261106_pair01_007,missed,missed,0.2512127459049225,21
+jx,1D CNN,visit20261106_pair01_008,missed,missed,0.1094469353556633,29
+jx,1D CNN,visit20261106_pair01_009,missed,missed,0.4472213089466095,30
+jx,1D CNN,visit20261106_pair01_010,missed,missed,0.21188826858997345,29
+jx,1D CNN,visit20261106_pair01_011,missed,missed,0.04526473954319954,16
+jx,1D CNN,visit20261106_pair01_012,missed,missed,0.23852284252643585,28
+jx,1D CNN,visit20261106_pair01_013,missed,missed,0.3920150101184845,30
+jx,1D CNN,visit20261106_pair01_014,missed,missed,0.1688910722732544,29
+jx,1D CNN,visit20261106_pair01_015,made,missed,0.499912828207016,29
+jx,1D CNN,visit20261106_pair01_016,missed,made,0.551051914691925,22
+jx,1D CNN,visit20261106_pair01_017,missed,made,0.6816949248313904,28
+jx,1D CNN,visit20261106_pair02_001,made,missed,0.4053937494754791,28
+jx,1D CNN,visit20261106_pair02_002,made,made,0.5942057967185974,29
+jx,1D CNN,visit20261106_pair02_003,missed,missed,0.352751225233078,19
+jx,1D CNN,visit20261106_pair02_004,missed,missed,0.059734880924224854,19
+jx,1D CNN,visit20261106_pair02_005,missed,missed,0.10176435112953186,8
+jx,1D CNN,visit20261106_pair02_006,made,made,0.662774384021759,29
+jx,1D CNN,visit20261106_pair02_007,missed,missed,0.2125549167394638,26
+jx,1D CNN,visit20261106_pair02_008,made,missed,0.31923773884773254,29
+jx,1D CNN,visit20261106_pair02_009,made,made,0.7538935542106628,29
+jx,1D CNN,visit20261106_pair02_010,missed,missed,0.19806981086730957,24
+jx,1D CNN,visit20261106_pair02_011,missed,missed,0.48454272747039795,30
+jx,1D CNN,visit20261106_pair02_012,made,made,0.8334290385246277,25
+jx,1D CNN,visit20261106_pair02_013,missed,made,0.5142273902893066,31
+jx,1D CNN,visit20261106_pair02_014,missed,missed,0.05271074175834656,29
+jx,1D CNN,visit20261106_pair02_015,missed,missed,0.21168075501918793,22
+jx,1D CNN,visit20261106_pair02_016,missed,missed,0.11766631156206131,18
+jx,1D CNN,visit20261106_pair02_017,missed,missed,0.11643457412719727,29
+jx,1D CNN,visit20261106_pair02_018,missed,missed,0.25022467970848083,13
+jx,1D CNN,visit20261106_pair02_019,made,made,0.6845380663871765,29
+jx,1D CNN,visit20261106_pair02_020,missed,missed,0.287706196308136,29
+jx,1D CNN,visit20261106_pair02_021,missed,missed,0.22060781717300415,22
+jx,1D CNN,visit20261106_pair02_022,missed,made,0.5598680377006531,25
+jx,1D CNN,visit20261106_pair02_023,missed,made,0.569114625453949,27
+jx,1D CNN,visit20261106_pair03_001,missed,missed,0.4244457185268402,30
+jx,1D CNN,visit20261106_pair03_002,missed,missed,0.32229065895080566,30
+jx,1D CNN,visit20261106_pair03_003,missed,missed,0.1442517191171646,30
+jx,1D CNN,visit20261106_pair03_004,made,missed,0.17768625915050507,25
+jx,1D CNN,visit20261106_pair03_005,missed,made,0.5107141137123108,26
+jx,1D CNN,visit20261106_pair03_006,missed,missed,0.20381952822208405,30
+jx,1D CNN,visit20261106_pair03_007,missed,missed,0.39982056617736816,29
+jx,1D CNN,visit20261106_pair03_008,made,made,0.6990687251091003,24
+jx,1D CNN,visit20261106_pair03_009,missed,missed,0.25849422812461853,24
+jx,1D CNN,visit20261106_pair03_010,missed,missed,0.14734052121639252,23
+jx,1D CNN,visit20261106_pair03_011,missed,missed,0.4831569194793701,30
+jx,1D CNN,visit20261106_pair03_012,missed,missed,0.2602730095386505,23
+jx,1D CNN,visit20261106_pair03_013,missed,missed,0.15002058446407318,22
+jx,1D CNN,visit20261106_pair03_014,made,made,0.6075034737586975,30
+jx,1D CNN,visit20261106_pair03_015,made,made,0.6634855270385742,30
+jx,1D CNN,visit20261106_pair03_016,missed,made,0.5667951703071594,28
+jx,1D CNN,visit20261106_pair03_017,missed,missed,0.4939671456813812,25
+jx,1D CNN,visit20261106_pair03_018,made,made,0.7097985744476318,30
+jx,1D CNN,visit20261106_pair03_019,missed,missed,0.3771308362483978,29
+jx,1D CNN,visit20261106_pair03_020,missed,missed,0.06358710676431656,22
+jx,1D CNN,visit20261106_pair03_021,made,missed,0.38642656803131104,23
+jx,1D CNN,visit20261106_pair03_022,missed,missed,0.03670001029968262,13
+jx,1D CNN,visit20261106_pair03_023,missed,missed,0.14920981228351593,27
+jx,1D CNN,visit20261106_pair03_024,made,missed,0.3606151342391968,29
+jx,1D CNN,visit20261106_pair03_025,missed,missed,0.27657178044319153,30
+jx,1D CNN,visit20261106_pair04_001,missed,missed,0.4225654602050781,13
+jx,1D CNN,visit20261106_pair04_002,missed,missed,0.484203577041626,30
+jx,1D CNN,visit20261106_pair04_003,made,made,0.8446493148803711,25
+jx,1D CNN,visit20261106_pair04_004,missed,missed,0.38975048065185547,16
+jx,1D CNN,visit20261106_pair04_005,made,made,0.6740624904632568,27
+jx,1D CNN,visit20261106_pair04_006,missed,missed,0.3404109477996826,24
+jx,1D CNN,visit20261106_pair04_007,missed,missed,0.19796715676784515,28
+jx,1D CNN,visit20261106_pair04_008,missed,made,0.6004387736320496,22
+jx,1D CNN,visit20261106_pair04_009,missed,missed,0.3064423203468323,24
+jx,1D CNN,visit20261106_pair04_010,made,made,0.6868731379508972,29
+jx,1D CNN,visit20261106_pair04_011,missed,made,0.5594944953918457,24
+jx,1D CNN,visit20261106_pair04_012,missed,missed,0.002970069646835327,18
+jx,1D CNN,visit20261106_pair04_013,missed,missed,0.05076969042420387,15
+jx,1D CNN,visit20261106_pair04_014,missed,missed,0.2999744117259979,22
+jx,1D CNN,visit20261106_pair04_015,made,made,0.7470186352729797,24
+jx,1D CNN,visit20261106_pair04_016,missed,missed,0.3357078731060028,24
+jx,1D CNN,visit20261106_pair04_017,missed,missed,0.1321927160024643,17
+jx,1D CNN,visit20261106_pair04_018,made,made,0.7958758473396301,23
+jx,1D CNN,visit20261106_pair04_019,missed,missed,0.04692833498120308,15
+jx,1D CNN,visit20261106_pair04_020,missed,unknown,,0
+jx,1D CNN,visit20261106_pair04_021,missed,missed,0.07069611549377441,15
+jx,1D CNN,visit20261106_pair04_022,missed,missed,0.19907891750335693,29
+jx,1D CNN,visit20261106_pair04_023,missed,missed,0.3251775801181793,17
+jy,GRU (frozen),visit20261106_pair01_001,made,made,0.7781149744987488,32
+jy,GRU (frozen),visit20261106_pair01_002,missed,missed,0.14654786884784698,14
+jy,GRU (frozen),visit20261106_pair01_003,missed,missed,0.3874853551387787,10
+jy,GRU (frozen),visit20261106_pair01_004,missed,missed,0.08163078874349594,32
+jy,GRU (frozen),visit20261106_pair01_005,missed,made,0.6142243146896362,24
+jy,GRU (frozen),visit20261106_pair01_006,missed,missed,0.18504928052425385,25
+jy,GRU (frozen),visit20261106_pair01_007,missed,missed,0.2999834716320038,15
+jy,GRU (frozen),visit20261106_pair01_008,missed,missed,0.17609262466430664,24
+jy,GRU (frozen),visit20261106_pair01_009,missed,missed,0.24589937925338745,27
+jy,GRU (frozen),visit20261106_pair01_010,missed,missed,0.34758415818214417,24
+jy,GRU (frozen),visit20261106_pair01_011,missed,missed,0.1778133064508438,23
+jy,GRU (frozen),visit20261106_pair01_012,missed,missed,0.1772720217704773,21
+jy,GRU (frozen),visit20261106_pair01_013,missed,missed,0.22215354442596436,29
+jy,GRU (frozen),visit20261106_pair01_014,missed,missed,0.09104949980974197,21
+jy,GRU (frozen),visit20261106_pair01_015,made,made,0.5670273900032043,29
+jy,GRU (frozen),visit20261106_pair01_016,missed,missed,0.2619569003582001,20
+jy,GRU (frozen),visit20261106_pair01_017,missed,made,0.669820249080658,18
+jy,GRU (frozen),visit20261106_pair02_001,made,missed,0.1549357920885086,22
+jy,GRU (frozen),visit20261106_pair02_002,made,made,0.5308230519294739,19
+jy,GRU (frozen),visit20261106_pair02_003,missed,unknown,,0
+jy,GRU (frozen),visit20261106_pair02_004,missed,missed,0.4332983195781708,21
+jy,GRU (frozen),visit20261106_pair02_005,missed,missed,0.16718773543834686,20
+jy,GRU (frozen),visit20261106_pair02_006,made,made,0.8775644898414612,24
+jy,GRU (frozen),visit20261106_pair02_007,missed,missed,0.23297064006328583,23
+jy,GRU (frozen),visit20261106_pair02_008,made,missed,0.3217129409313202,23
+jy,GRU (frozen),visit20261106_pair02_009,made,made,0.727910041809082,28
+jy,GRU (frozen),visit20261106_pair02_010,missed,missed,0.08482617139816284,24
+jy,GRU (frozen),visit20261106_pair02_011,missed,missed,0.4112514555454254,25
+jy,GRU (frozen),visit20261106_pair02_012,made,made,0.8418175578117371,26
+jy,GRU (frozen),visit20261106_pair02_013,missed,missed,0.3403902053833008,30
+jy,GRU (frozen),visit20261106_pair02_014,missed,missed,0.09139770269393921,23
+jy,GRU (frozen),visit20261106_pair02_015,missed,missed,0.23601342737674713,23
+jy,GRU (frozen),visit20261106_pair02_016,missed,missed,0.16582484543323517,12
+jy,GRU (frozen),visit20261106_pair02_017,missed,missed,0.13015981018543243,22
+jy,GRU (frozen),visit20261106_pair02_018,missed,missed,0.31289222836494446,19
+jy,GRU (frozen),visit20261106_pair02_019,made,made,0.8817093968391418,26
+jy,GRU (frozen),visit20261106_pair02_020,missed,missed,0.10322928428649902,15
+jy,GRU (frozen),visit20261106_pair02_021,missed,missed,0.35005292296409607,27
+jy,GRU (frozen),visit20261106_pair02_022,missed,missed,0.31013867259025574,27
+jy,GRU (frozen),visit20261106_pair02_023,missed,missed,0.35529959201812744,22
+jy,GRU (frozen),visit20261106_pair03_001,missed,missed,0.3375229835510254,28
+jy,GRU (frozen),visit20261106_pair03_002,missed,missed,0.22759173810482025,28
+jy,GRU (frozen),visit20261106_pair03_003,missed,missed,0.3458844721317291,23
+jy,GRU (frozen),visit20261106_pair03_004,made,missed,0.27571558952331543,25
+jy,GRU (frozen),visit20261106_pair03_005,missed,missed,0.22012154757976532,22
+jy,GRU (frozen),visit20261106_pair03_006,missed,missed,0.32089972496032715,28
+jy,GRU (frozen),visit20261106_pair03_007,missed,missed,0.289399653673172,24
+jy,GRU (frozen),visit20261106_pair03_008,made,made,0.708216667175293,20
+jy,GRU (frozen),visit20261106_pair03_009,missed,missed,0.1704336404800415,20
+jy,GRU (frozen),visit20261106_pair03_010,missed,missed,0.12900656461715698,25
+jy,GRU (frozen),visit20261106_pair03_011,missed,missed,0.23279155790805817,25
+jy,GRU (frozen),visit20261106_pair03_012,missed,missed,0.1522611528635025,20
+jy,GRU (frozen),visit20261106_pair03_013,missed,missed,0.14726723730564117,30
+jy,GRU (frozen),visit20261106_pair03_014,made,made,0.8248210549354553,29
+jy,GRU (frozen),visit20261106_pair03_015,made,made,0.8562882542610168,28
+jy,GRU (frozen),visit20261106_pair03_016,missed,missed,0.12320670485496521,16
+jy,GRU (frozen),visit20261106_pair03_017,missed,missed,0.2820763885974884,22
+jy,GRU (frozen),visit20261106_pair03_018,made,made,0.824169933795929,29
+jy,GRU (frozen),visit20261106_pair03_019,missed,missed,0.18984848260879517,28
+jy,GRU (frozen),visit20261106_pair03_020,missed,missed,0.28729352355003357,21
+jy,GRU (frozen),visit20261106_pair03_021,made,made,0.7098477482795715,21
+jy,GRU (frozen),visit20261106_pair03_022,missed,missed,0.11815297603607178,11
+jy,GRU (frozen),visit20261106_pair03_023,missed,missed,0.21199077367782593,27
+jy,GRU (frozen),visit20261106_pair03_024,made,made,0.8431604504585266,15
+jy,GRU (frozen),visit20261106_pair03_025,missed,missed,0.20484113693237305,22
+jy,GRU (frozen),visit20261106_pair04_001,missed,missed,0.17679588496685028,26
+jy,GRU (frozen),visit20261106_pair04_002,missed,missed,0.3568979799747467,29
+jy,GRU (frozen),visit20261106_pair04_003,made,missed,0.3671174943447113,8
+jy,GRU (frozen),visit20261106_pair04_004,missed,made,0.625270426273346,17
+jy,GRU (frozen),visit20261106_pair04_005,made,made,0.8718231320381165,21
+jy,GRU (frozen),visit20261106_pair04_006,missed,missed,0.47792577743530273,21
+jy,GRU (frozen),visit20261106_pair04_007,missed,missed,0.087615966796875,17
+jy,GRU (frozen),visit20261106_pair04_008,missed,missed,0.23595641553401947,23
+jy,GRU (frozen),visit20261106_pair04_009,missed,missed,0.27028435468673706,21
+jy,GRU (frozen),visit20261106_pair04_010,made,made,0.6885564923286438,28
+jy,GRU (frozen),visit20261106_pair04_011,missed,missed,0.16365458071231842,22
+jy,GRU (frozen),visit20261106_pair04_012,missed,missed,0.14364705979824066,21
+jy,GRU (frozen),visit20261106_pair04_013,missed,missed,0.11629730463027954,12
+jy,GRU (frozen),visit20261106_pair04_014,missed,missed,0.23239772021770477,19
+jy,GRU (frozen),visit20261106_pair04_015,made,made,0.7714059948921204,23
+jy,GRU (frozen),visit20261106_pair04_016,missed,made,0.7259128093719482,27
+jy,GRU (frozen),visit20261106_pair04_017,missed,missed,0.21276843547821045,27
+jy,GRU (frozen),visit20261106_pair04_018,made,made,0.8786160945892334,21
+jy,GRU (frozen),visit20261106_pair04_019,missed,missed,0.27369439601898193,21
+jy,GRU (frozen),visit20261106_pair04_020,missed,missed,0.4750380516052246,8
+jy,GRU (frozen),visit20261106_pair04_021,missed,missed,0.13526439666748047,13
+jy,GRU (frozen),visit20261106_pair04_022,missed,missed,0.19762592017650604,22
+jy,GRU (frozen),visit20261106_pair04_023,missed,made,0.5151776671409607,15
+jy,MLP,visit20261106_pair01_001,made,made,0.8770179748535156,32
+jy,MLP,visit20261106_pair01_002,missed,missed,0.09092038124799728,14
+jy,MLP,visit20261106_pair01_003,missed,missed,0.27191162109375,10
+jy,MLP,visit20261106_pair01_004,missed,missed,0.059246499091386795,32
+jy,MLP,visit20261106_pair01_005,missed,missed,0.07972580939531326,24
+jy,MLP,visit20261106_pair01_006,missed,missed,0.013248685747385025,25
+jy,MLP,visit20261106_pair01_007,missed,missed,0.05222867801785469,15
+jy,MLP,visit20261106_pair01_008,missed,missed,0.005952319595962763,24
+jy,MLP,visit20261106_pair01_009,missed,missed,0.045953571796417236,27
+jy,MLP,visit20261106_pair01_010,missed,missed,0.06259553879499435,24
+jy,MLP,visit20261106_pair01_011,missed,missed,0.006011004094034433,23
+jy,MLP,visit20261106_pair01_012,missed,missed,0.007821046747267246,21
+jy,MLP,visit20261106_pair01_013,missed,missed,0.07259097695350647,29
+jy,MLP,visit20261106_pair01_014,missed,missed,0.004977286793291569,21
+jy,MLP,visit20261106_pair01_015,made,made,0.800841748714447,29
+jy,MLP,visit20261106_pair01_016,missed,missed,0.024551814422011375,20
+jy,MLP,visit20261106_pair01_017,missed,missed,0.10338088870048523,18
+jy,MLP,visit20261106_pair02_001,made,missed,0.0509764738380909,22
+jy,MLP,visit20261106_pair02_002,made,missed,0.09856220334768295,19
+jy,MLP,visit20261106_pair02_003,missed,unknown,,0
+jy,MLP,visit20261106_pair02_004,missed,missed,0.04074692726135254,21
+jy,MLP,visit20261106_pair02_005,missed,missed,0.22413434088230133,20
+jy,MLP,visit20261106_pair02_006,made,made,0.7323942184448242,24
+jy,MLP,visit20261106_pair02_007,missed,missed,0.021645553410053253,23
+jy,MLP,visit20261106_pair02_008,made,missed,0.32328683137893677,23
+jy,MLP,visit20261106_pair02_009,made,made,0.5753143429756165,28
+jy,MLP,visit20261106_pair02_010,missed,missed,0.005343826021999121,24
+jy,MLP,visit20261106_pair02_011,missed,missed,0.08715435117483139,25
+jy,MLP,visit20261106_pair02_012,made,made,0.7838134169578552,26
+jy,MLP,visit20261106_pair02_013,missed,missed,0.03546566143631935,30
+jy,MLP,visit20261106_pair02_014,missed,missed,0.006625575479120016,23
+jy,MLP,visit20261106_pair02_015,missed,missed,0.0180803295224905,23
+jy,MLP,visit20261106_pair02_016,missed,missed,0.010972199030220509,12
+jy,MLP,visit20261106_pair02_017,missed,missed,0.00434855418279767,22
+jy,MLP,visit20261106_pair02_018,missed,missed,0.07069876044988632,19
+jy,MLP,visit20261106_pair02_019,made,made,0.8612566590309143,26
+jy,MLP,visit20261106_pair02_020,missed,missed,0.010560636408627033,15
+jy,MLP,visit20261106_pair02_021,missed,missed,0.15732496976852417,27
+jy,MLP,visit20261106_pair02_022,missed,missed,0.06446417421102524,27
+jy,MLP,visit20261106_pair02_023,missed,missed,0.10478051751852036,22
+jy,MLP,visit20261106_pair03_001,missed,made,0.5918166041374207,28
+jy,MLP,visit20261106_pair03_002,missed,missed,0.07544596493244171,28
+jy,MLP,visit20261106_pair03_003,missed,missed,0.012969017960131168,23
+jy,MLP,visit20261106_pair03_004,made,missed,0.4384242594242096,25
+jy,MLP,visit20261106_pair03_005,missed,missed,0.02242221124470234,22
+jy,MLP,visit20261106_pair03_006,missed,made,0.5894432067871094,28
+jy,MLP,visit20261106_pair03_007,missed,missed,0.010573282837867737,24
+jy,MLP,visit20261106_pair03_008,made,missed,0.20397983491420746,20
+jy,MLP,visit20261106_pair03_009,missed,missed,0.07724222540855408,20
+jy,MLP,visit20261106_pair03_010,missed,missed,0.24466043710708618,25
+jy,MLP,visit20261106_pair03_011,missed,missed,0.006106853950768709,25
+jy,MLP,visit20261106_pair03_012,missed,missed,0.05717175081372261,20
+jy,MLP,visit20261106_pair03_013,missed,missed,0.07571519166231155,30
+jy,MLP,visit20261106_pair03_014,made,made,0.8039363026618958,29
+jy,MLP,visit20261106_pair03_015,made,made,0.9111456274986267,28
+jy,MLP,visit20261106_pair03_016,missed,missed,0.011674538254737854,16
+jy,MLP,visit20261106_pair03_017,missed,missed,0.05872511863708496,22
+jy,MLP,visit20261106_pair03_018,made,made,0.7643842697143555,29
+jy,MLP,visit20261106_pair03_019,missed,missed,0.022649427875876427,28
+jy,MLP,visit20261106_pair03_020,missed,missed,0.010238143615424633,21
+jy,MLP,visit20261106_pair03_021,made,missed,0.44912657141685486,21
+jy,MLP,visit20261106_pair03_022,missed,missed,0.004135272931307554,11
+jy,MLP,visit20261106_pair03_023,missed,missed,0.04784074053168297,27
+jy,MLP,visit20261106_pair03_024,made,missed,0.2652553617954254,15
+jy,MLP,visit20261106_pair03_025,missed,missed,0.0071769594214856625,22
+jy,MLP,visit20261106_pair04_001,missed,missed,0.2821279466152191,26
+jy,MLP,visit20261106_pair04_002,missed,missed,0.463652640581131,29
+jy,MLP,visit20261106_pair04_003,made,missed,0.338243693113327,8
+jy,MLP,visit20261106_pair04_004,missed,missed,0.24450655281543732,17
+jy,MLP,visit20261106_pair04_005,made,made,0.710060179233551,21
+jy,MLP,visit20261106_pair04_006,missed,missed,0.05325695499777794,21
+jy,MLP,visit20261106_pair04_007,missed,missed,0.00572031969204545,17
+jy,MLP,visit20261106_pair04_008,missed,missed,0.027334200218319893,23
+jy,MLP,visit20261106_pair04_009,missed,missed,0.022396713495254517,21
+jy,MLP,visit20261106_pair04_010,made,made,0.6526781320571899,28
+jy,MLP,visit20261106_pair04_011,missed,missed,0.01577610895037651,22
+jy,MLP,visit20261106_pair04_012,missed,missed,0.43330469727516174,21
+jy,MLP,visit20261106_pair04_013,missed,missed,0.004559352062642574,12
+jy,MLP,visit20261106_pair04_014,missed,missed,0.1866329312324524,19
+jy,MLP,visit20261106_pair04_015,made,missed,0.3590508699417114,23
+jy,MLP,visit20261106_pair04_016,missed,missed,0.32642999291419983,27
+jy,MLP,visit20261106_pair04_017,missed,missed,0.4804401099681854,27
+jy,MLP,visit20261106_pair04_018,made,made,0.650378942489624,21
+jy,MLP,visit20261106_pair04_019,missed,missed,0.013292227871716022,21
+jy,MLP,visit20261106_pair04_020,missed,missed,0.20758233964443207,8
+jy,MLP,visit20261106_pair04_021,missed,missed,0.0022531449794769287,13
+jy,MLP,visit20261106_pair04_022,missed,missed,0.0035142898559570312,22
+jy,MLP,visit20261106_pair04_023,missed,missed,0.028830939903855324,15
+jy,1D CNN,visit20261106_pair01_001,made,made,0.7825500965118408,32
+jy,1D CNN,visit20261106_pair01_002,missed,missed,0.09298226982355118,14
+jy,1D CNN,visit20261106_pair01_003,missed,missed,0.30374836921691895,10
+jy,1D CNN,visit20261106_pair01_004,missed,missed,0.48169222474098206,32
+jy,1D CNN,visit20261106_pair01_005,missed,made,0.6348916888237,24
+jy,1D CNN,visit20261106_pair01_006,missed,missed,0.1707666516304016,25
+jy,1D CNN,visit20261106_pair01_007,missed,missed,0.1945035606622696,15
+jy,1D CNN,visit20261106_pair01_008,missed,missed,0.10389528423547745,24
+jy,1D CNN,visit20261106_pair01_009,missed,missed,0.24677228927612305,27
+jy,1D CNN,visit20261106_pair01_010,missed,missed,0.4054555892944336,24
+jy,1D CNN,visit20261106_pair01_011,missed,missed,0.18152384459972382,23
+jy,1D CNN,visit20261106_pair01_012,missed,missed,0.11388400942087173,21
+jy,1D CNN,visit20261106_pair01_013,missed,missed,0.3343915045261383,29
+jy,1D CNN,visit20261106_pair01_014,missed,missed,0.05701069161295891,21
+jy,1D CNN,visit20261106_pair01_015,made,made,0.5641744136810303,29
+jy,1D CNN,visit20261106_pair01_016,missed,missed,0.293734073638916,20
+jy,1D CNN,visit20261106_pair01_017,missed,made,0.6213057637214661,18
+jy,1D CNN,visit20261106_pair02_001,made,missed,0.014512374065816402,22
+jy,1D CNN,visit20261106_pair02_002,made,made,0.6662539839744568,19
+jy,1D CNN,visit20261106_pair02_003,missed,unknown,,0
+jy,1D CNN,visit20261106_pair02_004,missed,made,0.635262131690979,21
+jy,1D CNN,visit20261106_pair02_005,missed,missed,0.20657825469970703,20
+jy,1D CNN,visit20261106_pair02_006,made,made,0.8079266548156738,24
+jy,1D CNN,visit20261106_pair02_007,missed,missed,0.25449681282043457,23
+jy,1D CNN,visit20261106_pair02_008,made,missed,0.477131724357605,23
+jy,1D CNN,visit20261106_pair02_009,made,made,0.777752161026001,28
+jy,1D CNN,visit20261106_pair02_010,missed,missed,0.16849170625209808,24
+jy,1D CNN,visit20261106_pair02_011,missed,missed,0.496600478887558,25
+jy,1D CNN,visit20261106_pair02_012,made,made,0.8380600810050964,26
+jy,1D CNN,visit20261106_pair02_013,missed,missed,0.3815646171569824,30
+jy,1D CNN,visit20261106_pair02_014,missed,missed,0.0893162190914154,23
+jy,1D CNN,visit20261106_pair02_015,missed,missed,0.3128911852836609,23
+jy,1D CNN,visit20261106_pair02_016,missed,missed,0.07556848973035812,12
+jy,1D CNN,visit20261106_pair02_017,missed,missed,0.09135621786117554,22
+jy,1D CNN,visit20261106_pair02_018,missed,missed,0.47874853014945984,19
+jy,1D CNN,visit20261106_pair02_019,made,made,0.7431545257568359,26
+jy,1D CNN,visit20261106_pair02_020,missed,missed,0.07017170637845993,15
+jy,1D CNN,visit20261106_pair02_021,missed,missed,0.3725111782550812,27
+jy,1D CNN,visit20261106_pair02_022,missed,missed,0.45604372024536133,27
+jy,1D CNN,visit20261106_pair02_023,missed,missed,0.44622841477394104,22
+jy,1D CNN,visit20261106_pair03_001,missed,missed,0.44774749875068665,28
+jy,1D CNN,visit20261106_pair03_002,missed,missed,0.30691030621528625,28
+jy,1D CNN,visit20261106_pair03_003,missed,missed,0.10390528291463852,23
+jy,1D CNN,visit20261106_pair03_004,made,missed,0.40561041235923767,25
+jy,1D CNN,visit20261106_pair03_005,missed,missed,0.2552850544452667,22
+jy,1D CNN,visit20261106_pair03_006,missed,missed,0.46637237071990967,28
+jy,1D CNN,visit20261106_pair03_007,missed,missed,0.11636050790548325,24
+jy,1D CNN,visit20261106_pair03_008,made,made,0.7955533862113953,20
+jy,1D CNN,visit20261106_pair03_009,missed,missed,0.19378794729709625,20
+jy,1D CNN,visit20261106_pair03_010,missed,missed,0.13156691193580627,25
+jy,1D CNN,visit20261106_pair03_011,missed,missed,0.10887130349874496,25
+jy,1D CNN,visit20261106_pair03_012,missed,missed,0.18174779415130615,20
+jy,1D CNN,visit20261106_pair03_013,missed,missed,0.15328462421894073,30
+jy,1D CNN,visit20261106_pair03_014,made,made,0.5455384254455566,29
+jy,1D CNN,visit20261106_pair03_015,made,made,0.6894633173942566,28
+jy,1D CNN,visit20261106_pair03_016,missed,missed,0.08579643815755844,16
+jy,1D CNN,visit20261106_pair03_017,missed,missed,0.482466459274292,22
+jy,1D CNN,visit20261106_pair03_018,made,made,0.56429523229599,29
+jy,1D CNN,visit20261106_pair03_019,missed,missed,0.15274298191070557,28
+jy,1D CNN,visit20261106_pair03_020,missed,missed,0.22333888709545135,21
+jy,1D CNN,visit20261106_pair03_021,made,made,0.8197286128997803,21
+jy,1D CNN,visit20261106_pair03_022,missed,missed,0.024957522749900818,11
+jy,1D CNN,visit20261106_pair03_023,missed,missed,0.24276061356067657,27
+jy,1D CNN,visit20261106_pair03_024,made,made,0.8057506680488586,15
+jy,1D CNN,visit20261106_pair03_025,missed,missed,0.13743919134140015,22
+jy,1D CNN,visit20261106_pair04_001,missed,missed,0.3721475303173065,26
+jy,1D CNN,visit20261106_pair04_002,missed,made,0.591532289981842,29
+jy,1D CNN,visit20261106_pair04_003,made,made,0.6424100399017334,8
+jy,1D CNN,visit20261106_pair04_004,missed,missed,0.45295456051826477,17
+jy,1D CNN,visit20261106_pair04_005,made,made,0.8770878314971924,21
+jy,1D CNN,visit20261106_pair04_006,missed,made,0.5078225135803223,21
+jy,1D CNN,visit20261106_pair04_007,missed,missed,0.05644046142697334,17
+jy,1D CNN,visit20261106_pair04_008,missed,missed,0.19890183210372925,23
+jy,1D CNN,visit20261106_pair04_009,missed,missed,0.2558170557022095,21
+jy,1D CNN,visit20261106_pair04_010,made,made,0.7230772972106934,28
+jy,1D CNN,visit20261106_pair04_011,missed,missed,0.2040027230978012,22
+jy,1D CNN,visit20261106_pair04_012,missed,missed,0.13132528960704803,21
+jy,1D CNN,visit20261106_pair04_013,missed,missed,0.03620888665318489,12
+jy,1D CNN,visit20261106_pair04_014,missed,missed,0.4440480172634125,19
+jy,1D CNN,visit20261106_pair04_015,made,made,0.7517992854118347,23
+jy,1D CNN,visit20261106_pair04_016,missed,made,0.7505841851234436,27
+jy,1D CNN,visit20261106_pair04_017,missed,missed,0.36121395230293274,27
+jy,1D CNN,visit20261106_pair04_018,made,made,0.863290011882782,21
+jy,1D CNN,visit20261106_pair04_019,missed,missed,0.20979201793670654,21
+jy,1D CNN,visit20261106_pair04_020,missed,missed,0.4054363965988159,8
+jy,1D CNN,visit20261106_pair04_021,missed,missed,0.037524688988924026,13
+jy,1D CNN,visit20261106_pair04_022,missed,missed,0.14310471713542938,22
+jy,1D CNN,visit20261106_pair04_023,missed,missed,0.45163846015930176,15
