@@ -3,5 +3,9 @@
   "outputs/pose/models/b2_final.pkl": "3af0f44d74385475f218d05c35402b4173f3843d3f7642dcd2319165e4f0feb5",
   "outputs/pose/models/upper_final_lower.pkl": "337c4d1c5d1ea75fdd2e7528aac058982ddb948745c2809384e24c4c7a489923",
   "data/pose/score_calibration_v1-upper.json": "31189dcf7393fdfd952a97a7ff2bc077454446b013629d167f557935f9cdc5f2",
-  "data/pose/frozen_models.json": "6db0019aca2c9ee7aa0afccd62958c2e3dcbc9b56dea761a73761e4124ebfc0b"
+  "data/pose/frozen_models.json": "6db0019aca2c9ee7aa0afccd62958c2e3dcbc9b56dea761a73761e4124ebfc0b",
+  "outputs/pose/models/frozen/v1-upper-plus-a.pkl": "d92db7553a065f79ab8c4449fc5828112e2c81b0eadce21b22794fcf39706957",
+  "data/pose/score_calibration_fusion.json": "9ef0aee87601f43c8c657d4a2b8f204053bb998501770c75a321a4542d5a0bde",
+  "outputs/pose/models/upper_final_a.pkl": "33b62b2be96016c546e772bb02a86a544f47b9f988fe8613e3b3bec56589f623",
+  "data/pose/score_calibration_upper.json": "f0876adf71b571272db2e20c4e38554f8b0283aa28e001e8f7d3dabc5d7da681"
 }

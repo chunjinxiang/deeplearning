@@ -8,7 +8,11 @@
   between the scores from max and from stock Accurate, pooled over the later shots both made usable, is at least 0.9 for both V1 upper
   and V1 upper + A. Per-group values and the mean score difference are reported, but don't decide.
 
-Results go in data/pose/max_model.json. Usage: python -m app.pose.max_eval extract | agreement
+Task 12c (docs/pose_plan.md) uses the same agreement for M3: ``--model m3-1280`` (yolo11m-pose fine-tuned, at 1280 px), with results in
+data/pose/m3_agreement.json. M3's agreement also reports the pooled Spearman on the shots in task 12's validation blocks only, as M3 trained on
+teacher labels of frames from the other shots; that number doesn't decide.
+
+Results go in data/pose/max_model.json. Usage: python -m app.pose.max_eval extract | agreement [--model teacher-1920 | m3-1280]
 """
 import argparse
 import json
@@ -18,35 +22,39 @@ import numpy as np
 from scipy.stats import spearmanr
 
 from app.pose import distill_eval
-from courtvision.pose import datasets, distill, extract, live, score_diagnosis
+from courtvision.pose import datasets, distill, extract, generality_eval, live, score_diagnosis  # noqa: F401  generality_eval adds M3 to pose_eval.MODELS
 from courtvision.pose.shot_index import ROOT
 
 RESULTS_JSON = ROOT / "data/pose/max_model.json"
 NAME = "teacher-1920"                    # pose_eval.MODELS: yolo11x-pose at 1920 px, one pass
 MIN_SPEARMAN = 0.9
 EXTRACT_BATCH = 8                        # yolo11x at 1920 px: half the usual batch, as task 12's teacher used
+# The models this agreement serves: (results file, label in the results, extraction batch or None for the default).
+MODELS = {NAME: (RESULTS_JSON, "max", EXTRACT_BATCH), "m3-1280": (ROOT / "data/pose/m3_agreement.json", "m3", None)}
 SCORERS = {"v1-upper": ("V1 upper", "score_calibration_v1-upper.json"), "deep": ("V1 upper + A", "score_calibration_fusion.json")}
 
 
-def load():
-    return json.loads(RESULTS_JSON.read_text(encoding="utf-8")) if RESULTS_JSON.is_file() else {}
+def load(path=RESULTS_JSON):
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
 
 
-def save(results):
-    temporary = RESULTS_JSON.with_suffix(".json.tmp")
+def save(results, path=RESULTS_JSON):
+    temporary = path.with_suffix(".json.tmp")
     temporary.write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8", newline="\n")
-    os.replace(temporary, RESULTS_JSON)
+    os.replace(temporary, path)
 
 
-def update(key, value):
-    results = load()
+def update(key, value, path=RESULTS_JSON):
+    results = load(path)
     results[key] = value
-    save(results)
+    save(results, path)
 
 
-def run_extract():
-    extract.BATCH = EXTRACT_BATCH
-    distill_eval.extract_with(NAME)
+def run_extract(name=NAME):
+    batch = MODELS[name][2]
+    if batch:
+        extract.BATCH = batch
+    distill_eval.extract_with(name)
 
 
 def later_scores(windows, model, calibration):
@@ -65,32 +73,37 @@ def compare(mine, accurate):
 
 
 def decide(pooled):
-    """True if max may feed the scorers: pooled Spearman of at least MIN_SPEARMAN for every scorer."""
+    """True if the model (max, or M3 in task 12c) may feed the scorers: pooled Spearman of at least MIN_SPEARMAN for every scorer."""
     return all(row["spearman"] is not None and row["spearman"] >= MIN_SPEARMAN for row in pooled.values())
 
 
-def run_agreement():
+def run_agreement(name=NAME):
     from app.pose import engine
+    path, label, _ = MODELS[name]
     _, table = score_diagnosis.own_shots()
     index = distill_eval.adaptation_index().set_index("shot_uid", drop=False)
     groups = {score_diagnosis.group_name(key): index.loc[group.shot_uid] for key, group in score_diagnosis.players(table).items()}
-    folders = {"max": distill_eval.keypoints_folder(NAME), "accurate": datasets.KEYPOINTS}
-    windows = {source: {name: distill_eval.usable_windows(group, folder) for name, group in groups.items()} for source, folder in folders.items()}
-    out = {"rule": f"max feeds the scorers only if the pooled Spearman is at least {MIN_SPEARMAN} for both scorers", "groups": {}, "pooled": {}}
+    folders = {label: distill_eval.keypoints_folder(name), "accurate": datasets.KEYPOINTS}
+    windows = {source: {group: distill_eval.usable_windows(shots, folder) for group, shots in groups.items()} for source, folder in folders.items()}
+    held_out = set(index.shot_uid[index.video_id.isin(distill_eval.HELD_OUT_CLIPS)])
+    out = {"rule": f"{label} feeds the scorers only if the pooled Spearman is at least {MIN_SPEARMAN} for both scorers", "groups": {}, "pooled": {}}
     for choice in SCORERS:
         model, calibration = engine.frozen_scorer(choice, "cuda", "torch")
-        pooled = {"max": {}, "accurate": {}}
-        for name in groups:
-            scores = {source: later_scores(windows[source][name], model, calibration) for source in folders}
-            out["groups"].setdefault(name, {"usable_max": len(windows["max"][name]), "usable_accurate": len(windows["accurate"][name]), "of_shots": len(groups[name])})
-            out["groups"][name][choice] = compare(scores["max"], scores["accurate"])
+        pooled = {label: {}, "accurate": {}}
+        for group in groups:
+            scores = {source: later_scores(windows[source][group], model, calibration) for source in folders}
+            out["groups"].setdefault(group, {f"usable_{label}": len(windows[label][group]), "usable_accurate": len(windows["accurate"][group]),
+                                             "of_shots": len(groups[group])})
+            out["groups"][group][choice] = compare(scores[label], scores["accurate"])
             for source in folders:
                 pooled[source].update(scores[source])
-        out["pooled"][choice] = compare(pooled["max"], pooled["accurate"])
-        distill.log(f"max agreement {choice}: {out['pooled'][choice]}")
-    out["max_feeds_scorers"] = decide(out["pooled"])
-    update("agreement", out)
-    distill.log(f"max feeds the scorers: {out['max_feeds_scorers']}")
+        out["pooled"][choice] = compare(pooled[label], pooled["accurate"])
+        if label != "max":          # reported only; max's record keeps its original fields
+            out.setdefault("pooled_validation_blocks", {})[choice] = compare({u: v for u, v in pooled[label].items() if u in held_out}, pooled["accurate"])
+        distill.log(f"{label} agreement {choice}: {out['pooled'][choice]}")
+    out[f"{label}_feeds_scorers"] = decide(out["pooled"])
+    update("agreement", out, path)
+    distill.log(f"{label} feeds the scorers: {out[f'{label}_feeds_scorers']}")
 
 
 STEPS = {"extract": run_extract, "agreement": run_agreement}
@@ -99,7 +112,9 @@ STEPS = {"extract": run_extract, "agreement": run_agreement}
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=list(STEPS))
-    STEPS[parser.parse_args().command]()
+    parser.add_argument("--model", choices=list(MODELS), default=NAME)
+    args = parser.parse_args()
+    STEPS[args.command](args.model)
 
 
 if __name__ == "__main__":

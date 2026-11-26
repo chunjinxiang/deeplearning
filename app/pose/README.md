@@ -22,6 +22,7 @@ python -m app.pose.live_demo --source rtsp://...                 # a stream URL,
 python -m app.pose.live_demo --source 0 --model accurate         # stock yolo11m-pose
 python -m app.pose.live_demo --source videos/some_clip.mp4 --model lite-general   # stock Lite on a video file
 python -m app.pose.live_demo --source videos/some_clip.mp4 --model max --backend tensorrt   # yolo11x-pose, pose display only
+python -m app.pose.live_demo --source videos/some_clip.mp4 --model m3    # M3 draws the skeleton; stock Accurate's joints are scored
 ```
 
 | Option | Meaning |
@@ -30,6 +31,7 @@ python -m app.pose.live_demo --source videos/some_clip.mp4 --model max --backend
 | `--model lite-general` (default for a webcam or stream) | stock yolo11n-pose at the same input sizes |
 | `--model accurate` | stock yolo11m-pose at 1280 px: better keypoints, wants a GPU |
 | `--model max` | stock yolo11x-pose at 1920 px, for video files only and pose display only (no score): see its model card below. Use with `--backend tensorrt` |
+| `--model m3` | for video files only: M3 (task 12c) draws the skeleton, while stock Accurate at 1280 px still finds the joints that are tracked and scored, so the scores are those of `--model accurate`. See its model card below |
 
 **Why the source picks the Lite model.** The court Lite of task 12 finds players on our court that stock misses, but it scores about 0 on COCO (keypoint AP 0.004 against stock's 0.345) and often finds nobody on an unfamiliar scene. A video file is usually our court, and a webcam usually isn't. `lite` and `lite-stock` still work as the earlier names of `lite-court` and `lite-general`.
 
@@ -81,6 +83,39 @@ The first run also fits the final B2 model on the SPL data, takes a few seconds,
 So the frozen scores, mapped and tested with Accurate's poses, aren't interchangeable with scores from max's poses. This says the two differ, not which is right.
 
 **Limits.** Max took no part in the final tests. The agreement check has 3 groups from 2 players. Speed was measured only on this PC: on a laptop GPU it will be slower, and a video file then drops frames to keep real time.
+
+### Model card: `--model m3` (post-M3 task, `data/pose/m3_display.json`)
+
+| | |
+|---|---|
+| Model | M3: yolo11m-pose fine-tuned with 60% COCO replay (task 12c, `docs/pose_plan.md`); `.cache/models/generality-m3-960.pt`, sha256 `0e2023b92c579165dae99732629719eeb3f6797492dca9c74ded7fc6420c0155`, not committed |
+| Input | 1280 px, the same as Accurate |
+| Use | **Video files only, display only.** Refused for a webcam or stream, never the default. Two pose models run on every frame: stock Accurate's joints are tracked, enrolled and scored exactly as with `--model accurate`, and M3 only draws the skeleton. A tracked person is drawn with the M3 person whose box overlaps theirs (IoU at least 0.5), otherwise with Accurate's joints; the overlay says which (`pose_source`) |
+| Keypoints (TrackID3x3 test, PCK at 0.1, 1280 px) | Outdoor 0.940, Indoor 0.910, Drone 0.935; stock Accurate 0.792, 0.586, 0.608. COCO val AP 0.381; stock 0.384 |
+
+**Why it doesn't score:**
+- In task 12c its scores didn't agree with stock Accurate's: pooled Spearman 0.79 for V1 upper and 0.76 for V1 upper + A, against the 0.9 needed.
+- The post-M3 chain test found no evidence that its poses help V1 upper find arm faults.
+
+**The scores don't change** (`python -m app.pose.m3_display check`).
+- **Setup:** group 02 red's profile (9 enrolment shots after B2's outlier flags), the frozen V1 upper and its mapping.
+- **Shots:** the first 5 later shots where the engine finds a release, fed from their saved Accurate detections. Each ran once alone, and once with M3's saved detections of the same shot drawn.
+- **Result:** every shot_scored field is the same bytes, apart from the wall-clock fields `latency_s` and `compute_ms`, and so is the deviation map. Scores were 91.8, 30.8, 33.5, 87.9 and 93.8.
+- **The display really differed:** M3 drew the shooter on 118-148 frames per shot, on average 3-5 px from the tracked joints.
+- A unit test (`tests/test_pose_live.py`, `M3DisplayOnlyTests`) checks the same on a synthetic stream.
+
+**Speed, measured, not integrated** (`python -m app.pose.m3_display fps`).
+- **Setup:** the live dashboard's settings: yolo11m-pose, conf 0.25, PyTorch on CUDA, 1280x720 frames of old own footage, 300 timed frames of `Engine.process`, RTX 5070 Ti.
+- **Results:**
+
+| Input size | Stock Accurate alone | Stock Accurate + M3 display |
+|---|---|---|
+| 1280 px (dashboard with form feedback) | 58.9 FPS (17.0 ms per frame) | 29.9 FPS (33.4 ms) |
+| 640 px (dashboard preview) | 94.8 FPS (10.6 ms) | 47.2 FPS (21.2 ms) |
+
+- M3 doubles the pose time. At 1280 px it is just at 30 FPS on this PC; a laptop GPU will be slower.
+
+**Side-by-side clip** (`python -m app.pose.m3_display clip`): 10 s of old own adaptation footage, stock Accurate on the left and M3 on the right, heads blurred, x264 CRF 20, and one still frame. Saved outside the repository (`COURTVISION_DATA/m3_display`), not committed.
 
 ## Demo helper: convert a video to 1080p
 

@@ -83,6 +83,28 @@ the `.engine` files.
 
 ## 4. Two-minute check
 
+**The same check on every demo machine** (`tools/demo_pose_check.py`, about 5 minutes): the NVIDIA laptop, a Mac or a CPU-only machine.
+
+```
+python tools/demo_pose_check.py --json demo_check_<machine>.json      # --device auto: CUDA, else MPS, else the CPU
+```
+
+It prints one table with a PASS or WARN for each row, and `--json` saves the table to send back. All machines run the same
+settings, so their tables compare.
+
+| Row | PASS when | What a WARN means |
+|---|---|---|
+| Pose speed, stock Accurate (PyTorch) at 1280, 960 and 640 px, on 1280x720 frames | 20 FPS or more | live video drops frames; a video file still plays at real time |
+| V1 upper scoring time per shot | 50 ms or less | the score card comes later than 0.5 s after the release |
+| Score parity: 20 committed old own shot windows against the project PC's CUDA scores | every score within 1 point | see "About parity" in "Mac (Apple Silicon)" below |
+
+- **Options:** `--device cuda`, `mps` or `cpu`, or several, such as `--device mps cpu`; `--clip <court video>` if the replay clip
+  (section 2) isn't copied.
+- **The pose speed is PyTorch:** on an NVIDIA laptop the app can also use TensorRT, which is faster; see the benchmark below.
+- **Parity on an NVIDIA GPU:** both machines run MotionBERT in bf16 there, so it should pass with room to spare.
+
+Then the speed of every backend, and a try in the app:
+
 ```
 python tools/benchmark_laptop.py --frames 100
 python -m app.pose.live_demo --source 0 --backend tensorrt            # NVIDIA laptop, webcam
@@ -99,7 +121,7 @@ app prints names the model, backend and device it actually uses. A fallback is a
 |---|---|
 | NVIDIA laptop | `--backend tensorrt` (`--device auto` picks CUDA) |
 | CPU only | `--backend openvino --device cpu`; add `--int8` with a Lite model for more speed |
-| Apple silicon | `--device mps` (PyTorch backend) |
+| Apple silicon | `--model accurate --device mps` (PyTorch backend, 1280 px): see "Mac (Apple Silicon)" below |
 
 On the project PC's CPU, `--backend onnx` was 3-4 times slower than PyTorch for the pose model, so don't use it on a CPU. OpenVINO was about as fast as PyTorch, and OpenVINO INT8 1.2-2 times as fast. Accurate (1280) runs at about 2-3 FPS on a CPU, which is too slow for live use there.
 
@@ -109,3 +131,54 @@ PyTorch. That difference comes from the GPU's bf16, not from the export: ONNX an
 machine scores v1-upper up to about 1 point away from the GPU** where the final tests ran.
 
 The app's default stays `--backend torch`, so with no options it behaves exactly as tested.
+
+## Mac (Apple Silicon)
+
+For a demo on a Mac with an M-series chip. The pose model runs on the GPU through MPS, or on the CPU. There is no TensorRT, ONNX or
+OpenVINO step. Nothing here changes a model, a mapping or a score.
+
+**1. Environment.**
+- Use Python 3.13.7, as in section 1: `python3.13 -m venv .venv-pose`, `source .venv-pose/bin/activate`, `pip install -r requirements-pose.lock.txt`.
+- The lock's torch 2.14.1 from PyPI includes MPS, and TensorRT is skipped on macOS. The app's warning that the torch build differs from the
+  project PC's is expected.
+- Check: `python -c "import torch; print(torch.__version__, torch.backends.mps.is_available())"` must print `2.14.1 True`.
+
+**2. Model files.** Copy them as in section 2. For scoring you need at least:
+- `outputs/pose/models/frozen/v1-upper.pkl`;
+- `outputs/pose/models/b2_final.pkl`, `upper_final_a.pkl` and `upper_final_lower.pkl`;
+- `.cache/models/yolo11m-pose.pt` (42 MB, sha256 starting `29b17eaf3a3117cb`; it downloads on first use if missing);
+- optionally, the replay clip `outputs/pose/distill/replay_clips/practice_session_02_first_180s_1080p.mp4`, which the check below uses for
+  pose speed.
+
+**3. The check:** the demo check of section 4, on the Mac's GPU and its CPU (about 5 minutes):
+
+```
+python tools/demo_pose_check.py --device mps cpu --json demo_check_mac.json
+```
+
+**About parity:**
+- MotionBERT runs in bf16 only on CUDA, so a Mac (MPS or CPU, fp32) can differ by about 1 point for that reason alone. On the project PC's
+  own CPU, the same 20 shots differ from CUDA by at most 0.85 points.
+- The row also prints the difference from that CPU result. If it is near 0, a WARN is only that known effect.
+- If the difference from the CPU result is large too, the Mac scores differently: report it and don't show scores in the demo.
+
+**4. Which input size.**
+- Score at 1280 px, the validated size: `--model accurate` (1280 by default) with `--device mps`.
+- Smaller sizes change the scores a lot, measured on the project PC (`data/pose/resolution_check.json`; old own footage, the same shots and
+  enrolment, V1 upper):
+
+| Stock Accurate | Usable shots of 102 | Mean score change from 1280 px | Spearman with 1280 px | Arm-fault AUC (1280 px on the same shots) |
+|---|---|---|---|---|
+| 1280 px, extracted again | 100 | 0.35 points | 0.999 | 0.583 (0.583) |
+| 960 px | 100 | 13.2 points (7.1 lower on average) | 0.80 | 0.578 (0.583), CI of the difference -0.033 to +0.022 |
+| 640 px | 95 | 16.0 points | 0.64 | 0.546 (0.581), CI of the difference -0.058 to -0.016 |
+
+- So 960 and 640 px give different scores from the ones that were tested, and 640 px finds the injected arm faults less well. Use them only
+  to show the skeleton, as the dashboard's 640 px preview does, never for a score.
+- If MPS doesn't reach 20 FPS at 1280 px, use a recorded video (`--source <file>`, which keeps real time by dropping frames) rather than a
+  smaller size.
+
+**5. Commands.**
+- Video file: `python -m app.pose.live_demo --source <clip> --model accurate --device mps`.
+- Camera: `python -m app.pose.live_demo --source 0 --model accurate --device mps`.
+- `--model max` is for an NVIDIA GPU; it would be far too slow here.

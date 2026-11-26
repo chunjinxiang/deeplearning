@@ -60,6 +60,7 @@ class SelectedPersonPreview:
         self.frame_id=0;self.people=[];self.selected=None;self.last_time=None
         self.raw_keypoints=None;self.selection_id=0
         self.tracker=None;self.image=None;self.height=720;self.boxes=[];self.state='idle';self.merged=0;self.unclear=0
+        self.person_count=None     # people in view this frame (only while a shooter is selected and pose ran), for the one-person fallback
         self.keypoints=[];self.status='Choose Select shooter to mark a person.'
 
     def select(self,frame_id,person):
@@ -87,7 +88,7 @@ class SelectedPersonPreview:
         return self.snapshot()
 
     def update(self,image,seconds,boxes):
-        self.frame_id+=1;self.keypoints=[];self.raw_keypoints=None;self.merged=self.unclear=0
+        self.frame_id+=1;self.keypoints=[];self.raw_keypoints=None;self.merged=self.unclear=0;self.person_count=None
         self.image=image;self.height=image.shape[0] if image is not None else 720
         self.boxes=[list(b[1:]) for b in boxes if b[0]=='player' and len(b)==5 and all(math.isfinite(v) for v in b[1:])
                     and b[3]>b[1] and b[4]>b[2]]
@@ -103,6 +104,9 @@ class SelectedPersonPreview:
                 return self.snapshot()
             people,unclear,pose_only=live_assoc.merge_duplicates(self.boxes,poses,self.height,image,self.tracker.signature)
             self.merged=sum(len(p['boxes'])>1 for p in people);self.unclear=len(unclear)
+            # Conservative count for the one-person fallback: every person-shaped player box (after merging one person's duplicates),
+            # with or without a pose, plus every plausible skeleton no box accounts for.
+            self.person_count=None if gap else sum(live_assoc.plausible_person(p['box'],None,self.height)[0] for p in people)+len(pose_only)
             # When the shooting detector misses the shooter (close to the camera, bending), a skeleton no player box accounts for may
             # stand in, but only with the tracked shirt colour: never another person in their place.
             people+=[p for p in pose_only if self.tracker.same_colour(image,p['box'],p['keypoints'])]

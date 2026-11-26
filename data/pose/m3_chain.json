@@ -1,0 +1,112 @@
+{
+ "rule": "docs/pose_plan.md, Post-M3 task: M3 in the V1 upper chain. M3 helps only if the 95% CI of M3 minus stock is above 0",
+ "note": "Development data (old own adaptation shots), not an independent test. Raw distances, no 0-100 mapping.",
+ "m3_keypoints": {
+  "folder": "outputs/pose/distill/own_keypoints/m3-1280",
+  "weights_sha256": "0e2023b92c579165dae99732629719eeb3f6797492dca9c74ded7fc6420c0155"
+ },
+ "shots": {
+  "labelled": 102,
+  "usable_stock": 100,
+  "usable_m3": 100,
+  "usable_both": 100,
+  "groups": {
+   "01 navy": {
+    "enrolment": 8,
+    "later": 25,
+    "dropped": {
+     "enrolment": [],
+     "later": []
+    }
+   },
+   "01 red": {
+    "enrolment": 9,
+    "later": 15,
+    "dropped": {
+     "enrolment": [],
+     "later": []
+    }
+   },
+   "02 red": {
+    "enrolment": 9,
+    "later": 26,
+    "dropped": {
+     "enrolment": [],
+     "later": []
+    }
+   }
+  }
+ },
+ "check_stock_windows_rebuilt_max_difference": 1.1856684700717324e-07,
+ "v1_upper": {
+  "stock_auc": 0.5828148367302214,
+  "m3_auc": 0.5703338264299802,
+  "difference": -0.01248101030024118,
+  "ci": [
+   -0.03359829306377385,
+   0.008383329772079683
+  ],
+  "per_group": {
+   "01 navy": {
+    "stock": 0.6046,
+    "m3": 0.5720000000000001
+   },
+   "01 red": {
+    "stock": 0.6138888888888889,
+    "m3": 0.59
+   },
+   "02 red": {
+    "stock": 0.5299556213017751,
+    "m3": 0.5490014792899407
+   }
+  },
+  "per_fault": {
+   "elbow_flare": {
+    "stock": 0.5701563883410038,
+    "m3": 0.5652770326539557
+   },
+   "short_follow_through": {
+    "stock": 0.595473285119439,
+    "m3": 0.5753906202060048
+   }
+  },
+  "stock_all_usable_shots": 0.5828148367302214,
+  "recorded_6_nov": 0.5828148367302214
+ },
+ "a": {
+  "stock_auc": 0.6117147381108919,
+  "m3_auc": 0.6256161516546133,
+  "difference": 0.01390141354372132,
+  "ci": [
+   -0.014568819855358324,
+   0.04119948608371693
+  ],
+  "per_group": {
+   "01 navy": {
+    "stock": 0.6135999999999999,
+    "m3": 0.629
+   },
+   "01 red": {
+    "stock": 0.6388888888888888,
+    "m3": 0.6705555555555556
+   },
+   "02 red": {
+    "stock": 0.582655325443787,
+    "m3": 0.577292899408284
+   }
+  },
+  "per_fault": {
+   "elbow_flare": {
+    "stock": 0.5686983563445102,
+    "m3": 0.6102599605522683
+   },
+   "short_follow_through": {
+    "stock": 0.6547311198772737,
+    "m3": 0.6409723427569581
+   }
+  },
+  "stock_all_usable_shots": 0.6117147381108919,
+  "recorded_6_nov": 0.6117147381108919
+ },
+ "m3_helps": false
+}

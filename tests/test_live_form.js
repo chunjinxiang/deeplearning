@@ -3,7 +3,7 @@ function setup(){
   class Element{constructor(tag){this.tag=tag;this.children=[];this.dataset={};this.value='';this.checked=false;this.disabled=false;this.hidden=false;this.textContent='';}
     append(...items){this.children.push(...items);}replaceChildren(...items){this.children=items;}setAttribute(){}
   }
-  const ids=['profile','enabled','name','hand','save','count','status','model','environment','environment-panel','rows','save-status'];
+  const ids=['profile','enabled','name','hand','save','count','status','model','environment','environment-panel','rows','save-status','scorer','scorer-info','pose-only'];
   const elements=Object.fromEntries(ids.map(id=>['live-form-'+id,new Element(id)]));
   const document={getElementById:id=>elements[id],createElement:tag=>new Element(tag),querySelectorAll(){
     const found=[];function walk(e){if('formReference' in e.dataset&&e.checked)found.push(e);for(const c of e.children)walk(c);}walk(elements['live-form-rows']);return found;
@@ -41,4 +41,23 @@ test('a rejected shot shows its plain category and hint, then the original reaso
   ui.update(v);const details=el('rows').children[0].children[3];
   assert.equal(details.children[0].textContent,'Not enough ball-to-hand evidence: Keep one ball and the shooting hand in view.');
   assert.match(details.children[1].textContent,/Tracked ball was not observed/);
+});
+test('the form scorer choice goes into the start options, is locked while active, and each card names its scorer',()=>{
+  const {ui,el}=setup();el('enabled').checked=true;el('name').value='Ann';el('hand').value='right';el('scorer').value='deep';
+  assert.equal(ui.options(false).scorer,'deep');
+  ui.busy(true);assert.equal(el('scorer').disabled,true);ui.busy(false);assert.equal(el('scorer').disabled,false);
+  el('scorer').value='';assert.equal(ui.options(false).scorer,'v1-upper');
+  const v=view(0);v.scorer_label='A - classical upper body';
+  v.events=[{...row(1),eligible_reference:false,scorer_label:'A - classical upper body',card:{score:61,sentence:'Release: elbow higher',phases:{release:60}}}];
+  ui.update(v);const cells=el('rows').children[0].children;
+  assert.equal(cells[3].children[1].textContent,'Scored by: A - classical upper body');
+  assert.match(el('model').textContent,/Form scorer: A - classical upper body/);
+});
+test('the pose-only switch is sent only when ticked, and a pose-only row says so',()=>{
+  const {ui,el}=setup();el('enabled').checked=true;el('name').value='Ann';el('hand').value='right';
+  assert.equal('pose_only_fallback' in ui.options(false),false);
+  el('pose-only').checked=true;assert.equal(ui.options(false).pose_only_fallback,true);
+  ui.busy(true);assert.equal(el('pose-only').disabled,true);ui.busy(false);
+  const v=view(0);v.events=[{...row(1),eligible_reference:false,pose_only:true,release_seconds:2.5,card:null,pose_reason:'Pose-only estimate: scored against a saved profile only; never used as a reference shot.'}];
+  ui.update(v);assert.match(el('rows').children[0].children[1].textContent,/pose-only estimate 2\.50 s/);
 });

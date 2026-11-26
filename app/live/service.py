@@ -6,7 +6,7 @@ from pathlib import Path
 import secrets
 import threading
 import courtvision  # Keep the shared root package available before the portable shooting engine loads.
-from .form import ReferenceStore, FrozenFormRuntime, LiveFormFeedback
+from .form import ReferenceStore, FrozenFormRuntime, LiveFormFeedback, SCORERS, DEFAULT_SCORER
 from .pose import FrozenPoseDetector, SelectedPersonPreview
 from .court import LiveCourt
 from .regions import ShootingRegions
@@ -41,6 +41,7 @@ class DashboardLiveService:
         self.form_loader=form_loader or FrozenFormRuntime
         self.reference_store=reference_store or ReferenceStore()
         self.form_runtime=None
+        self.form_runtimes={}      # one frozen form runtime per chosen scorer, loaded on first use
         self.feedback=LiveFormFeedback()
         self.court=LiveCourt();self.court_association=LiveFormFeedback();self.regions=ShootingRegions()
 
@@ -73,6 +74,10 @@ class DashboardLiveService:
         court_enabled=options.get('court_enabled',False)
         if type(court_enabled) is not bool:raise LiveError(400,'Invalid court mapping option.')
         name=options.get('name','Selected player');hand=options.get('hand','right');source=options.get('source','camera')
+        scorer=options.get('scorer',DEFAULT_SCORER)
+        pose_only_fallback=options.get('pose_only_fallback',False)
+        if type(pose_only_fallback) is not bool:raise LiveError(400,'Invalid pose-only fallback option.')
+        if scorer not in SCORERS:raise LiveError(400,'Choose a form scorer: '+', '.join(SCORERS.values())+'.')
         try:
             if enabled:
                 if source not in ['sample','camera']:raise ValueError('Invalid input source.')
@@ -93,12 +98,16 @@ class DashboardLiveService:
                     raise LiveError(503,'Live models could not load. Check Terminal and prepared live-demo assets; try --device cpu for an accelerator error.') from error
             # An explicitly requested reference/feedback session must be usable
             # before replacing a running session or accepting camera frames.
-            if enabled and self.form_runtime is None:
-                try:self.form_runtime=self.form_loader(self.device)
+            if enabled and scorer not in self.form_runtimes:
+                try:self.form_runtimes[scorer]=self.form_loader(self.device) if scorer==DEFAULT_SCORER else self.form_loader(self.device,scorer)
                 except Exception as error:
+                    if scorer!=DEFAULT_SCORER:
+                        # Only this choice is disabled; the default scorer keeps working.
+                        raise LiveError(503,'Form scorer unavailable: '+str(error)+' Choose another form scorer, or turn off pose feedback for shooting only.') from error
                     raise LiveError(503,'Pose reference session could not start: '+str(error)+
                         '. Restart with the updated launcher to install the required dependencies. '
                         'For shooting only, turn off pose feedback before Start.') from error
+            if enabled:self.form_runtime=self.form_runtimes[scorer]
             pose_error=None
             if pose_enabled and self.pose_detector is None:
                 try:self.pose_detector=self.pose_loader(self.device)
@@ -124,8 +133,8 @@ class DashboardLiveService:
                 from app.pose.environment import warning
                 environment_warning=warning()
                 if environment_warning:print(environment_warning,flush=True)
-            try:self.feedback=LiveFormFeedback(enabled,name,hand,self.form_runtime,profile,references,form_error,self.token,environment_warning=environment_warning)
-            except Exception as error:self.feedback=LiveFormFeedback(enabled,name,hand,error='Reference scoring unavailable: '+str(error),session_id=self.token,environment_warning=environment_warning)
+            try:self.feedback=LiveFormFeedback(enabled,name,hand,self.form_runtime,profile,references,form_error,self.token,environment_warning=environment_warning,scorer=scorer,pose_only_fallback=pose_only_fallback)
+            except Exception as error:self.feedback=LiveFormFeedback(enabled,name,hand,error='Reference scoring unavailable: '+str(error),session_id=self.token,environment_warning=environment_warning,scorer=scorer)
             self.regions=ShootingRegions(region_enabled)
             self.court=LiveCourt(court_enabled)
             self.court_association=LiveFormFeedback(enabled=court_enabled and not enabled,hand=hand if enabled else options.get('court_hand','right'))

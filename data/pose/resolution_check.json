@@ -1,0 +1,108 @@
+{
+ "note": "A measurement, not a rule. Old own adaptation shots only; stock yolo11m-pose; V1 upper frozen fit and mapping, PyTorch on CUDA.",
+ "labelled_shots": 102,
+ "usable_stored_1280": 100,
+ "sizes": {
+  "1280": {
+   "extracted_again": 1280,
+   "usable": 100,
+   "usable_with_1280": 100,
+   "groups": {
+    "01 navy": {
+     "enrolment": 8,
+     "later": 25
+    },
+    "01 red": {
+     "enrolment": 9,
+     "later": 15
+    },
+    "02 red": {
+     "enrolment": 9,
+     "later": 26
+    }
+   },
+   "later_shots": 66,
+   "mean_absolute_score_difference": 0.3464695597454949,
+   "mean_score_difference": -0.3427555676685339,
+   "max_absolute_score_difference": 1.1074989540540017,
+   "spearman": 0.9992485126813485,
+   "arm_fault": {
+    "auc": 0.5829084812623274,
+    "auc_1280": 0.5827481700635547,
+    "difference": 0.00016031119877268907,
+    "ci": [
+     -0.0025591710497480046,
+     0.003063357714223136
+    ]
+   },
+   "window_max_difference_from_stored": 0.11029842432509107
+  },
+  "960": {
+   "imgsz": 960,
+   "usable": 100,
+   "usable_with_1280": 100,
+   "groups": {
+    "01 navy": {
+     "enrolment": 8,
+     "later": 25
+    },
+    "01 red": {
+     "enrolment": 9,
+     "later": 15
+    },
+    "02 red": {
+     "enrolment": 9,
+     "later": 26
+    }
+   },
+   "later_shots": 66,
+   "mean_absolute_score_difference": 13.24417351780923,
+   "mean_score_difference": -7.063673945044664,
+   "max_absolute_score_difference": 33.666462987679516,
+   "spearman": 0.7963886859409248,
+   "arm_fault": {
+    "auc": 0.5775588757396449,
+    "auc_1280": 0.5827481700635547,
+    "difference": -0.005189294323909799,
+    "ci": [
+     -0.03250465948937094,
+     0.022218317992548763
+    ]
+   }
+  },
+  "640": {
+   "imgsz": 640,
+   "usable": 95,
+   "usable_with_1280": 95,
+   "groups": {
+    "01 navy": {
+     "enrolment": 8,
+     "later": 22
+    },
+    "01 red": {
+     "enrolment": 9,
+     "later": 15
+    },
+    "02 red": {
+     "enrolment": 8,
+     "later": 25
+    }
+   },
+   "later_shots": 62,
+   "mean_absolute_score_difference": 16.03722152280148,
+   "mean_score_difference": -0.6190691002699553,
+   "max_absolute_score_difference": 33.656846082972685,
+   "spearman": 0.6434741003752109,
+   "arm_fault": {
+    "auc": 0.5464941383532292,
+    "auc_1280": 0.5812486378940924,
+    "difference": -0.03475449954086318,
+    "ci": [
+     -0.05792181894704618,
+     -0.0164522750229568
+    ]
+   }
+  }
+ },
+ "stored_1280_arm_fault_auc_all_usable": 0.5827481700635547
+}

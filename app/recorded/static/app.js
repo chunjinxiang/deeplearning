@@ -101,8 +101,10 @@ function choose(index, jump=true) {
   $('outcome').dataset.outcome=shooting.outcome;
   text('decision',`Saved decision at ${playback.decision_seconds.toFixed(2)}s. No calibrated probability is available.`);
   text('shooter',shooter.player ? `${shooter.player} shirt` : (shooter.status==='not_processed'?'Not processed':'Identity unavailable'));
-  const identityLabel = {user_confirmed:'Confirmed by you',annotation_assisted:'Annotation-assisted match',assistant_visual_review:'Assistant visual review of saved footage'};
+  const identityLabel = {user_confirmed:'Confirmed by you',annotation_assisted:'Annotation-assisted match',assistant_visual_review:'Assistant visual review of saved footage',
+    selected_person_pose_only:'Pose-only estimate: no ball-to-hand evidence; the selected shooter was the only person in view'};
   text('identity',shooter.player ? `${identityLabel[shooter.identity_basis] || 'Estimated identity'}. ${shooter.release_frame==null?'Release unavailable.':`Release frame ${shooter.release_frame}.`}${shooter.track_id==null?' Court track not reliably linked.':''}` : (shooter.status==='not_processed'?'Shooter association has not been processed for this attempt.':'A reviewed player identity or reliable release association is unavailable.'));
+  text('pose-scorer-tag',`${(pose.scorer_label || (pose.model||'').replace(/^Frozen /,'') || 'V1 upper - deep, default')} · provisional reference`);
   text('score',pose.consistency_score == null ? (pose.status==='not_processed'?'Not processed':'Score unavailable') : `${pose.consistency_score.toFixed(1)} / 100`);
   text('feedback',pose.feedback || 'No pose feedback available.');
   text('pose-phases',Object.entries(pose.phases || {}).map(([name,value])=>`${name}: ${value.toFixed(1)} / 100`).join(' · '));

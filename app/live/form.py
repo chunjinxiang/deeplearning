@@ -50,20 +50,63 @@ class ReferenceStore:
         return info
 
 
+# The frozen form scorers a user can choose (pose_03 section 4: V1 upper is the default; V1 upper + A is the Deep option; A is the classical
+# scorer). Each uses its own frozen fit and its own frozen 0-100 mapping; the pose model (stock Accurate at 1280 px) and the reference windows
+# are the same for all three, so one profile works with every scorer. B2 stays for identity only.
+SCORERS={'v1-upper':'V1 upper - deep, default','deep':'V1 upper + A - fusion','upper':'A - classical upper body'}
+DEFAULT_SCORER='v1-upper'
+SCORER_FILES={'v1-upper':('outputs/pose/models/frozen/v1-upper.pkl','data/pose/score_calibration_v1-upper.json'),
+              'deep':('outputs/pose/models/frozen/v1-upper-plus-a.pkl','data/pose/score_calibration_fusion.json'),
+              'upper':('outputs/pose/models/upper_final_a.pkl','data/pose/score_calibration_upper.json')}
+
+
+def form_assets():
+    return json.loads((ROOT/'app/live/form_assets.json').read_text())
+
+
+def required_assets(scorer):
+    """{file: sha256} a scorer needs: the shared assets (identity, legs, freeze record) plus its own fit and mapping."""
+    assets=form_assets();own=set(SCORER_FILES[scorer]);others={f for files in SCORER_FILES.values() for f in files}-own
+    return {name:expected for name,expected in assets.items() if name not in others}
+
+
+def asset_problem(scorer):
+    """None if every file the scorer needs is present and unchanged, otherwise a plain message."""
+    for name,expected in required_assets(scorer).items():
+        if not (ROOT/name).is_file():
+            return (f'Missing frozen form asset: {name}. Extract the matching model assets into the project root.' if scorer==DEFAULT_SCORER else
+                    f'{SCORERS[scorer]} is unavailable on this machine: missing {name}. {SCORERS[DEFAULT_SCORER]} still works.')
+        if sha(ROOT/name)!=expected:
+            return f'Changed frozen form asset: {name}. Check for a mixed asset version or JSON line-ending conversion; restore the exact frozen file. Do not edit its checksum.'
+    return None
+
+
+def scorer_status():
+    """[{id, label, available, message}] for the scorer selects in live and upload mode."""
+    out=[]
+    for key,label in SCORERS.items():
+        problem=asset_problem(key)
+        out.append(dict(id=key,label=label,available=problem is None,message=problem or ''))
+    return out
+
+
 class FrozenFormRuntime:
-    def __init__(self,device='cpu'):
+    def __init__(self,device='cpu',scorer=DEFAULT_SCORER):
+        if scorer not in SCORERS:raise ValueError('Choose a form scorer: '+', '.join(SCORERS.values())+'.')
+        self.scorer,self.scorer_label=scorer,SCORERS[scorer]
         # Explicit existing files: never call any fit/rebuild/download fallback.
-        for name,expected in json.loads((ROOT/'app/live/form_assets.json').read_text()).items():
-            if not (ROOT/name).is_file():
-                raise ValueError(f'Missing frozen form asset: {name}. Extract the matching model assets into the project root.')
-            if sha(ROOT/name)!=expected:
-                raise ValueError(f'Changed frozen form asset: {name}. Check for a mixed asset version or JSON line-ending conversion; restore the exact frozen file. Do not edit its checksum.')
+        problem=asset_problem(scorer)
+        if problem:raise ValueError(problem)
         from app.pose.engine import frozen_scorer
         from courtvision.pose import live,deploy
         import pickle
         self.live=live
-        self.model,self.calibration=frozen_scorer('v1-upper',device=device)
-        if self.model is None:raise ValueError('Frozen V1 upper scorer is unavailable.')
+        if scorer=='upper':
+            # The pose app's own A logic (app.pose.engine.Engine.build_scorer); its file was checked above, so it is never rebuilt.
+            self.model,self.calibration=live.final_part('a'),live.load_score_calibration(live.UPPER_CALIBRATION_JSON)
+        else:
+            self.model,self.calibration=frozen_scorer(scorer,device=device)
+        if self.model is None or self.calibration is None:raise ValueError(f'Frozen {self.scorer_label} scorer is unavailable.')
         with deploy.tensors_on(device):
             with (ROOT/'outputs/pose/models/b2_final.pkl').open('rb') as f:self.identity=pickle.load(f)
             with (ROOT/'outputs/pose/models/upper_final_lower.pkl').open('rb') as f:self.legs=pickle.load(f)
@@ -77,16 +120,31 @@ class FrozenFormRuntime:
         return scorer
 
 
-def sequence_for_event(history,event,positions,hand):
+POSE_ONLY_LABEL='pose-only estimate'
+POSE_ONLY_RULE=('Optional, off by default. When the ball-to-hand chain fails, a shot is scored only if exactly one plausible person is in '
+                'frame for the whole -1.0/+0.3 s window around release, that person is the selected shooter, and their pose shows a release '
+                '(live_assoc.pose_release_in_window, real frame rate) inside the shot window. Scored only; never an enrolment reference.')
+
+
+def one_person_in_view(history,segment,at):
+    """True if every frame from 1.0 s before to 0.3 s after ``at`` has the selected shooter ``segment`` with a pose and exactly one person
+    in view (``people``, counted by the pose preview). Frames recorded without a count never pass."""
+    span=[r for r in history if at-1-1e-6<=r['time']<=at+.3+1e-6]
+    return bool(span) and all(r['selection']==segment and r['raw'] is not None and r.get('people')==1 for r in span)
+
+
+def sequence_for_event(history,event,positions,hand,fallback=False):
     """Release estimate + same-selection coverage + tracked ball near the shooting wrist.
 
-    These association checks do not classify the outcome or move the release to fit a label.
+    These association checks do not classify the outcome or move the release to fit a label. With ``fallback`` (the optional one-person
+    switch, off by default), a shot whose ball-to-hand chain failed is matched as a "pose-only estimate" when ``one_person_in_view`` holds
+    for the one selection that showed a release (POSE_ONLY_RULE); without it, nothing below changes.
     """
     from courtvision.pose import live,live_assoc
     start,end=event['start_seconds'],event['end_seconds']
     rows=[r for r in history if start-2<=r['time']<=end+.4]
     segments=sorted({r['selection'] for r in rows if r['selection'] is not None})
-    matches=[];reasons=[];evidence_by_segment={}
+    matches=[];reasons=[];evidence_by_segment={};chain_failed=[]
     for segment in segments:
         group=[r for r in rows if r['selection']==segment and r['raw'] is not None]
         if len(group)<5:continue
@@ -98,7 +156,7 @@ def sequence_for_event(history,event,positions,hand):
         if any('boxes' in row for row in group):
             from .matching import release_chain
             evidence=release_chain(group,positions,at,hand)
-            if not evidence['ok']:reasons.append(evidence['reason']);continue
+            if not evidence['ok']:reasons.append(evidence['reason']);chain_failed.append((segment,at,group,evidence['reason']));continue
             contacts=evidence['contact_ticks'];evidence_by_segment[segment]=evidence
             matches.append((segment,at,group,contacts))
         else:
@@ -112,14 +170,23 @@ def sequence_for_event(history,event,positions,hand):
                 if not nearby:continue
                 _,x,y,t=min(nearby)
                 if np.linalg.norm(p[wrist,:2]-[x,y])<=.8*torso:contacts.append(int(t))
-            if len(set(contacts))<2:reasons.append('Tracked ball was not observed near the selected shooting hand.');continue
+            if len(set(contacts))<2:
+                reasons.append('Tracked ball was not observed near the selected shooting hand.')
+                chain_failed.append((segment,at,group,'Tracked ball was not observed near the selected shooting hand.'));continue
             matches.append((segment,at,group,sorted(set(contacts))))
+    pose_only=None
+    if fallback and not matches and len(chain_failed)==1 and one_person_in_view(history,chain_failed[0][0],chain_failed[0][1]):
+        segment,at,group,why=chain_failed[0]
+        matches=[(segment,at,group,[])];pose_only=why
     if len(matches)!=1:
         return dict(status='unmatched',reason=('More than one selection matches this shot.' if len(matches)>1 else
                     reasons[0] if reasons else 'No selected person with usable release evidence.'),window=None)
     segment,at,group,contacts=matches[0]
     info=dict(status='associated_estimate',selection_id=segment,release_seconds=at,contact_ticks=contacts,
               reason='Selected-person release estimate supported by tracked ball near the shooting hand.',window=None)
+    if pose_only is not None:
+        info.update(pose_only=True,match_basis='pose_only',label=POSE_ONLY_LABEL,
+                    reason=f'Pose-only estimate: the ball-to-hand chain failed ({pose_only}); only the selected shooter was in view.')
     if segment in evidence_by_segment:
         info.update({k:v for k,v in evidence_by_segment[segment].items() if k!='ok'})
     # Keep the exact selection across the full training window. No filling across lost tracks/pauses.
@@ -153,8 +220,11 @@ def explain(result):
 
 
 class LiveFormFeedback:
-    def __init__(self,enabled=False,name='Selected player',hand='right',runtime=None,profile=None,references=None,error=None,session_id=None,environment_warning=None):
+    def __init__(self,enabled=False,name='Selected player',hand='right',runtime=None,profile=None,references=None,error=None,session_id=None,environment_warning=None,scorer=None,
+                 pose_only_fallback=False):
         self.enabled=enabled;self.name=name;self.hand=hand;self.runtime=runtime;self.profile=profile;self.error=error
+        self.pose_only_fallback=bool(pose_only_fallback)     # optional one-person fallback, off by default
+        self.scorer_key=getattr(runtime,'scorer',None) or scorer or DEFAULT_SCORER;self.scorer_label=SCORERS.get(self.scorer_key,self.scorer_key)
         self.saved_profile=None
         self.environment_warning=environment_warning
         self.session_id=session_id;self.history=deque();self.cache={};self.windows={};self.current=[]
@@ -163,6 +233,7 @@ class LiveFormFeedback:
         if not self.enabled:return
         self.history.append(dict(time=float(seconds),selection=pose.selection_id if pose.selected is not None and pose.raw_keypoints is not None else None,
                                  raw=pose.raw_keypoints,boxes=list(boxes or []),box=pose.selected))
+        if self.pose_only_fallback:self.history[-1]['people']=getattr(pose,'person_count',None)
         while self.history and self.history[0]['time']<seconds-30:self.history.popleft()
     def snapshot(self,events,raw_events=(),closed=False):
         if not self.enabled:return dict(enabled=False,events=[],status='Live form feedback is off.')
@@ -170,10 +241,10 @@ class LiveFormFeedback:
         for event in events:
             key=(event['id'],event['start_seconds'],event['end_seconds'])
             if key not in self.cache:
-                result=sequence_for_event(self.history,event,raw_by_id.get(event['id'],{}).get('positions',[]),self.hand)
+                result=sequence_for_event(self.history,event,raw_by_id.get(event['id'],{}).get('positions',[]),self.hand,fallback=self.pose_only_fallback)
                 window=result.pop('window');result.update(event_id=event['id'],start_seconds=event['start_seconds'],
                     shooter=self.name if result['status']=='associated_estimate' else None,profile_id=self.profile['id'] if self.profile else None,
-                    eligible_reference=window is not None and self.profile is None and self.runtime is not None,card=None)
+                    eligible_reference=window is not None and self.profile is None and self.runtime is not None and not result.get('pose_only'),card=None)
                 if window is not None:
                     self.windows[key]=window
                     if self.scorer is not None:
@@ -181,13 +252,16 @@ class LiveFormFeedback:
                             card=self.scorer.score(window);card.pop('map',None)
                             # Refuse non-finite numbers before returning browser JSON.
                             card=json.loads(json.dumps(card,allow_nan=False));result['card']=card
+                            result.update(scorer=self.scorer_key,scorer_label=self.scorer_label)
                         except Exception as exc:result['pose_reason']='Frozen form scoring unavailable: '+str(exc)
+                    elif result.get('pose_only'):result['pose_reason']=self.error or 'Pose-only estimate: scored against a saved profile only; never used as a reference shot.'
                     else:result['pose_reason']=self.error or 'Usable reference candidate. After Stop, review and select this shot to build your profile; it is not scored against itself.'
                 explain(result)
                 self.cache[key]=result
             active.append(self.cache[key])
         self.current=active
-        return dict(enabled=True,model='Frozen V1 upper + existing phase/joint feedback',profile=self.profile,
+        return dict(enabled=True,model=f'Frozen {self.scorer_label} + existing phase/joint feedback',profile=self.profile,
+                    scorer=self.scorer_key,scorer_label=self.scorer_label,**({'pose_only_fallback':True,'pose_only_rule':POSE_ONLY_RULE} if self.pose_only_fallback else {}),
                     name=self.name,hand=self.hand,events=active,closed=closed,
                     min_references=MIN_REFERENCES,max_references=MAX_REFERENCES,
                     usable_references=sum(bool(row['eligible_reference']) for row in active),

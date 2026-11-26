@@ -141,6 +141,49 @@ class Sampler(unittest.TestCase):
         self.assertEqual(generality_train.ReplaySampler(list(range(600)), list(range(600, 650))).count, 50)
 
 
+class M3Recipe(unittest.TestCase):
+    """Task 12c: M2's recipe with 60% COCO and half the learning rate, nothing else."""
+
+    def test_m3_epoch_counts_on_the_real_lists(self):
+        sampler = generality_train.ReplaySampler(range(20428), range(20428, 20428 + 55599), share=generality_train.M3_SHARE)
+        self.assertEqual(sampler.count, 30642)
+        order = list(sampler)
+        self.assertEqual(len(order), len(set(order)))
+        self.assertAlmostEqual(sum(index >= 20428 for index in order) / len(order), 0.6, places=3)
+
+    def test_m2_keeps_its_share_and_trainer(self):
+        self.assertIs(generality_train.trainer_for("m2"), generality_train.ReplayTrainer)
+        self.assertIs(generality_train.trainer_for("l2"), generality_train.ReplayTrainer)
+        self.assertEqual(generality_train.ReplayTrainer.share, 0.4)
+        self.assertFalse(generality_train.ReplayTrainer.resume_draws)
+        self.assertEqual(generality_train.trainer_for("m3").share, 0.6)
+
+    def test_m3_differs_from_m2_only_in_the_optimizer_settings(self):
+        m2, m3 = generality_train.train_args("m2"), generality_train.train_args("m3")
+        self.assertEqual({k: v for k, v in m3.items() if m2.get(k) != v}, {"optimizer": "MuSGD", "lr0": 0.005, "warmup_bias_lr": 0.0, "name": "generality-m3-960"})
+        self.assertNotIn("momentum", m3)
+        self.assertEqual((m3["imgsz"], m3["epochs"], m3["batch"], m3["patience"], m3["seed"]), (960, 50, 12, 15, 0))
+        self.assertEqual(generality_train.MODELS["m3"], generality_train.MODELS["m2"])
+
+    def test_m2_args_are_task_12b_s(self):
+        self.assertNotIn("optimizer", generality_train.train_args("m2"))
+        self.assertNotIn("lr0", generality_train.train_args("m2"))
+
+    def test_resumed_draws_match_an_uninterrupted_run(self):
+        # Uninterrupted: draw = epoch before mosaic closes (epoch 40 of 50), epoch + 1 after (a prefetched draw is discarded at the reset).
+        self.assertEqual(generality_train.draw_key(7, 50, 10), 7)
+        self.assertEqual(generality_train.draw_key(39, 50, 10), 39)
+        self.assertEqual(generality_train.draw_key(40, 50, 10), 41)
+        self.assertEqual(generality_train.draw_key(49, 50, 10), 50)
+
+    def test_the_same_draw_number_gives_the_same_images(self):
+        a = generality_train.ReplaySampler(range(100), range(100, 1000), share=0.6)
+        b = generality_train.ReplaySampler(range(100), range(100, 1000), share=0.6)
+        list(a), list(a)
+        b.epoch = 2
+        self.assertEqual(list(a), list(b))
+
+
 def paired(difference, low, high):
     return {"difference": difference, "ci_blocks": [low, high]}
 
