@@ -1,4 +1,5 @@
-/* Reference profiles contain pose windows. Existing model weights never change. */
+/* Live form feedback panel: reference-profile enrolment, the per-shot history table and the latest posture cue.
+   Reference profiles contain pose windows. Existing model weights never change. */
 (function(root){
   if(typeof document==='undefined')return;
   const el=id=>document.getElementById('live-form-'+id);
@@ -59,7 +60,23 @@
       else td.textContent=row.eligible_reference?'Review after Stop':'—';
       tr.append(td);el('rows').append(tr);
     }
+    renderLatest(value);
     controls();
+  }
+  function renderLatest(value){
+    // Prominent card for the most recent posture cue; the table above keeps the full history.
+    const latest=el('latest'),cues=root.CourtVisionFormCues;if(!latest||!cues)return;
+    const rows=value?.events||[],scored=[...rows].reverse().find(row=>row.card);
+    if(!value?.enabled){cues.renderCueCard(latest,{empty:'Posture feedback is off. Before Start, tick “Match shots and enable pose feedback”, choose a saved reference profile (or enrol 10 shots), then select the shooter.'});return;}
+    if(scored){
+      const index=rows.indexOf(scored)+1;
+      cues.renderCueCard(latest,{title:`Shot ${index} · consistency ${Number(scored.card.score).toFixed(0)}/100`,
+        sentence:scored.card.sentence,phases:scored.card.phases,top:scored.card.top});return;
+    }
+    const recent=rows.at(-1),usable=value.usable_references??rows.filter(row=>row.eligible_reference).length;
+    cues.renderCueCard(latest,{empty:recent?`Shot ${rows.length}: no posture feedback yet. ${recent.hint||recent.pose_reason||recent.reason||''}`.trim():
+      value.profile?'Waiting for the first matched shot from the selected shooter…':
+      `Recording reference shots: ${usable} of ${value.min_references||10} usable so far. Cues start once a reviewed profile is saved and used.`});
   }
   el('profile').onchange=controls;
   el('save').onclick=async()=>{
@@ -80,5 +97,5 @@
     busy(value){active=value;controls();},
     reset(data){token=data.token;saved=false;el('save-status').textContent='';update(data.feedback);},update
   };
-  profiles().catch(error=>{el('save-status').textContent=error.message;});scorers().catch(()=>{});controls();
+  profiles().catch(error=>{el('save-status').textContent=error.message;});scorers().catch(()=>{});controls();renderLatest(null);
 })(globalThis);

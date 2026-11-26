@@ -110,6 +110,7 @@ function choose(index, jump=true) {
   text('pose-phases',Object.entries(pose.phases || {}).map(([name,value])=>`${name}: ${value.toFixed(1)} / 100`).join(' · '));
   const joint=pose.largest_joint_difference;
   text('pose-joint',joint?`Largest joint difference: ${joint.name} ${joint.direction}, during ${joint.phase}.`:'');
+  renderPostureCue(pose);
   text('pose-reason',pose.reason?.includes('runner-up') ? 'The original pose extraction could not reliably separate the two players. Confirming identity does not repair that extraction.' : (pose.reason || 'Provisional pose reference; review with the recorded action.'));
   const available = court.xy != null;
   const reviewedPosition = court.position_basis==='reviewed_pre_release_estimate';
@@ -130,6 +131,41 @@ function choose(index, jump=true) {
   updateMap();
 }
 $('play').onclick = () => {followPlayback=false;seek(selected.playback.start_seconds,true);};
+// ---- Posture feedback presentation (display only; the cue text comes from the saved pose record).
+function reviewSlowly() {
+  $('pose-speed').value='0.25';$('pose-speed').dispatchEvent(new Event('change'));
+  followPlayback=false;seek(selected.playback.start_seconds,true);
+}
+function renderPostureCue(pose) {
+  const cues=window.CourtVisionFormCues;if(!cues)return;
+  const empty=pose.status==='not_processed'?'Pose feedback has not been processed for this shot.':
+    'No posture cue for this shot: the shooter’s pose could not be scored reliably. The shooting result is unaffected.';
+  const cue=cues.renderCueCard($('form-cue-card'),{sentence:pose.feedback,phases:pose.phases,top:pose.largest_joint_difference,
+    empty,onReview:data?.media_available?reviewSlowly:null});
+  text('shot-form-cue',cue?cues.plainCue(cue):(pose.feedback || 'No posture cue for this shot.'));
+}
+function renderFormTrends() {
+  const cues=window.CourtVisionFormCues,list=$('form-trends-list');if(!cues||!list)return;
+  const items=data.records.map((row,index)=>({index,sentence:row.pose?.feedback})).filter(item=>item.sentence);
+  const groups=cues.summariseCues(items);list.replaceChildren();
+  text('form-trends-count',`${items.length} of ${data.records.length} shots with a cue`);
+  if(!groups.length){const p=document.createElement('p');p.className='small';p.textContent='No posture cues are available for this session.';list.append(p);return;}
+  const top=groups[0].count;
+  for(const group of groups.slice(0,6)){
+    const row=document.createElement('div');row.className='trend-row';
+    const head=document.createElement('div');head.className='trend-head';
+    const name=document.createElement('b');name.textContent=`${group.joint[0].toUpperCase()}${group.joint.slice(1)} ${group.direction}`;
+    const phases=document.createElement('span');phases.className='small';
+    phases.textContent=Object.entries(group.phases).sort((a,b)=>b[1]-a[1]).map(([phase,count])=>`${phase} ×${count}`).join(' · ');
+    head.append(name,phases);
+    const bar=document.createElement('div');bar.className='trend-bar';bar.style.setProperty('--fill',`${100*group.count/top}%`);
+    const count=document.createElement('span');count.className='trend-count';count.textContent=`${group.count} shot${group.count===1?'':'s'}`;bar.append(count);
+    const shots=document.createElement('div');shots.className='trend-shots';
+    for(const index of group.shots){const b=document.createElement('button');b.type='button';b.textContent=String(index+1);
+      b.setAttribute('aria-label',`Review shot ${index+1}`);b.onclick=()=>choose(index);shots.append(b);}
+    row.append(head,bar,shots);list.append(row);
+  }
+}
 $('release').onclick = () => {followPlayback=false;video.pause();seek(selected.playback.release_seconds);};
 $('play-all').onclick = () => {followPlayback=true;$('stop').checked=false;choose(0,false);seek(0,true);};
 function updateMap() {
@@ -270,6 +306,7 @@ async function start(){
   text('snapshot',`Saved combined results: ${data.snapshot_name} · ${data.snapshot_sha256}. Coverage counts above are not accuracy.`);
   if(data.media_available){video.src=data.media_url || '/media/review.mp4';$('play').disabled=!data.records.length;$('play-all').disabled=!data.records.length;}
   else{text('media-message','Playback copy missing. Run python -m app.recorded.prepare_media, then restart the app. Saved results remain viewable.');$('media-message').hidden=false;}
+  renderFormTrends();
   choose(0);updateMap();
   if(!data.records.length){text('shot-title','No attempts detected');text('selection-label','No attempt selected');renderShots();}
   if(run){

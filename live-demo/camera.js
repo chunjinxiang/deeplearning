@@ -4,6 +4,7 @@ const el = id => document.getElementById((settings.idPrefix || "") + id);
 const video = el("feed"), screen = el("screen"), ctx = screen.getContext("2d");
 const snapshot = document.createElement("canvas");
 let frameSource = null;
+let lastFrameTime = null; // stream time of the frame behind the latest result; display-only (latency panel)
 let run = 0, stream = null, transport = null, stopping = null, active = false, selectionPaused = false, sampleSource = false, pausedMs = 0, pauseStarted = null;
 const colors = {ball:"#ffbf47",hoop:"#99f77a",player:"#7dd1ff"};
 function busy(value) {
@@ -83,11 +84,11 @@ function showResults(data) {
   el("counts").textContent=`Made ${data.counts.made} · Missed ${data.counts.missed} · Unknown ${data.counts.unknown}`;
   el("pending").textContent = `${data.pending} pending proposals${data.room_recovery ? ` · Room recovery: ${data.rejected_proposals} unsupported proposals rejected` : ""} · ${data.closed ? 'Final results' : 'Live results; duplicate entries may be reconciled'}`;
   CourtVisionSession.renderShotList(el("shots"), data, document);
-  settings.onResults?.(data);
+  settings.onResults?.(data, {frameTime: lastFrameTime});
 }
 async function start(sample) {
   if (active || stopping || transport) return;
-  const id=++run; selectionPaused=false;sampleSource=sample;pausedMs=0;pauseStarted=null;
+  const id=++run; selectionPaused=false;sampleSource=sample;pausedMs=0;pauseStarted=null;lastFrameTime=null;
   try {
     // Read intent at the click, before busy callbacks or async camera opening.
     // Checking only a field assembled by an older page cannot detect its omission.
@@ -168,7 +169,7 @@ async function start(sample) {
         throw err;
       } finally {clearTimeout(slow);}
       if(id!==run)return;
-      draw(data);processed++;
+      lastFrameTime=time;draw(data);processed++;
       el("speed").textContent=`${device.toUpperCase()} · ${(processed*1000/(Math.max(1,performance.now()-startTime-pausedMs))).toFixed(1)} processed fps · Orange: original track · Cyan: recovery track`;
     }
     if(id===run) await stop("Sample finished.");

@@ -2,7 +2,7 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark"><title>CourtVision · Shooting analysis</title>
-<link rel="stylesheet" href="/static/style.css?v=room-settings-v1"></head>
+<link rel="stylesheet" href="/static/style.css?v=posture-cues-v1"></head>
 <body data-page="shooting">
 <header class="topbar">
 <a class="brand" href="#shooting" aria-label="CourtVision shooting dashboard"><span class="brand-icon" aria-hidden="true">CV</span>Court<span>Vision</span></a>
@@ -52,9 +52,10 @@
 </section>
 <aside class="panel insight-panel" data-pages="shooting pose">
 <div data-pages="shooting"><p class="eyebrow">SELECTED SHOT / SAVED PREDICTION</p><h2 id="outcome" class="outcome">—</h2><p id="decision" class="small"></p><hr>
-<label class="eyebrow model-label" for="model-select">SHOOTING MODEL</label><select id="model-select" disabled aria-describedby="model-note"><option>Combined GRU</option></select><p id="model-note" class="small">One verified model is connected to this recording. Switching becomes available when compatible results are added.</p><span class="tag">Learned outcome classifier</span></div>
+<label class="eyebrow model-label" for="model-select">SHOOTING MODEL</label><select id="model-select" disabled aria-describedby="model-note"><option>Combined GRU</option></select><p id="model-note" class="small">One verified model is connected to this recording. Switching becomes available when compatible results are added.</p><span class="tag">Learned outcome classifier</span><hr><p class="eyebrow">POSTURE CUE</p><p id="shot-form-cue" class="small">—</p><a class="review-link" href="#pose">See posture feedback →</a></div>
 <div data-pages="pose"><p class="eyebrow">POSE CONSULTANT / SAVED FEEDBACK</p><span class="tag" id="pose-scorer-tag">V1 upper - deep, default · provisional reference</span><p class="eyebrow pose-score-label">FORM CONSISTENCY</p><h2 id="score" class="pose-score">—</h2><p id="feedback"></p><p id="pose-reason" class="small"></p><p class="notice">Similarity to provisional reference shots. This is not a form-correctness score or a probability of scoring.</p></div>
 <div data-pages="pose"><p id="pose-phases" class="small"></p><p id="pose-joint" class="small"></p></div>
+<section id="form-cue-card" class="cue-card" data-pages="pose" aria-live="polite" aria-label="Posture feedback for the selected shot"></section>
 <hr><p class="eyebrow">SHOOTER AT RELEASE</p><h3 id="shooter">—</h3><p id="identity" class="small"></p>
 </aside>
 </div>
@@ -83,6 +84,7 @@
 <div data-pages="court" class="region-section"><p class="eyebrow">PREDICTIONS BY LOCATION</p><h2>Region breakdown</h2><p class="small">Current filters apply. Select a region to narrow the map and shot library. Left / right follow the diagram, with the basket at the top.</p><div class="region-table-wrap"><table class="region-table"><caption class="small">Shooting % = predicted makes ÷ resolved attempts. Pending / unknown are excluded.</caption><thead><tr><th scope="col">Region</th><th scope="col">Attempts</th><th scope="col">Made</th><th scope="col">Missed</th><th scope="col">Pending / unknown</th><th scope="col">Shooting %</th></tr></thead><tbody id="court-regions"></tbody></table></div><p class="notice">Paint-relative regions are estimates. The surrounding half-court is illustrative: no measured distance or two/three-point classification is inferred. Unmapped attempts have no heatmap contribution.</p></div>
 </section>
 </div>
+<section id="form-trends" class="panel form-trends-panel" data-pages="pose" aria-label="Recurring posture cues in this session"><div class="panel-heading"><div><p class="eyebrow">ACROSS THIS SESSION</p><h2>Recurring posture cues</h2></div><span id="form-trends-count" class="tag"></span></div><p class="small">How often each joint differed from the player’s reference shots, and in which phase. Select a shot number to review it. Cues compare with the player’s own references; they are not a correctness grade.</p><div id="form-trends-list" class="trend-list"></div></section>
 <details class="panel provenance"><summary>About these results <span class="small">Coverage, source &amp; limitations</span></summary><p id="coverage-note"></p><ul id="limitations"></ul><p id="source" class="small"></p><p id="snapshot" class="small"></p></details>
 </div>
 <section id="live-workspace" hidden aria-label="Live shooting dashboard">
@@ -145,8 +147,10 @@
 <p class="small">Stop before changing models. Starting a new session clears its history and statistics.</p>
 <hr>
 <p class="eyebrow">LATEST ATTEMPT</p><h2 id="live-result">Waiting for first attempt</h2><p id="live-counts" class="small">Made 0 · Missed 0 · Unknown 0</p>
+<div id="live-latency" class="latency-box" data-state="idle" aria-live="polite"><p class="eyebrow">RESULT TIMING</p><p id="live-latency-state" class="latency-state">No attempt in progress.</p><div class="latency-meter" aria-hidden="true"><i id="live-latency-bar"></i></div><p id="live-latency-stats" class="small">Each result’s delay is measured on this page and listed in Shot results.</p><details class="latency-explainer"><summary>Why made / missed takes a few seconds</summary><ul class="small"><li>The model needs the ball’s path through the rim <b>and 1.25 s after it</b>, so a rebound can be told apart from a make.</li><li>A detected shot is held for <b>3 s after it starts</b> before it is scored.</li><li>Shots rescued by the second (recovery) tracker wait <b>another 3 s</b>, so the primary track can finish first.</li><li>The laptop processes fewer frames than the camera sends. A lower processed fps (shown under the video) adds delay and leaves fewer ball positions.</li><li>A shot that ends when you press Stop is closed immediately and may stay <i>unknown</i>.</li></ul></details></div>
+<hr><section id="live-form-latest" class="cue-card" aria-live="polite" aria-label="Latest posture feedback"></section>
 <hr><p class="eyebrow">WHAT THIS SESSION SHOWS</p><p class="small">YOLO11 ball, hoop and player detections; orange original track and cyan recovery track; learned made/missed outcomes.</p>
-<p class="notice">Optional live pose feedback appears below for matched shots. The Pose consultant and Court map pages still review saved footage.</p>
+<p class="notice">Full posture feedback history is listed under Pose feedback below. The Pose consultant and Court map pages review saved footage.</p>
 </aside></div>
 <section id="live-court-panel" class="panel live-history-panel" aria-label="Live court mapping" hidden>
 <p class="eyebrow">OPTIONAL COURT ANALYSIS</p><h2>Live shot locations</h2><p id="live-court-status" class="notice" role="status">Court mapping off — room demo ready.</p>
@@ -162,8 +166,8 @@
 <p class="small">Green: predicted made · Red: predicted missed · Orange: unknown. Locations are ground-contact estimates relative to the paint. The surrounding half-court is illustrative, not measured distance or two/three-point classification. Unmapped attempts remain in shooting totals.</p></section>
 <section class="panel live-history-panel" aria-label="Live shot results">
 <div class="panel-heading"><div><p class="eyebrow">THIS SESSION</p><h2>Shot results</h2></div><span class="tag">Updates with each accepted attempt</span></div>
-<p id="live-empty-history" class="small">No attempts detected yet.</p><div class="live-table-wrap"><table class="region-table"><thead><tr><th>Shot</th><th>Time</th><th>Prediction</th><th>Evidence</th><th>Tracking</th></tr></thead><tbody id="live-shots"></tbody></table></div>
-<p class="small">Recovery can add about 3 seconds of delay. Duplicate proposals are reconciled automatically. Stop closes pending attempts; missing endings remain unknown. This session does not save raw video or replayable shot clips.</p>
+<p id="live-empty-history" class="small">No attempts detected yet.</p><div class="live-table-wrap"><table class="region-table"><thead><tr><th>Shot</th><th>Time</th><th>Prediction</th><th>Evidence</th><th>Tracking</th><th title="Video time from the start of the shot window to the result appearing on this page">Result delay</th></tr></thead><tbody id="live-shots"></tbody></table></div>
+<p class="small">Results appear a few seconds after each shot (see Result timing). Recovery can add about 3 seconds more. Duplicate proposals are reconciled automatically. Stop closes pending attempts; missing endings remain unknown. This session does not save raw video or replayable shot clips.</p>
 </section>
 <section class="panel live-history-panel" aria-label="Live shooter and pose feedback">
 <p class="eyebrow">SHOT → SELECTED SHOOTER → FORM</p><h2>Pose feedback</h2>
@@ -178,7 +182,7 @@
 
 <footer><span>COURTVISION <span class="accent">/</span> SHOOTING · FORM · LOCATION</span><span id="footer-context">Recorded review · predictions are not ground truth</span></footer>
 </main>
-<script src="/static/timeline.js?v=room-settings-v1" defer></script><script src="/static/court.js?v=room-settings-v1" defer></script><script src="/static/court_analytics.js?v=room-settings-v1" defer></script><script src="/static/pose.js?v=room-settings-v1" defer></script><script src="/static/app.js?v=room-settings-v1" defer></script>
-<script src="/live-assets/frame-buffer.js?v=room-settings-v1" defer></script><script src="/live-assets/session.js?v=room-settings-v1" defer></script><script src="/static/live-pose.js?v=pose-preflight-v1" defer></script><script src="/static/live-form.js?v=room-settings-v1" defer></script><script src="/static/live-court.js?v=room-settings-v1" defer></script><script src="/static/live-regions.js?v=room-settings-v1" defer></script><script src="/static/dashboard-live.js?v=pose-preflight-v1" defer></script><script src="/live-assets/camera.js?v=room-settings-v1" defer></script>
+<script src="/static/timeline.js?v=room-settings-v1" defer></script><script src="/static/court.js?v=room-settings-v1" defer></script><script src="/static/court_analytics.js?v=room-settings-v1" defer></script><script src="/static/form-cues.js?v=posture-cues-v1" defer></script><script src="/static/pose.js?v=room-settings-v1" defer></script><script src="/static/app.js?v=posture-cues-v1" defer></script>
+<script src="/live-assets/frame-buffer.js?v=room-settings-v1" defer></script><script src="/live-assets/session.js?v=room-settings-v1" defer></script><script src="/static/live-pose.js?v=pose-preflight-v1" defer></script><script src="/static/live-form.js?v=posture-cues-v1" defer></script><script src="/static/live-court.js?v=room-settings-v1" defer></script><script src="/static/live-regions.js?v=room-settings-v1" defer></script><script src="/static/dashboard-live.js?v=latency-v1" defer></script><script src="/live-assets/camera.js?v=latency-v1" defer></script>
 <script src="/static/upload.js?v=room-settings-v1" defer></script>
 </body></html>
