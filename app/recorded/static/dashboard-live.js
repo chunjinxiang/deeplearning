@@ -46,13 +46,13 @@
     }
   }
   let timing=createResultTiming();
-  const TYPICAL_WAIT=6; // seconds: 3 s shot window + up to 3 s recovery wait (courtvision/live_recovery.py)
+  const TYPICAL_WAIT=6.5; // seconds: 3.5 s shot window + up to 3 s recovery wait (courtvision/live_recovery.py)
   function renderTiming(view){
     const box=el('live-latency');if(!box)return;
     let state='idle',message='No attempt in progress.';
     if(view.closed){state='done';message='Session finished · pending attempts closed.';}
     else if(view.waiting!=null){state='waiting';message=`Shot detected · waiting for the ball’s ending… ${view.waiting.toFixed(1)} s`;}
-    else if(view.last!=null){state='done';message=`Last result appeared ${view.last.toFixed(1)} s after its shot started.`;}
+    else if(view.last!=null){state='done';message=`Last result appeared ${view.last.toFixed(1)} s after its shot window opened.`;}
     box.dataset.state=state;el('live-latency-state').textContent=message;
     el('live-latency-bar').style.width=view.waiting==null?'0%':`${Math.min(100,100*view.waiting/TYPICAL_WAIT).toFixed(0)}%`;
     el('live-latency-stats').textContent=view.count?
