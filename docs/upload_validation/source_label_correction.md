@@ -1,7 +1,7 @@
-# Upload sample evaluation correction — 17 November 2026
+# Upload sample evaluation correction â€” 17 November 2026
 
 The earlier 0/2 classification result used the wrong video's labels and is withdrawn.
-The portable sample derives from recording 02's 375–555 second segment (its first
+The portable sample derives from recording 02's 375â€“555 second segment (its first
 20 seconds), not recording 01's first 330 seconds. Matching prior labels are in
 data/practice_mlp_test_v1/shot_ground_truth_assistant_v1.csv. The first two actions
 are reviewed misses. The third is a reviewed miss in the full source, but its

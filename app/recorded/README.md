@@ -1,5 +1,14 @@
 # Recorded-video review
 
+## Posture cues (26 November 2026)
+
+- **Pose consultant:** a **Posture feedback** card for the selected shot turns the saved cue into a readable sentence, with phase / joint / change chips, a body diagram and the flagged phase. With the playback copy present, **Replay this shot at 0.25×** replays it slowly.
+- **Recurring posture cues:** a panel lists the most frequent cues across the session. In the recorded practice session, *head higher* appears in 8 shots, mostly in the set phase. Click a shot number to review it.
+- **Shooting analysis:** the selected shot also shows a one-line **Posture cue**, linking to the Pose consultant.
+
+Display only: saved scores, cues and results are unchanged. Code: `static/form-cues.js`.
+
+
 The **Recorded review** mode is a local, read-only view of the saved combined
 integration results. This mode does not run inference or retrain weights. The
 same server now offers a separate **Live camera** mode on Shooting; see

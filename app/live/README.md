@@ -1,5 +1,24 @@
 # Live shooting in the main dashboard
 
+## Posture cues and result timing (26 November 2026): front end only
+
+**Posture feedback is now shown as a cue, not just a score.** When live form feedback is on, a **Posture feedback** card beside the video shows the latest matched shot:
+- a plain sentence, e.g. *"During the release, your shooting elbow was further from your body's centre line than in your reference shots"*;
+- chips for phase, joint and change;
+- a body diagram with the flagged joint and its direction;
+- the four phase scores.
+
+If feedback is off, or the profile is still enrolling, the card says what to do. The table under **Pose feedback** keeps the full history, unchanged. The cue text comes from the frozen scorer (`courtvision/pose/live.py`); `app/recorded/static/form-cues.js` only parses and draws it.
+
+**Made / missed results arrive a few seconds after the shot, and the page now says so.**
+- The **Result timing** panel counts while a detected shot is pending, then shows the last delay and the session's median and slowest delay.
+- **Shot results** has a **Result delay** column for each shot.
+
+In the replay of this engine, a result is produced 3.5 s after the shot window opens: a median of 2.9 s after release, and 1.9 s after the ball's outcome is visible. Recovered shots wait about 3 s more. See [docs/LIVE_DEMO_LIMITATIONS.md](../../docs/LIVE_DEMO_LIMITATIONS.md).
+
+`live-demo/camera.js` now passes the processed frame's timestamp to the dashboard callback. Nothing else changed: no backend code, model, threshold, sampler or result. Tests: `tests/test_form_cues.js`, `tests/test_live_latency.js`.
+
+
 ## Pose-only fallback, optional (25 November 2026): keep it OFF
 
 **What it is:** a **Pose-only fallback (one person in view)** checkbox in the live form options and the upload settings, off by default.

@@ -177,7 +177,7 @@ research notebooks or model code were moved. Pose research still lives on
 **Latest display: cell 15** in
 `notebooks/integration/recorded_pipeline_evaluation.ipynb`. It runs alone after a
 kernel restart and shows the combined six-shot table and all-recording coverage.
-This branch's pose notebooks remain placeholders, not the teammate's full work.
+*(Historical, 14 Nov: the pose notebooks were placeholders on the integration branch then. Since the `pose/dev` merge, `notebooks/pose_0*.ipynb` on `feature/live-pose-court` are the full pose notebooks.)*
 
 `combine_results.py` joins exact source/shot IDs into one app-facing record per
 shot, with separate `shooting`, `shooter`, `pose` and `court` objects. It preserves

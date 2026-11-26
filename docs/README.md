@@ -1,0 +1,81 @@
+# CourtVision documentation index
+
+Every Markdown file in the repository, grouped by what you need it for. Files have not been moved: many paths are referenced by notebooks, bundle builders and provenance records.
+
+## Start here
+
+| Document | Read it for |
+|---|---|
+| [../README.md](../README.md) | What CourtVision is, headline results, how to run it |
+| [SYSTEM_OVERVIEW.md](SYSTEM_OVERVIEW.md) | Pipeline, the 32-step input, MotionBERT, homography, data, **code map** |
+| [MODEL_DEVELOPMENT.md](MODEL_DEVELOPMENT.md) | **Every model we compared, and how each step improved**, with numbers and test scope |
+| [LIVE_DEMO_LIMITATIONS.md](LIVE_DEMO_LIMITATIONS.md) | **Why results take ~3 s**, measured latency, and what to say about limitations |
+
+## Running the product
+
+| Document | Topic |
+|---|---|
+| [../app/README.md](../app/README.md) | Offline shooting workflow (`app/shooting`) |
+| [../app/recorded/README.md](../app/recorded/README.md) | Recorded review: Shooting, Pose consultant and Court map pages |
+| [../app/live/README.md](../app/live/README.md) | Live camera: shooter selection, posture feedback, room mode, court mode (dated change log) |
+| [../app/uploads/README.md](../app/uploads/README.md) | Upload-a-video workflow |
+| [upload_workflow_handoff.md](upload_workflow_handoff.md) | Upload workflow validation and handoff |
+| [../live-demo/README.md](../live-demo/README.md) | Standalone iPhone + Mac live page and portable bundle |
+| [mac_demo_rehearsal.md](mac_demo_rehearsal.md) | Mac rehearsal checklist (also shipped as the bundle README) |
+| [../tools/setup_demo_machine.md](../tools/setup_demo_machine.md) | Setting up a demo machine for the pose app |
+| [../app/pose/README.md](../app/pose/README.md) | Standalone pose app: models, backends, exports, model cards |
+
+## Research and design records
+
+| Document | Stream |
+|---|---|
+| [pose_plan.md](pose_plan.md) | Pose: plan, pre-registered tests, every result and decision |
+| [../integration/README.md](../integration/README.md) | Integration: recorded shooting + pose + court milestones |
+| [hoop_recovery.md](hoop_recovery.md) | Shooting: optional hoop-crop ball recovery |
+| [presentation/shooting_20261126/README.md](presentation/shooting_20261126/README.md) | Shooting: presentation evidence package (tables used in MODEL_DEVELOPMENT) |
+| [presentation/shooting_20261126/window_completion_scope.md](presentation/shooting_20261126/window_completion_scope.md) | Shooting: bounded ending-window completion |
+| [../scripts/experiments/live_rehearsal_20261124/README.md](../scripts/experiments/live_rehearsal_20261124/README.md) | Live: 24 Nov miniature-hoop rehearsal audit |
+| [../third_party/motionbert/NOTICE.md](../third_party/motionbert/NOTICE.md) | MotionBERT licence notice |
+
+The court-mapping research history (segmentation, keypoint CNNs, homography validation) lives on branch `feature/automatic-court-segmentation` (`docs/COURTVISION_EXPERIMENTS_AND_EVALUATION.md`, `docs/COURTVISION_RESEARCH_STORYLINE.md`). Its numbers are summarised in [MODEL_DEVELOPMENT.md §4](MODEL_DEVELOPMENT.md#4-court-mapping).
+
+## Evidence records (`docs/data/`, `docs/upload_validation/`)
+
+These are short, dated records of one check each: what was tested, the protocol, and the result files beside them. They are development evidence, not independent tests.
+
+**Live miniature-hoop (room mode) development, 18–24 Nov**
+- [room_settings_v1](data/room_settings_v1/README.md): room-setting delivery fix
+- [room_tracking_recovery_v2](data/room_tracking_recovery_v2/README.md): room recovery evidence
+- [room_input_profile_v1](data/room_input_profile_v1/README.md): miniature-hoop input profile
+- [room_input_recovery_v2](data/room_input_recovery_v2/README.md): room CNN recovery v2
+- [room_reflection_v3](data/room_reflection_v3/README.md): room CNN reflection averaging
+- [room_observed_window_v4](data/room_observed_window_v4/README.md): fully observed short window
+- [room_head_recovery_v1](data/room_head_recovery_v1/README.md): approach-only head recovery
+- [room_basket_windows_v1](data/room_basket_windows_v1/README.md): basket windows and rim sensitivity
+- [room_outcome_diagnosis_20261121](data/room_outcome_diagnosis_20261121/README.md): outcome diagnosis
+- Rehearsal reviews:
+  - [demo4](data/room_demo4_review_20261121/README.md)
+  - [demo5](data/room_demo5_review/README.md)
+  - [demo6](data/room_demo6_review/README.md)
+  - [demo7](data/room_demo7_review/README.md)
+  - [demo8](data/room_demo8_review/README.md)
+  - [demo9](data/room_demo9_review/README.md)
+  - [demo10 pose fix](data/demo10_pose_fix_v1/README.md)
+  - [demo11 pose review](data/demo11_pose_review_v1/README.md)
+
+**Live pose feedback**
+- [live_select_v1](data/live_select_v1/README.md): shooter-selection continuity (pass criteria fixed before the run)
+- [one_person_fallback_v1](data/one_person_fallback_v1/README.md): one-person fallback (failed; keep it off)
+
+**Upload workflow**
+- [window_completion_v1](upload_validation/window_completion_v1/README.md)
+- [long_clip_v1](upload_validation/long_clip_v1/README.md) and its [findings](upload_validation/long_clip_v1/findings.md)
+- [source_label_correction](upload_validation/source_label_correction.md)
+
+## Figures
+
+`docs/figures/` holds the figures used by the notebooks, READMEs and presentation. `figures/figures.json` and `figures/gifs/gifs.json` record each figure's data source.
+
+## History
+
+`../archive/` keeps earlier notebooks and READMEs unchanged. See [../archive/README.md](../archive/README.md). The root README before the 26 November reorganisation is [../archive/documentation/README_before_reorganisation_2026-11-26.md](../archive/documentation/README_before_reorganisation_2026-11-26.md).
