@@ -35,6 +35,7 @@ It runs on a **live iPhone camera**, an **uploaded video** or a **recorded sessi
 | [docs/MODEL_DEVELOPMENT.md](docs/MODEL_DEVELOPMENT.md) | Every model we built or compared, with numbers and test scope |
 | [docs/LIVE_DEMO_LIMITATIONS.md](docs/LIVE_DEMO_LIMITATIONS.md) | Live-demo latency (measured) and what to say on stage |
 | [docs/SYSTEM_OVERVIEW.md](docs/SYSTEM_OVERVIEW.md) | Pipeline explained, plus a code map |
+| [docs/pose_report.md](docs/pose_report.md) | Pose stream report with figures and progress charts |
 | [docs/README.md](docs/README.md) | Index of all documentation |
 
 ---
@@ -320,7 +321,7 @@ Some paths are fixed on purpose and were **not** moved in the restructure: the f
 
 Work streams and branches:
 - **Shooting:** Justin; branches `2.0`, `experiment/*`.
-- **Pose:** Jin Xiang; `pose/*` branches, plan in [docs/pose_plan.md](docs/pose_plan.md).
+- **Pose:** Jin Xiang; `pose/*` branches, plan in [docs/pose_plan.md](docs/pose_plan.md), report in [docs/pose_report.md](docs/pose_report.md).
 - **Court mapping and backend:** Xin Chian; `feature/court-mapping` → `feature/automatic-court-segmentation`.
 - **Cloud deployment:** `feature/cloud-deployment`.
 - **Integrated branch:** `feature/live-pose-court`.

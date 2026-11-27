@@ -32,6 +32,7 @@ Every Markdown file in the repository, grouped by what you need it for. Dated re
 
 | Document | Stream |
 |---|---|
+| [pose_report.md](pose_report.md) | Pose: final report with figures and progress-in-numbers charts |
 | [pose_plan.md](pose_plan.md) | Pose: plan, pre-registered tests, every result and decision |
 | [../integration/README.md](../integration/README.md) | Integration: recorded shooting + pose + court milestones |
 | [hoop_recovery.md](hoop_recovery.md) | Shooting: optional hoop-crop ball recovery |

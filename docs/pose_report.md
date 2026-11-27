@@ -466,7 +466,7 @@ Source: `tools/setup_demo_machine.md`, `data/pose/deploy_results.json` (`scoring
 - **Freeze:** on 10 Nov, `data/pose/frozen_models.json` records each scorer's fit hash, its fingerprint on SPL and its mapping's hash,
   plus the pose model's hash.
 - **Loading checks:** `courtvision.pose.frozen.load()` refuses any fit or mapping that differs from these.
-- **Environment:** `requirements-pose.lock.txt`, Python 3.13 (`.venv-pose`). Frozen scoring is pinned to the freeze's thread count.
+- **Environment:** `requirements/requirements-pose.lock.txt`, Python 3.13 (`.venv-pose`). Frozen scoring is pinned to the freeze's thread count.
 
 **How to run:**
 
