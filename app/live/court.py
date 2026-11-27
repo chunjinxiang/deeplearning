@@ -19,6 +19,29 @@ BASE_GAP,BASE_LOOKBACK,BASE_BLOCK=.2,.5,.22
 # Ankle keypoints vs the player-box bottom centre, as fractions of box height. Replaces one 0.10 distance that
 # counted the ankle's normal height above the sole as error and failed side-on shooters with planted feet.
 ANKLE_SIDEWAYS,ANKLE_ABOVE,ANKLE_BELOW=.12,.15,.03
+# The court tracker (courtvision/backend/temporal.py, pinned) suppresses a position after an abrupt foot-point change until
+# the feet come back down to that floor level. A player who then walks elsewhere never does, so it can stay suppressed for
+# many seconds. A suspicion older than this is no longer a jump; such frames may join the stable block on their own raw
+# floor position, and every other ground-contact check below still applies.
+STALE_SUSPICION=1.0
+
+
+def suppression_age(rows,index,sid,track):
+    """Seconds the same shooter's position has been continuously suppressed up to rows[index] (0 if it is not)."""
+    end=rows[index]['time'];start=end
+    for row in reversed(rows[:index+1]):
+        p=selected_player(row) if row['selection']==sid else None
+        if p is None or p['association']['id']!=track or p.get('position_estimate',{}).get('status')!='suppressed':break
+        start=row['time']
+    return end-start
+
+
+def usable_position(rows,row,p,sid,track):
+    """The frame's floor position for the stable block: the tracker's estimate, or the raw mapping under a stale suspicion."""
+    estimate=p.get('position_estimate',{})
+    if estimate.get('status')=='estimated':return estimate.get('court_xy')
+    if estimate.get('status')=='suppressed' and suppression_age(rows,rows.index(row),sid,track)>=STALE_SUSPICION:return p.get('court_xy')
+    return None
 
 
 def frame_interval(rows,at):
@@ -84,7 +107,8 @@ def locate_shot(history,association):
     for end in range(len(continuous)-1,1,-1):
         finish=continuous[end][0]['time'];block=[v for v in continuous[:end+1] if finish-window<=v[0]['time']<=finish]
         if len(block)<3 or finish-block[0][0]['time']<.17-1e-6:continue
-        if any(p.get('position_estimate',{}).get('status')!='estimated' or p.get('court_xy') is None for _,p in block):continue
+        values=[usable_position(rows,row,p,sid,track) for row,p in block]
+        if any(v is None for v in values) or any(p.get('court_xy') is None for _,p in block):continue
         heights=np.array([p['xyxy'][3]-p['xyxy'][1] for _,p in block]);foot=np.array([p['footpoint'] for _,p in block]);xy=np.array([p['court_xy'] for _,p in block])
         raw=[row.get('raw') for row,_ in block]
         if any(x is None for x in raw):continue
@@ -97,7 +121,7 @@ def locate_shot(history,association):
         height=float(np.median(heights))
         if np.linalg.norm(np.ptp(foot,axis=0))/height>.04 or np.linalg.norm(np.ptp(xy,axis=0))>.05:continue
         if np.linalg.norm(np.ptp(ankles[:,:,:2],axis=0),axis=1).max()/height>.04:continue
-        chosen,p=block[len(block)//2];value=p['position_estimate']['court_xy']
+        chosen,p=block[len(block)//2];value=values[len(block)//2]
         if value is None or not np.isfinite(value).all():continue
         return dict(status='estimated',xy=deepcopy(value),reason='Stable observed ground-contact estimate near release.',
             position_seconds=chosen['time'],release_seconds=at,selection_id=sid,track_id=track,
