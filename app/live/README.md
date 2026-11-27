@@ -2,7 +2,7 @@
 
 ## Court calibration and shot finding fixes (27 November 2026)
 
-Found with a 20-second uploaded clip (3 shots, only 1 found; court never placed). Tests: `tests/test_court_calibration.py`, `tests/test_shot_proposal_fixes.py`.
+Found with a 20-second uploaded clip (3 shots, only 1 found; court never placed). How to mark the corners for that clip, and why wrong corners put dots behind the board: [docs/COURT_CALIBRATION.md](../../docs/COURT_CALIBRATION.md). Tests: `tests/test_court_calibration.py`, `tests/test_shot_proposal_fixes.py`.
 
 - **Court calibration at cloud speed.** The live court adapter dropped its calibration whenever processed frames were over 0.2 s apart, which is every frame on the ~2 fps cloud CPU. The floor tracker checks every step itself, so only gaps over 1 s now need recalibration. Shot location keeps the 30 fps stable-block rule but scales its timing to the stream's frame spacing (10–30 fps unchanged).
 - **Preview checks only the corners.** On the upload page, *Preview paint calibration* no longer asks for the basket, shooting area, shooter or player name first. Both pages draw the calibrated key as a dashed grid through A–D before you confirm.

@@ -36,6 +36,7 @@ It runs on a **live iPhone camera**, an **uploaded video** or a **recorded sessi
 | [docs/LIVE_DEMO_LIMITATIONS.md](docs/LIVE_DEMO_LIMITATIONS.md) | Live-demo latency (measured) and what to say on stage |
 | [docs/SYSTEM_OVERVIEW.md](docs/SYSTEM_OVERVIEW.md) | Pipeline explained, plus a code map |
 | [docs/pose_report.md](docs/pose_report.md) | Pose stream report with figures and progress charts |
+| [docs/COURT_CALIBRATION.md](docs/COURT_CALIBRATION.md) | Court calibration: which lines are the key, how to check corners, what the map can place |
 | [docs/README.md](docs/README.md) | Index of all documentation |
 
 ---
@@ -184,7 +185,7 @@ Each number has its own test scope, so don't merge them into one accuracy figure
 - **Head cues dominate.** In the recorded session, 20 of 32 cues name the head (e.g. *head higher*). We haven't tested whether that is real head movement or keypoint noise.
 
 ### Court mapping
-- **Manual calibration.** Someone must click 4 visible paint corners. Learned court detection did not generalise.
+- **Manual calibration.** Someone must click 4 visible paint corners ([how to mark them](docs/COURT_CALIBRATION.md)). Learned court detection did not generalise.
 - **Unitless coordinates.** Positions are relative to the painted key: no metres and no 2-pt / 3-pt labels.
 - **Not every shot is placed.** 39 of 44 recorded shots were located (10 with manual review). Live court mode placed 0 of 3 on the sample, so it is **off for the room demo**.
 
@@ -239,6 +240,7 @@ The latest cue appears beside the video. In recorded review, the **Pose consulta
 |---|---|
 | [app/live/README.md](app/live/README.md) | Live camera, posture feedback, room / miniature-hoop mode, court mode |
 | [app/uploads/README.md](app/uploads/README.md) | Upload workflow |
+| [docs/COURT_CALIBRATION.md](docs/COURT_CALIBRATION.md) | Marking the four key corners so court-map dots land in the right place (worked example) |
 | [app/recorded/README.md](app/recorded/README.md) | Recorded review pages |
 | [docs/mac_demo_rehearsal.md](docs/mac_demo_rehearsal.md) | Mac rehearsal checklist |
 | [live-demo/README.md](live-demo/README.md) | Standalone iPhone/Mac live page |

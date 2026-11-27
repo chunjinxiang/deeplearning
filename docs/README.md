@@ -20,6 +20,7 @@ Every Markdown file in the repository, grouped by what you need it for. Dated re
 | [../app/recorded/README.md](../app/recorded/README.md) | Recorded review: Shooting, Pose consultant and Court map pages |
 | [../app/live/README.md](../app/live/README.md) | Live camera: shooter selection, posture feedback, room mode, court mode (dated change log) |
 | [../app/uploads/README.md](../app/uploads/README.md) | Upload-a-video workflow |
+| [COURT_CALIBRATION.md](COURT_CALIBRATION.md) | **Court calibration**: marking the key corners, checking them, mapped zone, troubleshooting (worked example) |
 | [upload_workflow_handoff.md](upload_workflow_handoff.md) | Upload workflow validation and handoff |
 | [../live-demo/README.md](../live-demo/README.md) | Standalone iPhone + Mac live page and portable bundle |
 | [mac_demo_rehearsal.md](mac_demo_rehearsal.md) | Mac rehearsal checklist (also shipped as the bundle README) |
