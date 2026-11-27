@@ -276,7 +276,15 @@ video.addEventListener('timeupdate',()=>{
 video.addEventListener('error',()=>{text('media-message','The browser could not play the review copy. Check the server terminal and try Edge or Chrome.');$('media-message').hidden=false;});
 async function start(){
   const run=new URLSearchParams(location.search).get('run');
-  const response=await fetch(run?`/api/upload-runs/${encodeURIComponent(run)}/results`:'/api/review'); if(!response.ok){const failure=await response.json();throw Error(failure.detail || 'Cannot load saved results. Check Terminal.');}
+  const response=await fetch(run?`/api/upload-runs/${encodeURIComponent(run)}/results`:'/api/review');
+  if(!run && response.status===503){
+    window.CourtVisionDashboardLive.recordedUnavailable();
+    return;
+  }
+  if(!response.ok){
+    const failure=await response.json();
+    throw Error(failure.detail || 'Could not load the recording. Reload to try again.');
+  }
   data=await response.json();
   $('practice-link').hidden = !data.practice_url;
   if(run) data.records.forEach(row=>{row.pose_url=`/api/upload-runs/${encodeURIComponent(run)}/pose/${encodeURIComponent(row.shot_id)}`;});
@@ -319,4 +327,9 @@ async function start(){
 }
 $('show-all').addEventListener('change',()=>updateMap());
 video.addEventListener('seeked',updateMap);
-start().catch(error=>{text('error',error.message);$('error').hidden=false;window.CourtVisionDashboardLive?.recordedUnavailable(error.message);});
+document.addEventListener('DOMContentLoaded',()=>{
+  start().catch(error=>{
+    text('error',error.message);
+    window.CourtVisionDashboardLive.recordedUnavailable();
+  });
+});

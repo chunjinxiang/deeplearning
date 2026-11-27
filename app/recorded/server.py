@@ -52,7 +52,7 @@ def create_app(review=None, media=None, live_service=None, device='auto', upload
     @api.get('/api/review')
     def results():
         if data is None:
-            raise HTTPException(503,'Recorded review assets are unavailable in this copy. Live shooting is available.')
+            raise HTTPException(503,'The built-in recording is unavailable.')
         return {**data, 'media_available': video is not None}
 
     @api.get('/api/shots/{shot_id}')

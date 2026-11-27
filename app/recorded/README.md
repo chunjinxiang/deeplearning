@@ -73,7 +73,9 @@ shooting environment; requirements are already in `requirements/requirements-int
 The first command creates a silent 720p H264 playback copy of the original
 330-second recording. The original remains untouched. Subsequent runs verify
 and reuse this copy. Files live under ignored `outputs/recorded_app_v1/`.
-Source and saved-input hashes are checked. The MP4 endpoint supports byte ranges
+On a clean checkout, the review uses the published snapshot for predictions and the verified
+replay table in `data/live_development_replay_v1/` for shot times. The loader checks
+the snapshot, replay inputs, and any installed analysis caches. Skeleton overlays use original or locally regenerated per-shot keypoints. The MP4 endpoint supports byte ranges
 for seeking. The server binds only to your own machine (`127.0.0.1`).
 
 ## What to check
@@ -289,10 +291,19 @@ without inference using:
 .\.venv-integration\Scripts\python.exe -m app.recorded.prepare_pose_overlay
 ```
 
-Changed evidence is rejected rather than overwriting the manifest. Raw NPZ files
-remain under ignored `outputs/integration_full_recorded_v1/pose_keypoints/` and
-are required on the machine running the app. This is still a local saved-results
-review, not an arbitrary-upload/live pose service.
+If the original NPZ files are missing, the Mac can regenerate display keypoints using
+the verified source MOV, the registered `pose_selection.json`, and the frozen YOLO11m-pose weights.
+From the repo root, run:
+
+```bash
+.venv/bin/python -m app.recorded.prepare_pose_overlay --regenerate --device mps
+```
+
+The command processes shots marked eligible in the original overlay manifest. Playback
+prefers an original cache when present. A regenerated overlay appears as **Re-extracted
+shooter skeleton** after passing the track quality checks. The new files are stored under
+`outputs/recorded_app_v1/<source hash>/pose_keypoints/`. Saved form scores still come
+from the published review snapshot.
 
 Files: `pose_overlay.py` validates and serves points; `prepare_pose_overlay.py`
 registers caches; `static/pose.js` owns synchronisation/drawing. Existing model
@@ -362,8 +373,8 @@ never as fabricated court positions or heat contributions.
    map and choose the paused-time scope: the attempt remains pending until the
    saved decision. Seeking backwards removes later attempts.
 
-Implementation is in `static/court_analytics.js` (read-only region/density helpers),
-`court.js` (schematic), and the shared `app.js`, HTML and CSS. No backend, weights,
+Implementation is in `static/court.js` (schematic and read-only region/density helpers)
+and the shared `app.js`, HTML and CSS. No backend, weights,
 notebooks, source labels, predictions, calibrated coordinates or pose caches changed.
 
 ```powershell

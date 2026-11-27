@@ -119,7 +119,8 @@ class PoseOverlay {
     const visible=joints.filter(Boolean);
     for(const [x,y] of visible){ctx.beginPath();ctx.arc(x,y,3.4,0,Math.PI*2);ctx.fillStyle='#74e7dc';ctx.fill();ctx.lineWidth=1.3;ctx.strokeStyle='#111820';ctx.stroke();}
     this.canvas.hidden=!visible.length;
-    this.status.textContent=visible.length?`Saved shooter skeleton · ${visible.length}/17 visible joints${edges?'':' · connections unavailable'}`:'Shooter joints unavailable in this frame.';
+    const label=this.payload.provenance==='regenerated'?'Re-extracted shooter skeleton':'Saved shooter skeleton';
+    this.status.textContent=visible.length?`${label} · ${visible.length}/17 visible joints${edges?'':' · connections unavailable'}`:'Shooter joints unavailable in this frame.';
     this.frameLabel.textContent=`Source frame ${frame.frame} · ${(seconds-frame.time).toFixed(3)}s alignment offset`;
   }
 }

@@ -40,6 +40,10 @@ def display_frames(z, width, height):
     return result
 
 
+def local_overlay_directory(root, source_sha256):
+    return Path(root) / 'outputs/recorded_app_v1' / source_sha256[:12] / 'pose_keypoints'
+
+
 def load_pose_overlay(data, shot_id, root=ROOT):
     root=Path(root)
     record=next((r for r in data['records'] if r['shot_id']==shot_id),None)
@@ -55,12 +59,37 @@ def load_pose_overlay(data, shot_id, root=ROOT):
     if entry is None:return dict(empty,reason='No registered pose extraction for this attempt.')
     cache=(root/entry['cache']).resolve()
     if not cache.is_relative_to(root.resolve()):raise ValueError('Invalid pose cache path.')
-    if not cache.exists():return dict(empty,reason='Saved pose keypoints are missing on this computer.')
-    if digest(cache)!=entry['sha256']:raise ValueError('Saved pose keypoints changed; overlay withheld.')
+    local = False
+    if not cache.exists():
+        if entry['status'] != 'available':
+            return dict(empty, reason=entry['reason'])
+        folder = local_overlay_directory(root, data['source_sha256'])
+        inventory = folder / 'manifest.json'
+        if not inventory.is_file():
+            return dict(empty, reason='Saved pose keypoints are missing on this computer.')
+        rebuilt = json.loads(inventory.read_text(encoding='utf-8'))
+        if any(rebuilt.get(key) != manifest[key] for key in
+               ('source_sha256', 'snapshot_sha256', 'selection_sha256')):
+            raise ValueError('Local overlays belong to another recording or shot selection.')
+        expected_hash = rebuilt['shots'].get(shot_id)
+        if not expected_hash:
+            return dict(empty, reason='No local pose extraction for this shot.')
+        if len(expected_hash) != 64 or any(c not in '0123456789abcdef' for c in expected_hash):
+            raise ValueError('Invalid local keypoint hash.')
+        cache = folder / 'files' / (expected_hash + '.npz')
+        local = True
+    else:
+        expected_hash = entry['sha256']
+    if not cache.is_file() or digest(cache) != expected_hash:
+        raise ValueError('Saved pose keypoints changed; overlay withheld.')
     if entry['status']!='available':return dict(empty,reason=entry['reason'])
     with np.load(cache,allow_pickle=False) as z:
         quality=validate_arrays(z,shot_id,data['source_name'],data['fps'])
+        if str(z['model']) != entry['extractor']:
+            raise ValueError('Pose extractor differs from the registered model.')
         if quality['status']!='ok' or quality.get('ambiguous'):
+            if local:
+                return dict(empty, reason=quality.get('reason') or 'Shooter tracking was inconclusive.')
             raise ValueError('Pose extraction is not eligible for display.')
         frames=display_frames(z,*manifest['source_size'])
     # Keep this shot's pose only within its existing replay window.
@@ -68,6 +97,7 @@ def load_pose_overlay(data, shot_id, root=ROOT):
     frames=[f for f in frames if p['start_seconds']<=f['time']<=p['end_seconds']]
     return dict(shot_id=shot_id,status='available',frames=frames,edges=EDGES,
         source_size=manifest['source_size'],fps=data['fps'],joint_threshold=JOINT_CONFIDENCE,
+        provenance='regenerated' if local else 'original',
         extractor=entry['extractor'],feedback_model=record['pose']['model'],
         reason='Saved 2D keypoints; missing or low-confidence joints are hidden.',
         coordinate_system='normalised_source_image',identity_basis=record['shooter']['identity_basis'])

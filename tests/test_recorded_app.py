@@ -2,6 +2,7 @@
 from copy import deepcopy
 import json
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 from fastapi.testclient import TestClient
@@ -66,6 +67,28 @@ class RecordedAppTests(unittest.TestCase):
             media.write_bytes(b'changed')
             with self.assertRaises(ValueError):
                 verified_media(self.review, tmp)
+
+    def test_checkout_without_private_caches_uses_verified_replay_times(self):
+        snapshot = Path('integration/results') / self.review['snapshot_name']
+        replay = Path('data/live_development_replay_v1')
+        tracked = [Path(name) for name in self.review['input_sha256']
+                   if not name.startswith('outputs/')]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for path in [snapshot, *tracked, replay / 'protocol.json', replay / 'matched_attempts.csv']:
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / path, root / path)
+            review = load_review(root)
+            self.assertEqual(review['records'], self.review['records'])
+            with (root / replay / 'matched_attempts.csv').open('a') as stream:
+                stream.write('modified')
+            with self.assertRaisesRegex(ValueError, 'matched_attempts.csv'):
+                load_review(root)
+            changed = json.loads((root / snapshot).read_text())
+            changed['records'][0]['court']['xy'] = [0, 0]
+            (root / snapshot).write_text(json.dumps(changed))
+            with self.assertRaisesRegex(ValueError, 'Saved snapshot changed'):
+                load_review(root)
 
     def test_modified_input_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:

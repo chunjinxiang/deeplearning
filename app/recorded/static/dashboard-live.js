@@ -67,12 +67,15 @@
   function sync() {
     const live=mode==='live' && document.body.dataset.page==='shooting';
     document.body.dataset.shootingMode=mode;
-    el('live-workspace').hidden=!live;el('recorded-workspace').hidden=live;
+    el('live-workspace').hidden=!live;el('recorded-workspace').hidden=live || !recordedAvailable;
     el('upload-workspace').hidden=mode!=='upload' || document.body.dataset.page!=='shooting';
-    el('recorded-session-meta').hidden=live;el('live-session-meta').hidden=!live;
-    el('session-kind').textContent=live?(started?(sample?'Sample replay · inference':'Live camera session'):'Live shooting · ready'):'Recorded session';
+    el('recorded-session-meta').hidden=live || !recordedAvailable;el('live-session-meta').hidden=!live;
+    el('session-kind').textContent=live?(started?(sample?'Sample replay · inference':'Live camera session'):'Live shooting · ready'):recordedAvailable?'Recorded session':'No recording open';
     el('footer-context').textContent=live?'Live pipeline · predictions are not ground truth':'Recorded review · predictions are not ground truth';
-    el('error').hidden=live || !el('error').textContent;
+    const reviewSelected=mode==='recorded' || document.body.dataset.page!=='shooting';
+    el('review-empty').hidden=recordedAvailable || live || !reviewSelected || !!el('error').textContent;
+    const showingRun=new URLSearchParams(location.search).has('run');
+    el('error').hidden=live || !(reviewSelected || showingRun) || !el('error').textContent;
     document.querySelectorAll('[data-shooting-mode]').forEach(button=>
       button.setAttribute('aria-pressed',String(button.dataset.shootingMode===mode)));
   }
@@ -82,20 +85,11 @@
   root.CourtVisionDashboardLive={
     recordedAvailable(){recordedAvailable=true;sync();},
     navigate(page){
-      if(!recordedAvailable && page!=='shooting'){location.hash='shooting';return;}
       if(page!=='shooting')finishHiddenSession();
       sync();
     },
-    recordedUnavailable(message){
-      recordedAvailable=false;mode='live';
-      el('mode-recorded').disabled=true;
-      el('live-recorded-note').textContent=message;
-      el('live-recorded-note').hidden=false;
-      document.querySelectorAll('[data-nav="pose"],[data-nav="court"]').forEach(link=>{
-        link.setAttribute('aria-disabled','true');link.title='Recorded analysis assets are not included in this copy.';
-        link.addEventListener('click',event=>{if(!recordedAvailable)event.preventDefault();});
-      });
-      if(document.body.dataset.page!=='shooting')location.hash='shooting';
+    recordedUnavailable(){
+      recordedAvailable=false;
       sync();
     }
   };
@@ -105,6 +99,10 @@
     if(mode==='live')el('video').pause();else finishHiddenSession();
     sync();
   });
+  el('review-open-uploads').onclick=()=>{
+    el('mode-upload').click();
+    if(document.body.dataset.page!=='shooting')location.hash='shooting';
+  };
   root.CourtVisionLiveConfig={
     idPrefix:'live-',apiPrefix:'/api/live',sampleUrl:'/api/live/sample.mp4',sampleRate(){return Number(el('live-sample-rate').value);},
     startOptions(sample){return {pose:el('live-pose-enabled').checked,form:{...root.CourtVisionLiveForm.options(sample),...root.CourtVisionLiveCourt.options(),...root.CourtVisionLiveRegions.options()}};},

@@ -1,8 +1,12 @@
-"""Register existing pose caches for read-only playback; no inference or training."""
+"""Prepare original or locally regenerated keypoints for recorded playback."""
+import argparse
 import json
+import os
+from pathlib import Path
+import tempfile
 import numpy as np
-from .data import ROOT,digest,load_review
-from .pose_overlay import MANIFEST,validate_arrays
+from .data import ROOT,SOURCE,digest,load_review,matches_saved_hash
+from .pose_overlay import MANIFEST,local_overlay_directory,validate_arrays
 
 
 def main():
@@ -42,4 +46,70 @@ def main():
     print(f"Registered {sum(s['status']=='available' for s in shots.values())}/{len(shots)} eligible overlays. No inference or training.")
 
 
-if __name__=='__main__':main()
+def publish_local(staging, queries, review, registered):
+    folder = local_overlay_directory(ROOT, review['source_sha256'])
+    files = folder / 'files'
+    files.mkdir(parents=True, exist_ok=True)
+    hashes = {}
+    for query in queries:
+        sid = query['shot_uid']
+        cache = staging / (sid + '.npz')
+        with np.load(cache, allow_pickle=False) as z:
+            validate_arrays(z, sid, review['source_name'], review['fps'])
+            if str(z['model']) != registered['shots'][sid]['extractor']:
+                raise ValueError(f'Unexpected pose model for {sid}')
+        sha = digest(cache)
+        target = files / (sha + '.npz')
+        try:
+            os.link(cache, target)
+        except FileExistsError:
+            if digest(target) != sha:
+                raise ValueError(f'Damaged local cache for {sid}')
+        hashes[sid] = sha
+    inventory = {k: registered[k] for k in ('source_sha256', 'snapshot_sha256', 'selection_sha256')}
+    inventory['shots'] = hashes
+    with tempfile.NamedTemporaryFile(mode='w', dir=folder, delete=False) as tmp:
+        json.dump(inventory, tmp, indent=2)
+    Path(tmp.name).replace(folder / 'manifest.json')
+
+
+def regenerate(device):
+    import pandas as pd
+    from courtvision.pose import extract
+
+    review = load_review()
+    registered = json.loads((ROOT / MANIFEST).read_text())
+    selection = ROOT / 'outputs/integration_full_recorded_v1/pose_selection.json'
+    if (digest(SOURCE) != review['source_sha256'] or
+            registered['source_sha256'] != review['source_sha256'] or
+            registered['snapshot_sha256'] != review['snapshot_sha256'] or
+            not matches_saved_hash(selection, registered['selection_sha256'])):
+        raise ValueError('Recording, snapshot or shot selection differs from the registered review.')
+    selected = json.loads(selection.read_text())
+    by_id = {q['shot_uid']: q for q in selected['queries']}
+    queries = []
+    for row in review['records']:
+        sid = row['shot_id']
+        if registered['shots'][sid]['status'] != 'available':
+            continue
+        if not row['shooter']['player'] or row['shooter']['player'] != selected['identity'][sid]:
+            raise ValueError(f'Shooter identity differs for {sid}')
+        queries.append({**by_id[sid], 'video_path': str(SOURCE.relative_to(ROOT))})
+    folder = local_overlay_directory(ROOT, review['source_sha256'])
+    folder.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=folder) as tmp:
+        staging = Path(tmp)
+        extract.extract_shots(pd.DataFrame(queries), staging, staging/'quality.csv', device=device,
+                              batch_size=4 if device == 'mps' else extract.BATCH)
+        publish_local(staging, queries, review, registered)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--regenerate', action='store_true', help='Run the frozen pose model on the verified recording.')
+    parser.add_argument('--device', default='cpu', help='Inference device for regeneration, e.g. mps or cpu.')
+    args = parser.parse_args()
+    if args.regenerate:
+        regenerate(args.device)
+    else:
+        main()

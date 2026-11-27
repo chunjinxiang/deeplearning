@@ -290,7 +290,7 @@ def detect(model, images, device, imgsz=IMGSZ):
     return out
 
 
-def run_windows(model, video, windows, device, on_window, timings=None, imgsz=IMGSZ):
+def run_windows(model, video, windows, device, on_window, timings=None, imgsz=IMGSZ, batch_size=BATCH):
     """Decode a video once, run pose on every frame inside any window, and call
     on_window(key, frames, detections, thumbs, scale) as soon as each window is complete.
 
@@ -335,7 +335,7 @@ def run_windows(model, video, windows, device, on_window, timings=None, imgsz=IM
             if not ok:
                 break
             batch.append((frame, image))
-            if len(batch) == BATCH:
+            if len(batch) == batch_size:
                 flush()
         frame += 1
     flush()
@@ -393,7 +393,7 @@ def extract_all(model_name=DEFAULT_MODEL, device="cuda:0"):
     extract_shots(load_shot_index(), OUT, QUALITY_CSV, model_name, device)
 
 
-def extract_shots(index, out_dir=OUT, quality_csv=QUALITY_CSV, model_name=DEFAULT_MODEL, device="cuda:0", model=None, imgsz=IMGSZ):
+def extract_shots(index, out_dir=OUT, quality_csv=QUALITY_CSV, model_name=DEFAULT_MODEL, device="cuda:0", model=None, imgsz=IMGSZ, batch_size=BATCH):
     """Extract the shots in ``index`` (shot_uid, video_id, video_path, fps, start_frame, end_frame) into
     ``out_dir`` and write their quality table; shots with an existing npz are skipped. ``model`` overrides the
     named weights, with ``model_name`` as its label."""
@@ -449,7 +449,7 @@ def extract_shots(index, out_dir=OUT, quality_csv=QUALITY_CSV, model_name=DEFAUL
                 f"(found {quality['shooter_found_fraction']:.2f}, {time.perf_counter() - shot_started:.1f}s analysis)",
                 out_dir)
 
-        run_windows(model, ROOT / video_path, windows, device, save, imgsz=imgsz)
+        run_windows(model, ROOT / video_path, windows, device, save, imgsz=imgsz, batch_size=batch_size)
         log(f"video {video_path}: {len(rows)} shots in {time.perf_counter() - video_started:.0f}s", out_dir)
     log(f"finished: {done} shots in {time.perf_counter() - started:.0f}s", out_dir)
     return write_quality_table(out_dir, quality_csv)

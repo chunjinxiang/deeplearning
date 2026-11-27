@@ -6,8 +6,8 @@ import tempfile
 import unittest
 import numpy as np
 from fastapi.testclient import TestClient
-from app.recorded.data import load_review,digest
-from app.recorded.pose_overlay import load_pose_overlay,display_frames,validate_arrays,MANIFEST
+from app.recorded.data import ROOT,load_review,digest
+from app.recorded.pose_overlay import load_pose_overlay,display_frames,validate_arrays,MANIFEST,local_overlay_directory
 from app.recorded.server import create_app
 
 
@@ -53,6 +53,41 @@ class RecordedPoseOverlayTests(unittest.TestCase):
                 shots={'all_frames_001':dict(cache='test.npz',sha256='bad',status='available')})
             p.write_text(json.dumps(manifest))
             with self.assertRaises(ValueError):load_pose_overlay(self.review,'all_frames_001',root)
+
+    def test_local_overlays_require_eligible_shot_matching_snapshot_and_verified_file(self):
+        sid = 'all_frames_001'
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            registered = json.loads((ROOT / MANIFEST).read_text())
+            path = root / MANIFEST
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps(registered))
+            folder = local_overlay_directory(root, self.review['source_sha256'])
+            files = folder / 'files'
+            files.mkdir(parents=True)
+            z = folder / 'example.npz'
+            frame = np.array([50])
+            quality = dict(shot_uid=sid, video_id=self.review['source_name'], status='ok', ambiguous=False)
+            np.savez(z, model='yolo11m-pose', quality=json.dumps(quality), frame_indices=frame,
+                     times=frame/self.review['fps'], keypoints=np.ones((1, 17, 3)), boxes=[[0, 0, 100, 100]])
+            sha = digest(z)
+            cache = files / (sha + '.npz')
+            z.rename(cache)
+            local = {k: registered[k] for k in ('source_sha256', 'snapshot_sha256', 'selection_sha256')}
+            local['shots'] = {sid: sha, 'all_frames_003': sha}
+            inventory = folder / 'manifest.json'
+            inventory.write_text(json.dumps(local))
+            response = load_pose_overlay(self.review, sid, root)
+            self.assertEqual(response['provenance'], 'regenerated')
+            self.assertEqual(response['frames'][0]['frame'], 50)
+            self.assertEqual(load_pose_overlay(self.review, 'all_frames_003', root)['status'], 'unavailable')
+            inventory.write_text(json.dumps({**local, 'selection_sha256': 'other'}))
+            with self.assertRaisesRegex(ValueError, 'shot selection'):
+                load_pose_overlay(self.review, sid, root)
+            inventory.write_text(json.dumps(local))
+            cache.write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError, 'keypoints changed'):
+                load_pose_overlay(self.review, sid, root)
 
     def test_hidden_joints_and_invalid_boxes_stay_gaps(self):
         points=np.tile([100.,50.,.9],(2,17,1));points[0,0]=[np.nan,np.nan,np.nan]
