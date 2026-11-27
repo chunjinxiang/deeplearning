@@ -114,3 +114,46 @@ class PreviewGridTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class GroundContactTests(unittest.TestCase):
+    """Side-on shooters and one-frame detector hiccups (seen on an uploaded clip) no longer hide planted feet."""
+    def rows(self):
+        return history(1 / 30, 40)
+
+    def test_side_on_feet_with_normal_ankle_height_are_located(self):
+        rows = self.rows()
+        for row in rows:                       # ankles 8% of height above the box bottom and 9% behind its centre
+            row['raw'][15][:2] = [150 - .09 * 180, 200 - .08 * 180]
+            row['raw'][16][:2] = [150 - .09 * 180, 200 - .08 * 180]
+        self.assertEqual(locate_shot(rows, RELEASE)['xy'], [.5, .5])
+
+    def test_box_cut_off_above_the_feet_or_beside_them_is_withheld(self):
+        for dx, dy in [(0, .06), (.2, -.05)]:  # ankles below the box bottom; ankles far to the side of it
+            rows = self.rows()
+            for row in rows:
+                row['raw'][15][:2] = [150 + dx * 180, 200 + dy * 180]
+                row['raw'][16][:2] = [150 + dx * 180, 200 + dy * 180]
+            self.assertIsNone(locate_shot(rows, RELEASE)['xy'], (dx, dy))
+
+    def test_one_frame_without_a_clear_shooter_is_skipped(self):
+        rows = self.rows()
+        rows[-3]['selection'] = None
+        rows[-5]['result']['players'].append(dict(rows[-5]['result']['players'][0]))   # shooter boxed twice
+        self.assertEqual(locate_shot(rows, RELEASE)['xy'], [.5, .5])
+
+    def test_a_different_person_or_lost_calibration_still_stops_the_walk(self):
+        for change in ('person', 'calibration'):
+            rows = self.rows()
+            for row in rows[:-2]:
+                if change == 'person':
+                    row['selection'] = 2
+                else:
+                    row['result']['registration']['valid'] = False
+            self.assertIsNone(locate_shot(rows, RELEASE)['xy'], change)
+
+    def test_a_long_shooter_dropout_is_still_a_gap(self):
+        rows = self.rows()
+        for row in rows[-10:-2]:               # ~0.27 s without the shooter
+            row['selection'] = None
+        self.assertIsNone(locate_shot(rows, RELEASE)['xy'])

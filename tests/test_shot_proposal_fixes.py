@@ -93,3 +93,15 @@ class HiddenCrossingTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class DuplicateBallTests(unittest.TestCase):
+    def test_one_ball_boxed_twice_is_kept_once(self):
+        from app.live.regions import merge_duplicate_balls
+        a, b = ball(420, 369, .85, 20), ball(425, 370, .21, 30)
+        self.assertEqual(merge_duplicate_balls([b, a]), [a])
+
+    def test_two_real_balls_are_both_kept(self):
+        from app.live.regions import merge_duplicate_balls
+        a, b = ball(420, 369, .85, 20), ball(470, 300, .6, 20)
+        self.assertEqual(sorted(merge_duplicate_balls([a, b]), key=lambda d: d.center), sorted([a, b], key=lambda d: d.center))

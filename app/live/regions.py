@@ -51,6 +51,15 @@ class StaticRimBall:
         return kept
 
 
+def merge_duplicate_balls(balls):
+    """The detector sometimes boxes one ball twice (two boxes centred within half a ball width). Keep the more
+    confident box, so later steps do not see two competing balls where there is one."""
+    kept=[]
+    for d in sorted(balls,key=lambda d:-d.confidence):
+        if all(math.dist(d.center,k.center)>.5*max(d.xyxy[2]-d.xyxy[0],k.xyxy[2]-k.xyxy[0]) for k in kept):kept.append(d)
+    return kept
+
+
 class ShootingRegions:
     def __init__(self,enabled=False):
         self.enabled=enabled;self.basket=None;self.shooting=None;self.frame_id=0;self.shape=None
@@ -79,7 +88,7 @@ class ShootingRegions:
 
     def filter(self,detections,seconds=None):
         """Keep detections inside the selected regions. With ``seconds`` (the frame's timestamp), a still,
-        low-confidence ball at the basket is also dropped (see StaticRimBall)."""
+        low-confidence ball at the basket is also dropped (see StaticRimBall) and a ball boxed twice is kept once."""
         if not self.enabled:return detections
         if self.pending:raise ValueError('Select the basket and shooting area before tracking.')
         eligible=[];hoops=[]
@@ -93,7 +102,7 @@ class ShootingRegions:
                 if intersection(d.xyxy,self.shooting)>0:eligible.append(d)
             else:eligible.append(d)
         if seconds is not None:
-            balls=self.static_ball.filter([d for d in eligible if d.label=='ball'],self.basket,seconds)
+            balls=self.static_ball.filter(merge_duplicate_balls([d for d in eligible if d.label=='ball']),self.basket,seconds)
             eligible=[d for d in eligible if d.label!='ball' or d in balls]
         self.hoop_candidates=len(hoops)
         if hoops:

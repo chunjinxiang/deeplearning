@@ -16,6 +16,9 @@ MAX_FRAME_GAP=1.0
 # Shot-location timing policy, written for 30 fps (recorded integration). It widens only when frames are sparser,
 # so 10-30 fps behaviour is unchanged and 2-5 fps streams can still form the 3-observation stable block.
 BASE_GAP,BASE_LOOKBACK,BASE_BLOCK=.2,.5,.22
+# Ankle keypoints vs the player-box bottom centre, as fractions of box height. Replaces one 0.10 distance that
+# counted the ankle's normal height above the sole as error and failed side-on shooters with planted feet.
+ANKLE_SIDEWAYS,ANKLE_ABOVE,ANKLE_BELOW=.12,.15,.03
 
 
 def frame_interval(rows,at):
@@ -58,10 +61,13 @@ def locate_shot(history,association):
     dt=frame_interval(rows,at);gap,lookback,window=max(BASE_GAP,1.5*dt),max(BASE_LOOKBACK,2*dt+.05),max(BASE_BLOCK,2*dt+.02)
     continuous=[];last=at
     for row in reversed([r for r in rows if at-lookback<=r['time']<=at+1e-6]):
-        p=selected_player(row)
-        if (last-row['time']>gap+1e-6 or row['selection']!=sid or p is None or
-            p['association']['id']!=track or row['result']['calibration_id']!=cal or
+        if (last-row['time']>gap+1e-6 or row['result']['calibration_id']!=cal or
             not row['result']['registration']['valid']):break
+        p=selected_player(row)
+        # A frame where the shooter is momentarily unselected or boxed twice is a missing observation, not a new
+        # person: skip it, and let the time-gap rule above decide whether the observations are still continuous.
+        if row['selection'] is None or p is None:continue
+        if row['selection']!=sid or p['association']['id']!=track:break
         continuous.append((row,p));last=row['time']
     continuous.reverse()
     # Same conservative stable-block policy as recorded integration, in seconds.
@@ -75,7 +81,10 @@ def locate_shot(history,association):
         if any(x is None for x in raw):continue
         ankles=np.array(raw)[:,[15,16],:]
         if not np.isfinite(ankles).all() or np.min(ankles[:,:,2])<.5:continue
-        if np.any(np.linalg.norm(ankles[:,:,:2].mean(1)-foot,axis=1)>.1*heights):continue
+        # The box bottom must sit at the visible feet. Ankles are naturally above the sole (up to ~15% of height
+        # with the box margin) and, side-on, behind the toes; a box cut off above the feet puts them below it.
+        offset=(ankles[:,:,:2].mean(1)-foot)/heights[:,None]
+        if np.any(np.abs(offset[:,0])>ANKLE_SIDEWAYS) or np.any(offset[:,1]<-ANKLE_ABOVE) or np.any(offset[:,1]>ANKLE_BELOW):continue
         height=float(np.median(heights))
         if np.linalg.norm(np.ptp(foot,axis=0))/height>.04 or np.linalg.norm(np.ptp(xy,axis=0))>.05:continue
         if np.linalg.norm(np.ptp(ankles[:,:,:2],axis=0),axis=1).max()/height>.04:continue
