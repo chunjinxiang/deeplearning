@@ -1,3 +1,5 @@
+# Long clip v1: findings
+
 Both frozen models detect all 21 reviewed attempts with no unmatched extra proposals. Their final upload results tie at **17/21 correct (80.95%)**, **2/4 makes recognised (50%)**, **15/17 misses recognised (88.24%)**, and **69.12% balanced accuracy** across all reviewed attempts. Each has three wrong classifications and one unknown. Accuracy among the 20 resolved matched predictions is 85%; it must not be reported without the abstention and detection counts.
 
 The always-missed reference also scores 17/21 accuracy but only 50% balanced accuracy and 0/4 make recall. Thus these models recognise some real makes, but equal overall accuracy hides different class behaviour. CNN does not improve on GRU in the final upload output here. Keep GRU as the current default; this small replay is not enough to select a new architecture.

@@ -34,7 +34,7 @@ The new JSONL header should contain the profile above. Runtime hashes distinguis
 this tracking fix from the previous v4 package. Save the JSONL and matching
 screen recording after Stop. This does not guarantee future miniature-hoop accuracy.
 
-### Form scorer choice (24 November)
+## Form scorer choice (24 November)
 
 Live camera and Upload video now have a **Form scorer** select, chosen before Start, like the GRU/CNN choice.
 - **The choices:** V1 upper - deep (the default), V1 upper + A - fusion, or A - classical upper body.

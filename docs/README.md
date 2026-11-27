@@ -30,6 +30,20 @@ Every Markdown file in the repository, grouped by what you need it for. Dated re
 | [../deploy/assets/ASSETS_README.txt](../deploy/assets/ASSETS_README.txt) | Unpacking the model-files download |
 | [assignment/ProjectBriefing.pptx](assignment/ProjectBriefing.pptx) | Assignment brief |
 
+## Folder guides
+
+Each code and data folder has a short README saying what is in it and what not to move.
+
+| Folder | Guide |
+|---|---|
+| `courtvision/` | [../courtvision/README.md](../courtvision/README.md): shared models and pipeline code, by stream |
+| `scripts/` | [../scripts/README.md](../scripts/README.md): command-line scripts for preparation, validation and packaging |
+| `tools/` | [../tools/README.md](../tools/README.md): labelling, asset setup, cloud export, figures |
+| `tests/` | [../tests/README.md](../tests/README.md): Python and Node suites, and which need model files |
+| `notebooks/` | [../notebooks/README.md](../notebooks/README.md): shooting, pose and integration notebooks, and how to view them without retraining |
+| `data/` | [../data/README.md](../data/README.md): committed labels, splits and result records; [../data/pose/README.md](../data/pose/README.md) for pose data |
+| `configs/` | [../configs/README.md](../configs/README.md): pipeline settings and frozen experiment manifests |
+
 ## Research and design records
 
 | Document | Stream |

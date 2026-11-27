@@ -188,6 +188,8 @@ Each number has its own test scope, so don't merge them into one accuracy figure
 - **Manual calibration.** Someone must click 4 visible paint corners ([how to mark them](docs/COURT_CALIBRATION.md)). Learned court detection did not generalise.
 - **Unitless coordinates.** Positions are relative to the painted key: no metres and no 2-pt / 3-pt labels.
 - **Not every shot is placed.** 39 of 44 recorded shots were located (10 with manual review). Live court mode placed 0 of 3 on the sample, so it is **off for the room demo**.
+- **Only shots near the key are placed.** About 2.2 m either side of the key and up to about 10 m from the baseline; wings and corners are withheld rather than guessed.
+- **Wrong corners give wrong dots.** On an uploaded practice clip (27 Nov, after the court fixes) 3 of 3 shots were found and 2 were placed in front of the basket once the corners were on the yellow key; corners on the white lines put them behind the board. See [docs/COURT_CALIBRATION.md](docs/COURT_CALIBRATION.md).
 
 ### Deployment
 - **The cloud is slow.** On free Hugging Face CPU, a webcam runs at about 2 processed fps, and a 20-second clip takes 1 min 56 s.

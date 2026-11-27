@@ -56,9 +56,9 @@ All of this is display only. No model, threshold or backend logic changed.
 | **Sparse tracking → "unknown"** | If the ball is hidden near the rim, or frames are dropped, the app says *unknown* instead of guessing | Coverage gate in `live-demo/engine.py` |
 | **Posture feedback needs setup** | Before Start: tick *Match shots and enable pose feedback*, choose a saved profile (or record 10 reference shots), then **select the shooter**. Some shots get no cue if the ball-to-hand evidence is unclear | `app/live/README.md` |
 | **Posture cue ≠ technique grade** | Cues compare with the player's own reference shots. Pose cannot predict made / missed (AUC 0.52) | MODEL_DEVELOPMENT §3.2 |
-| **Court mapping is off for the room demo** | It needs 4 visible paint corners on a real court. Coordinates are relative to the key, with no metres | `app/live/README.md` |
+| **Court mapping is off for the room demo** | It needs 4 visible paint corners on a real court. Coordinates are relative to the key, with no metres. Shots far from the key (wings, corners) are withheld | `docs/COURT_CALIBRATION.md` |
 | **One court** | All our own footage is from one court. Other venues need checking | MODEL_DEVELOPMENT |
-| **Cloud demo is slow** | Hugging Face free CPU: about 2 processed fps on a webcam; a 20-second clip takes 1 min 56 s | `README.md` on branch `feature/cloud-deployment` |
+| **Cloud demo is slow** | Hugging Face free CPU: about 2 processed fps on a webcam; a 20-second clip takes 1 min 56 s | `README.md` → *Run on the cloud* |
 
 ### Suggested script line
 
