@@ -123,7 +123,8 @@ def run_analysis(store, folder, progress, check, loader=None):
                 scorer = form.build(references)
         except Exception as exc:
             pose_error = (pose_error + '; ' if pose_error else '') + 'Reference feedback unavailable: ' + str(exc)
-    pose = SelectedPersonPreview(pose_detector, needed, None if pose_detector else pose_error)
+    # An uploaded video has no one to re-select a shooter who leaves the frame: re-select them by shirt colour when unambiguous.
+    pose = SelectedPersonPreview(pose_detector, needed, None if pose_detector else pose_error, reacquire=True)
     court = LiveCourt(settings['court_enabled'])
     regions = ShootingRegions(True)
     regions.frame_id, regions.shape = settings['setup_frame'], (media['height'], media['width'])

@@ -102,6 +102,7 @@ Why the limit: the four corners are only about 5 m apart, so a few pixels of cli
 - **Different resolution, same camera position**: corner pixels scale with the frame. For a 1920 × 1080 copy of the same view multiply every number by 1.5; for 3840 × 2160 by 3.
 - **Different camera position**: mark the corners again on that video's setup frame.
 - **Setup frame**: shooter matching and court mapping start from the frame you mark on, so pick one near the start of the clip.
+- **The shooter leaving the frame.** In uploaded videos the shooter is re-selected automatically when exactly one person with the same shirt colour comes back; if two people match, or the shirt differs, later shots get no shooter and no location. Keep other players in different colours, or keep the shooter in view.
 - **Keep the camera fixed.** The floor tracker follows small movements; if it loses the paint, later locations are withheld until you recalibrate.
 - **Live camera / cloud**: the same corners and checks apply. On the free cloud CPU (~2 processed frames per second) calibration now holds; before the fix it was dropped on the first frame (see [app/live/README.md](../app/live/README.md#court-calibration-and-shot-finding-fixes-27-november-2026)).
 
@@ -116,7 +117,8 @@ Each shot's reason is shown under **Selected shot location** on the Court map.
 | Dots behind the board / on the baseline | Corners on the wrong lines | Re-mark using section 2; check the preview grid |
 | *Location withheld · outside local support* | Feet outside the mapped zone (section 4) | Expected for wings and corners |
 | *No stable, visible ground-contact block near release* | Feet moving, hidden, or not clearly at the bottom of the player box just before release | Usually a jump or step into the shot; nothing to fix |
-| *Court identity is ambiguous at release* | Two overlapping people at the release frame | Keep other players clear of the shooter |
+| *Court identity is ambiguous at release* | Two overlapping people around the release (a brief one- or two-frame glitch is now tolerated) | Keep other players clear of the shooter |
+| *Shooter release is not reliably matched* / *No selected person with usable release evidence* | No tracked shooter at that shot: they left the frame and were not re-selected (another person with the same shirt colour, or never fully back in view) | Keep the shooter in view, or split the video and select the shooter again |
 | *Competing ball detections make the release chain ambiguous* | More than one ball near the shooter's hands | Keep spare balls out of view |
 | *No valid court calibration at release* | Floor tracking was lost before the shot | Keep the camera fixed; recalibrate |
 | Only some shots found | Shot finding, not calibration | See the fixes in [app/live/README.md](../app/live/README.md#court-calibration-and-shot-finding-fixes-27-november-2026) |

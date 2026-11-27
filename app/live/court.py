@@ -53,12 +53,21 @@ def locate_shot(history,association):
     at=association['release_seconds'];sid=association['selection_id']
     rows=list(history);release=next((r for r in rows if abs(r['time']-at)<1e-6),None)
     if release is None or not release['result']['registration']['valid']:return no('No valid court calibration at release.')
-    person=selected_player(release)
-    if person is None:return no('Court identity is ambiguous at release.')
-    track=person['association']['id'];cal=release['result']['calibration_id']
-    # Walk backwards without jumping across identity, calibration or observation gaps.
+    cal=release['result']['calibration_id']
     # A gap is judged against this stream's own frame spacing, never less strictly than at 30 fps.
     dt=frame_interval(rows,at);gap,lookback,window=max(BASE_GAP,1.5*dt),max(BASE_LOOKBACK,2*dt+.05),max(BASE_BLOCK,2*dt+.02)
+    person=selected_player(release)
+    if person is None:
+        # The court tracker can mark the shooter's identity unreliable for a frame or two (for example right after one person
+        # was boxed twice). Then anchor on the latest earlier frame within the gap limit that shows the same selected shooter
+        # under the same valid calibration; anything else is still withheld.
+        for row in reversed([r for r in rows if at-gap-1e-6<=r['time']<at]):
+            if (row['selection']==sid and row['result']['calibration_id']==cal and row['result']['registration']['valid']
+                    and selected_player(row) is not None):
+                person=selected_player(row);break
+    if person is None:return no('Court identity is ambiguous at release.')
+    track=person['association']['id']
+    # Walk backwards without jumping across identity, calibration or observation gaps.
     continuous=[];last=at
     for row in reversed([r for r in rows if at-lookback<=r['time']<=at+1e-6]):
         if (last-row['time']>gap+1e-6 or row['result']['calibration_id']!=cal or
