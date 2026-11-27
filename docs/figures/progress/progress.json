@@ -1,0 +1,456 @@
+{
+ "a_spl_scorers": {
+  "file": "docs/figures/progress/a_spl_scorers.png",
+  "values": {
+   "spl_random_k10": [
+    {
+     "label": "B0 raw distance",
+     "value": 0.5714,
+     "status": "dropped",
+     "note": "first baseline: raw joint distance",
+     "source": "data/pose/results_summary.csv random k=10: B0-raw-distance"
+    },
+    {
+     "label": "B1 angle DTW",
+     "value": 0.5674,
+     "status": "dropped",
+     "note": "joint angles + time warping",
+     "source": "data/pose/results_summary.csv random k=10: B1-angle-DTW"
+    },
+    {
+     "label": "B3 autoencoder",
+     "value": 0.5009,
+     "status": "dropped",
+     "note": "learned latent: no better than chance",
+     "source": "data/pose/results_summary.csv random k=10: B3-autoencoder-latent"
+    },
+    {
+     "label": "B2",
+     "value": 0.7653,
+     "status": "option",
+     "note": "PCA + Mahalanobis, whole body: best early scorer",
+     "source": "data/pose/results_summary.csv random k=10: B2-PCA-Mahalanobis"
+    },
+    {
+     "label": "v1 CNN",
+     "value": 0.5727666666666668,
+     "status": "dropped",
+     "note": "own deep model (contrastive): ignored the arms",
+     "source": "data/pose/results_summary.csv random k=10: v1-tcnn-lid0-seed0, v1-tcnn-lid0-seed1, v1-tcnn-lid0-seed2"
+    },
+    {
+     "label": "masked CNN",
+     "value": 0.5648,
+     "status": "dropped",
+     "note": "masked objective: no gain",
+     "source": "data/pose/results_summary.csv random k=10: e3-mask-nce0-maha-seed0, e3-mask-nce0-maha-seed1, e3-mask-nce0-maha-seed2"
+    },
+    {
+     "label": "v2 transformer",
+     "value": 0.5857666666666667,
+     "status": "dropped",
+     "note": "own transformer, masked-motion pre-training: no gain",
+     "source": "data/pose/results_summary.csv random k=10: v2-stt-nce0-maha-seed0, v2-stt-nce0-maha-seed1, v2-stt-nce0-maha-seed2"
+    },
+    {
+     "label": "MotionBERT frozen",
+     "value": 0.733,
+     "status": "dropped",
+     "note": "pretrained MotionBERT features",
+     "source": "data/pose/results_summary.csv random k=10: mb-frozen-pooled-seed0"
+    },
+    {
+     "label": "MotionBERT fine-tuned",
+     "value": 0.7125,
+     "status": "dropped",
+     "note": "fine-tuning lost ground (best of 3)",
+     "source": "data/pose/results_summary.csv random k=10: best of mb-masked-pooled-seed0, mb-lift-camera-3d-b2-seed0, mb-lift-canonical-3d-b2-seed0"
+    },
+    {
+     "label": "block 1",
+     "value": 0.7676,
+     "status": "dropped",
+     "note": "early layer (block 1) keeps joint detail",
+     "source": "data/pose/results_summary.csv random k=10: mb-frozen-block1-pooled-seed0"
+    },
+    {
+     "label": "A (upper body)",
+     "value": 0.8507,
+     "status": "option",
+     "note": "focus on the upper body: largest SPL gain",
+     "source": "data/pose/results_summary.csv random k=10: upper-b2"
+    },
+    {
+     "label": "V1 upper",
+     "value": 0.7931,
+     "status": "default",
+     "note": "block 1 with legs masked (default after the locked test)",
+     "source": "data/pose/results_summary.csv random k=10: v1-legs-masked-fixed-upper"
+    },
+    {
+     "label": "V1 upper + A (fusion)",
+     "value": 0.8322,
+     "status": "option",
+     "note": "both combined",
+     "source": "data/pose/results_summary.csv random k=10: deep-fusion-0.5"
+    },
+    {
+     "label": "V3-early",
+     "value": 0.7366,
+     "status": "dropped",
+     "note": "fine-tuned on own footage: no gain",
+     "source": "data/pose/results_summary.csv random k=10: v3-early-b1-upper"
+    }
+   ],
+   "held_out_faults": [
+    {
+     "label": "B2 (reference)",
+     "value": 0.74384,
+     "status": "option",
+     "source": "data/pose/results_lofo.csv random: B2-PCA-Mahalanobis"
+    },
+    {
+     "label": "comparator",
+     "value": 0.533,
+     "status": "dropped",
+     "source": "data/pose/results_lofo.csv random: comparator-base-seed0",
+     "note": "trained on 4 fault types: failed on the 5th"
+    },
+    {
+     "label": "3D lifter",
+     "value": 0.65656,
+     "status": "dropped",
+     "source": "data/pose/results_lofo.csv random: B2-lifted",
+     "note": "lifting to 3D shrank the faults"
+    }
+   ],
+   "not_shown_v3_aug_2_players": {
+    "value": 0.7495,
+    "source": "data/pose/results_summary.csv random k=10: v3-aug-2p"
+   }
+  }
+ },
+ "b_real_footage": {
+  "file": "docs/figures/progress/b_real_footage.png",
+  "values": {
+   "own_footage_development": [
+    {
+     "label": "B2",
+     "value": 0.5371023449484987,
+     "status": "option",
+     "note": "whole body: near chance on real shots",
+     "source": "data/pose/deep_last.json: own_baselines/b2"
+    },
+    {
+     "label": "block 1",
+     "value": 0.5204579136532983,
+     "status": "dropped",
+     "note": "best MotionBERT layer on SPL, failed the own-footage gate",
+     "source": "data/pose/combined_models.json: own_footage/mb-frozen-block1:pooled/best/mean_auc"
+    },
+    {
+     "label": "A (upper body)",
+     "value": 0.6117147381108919,
+     "status": "option",
+     "note": "upper body only: best here",
+     "source": "data/pose/deep_last.json: own_baselines/a"
+    },
+    {
+     "label": "V1 full body",
+     "value": 0.5717846592154284,
+     "status": "dropped",
+     "source": "data/pose/deep_last.json: own/v1/overall/auc"
+    },
+    {
+     "label": "V1 crop",
+     "value": 0.5485096646942801,
+     "status": "dropped",
+     "source": "data/pose/deep_last.json: own/v1-crop/overall/auc"
+    },
+    {
+     "label": "V1 upper crop",
+     "value": 0.546624983563445,
+     "status": "dropped",
+     "source": "data/pose/deep_last.json: own/v1-upper-crop/overall/auc"
+    },
+    {
+     "label": "V2",
+     "value": 0.5448943129520053,
+     "status": "dropped",
+     "source": "data/pose/deep_last.json: own/v2/overall/auc"
+    },
+    {
+     "label": "V1 upper",
+     "value": 0.5828148367302214,
+     "status": "default",
+     "note": "legs masked: below A here, kept as candidate",
+     "source": "data/pose/deep_last.json: own/v1-upper/overall/auc"
+    },
+    {
+     "label": "V1 upper + A",
+     "value": 0.6010455840455841,
+     "status": "option",
+     "source": "data/pose/deep_last.json: own/fusion/overall/auc"
+    }
+   ],
+   "locked_online_test": [
+    {
+     "label": "A (classical reference)",
+     "value": 0.7440085236141737,
+     "status": "option",
+     "note": "the bar every candidate had to beat",
+     "source": "data/pose/final_tests.json: online/scorers/A/arm_auc"
+    },
+    {
+     "label": "V1 upper",
+     "value": 0.8007358320172736,
+     "status": "default",
+     "note": "+0.057 vs A (95% CI +0.034 to +0.078): new default",
+     "source": "data/pose/final_tests.json: online/rule/checks/V1 upper"
+    },
+    {
+     "label": "V1 upper + A",
+     "value": 0.7904019432550354,
+     "status": "option",
+     "note": "passed: the Deep option",
+     "source": "data/pose/final_tests.json: online/rule/checks/V1 upper + A"
+    },
+    {
+     "label": "A-real (refit on real)",
+     "value": 0.7921001000831396,
+     "status": "dropped",
+     "note": "passed, not chosen",
+     "source": "data/pose/final_tests.json: online/rule/checks/A-real"
+    },
+    {
+     "label": "V3-early",
+     "value": 0.742085156721056,
+     "status": "dropped",
+     "note": "failed the rule",
+     "source": "data/pose/final_tests.json: online/rule/checks/V3-early"
+    },
+    {
+     "label": "V3-aug",
+     "value": 0.7625659720399107,
+     "status": "dropped",
+     "note": "failed the rule",
+     "source": "data/pose/final_tests.json: online/rule/checks/V3-aug"
+    },
+    {
+     "label": "B2 (full body)",
+     "value": 0.8202857743697405,
+     "status": "dropped",
+     "hatch": "////",
+     "note": "not eligible under the pre-registered rule",
+     "source": "data/pose/final_tests.json: online/scorers/B2/arm_auc"
+    }
+   ],
+   "online_counts": {
+    "later_shots": 269,
+    "usable_shots": 299
+   }
+  }
+ },
+ "c_pose_models": {
+  "file": "docs/figures/progress/c_pose_models.png",
+  "values": {
+   "lite_trackid": [
+    {
+     "label": "stock yolo11n-pose",
+     "mean": 0.16159491152629496,
+     "outdoor": 0.11745138888888887,
+     "status": "dropped",
+     "note": "stock Lite",
+     "source": "data/pose/distill_results.json: trackid/results/stock-n-960/(mean_of_subsets, outdoor)/pck_0.1"
+    },
+    {
+     "label": "distilled, own footage only",
+     "mean": 0.15789357824238828,
+     "outdoor": 0.2232048611111111,
+     "status": "dropped",
+     "note": "teacher labels on own footage: no gain",
+     "source": "data/pose/distill_results.json: trackid/results/own-960/(mean_of_subsets, outdoor)/pck_0.1"
+    },
+    {
+     "label": "distilled, own + TrackID frames",
+     "mean": 0.604858001350995,
+     "outdoor": 0.34431712962962957,
+     "status": "default",
+     "note": "teacher labels on court frames: Lite model",
+     "source": "data/pose/distill_results.json: trackid/results/own+trackid-960/(mean_of_subsets, outdoor)/pck_0.1"
+    }
+   ],
+   "accurate_trackid_outdoor": [
+    {
+     "label": "stock yolo11m-pose",
+     "value": 0.7924918981481481,
+     "status": "default",
+     "note": "used for scoring",
+     "source": "data/pose/generality_results.json: trackid/stock-m-1280/outdoor/pck_0.1"
+    },
+    {
+     "label": "M2 (fine-tune)",
+     "value": 0.9362268518518518,
+     "status": "dropped",
+     "note": "failed COCO rule",
+     "source": "data/pose/generality_results.json: trackid/m2-1280/outdoor/pck_0.1"
+    },
+    {
+     "label": "M3 (more COCO replay)",
+     "value": 0.9395532407407408,
+     "status": "option",
+     "note": "passed; display only",
+     "source": "data/pose/generality_results.json: trackid/m3-1280/outdoor/pck_0.1"
+    }
+   ],
+   "coco_pose_ap": [
+    {
+     "label": "stock yolo11m-pose",
+     "value": 0.38396268098597813,
+     "status": "default",
+     "source": "generality_results.json: coco/stock-m-1280"
+    },
+    {
+     "label": "M2",
+     "value": 0.34762557082052703,
+     "status": "dropped",
+     "source": "generality_results.json: coco/m2-1280"
+    },
+    {
+     "label": "M3",
+     "value": 0.3808910191072733,
+     "status": "option",
+     "source": "generality_results.json: coco/m3-1280"
+    }
+   ],
+   "coco_rule": 0.35396268098597816,
+   "l2_coco_ap": 0.29129473265783645
+  }
+ },
+ "d_deploy_speed": {
+  "file": "docs/figures/progress/d_deploy_speed.png",
+  "values": {
+   "cuda/lite-court-640/torch": {
+    "fps": 101.31589078992778,
+    "source": "data/pose/deploy_results.json: speed/cuda/pose (lite-court, 640, torch, practice_session_02_first_180s_1080p.mp4)"
+   },
+   "cuda/lite-court-640/tensorrt": {
+    "fps": 369.9641406075309,
+    "source": "data/pose/deploy_results.json: speed/cuda/pose (lite-court, 640, tensorrt, practice_session_02_first_180s_1080p.mp4)"
+   },
+   "cuda/lite-court-960/torch": {
+    "fps": 91.96486145218378,
+    "source": "data/pose/deploy_results.json: speed/cuda/pose (lite-court, 960, torch, practice_session_02_first_180s_1080p.mp4)"
+   },
+   "cuda/lite-court-960/tensorrt": {
+    "fps": 282.8416649527698,
+    "source": "data/pose/deploy_results.json: speed/cuda/pose (lite-court, 960, tensorrt, practice_session_02_first_180s_1080p.mp4)"
+   },
+   "cuda/accurate-1280/torch": {
+    "fps": 58.61868011252714,
+    "source": "data/pose/deploy_results.json: speed/cuda/pose (accurate, 1280, torch, practice_session_02_first_180s_1080p.mp4)"
+   },
+   "cuda/accurate-1280/tensorrt": {
+    "fps": 116.31638568665201,
+    "source": "data/pose/deploy_results.json: speed/cuda/pose (accurate, 1280, tensorrt, practice_session_02_first_180s_1080p.mp4)"
+   },
+   "cpu/lite-court-640/torch": {
+    "fps": 49.41545226155385,
+    "source": "data/pose/deploy_results.json: speed/cpu/pose (lite-court, 640, torch, practice_session_02_first_180s_1080p.mp4)"
+   },
+   "cpu/lite-court-640/onnx": {
+    "fps": 13.814973026942052,
+    "source": "data/pose/deploy_results.json: speed/cpu/pose (lite-court, 640, onnx, practice_session_02_first_180s_1080p.mp4)"
+   },
+   "cpu/lite-court-640/openvino": {
+    "fps": 48.69199900363404,
+    "source": "data/pose/deploy_results.json: speed/cpu/pose (lite-court, 640, openvino, practice_session_02_first_180s_1080p.mp4)"
+   },
+   "cpu/lite-court-640/openvino-int8": {
+    "fps": 78.47900776936825,
+    "source": "data/pose/deploy_results.json: speed/cpu/pose (lite-court, 640, openvino-int8, practice_session_02_first_180s_1080p.mp4)"
+   },
+   "cpu/lite-court-960/torch": {
+    "fps": 27.28429209213229,
+    "source": "data/pose/deploy_results.json: speed/cpu/pose (lite-court, 960, torch, practice_session_02_first_180s_1080p.mp4)"
+   },
+   "cpu/lite-court-960/onnx": {
+    "fps": 7.30427216653981,
+    "source": "data/pose/deploy_results.json: speed/cpu/pose (lite-court, 960, onnx, practice_session_02_first_180s_1080p.mp4)"
+   },
+   "cpu/lite-court-960/openvino": {
+    "fps": 25.107059010394735,
+    "source": "data/pose/deploy_results.json: speed/cpu/pose (lite-court, 960, openvino, practice_session_02_first_180s_1080p.mp4)"
+   },
+   "cpu/lite-court-960/openvino-int8": {
+    "fps": 48.4384250983757,
+    "source": "data/pose/deploy_results.json: speed/cpu/pose (lite-court, 960, openvino-int8, practice_session_02_first_180s_1080p.mp4)"
+   },
+   "cpu/accurate-1280/torch": {
+    "fps": 2.949338513365916,
+    "source": "data/pose/deploy_results.json: speed/cpu/pose (accurate, 1280, torch, practice_session_02_first_180s_1080p.mp4)"
+   },
+   "cpu/accurate-1280/onnx": {
+    "fps": 1.1190157701274361,
+    "source": "data/pose/deploy_results.json: speed/cpu/pose (accurate, 1280, onnx, practice_session_02_first_180s_1080p.mp4)"
+   },
+   "cpu/accurate-1280/openvino": {
+    "fps": 2.030942394416686,
+    "source": "data/pose/deploy_results.json: speed/cpu/pose (accurate, 1280, openvino, practice_session_02_first_180s_1080p.mp4)"
+   }
+  }
+ },
+ "e_live_selection": {
+  "file": "docs/figures/progress/e_live_selection.png",
+  "values": [
+   {
+    "case": "Session 02, 1 player, 30 fps",
+    "base_share": 0.372,
+    "new_share": 0.862,
+    "base_picks": 31,
+    "new_picks": 5,
+    "wrong_switches": [
+     0,
+     0
+    ],
+    "source": "docs/data/live_select_v1/results_b.json: runs s02_base_30, s02_new_30"
+   },
+   {
+    "case": "Session 02, 1 player, 10 fps",
+    "base_share": 0.449,
+    "new_share": 0.863,
+    "base_picks": 26,
+    "new_picks": 4,
+    "wrong_switches": [
+     0,
+     0
+    ],
+    "source": "docs/data/live_select_v1/results_b.json: runs s02_base_10, s02_new_10"
+   },
+   {
+    "case": "Session 01, 2 players, 30 fps",
+    "base_share": 0.239,
+    "new_share": 0.718,
+    "base_picks": 12,
+    "new_picks": 5,
+    "wrong_switches": [
+     0,
+     0
+    ],
+    "source": "docs/data/live_select_v1/results_b.json: runs s01_base_30, s01_new_30"
+   },
+   {
+    "case": "Session 01, 2 players, 10 fps",
+    "base_share": 0.391,
+    "new_share": 0.72,
+    "base_picks": 10,
+    "new_picks": 5,
+    "wrong_switches": [
+     0,
+     0
+    ],
+    "source": "docs/data/live_select_v1/results_b.json: runs s01_base_10, s01_new_10"
+   }
+  ]
+ }
+}
