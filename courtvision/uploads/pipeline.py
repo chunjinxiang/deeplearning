@@ -148,7 +148,7 @@ def run_analysis(store, folder, progress, check, loader=None):
         for row in frames(upload / source['source_file']):
             check()
             image, seconds, index = row['image'], row['seconds'], row['index']
-            detections = regions.filter(models.detector.predict(image))
+            detections = regions.filter(models.detector.predict(image), seconds)
             grid.add(seconds, detections)
             boxes = [[d.label, *map(float, d.xyxy)] for d in detections]
             pose.update(image, seconds, boxes)

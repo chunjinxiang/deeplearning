@@ -188,7 +188,7 @@ class DashboardLiveService:
                 detections=[]
                 if self.court.enabled or self.regions.enabled or self.diagnostics is not None:
                     detections=self.models.detector.predict(image)
-                    accepted=self.regions.filter(detections)
+                    accepted=self.regions.filter(detections,seconds)
                     view=self.session.update_detections(accepted,seconds)
                     if self.diagnostics is not None:
                         self.diagnostics.frame(seconds,image.shape,detections,accepted,view,self.regions.snapshot())

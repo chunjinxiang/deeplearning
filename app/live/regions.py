@@ -1,4 +1,5 @@
 """User-selected detection regions. No cropping, model changes or synthetic detections."""
+from collections import deque
 import math
 
 
@@ -10,10 +11,50 @@ def iou(a,b):
     return overlap/(area(a)+area(b)-overlap) if overlap else 0.
 
 
+class StaticRimBall:
+    """Ignore a low-confidence "ball" that sits still at the basket.
+
+    The detector can report part of the rim or net as a ball in nearly every frame. The ball tracker follows the
+    detection nearest its last position, so once the real ball is briefly lost it locks onto that fixed false ball
+    and ignores the real flight, and the shot is never proposed. A ball in play never stays at the rim for a
+    second, so a detection that is (1) inside the basket box enlarged by half its size, (2) below ``MAX_CONFIDENCE``
+    and (3) seen within ``radius`` of the same point in at least ``MIN_SHARE`` of the frames over the last
+    ``SECONDS`` is dropped. Real balls, players and hoops are never touched.
+    """
+    SECONDS, MIN_SHARE, MAX_CONFIDENCE = 1.0, .8, .5
+
+    def __init__(self):
+        self.history = deque()          # (time, [(x, y), ...] for every ball detection near the basket)
+        self.suppressed = 0
+
+    def near_basket(self, d, basket):
+        w, h = basket[2]-basket[0], basket[3]-basket[1]
+        return inside(d.center, [basket[0]-w/2, basket[1]-h/2, basket[2]+w/2, basket[3]+h/2])
+
+    def filter(self, balls, basket, seconds):
+        near = [d for d in balls if self.near_basket(d, basket)]
+        earlier = [(t, points) for t, points in self.history if seconds-self.SECONDS-1e-6 <= t < seconds]
+        self.history.append((seconds, [d.center for d in near]))
+        while self.history and self.history[0][0] < seconds-2*self.SECONDS:
+            self.history.popleft()
+        if not earlier or seconds-earlier[0][0] < self.SECONDS-.1:
+            return balls                # not enough history yet to call anything static
+        kept = []
+        for d in balls:
+            if d in near and d.confidence < self.MAX_CONFIDENCE:
+                radius = max(4., .35*(d.xyxy[2]-d.xyxy[0]))
+                seen = sum(any(math.dist(d.center, p) <= radius for p in points) for _, points in earlier)
+                if seen >= self.MIN_SHARE*len(earlier):
+                    self.suppressed += 1
+                    continue
+            kept.append(d)
+        return kept
+
+
 class ShootingRegions:
     def __init__(self,enabled=False):
         self.enabled=enabled;self.basket=None;self.shooting=None;self.frame_id=0;self.shape=None
-        self.rejected={};self.hoop_candidates=0
+        self.rejected={};self.hoop_candidates=0;self.static_ball=StaticRimBall()
 
     @property
     def pending(self):return self.enabled and self.basket is None
@@ -36,7 +77,9 @@ class ShootingRegions:
         self.basket,self.shooting=basket,shooting
         return self.snapshot()
 
-    def filter(self,detections):
+    def filter(self,detections,seconds=None):
+        """Keep detections inside the selected regions. With ``seconds`` (the frame's timestamp), a still,
+        low-confidence ball at the basket is also dropped (see StaticRimBall)."""
         if not self.enabled:return detections
         if self.pending:raise ValueError('Select the basket and shooting area before tracking.')
         eligible=[];hoops=[]
@@ -49,6 +92,9 @@ class ShootingRegions:
                 # Keep partially visible shooters: any genuine overlap suffices.
                 if intersection(d.xyxy,self.shooting)>0:eligible.append(d)
             else:eligible.append(d)
+        if seconds is not None:
+            balls=self.static_ball.filter([d for d in eligible if d.label=='ball'],self.basket,seconds)
+            eligible=[d for d in eligible if d.label!='ball' or d in balls]
         self.hoop_candidates=len(hoops)
         if hoops:
             # Select an actual YOLO box. Never substitute the user's rectangle as a detected hoop.
