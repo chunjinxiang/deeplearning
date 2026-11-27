@@ -157,3 +157,26 @@ class GroundContactTests(unittest.TestCase):
         for row in rows[-10:-2]:               # ~0.27 s without the shooter
             row['selection'] = None
         self.assertIsNone(locate_shot(rows, RELEASE)['xy'])
+
+
+class StaleSuspicionTests(unittest.TestCase):
+    """The pinned court tracker can keep a position suppressed long after a suspected jump; a suspicion over 1 s is not a jump."""
+    def rows(self, suppressed_for):
+        rows = history(1 / 30, 60)
+        for row in rows:
+            if row['time'] > 2.0 - suppressed_for:
+                estimate = row['result']['players'][0]['position_estimate']
+                estimate.update(status='suppressed', court_xy=None)
+        return rows
+
+    def test_long_suppression_with_steady_visible_feet_is_located(self):
+        self.assertEqual(locate_shot(self.rows(1.5), RELEASE)['xy'], [.5, .5])
+
+    def test_a_recent_suspicion_is_still_respected(self):
+        self.assertIsNone(locate_shot(self.rows(.5), RELEASE)['xy'])
+
+    def test_moving_feet_are_still_refused_under_a_stale_suspicion(self):
+        rows = self.rows(1.5)
+        for row in rows:
+            row['result']['players'][0]['footpoint'][0] += row['time'] * 200
+        self.assertIsNone(locate_shot(rows, RELEASE)['xy'])
