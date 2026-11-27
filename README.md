@@ -1,6 +1,6 @@
 # CourtVision
 
-**Basketball shot analytics from a single phone camera.** AAI3001 Computer Vision and Deep Learning, Group 16: Jin Xiang · Justin · Xin Chian · Zin · Jun Yang. Submission: 29 November 2026.
+**Basketball shot analytics from a single phone camera.** AAI3001 Computer Vision and Deep Learning, Group 16: Jin Xiang · Justin · Xin Chian · Zin · Jun Yang. 
 
 For every shot, CourtVision answers three questions and shows the answers in one dashboard:
 
