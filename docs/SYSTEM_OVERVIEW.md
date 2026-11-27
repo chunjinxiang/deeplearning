@@ -12,6 +12,10 @@ For the numbers behind each model, see [MODEL_DEVELOPMENT.md](MODEL_DEVELOPMENT.
 
 ## Pipeline
 
+![CourtVision architecture](figures/architecture/courtvision_architecture.png)
+
+Editable source: [figures/architecture/courtvision_architecture.pptx](figures/architecture/courtvision_architecture.pptx).
+
 ```
 Phone camera / uploaded video
  └─ YOLO11n detector (fine-tuned on our frames): ball · hoop · player boxes

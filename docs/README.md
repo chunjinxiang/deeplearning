@@ -8,6 +8,7 @@ Every Markdown file in the repository, grouped by what you need it for. Dated re
 |---|---|
 | [../README.md](../README.md) | What CourtVision is, headline results, how to run it |
 | [SYSTEM_OVERVIEW.md](SYSTEM_OVERVIEW.md) | Pipeline, the 32-step input, MotionBERT, homography, data, **code map** |
+| [figures/architecture/courtvision_architecture.png](figures/architecture/courtvision_architecture.png) | **Architecture figure**: pipeline plus the three model stages with data shapes ([editable .pptx](figures/architecture/courtvision_architecture.pptx)) |
 | [MODEL_DEVELOPMENT.md](MODEL_DEVELOPMENT.md) | **Every model we compared, and how each step improved**, with numbers and test scope |
 | [LIVE_DEMO_LIMITATIONS.md](LIVE_DEMO_LIMITATIONS.md) | **Why results take ~3 s**, measured latency, and what to say about limitations |
 
