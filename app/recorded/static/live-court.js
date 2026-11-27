@@ -11,6 +11,8 @@
   ctx.drawImage(base,0,0);ctx.font='bold 20px system-ui';ctx.lineWidth=3;ctx.strokeStyle=ctx.fillStyle='#ff9b46';
   points.forEach((p,i)=>{if(!p)return;ctx.beginPath();ctx.arc(p[0],p[1],6,0,Math.PI*2);ctx.fill();ctx.fillText('ABCD'[i],p[0]+10,p[1]-8);if(i&&points[i-1]){ctx.beginPath();ctx.moveTo(...points[i-1]);ctx.lineTo(...p);ctx.stroke();}});
   if(points.length===4&&points.every(Boolean)){ctx.beginPath();ctx.moveTo(...points[3]);ctx.lineTo(...points[0]);ctx.stroke();}
+  if(preview?.outline){ctx.save();ctx.setLineDash([10,7]);ctx.lineWidth=2;ctx.strokeStyle='#ffffff';ctx.shadowColor='#000';ctx.shadowBlur=3;
+   for(const line of preview.outline){ctx.beginPath();line.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();}ctx.restore();}
   el('step').textContent=preview?preview.status:`Mark corner ${'ABCD'[points.filter(Boolean).length]||'complete'}; preview and confirm before use.`;
   el('confirm').disabled=!preview||busy;
  }

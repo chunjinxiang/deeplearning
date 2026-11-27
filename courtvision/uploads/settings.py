@@ -49,15 +49,29 @@ def validate(settings, media):
     if result['court_enabled']:
         if result.get('calibration_confirmed') is not True:
             raise ValueError('Preview and confirm the four visible paint corners.')
-        from courtvision.backend.contracts import named_calibration
-        from courtvision.court_registration_v2.video_tracking import NAMES
-        points = result.get('corners')
-        if not isinstance(points, list) or len(points) != 4:
-            raise ValueError('Mark four visible paint corners, A–B–C–D.')
-        if any(not isinstance(p, list) or len(p) != 2 or any(type(x) not in (int, float) or not math.isfinite(x) for x in p) for p in points):
-            raise ValueError('Invalid paint corner coordinates.')
-        if any(not 0 <= x < media['width'] or not 0 <= y < media['height'] for x, y in points):
-            raise ValueError('Paint corners must be visible inside the image.')
-        named_calibration({name:dict(x=points[i][0], y=points[i][1], visibility='visible')
-                           for name, i in zip(NAMES, [0, 3, 1, 2])}, None, media['width'], media['height'])
+        check_corners(result.get('corners'), media)
     return result
+
+
+def check_corners(points, media):
+    """The court part of the setup on its own: four clicked corners A-B-C-D -> paint calibration.
+
+    Used by Preview paint calibration, so the corners can be checked before the basket, shooting area,
+    shooter and player details are filled in. Returns the calibration (its homography maps paint units to pixels).
+    """
+    from courtvision.backend.contracts import named_calibration
+    from courtvision.court_registration_v2.video_tracking import NAMES
+    if not isinstance(points, list) or len(points) != 4:
+        raise ValueError('Mark four visible paint corners, A–B–C–D.')
+    if any(not isinstance(p, list) or len(p) != 2 or any(type(x) not in (int, float) or not math.isfinite(x) for x in p) for p in points):
+        raise ValueError('Invalid paint corner coordinates.')
+    if any(not 0 <= x < media['width'] or not 0 <= y < media['height'] for x, y in points):
+        raise ValueError('Paint corners must be visible inside the image.')
+    try:
+        return named_calibration({name:dict(x=points[i][0], y=points[i][1], visibility='visible')
+                                  for name, i in zip(NAMES, [0, 3, 1, 2])}, None, media['width'], media['height'])
+    except ValueError as exc:
+        if 'crossed, concave' in str(exc):
+            raise ValueError('These corners do not outline the key. Click them in order around it: A baseline corner → B same side at '
+                             'the free-throw line → C other end of the free-throw line → D other baseline corner.') from exc
+        raise

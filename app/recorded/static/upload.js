@@ -22,8 +22,13 @@
     const corners=state.marks.corners;ctx.strokeStyle='#9af77e';ctx.fillStyle='#9af77e';ctx.beginPath();
     corners.forEach(([x,y],i)=>{if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);ctx.fillText('ABCD'[i],x+5,y-5);});
     if(corners.length===4)ctx.closePath();ctx.stroke();
+    if(state.outline){  // preview: the calibrated paint projected back onto the frame
+      ctx.save();ctx.setLineDash([10,7]);ctx.strokeStyle='#ffffff';ctx.shadowColor='#000';ctx.shadowBlur=3;
+      for(const line of state.outline){ctx.beginPath();line.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();}
+      ctx.restore();
+    }
   }
-  function invalidate(){el('upload-calibration-confirm').checked=false;el('upload-calibration-confirm').disabled=true;}
+  function invalidate(){state.outline=null;el('upload-calibration-confirm').checked=false;el('upload-calibration-confirm').disabled=true;}
   let anchor=null;
   function point(event){const b=canvas.getBoundingClientRect();return [Math.min(canvas.width-1,Math.max(0,(event.clientX-b.left)*canvas.width/b.width)),Math.min(canvas.height-1,Math.max(0,(event.clientY-b.top)*canvas.height/b.height))];}
   canvas.onpointerdown=event=>{
@@ -52,7 +57,7 @@
     const image=new Image();image.src='data:image/jpeg;base64,'+row.jpeg;await image.decode();state.image=image;
     if(state.upload.id!==uploadId || state.frameSequence!==sequence)return;
     canvas.width=state.upload.media.width;canvas.height=state.upload.media.height;draw();
-    el('upload-frame-time').textContent=`Source frame ${row.index} · ${row.seconds.toFixed(3)}s. Mark the basket and shooting area; add shooter and court corners as needed.`;
+    el('upload-frame-time').textContent=`Source frame ${row.index} · ${row.seconds.toFixed(3)}s. Mark the basket and shooting area; add shooter and court corners as needed. Shooter matching and court mapping start from this frame, so choose one near the start of the clip.`;
   }
   async function selectUpload(id) {
     state.upload=await api('/api/uploads/'+id);
@@ -97,8 +102,11 @@
   }
   el('upload-court').onchange=()=>{el('upload-calibration').hidden=!el('upload-court').checked;invalidate();};
   el('upload-calibration-preview').onclick=guard(async()=>{
-    await post(`/api/uploads/${state.upload.id}/calibration`,{...settings(),calibration_confirmed:true});
-    el('upload-calibration-confirm').disabled=false;status('Calibration geometry accepted. Review A–D on the frame, then confirm that all four are visible paint corners.');
+    if(!state.frame)throw Error('Choose a prepared upload and setup frame.');
+    // Only the four corners are needed to preview; the rest of the setup is checked when analysis starts.
+    const result=await post(`/api/uploads/${state.upload.id}/calibration`,{corners:state.marks.corners});
+    state.outline=result.outline;draw();
+    el('upload-calibration-confirm').disabled=false;status(result.status);
   });
   async function poll() {
     const job=state.job;if(!job)return;

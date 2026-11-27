@@ -8,7 +8,7 @@ from fastapi import HTTPException, Request
 from fastapi.responses import FileResponse
 from starlette.concurrency import run_in_threadpool
 from courtvision.uploads.storage import Store, read, sha
-from courtvision.uploads.settings import validate
+from courtvision.uploads.settings import check_corners, validate
 from .jobs import Jobs
 
 MAX_BYTES = 4 * 1024 ** 3
@@ -145,8 +145,11 @@ def install_upload_routes(api, device='auto', store=None, jobs=None):
         if info['state'] != 'ready':
             raise HTTPException(409, 'Wait for the prepared preview.')
         try:
-            checked = validate(options, info['media'])
-            return dict(corners=checked['corners'], status='Preview accepted; confirm visible paint corners.')
+            # Only the corners are checked here; the full setup is validated when the analysis starts.
+            from app.live.court import outline
+            fit = check_corners(options.get('corners') if isinstance(options, dict) else None, info['media'])
+            return dict(corners=options['corners'], outline=outline(fit['fit']['H_court_to_image']),
+                        status='Check the dashed grid sits on the painted key, then confirm the four corners.')
         except (ValueError, KeyError) as exc:
             raise HTTPException(400, str(exc))
 

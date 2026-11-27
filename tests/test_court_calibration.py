@@ -1,0 +1,116 @@
+"""Court calibration fixes: slow (cloud) frame rates, the paint preview grid and corner-only upload preview."""
+import unittest
+from types import SimpleNamespace
+
+import numpy as np
+
+from app.live.court import LiveCourt, frame_interval, locate_shot
+from courtvision.uploads.settings import check_corners, validate
+
+POINTS = [[60, 210], [60, 60], [250, 60], [250, 210]]          # A B C D around the key
+MEDIA = dict(width=320, height=240, frame_count=100)
+
+
+def texture():
+    return np.random.default_rng(1).integers(0, 256, (240, 320, 3), dtype=np.uint8)
+
+
+def calibrated(image):
+    court = LiveCourt(True)
+    pose = SimpleNamespace(frame_id=1, selection_id=None, selected=None, raw_keypoints=None)
+    court.record(image, 10.0, pose, [])
+    court.confirm(court.preview(1, POINTS)['preview_id'], True)
+    return court, pose
+
+
+def history(step, count):
+    """A shooter standing still, observed every ``step`` seconds up to the release at t = 2.0."""
+    raw = np.ones((17, 3)); raw[:, 2] = .9; raw[[15, 16], :2] = [[145, 195], [155, 195]]
+    rows = []
+    for i in range(count):
+        p = dict(xyxy=[100, 20, 200, 200], confidence=.9, footpoint=[150, 200], court_xy=[.5, .5], mapping_status='mapped',
+                 association=dict(reliable=True, id='track1'), position_estimate=dict(status='estimated', court_xy=[.5, .5]))
+        rows.append(dict(time=round(2.0 - (count - 1 - i) * step, 6), selection=1, raw=raw.tolist(), box=[100, 20, 200, 200],
+                         result=dict(calibration_id='cal1', registration=dict(valid=True), players=[p])))
+    return rows
+
+
+RELEASE = dict(status='associated_estimate', selection_id=1, release_seconds=2.0)
+
+
+class SlowFrameRateTests(unittest.TestCase):
+    def test_calibration_survives_cloud_frame_rate(self):
+        image = texture()
+        court, pose = calibrated(image)
+        for k in range(1, 8):                       # ~2 processed frames per second, as on the free cloud CPU
+            pose.frame_id = 1 + k
+            court.record(image, 10.0 + k * .5, pose, [])
+        view = court.snapshot([], [])
+        self.assertTrue(view['valid'], view['status'])
+        self.assertEqual(view['status'], 'Tracking calibrated paint.')
+
+    def test_a_stalled_feed_still_requires_recalibration(self):
+        image = texture()
+        court, pose = calibrated(image)
+        pose.frame_id = 2; court.record(image, 10.5, pose, [])
+        pose.frame_id = 3; court.record(image, 12.0, pose, [])    # 1.5 s with no frame
+        view = court.snapshot([], [])
+        self.assertFalse(view['valid'])
+        self.assertIn('recalibrate', view['status'])
+
+    def test_frame_interval_is_measured_from_the_stream(self):
+        self.assertAlmostEqual(frame_interval(history(.5, 7), 2.0), .5)
+        self.assertAlmostEqual(frame_interval(history(1 / 30, 40), 2.0), 1 / 30, places=4)
+        self.assertAlmostEqual(frame_interval(history(.5, 2), 2.0), 1 / 30)     # too few frames: 30 fps rules
+
+    def test_shot_is_located_at_two_and_five_fps(self):
+        for step in (.5, .2):
+            out = locate_shot(history(step, 8), RELEASE)
+            self.assertEqual(out['xy'], [.5, .5], step)
+
+    def test_30_fps_policy_is_unchanged(self):
+        self.assertEqual(locate_shot(history(1 / 30, 40), RELEASE)['xy'], [.5, .5])
+        rows = history(1 / 30, 40)
+        del rows[-12:-3]                              # a 0.3 s hole in a 30 fps stream is still a gap
+        self.assertIsNone(locate_shot(rows, RELEASE)['xy'])
+
+    def test_slow_stream_still_withholds_a_moving_or_hidden_shooter(self):
+        rows = history(.5, 8)
+        for row in rows:
+            row['result']['players'][0]['footpoint'][0] += row['time'] * 200
+        self.assertIsNone(locate_shot(rows, RELEASE)['xy'])
+        rows = history(.5, 8)
+        rows[-2]['raw'][15][2] = .1
+        rows[-3]['raw'][15][2] = .1
+        self.assertIsNone(locate_shot(rows, RELEASE)['xy'])
+
+
+class PreviewGridTests(unittest.TestCase):
+    def test_live_preview_returns_grid_through_the_clicked_corners(self):
+        court = LiveCourt(True)
+        court.record(texture(), 0, SimpleNamespace(frame_id=1), [])
+        preview = court.preview(1, POINTS)
+        grid = np.asarray(preview['outline'][0])              # side line u = 0: from A to B
+        np.testing.assert_allclose(grid[0], POINTS[0], atol=.2)
+        np.testing.assert_allclose(grid[-1], POINTS[1], atol=.2)
+        baseline = np.asarray(preview['outline'][1])          # v = 0: baseline from A to D
+        np.testing.assert_allclose(baseline[-1], POINTS[3], atol=.2)
+        self.assertEqual(len(preview['outline']), 10)
+
+    def test_upload_preview_needs_only_the_corners(self):
+        fit = check_corners(POINTS, MEDIA)
+        self.assertIn('H_court_to_image', fit['fit'])
+
+    def test_crossed_corners_get_a_plain_instruction(self):
+        with self.assertRaisesRegex(ValueError, 'Click them in order around it'):
+            check_corners([POINTS[0], POINTS[2], POINTS[1], POINTS[3]], MEDIA)
+
+    def test_starting_analysis_still_checks_the_whole_setup(self):
+        settings = dict(setup_frame=0, model='gru', pose_enabled=False, court_enabled=True, calibration_confirmed=True,
+                        corners=POINTS, hand='right')
+        with self.assertRaisesRegex(ValueError, 'basket and shooting'):
+            validate(settings, MEDIA)
+
+
+if __name__ == '__main__':
+    unittest.main()

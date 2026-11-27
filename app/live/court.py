@@ -9,6 +9,31 @@ import uuid
 import numpy as np
 from .pose import overlap
 
+# Live frames reach the court tracker at whatever rate the device processes them: ~10 fps on a laptop GPU,
+# ~2 fps on the free cloud CPU. The floor tracker validates every step itself (forward-backward optical flow +
+# RANSAC on the paint), so the adapter only refuses gaps long enough to suggest the feed stalled or the camera moved.
+MAX_FRAME_GAP=1.0
+# Shot-location timing policy, written for 30 fps (recorded integration). It widens only when frames are sparser,
+# so 10-30 fps behaviour is unchanged and 2-5 fps streams can still form the 3-observation stable block.
+BASE_GAP,BASE_LOOKBACK,BASE_BLOCK=.2,.5,.22
+
+
+def frame_interval(rows,at):
+    """Median spacing of the processed frames in the 3 s before release (at least 1/30 s)."""
+    times=[r['time'] for r in rows if at-3<=r['time']<=at+1e-6]
+    return max(float(np.median(np.diff(times))),1/30) if len(times)>2 else 1/30
+
+
+def outline(H,steps=4):
+    """Image polylines of the calibrated paint (edges plus quarter lines), so the user can check the fit."""
+    from courtvision.court_registration_v2.video_tracking import project
+    H=np.asarray(H,np.float64);lines=[]
+    for k in range(steps+1):
+        f=k/steps
+        lines.append(project([[f,v/20] for v in range(21)],H).round(1).tolist())   # side lines run baseline -> free-throw
+        lines.append(project([[u/20,f] for u in range(21)],H).round(1).tolist())   # baseline (f=0) ... free-throw line (f=1)
+    return lines
+
 
 def selected_player(row):
     box=row.get('box');players=row.get('result',{}).get('players',[])
@@ -29,10 +54,12 @@ def locate_shot(history,association):
     if person is None:return no('Court identity is ambiguous at release.')
     track=person['association']['id'];cal=release['result']['calibration_id']
     # Walk backwards without jumping across identity, calibration or observation gaps.
+    # A gap is judged against this stream's own frame spacing, never less strictly than at 30 fps.
+    dt=frame_interval(rows,at);gap,lookback,window=max(BASE_GAP,1.5*dt),max(BASE_LOOKBACK,2*dt+.05),max(BASE_BLOCK,2*dt+.02)
     continuous=[];last=at
-    for row in reversed([r for r in rows if at-.5<=r['time']<=at+1e-6]):
+    for row in reversed([r for r in rows if at-lookback<=r['time']<=at+1e-6]):
         p=selected_player(row)
-        if (last-row['time']>.2+1e-6 or row['selection']!=sid or p is None or
+        if (last-row['time']>gap+1e-6 or row['selection']!=sid or p is None or
             p['association']['id']!=track or row['result']['calibration_id']!=cal or
             not row['result']['registration']['valid']):break
         continuous.append((row,p));last=row['time']
@@ -40,7 +67,7 @@ def locate_shot(history,association):
     # Same conservative stable-block policy as recorded integration, in seconds.
     # Require visible ankles as extra live evidence; no recovery from suppressed contacts.
     for end in range(len(continuous)-1,1,-1):
-        finish=continuous[end][0]['time'];block=[v for v in continuous[:end+1] if finish-.22<=v[0]['time']<=finish]
+        finish=continuous[end][0]['time'];block=[v for v in continuous[:end+1] if finish-window<=v[0]['time']<=finish]
         if len(block)<3 or finish-block[0][0]['time']<.17-1e-6:continue
         if any(p.get('position_estimate',{}).get('status')!='estimated' or p.get('court_xy') is None for _,p in block):continue
         heights=np.array([p['xyxy'][3]-p['xyxy'][1] for _,p in block]);foot=np.array([p['footpoint'] for _,p in block]);xy=np.array([p['court_xy'] for _,p in block])
@@ -75,7 +102,7 @@ class LiveCourt:
         if self.processor is None:return
         # One explicit calibration pause may be long. The first resumed image
         # must still pass unchanged floor tracking; later gaps latch invalidity.
-        if self.sequence>0 and self.last_time is not None and not 0<seconds-self.last_time<=.2+1e-6:
+        if self.sequence>0 and self.last_time is not None and not 0<seconds-self.last_time<=MAX_FRAME_GAP+1e-6:
             self.processor.tracker.active=False;self.error='Frame gap: recalibrate before mapping new shots.'
         self.sequence+=1
         try:
@@ -88,18 +115,17 @@ class LiveCourt:
             self.processor.tracker.active=False;self.error='Court tracking unavailable; recalibrate. '+str(exc)
 
     def preview(self,frame_id,points):
-        from courtvision.backend.contracts import named_calibration
-        from courtvision.court_registration_v2.video_tracking import NAMES
         if not self.enabled or self.image is None:raise ValueError('Enable court mapping and start the feed first.')
         if type(frame_id)!=int or frame_id!=self.frame_id:raise ValueError('Calibration image changed. Pause and mark the current image.')
         if not isinstance(points,list) or len(points)!=4:raise ValueError('Mark all four visible paint corners.')
         if any(not isinstance(p,list) or len(p)!=2 or any(type(v) not in (int,float) or not np.isfinite(v) for v in p) for p in points):raise ValueError('Invalid corner pixels.')
         h,w=self.image.shape[:2]
         if any(not 0<=x<w or not 0<=y<h for x,y in points):raise ValueError('Corners must be inside the image.')
-        named={name:dict(x=points[i][0],y=points[i][1],visibility='visible') for name,i in zip(NAMES,[0,3,1,2])}
-        fit=named_calibration(named,None,w,h)
+        from courtvision.uploads.settings import check_corners
+        fit=check_corners(points,dict(width=w,height=h))   # same A-B-C-D rules and messages as the upload page
         self.pending=dict(id=uuid.uuid4().hex,frame_id=frame_id,fit=fit)
-        return dict(preview_id=self.pending['id'],points=points,status='Review A-D, then confirm. A-D is the basket baseline; B-C is the free-throw line.')
+        return dict(preview_id=self.pending['id'],points=points,outline=outline(fit['fit']['H_court_to_image']),
+                    status='Check the dashed grid sits on the painted key, then confirm. A-D is the basket baseline; B-C is the free-throw line.')
 
     def confirm(self,preview_id,confirmed):
         from courtvision.backend.processor import FrameProcessor,frame_digest
