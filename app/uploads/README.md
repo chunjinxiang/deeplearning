@@ -15,6 +15,8 @@ recorded snapshot and live-camera routes remain available.
    and confirm compatibility, or choose enrolment. For court mapping, mark the
    four visible paint corners A–B–C–D, preview, then confirm. The existing court
    geometry validator and tracking backend are used. Do not guess hidden corners.
+   Which lines to click, how to check the preview grid, and a worked example:
+   [docs/COURT_CALIBRATION.md](../../docs/COURT_CALIBRATION.md).
 5. Select **Analyse video**. Progress reports original frames processed; cancel
    stops the worker and retains the upload. Completed results open across all
    three existing pages. Saved analysis can be reopened without model inference.

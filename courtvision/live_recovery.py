@@ -29,6 +29,28 @@ def duplicate_evidence(a,b):
     return shared>=6 and shared/min(len(left),len(right))>=.5
 
 
+class HiddenCrossingRimTop(RimTopAnalyzer):
+    """RimTopAnalyzer that also ends an attempt whose rim crossing was hidden.
+
+    When the ball drops through the net it is often not detected for a few frames. If that gap spans the rim line,
+    no crossing can be built, so the attempt stayed open until its 3 s timeout plus cooldown and a quick follow-up
+    shot was ignored. Here, once the ball has been lost across the rim line and is then seen clearly below the rim
+    (the same ``below_margin`` the crossing rule uses), the attempt closes as "unknown". Only the geometric
+    bookkeeping changes: the shot was already proposed, and its made/missed result still comes from the frozen
+    model. Attempts whose crossing is observed behave exactly as before.
+    """
+    def update(self,point,hoop):
+        a=self.active
+        if a is not None and self.previous is not None and point.frame-self.previous.frame>self.config.max_gap+1:
+            a['crossing_hidden']=True
+        result=super().update(point,hoop)
+        if result is None and self.active is a and a is not None and a.get('crossing_hidden') and a['cross_x'] is None:
+            x1,y1,x2,_=a['hoop']
+            if not point.interpolated and point.y>=y1+self.config.below_margin*(x2-x1):
+                return self._finish(point.frame,'unknown','crossing_hidden')
+        return result
+
+
 class ProposalStream:
     def __init__(self,config,width,secondary=False,wide=False,room_recovery=False):
         cfg=copy.deepcopy(config)
@@ -40,7 +62,7 @@ class ProposalStream:
         if wide:cfg['shot']['approach_padding']=2.5
         geometry=ShotConfig(**cfg['shot'])
         self.attempts=AttemptDetector(geometry,AttemptConfig(**cfg['attempt']))
-        self.attempts.geometry=RimTopAnalyzer(geometry)
+        self.attempts.geometry=HiddenCrossingRimTop(geometry)
         self.history=deque();self.pending=deque()
 
     def update(self,tick,detections):

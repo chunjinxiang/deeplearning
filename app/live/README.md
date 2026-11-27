@@ -1,5 +1,16 @@
 # Live shooting in the main dashboard
 
+## Court calibration and shot finding fixes (27 November 2026)
+
+Found with a 20-second uploaded clip (3 shots, only 1 found; court never placed). How to mark the corners for that clip, and why wrong corners put dots behind the board: [docs/COURT_CALIBRATION.md](../../docs/COURT_CALIBRATION.md). Tests: `tests/test_court_calibration.py`, `tests/test_shot_proposal_fixes.py`.
+
+- **Court calibration at cloud speed.** The live court adapter dropped its calibration whenever processed frames were over 0.2 s apart, which is every frame on the ~2 fps cloud CPU. The floor tracker checks every step itself, so only gaps over 1 s now need recalibration. Shot location keeps the 30 fps stable-block rule but scales its timing to the stream's frame spacing (10–30 fps unchanged).
+- **Preview checks only the corners.** On the upload page, *Preview paint calibration* no longer asks for the basket, shooting area, shooter or player name first. Both pages draw the calibrated key as a dashed grid through A–D before you confirm.
+- **Fake ball on the rim.** The detector can report part of the rim as a ball in almost every frame (confidence 0.10–0.27). The tracker locked onto it whenever the real ball was briefly lost and then ignored the real flight. With the basket and shooting area selected, a low-confidence ball (< 0.5) that stays at the basket for 1 s is now ignored (`app/live/regions.py`, `StaticRimBall`).
+- **Crossing hidden by the net.** If the ball vanished while dropping through the net, the attempt stayed open for its 3 s timeout and a quick follow-up shot was ignored. It now closes as soon as the ball is seen well below the rim (`courtvision/live_recovery.py`, `HiddenCrossingRimTop`). Made/missed still comes from the frozen model; attempts whose crossing is seen behave as before.
+- **Court locations withheld on good shots.** Three detector hiccups blocked them: the same ball boxed twice (shooter matching saw "competing balls"), the shooter boxed twice for one frame (the walk back from release stopped there), and one 0.10 ankle-to-box distance that counted normal ankle height as error and failed side-on shooters. Duplicate ball boxes are now merged (`merge_duplicate_balls`), a frame with no clear shooter is skipped as a missing observation (a different person, lost calibration or a gap over the time limit still stop the walk), and the ankle check uses separate limits: 12% of box height sideways, up to 15% above the box bottom, at most 3% below it.
+- Replaying the clip's recorded frames: **1 → 3 shot windows, 0 → 3 matched to the shooter, 0 → 3 court locations**. Court tracking stayed valid for 599 of 600 frames.
+
 ## Posture cues and result timing (26 November 2026): front end only
 
 **Posture feedback is now shown as a cue, not just a score.** When live form feedback is on, a **Posture feedback** card beside the video shows the latest matched shot:
