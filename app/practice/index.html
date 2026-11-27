@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CourtVision · Practice analysis</title>
+<style>
+:root { color-scheme:dark; font:16px/1.5 Inter,"Segoe UI",sans-serif; background:#101214; color:#f4f3ef; }
+* { box-sizing:border-box; }
+body { margin:0; }
+header, main { width:min(1140px,92%); margin:auto; }
+header { display:flex; align-items:center; gap:.6rem; padding:22px 0; border-bottom:1px solid #35383a; font-weight:700; }
+.ball { width:18px; height:18px; background:#ff944d; border-radius:50%; }
+h1 { font-size:clamp(2.15rem,5vw,3.6rem); letter-spacing:-.055em; margin:32px 0 2px; line-height:1.15; }
+h2 { font-size:1.2rem; margin:0; }
+p { color:#bac0c3; }
+.meta { margin:4px 0 24px; }
+.grid { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr); gap:22px; align-items:start; }
+video { display:block; width:100%; aspect-ratio:16/9; background:#090a0b; border-radius:10px; }
+.actions { margin:18px 0; display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+button { border:0; font:inherit; font-weight:650; cursor:pointer; color:#19140f; background:#ff944d; padding:11px 18px; border-radius:7px; }
+button:disabled { opacity:.55; cursor:wait; }
+button:focus-visible { outline:3px solid white; outline-offset:2px; }
+#status { color:#bdc3c5; font-size:.93rem; }
+progress { width:100%; accent-color:#ff944d; }
+aside { background:#1c1f21; border:1px solid #363a3c; border-radius:10px; padding:20px; }
+.totals { display:grid; grid-template-columns:repeat(3,1fr); margin:18px 0; padding-bottom:14px; border-bottom:1px solid #383c3e; }
+dt { color:#bec3c5; font-size:.85rem; }
+dd { font-size:1.8rem; font-weight:650; margin:0; }
+ul { padding:0; list-style:none; margin-bottom:0; }
+li { display:flex; justify-content:space-between; align-items:center; border-top:1px solid #343839; padding:10px 0; gap:8px; }
+.seek { background:transparent; padding:3px 0; color:#ffab73; font-weight:500; text-decoration:underline; }
+@media(max-width:760px) { .grid { grid-template-columns:1fr; } aside { margin-bottom:24px; } }
+</style>
+</head>
+<body>
+<header><span class="ball" aria-hidden="true"></span>CourtVision</header>
+<main>
+  <h1>Practice analysis</h1>
+  <p class="meta">20-second court recording · Combined GRU · CPU inference</p>
+  <div class="grid">
+    <section aria-label="Practice recording">
+      <video id="video" src="/sample.mp4#t=0.01" controls playsinline preload="auto" aria-label="Basketball practice recording"></video>
+      <div class="actions"><button id="start" disabled>Analyze practice sample</button><span id="status" role="status"></span></div>
+      <progress id="progress" aria-label="Frames processed" hidden></progress>
+    </section>
+    <aside><h2>Shot results</h2>
+      <dl class="totals"><div><dt>Made</dt><dd id="made">—</dd></div><div><dt>Missed</dt><dd id="missed">—</dd></div><div><dt>Unknown</dt><dd id="unknown">—</dd></div></dl>
+      <p id="summary">Run the analysis to see each attempt and its timestamp.</p>
+      <ul id="shots"></ul>
+    </aside>
+  </div>
+</main>
+<script>
+const element = id => document.getElementById(id);
+const start = element('start'), statusText = element('status'), progress = element('progress');
+function show(run) {
+  const busy = run.status === 'loading' || run.status === 'processing';
+  start.disabled = busy;
+  start.textContent = run.status === 'complete' ? 'Analyze again' : 'Analyze practice sample';
+  progress.hidden = !busy;
+  progress.max = run.total;
+  progress.value = run.frames;
+  const status = {ready:'', loading:'Loading model…', processing:run.frames + ' / ' + run.total + ' frames',
+    complete:run.frames + ' frames in ' + run.total_seconds + ' s', failed:run.message};
+  statusText.textContent = status[run.status];
+  for (const key of ['made', 'missed', 'unknown']) element(key).textContent = run.counts?.[key] ?? '—';
+  element('summary').textContent = run.events ? run.events.length + ' attempts detected' :
+    (busy ? 'Results appear when the clip finishes.' : 'Run the analysis to see each attempt and its timestamp.');
+  const list = element('shots');
+  list.replaceChildren();
+  for (const [index, event] of (run.events ?? []).entries()) {
+    const row = document.createElement('li'), seek = document.createElement('button');
+    seek.className = 'seek'; seek.textContent = 'Shot ' + (index + 1) + ' · ' + event.start_seconds.toFixed(2) + ' s';
+    seek.onclick = () => { element('video').currentTime = event.start_seconds; };
+    const outcome = document.createElement('span');
+    outcome.textContent = event.predicted;
+    row.append(seek, outcome); list.append(row);
+  }
+  return busy;
+}
+async function refresh(method) {
+  start.disabled = true;
+  try {
+    const response = await fetch('/api/practice', {method, cache:'no-store'});
+    if (!response.ok) throw new Error('Request failed');
+    if (show(await response.json())) setTimeout(() => refresh('GET'), 1000);
+  } catch {
+    statusText.textContent = 'Could not reach the server. Retry to reconnect.';
+    start.disabled = false;
+  }
+}
+start.onclick = () => refresh('POST');
+refresh('GET');
+</script>
+</body>
+</html>

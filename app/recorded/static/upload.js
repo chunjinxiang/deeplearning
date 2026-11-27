@@ -135,7 +135,7 @@
     if(state.job){const j=state.job;await post(`/api/${j.kind==='uploads'?'uploads':'upload-runs'}/${j.id}/cancel`,{});}
   });
   function enrolment() {
-    const review=window.CourtVisionReview;if(!review?.data.run_id){el('upload-enrolment').hidden=true;return;}
+    const review=window.CourtVisionReview;if(!review?.data.run_id || review.data.practice_url){el('upload-enrolment').hidden=true;return;}
     const parent=el('upload-candidates');parent.replaceChildren();
     const rows=review.data.records.filter(x=>x.pose.eligible_reference);
     el('upload-enrolment').hidden=document.body.dataset.page!=='pose' || !rows.length;

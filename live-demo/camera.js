@@ -52,8 +52,8 @@ el("connect").onclick = async () => {
     el("camera").replaceChildren(...cameras.map((d,i)=>new Option(d.label || `Camera ${i+1}`,d.deviceId)));
     const phone = cameras.find(d=>/iphone|continuity/i.test(d.label));
     if(phone) el("camera").value=phone.deviceId;
-    el("status").textContent="Select your iPhone, then start the camera.";
-  } catch(err) { el("status").textContent="Camera access failed. Allow camera access in the browser and macOS settings. "+err.message; }
+    el("status").textContent="Select your camera, then click Start camera.";
+  } catch(err) { el("status").textContent="Camera access failed. Allow camera access in your browser and device settings. "+err.message; }
   finally { if(permission) permission.getTracks().forEach(t=>t.stop()); }
 };
 async function post(path, options={}) {
@@ -105,14 +105,14 @@ async function start(sample) {
     el("source-label").textContent=sample ? "Source preview · practice sample" : "Source preview · opening camera";
     if(sample){video.playbackRate=settings.sampleRate?.() || 1;video.src=settings.sampleUrl || "/sample.mp4";}
     else {
-      if(!el("camera").value) throw Error("Choose Find cameras, then select the iPhone.");
+      if(!el("camera").value) throw Error("Choose Find cameras, then select a camera.");
       const acquired = await navigator.mediaDevices.getUserMedia({audio:false,video:{
         deviceId:{exact:el("camera").value},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}}});
       if(id!==run){acquired.getTracks().forEach(t=>t.stop());return;}
       stream=acquired;video.srcObject=stream;
       const track=stream.getVideoTracks()[0];
       el("source-label").textContent="Source preview · "+track.label;
-      track.onended=()=>{if(id===run)stop("macOS ended the camera session. Close other camera apps and select the iPhone again.");};
+      track.onended=()=>{if(id===run)stop("The camera disconnected. Reconnect it or select another camera.");};
     }
     await video.play();
     if(id!==run)return;
@@ -150,7 +150,7 @@ async function start(sample) {
       if(video.readyState<2 || time===null || stream?.getVideoTracks()[0]?.muted || video.paused){
         waitingSince ??= performance.now();
         if(performance.now()-waitingSince>1500)el("status").textContent=
-          stream?.getVideoTracks()[0]?.muted ? "macOS has paused this camera. Resume Continuity Camera on the iPhone." :
+          stream?.getVideoTracks()[0]?.muted ? "The camera feed is paused. Check the source device and resume capture." :
           "Waiting for new video frames. Keep this tab visible. The session will resume automatically.";
         await new Promise(resolve=>setTimeout(resolve,8));continue;
       }
@@ -160,7 +160,7 @@ async function start(sample) {
       last=Math.round(time*30);
       const blob=await new Promise(resolve=>snapshot.toBlob(resolve,"image/jpeg",.90));
       if(id!==run)return;
-      const slow=setTimeout(()=>{if(id===run)el("status").textContent="Camera frame received. Waiting for model inference on the laptop…";},1800);
+      const slow=setTimeout(()=>{if(id===run)el("status").textContent="Camera frame received. Waiting for the dashboard server…";},1800);
       let data;
       try {
         data=await current.frame(time, blob);
