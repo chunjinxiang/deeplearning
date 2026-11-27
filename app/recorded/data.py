@@ -17,6 +17,22 @@ def digest(path):
     return h.hexdigest()
 
 
+def matches_saved_hash(path, expected):
+    """True if the file, or the same text with the other line-ending convention, has the recorded SHA-256.
+
+    The saved input hashes were taken on a Windows checkout (CRLF line endings). Git stores these JSON files with
+    LF, and Mac/Linux checkouts keep LF, so the exact bytes differ while the content is identical. Any other
+    change, including an edited value, still fails. Binary files must match exactly.
+    """
+    if digest(path) == expected:
+        return True
+    data = Path(path).read_bytes()
+    if b'\0' in data:
+        return False
+    lf = data.replace(b'\r\n', b'\n')
+    return any(hashlib.sha256(text).hexdigest() == expected for text in (lf, lf.replace(b'\n', b'\r\n')))
+
+
 def load_review(root=ROOT, snapshot_name='combined_recorded_v6.json'):
     root = Path(root)
     if snapshot_name not in {'combined_recorded_v1.json','combined_recorded_v2.json','combined_recorded_v3.json','combined_recorded_v4.json','combined_recorded_v5.json','combined_recorded_v6.json'}:
@@ -27,7 +43,7 @@ def load_review(root=ROOT, snapshot_name='combined_recorded_v6.json'):
         raise ValueError('Unsupported combined result format.')
     for relative, expected in data['input_sha256'].items():
         path = (root / relative).resolve()
-        if not path.is_relative_to(root.resolve()) or digest(path) != expected:
+        if not path.is_relative_to(root.resolve()) or not matches_saved_hash(path, expected):
             raise ValueError(f'Saved input changed: {relative}')
     events = json.loads((root / 'outputs/live_development_replay_v1/all_frames_events.json').read_text())
     protocol = json.loads((root / 'outputs/live_development_replay_v1/protocol.json').read_text())

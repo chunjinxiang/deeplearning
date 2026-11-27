@@ -21,6 +21,11 @@ def create_app(review=None, media=None, live_service=None, device='auto', upload
     except FileNotFoundError:
         # A portable live bundle need not carry private recorded-analysis caches.
         data, video = None, None
+    except ValueError as error:
+        # A saved recorded input failed verification. Keep live camera and upload analysis available;
+        # the page reports recorded review as unavailable instead of the whole dashboard failing to start.
+        print(f'Recorded review unavailable: {error}', flush=True)
+        data, video = None, None
     service = live_service or DashboardLiveService(device)
     @asynccontextmanager
     async def lifespan(api):
