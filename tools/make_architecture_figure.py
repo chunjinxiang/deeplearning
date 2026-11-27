@@ -195,7 +195,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 # ===================================== Top row: the whole pipeline =====================================
 text(0.3, 0.15, 12, 0.45, [[("CourtVision architecture", dict(bold=True, size=20)),
-                            ("   one phone camera  →  made / missed · form consistency · shot location", dict(size=13, color=GREY))]])
+                            ("   basketball video  →  made / missed · form consistency · shot location", dict(size=13, color=GREY))]])
 ROW = 0.8                      # top of the row
 MIDY = ROW + 1.35              # vertical centre of the row
 

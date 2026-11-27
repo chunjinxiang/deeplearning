@@ -1,6 +1,6 @@
 # System overview: how CourtVision works, and where the code is
 
-From one phone camera, CourtVision answers three questions for every basketball shot:
+From basketball video (a live camera, an uploaded clip or a recorded session), CourtVision answers three questions for every shot:
 
 1. **Made or missed?**
 2. **How consistent was the shooter's form?** A 0–100 score plus a posture cue such as *"Release: shooting elbow further out than your usual shots"*.
@@ -17,7 +17,7 @@ For the numbers behind each model, see [MODEL_DEVELOPMENT.md](MODEL_DEVELOPMENT.
 Editable source: [figures/architecture/courtvision_architecture.pptx](figures/architecture/courtvision_architecture.pptx).
 
 ```
-Phone camera / uploaded video
+Live camera / uploaded video
  └─ YOLO11n detector (fine-tuned on our frames): ball · hoop · player boxes
      ├─ SHOOTING  ball + hoop tracking → shot detected → ball path around the rim (32 × 6)
      │            → GRU or 1D CNN (3 seeds averaged) → MADE / MISSED / UNKNOWN

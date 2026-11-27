@@ -1,6 +1,6 @@
 # CourtVision
 
-**Basketball shot analytics from a single phone camera.** AAI3001 Computer Vision and Deep Learning, Group 16: Jin Xiang · Justin · Xin Chian · Zin · Jun Yang. 
+**Basketball shot analytics with deep learning and computer vision.** AAI3001 Computer Vision and Deep Learning, Group 16: Jin Xiang · Justin · Xin Chian · Zin · Jun Yang. 
 
 For every shot, CourtVision answers three questions and shows the answers in one dashboard:
 
@@ -10,7 +10,7 @@ For every shot, CourtVision answers three questions and shows the answers in one
 | **How consistent was the form?** | YOLO11-pose keypoints + MotionBERT features, compared with the player's own 10 reference shots → 0–100 score and a **posture cue** (e.g. *"Release: shooting elbow further out than your usual shots"*) | Pose consultant |
 | **Where was it taken?** | 4 clicked paint corners → homography → shooter's feet just before release | Court map |
 
-It runs on a **live iPhone camera**, an **uploaded video** or a **recorded session**. It runs locally (Windows + NVIDIA GPU, or a MacBook M4) and in the cloud (Docker on Hugging Face Spaces, on branch `feature/cloud-deployment`).
+It runs on a **live iPhone camera**, an **uploaded video** or a **recorded session**. It runs locally (Windows + NVIDIA GPU, or a MacBook M4) and in the cloud (Docker on Hugging Face Spaces; see [Run on the cloud](#run-on-the-cloud)).
 
 ![Shooting analysis page](docs/figures/recorded_dashboard_dark.png)
 
@@ -49,7 +49,7 @@ It runs on a **live iPhone camera**, an **uploaded video** or a **recorded sessi
 The same flow as text:
 
 ```
-Phone camera / uploaded video
+Live camera / uploaded video
  └─ YOLO11n detector (fine-tuned on our frames): ball · hoop · player
      ├─ SHOOTING  track ball + hoop → detect a shot → ball path around the rim (32 steps × 6 values)
      │            → GRU or 1D CNN (3 trained copies averaged) → MADE / MISSED / UNKNOWN
@@ -166,7 +166,7 @@ Each number has its own test scope, so don't merge them into one accuracy figure
 
 ### Made / missed model
 - **One court.** All our own court footage is from one covered outdoor court, filmed over two visits (plus room rehearsals with a miniature hoop). Other courts, lighting and camera heights are untested.
-- **Single camera, 2D.** A miss that passes in front of or behind the rim can look like a make in 2D. Many of the remaining false makes are near-rim misses of this kind.
+- **2D video.** A miss that passes in front of or behind the rim can look like a make in 2D. Many of the remaining false makes are near-rim misses of this kind.
 - **Small tests.** The clean test has 88 shots (21 makes). JX and JY are **the same 88 shots seen twice**, not 176. One make changes made-recall by about 5 points.
 - **Reused development data.** The 44-shot practice recording and the 23-shot validation set guided design choices, so their numbers are development results.
 - **The deployed model was fixed before testing.** On visit 2, the 525-shot GRU actually scored higher (90.0% / 87.0%), but switching to it now would mean choosing on the test.
