@@ -11,7 +11,7 @@ from packaging.utils import canonicalize_name
 
 from courtvision.pose.shot_index import ROOT
 
-LOCK = ROOT / "requirements-pose.lock.txt"
+LOCK = ROOT / "requirements" / "requirements-pose.lock.txt"
 FREEZE_BUILD = {"torch": "cu130", "torchvision": "cu130"}      # the build the scorers were frozen with
 EXPORT_ONLY = ("nncf", "onnxslim")                            # belong in .venv-export (requirements-export.txt), never in the app's
 

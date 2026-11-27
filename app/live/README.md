@@ -161,7 +161,7 @@ bash start-dashboard-mac.sh
 ```
 
 Native Apple Silicon Python 3.12/3.13 is required. The launcher verifies packaged
-bytes and installs requirements-upload.txt (including the live dependencies).
+bytes and installs requirements/requirements-upload.txt (including the live dependencies).
 Use --device cpu for accelerator troubleshooting; actual Mac timing still needs
 a rehearsal. See the guide for ten-shot enrolment and teammate testing.
 
@@ -350,7 +350,7 @@ runtime requirements with the pose lock as constraints (constraints do not insta
 all optional packages):
 
 ```powershell
-.\.venv-integration\Scripts\python.exe -m pip install -r requirements-live-dashboard.txt -c requirements-pose.lock.txt
+.\.venv-integration\Scripts\python.exe -m pip install -r requirements/requirements-live-dashboard.txt -c requirements/requirements-pose.lock.txt
 .\.venv-integration\Scripts\python.exe -m app.main --device cuda
 ```
 

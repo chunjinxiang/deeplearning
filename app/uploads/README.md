@@ -58,7 +58,7 @@ Windows PowerShell, from the repository root:
 
 ```powershell
 py -3.13 -m venv .venv-upload
-.\.venv-upload\Scripts\python.exe -m pip install -r requirements-upload.txt
+.\.venv-upload\Scripts\python.exe -m pip install -r requirements/requirements-upload.txt
 .\.venv-upload\Scripts\python.exe -m app.main --device cpu
 ```
 
@@ -73,7 +73,7 @@ macOS Terminal:
 ```bash
 python3.13 -m venv .venv-upload
 source .venv-upload/bin/activate
-python -m pip install -r requirements-upload.txt
+python -m pip install -r requirements/requirements-upload.txt
 python -m app.main --device auto
 ```
 

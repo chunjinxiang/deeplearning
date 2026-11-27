@@ -41,7 +41,7 @@ def main():
     labels=[dict(id=r['shot_id'],start_seconds=int(r['start_frame'])/30,end_seconds=int(r['end_frame'])/30,outcome=r['outcome']) for r in original_labels]
     cap=cv2.VideoCapture(str(source));width=int(cap.get(3));height=int(cap.get(4));fps=cap.get(cv2.CAP_PROP_FPS);n=int(cap.get(cv2.CAP_PROP_FRAME_COUNT));cap.release()
     assert (width,height,n)==(3840,2160,5400) and abs(fps-30)<1e-6
-    manifest=json.loads((root/'ASSETS_MANIFEST.json').read_text())
+    manifest=json.loads((root/'deploy/assets/ASSETS_MANIFEST.json').read_text())
     protected={r['path']:sha(root/r['path']) for r in manifest['files']}
     production=['live-demo/engine.py','courtvision/live_recovery.py','courtvision/uploads/pipeline.py','courtvision/core.py','app/live/regions.py']
     protected.update({p:sha(root/p) for p in production})

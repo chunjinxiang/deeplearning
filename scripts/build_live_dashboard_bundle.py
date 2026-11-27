@@ -15,8 +15,8 @@ def package_bytes(path):
 
 def payload(root=ROOT, asset_source=None):
     names = [
-        'start-dashboard-mac.sh', 'requirements-live-dashboard.txt', 'requirements-upload.txt',
-        'requirements-pose.lock.txt', 'tools/check_dashboard_package.py',
+        'deploy/mac/start-dashboard-mac.sh', 'requirements/requirements-live-dashboard.txt',
+        'requirements/requirements-upload.txt', 'requirements/requirements-pose.lock.txt', 'tools/check_dashboard_package.py',
         'docs/mac_demo_rehearsal.md', 'app/live/README.md', 'app/uploads/README.md',
         'live-demo/engine.py', 'live-demo/frame-buffer.js', 'live-demo/camera.js',
         'live-demo/session.js', '.cache/models/yolo11m-pose.pt',
@@ -74,6 +74,8 @@ def main():
     for name, expected in scorer_assets.items():
         if name not in entries or hashlib.sha256(entries[name]).hexdigest() != expected:
             raise ValueError('Missing or changed form scorer asset: ' + name)
+    # The Mac launcher lives in deploy/mac/ in the repository and at the top of the extracted bundle.
+    entries['start-dashboard-mac.sh'] = entries.pop('deploy/mac/start-dashboard-mac.sh')
     entries['README.md'] = (ROOT / 'docs/mac_demo_rehearsal.md').read_bytes()
     head = subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip()
     dirty = bool(subprocess.check_output(['git', '-C', str(ROOT), 'status', '--porcelain'], text=True).strip())

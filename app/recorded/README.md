@@ -68,7 +68,7 @@ presentation-only update, a hard refresh (Ctrl+Shift+R) reloads the styling and
 controls; the saved snapshot remains unchanged.
 If the port is busy, use `-m app.main --port 8767` and open that port instead.
 No notebook setup cells are required. Use the integration environment, not the
-shooting environment; requirements are already in `requirements-integration.txt`.
+shooting environment; requirements are already in `requirements/requirements-integration.txt`.
 
 The first command creates a silent 720p H264 playback copy of the original
 330-second recording. The original remains untouched. Subsequent runs verify

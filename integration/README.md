@@ -71,14 +71,14 @@ The recorded run used Python 3.13.7 and the core numerical/model versions from
 `.venv-video`, whose shooting runtime remains unchanged.
 
 For a new Windows NVIDIA machine, create a separate Python 3.13.7 environment,
-then install `requirements-integration.txt` with the appropriate PyTorch index:
+then install `requirements/requirements-integration.txt` with the appropriate PyTorch index:
 
 ```powershell
 uv venv .venv-integration --python 3.13.7
-uv pip install --python .venv-integration/Scripts/python.exe -r requirements-integration.txt --extra-index-url https://download.pytorch.org/whl/cu130 --index-strategy unsafe-best-match
+uv pip install --python .venv-integration/Scripts/python.exe -r requirements/requirements-integration.txt --extra-index-url https://download.pytorch.org/whl/cu130 --index-strategy unsafe-best-match
 ```
 
-`requirements-pose.lock.txt` is retained verbatim as the teammate's complete
+`requirements/requirements-pose.lock.txt` is retained verbatim as the teammate's complete
 freeze reference. Optional ONNX/OpenVINO/TensorRT export engines are not installed
 for this PyTorch-only smoke test. The full SPL fingerprint test needs SPL data and
 was not run here; loading the frozen model and mappings is hash-verified instead.

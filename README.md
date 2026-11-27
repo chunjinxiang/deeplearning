@@ -23,8 +23,8 @@ It runs on a **live iPhone camera**, an **uploaded video** or a **recorded sessi
 5. [How the models improved](#how-the-models-improved)
 6. [Limitations](#limitations)
 7. [Run the dashboard](#run-the-dashboard)
-8. [Environments](#environments)
-9. [Files in the top folder](#files-in-the-top-folder)
+8. [Run on the cloud](#run-on-the-cloud)
+9. [Environments](#environments)
 10. [Repository layout](#repository-layout)
 11. [Notebooks](#notebooks)
 12. [Tests](#tests)
@@ -82,7 +82,7 @@ Details: [docs/SYSTEM_OVERVIEW.md](docs/SYSTEM_OVERVIEW.md).
 | Roboflow basketball set · Basketball-51 (10,279 clips) · TrackID3x3 (400 shots labelled by us) · SPL Open Data (583 motion-capture free throws) · COCO | Public, curated | Detector starting point, image-classifier pretraining, extra trajectories, pose training, pose-model replay |
 
 - **Splits:** always by shot, recording session or player, never by random frames. Test footage was locked before any prediction.
-- **Labelling tools:** `shotannotation.py`, `tools/label_session.py`, `tools/label_release.py`, `tools/review_shots.py`.
+- **Labelling tools:** `tools/shotannotation.py`, `tools/label_session.py`, `tools/label_release.py`, `tools/review_shots.py`.
 
 ---
 
@@ -191,19 +191,30 @@ Each number has its own test scope, so don't merge them into one accuracy figure
 
 ## Run the dashboard
 
-Model weights, videos and caches are local assets, not in Git. The practice-asset bundle is attached to the GitHub release `practice-assets-v1`.
+Model weights, videos and caches are local assets, not in Git. Nothing needs retraining: the frozen models come from the private GitHub release `practice-assets-v1` (`courtvision-practice-v1.zip`). Fetch them once into the right folders, with checksums verified:
+
+```bash
+python tools/setup_demo_assets.py
+```
+
+This needs `gh auth login` with read access to the repository. If you already downloaded the ZIP (or have the team's `CourtVision-dashboard.zip`), add `--from-zip path/to/the.zip`.
 
 **Windows (NVIDIA GPU):**
 
 ```powershell
+.\.venv-integration\Scripts\python.exe -m pip install -r requirements/requirements-upload.txt
 .\.venv-integration\Scripts\python.exe -m app.main --device cuda
 ```
 
-**MacBook (Apple Silicon):** extract the dashboard bundle, then:
+**MacBook (Apple Silicon), from this repository:**
 
 ```bash
-bash start-dashboard-mac.sh
+bash deploy/mac/start-dashboard-mac.sh
 ```
+
+From an extracted dashboard bundle, the launcher sits at the top of the bundle: run `bash start-dashboard-mac.sh` there.
+
+**Any machine, CPU only:** `python -m app.main --device auto`.
 
 Open **http://127.0.0.1:8766**, then choose one of:
 - **Shooting analysis → Recorded review**: saved results for the practice recording;
@@ -228,22 +239,53 @@ The latest cue appears beside the video. In recorded review, the **Pose consulta
 
 ---
 
+## Run on the cloud
+
+The hosted dashboard is the Hugging Face Docker Space **Cretis/courtvision-practice**: [cretis-courtvision-practice.hf.space](https://cretis-courtvision-practice.hf.space/). It runs `app.space:create_space` on CPU Basic. Each browser gets its own private uploads, profiles and live session (up to four at once, cleared after an hour idle). The fixed [practice runner](https://cretis-courtvision-practice.hf.space/practice) is shared.
+
+**Run the same image locally with Docker.** Put the release ZIP at `outputs/release-assets/courtvision-practice-v1.zip`, then, from the repository root:
+
+```bash
+docker build --platform linux/amd64 -f deploy/docker/Dockerfile -t courtvision-practice .
+```
+
+```bash
+docker run --rm -p 127.0.0.1:7860:7860 courtvision-practice
+```
+
+Open http://127.0.0.1:7860. Without the ZIP, pass a GitHub read token instead: add `--secret id=GH_TOKEN,env=GH_TOKEN` to the build command. Behind an HTTPS-inspecting proxy, add `--secret id=pip_ca,src=path/to/ca.pem`.
+
+**Publish an update to the Space:**
+1. Export the build inputs into a new, empty folder outside the repository:
+   ```bash
+   python tools/prepare_space.py ../courtvision-space-upload
+   ```
+   This copies `deploy/docker/Dockerfile` and its ignore file to the folder's root (where Hugging Face expects them), plus the app code and `deploy/huggingface/README.md` as the Space card.
+2. Upload the **contents** of that folder to the Space root, in the web UI or with `hf upload Cretis/courtvision-practice ../courtvision-space-upload . --repo-type space`. The Space's `GH_TOKEN` build secret downloads and verifies the models.
+3. When the Space shows **Running**, compare the practice sample against the Windows CPU reference (0 made, 2 missed, 1 unknown):
+   ```bash
+   python tools/check_practice_demo.py --url https://cretis-courtvision-practice.hf.space
+   ```
+   Without `--url`, the check runs against a local Docker container on port 7860.
+
+---
+
 ## Environments
 
-Use separate virtual environments, because their pinned versions differ on purpose.
+Use separate virtual environments, because their pinned versions differ on purpose. All requirement files live in [`requirements/`](requirements/); run `pip` from the repository root.
 
 | Environment | Install from | Used for |
 |---|---|---|
-| `.venv-integration` | `requirements-integration.txt`, plus `requirements-upload.txt` (which includes `requirements-live-dashboard.txt`) | Dashboard (recorded review, upload, live camera) and the `integration/` scripts |
-| `.venv-video` | `requirements-video.txt` (includes `requirements.txt`) | Shooting notebooks and models |
-| `.venv-pose` | `requirements-pose.lock.txt` (exact) or `requirements-pose.txt` (ranges) | Pose notebooks and frozen scorers |
-| `.venv-export` | `requirements-export.txt` | ONNX / OpenVINO / TensorRT exports only |
+| `.venv-integration` | `requirements/requirements-integration.txt`, plus `requirements/requirements-upload.txt` (which includes `requirements-live-dashboard.txt`) | Dashboard (recorded review, upload, live camera) and the `integration/` scripts |
+| `.venv-video` | `requirements/requirements-video.txt` (includes `requirements.txt`) | Shooting notebooks and models |
+| `.venv-pose` | `requirements/requirements-pose.lock.txt` (exact) or `requirements/requirements-pose.txt` (ranges) | Pose notebooks and frozen scorers |
+| `.venv-export` | `requirements/requirements-export.txt` | ONNX / OpenVINO / TensorRT exports only |
 
 **PyTorch:** install the right platform build first, then the requirements file. For the recorded NVIDIA shooting environment (CUDA 12.6):
 
 ```powershell
 & .\.venv-video\Scripts\python.exe -m pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu126
-& .\.venv-video\Scripts\python.exe -m pip install -r requirements-video.txt
+& .\.venv-video\Scripts\python.exe -m pip install -r requirements/requirements-video.txt
 ```
 
 - RTX 50-series GPUs need the `cu128` index or newer (the pose environment used `cu130`).
@@ -252,32 +294,11 @@ Use separate virtual environments, because their pinned versions differ on purpo
 
 ---
 
-## Files in the top folder
-
-These stay at the top level on purpose. The Mac launcher, the pose app's startup check, the bundle builder and the cloud Dockerfile all expect them there.
-
-| File | What it is | Used by |
-|---|---|---|
-| `README.md` | This page | — |
-| `requirements-live-dashboard.txt` | Python packages for the dashboard | Dashboard, Mac bundle, cloud Docker build |
-| `requirements-upload.txt` | Dashboard packages plus the upload feature (includes the file above) | **Mac launcher** (`start-dashboard-mac.sh`), cloud Docker build |
-| `requirements-pose.lock.txt` | Exact versions the pose scorers were frozen with | **Pose app startup check** (`app/pose/environment.py`), Docker build |
-| `requirements-pose.txt` | Version ranges for pose notebook work | Pose notebooks |
-| `requirements-export.txt` | Pose-model export packages (ONNX / OpenVINO / TensorRT) | Export tools only |
-| `requirements-video.txt` | Shooting notebooks and model training (includes `requirements.txt`) | Shooting notebooks |
-| `requirements.txt` | Basic notebook packages | Included by `requirements-video.txt` |
-| `requirements-integration.txt` | Recorded integration environment | `integration/` scripts |
-| `start-dashboard-mac.sh` | Mac launcher: installs packages and starts the dashboard | Mac bundle |
-| `shotannotation.py` | Shot labelling tool (mark start/end and made/missed per shot) | Linked from the shooting notebooks |
-| `ASSETS_MANIFEST.json` | Checksums of the model-files download | Asset setup and validation scripts |
-| `ASSETS_README.txt` | How to unpack the model-files download | People setting up a machine |
-| `.gitignore`, `.gitattributes` | Keeps videos, weights and caches out of Git; line-ending rules | Git |
-
----
-
 ## Repository layout
 
-No files were moved in the 26 November reorganisation, because model manifests, notebooks and bundle builders pin many paths by checksum. A code map grouped by stream is in [docs/SYSTEM_OVERVIEW.md](docs/SYSTEM_OVERVIEW.md#code-map).
+The top folder holds only this README and Git settings; everything else is grouped below. A code map grouped by stream is in [docs/SYSTEM_OVERVIEW.md](docs/SYSTEM_OVERVIEW.md#code-map).
+
+Some paths are fixed on purpose and were **not** moved in the restructure: the frozen pose scorers are pickled against `courtvision/` module paths, the release ZIP unpacks into `live-demo/assets/`, `outputs/` and `.cache/models/`, and `courtvision/core.py` is pinned by checksum in the model manifests. Moving them would mean rebuilding or retraining models.
 
 | Folder | Contents | Main owner |
 |---|---|---|
@@ -288,9 +309,14 @@ No files were moved in the 26 November reorganisation, because model manifests, 
 | `notebooks/` | `shot_0*` (shooting), `pose_0*` (pose), `integration/`, `shooting_presentation_20261126` | Justin, Jin Xiang |
 | `docs/` | Documentation, figures and evidence records; start at [docs/README.md](docs/README.md) | all |
 | `data/`, `configs/` | Small committed labels, splits, manifests, result records and settings | all |
-| `scripts/`, `tools/`, `tests/` | Validation scripts, labelling and demo tools, test suites | all |
+| `scripts/` | Evaluation and validation scripts that reproduce the reported numbers | all |
+| `tools/` | Labelling (`shotannotation.py`, `label_session.py`), asset setup, cloud export and checks | all |
+| `tests/` | Python and Node test suites | all |
+| `requirements/` | Python requirement files for each environment (see [Environments](#environments)) | all |
+| `deploy/` | `docker/` (cloud image), `huggingface/` (Space card and prepared practice review), `mac/` (Mac launcher), `assets/` (model-download checksums and unpack notes) | all |
 | `third_party/motionbert/` | MotionBERT model code (with its licence) | Jin Xiang |
-| `misc/`, `archive/` | Assignment brief; earlier notebooks and READMEs kept unchanged | — |
+| `docs/assignment/` | Assignment brief and block diagram | — |
+| `archive/` | Earlier notebooks and READMEs kept unchanged | — |
 
 Work streams and branches:
 - **Shooting:** Justin; branches `2.0`, `experiment/*`.
@@ -344,4 +370,4 @@ Some tests need local model assets and caches, and fail or skip without them. Te
 
 Commit source, notebooks, reviewed labels, manifests, small figures and docs. Keep videos, weights, exports, caches, virtual environments and `outputs/` out of Git (see `.gitignore`). Don't blanket-ignore CSV, JSON or PNG: they hold labels, protocols and evidence.
 
-The previous, longer README (notebook cell guide and recorded-integration history) is preserved at [archive/documentation/README_before_reorganisation_2026-11-26.md](archive/documentation/README_before_reorganisation_2026-11-26.md). The assignment brief is [misc/ProjectBriefing.pptx](misc/ProjectBriefing.pptx).
+The previous, longer README (notebook cell guide and recorded-integration history) is preserved at [archive/documentation/README_before_reorganisation_2026-11-26.md](archive/documentation/README_before_reorganisation_2026-11-26.md). The assignment brief is [docs/assignment/ProjectBriefing.pptx](docs/assignment/ProjectBriefing.pptx).

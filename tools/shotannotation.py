@@ -7,8 +7,8 @@ from pathlib import Path
 import cv2
 import pandas as pd
 
-# Use the folder containing this script as the project root.
-project_root = Path(__file__).resolve().parent
+# The project root is the folder above tools/.
+project_root = Path(__file__).resolve().parents[1]
 
 video_names = [
     "practice_session_01_camera_a_first_330s.mov"

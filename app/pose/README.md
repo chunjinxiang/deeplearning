@@ -13,7 +13,7 @@ Both compare the shot with the player's own enrolled reference shots.
 
 ## Run
 
-From the project root, in the pose environment (`requirements-pose.txt`):
+From the project root, in the pose environment (`requirements/requirements-pose.txt`):
 
 ```
 python -m app.pose.live_demo --source 0                          # laptop webcam, with lite-general

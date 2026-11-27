@@ -26,7 +26,7 @@ def main():
     from courtvision.uploads.pipeline import TrainingGrid
     from courtvision.trajectory_classifier import normalize_from_training
     def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
-    protected=json.loads((root/'ASSETS_MANIFEST.json').read_text())['files']
+    protected=json.loads((root/'deploy/assets/ASSETS_MANIFEST.json').read_text())['files']
     before={e['path']:sha(root/e['path']) for e in protected}
     source=root/'live-demo/assets/sample.mp4'
     models,Session=DashboardLiveService('cpu')._load()

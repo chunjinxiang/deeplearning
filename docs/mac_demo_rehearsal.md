@@ -194,7 +194,7 @@ Windows teammates can use the SAME extracted package with native Python 3.12/3.1
 
 ```powershell
 py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-upload.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements/requirements-upload.txt
 .\.venv\Scripts\python.exe tools/check_dashboard_package.py
 .\.venv\Scripts\python.exe -m app.main --device cpu
 ```

@@ -1309,7 +1309,7 @@
     },
     {
       "component": "pose",
-      "path": "requirements-pose.lock.txt",
+      "path": "requirements/requirements-pose.lock.txt",
       "revision": "ea2b573af2db377d7d9a74f5a62116ef1ec623df",
       "action": "copied_exact",
       "sha256": "317f7a21fe8641efb5e0f597585c08f4cc41d11aa18937c12112437c7502b49e"

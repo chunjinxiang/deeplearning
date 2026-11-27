@@ -1,4 +1,7 @@
 # syntax=docker/dockerfile:1
+# CourtVision dashboard image (Hugging Face Space and local Docker).
+# Build from the repository root:  docker build -f deploy/docker/Dockerfile -t courtvision-practice .
+# tools/prepare_space.py copies this file to the Space root, where Hugging Face builds it as ./Dockerfile.
 FROM python:3.13-slim-bookworm AS assets
 WORKDIR /build
 RUN apt-get update && apt-get install -y --no-install-recommends gh ca-certificates && rm -rf /var/lib/apt/lists/*
@@ -18,12 +21,12 @@ ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PYTHON_CPU_COUNT=2 PIP_NO_CACHE
 WORKDIR /opt/courtvision
 RUN apt-get update && apt-get install -y --no-install-recommends libglib2.0-0 libgl1 libgomp1 \
     && rm -rf /var/lib/apt/lists/* && useradd --create-home --uid 1000 demo
-COPY requirements-live-dashboard.txt requirements-upload.txt ./
+COPY requirements/requirements-live-dashboard.txt requirements/requirements-upload.txt requirements/
 RUN --mount=type=secret,id=pip_ca \
     if [ -s /run/secrets/pip_ca ]; then export PIP_CERT=/run/secrets/pip_ca; fi \
     && python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu \
         'torch==2.14.1+cpu' 'torchvision==0.29.1+cpu' \
-    && python -m pip install -r requirements-upload.txt itsdangerous \
+    && python -m pip install -r requirements/requirements-upload.txt itsdangerous \
     && python -m pip check
 COPY --from=assets /build/live-demo/assets/ live-demo/assets/
 COPY --from=assets /build/.cache/models/ .cache/models/
@@ -35,7 +38,7 @@ COPY live-demo/engine.py live-demo/camera.js live-demo/session.js live-demo/fram
 COPY configs/pipeline.json configs/
 COPY data/pose/ data/pose/
 COPY data/independent_test/shot_ground_truth_v2.csv data/independent_test/
-COPY requirements-pose.lock.txt ./
+COPY requirements/requirements-pose.lock.txt requirements/
 COPY deploy/huggingface/practice-review.json.gz deploy/huggingface/
 USER demo
 EXPOSE 7860

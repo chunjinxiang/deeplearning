@@ -10,7 +10,7 @@ from tools.check_dashboard_package import dependencies, pose_import_problem
 class PoseDependencyTests(unittest.TestCase):
     def test_live_install_includes_video_helper_imported_by_frozen_pose(self):
         root=Path(__file__).resolve().parents[1]
-        self.assertIn(['imageio-ffmpeg','0.6.0'],list(dependencies(root/'requirements-upload.txt')))
+        self.assertIn(['imageio-ffmpeg','0.6.0'],list(dependencies(root/'requirements'/'requirements-upload.txt')))
 
     def test_dependency_check_reports_broken_pose_import_before_recording(self):
         with patch('tools.check_dashboard_package.importlib.import_module',side_effect=ModuleNotFoundError("No module named 'imageio_ffmpeg'")):

@@ -1,6 +1,9 @@
 #!/bin/bash
+# Start the CourtVision dashboard on an Apple Silicon Mac.
+# Works from the repository (deploy/mac/start-dashboard-mac.sh) and from the top of an extracted dashboard bundle.
 set -eu
-cd "$(dirname "$0")"
+here="$(cd "$(dirname "$0")" && pwd)"
+if [ -f "$here/app/main.py" ]; then cd "$here"; else cd "$here/../.."; fi
 if [ "$(uname -sm)" != "Darwin arm64" ]; then
   echo "Open a native Terminal on your Apple Silicon Mac to use this launcher."; exit 1
 fi
@@ -23,7 +26,7 @@ if [ -f bundle_manifest.json ]; then
   .venv/bin/python tools/check_dashboard_package.py
 fi
 if ! .venv/bin/python tools/check_dashboard_package.py --dependencies-only; then
-  .venv/bin/python -m pip install -r requirements-upload.txt
+  .venv/bin/python -m pip install -r requirements/requirements-upload.txt
   .venv/bin/python tools/check_dashboard_package.py --dependencies-only
 fi
 export PYTORCH_ENABLE_MPS_FALLBACK=1

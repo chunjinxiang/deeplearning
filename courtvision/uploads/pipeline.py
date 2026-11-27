@@ -103,7 +103,7 @@ def run_analysis(store, folder, progress, check, loader=None):
     try:
         models, factory = (loader or service._load)()
     except Exception as exc:
-        raise ValueError('Outcome models could not load. Restore live-demo/assets and install requirements-upload.txt. '
+        raise ValueError('Outcome models could not load. Restore live-demo/assets and install requirements/requirements-upload.txt. '
                          'For accelerator errors try --device cpu. Detail: ' + str(exc)) from exc
     session = factory(models, media['width'], settings['model'])
     pose_error = None

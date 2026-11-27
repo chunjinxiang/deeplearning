@@ -18,7 +18,7 @@ def main():
     classes={'before':load(ROOT/'docs/upload_validation/window_completion_v1/recovery_before.py','recovery_baseline'),
              'after':load(ROOT/'courtvision/live_recovery.py','recovery_candidate')}
     factory_globals=Session.__init__.__globals__;original=factory_globals['RecoverySession']
-    manifest=json.loads((ROOT/'ASSETS_MANIFEST.json').read_text());protected={e['path']:hashlib.sha256((ROOT/e['path']).read_bytes()).hexdigest() for e in manifest['files']}
+    manifest=json.loads((ROOT/'deploy/assets/ASSETS_MANIFEST.json').read_text());protected={e['path']:hashlib.sha256((ROOT/e['path']).read_bytes()).hexdigest() for e in manifest['files']}
     def observations(path,width,height,basket,key='detections'):
         region=ShootingRegions(True);region.frame_id=0;region.shape=(height,width)
         region.configure(dict(frame_id=0,confirmed=True,basket=basket,shooting=[0,0,width,height]))

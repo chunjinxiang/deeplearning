@@ -5,7 +5,7 @@ NVIDIA machine. Nothing here changes a model or a result: every file you copy is
 
 ## 1. Clone and make the environment
 
-Use **Python 3.13.7** and install the **exact versions** in `requirements-pose.lock.txt`. They are the environment the scorers were frozen
+Use **Python 3.13.7** and install the **exact versions** in `requirements/requirements-pose.lock.txt`. They are the environment the scorers were frozen
 in, and `frozen.load`'s fingerprints depend on them: numpy 2.2.6 instead of 2.5.3 changed V1 upper's fingerprint. The app prints a warning
 at start if anything installed differs from the lock (`app/pose/environment.py`).
 
@@ -19,9 +19,9 @@ python -m venv .venv-pose
 
 | Machine | Install | Notes |
 |---|---|---|
-| NVIDIA laptop or PC | `pip install -r requirements-pose.lock.txt --extra-index-url https://download.pytorch.org/whl/cu130` | the freeze's torch build (2.14.1+cu130). It needs NVIDIA driver **580 or newer**: update the RTX 4060 / 3060 laptop's driver first |
-| CPU only, or the cloud | `pip install -r requirements-pose.lock.txt --extra-index-url https://download.pytorch.org/whl/cpu` | the app warns that the torch build is `cpu`; the lock's TensorRT is installed but unused |
-| Apple silicon | `pip install -r requirements-pose.lock.txt` | TensorRT is skipped; the app warns about the torch build |
+| NVIDIA laptop or PC | `pip install -r requirements/requirements-pose.lock.txt --extra-index-url https://download.pytorch.org/whl/cu130` | the freeze's torch build (2.14.1+cu130). It needs NVIDIA driver **580 or newer**: update the RTX 4060 / 3060 laptop's driver first |
+| CPU only, or the cloud | `pip install -r requirements/requirements-pose.lock.txt --extra-index-url https://download.pytorch.org/whl/cpu` | the app warns that the torch build is `cpu`; the lock's TensorRT is installed but unused |
+| Apple silicon | `pip install -r requirements/requirements-pose.lock.txt` | TensorRT is skipped; the app warns about the torch build |
 
 ```
 python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
@@ -55,13 +55,13 @@ avoid that, also copy them from `.cache/models/`. The scores' mappings and the f
 
 ## 3. Optimised pose models
 
-Exports are built in an environment of their own, `.venv-export` (`requirements-export.txt`), never in `.venv-pose`. nncf (OpenVINO INT8)
+Exports are built in an environment of their own, `.venv-export` (`requirements/requirements-export.txt`), never in `.venv-pose`. nncf (OpenVINO INT8)
 needs numpy below 2.3, which would change the app's environment. openvino, onnxruntime and tensorrt are the same versions in both, so the
 app loads what the export environment builds.
 
 ```
 python -m venv .venv-export
-.venv-export\Scripts\python -m pip install -r requirements-export.txt --extra-index-url https://download.pytorch.org/whl/cu130
+.venv-export\Scripts\python -m pip install -r requirements/requirements-export.txt --extra-index-url https://download.pytorch.org/whl/cu130
 ```
 
 On an NVIDIA machine, build the TensorRT engines. An engine only runs on the GPU and TensorRT version it was built with, so it can't be copied
@@ -138,7 +138,7 @@ For a demo on a Mac with an M-series chip. The pose model runs on the GPU throug
 OpenVINO step. Nothing here changes a model, a mapping or a score.
 
 **1. Environment.**
-- Use Python 3.13.7, as in section 1: `python3.13 -m venv .venv-pose`, `source .venv-pose/bin/activate`, `pip install -r requirements-pose.lock.txt`.
+- Use Python 3.13.7, as in section 1: `python3.13 -m venv .venv-pose`, `source .venv-pose/bin/activate`, `pip install -r requirements/requirements-pose.lock.txt`.
 - The lock's torch 2.14.1 from PyPI includes MPS, and TensorRT is skipped on macOS. The app's warning that the torch build differs from the
   project PC's is expected.
 - Check: `python -c "import torch; print(torch.__version__, torch.backends.mps.is_available())"` must print `2.14.1 True`.

@@ -17,7 +17,7 @@ def pose_import_problem():
         importlib.import_module('app.pose.engine')
         importlib.import_module('courtvision.pose.frozen')
     except Exception as error:
-        return f'Pose runtime imports failed: {error}. Reinstall requirements-upload.txt in this folder.'
+        return f'Pose runtime imports failed: {error}. Reinstall requirements/requirements-upload.txt in this folder.'
     return None
 
 def dependencies(path):
@@ -38,7 +38,7 @@ def main():
     args = parser.parse_args()
     problems = []
     if args.dependencies_only:
-        for name, expected in dependencies(ROOT / 'requirements-upload.txt'):
+        for name, expected in dependencies(ROOT / 'requirements' / 'requirements-upload.txt'):
             try:
                 actual = importlib.metadata.version(name)
                 # Local CUDA wheel suffix does not change the pinned public version.

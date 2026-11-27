@@ -1,7 +1,7 @@
 **
-!requirements-live-dashboard.txt
-!requirements-upload.txt
-!requirements-pose.lock.txt
+!requirements/requirements-live-dashboard.txt
+!requirements/requirements-upload.txt
+!requirements/requirements-pose.lock.txt
 !tools/setup_demo_assets.py
 !configs/practice_assets_v1.json
 !live-demo/engine.py

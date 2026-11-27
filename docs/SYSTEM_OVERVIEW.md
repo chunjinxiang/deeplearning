@@ -72,13 +72,13 @@ Code: `courtvision/court_registration_v2/core.py`, `.../video_tracking.py`, `app
 | 245 detector frames (Roboflow), court masks (CVAT), shot / release labels (our tools) | **Own annotation** | Detector, court experiments, outcome labels |
 | Roboflow basketball set; Basketball-51; TrackID3x3 (400 shots labelled by us); SPL Open Data (583 mocap free throws); COCO | Public, curated | Detector start, image-classifier pretraining, extra trajectories, pose training, pose-model replay |
 
-Splits are by shot, recording session or player, never random frames. Test footage was locked before any prediction. Labelling tools: `shotannotation.py`, `tools/label_session.py`, `tools/label_release.py`, `tools/review_shots.py`.
+Splits are by shot, recording session or player, never random frames. Test footage was locked before any prediction. Labelling tools: `tools/shotannotation.py`, `tools/label_session.py`, `tools/label_release.py`, `tools/review_shots.py`.
 
 ---
 
 ## Code map
 
-Files have **not** been moved. Model manifests, notebooks, bundle builders and tests pin many paths by SHA-256. This map groups the existing files by job instead.
+Code folders keep their original paths, because model manifests, pickled pose scorers and the asset release pin them by SHA-256 or module name. Requirement files, deployment files and the labelling tool were grouped into `requirements/`, `deploy/` and `tools/`. This map groups the files by job.
 
 ### Applications (what you run)
 
@@ -88,6 +88,7 @@ Files have **not** been moved. Model manifests, notebooks, bundle builders and t
 | `app/recorded/` | Dashboard server and front end (`static/`): Shooting analysis, Pose consultant, Court map |
 | `app/recorded/static/form-cues.js` | Posture-cue card, body diagram and recurring-cue summary (display only) |
 | `app/recorded/static/dashboard-live.js` | Live mode statistics and the **Result timing** (latency) panel |
+| `app/space.py`, `app/practice/` | Cloud (Hugging Face Space) entry point: private per-browser workspaces and the shared practice runner |
 | `app/live/` | Live camera adapters: session, pose preview, shooter matching, form feedback, court, regions |
 | `app/uploads/`, `courtvision/uploads/` | Upload-a-video workflow: storage, jobs, offline pipeline |
 | `app/pose/` | Standalone pose app (OpenCV), exports, replay and evaluation scripts |
@@ -132,9 +133,12 @@ Files have **not** been moved. Model manifests, notebooks, bundle builders and t
 | `integration/` | Joins shooting, pose and court results per shot for recorded review |
 | `notebooks/` | Research notebooks: `shot_0*`, `pose_0*`, `integration/`, `shooting_presentation_20261126` |
 | `scripts/`, `scripts/experiments/` | Preparation, validation and one-off experiment scripts |
-| `tools/` | Labelling tools, demo-machine checks, exports |
+| `tools/` | Labelling tools (incl. `shotannotation.py`), asset setup, cloud export and checks, demo-machine checks, exports |
+| `requirements/` | Requirement files for each virtual environment |
+| `deploy/` | `docker/` cloud image, `huggingface/` Space card and prepared review, `mac/` launcher, `assets/` download checksums |
 | `tests/` | Python `unittest` and Node `node --test` suites |
 | `configs/` | Pipeline settings and frozen experiment manifests |
 | `data/` | Small committed labels, manifests, splits and result records; raw media stays local |
 | `docs/` | Documentation; start at [docs/README.md](README.md) |
+| `docs/assignment/` | Assignment brief and block diagram |
 | `archive/` | Earlier notebooks and READMEs, kept for history |

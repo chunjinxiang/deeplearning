@@ -1,6 +1,6 @@
 # CourtVision documentation index
 
-Every Markdown file in the repository, grouped by what you need it for. Files have not been moved: many paths are referenced by notebooks, bundle builders and provenance records.
+Every Markdown file in the repository, grouped by what you need it for. Dated records below describe the repository as it was when they were written, so some mention old top-level paths (for example `requirements-*.txt` now lives in `requirements/`).
 
 ## Start here
 
@@ -24,6 +24,9 @@ Every Markdown file in the repository, grouped by what you need it for. Files ha
 | [mac_demo_rehearsal.md](mac_demo_rehearsal.md) | Mac rehearsal checklist (also shipped as the bundle README) |
 | [../tools/setup_demo_machine.md](../tools/setup_demo_machine.md) | Setting up a demo machine for the pose app |
 | [../app/pose/README.md](../app/pose/README.md) | Standalone pose app: models, backends, exports, model cards |
+| [../deploy/huggingface/README.md](../deploy/huggingface/README.md) | Hosted dashboard (Hugging Face Space card); deployment steps are in the main README under *Run on the cloud* |
+| [../deploy/assets/ASSETS_README.txt](../deploy/assets/ASSETS_README.txt) | Unpacking the model-files download |
+| [assignment/ProjectBriefing.pptx](assignment/ProjectBriefing.pptx) | Assignment brief |
 
 ## Research and design records
 
