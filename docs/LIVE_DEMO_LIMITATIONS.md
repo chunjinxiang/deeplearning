@@ -58,7 +58,7 @@ All of this is display only. No model, threshold or backend logic changed.
 | **Posture cue ≠ technique grade** | Cues compare with the player's own reference shots. Pose cannot predict made / missed (AUC 0.52) | MODEL_DEVELOPMENT §3.2 |
 | **Court mapping is off for the room demo** | It needs 4 visible paint corners on a real court. Coordinates are relative to the key, with no metres. Shots far from the key (wings, corners) are withheld | `docs/COURT_CALIBRATION.md` |
 | **One court** | All our own footage is from one court. Other venues need checking | MODEL_DEVELOPMENT |
-| **Cloud demo is slow** | Hugging Face free CPU: about 2 processed fps on a webcam; a 20-second clip takes 1 min 56 s | `README.md` → *Run on the cloud* |
+| **Cloud demo is slow** | Hugging Face free CPU: about 2 processed fps on a webcam; the fixed 20-second practice clip took 2 min 12 s (132.43 s, 28 Nov benchmark). Each visitor gets a private session, up to 4 at once | `README.md` → *Hosted practice benchmark* |
 
 ### Suggested script line
 
