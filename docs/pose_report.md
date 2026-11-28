@@ -2,7 +2,7 @@
 
 Task numbers refer to sections of [the pose plan and pre-registration log](pose_plan.md).
 
-**Owner:** pose/form (chunjinxiang). **Plan and pre-registrations:** [pose_plan.md](pose_plan.md).
+**Owner:** Chun Jin Xiang (pose/form). **Plan and pre-registrations:** [pose_plan.md](pose_plan.md).
 **Notebooks:**
 - [pose_01 Data and EDA](../notebooks/pose_01_data_and_eda.ipynb);
 - [pose_02 Modelling](../notebooks/pose_02_modelling.ipynb);
@@ -385,6 +385,9 @@ These numbers are for the pose model only, on 300 frames of a 1080p practice cli
 
 Source: `data/pose/deploy_results.json` (`speed`, frames per second).
 
+In an earlier run on the GPU machine with the export forced onto its CPU, OpenVINO INT8 reached up to 93.5 FPS (Lite, 640 px;
+`data/pose/deploy_results.json`, `speed/cuda`).
+
 **Exports:**
 - **Keypoints:** they match PyTorch to within 0.011 box heights.
 - **Scoring time:** 11-37 ms per shot.
@@ -423,6 +426,14 @@ machine. It takes `--device cuda`, `mps` or `cpu`.
 **Unchanged:** shooting detections and made/missed outputs, checked byte-identical.
 
 ### 6.4 Cloud notes
+
+**Hosted dashboard:** the full dashboard also runs in Docker on the public Hugging Face Space
+([cretis-courtvision-practice.hf.space](https://cretis-courtvision-practice.hf.space/); README
+"[Run on the cloud](../README.md#run-on-the-cloud)").
+- **Agreement with the laptop:** on the 66-second red-player clip it scored the same four shots as the RTX 4050 laptop.
+- **Largest score difference:** 0.33 points, with identical feedback.
+
+Source: README "[Red-player pose demo](../README.md#red-player-pose-demo-66-seconds)".
 
 **CPU-only and cloud installs:** these use the CPU build of PyTorch from the same lock file.
 - **Lite model:** real-time on a CPU with OpenVINO INT8.
