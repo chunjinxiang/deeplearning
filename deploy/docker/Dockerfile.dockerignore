@@ -20,5 +20,7 @@
 !data/pose/frozen_models.json
 !data/independent_test/shot_ground_truth_v2.csv
 !deploy/huggingface/practice-review.json.gz
+!deploy/huggingface/profiles/profile_440ed804cfa045798a1ed4098d80de90.json
+!deploy/huggingface/profiles/profile_440ed804cfa045798a1ed4098d80de90.npz
 **/__pycache__/
 !outputs/release-assets/courtvision-practice-v1.zip

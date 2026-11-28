@@ -30,8 +30,11 @@ class SpaceTests(unittest.TestCase):
 
             first = visitor()
             second = visitor()
+            public_profiles = client.get('/api/upload-profiles', headers=first).json()
+            self.assertIn('profile_440ed804cfa045798a1ed4098d80de90', [p['id'] for p in public_profiles])
             upload = client.post("/api/uploads", headers={**first, "X-Filename": "empty.mp4"}, content=b"")
             self.assertEqual(upload.status_code, 400)
+            self.assertEqual(client.get('/api/upload-profiles', headers=first).json(), public_profiles)
             library = client.get("/api/uploads", headers=first).json()
             self.assertEqual(len(library), 1)
             self.assertEqual(library[0]["state"], "failed")

@@ -290,6 +290,25 @@ On 28 November 2026, the hosted Combined GRU processed the fixed 20-second clip 
 
 All three shot windows and decisions matched the Windows reference. The attempts starting at 1.13 s and 9.27 s were classified as misses. The attempt at 19.33 s was still in flight when the recording ended. This check measures agreement between deployments on one clip. Accuracy against human labels is reported in the model evaluation above. [Tested Space revision](https://huggingface.co/spaces/Cretis/courtvision-practice/commit/5011bd6a6bb49b6a0a535e633e53eb77dd0717b2)
 
+### Red-player pose demo (66 seconds)
+
+1. Open the [hosted dashboard](https://cretis-courtvision-practice.hf.space/), choose **Upload video**, and upload `part_B_scoring_114-180s.mp4` from the team's `upload_demo.zip` (3840 × 2160, 30 fps, 1,980 frames). Wait for **Ready for setup**.
+2. Pause at **0.50 s**, click **Use paused frame for setup**, and verify that it says **Source frame 15**. Enter the native-pixel rectangles for the basket (`1090, 360, 1530, 920`), shooting area (`0, 0, 3840, 2160`), and red-shirted shooter (`1320, 920, 1505, 1457`). Apply each marking.
+3. Enable pose analysis with **Combined GRU** and **V1 upper**. Select **red - practice 02 camera A (part_A)** and confirm the player, right hand, and camera match. The reference uses ten earlier shots from the same recording. Leave court mapping and pose-only fallback off, then click **Analyse video**.
+
+On 28 November 2026, both environments processed the same 1,980 frames with identical setup settings, reference data, and scorer weights. In one run per environment, analysis took **3 min 55 s** on the Windows RTX 4050 Laptop GPU (234.90 s) and **1 h 6 min 31 s** on Hugging Face CPU Basic (3,990.83 s), about **17× as long**. These times run from the analysis request to the completed results. The hosted upload and preview preparation took an additional **23 min 45 s** on the test connection. [Tested Space revision](https://huggingface.co/spaces/Cretis/courtvision-practice/commit/8e78694648f04ac7410a9ee8665481bd3e8ab58e)
+
+Both runs detected nine attempts and scored the same four releases. The table shows pose consistency scores out of 100 at dashboard precision.
+
+| Shot | Release in clip | RTX 4050 | Hugging Face CPU Basic |
+|---|---:|---:|---:|
+| 3 | 12.00 s | 80.3 | 80.0 |
+| 4 | 25.23 s | 88.7 | 88.5 |
+| 7 | 44.00 s | 41.8 | 41.5 |
+| 8 | 49.30 s | 74.2 | 73.9 |
+
+All four feedback messages matched. The largest difference between unrounded scores was **0.33 points**. This measures agreement between deployments on one clip. The scores describe similarity to the player's reference motion. For the presentation, open **Pose Consultant → Shot 3** in the saved run to show the cue “Load: shooting elbow further out than your usual shots.”
+
 ---
 
 ## Environments

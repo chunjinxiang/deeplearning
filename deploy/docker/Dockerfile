@@ -40,6 +40,7 @@ COPY data/pose/ data/pose/
 COPY data/independent_test/shot_ground_truth_v2.csv data/independent_test/
 COPY requirements/requirements-pose.lock.txt requirements/
 COPY deploy/huggingface/practice-review.json.gz deploy/huggingface/
+COPY deploy/huggingface/profiles/ deploy/huggingface/profiles/
 USER demo
 EXPOSE 7860
 CMD ["python", "-m", "uvicorn", "app.space:create_space", "--factory", "--host", "0.0.0.0", "--port", "7860", "--workers", "1"]

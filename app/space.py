@@ -24,6 +24,7 @@ from app.recorded.server import create_app
 from courtvision.uploads.profiles import list_profiles
 from courtvision.uploads.storage import ROOT, Store, sha
 
+DEMO_ASSETS = ROOT / 'deploy/huggingface'
 
 @dataclass
 class Workspace:
@@ -50,7 +51,7 @@ class VisitorWorkspaces:
         self.review = review
         self.public_lists = {
             '/api/uploads': [], '/api/upload-runs': [],
-            '/api/upload-profiles': list_profiles(Store(root / 'defaults')),
+            '/api/upload-profiles': list_profiles(Store(DEMO_ASSETS)),
             '/api/live/profiles': {'profiles': ReferenceStore().list()},
         }
 
@@ -97,8 +98,10 @@ class VisitorWorkspaces:
             for source in (ROOT / 'outputs/live_form_profiles_v1').glob('sample_navy_v1.*'):
                 shutil.copyfile(source, profiles / source.name)
             service = DashboardLiveService('cpu', reference_store=ReferenceStore(profiles))
+            uploads = Store(folder / 'uploads')
+            shutil.copytree(DEMO_ASSETS / 'profiles', uploads.root / 'profiles')
             dashboard = create_app(review=self.review, live_service=service,
-                                   device='cpu', upload_store=Store(folder / 'uploads'))
+                                   device='cpu', upload_store=uploads)
             space = self.spaces[key] = Workspace(dashboard, folder, monotonic())
 
         async def private_send(message):
@@ -115,7 +118,7 @@ class VisitorWorkspaces:
 
 
 def create_space():
-    archive = ROOT / 'deploy/huggingface/practice-review.json.gz'
+    archive = DEMO_ASSETS / 'practice-review.json.gz'
     with gzip.open(archive, 'rt', encoding='utf-8') as stream:
         saved = json.load(stream)
     review = saved['review']
