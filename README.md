@@ -1,6 +1,6 @@
 # CourtVision
 
-**Basketball shot analytics with deep learning and computer vision.** AAI3001 Computer Vision and Deep Learning, Group 16: Jin Xiang · Justin · Xin Chian · Zin · Jun Yang. 
+**Basketball shot analytics with deep learning and computer vision.** AAI3001 Computer Vision and Deep Learning, Group P1-16: Chun Jin Xiang · Justin Tan · Lim Xin Chian · Thaw Zin Lin · Ng Jun Yang. 
 
 For every shot, CourtVision answers three questions and shows the answers in one dashboard:
 
@@ -119,7 +119,7 @@ Each number has its own test scope, so don't merge them into one accuracy figure
 | Made / missed, fully automatic live pipeline | **66/88** per camera (balanced ≈70%); 33/44 on the practice recording | The app finds and tracks shots by itself |
 | Always guess "missed" (baseline) | 76% accuracy, but **50%** balanced | Why we report balanced accuracy |
 | Detector fine-tuning | False balls **67 → 4**, false hoops **48 → 0**; val mAP50 0.973 | 44 held-aside practice frames; 40-image validation split |
-| Form scorer (V1 upper) | Arm-fault AUC **0.80** (upper-body-only scorer 0.74) | Locked test: 3 new shooters, 299 shots |
+| Form scorer (V1 upper) | Arm-fault AUC **0.80** (classical upper-body scorer A: 0.74) | Locked test: 3 new shooters, 299 shots |
 | Small pose model (distilled) | Keypoint PCK@0.1 **0.16 → 0.61** | TrackID3x3 court footage |
 | Court mapping | **39 of 44** shots located, 5 withheld rather than guessed | Practice recording |
 | Live latency | Result about **3 s** after release (about 6 s for recovered shots) | Replay of the live engine, 44 shots |
@@ -203,7 +203,7 @@ Each time is the median of 210 calls per model and device after two warm-up pass
 
 ### Deployment
 - **Cloud processing speed.** A live webcam ran at about 2 processed fps on Hugging Face CPU Basic. The fixed 20-second clip took 2 min 12 s in the [hosted practice benchmark](#hosted-practice-benchmark).
-- **Optimised exports are pose-only.** ONNX, OpenVINO INT8 and TensorRT exports exist for the pose models (standalone pose app, 270–370 FPS on GPU). The dashboard itself runs the PyTorch models.
+- **Optimised exports are pose-only.** ONNX, OpenVINO INT8 and TensorRT exports exist for the pose models (standalone pose app: TensorRT up to 370 FPS on GPU, OpenVINO INT8 up to 93 FPS on CPU). The dashboard itself runs the PyTorch models.
 - **Assets are not in Git.** Model weights, videos and caches come from the `practice-assets-v1` release or the team's local copies.
 - **Device rehearsal.** Mac + iPhone + miniature-hoop timing must be checked on the actual demo setup.
 
@@ -378,7 +378,8 @@ Work streams and branches:
 - **Shooting:** Justin; branches `2.0`, `experiment/*`.
 - **Pose:** Jin Xiang; `pose/*` branches, plan in [docs/pose_plan.md](docs/pose_plan.md), report in [docs/pose_report.md](docs/pose_report.md).
 - **Court mapping and backend:** Xin Chian; `feature/court-mapping` → `feature/automatic-court-segmentation`.
-- **Cloud deployment:** `feature/cloud-deployment`.
+- **Cloud deployment:** Thaw Zin Lin; `feature/cloud-deployment`.
+- **Dashboard front end, user guide and docs:** Ng Jun Yang.
 - **Integrated branch:** `feature/live-pose-court`.
 
 ---
