@@ -38,7 +38,7 @@ Set `RUN_EXPERIMENTS = True` in setup, then run the selected section's prerequis
 
 Set `PLAY_REVIEW_VIDEOS = True` for optional playback where the section exposes a playback flag. Video-rendering cells still require their local source media and prerequisites. Embedded base64 videos were removed to reduce notebook size; the rendering code, static figures and source media were retained. Some historical video-only cells must be selected explicitly in reproduction mode.
 
-The original loops and experiment settings remain visible directly in the notebooks. Shared model definitions remain in `courtvision/` so the notebooks and applications use compatible architectures. Review the observations and explain them in your own words during Q&A.
+The original loops and experiment settings remain visible directly in the notebooks. Shared model definitions remain in `courtvision/` so the notebooks and applications use compatible architectures. The observations describe the saved evidence and its limitations.
 
 ### Local paths and assets
 

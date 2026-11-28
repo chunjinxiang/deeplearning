@@ -1,6 +1,6 @@
 # CourtVision
 
-**Basketball shot analytics with deep learning and computer vision.** AAI3001 Computer Vision and Deep Learning, Group P1-16: Chun Jin Xiang · Justin Tan · Lim Xin Chian · Thaw Zin Lin · Ng Jun Yang. 
+**Basketball shot analytics with deep learning and computer vision.** AAI3001 Computer Vision and Deep Learning, Group P1-16: Chun Jin Xiang · Justin Tan · Lim Xin Chian · Thaw Zin Lin · Ng Jun Yang.
 
 For every shot, CourtVision answers three questions and shows the answers in one dashboard:
 

@@ -12,7 +12,7 @@ These are historical snapshots, not current status. The original notebooks and o
 - The 17 assisted TrackID3x3 labels now have reviewed SAM trajectories and a separate training-only admission record. The original annotation snapshot is preserved; see the public-trajectory audit above.
 - Continue in [shot_02_modelling](shot_02_modelling.ipynb) for baseline, learned models and tuning. Keep new source groups together when assigning splits.
 
-**Your Q&A notes:** explain one annotation ambiguity, why 32 frames are not 32 independent examples, and the limitations of fixed camera crops. Rewrite these evidence notes in your own words after running the notebook.
+**Interpretation:** annotation ambiguity and fixed camera crops limit these results. The 32 frames from one attempt are not 32 independent examples.
 
 - Public-data GRU comparison completed: balanced accuracy 65.18% → 69.20%, correct count unchanged at 17/23. Development evidence only; no deployment promotion.
 
