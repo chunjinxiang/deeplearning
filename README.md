@@ -192,7 +192,7 @@ Each number has its own test scope, so don't merge them into one accuracy figure
 - **Wrong corners give wrong dots.** On an uploaded practice clip (27 Nov, after the court fixes) 3 of 3 shots were found and 2 were placed in front of the basket once the corners were on the yellow key; corners on the white lines put them behind the board. See [docs/COURT_CALIBRATION.md](docs/COURT_CALIBRATION.md).
 
 ### Deployment
-- **The cloud is slow.** On free Hugging Face CPU, a webcam runs at about 2 processed fps, and a 20-second clip takes 1 min 56 s.
+- **Cloud processing speed.** A live webcam ran at about 2 processed fps on Hugging Face CPU Basic. The fixed 20-second clip took 2 min 12 s in the [hosted practice benchmark](#hosted-practice-benchmark).
 - **Optimised exports are pose-only.** ONNX, OpenVINO INT8 and TensorRT exports exist for the pose models (standalone pose app, 270–370 FPS on GPU). The dashboard itself runs the PyTorch models.
 - **Assets are not in Git.** Model weights, videos and caches come from the `practice-assets-v1` release or the team's local copies.
 - **Device rehearsal.** Mac + iPhone + miniature-hoop timing must be checked on the actual demo setup.
@@ -278,6 +278,17 @@ Open http://127.0.0.1:7860. Without the ZIP, pass a GitHub read token instead: a
    python tools/check_practice_demo.py --url https://cretis-courtvision-practice.hf.space
    ```
    Without `--url`, the check runs against a local Docker container on port 7860.
+
+### Hosted practice benchmark
+
+On 28 November 2026, the hosted Combined GRU processed the fixed 20-second clip (600 frames at 30 fps). Each time below is one end-to-end run, including model loading.
+
+| Environment | Processing time | Made / missed / unknown |
+|---|---:|---:|
+| Hugging Face CPU Basic | 132.43 s | 0 / 2 / 1 |
+| Windows CPU, saved reference run | 49.36 s | 0 / 2 / 1 |
+
+All three shot windows and decisions matched the Windows reference. The attempts starting at 1.13 s and 9.27 s were classified as misses. The attempt at 19.33 s was still in flight when the recording ended. This check measures agreement between deployments on one clip. Accuracy against human labels is reported in the model evaluation above. [Tested Space revision](https://huggingface.co/spaces/Cretis/courtvision-practice/commit/5011bd6a6bb49b6a0a535e633e53eb77dd0717b2)
 
 ---
 
