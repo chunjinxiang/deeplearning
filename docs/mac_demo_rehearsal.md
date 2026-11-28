@@ -97,7 +97,7 @@ The source and matching labels are documented in
 
 For pose-panel testing, enable form feedback and choose the provisional practice
 sample navy profile, then select the navy player. That profile is ONLY for the
-sample. It is not your teammate's reference and does not prove miniature-hoop accuracy.
+sample. It does not apply to a different player and does not establish miniature-hoop accuracy.
 
 Upload video can analyse a new MP4/MOV and reopen its results across all three
 pages. The full project's historical Recorded review caches are not included;

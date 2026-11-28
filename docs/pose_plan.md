@@ -1,7 +1,10 @@
-# Pose / form plan (pose owner: chunjinxiang)
+# Pose plan and pre-registration log
 
-Read this file before every pose task. It is the source of truth for the pose part of
-CourtVision (AAI3001). The shooting part belongs to a teammate; do not edit shooting files.
+**Owner:** chunjinxiang (pose/form).
+
+This is the working plan for CourtVision's pose/form stream (AAI3001). It records test definitions,
+data, dated results and decisions. Task numbers cited in the report, notebooks and
+`app/pose/README.md` refer to sections of this file. Shooting is a separate work stream.
 
 ## Goal
 
@@ -1356,23 +1359,15 @@ case on random cameras, fault localisation, unknown-player detection, live use a
 | `app/pose/` | Live demo / dashboard code (later) |
 | `archive/notebooks/pose/` | Earlier pilot notebooks, kept as history |
 
-## Working rules for Claude Code
+## Notebook conventions
 
-- Notebooks show the student workflow. Every experiment section follows:
-  **Why → code → plots/tables → Observed → Next**. Leave the **Observed** and **Next** text as
-  `TODO (pose owner)` for the owner to write after running; never write findings for results
-  that have not been run.
-- Keep the code in notebooks readable. Move only reusable pieces (loaders, projection, faults,
-  model classes) into `courtvision/pose/`, so the app can import them.
-- Heavy steps (extraction, training) sit behind a flag such as `RUN_TRAINING = False`, and
-  load saved results otherwise, so Run All is quick.
-- Keep weaker attempts in the notebook with their results and the reason for moving on.
-- Add unit tests in `tests/` for reusable code (shapes, bone-length preservation, split
-  leakage). Run the full test suite before finishing a task.
-- Do not edit shooting notebooks, `courtvision/video_classifier.py`, `README.md` or
-  `requirements*.txt` shared by others without saying so first. Pose dependencies go in
-  `requirements-pose.txt`.
-- Commit at natural checkpoints with clear messages (`feat(pose): ...`, `data(pose): ...`,
-  `docs(pose): ...`, `test(pose): ...`, `chore(pose): ...`). Never rewrite or force-push history.
-- Never claim results that were not produced. Never report synthetic results as real-world
-  performance.
+Experiment sections follow **Why → code → plots/tables → Observed → Next**.
+Observations refer to completed runs; synthetic results are distinguished from
+real-world performance. Weaker attempts retain their results and the reason for
+moving on.
+
+Reusable loaders, projection functions, fault injection and model classes belong in
+`courtvision/pose/`, shared by the notebooks and app. Heavy extraction and training
+steps are controlled by flags such as `RUN_TRAINING = False`; review mode loads saved
+results. Tests cover reusable code, including shapes, bone-length preservation and
+split leakage.

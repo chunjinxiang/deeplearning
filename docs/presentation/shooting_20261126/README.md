@@ -15,7 +15,7 @@ The notebook has 44 cells, 19 plotted figures, and four embedded replay videos. 
 - Cell 35: 7. From a classifier to the automatic application
 - Cell 37: 8. Honest failure analysis: the miniature-hoop rehearsal
 - Cell 40: 9. Demonstration and boundaries of the integrated product
-- Cell 41: 10. Findings and next step — what I can defend
+- Cell 41: 10. Findings, limitations and next steps
 - Cell 42: Q&A backup — concise answers
 - Cell 43: Evidence index and reproducibility
 

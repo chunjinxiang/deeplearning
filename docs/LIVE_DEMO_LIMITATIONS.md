@@ -1,6 +1,6 @@
 # Live demo: latency and limitations
 
-This page explains what the audience will see during the live demo, and why. In particular, it explains why the **made / missed result appears a few seconds after the shot**. For model accuracy, see [MODEL_DEVELOPMENT.md](MODEL_DEVELOPMENT.md).
+This page explains what a user sees in live mode, and why. In particular, it explains why the **made / missed result appears a few seconds after the shot**. For model accuracy, see [MODEL_DEVELOPMENT.md](MODEL_DEVELOPMENT.md).
 
 ---
 
@@ -48,7 +48,7 @@ All of this is display only. No model, threshold or backend logic changed.
 
 ## Limitations to state during the demo
 
-| Limitation | What it means on stage | Evidence |
+| Limitation | What it means in use | Evidence |
 |---|---|---|
 | **Results take ~3 s (up to ~6 s)** | Pause after each shot. Don't expect an instant call | Measured above |
 | **Live accuracy is lower than offline** | Fully automatic: 66/88 per camera on the new visit, against 75–78/88 offline with SAM tracking. Quote the live numbers for the demo | MODEL_DEVELOPMENT §2.5–2.6 |

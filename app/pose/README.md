@@ -1,5 +1,7 @@
 # Live pose pipeline
 
+Task numbers refer to sections of [the pose plan and pre-registration log](../../docs/pose_plan.md).
+
 A webcam (or a recorded video played at real speed) is turned into shot-by-shot form feedback, with no ball needed. It uses the final pose models from `docs/pose_plan.md`:
 - **B2** (PCA + Mahalanobis) for the 0-100 consistency score;
 - **B5-kNN** (dense per-token kNN) for the deviation map, which says which joint and phase differed.

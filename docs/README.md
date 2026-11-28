@@ -11,7 +11,7 @@ Every Markdown file in the repository, grouped by what you need it for. Dated re
 | [SYSTEM_OVERVIEW.md](SYSTEM_OVERVIEW.md) | Pipeline, the 32-step input, MotionBERT, homography, data, **code map** |
 | [figures/architecture/courtvision_architecture.png](figures/architecture/courtvision_architecture.png) | **Architecture figure**: pipeline plus the three model stages with data shapes ([editable .pptx](figures/architecture/courtvision_architecture.pptx)) |
 | [MODEL_DEVELOPMENT.md](MODEL_DEVELOPMENT.md) | **Every model we compared, and how each step improved**, with numbers and test scope |
-| [LIVE_DEMO_LIMITATIONS.md](LIVE_DEMO_LIMITATIONS.md) | **Why results take ~3 s**, measured latency, and what to say about limitations |
+| [LIVE_DEMO_LIMITATIONS.md](LIVE_DEMO_LIMITATIONS.md) | **Why results take ~3 s**, measured latency, and operational limitations |
 
 ## Running the product
 
@@ -22,7 +22,7 @@ Every Markdown file in the repository, grouped by what you need it for. Dated re
 | [../app/live/README.md](../app/live/README.md) | Live camera: shooter selection, posture feedback, room mode, court mode (dated change log) |
 | [../app/uploads/README.md](../app/uploads/README.md) | Upload-a-video workflow |
 | [COURT_CALIBRATION.md](COURT_CALIBRATION.md) | **Court calibration**: marking the key corners, checking them, mapped zone, troubleshooting (worked example) |
-| [upload_workflow_handoff.md](upload_workflow_handoff.md) | Upload workflow validation and handoff |
+| [upload_workflow_handoff.md](upload_workflow_handoff.md) | Upload workflow: validation results |
 | [../live-demo/README.md](../live-demo/README.md) | Standalone iPhone + Mac live page and portable bundle |
 | [mac_demo_rehearsal.md](mac_demo_rehearsal.md) | Mac rehearsal checklist (also shipped as the bundle README) |
 | [../tools/setup_demo_machine.md](../tools/setup_demo_machine.md) | Setting up a demo machine for the pose app |

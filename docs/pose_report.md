@@ -1,5 +1,7 @@
 # Pose and form consistency: report
 
+Task numbers refer to sections of [the pose plan and pre-registration log](pose_plan.md).
+
 **Owner:** pose/form (chunjinxiang). **Plan and pre-registrations:** [pose_plan.md](pose_plan.md).
 **Notebooks:**
 - [pose_01 Data and EDA](../notebooks/pose_01_data_and_eda.ipynb);
