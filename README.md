@@ -139,7 +139,16 @@ Each number has its own test scope, so don't merge them into one accuracy figure
 | 4 | Longer ending (sees rebounds) | 69.2% → **82.6%** (practice validation); 65.5% → **84.5%** (unseen public camera) |
 | 5 | Mirror augmentation + longer ending = **Combined GRU** | Public tripod clip 75.0% → **93.8%** |
 | 6 | Clean test on visit 2 | **80.5% / 86.0%** balanced (two cameras) |
-| 7 | Same inputs, three networks | GRU 80.5 / 86.0 · 1D CNN 78.3 / 87.6 · MLP 78.0 / 76.3 |
+
+**Shot classifier accuracy and runtime.** Accuracy is the original balanced accuracy on 88 held-out shots filmed by both cameras. For timing, all three networks received the same 21 prepared trajectories from the [180-second upload evaluation](docs/upload_validation/long_clip_v1/README.md), one shot per call.
+
+| Three-seed classifier | Camera JX balanced accuracy | Camera JY balanced accuracy | Ryzen 7 8845HS CPU (ms/shot) | RTX 4050 Laptop GPU (ms/shot) |
+|---|---:|---:|---:|---:|
+| Combined GRU | **80.5%** | 86.0% | 4.420 | 14.567 |
+| Trajectory 1D CNN | 78.3% | **87.6%** | 0.200 | 0.949 |
+| Trajectory MLP | 78.0% | 76.3% | 0.066 | 0.304 |
+
+Each time is the median of 210 calls per model and device after two warm-up passes (PyTorch 2.14.1+cu130, one CPU thread, synchronized GPU timing). Each call starts with a normalized 32 × 6 tensor already on the device, runs three networks and averages their probabilities to choose the outcome. Video decoding, ball tracking, feature preparation and device transfer are excluded. The GRU and CNN used the released weights. The MLP timing used the notebook architecture with seeded initial weights because its trained checkpoints were unavailable on this laptop. The MLP accuracy comes from the original trained ensemble. Reproduce from the repository root with `python -m scripts.benchmark_shot_classifiers` in the dashboard environment with the practice assets installed.
 
 **Detector:** ball precision 39% → **92%**, hoop precision 48% → **100%** on the 44-frame audit.
 
