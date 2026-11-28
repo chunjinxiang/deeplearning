@@ -7,6 +7,7 @@ Every Markdown file in the repository, grouped by what you need it for. Dated re
 | Document | Read it for |
 |---|---|
 | [../README.md](../README.md) | What CourtVision is, headline results, how to run it |
+| [USER_GUIDE.md](USER_GUIDE.md) | **How to use the site**: Shooting analysis, Pose consultant, Court map, uploads, live camera, troubleshooting |
 | [SYSTEM_OVERVIEW.md](SYSTEM_OVERVIEW.md) | Pipeline, the 32-step input, MotionBERT, homography, data, **code map** |
 | [figures/architecture/courtvision_architecture.png](figures/architecture/courtvision_architecture.png) | **Architecture figure**: pipeline plus the three model stages with data shapes ([editable .pptx](figures/architecture/courtvision_architecture.pptx)) |
 | [MODEL_DEVELOPMENT.md](MODEL_DEVELOPMENT.md) | **Every model we compared, and how each step improved**, with numbers and test scope |
@@ -28,7 +29,6 @@ Every Markdown file in the repository, grouped by what you need it for. Dated re
 | [../app/pose/README.md](../app/pose/README.md) | Standalone pose app: models, backends, exports, model cards |
 | [../deploy/huggingface/README.md](../deploy/huggingface/README.md) | Hosted dashboard (Hugging Face Space card); deployment steps are in the main README under *Run on the cloud* |
 | [../deploy/assets/ASSETS_README.txt](../deploy/assets/ASSETS_README.txt) | Unpacking the model-files download |
-| [assignment/ProjectBriefing.pptx](assignment/ProjectBriefing.pptx) | Assignment brief |
 
 ## Folder guides
 

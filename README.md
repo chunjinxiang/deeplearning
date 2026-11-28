@@ -34,6 +34,7 @@ It runs on a **live iPhone camera**, an **uploaded video** or a **recorded sessi
 
 | Further reading | |
 |---|---|
+| [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | **How to use the site**: every page, upload and live setup, reading results, troubleshooting |
 | [docs/MODEL_DEVELOPMENT.md](docs/MODEL_DEVELOPMENT.md) | Every model we built or compared, with numbers and test scope |
 | [docs/LIVE_DEMO_LIMITATIONS.md](docs/LIVE_DEMO_LIMITATIONS.md) | Live-demo latency (measured) and what to say on stage |
 | [docs/SYSTEM_OVERVIEW.md](docs/SYSTEM_OVERVIEW.md) | Pipeline explained, plus a code map |
@@ -253,6 +254,7 @@ The latest cue appears beside the video. In recorded review, the **Pose consulta
 
 | Guide | Topic |
 |---|---|
+| [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | **Using the site, step by step** (start here) |
 | [app/live/README.md](app/live/README.md) | Live camera, posture feedback, room / miniature-hoop mode, court mode |
 | [app/uploads/README.md](app/uploads/README.md) | Upload workflow |
 | [docs/COURT_CALIBRATION.md](docs/COURT_CALIBRATION.md) | Marking the four key corners so court-map dots land in the right place (worked example) |
@@ -369,7 +371,7 @@ Some paths are fixed on purpose and were **not** moved in the restructure: the f
 | `requirements/` | Python requirement files for each environment (see [Environments](#environments)) | all |
 | `deploy/` | `docker/` (cloud image), `huggingface/` (Space card and prepared practice review), `mac/` (Mac launcher), `assets/` (model-download checksums and unpack notes) | all |
 | `third_party/motionbert/` | MotionBERT model code (with its licence) | Jin Xiang |
-| `docs/assignment/` | Assignment brief and block diagram | — |
+| `docs/assignment/` | Original block diagram from the project proposal | — |
 | `archive/` | Earlier notebooks and READMEs kept unchanged | — |
 
 Work streams and branches:
@@ -424,4 +426,4 @@ Some tests need local model assets and caches, and fail or skip without them. Te
 
 Commit source, notebooks, reviewed labels, manifests, small figures and docs. Keep videos, weights, exports, caches, virtual environments and `outputs/` out of Git (see `.gitignore`). Don't blanket-ignore CSV, JSON or PNG: they hold labels, protocols and evidence.
 
-The previous, longer README (notebook cell guide and recorded-integration history) is preserved at [archive/documentation/README_before_reorganisation_2026-11-26.md](archive/documentation/README_before_reorganisation_2026-11-26.md). The assignment brief is [docs/assignment/ProjectBriefing.pptx](docs/assignment/ProjectBriefing.pptx).
+The previous, longer README (notebook cell guide and recorded-integration history) is preserved at [archive/documentation/README_before_reorganisation_2026-11-26.md](archive/documentation/README_before_reorganisation_2026-11-26.md).
