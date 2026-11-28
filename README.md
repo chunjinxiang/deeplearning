@@ -47,8 +47,6 @@ It runs on a **live iPhone camera**, an **uploaded video** or a **recorded sessi
 
 ![CourtVision architecture: pipeline and the three model stages with tensor shapes](docs/figures/architecture/courtvision_architecture.png)
 
-*Architecture figure. The top row is the whole pipeline; panels A–C open up the three models and the data shapes passed between steps. Editable source: [courtvision_architecture.pptx](docs/figures/architecture/courtvision_architecture.pptx), drawn by `tools/make_architecture_figure.py`.*
-
 The same flow as text:
 
 ```
