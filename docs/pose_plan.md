@@ -1356,12 +1356,11 @@ case on random cameras, fault localisation, unknown-player detection, live use a
 | `app/pose/` | Live demo / dashboard code (later) |
 | `archive/notebooks/pose/` | Earlier pilot notebooks, kept as history |
 
-## Working rules for Claude Code
+## Working rules
 
 - Notebooks show the student workflow. Every experiment section follows:
-  **Why → code → plots/tables → Observed → Next**. Leave the **Observed** and **Next** text as
-  `TODO (pose owner)` for the owner to write after running; never write findings for results
-  that have not been run.
+  **Why → code → plots/tables → Observed → Next**. The pose owner writes **Observed** and
+  **Next** after running each section; no findings are written for results that have not been run.
 - Keep the code in notebooks readable. Move only reusable pieces (loaders, projection, faults,
   model classes) into `courtvision/pose/`, so the app can import them.
 - Heavy steps (extraction, training) sit behind a flag such as `RUN_TRAINING = False`, and
