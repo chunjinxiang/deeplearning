@@ -34,6 +34,7 @@ It runs on a **live iPhone camera**, an **uploaded video** or a **recorded sessi
 
 | Further reading | |
 |---|---|
+| [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | **How to use the site**: every page, upload and live setup, reading results, troubleshooting |
 | [docs/MODEL_DEVELOPMENT.md](docs/MODEL_DEVELOPMENT.md) | Every model we built or compared, with numbers and test scope |
 | [docs/LIVE_DEMO_LIMITATIONS.md](docs/LIVE_DEMO_LIMITATIONS.md) | Live-demo latency (measured) and what to say on stage |
 | [docs/SYSTEM_OVERVIEW.md](docs/SYSTEM_OVERVIEW.md) | Pipeline explained, plus a code map |
@@ -253,6 +254,7 @@ The latest cue appears beside the video. In recorded review, the **Pose consulta
 
 | Guide | Topic |
 |---|---|
+| [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | **Using the site, step by step** (start here) |
 | [app/live/README.md](app/live/README.md) | Live camera, posture feedback, room / miniature-hoop mode, court mode |
 | [app/uploads/README.md](app/uploads/README.md) | Upload workflow |
 | [docs/COURT_CALIBRATION.md](docs/COURT_CALIBRATION.md) | Marking the four key corners so court-map dots land in the right place (worked example) |
