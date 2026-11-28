@@ -12,6 +12,8 @@ For every shot, CourtVision answers three questions and shows the answers in one
 
 It runs on a **live iPhone camera**, an **uploaded video** or a **recorded session**. It runs locally (Windows + NVIDIA GPU, or a MacBook M4) and in the cloud (Docker on Hugging Face Spaces; see [Run on the cloud](#run-on-the-cloud)).
 
+**Try CourtVision:** [Open the dashboard](https://cretis-courtvision-practice.hf.space/) to explore the 20-second practice recording. For the submitted 66-second clip, follow the [red-player pose demo](#red-player-pose-demo-66-seconds). Its benchmark compares the hosted CPU and the RTX 4050 on the same four scored shots.
+
 ![Shooting analysis page](docs/figures/recorded_dashboard_dark.png)
 
 ## Contents
@@ -201,17 +203,21 @@ Each number has its own test scope, so don't merge them into one accuracy figure
 
 ## Run the dashboard
 
-Model weights, videos and caches are local assets, not in Git. Nothing needs retraining: the frozen models come from the private GitHub release `practice-assets-v1` (`courtvision-practice-v1.zip`). Fetch them once into the right folders, with checksums verified:
+From a fresh clone, run the following commands to install the frozen practice models and sample video from the [public GitHub release](https://github.com/chunjinxiang/deeplearning/releases/tag/practice-assets-v1). The installer verifies the downloaded archive and its files.
 
 ```bash
+git clone https://github.com/chunjinxiang/deeplearning.git
+cd deeplearning
 python tools/setup_demo_assets.py
 ```
 
-This needs `gh auth login` with read access to the repository. If you already downloaded the ZIP (or have the team's `CourtVision-dashboard.zip`), add `--from-zip path/to/the.zip`.
+If you already downloaded the release ZIP (or have the team's `CourtVision-dashboard.zip`), add `--from-zip path/to/the.zip`.
 
 **Windows (NVIDIA GPU):**
 
 ```powershell
+py -3.13 -m venv .venv-integration
+.\.venv-integration\Scripts\python.exe -m pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu130
 .\.venv-integration\Scripts\python.exe -m pip install -r requirements/requirements-upload.txt
 .\.venv-integration\Scripts\python.exe -m app.main --device cuda
 ```
