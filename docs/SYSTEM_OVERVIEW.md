@@ -142,5 +142,5 @@ Code folders keep their original paths, because model manifests, pickled pose sc
 | `configs/` | Pipeline settings and frozen experiment manifests |
 | `data/` | Small committed labels, manifests, splits and result records; raw media stays local |
 | `docs/` | Documentation; start at [docs/README.md](README.md) |
-| `docs/assignment/` | Assignment brief and block diagram |
+| `docs/assignment/` | Original block diagram from the project proposal |
 | `archive/` | Earlier notebooks and READMEs, kept for history |

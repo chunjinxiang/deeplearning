@@ -29,7 +29,6 @@ Every Markdown file in the repository, grouped by what you need it for. Dated re
 | [../app/pose/README.md](../app/pose/README.md) | Standalone pose app: models, backends, exports, model cards |
 | [../deploy/huggingface/README.md](../deploy/huggingface/README.md) | Hosted dashboard (Hugging Face Space card); deployment steps are in the main README under *Run on the cloud* |
 | [../deploy/assets/ASSETS_README.txt](../deploy/assets/ASSETS_README.txt) | Unpacking the model-files download |
-| [assignment/ProjectBriefing.pptx](assignment/ProjectBriefing.pptx) | Assignment brief |
 
 ## Folder guides
 

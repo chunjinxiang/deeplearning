@@ -371,7 +371,7 @@ Some paths are fixed on purpose and were **not** moved in the restructure: the f
 | `requirements/` | Python requirement files for each environment (see [Environments](#environments)) | all |
 | `deploy/` | `docker/` (cloud image), `huggingface/` (Space card and prepared practice review), `mac/` (Mac launcher), `assets/` (model-download checksums and unpack notes) | all |
 | `third_party/motionbert/` | MotionBERT model code (with its licence) | Jin Xiang |
-| `docs/assignment/` | Assignment brief and block diagram | — |
+| `docs/assignment/` | Original block diagram from the project proposal | — |
 | `archive/` | Earlier notebooks and READMEs kept unchanged | — |
 
 Work streams and branches:
@@ -426,4 +426,4 @@ Some tests need local model assets and caches, and fail or skip without them. Te
 
 Commit source, notebooks, reviewed labels, manifests, small figures and docs. Keep videos, weights, exports, caches, virtual environments and `outputs/` out of Git (see `.gitignore`). Don't blanket-ignore CSV, JSON or PNG: they hold labels, protocols and evidence.
 
-The previous, longer README (notebook cell guide and recorded-integration history) is preserved at [archive/documentation/README_before_reorganisation_2026-11-26.md](archive/documentation/README_before_reorganisation_2026-11-26.md). The assignment brief is [docs/assignment/ProjectBriefing.pptx](docs/assignment/ProjectBriefing.pptx).
+The previous, longer README (notebook cell guide and recorded-integration history) is preserved at [archive/documentation/README_before_reorganisation_2026-11-26.md](archive/documentation/README_before_reorganisation_2026-11-26.md).
