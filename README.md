@@ -18,19 +18,21 @@ It runs on a **live iPhone camera**, an **uploaded video** or a **recorded sessi
 
 ## Contents
 
-1. [How it works](#how-it-works)
-2. [Our data](#our-data)
-3. [Models](#models)
-4. [Results at a glance](#results-at-a-glance)
-5. [How the models improved](#how-the-models-improved)
-6. [Limitations](#limitations)
-7. [Run the dashboard](#run-the-dashboard)
-8. [Run on the cloud](#run-on-the-cloud)
-9. [Environments](#environments)
-10. [Repository layout](#repository-layout)
-11. [Notebooks](#notebooks)
-12. [Tests](#tests)
-13. [Git rules and history](#git-rules-and-history)
+1. [How CourtVision meets the project rubric](#how-courtvision-meets-the-project-rubric)
+2. [How it works](#how-it-works)
+3. [Our data](#our-data)
+4. [Models](#models)
+5. [Results at a glance](#results-at-a-glance)
+6. [How the models improved](#how-the-models-improved)
+7. [Limitations](#limitations)
+8. [Scalability and future work](#scalability-and-future-work)
+9. [Run the dashboard](#run-the-dashboard)
+10. [Run on the cloud](#run-on-the-cloud)
+11. [Environments](#environments)
+12. [Repository layout](#repository-layout)
+13. [Notebooks](#notebooks)
+14. [Tests](#tests)
+15. [Git rules and history](#git-rules-and-history)
 
 | Further reading | |
 |---|---|
@@ -41,6 +43,18 @@ It runs on a **live iPhone camera**, an **uploaded video** or a **recorded sessi
 | [docs/pose_report.md](docs/pose_report.md) | Pose stream report with figures and progress charts |
 | [docs/COURT_CALIBRATION.md](docs/COURT_CALIBRATION.md) | Court calibration: which lines are the key, how to check corners, what the map can place |
 | [docs/README.md](docs/README.md) | Index of all documentation |
+
+---
+
+## How CourtVision meets the project rubric
+
+| Rubric | What we did | Evidence |
+|---|---|---|
+| **Dataset**: collect and annotate own data | Filmed two practice visits ourselves (visit 2: two iPhones synchronised by audio, 88 shots labelled in both views) plus miniature-hoop rehearsals. Labelled 245 detector frames, court masks, shot outcomes and release frames with our own tools, and 400 TrackID3x3 shots. Curated public sets: Roboflow basketball, Basketball-51, TrackID3x3, SPL motion capture, COCO. Splits are by shot, session or player; test footage was locked before any prediction. | [Our data](#our-data), [pose report §2](docs/pose_report.md) |
+| **Model development**: model choice and training strategies | Detector: YOLO11n fine-tuned twice on our frames. Made/missed: a ball-trajectory GRU that only updates on frames where the ball was seen, compared with a 1D CNN, an MLP and a ResNet18 image classifier; class-weighted cross-entropy, AdamW, gradient clipping, mirror augmentation, 3-seed ensembles. Pose: personalised scoring that compares frozen MotionBERT features (legs masked) with each player's own 10 reference shots, chosen over a CNN, a transformer and a comparator we trained ourselves; the Lite pose detector was distilled from YOLO11x into YOLO11n-pose, and later fine-tunes added COCO replay to avoid forgetting (M3, used for skeleton display only). Final tests were pre-registered and run once on frozen models. | [MODEL_DEVELOPMENT.md](docs/MODEL_DEVELOPMENT.md), [pose report §4](docs/pose_report.md) |
+| **Model deployment**: local and cloud, optimised | Local: Windows + NVIDIA GPU, MacBook (Apple Silicon) and CPU-only. Optimised pose models: TensorRT FP16 (Lite up to 370 FPS) and OpenVINO INT8 on CPU (Lite up to 93 FPS), exported via ONNX. Cloud: the whole dashboard in Docker on a public Hugging Face Space; it reproduces the Windows results on the practice clip and the laptop's pose scores within 0.33 points. The dashboard itself runs the PyTorch models; the optimised exports run in the standalone pose app. | [Run on the cloud](#run-on-the-cloud), [pose report §6](docs/pose_report.md), [app/pose/README.md](app/pose/README.md) |
+| **User interface** | One dashboard with three pages (Shooting analysis, Pose consultant, Court map) and three sources (live camera, uploaded video, recorded session). Feedback is a plain sentence ("Release: shooting elbow further out than your usual shots"); a Result timing panel explains the ~3 s delay; the app says "unknown" instead of guessing; uploads are checked and explain what is missing; each cloud visitor gets a private session. | [screenshot](docs/figures/recorded_dashboard_dark.png), [Run the dashboard](#run-the-dashboard), [USER_GUIDE.md](docs/USER_GUIDE.md), [LIVE_DEMO_LIMITATIONS.md](docs/LIVE_DEMO_LIMITATIONS.md) |
+| **Scalability** | See below. | [Scalability and future work](#scalability-and-future-work) |
 
 ---
 
@@ -206,6 +220,18 @@ Each time is the median of 210 calls per model and device after two warm-up pass
 - **Optimised exports are pose-only.** ONNX, OpenVINO INT8 and TensorRT exports exist for the pose models (standalone pose app: TensorRT up to 370 FPS on GPU, OpenVINO INT8 up to 93 FPS on CPU). The dashboard itself runs the PyTorch models.
 - **Assets are not in Git.** Model weights, videos and caches come from the `practice-assets-v1` release or the team's local copies.
 - **Device rehearsal.** Mac + iPhone + miniature-hoop timing must be checked on the actual demo setup.
+
+---
+
+## Scalability and future work
+
+- **New players need no retraining.** The form scorer learns a player from 10 reference shots; the models stay frozen.
+- **Not tied to basketball.** The scorer works on any 17-keypoint pose sequence. We tested transfer to rehabilitation exercises (UI-PRMD); the result was inconclusive because of a recording confound, so we make no claim yet ([pose report §5.4](docs/pose_report.md)).
+- **Any court with a visible key.** Court mapping needs only four clicked corners of the painted key, not a trained court model.
+- **Independent streams.** Shooting, pose and court each write to one record per shot, so a stream can be replaced or added (for example a new shot classifier) without changing the others.
+- **Cloud-ready.** The same Docker image runs locally and on Hugging Face; a GPU tier would remove the CPU speed limit measured in [Hosted practice benchmark](#hosted-practice-benchmark).
+
+**Future work:** real form faults labelled by a coach; automatic court detection; footage from more courts and camera heights; the optimised pose exports inside the dashboard; a GPU cloud tier.
 
 ---
 
